@@ -39,8 +39,6 @@
   "themeColor": "#212121",
   "hostname": "https://bcq-ui.brandcompete.com/",
   "website": "https://bcq-ui.brandcompete.com/",
-  "_hostname": "https://bcq.wemakesites.net/",
-  "_website": "https://bcq.wemakesites.net/",
   "changefreq": "weekly",
   "priority": "1.0",
   "engines": {
