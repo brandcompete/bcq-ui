@@ -13,6 +13,7 @@ const icons = {
   props: 'code-tags',
   slots: 'application',
   events: 'database',
+  methods: 'function-variant',
   bundler: 'package-variant',
   search: 'magnify',
   filter: 'filter',

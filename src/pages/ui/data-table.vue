@@ -13,6 +13,12 @@
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
               <bc-dropdown :icon="$icons.filter" v-model:value="config.searchInputAlign" label="search-input-align" :disabled="!config.searchable" :items="mapToDropdownArray(config.searchInputAlignments)" :visible-items="config.searchInputAlignments.length" />
             </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :disabled="!config.paginatedRows" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+              <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :disabled="!config.paginatedRows" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
+            </bc-grid-col>
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
               <bc-checkbox v-model:checked="config.sortable" label="sortable" :block="false" />
             </bc-grid-col>
@@ -31,6 +37,12 @@
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
               <bc-checkbox v-model:checked="config.zebraRows" label="zebra-rows" :block="false" />
             </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
+              <bc-checkbox v-model:checked="config.paginatedRows" label="paginated-rows" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
+              <bc-checkbox v-model:checked="config.selectableRows" label="selectable-rows" :block="false" />
+            </bc-grid-col>
           </bc-grid>
         </toolbar>
         <bc-grid>
@@ -42,6 +54,7 @@
                   @row-dblclick="onRowDblclick"
                   v-model:visible-columns="config.dataTable.visibleColumns"
                   :clickable-rows="config.clickableRows"
+                  :color="config.color[0]"
                   :disabled="config.disabledOptionsDropdownSelection[0] === 'disabled'"
                   :headers="config.dataTable.headers"
                   :headers-font-size="config.headersFontSize[0]"
@@ -53,6 +66,12 @@
                   :inert="config.disabledOptionsDropdownSelection[0] === 'inert'"
                   :no-matching-records-found-label="config.noMatchingRecordsFoundLabel"
                   :padding="config.padding"
+                  :paginated-rows="config.paginatedRows"
+                  v-model:page="config.page"
+                  v-model:items-per-page="config.itemsPerPage"
+                  :selectable-rows="config.selectableRows"
+                  v-model:selected="selectedRows"
+                  @update:selected="onSelected"
                   :searchable="config.searchable"
                   :searchable-icon="config.searchableIcon"
                   :searchable-label="config.searchableLabel"
@@ -61,6 +80,7 @@
                   :search-input-grid-span="config.searchInputGridSpan"
                   :sortable="config.sortable"
                   :toggle-columns="config.toggleColumns"
+                  :variant="config.variant[0]"
                   :zebra-rows="config.zebraRows">
                   <template v-slot:header v-if="config.toggleColumns">
                     <bc-container v-text="getLang.rightClickTableHeaders" :class="['text-right', 'text-xs', 'uppercase', 'font-semibold', 'opacity-75', 'px-1']" />
@@ -100,6 +120,7 @@ export default {
   data () {
     return {
       ready: false,
+      selectedRows: [],
       config: null
     }
   },
@@ -129,6 +150,9 @@ export default {
     },
     onRowDblclick ($event) {
       this.log('@row-dblclick', 'bc-data-table', $event)
+    },
+    onSelected ($event) {
+      this.log('@update:selected', 'bc-data-table', {selectedRows: $event.length})
     }
   }
 }

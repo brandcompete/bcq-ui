@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.2.0] - 2026-12-01
+
+* bc-data-table: virtual scrolling of the rows (vue-virtual-scroller), for large data sets; new row-height prop
+* bc-data-table: pagination (paginated-rows, v-model:page, v-model:items-per-page, items-per-page-options, items-per-page-label, page-info-label, pager-props)
+* bc-data-table: selectable rows with a select-all header checkbox (selectable-rows, v-model:selected, item-key, select-all-label) and the getSelectedRows() method
+* bc-data-table: color and variant props
+* bc-data-table: per-column sorting options in headers (sortType: 'auto', 'number', 'date' or 'string', or a custom sort function); empty values sort last
+* bc-data-table: the search only matches visible columns (headers can opt out with searchable: false)
+* bc-data-table: the scrollbars stay visible on tables with many columns
+* bc-data-table: toggling columns no longer modifies the visible-columns array passed in
+* bc-pager: visible-pages and ellipsis props, for showing many pages as 1 … 4 5 6 … 100
+* bc-data-table now requires RecycleScroller (vue-virtual-scroller) to be registered globally, like bc-dropdown
+
 ## [3.1.2] - 2026-11-26
 
 * Variables editor and variables.css fix

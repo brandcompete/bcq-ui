@@ -2,6 +2,8 @@
 
 Status: **1.2.0 published to npm (JavaScript/TypeScript, vue-router, axios, Pinia, theme; vue-axios build warning hidden)** (notes from 2026-11-20, updated 2026-11-23).
 
+1.2.3 (prepared 2026-12-01, for bcq-ui 3.2.0): template on `bcq-ui ^3.2.0` with the matching `variables.css` (new `--data-table-row-selected`); the `RecycleScroller` comments in `template/src/main.js` and `template/README.md` now mention `<bc-data-table>` as well as `<bc-dropdown>`. No CLI changes.
+
 v1 (2026-11-23): `index.js` (`@clack/prompts`; asks for the project name, what to do with a folder that isn't empty,
 and "install now?" (default yes); flags `--install`, `--no-install`, `-f/--force`, `-h`, `-v`; non-interactive
 (no TTY) uses defaults and doesn't install unless `--install`), `template/` (starter page: card with buttons,

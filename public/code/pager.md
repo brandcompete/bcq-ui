@@ -5,6 +5,7 @@
   :color="String"
   :disabled="Boolean"
   :elevation="String"
+  :ellipsis="Boolean"
   :first-last-buttons="Boolean"
   :font-weight="String"
   :icon-provider="String"
@@ -14,4 +15,5 @@
   :prev-next-buttons="Boolean"
   :roundness="Boolean"
   size="String"
-  :variant="String" />
+  :variant="String"
+  :visible-pages="Number" />

@@ -4,3 +4,15 @@ and column visibility controls, making it easy to explore and manage complex dat
 It also supports custom column templates for rendering formatted values, badges, 
 icons, actions, or fully custom Vue content, while remaining performant and easy to 
 integrate into data-driven applications.
+
+Rows are virtualized with <code>vue-virtual-scroller</code>: only the rows in (and near) the viewport are rendered,
+so tables with tens of thousands of rows stay fast. Column widths and the row height are measured from the
+header and a sample of rows, so every row has the same height and cells don't wrap. Like <code>bc-dropdown</code>,
+it requires <code>RecycleScroller</code> to be registered globally (see the installation code sample).
+
+Set <code>paginated-rows</code> to show the rows page by page instead, with a <code>bc-pager</code>, a rows per page dropdown
+and the current rows range below the table (<code>v-model:page</code>, <code>v-model:items-per-page</code>).
+
+Set <code>selectable-rows</code> to add a checkbox column: <code>v-model:selected</code> holds the selected items (the items themselves
+are never modified), and the header checkbox selects or deselects every row matching the search, on all pages. Set
+<code>item-key</code> to an identifying property (e.g. <code>'id'</code>) to keep the selection when <code>items</code> is reloaded.

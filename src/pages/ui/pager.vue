@@ -36,6 +36,8 @@
                   :size="config.size[0]"
                   :color="config.color[0]"
                   :variant="config.variant[0]"
+                  :visible-pages="pager.visiblePages || 0"
+                  :ellipsis="!!pager.ellipsis"
                   :pages="pager.pages" />
               </bc-card-text>
               <bc-divider />

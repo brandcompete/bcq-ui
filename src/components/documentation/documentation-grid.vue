@@ -39,7 +39,8 @@ export default {
         return {
           props: ['name', 'type', 'required', 'defaultValue', 'description'],
           slots: ['name', 'description'],
-          events: ['event', 'returns', 'description']
+          events: ['event', 'returns', 'description'],
+          methods: ['method', 'returns', 'description']
         }
       }
     }

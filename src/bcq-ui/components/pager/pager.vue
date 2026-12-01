@@ -5,8 +5,9 @@
         <bc-btn @click="goToPage(0)" :disabled="page === 0" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="buttonClasses" :icon="icons.first" :icon-provider="iconProvider" :elevation="elevation" :roundness="roundness" />
       </li><li v-if="prevNextButtons">
         <bc-btn @click="goToPage(page - 1)" :disabled="page === 0" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="buttonClasses" :icon="icons.prev" :icon-provider="iconProvider" :elevation="elevation" :roundness="roundness" />
-      </li><li v-for="(currentPage, index) in pages" :key="index">
-        <bc-btn @click="goToPage(index)" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="[buttonClasses, index === page ? `${baseCss}-btn-selected` : null]" :elevation="elevation" :roundness="roundness">{{ currentPage }}</bc-btn>
+      </li><li v-for="(index, position) in pageIndexes" :key="index === null ? `ellipsis-${position}` : index">
+        <span v-if="index === null" :class="ellipsisCssClasses">&hellip;</span>
+        <bc-btn v-else @click="goToPage(index)" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="[buttonClasses, index === page ? `${baseCss}-btn-selected` : null]" :elevation="elevation" :roundness="roundness">{{ index + 1 }}</bc-btn>
       </li><li v-if="prevNextButtons">
         <bc-btn @click="goToPage(page + 1)" :disabled="page === pages - 1" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="buttonClasses" :icon="icons.next" :icon-provider="iconProvider" :elevation="elevation" :roundness="roundness" />
       </li><li v-if="firstLastButtons">
@@ -35,6 +36,43 @@ export default {
         this.disabled && !this.inert ? 'disabled' : null,
         `text-${this.align}`,
         'select-none'
+      ]
+    },
+    // 0-based indexes of the page buttons to show, null for an ellipsis gap: all pages, a window of visiblePages around
+    // the current page, or (with ellipsis) visiblePages slots holding the first and last pages: 1 … 4 5 6 … 100
+    pageIndexes () {
+      const pages = Math.max(this.pages, 0)
+      const slots = this.visiblePages
+      if (slots <= 0 || pages <= slots) {
+        return Array.from({length: pages}, (value, index) => index)
+      }
+      const range = (from, to) => Array.from({length: to - from + 1}, (value, index) => from + index)
+      const page = Math.min(Math.max(this.page, 0), pages - 1)
+      const last = pages - 1
+      // ellipsis needs at least 5 slots: first, gap, current, gap, last
+      if (this.ellipsis && slots >= 5) {
+        if (page <= slots - 4) {
+          return [...range(0, slots - 3), null, last]
+        }
+        if (page >= last - (slots - 4)) {
+          return [0, null, ...range(last - (slots - 3), last)]
+        }
+        const middle = slots - 4
+        const start = page - Math.floor((middle - 1) / 2)
+        return [0, null, ...range(start, start + middle - 1), null, last]
+      }
+      const start = Math.min(Math.max(page - Math.floor(slots / 2), 0), pages - slots)
+      return range(start, start + slots - 1)
+    },
+    ellipsisCssClasses () {
+      return [
+        `${this.baseCss}-ellipsis`,
+        this.makeFontSize(this.size),
+        'inline-block',
+        'align-middle',
+        'm-1',
+        'px-1',
+        'opacity-50'
       ]
     },
     buttonClasses () {
@@ -72,6 +110,10 @@ export default {
     elevation: {
       type: String,
       default: 'md'
+    },
+    ellipsis: {
+      type: Boolean,
+      default: false
     },
     firstLastButtons: {
       type: Boolean,
@@ -123,6 +165,10 @@ export default {
     variant: {
       type: String,
       default: 'solid'
+    },
+    visiblePages: {
+      type: Number,
+      default: 0
     }
   },
   methods: {

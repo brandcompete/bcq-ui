@@ -453,6 +453,8 @@ declare module 'vue' {
     }>
     BcDataTable: DefineComponent<{
       clickableRows?: boolean
+      /** @default 'primary' */
+      color?: string
       /** @default false */
       disabled?: boolean
       headers?: any[]
@@ -469,14 +471,33 @@ declare module 'vue' {
       iconProvider?: string
       /** @default false */
       inert?: boolean
+      itemKey?: string
       items?: any[]
+      /** @default 10 */
+      itemsPerPage?: number
+      /** @default 'Rows per page' */
+      itemsPerPageLabel?: string
+      itemsPerPageOptions?: any[]
       /** @default 'sm' */
       itemsFontSize?: string
       /** @default 'No matching records found...' */
       noMatchingRecordsFoundLabel?: string
       padding?: any[]
+      /** @default 0 */
+      page?: number
+      /** @default '{from}-{to} of {total}' */
+      pageInfoLabel?: string
+      /** @default false */
+      paginatedRows?: boolean
+      pagerProps?: Record<string, any>
+      rowHeight?: number
       /** @default false */
       searchable?: boolean
+      /** @default false */
+      selectableRows?: boolean
+      /** @default 'Select all rows' */
+      selectAllLabel?: string
+      selected?: any[]
       /** @default 'filter' */
       searchableIcon?: string
       /** @default 'Filter Rows...' */
@@ -499,6 +520,8 @@ declare module 'vue' {
       /** @default 1000 */
       visibleColumnsContextMenuZIndex?: number
       unselectableRows?: boolean
+      /** @default 'solid' */
+      variant?: string
       /** @default 'left' */
       xAlign?: string
       /** @default 'center' */
@@ -506,6 +529,9 @@ declare module 'vue' {
       /** @default false */
       zebraRows?: boolean
       'onUpdate:visibleColumns'?: (...args: any[]) => any
+      'onUpdate:page'?: (...args: any[]) => any
+      'onUpdate:itemsPerPage'?: (...args: any[]) => any
+      'onUpdate:selected'?: (...args: any[]) => any
       onRowClick?: (...args: any[]) => any
       onRowDblclick?: (...args: any[]) => any
     }>
@@ -926,6 +952,8 @@ declare module 'vue' {
       disabled?: boolean
       /** @default 'md' */
       elevation?: string
+      /** @default false */
+      ellipsis?: boolean
       /** @default true */
       firstLastButtons?: boolean
       /** @default 'medium' */
@@ -945,6 +973,8 @@ declare module 'vue' {
       size?: string
       /** @default 'solid' */
       variant?: string
+      /** @default 0 */
+      visiblePages?: number
       'onUpdate:page'?: (...args: any[]) => any
     }>
     BcProgressbar: DefineComponent<{

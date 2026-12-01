@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.1.2
+ * Becquerel UI for Vue3 v3.2.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -305,7 +305,8 @@
   /* icon cell width for certain components */
   --icon-cell-width: 32px;
 
-  /* zebra rows in <data-table /> */
+  /* zebra, hovered and selected rows in <data-table /> */
   --data-table-zebra-rows-even: rgba(0, 0, 0, .07);
   --data-table-row-\:hover: rgba(0, 0, 0, .1);
+  --data-table-row-selected: rgba(0, 0, 0, .12);
 }

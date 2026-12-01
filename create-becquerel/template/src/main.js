@@ -9,7 +9,7 @@ import './styles/variables.css'
 import '@martin.ivanov.brandcompete/bcq-ui/style.css'
 // Material Design Icons, used by <bc-icon />
 import '@mdi/font/css/materialdesignicons.css'
-// RecycleScroller styles, used by <bc-dropdown />
+// RecycleScroller styles, used by <bc-dropdown /> and <bc-data-table />
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
 
 import App from './App.vue'
@@ -19,7 +19,7 @@ const app = createApp(App)
 // Global event bus, required by Becquerel UI. Use it as this.$emitter.on(event, handler), this.$emitter.emit(event, data), etc.
 app.config.globalProperties.$emitter = mitt()
 
-// <bc-dropdown /> renders its options with <recycle-scroller />
+// <bc-dropdown /> renders its options and <bc-data-table /> its rows with <recycle-scroller />
 app.component('RecycleScroller', RecycleScroller)
 
 app.use(BcqUi)

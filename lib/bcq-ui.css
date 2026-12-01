@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.1.2
+ * Becquerel UI for Vue3 v3.2.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -6421,31 +6421,81 @@ body
   background: var(--collapsible-header-background-expanded-dark);
 }
 
-.bc-data-table .bc-data-table-table-body,
-.bc-data-table .bc-data-table-table-header,
 .bc-data-table .bc-data-table-table-header-row,
-.bc-data-table .bc-data-table-table-body-row,
-.bc-data-table .bc-data-table-table
+.bc-data-table .bc-data-table-table-body-row
 {
   display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-}
-.bc-data-table .bc-data-table-table
-{
-  border-collapse: collapse;
+  box-sizing: border-box;
 }
 .bc-data-table .bc-data-table-table-header
 {
-  height: 34px;
+  min-height: 34px;
+  overflow: hidden;
 }
-.bc-data-table.bc-data-table-hoverable tbody > tr:hover
+
+/* the rows area is the horizontal scroll container, so its scrollbars stay inside the visible area */
+.bc-data-table .bc-data-table-table-body
+{
+  overflow-x: auto;
+}
+.bc-data-table .bc-data-table-table-body-row,
+.bc-data-table .bc-data-table-table-body .vue-recycle-scroller__item-wrapper
+{
+  min-width: var(--bc-data-table-columns-min-width);
+}
+
+/* cells never wrap: every row has the same height */
+.bc-data-table .bc-data-table-table-cell
+{
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bc-data-table.bc-data-table-hoverable .bc-data-table-table-body-row:hover
 {
   background: var(--data-table-row-\:hover);
 }
-.bc-data-table.bc-data-table-zebra-rows tbody > tr:nth-child(even)
+.bc-data-table.bc-data-table-zebra-rows .bc-data-table-table-body-row-even
 {
   background: var(--data-table-zebra-rows-even);
+}
+
+/* after zebra-rows and hover, with the same specificity */
+.bc-data-table .bc-data-table-table-body-row.bc-data-table-table-body-row-selected
+{
+  background: var(--data-table-row-selected);
+}
+.bc-data-table .bc-data-table-select-cell
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* the hidden measuring grid: laid out, but takes no space and is never seen */
+.bc-data-table .bc-data-table-measure
+{
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.bc-data-table .bc-data-table-measure-grid
+{
+  display: grid;
+  width: max-content;
+  align-items: start;
+}
+.bc-data-table .bc-data-table-measure-row
+{
+  display: contents;
+}
+.bc-data-table .bc-data-table-measure-grid .bc-data-table-table-cell
+{
+  overflow: visible;
 }
 
 .bc-dialog-box

@@ -58,13 +58,16 @@
     "label": "Address"
   }, {
     "value": "created",
-    "label": "Created"
+    "label": "Created",
+    "sortType": "date"
   }, {
     "value": "modified",
-    "label": "Modified"
+    "label": "Modified",
+    "sortType": "date"
   }, {
     "value": "accessed",
-    "label": "Accessed"
+    "label": "Accessed",
+    "sortType": "date"
   }, {
     "value": "latitude",
     "label": "Latitude"

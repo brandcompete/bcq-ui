@@ -23,6 +23,8 @@ const en = {
   color: 'Color',
   variant: 'Variant',
   events: 'Events',
+  methods: 'Methods',
+  method: 'Method',
   name: 'Name',
   type: 'Type',
   required: 'Required',

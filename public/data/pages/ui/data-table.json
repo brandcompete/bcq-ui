@@ -37,6 +37,12 @@
       "inert"
     ],
     "clickableRows": false,
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "solid"
+    ],
     "headersFontSize": [
       "sm"
     ],
@@ -48,7 +54,11 @@
     "padding": [
       "p-1"
     ],
+    "page": 0,
+    "paginatedRows": false,
+    "itemsPerPage": 10,
     "searchable": false,
+    "selectableRows": false,
     "searchableIcon": "filter",
     "searchableLabel": "Filter Rows...",
     "searchInputAlign": [
@@ -69,31 +79,45 @@
       "props": {
         "<code>v-model</code>:visible-columns": ["Array", false, "[]", "Array of default visible columns if data sets are large"],
         "clickable-rows": ["Boolean", false, "undefined", "Sets the rows cursor to <code>pointer</code>"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, applied to the <a href='/ui/pager' v-link>pager</a> buttons (if <code>paginated-rows</code> is enabled)"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "headers": ["Array", false, "[]", "Headers array (check the code samples above)"],
         "headers-font-size": ["String", false, "'sm'", "Headers font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "headers-font-weight": ["String", false, "'semibold'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
         "headers-uppercase": ["Boolean", false, true, "Sets the headers to uppercase"],
-        "height": ["String", false, "undefined", "Component CSS <code>height</code> in any suitable unit"],
+        "height": ["String", false, "undefined", "CSS <code>height</code> of the scrollable rows area, in any suitable unit. Without it the rows scroll with the page (still virtualized). Ignored if <code>paginated-rows</code> is enabled: the page's rows are shown without scrolling"],
         "hoverable": ["Boolean", false, false, "Rows change style on hover"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
+        "item-key": ["String", false, "undefined", "Item property that identifies a row (e.g. <code>'id'</code>), so the selection survives reloading <code>items</code>. Without it, rows are identified by the item objects themselves"],
         "items": ["Array", false, "[]", "Row items, (check the code samples above)"],
         "items-font-size": ["String", false, "'sm'", "Items font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "<code>v-model</code>:items-per-page": ["Number", false, 10, "Rows per page (if <code>paginated-rows</code> is enabled)"],
+        "items-per-page-label": ["String", false, "'Rows per page'", "Label of the rows per page dropdown (if <code>paginated-rows</code> is enabled)"],
+        "items-per-page-options": ["Array", false, "[10, 25, 50, 100]", "Options of the rows per page dropdown (if <code>paginated-rows</code> is enabled). An empty array hides the dropdown"],
         "no-matching-records-found-label": ["String", false, "'No matching records found...'", "Label to display if <code>searchable</code> is enabled and search/filtering yielded no results"],
         "padding": ["Array", false, "['p-1']", "Cell <code>padding</code>, as specified in the <a href='/content/utility-css-classes' v-link>padding</a> utility CSS classes"],
-        "searchable": ["Boolean", false, false, "Enable row search/filtering"],
+        "<code>v-model</code>:page": ["Number", false, 0, "Current page, zero-based (if <code>paginated-rows</code> is enabled)"],
+        "page-info-label": ["String", false, "'{from}-{to} of {total}'", "Rows range label next to the pager (if <code>paginated-rows</code> is enabled)"],
+        "paginated-rows": ["Boolean", false, false, "Show the rows page by page with a <a href='/ui/pager' v-link>pager</a> instead of virtual scrolling"],
+        "pager-props": ["Object", false, "{}", "Props passed to the <a href='/ui/pager' v-link>pager</a>, merged over <code>{ align: 'right', color, variant, size: items-font-size, visiblePages: 7, ellipsis: true }</code>"],
+        "row-height": ["Number", false, "undefined", "Fixed row height in <code>px</code>. All rows share one height (cells don't wrap); by default it is measured from the header and a sample of rows"],
+        "searchable": ["Boolean", false, false, "Enable row search/filtering. Only the visible columns are searched, minus headers with <code>searchable: false</code>"],
+        "selectable-rows": ["Boolean", false, false, "Adds a <a href='/forms/checkbox' v-link>checkbox</a> column for selecting rows. The header checkbox (de)selects all rows matching the search, on all pages"],
+        "select-all-label": ["String", false, "'Select all rows'", "<code>aria-label</code> of the header checkbox (if <code>selectable-rows</code> is enabled)"],
+        "<code>v-model</code>:selected": ["Array", false, "[]", "Selected items (if <code>selectable-rows</code> is enabled), in the order of <code>items</code>. The items aren't modified"],
         "searchable-icon": ["String", false, "'filter'", "Search/filter input icon (if <code>searchable</code> is enabled)"],
         "searchable-label": ["String", false, "'Filter Rows...'", "Search/filter input label (if <code>searchable</code> is enabled)"],
         "search-input-align": ["String", false, "'left'", "Search/filter input alignment (if <code>searchable</code> is enabled), one of <code>'left'</code> or <code>'right'</code>"],
         "search-input-clearable": ["Boolean", false, true, "Clearable search/filter input (if <code>searchable</code> is enabled)"],
         "search-input-grid-span": ["Number", false, 4, "Search/filter input grid span if <code>searchable</code> is enabled (possible value: <code>1-12</code>)"],
-        "sortable": ["Boolean", false, false, "Enable row sorting"],
+        "sortable": ["Boolean", false, false, "Enable row sorting. Per header, <code>sortType</code> (<code>'auto'</code>, <code>'number'</code>, <code>'date'</code>, <code>'string'</code>) or a <code>sort</code> compare function can be set (check the code samples above). Empty values always sort last"],
         "toggle-columns": ["Boolean", false, false, "Used in conjunction with <code>v-model:visible-columns</code>"],
         "visible-columns-context-menu-height": ["String", false, "'236px'", "CSS <code>height</code> of the visible columns context menu (accessible on headers right-click)"],
         "visible-columns-context-menu-width": ["String", false, "'300px'", "CSS <code>width</code> of the visible columns context menu (accessible on headers right-click)"],
         "visible-columns-context-menu-z-index": ["Number", false, 1000, "CSS <code>z-index</code> of the visible columns context menu (accessible on headers right-click)"],
         "unselectable-rows": ["Boolean", false, "undefined", "Apply the <code>select-none</code> <a href='/content/utility-css-classes' v-link>utility CSS class</a> to the rows"],
+        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, applied to the <a href='/ui/pager' v-link>pager</a> buttons (if <code>paginated-rows</code> is enabled)"],
         "x-align": ["String", false, "'left'", "Global horizontal alignment, one of <code>'left'</code>, <code>'center'</code> or <code>'right'</code>"],
         "y-align": ["String", false, "'center'", "Global vertical alignment, one of <code>'start'</code>, <code>'center'</code> or <code>'end'</code>"],
         "zebra-rows": ["Boolean", false, false, "Apply zebra styling to rows"]
@@ -105,8 +129,14 @@
       },
       "events": {
         "update:visibleColumns": ["Array", "Emitted on updating the <code>v-model:visible-columns</code>"],
+        "update:page": ["Number", "Emitted on changing the page (if <code>paginated-rows</code> is enabled)"],
+        "update:itemsPerPage": ["Number", "Emitted on changing the rows per page (if <code>paginated-rows</code> is enabled)"],
+        "update:selected": ["Array", "Emitted on changing the selected rows (if <code>selectable-rows</code> is enabled)"],
         "row-click": ["Object" ,"Emitted on row <code>click</code>"],
         "row-dblclick": ["Object" ,"Emitted on row <code>dblclick</code>"]
+      },
+      "methods": {
+        "getSelectedRows()": ["Array", "Returns a new array of the selected items (if <code>selectable-rows</code> is enabled), in the order of <code>items</code>: the original item objects, not reactive copies. Call it through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank'>template ref</a>, e.g. <code>this.$refs.dataTable.getSelectedRows()</code>"]
       }
     }
   }

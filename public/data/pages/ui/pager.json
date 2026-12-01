@@ -39,6 +39,11 @@
     "pagers": [{
       "pages": 10,
       "model:page": 0
+    }, {
+      "pages": 100,
+      "model:page": 49,
+      "visiblePages": 7,
+      "ellipsis": true
     }]
   },
   "documentation": {
@@ -49,6 +54,7 @@
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "elevation": ["String", false, "'md'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "ellipsis": ["Boolean", false, false, "With <code>visible-pages</code> (5 or more): the first and last pages are always shown and the skipped pages are replaced by <code>&hellip;</code>, e.g. <code>1 &hellip; 4 5 6 &hellip; 100</code>. <code>visible-pages</code> is then the total number of slots, ellipses included"],
         "first-last-buttons": ["Boolean", false, true, "Show first and last buttons"],
         "font-weight": ["String", false, "'medium'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
@@ -58,7 +64,8 @@
         "prev-next-buttons": ["Boolean", false, true, "Show previous and next buttons"],
         "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "size": ["String", false, "'sm'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
-        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"]
+        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"],
+        "visible-pages": ["Number", false, 0, "Maximum number of page buttons, a window around the current page (see <code>ellipsis</code>). <code>0</code> shows all pages"]
       },
       "slots": {},
       "events": {

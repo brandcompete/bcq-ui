@@ -15,7 +15,7 @@ npm run preview  # preview the production build
 ## What's preconfigured
 
 - `src/main.js` installs Becquerel UI and everything it needs: the `$emitter` event bus (`mitt`),
-  Material Design Icons (`@mdi/font`) and `RecycleScroller` (`vue-virtual-scroller`, used by `<bc-dropdown>`).
+  Material Design Icons (`@mdi/font`) and `RecycleScroller` (`vue-virtual-scroller`, used by `<bc-dropdown>` and `<bc-data-table>`).
 - `src/styles/variables.css` holds the theme variables (colors, fonts, etc.). Customize them there;
   the file is imported before the Becquerel UI styles.
 - `src/App.vue` is the app layout (`<bc-layout>` with header, sidebars, main area and footer).
