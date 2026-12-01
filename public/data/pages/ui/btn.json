@@ -90,6 +90,9 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
+      },
+      "methods": {
+        "default": ["Any", "Default JavaScript methods"]
       }
     }
   }

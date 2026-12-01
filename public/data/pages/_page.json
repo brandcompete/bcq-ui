@@ -9,7 +9,8 @@
     "bc-component-name": {
       "props": {},
       "slots": {},
-      "events": {}
+      "events": {},
+      "methods": {}
     }
   }
 }

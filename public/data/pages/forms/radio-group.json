@@ -69,7 +69,8 @@
       "events": {
         "update:value": ["Number | String", "Emitted on <code>v-model:value</code> change"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     },
     "bc-radio": {
       "props": {
@@ -81,7 +82,8 @@
       "slots": {},
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

@@ -36,7 +36,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     },
     "bc-breadcrumbs-item": {
       "props": {
@@ -47,7 +48,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

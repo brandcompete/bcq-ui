@@ -203,7 +203,8 @@
     "bc-treeview": {
       "props": {},
       "slots": {},
-      "events": {}
+      "events": {},
+      "methods": {}
     }
   }
 }

@@ -36,7 +36,8 @@
       "events": {
         "update:visible": ["Boolean" ,"Emitted on <code>v-model:visible</code> update"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

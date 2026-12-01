@@ -57,7 +57,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     },
     "bc-list-item": {
       "props": {
@@ -72,7 +73,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     },
     "bc-list-item-content": {
       "props": {
@@ -83,7 +85,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     },
     "bc-list-item-content-sub-title": {
       "props": {
@@ -96,7 +99,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     },
     "bc-list-item-content-title": {
       "props": {
@@ -109,7 +113,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     },
     "bc-list-icon": {
       "props": {
@@ -120,7 +125,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

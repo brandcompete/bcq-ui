@@ -112,7 +112,8 @@
       "events": {
         "update:value": ["Array", "Emitted on <code>v-model:value</code> update"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

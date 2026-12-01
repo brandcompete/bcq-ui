@@ -84,7 +84,8 @@
         "icon-left-click": ["HTMLElement" , "Left icon click"],
         "icon-right-click": ["HTMLElement", "Right icon click"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

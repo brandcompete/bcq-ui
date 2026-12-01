@@ -42,7 +42,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     },
     "bc-table-layout-row": {
       "props": {},
@@ -51,7 +52,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     },
     "bc-table-layout-cell": {
       "props": {
@@ -65,7 +67,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

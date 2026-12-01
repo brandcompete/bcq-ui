@@ -12,7 +12,7 @@ const icons = {
   directives: 'apps',
   props: 'code-tags',
   slots: 'application',
-  events: 'database',
+  events: 'lightning-bolt',
   methods: 'function-variant',
   bundler: 'package-variant',
   search: 'magnify',

@@ -118,7 +118,8 @@
       "slots": {},
       "events": {
         "bc-context-menu:show": ["Object" ,"Check the code samples to learn how to show context menu"]
-      }
+      },
+      "methods": {}
     }
   }
 }

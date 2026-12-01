@@ -105,7 +105,8 @@
       "events": {
         "marker-click": ["Object" ,"Emitted on marker click"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

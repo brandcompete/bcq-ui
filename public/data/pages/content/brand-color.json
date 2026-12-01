@@ -36,7 +36,8 @@
       "slots": {
         "default": ["The default Vue slot"]
       },
-      "events": {}
+      "events": {},
+      "methods": {}
     }
   }
 }

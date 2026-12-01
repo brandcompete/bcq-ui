@@ -85,7 +85,8 @@
       "events": {
         "update:value": ["Number", "Returns the current v-model:value"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

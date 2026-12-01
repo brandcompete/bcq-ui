@@ -64,7 +64,8 @@
         "bc-tooltip:show": ["null", "Show the tooltip by passing a config object. Check the example code for more info"],
         "bc-tooltip:hide": ["null", "Hide the tooltip"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

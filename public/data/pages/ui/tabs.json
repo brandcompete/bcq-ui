@@ -74,7 +74,8 @@
       "events": {
         "default": ["Default" ,"Default JavaScript events"],
         "update:default-tab": ["Number" ,"Triggered on model update"]
-      }
+      },
+      "methods": {}
     },
     "bc-tabs-panel": {
       "props": {
@@ -87,7 +88,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

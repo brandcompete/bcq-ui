@@ -26,7 +26,8 @@
       "slots": {},
       "events": {
         "change": ["Object", "Emitted on online/offline change"]
-      }
+      },
+      "methods": {}
     }
   }
 }

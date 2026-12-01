@@ -106,7 +106,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     },
     "bc-grid-col": {
       "props": {
@@ -124,7 +125,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

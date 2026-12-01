@@ -71,7 +71,8 @@
       "events": {
         "update:page": ["Number", "Current selected page"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

@@ -32,7 +32,8 @@
       "slots": {},
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

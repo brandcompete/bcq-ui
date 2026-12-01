@@ -87,7 +87,8 @@
       "events": {
         "update:visible": ["Boolean", "Emitted on <code>visibility</code> update"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

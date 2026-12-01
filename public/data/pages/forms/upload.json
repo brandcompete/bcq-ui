@@ -112,7 +112,8 @@
       "events": {
         "files": ["FileList", "Emitted on file(s) selection or file removal"],
         "clear": ["Empty FileList", "Emitted on component reset"]
-      }
+      },
+      "methods": {}
     }
   }
 }

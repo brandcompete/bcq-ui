@@ -58,7 +58,8 @@
         "size": ["String", false, "'sm'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"]
       },
       "slots": {},
-      "events": {}
+      "events": {},
+      "methods": {}
     }
   }
 }

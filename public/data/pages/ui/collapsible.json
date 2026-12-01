@@ -59,7 +59,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     },
     "bc-collapsible-item": {
       "props": {
@@ -80,7 +81,8 @@
         "update:expanded": ["Boolean" ,"Triggered on <code>v-model:expanded</code> update"],
         "bc-collapsible:expand-all": ["null", "Expand all items"],
         "bc-collapsible:collapse-all": ["null", "Collapse all items"]
-      }
+      },
+      "methods": {}
     }
   }
 }

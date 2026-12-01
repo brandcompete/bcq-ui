@@ -40,7 +40,8 @@
       "slots": {},
       "events": {
         "load": ["Object", "Emitted on video <code>load</code>"]
-      }
+      },
+      "methods": {}
     }
   }
 }

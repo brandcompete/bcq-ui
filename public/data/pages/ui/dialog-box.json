@@ -63,7 +63,8 @@
     "bc-dialog-box": {
       "props": {},
       "slots": {},
-      "events": {}
+      "events": {},
+      "methods": {}
     }
   }
 }

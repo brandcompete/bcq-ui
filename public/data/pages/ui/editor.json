@@ -46,7 +46,8 @@
       "slots": {},
       "events": {
         "update:value": ["String", "Emitted on Quill's <code>text-change</code> <a href='https://quilljs.com/docs/api#events' target='_blank' rel='noopener'>event</a>"]
-      }
+      },
+      "methods": {}
     }
   }
 }

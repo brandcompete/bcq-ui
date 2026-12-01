@@ -95,7 +95,8 @@
       "events": {
         "update:value": ["Number", "Emitted on slider input"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

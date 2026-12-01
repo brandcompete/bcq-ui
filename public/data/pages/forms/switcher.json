@@ -35,7 +35,8 @@
     "bc-switcher": {
       "props": {},
       "slots": {},
-      "events": {}
+      "events": {},
+      "methods": {}
     }
   }
 }

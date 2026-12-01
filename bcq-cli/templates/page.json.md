@@ -25,6 +25,9 @@
       "events": {
         "event:name": ["Object", "CustomEvent, emitted on..."],
         "default": ["Default" ,"Default JavaScript events"]
+      },
+      "methods": {
+        "default": ["Any" ,"Default JavaScript methods"]
       }
     }
   }

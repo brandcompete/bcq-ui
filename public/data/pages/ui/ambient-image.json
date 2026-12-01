@@ -87,7 +87,8 @@
         "load": ["{ src: String, el: HTMLElement, component: Proxy(Object) }" ,"Emitted on image <code>load</code>"],
         "error": ["{ src: String, el: HTMLElement, component: Proxy(Object) }" ,"Emitted on image <code>error</code>"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

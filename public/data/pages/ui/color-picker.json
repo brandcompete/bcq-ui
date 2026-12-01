@@ -85,7 +85,8 @@
         "size": ["String", false, "'32px'", "Color preview <code>width</code> and <code>height</code>"]
       },
       "slots": {},
-      "events": {}
+      "events": {},
+      "methods": {}
     }
   }
 }

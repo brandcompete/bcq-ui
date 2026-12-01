@@ -125,7 +125,8 @@
       "events": {
         "item-click": ["Object", "Еmitted on item click, returns an <code>item</code> object"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

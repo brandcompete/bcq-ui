@@ -158,7 +158,8 @@
         "icon-right-click": ["User defined" ,"Triggered on right icon click"],
         "keyup": ["User defined" ,"Triggered on input key-up"],
         "keydown": ["User defined" ,"Triggered on input key-down"]
-      }
+      },
+      "methods": {}
     }
   }
 }

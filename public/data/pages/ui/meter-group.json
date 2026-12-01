@@ -125,7 +125,8 @@
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     },
     "bc-meter-group-item": {
       "props": {
@@ -139,7 +140,8 @@
         "item-click": ["Object", "Emitted on item click"],
         "update:value": ["String", "Emitted on <code>v-model:value</code> update"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

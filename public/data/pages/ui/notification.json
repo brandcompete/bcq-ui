@@ -65,7 +65,8 @@
         "z-index": ["Number", false, 1000, "Component CSS <code>z-index</code>"]
       },
       "slots": {},
-      "events": {}
+      "events": {},
+      "methods": {}
     }
   }
 }

@@ -117,7 +117,8 @@
         "update:value": ["String", "The current <code>v-model:value</code>"],
         "bc-split-btn:hide": ["Null", "Emitted on menu hide"],
         "default": ["Default" ,"Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }

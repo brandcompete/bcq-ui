@@ -144,7 +144,8 @@
       "events": {
         "update:selection": ["Array", "Triggered upon button (de)selection"],
         "default": ["Default", "Default JavaScript events"]
-      }
+      },
+      "methods": {}
     }
   }
 }
