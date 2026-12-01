@@ -21,6 +21,34 @@ Dependency placement in `package.json`: `dependencies` holds only what the libra
 - `ideas/` holds write-ups of ideas under consideration or in progress, e.g. `ideas/create-becquerel.md` (the `create becquerel` project scaffolder, see below) and `ideas/data-table.md` (upcoming `<bc-data-table>` features). Read the relevant one before working on such a topic and keep it updated with new decisions.
 - When committing code, do not add any Claude/Anthropic authorship line (e.g. no `Co-Authored-By: Claude`) to commit messages.
 
+## Code style
+
+Match the existing code; when in doubt, copy the nearest similar component or page. Patterns used throughout:
+
+**Vue components**
+- Options API only: no `setup()`, no `<script setup>`, no TypeScript in the library or docs site.
+- Option order: `name`, `mixins`, `data`, `emits`, `watch`, `computed`, `props`, lifecycle hooks (`mounted`, ...), `methods`. Multi-line arrays even for one entry (`mixins: [\n    methods\n  ]`, `emits: [\n    'update:visible'\n  ]`).
+- Library components: `name: 'BcName'`, `import methods from '../../mixins/methods'`, and `baseCss: this.componentBaseCss('<kebab-name>')` in `data`. Element ids come from `this.uuid()` (e.g. `` id: `bc-tabs-${this.uuid()}` ``).
+- Props: object form with `type` and `default` (array/object defaults as `default () { return [...] }`), no `default` when the value may be absent; keep them in alphabetical order. Common props keep their usual names and defaults: `color: 'primary'`, `variant`, `size`/`fontSize`, `fontWeight`, `roundness`, `elevation`, `disabled`, `inert`, `iconProvider: 'mdi'`.
+- Two-way bindings are `v-model:<prop>` + `'update:<prop>'` events, never the plain `v-model`/`modelValue`.
+- Docs pages: `name: 'PageBcName'`, mixins `props`, `methods`, `computed` from `src/mixins/*.js` (with `.js` extension), `config: null` in `data`, and `mounted () { this.init() }` loading `this.getPageMeta().then(data => { this.config = data.config })`.
+
+**CSS classes**
+- Class lists are arrays, always: `:class="['p-1', 'text-center']"`, rarely a static `class="..."`. Conditionals inside arrays use `cond ? 'class' : null`.
+- Root classes come from a `componentCssClasses` computed (others named `<part>CssClasses`) that starts with `this.baseCss` and uses the helpers from `src/bcq-ui/mixins/methods.js` (`makeFontSize`, `makeBorderRadius`, `makeUiColorVariant`, `makeElevation`, `makeFontWeight`, ...). Inline styles go in a `componentStyle` computed.
+- Sub-element classes: `` `${baseCss}-<part>` `` (e.g. `bc-chip-icon-cell`).
+- Layout/spacing/typography via utility classes; a `<style>` block (never `scoped`) only for what utilities can't do, with selectors prefixed by the component class (`.bc-tabs .bc-tabs-...`), dark-theme overrides under `.bc-app-theme-dark`, and colors/sizes from CSS variables in `variables.css`.
+- CSS formatting: selector on its own line, opening `{` on the next line, one blank line between rules.
+
+**JavaScript**
+- 2-space indent, single quotes, no semicolons, space before function parentheses (`data () {`, `init () {`, `install (Vue, opts = {}) {`).
+- `const` by default, `let` only when reassigned, never `var`. `parseInt(x, 10)` with the radix.
+- Promises with `.then()` rather than `async`/`await`. `forEach`/`map`/`filter` rather than `for` loops.
+- Comments are lowercase, short and explain why (`// own copy of visible-columns: ...`); `// @todo ...` for open items.
+- Docs-site UI strings come from `src/helpers/en.js` (`getLang`/`this.$lang`), icon names from `src/helpers/icons.js` (`this.$icons`, MDI names without the `mdi-` prefix).
+
+**JSON docs data** (`public/data/pages/**.json`): 2-space indent, prop rows as `["Type", required, default, "description"]` on one line, HTML (`<code>`, `<a ... v-link>`) allowed in descriptions. Edit these files as text, not by re-serializing, so the formatting is preserved.
+
 ## Commands
 
 ```sh
