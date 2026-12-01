@@ -18,7 +18,7 @@ Dependency placement in `package.json`: `dependencies` holds only what the libra
 ## Working conventions
 
 - Whenever you make a large change to the code (new component, architectural change, new build step/script, changed conventions), update this CLAUDE.md file in the same change so it stays accurate.
-- `ideas/` holds write-ups of ideas under consideration or in progress, e.g. `ideas/create-becquerel.md` (the `create becquerel` project scaffolder, see below). Read the relevant one before working on such a topic and keep it updated with new decisions.
+- `ideas/` holds write-ups of ideas under consideration or in progress, e.g. `ideas/create-becquerel.md` (the `create becquerel` project scaffolder, see below) and `ideas/data-table.md` (upcoming `<bc-data-table>` features). Read the relevant one before working on such a topic and keep it updated with new decisions.
 - When committing code, do not add any Claude/Anthropic authorship line (e.g. no `Co-Authored-By: Claude`) to commit messages.
 
 ## Commands
