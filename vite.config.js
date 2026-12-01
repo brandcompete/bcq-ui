@@ -61,16 +61,17 @@ export default defineConfig(({ mode }) => ({
       '@': fileURLToPath(new URL('./src', import.meta.url))
     }
   },
-  // the entry keeps fixed names (/assets/index.js + /assets/index.css): bcq-cli/ssr/index.html links them directly.
-  // Lazy-loaded chunks (the demo pages, see src/helpers/router.js) and their CSS get a content hash, so browsers
-  // never combine a new index.js with an old cached chunk after a deploy.
+  // every file gets a content hash, the entry too: nginx caches them for a year, and a new deploy never mixes with old cached files.
+  // bcq-cli/ssr.cjs copies the entry's <script>/<link> tags from Vite's dist/index.html into the snapshots.
+  // Never load the entry under another URL (e.g. with a ?query): the lazy chunks import it as ./index-<hash>.js,
+  // and a second URL makes the browser run the whole app a second time.
   build: {
     chunkSizeWarningLimit: 666, // kB, default 500
     rollupOptions: {
       output: {
-        entryFileNames: `assets/[name].js`,
+        entryFileNames: `assets/[name]-[hash].js`,
         chunkFileNames: `assets/[name]-[hash].js`,
-        assetFileNames: assetInfo => assetInfo.names?.includes('index.css') ? 'assets/[name].[ext]' : 'assets/[name]-[hash].[ext]',
+        assetFileNames: `assets/[name]-[hash].[ext]`,
       },
     },
   },

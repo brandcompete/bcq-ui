@@ -57,7 +57,7 @@ function renderLlmsTxt (dir) {
           let url = HOSTNAME + path.relative(BASE_DIR, fullPath)
               .replace(/\\/g, '/')
               .replace('.md', '')
-          md += `[${kebabToTitleCase(url.split('/').pop())}](${url}): ${content}\n\n`
+          md += `[${kebabToTitleCase(url.split('/').pop())}](${url}/): ${content}\n\n`
         })
       }
       return Promise.resolve()
