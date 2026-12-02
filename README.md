@@ -182,7 +182,19 @@ Interactive scaffolder for a new UI component. Asks for a category (`content`, `
 npm run bcq:types
 ```
 
-Generates `src/bcq-ui-components.d.ts`, the TypeScript types for every component installed by the library, from the `name`, `props` and `emits` of each `.vue` file listed in `src/bcq-ui/components/index.js`. Gives TypeScript users prop autocomplete and type checking for `<bc-*>` components in their templates. Already part of `npm run build:bundle`; never edit the generated file by hand.
+Generates `src/bcq-ui-components.d.ts`, the TypeScript types for every component installed by the library, from the `name`, `props` and `emits` of each `.vue` file listed in `src/bcq-ui/components/index.js`, including those of its local mixins (e.g. `./mixins/card-props.js`). Gives TypeScript users prop autocomplete and type checking for `<bc-*>` components in their templates. Already part of `npm run build:bundle`; never edit the generated file by hand.
+
+```sh
+npm run bcq:docs-check
+```
+
+Checks the documentation for drift: compares the props, events, slots and methods tables in `public/data/pages/**.json` with the components themselves (props incl. those of mixins, with their types, `required` and defaults; `emits` and `$emit()` calls; `<slot>`s) and lists every difference per component: missing or misspelled props, wrong types or defaults, undocumented events and slots, components without docs. Then, in an interactive terminal, it asks whether to fix what it can (default: no). Findings marked "manual" (e.g. documented events or slots that don't exist) are never changed automatically. Descriptions and demo pages are not checked.
+
+```sh
+npm run bcq:docs-fix
+```
+
+The same check, fixing without asking: renames misspelled prop rows (keeping their descriptions), corrects types, `required` and defaults, and adds rows for undocumented props, events and slots. The JSON is edited as text, so the formatting is kept. New rows have an empty description to fill in; review the changes with `git diff` before committing.
 
 ```sh
 npm run bcq:thumbnail -- <kebab-name> [--force]
@@ -212,7 +224,7 @@ Regenerates `dist/llms.txt`, an LLM-readable summary of the documentation in `pu
 npm run bcq:ssr
 ```
 
-Regenerates the pre-rendered static HTML pages in `snapshots/` (used by crawlers and social media previews). Already part of `npm run build`.
+Regenerates the pre-rendered static HTML pages in `snapshots/` (used by crawlers and social media previews): the full page content (documentation text, props tables, code samples, related pages), visible until the app has loaded, plus breadcrumbs and structured data (JSON-LD), with page dates taken from git. Already part of `npm run build`.
 
 ### Publishing
 

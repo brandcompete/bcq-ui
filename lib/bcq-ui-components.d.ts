@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.2.0
+ * Becquerel UI for Vue3 v3.2.1
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -270,14 +270,37 @@ declare module 'vue' {
       width?: string
       'onUpdate:selection'?: (...args: any[]) => any
     }>
-    BcCard: DefineComponent<{}>
+    BcCard: DefineComponent<{
+      /** @default 2 */
+      borderWidth?: string | number
+      /** @default 'md' */
+      elevation?: string
+      /** @default 'md' */
+      roundness?: string
+      /** @default 'div' */
+      tag?: string
+      to?: string
+      href?: string
+    }>
     BcCardActions: DefineComponent<{
+      padding?: any[]
+      /** @default 'div' */
+      tag?: string
+      /** @default 'sm' */
+      fontSize?: string
+      xAlign?: string
       /** @default 'none' */
       color?: string
       /** @default 'solid' */
       variant?: string
     }>
     BcCardText: DefineComponent<{
+      padding?: any[]
+      /** @default 'div' */
+      tag?: string
+      /** @default 'sm' */
+      fontSize?: string
+      xAlign?: string
       height?: string
       overflow?: string
       /** @default 'none' */
@@ -286,6 +309,12 @@ declare module 'vue' {
       variant?: string
     }>
     BcCardTitle: DefineComponent<{
+      padding?: any[]
+      /** @default 'div' */
+      tag?: string
+      /** @default 'sm' */
+      fontSize?: string
+      xAlign?: string
       /** @default true */
       truncate?: boolean
       /** @default 'semibold' */
@@ -752,6 +781,16 @@ declare module 'vue' {
       variant?: string
     }>
     BcKpi: DefineComponent<{
+      /** @default 2 */
+      borderWidth?: string | number
+      /** @default 'md' */
+      elevation?: string
+      /** @default 'md' */
+      roundness?: string
+      /** @default 'div' */
+      tag?: string
+      to?: string
+      href?: string
       color?: string
       comparisonLabel?: string
       /** @default 2 */
@@ -1065,6 +1104,40 @@ declare module 'vue' {
       'onUpdate:value'?: (...args: any[]) => any
     }>
     BcRangeSlider: DefineComponent<{
+      /** @default true */
+      block?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default 'sm' */
+      fontSize?: string
+      /** @default 8 */
+      height?: number
+      hint?: string
+      /** @default false */
+      inert?: boolean
+      label?: string
+      /** @default false */
+      labelsUppercase?: boolean
+      /** @default 100 */
+      max?: number | string
+      /** @default 0 */
+      min?: number
+      /** @default true */
+      minMaxLabels?: boolean
+      name?: string
+      /** @default true */
+      rounded?: boolean
+      /** @default true */
+      showSelectedRange?: boolean
+      /** @default 1 */
+      step?: number | string
+      /** @default true */
+      tooltip?: boolean
+      /** @default 'solid' */
+      variant?: string
+      width?: string
       value?: any[]
       'onUpdate:value'?: (...args: any[]) => any
     }>
@@ -1114,6 +1187,40 @@ declare module 'vue' {
       variant?: string
     }>
     BcSlider: DefineComponent<{
+      /** @default true */
+      block?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default 'sm' */
+      fontSize?: string
+      /** @default 8 */
+      height?: number
+      hint?: string
+      /** @default false */
+      inert?: boolean
+      label?: string
+      /** @default false */
+      labelsUppercase?: boolean
+      /** @default 100 */
+      max?: number | string
+      /** @default 0 */
+      min?: number
+      /** @default true */
+      minMaxLabels?: boolean
+      name?: string
+      /** @default true */
+      rounded?: boolean
+      /** @default true */
+      showSelectedRange?: boolean
+      /** @default 1 */
+      step?: number | string
+      /** @default true */
+      tooltip?: boolean
+      /** @default 'solid' */
+      variant?: string
+      width?: string
       /** @default 0 */
       value?: number | string
       'onUpdate:value'?: (...args: any[]) => any

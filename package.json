@@ -1,6 +1,6 @@
 {
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "license": "MIT",
   "type": "module",
   "private": false,
@@ -63,6 +63,8 @@
     "prepublishOnly": "npm run build:bundle",
     "dev:bundle": "npm run build:bundle && vite --mode bundle",
     "bcq:types": "node bcq-cli/types.cjs",
+    "bcq:docs-check": "node bcq-cli/docs-check.cjs",
+    "bcq:docs-fix": "node bcq-cli/docs-check.cjs --fix",
     "bcq:changelog": "node bcq-cli/changelog.cjs",
     "bcq:variables": "node bcq-cli/variables.cjs",
     "bcq:thumbnail": "node bcq-cli/thumbnail.cjs"

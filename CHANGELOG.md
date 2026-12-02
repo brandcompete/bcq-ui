@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.1] - 2026-12-02
+
+* bc-async-form: the form-data default is an empty object (it returned undefined)
+* TypeScript declarations: props defined in mixins are now included, for bc-card, bc-card-actions, bc-card-text, bc-card-title, bc-kpi, bc-slider and bc-range-slider
+* bc-snackbar: removed an unused mitt import
+* Updated the documentation URL in the bundle file headers
+
 ## [3.2.0] - 2026-12-01
 
 * bc-data-table: virtual scrolling of the rows (vue-virtual-scroller), for large data sets; new row-height prop

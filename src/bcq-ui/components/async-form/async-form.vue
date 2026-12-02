@@ -89,7 +89,9 @@ export default {
     formData: {
       type: Object,
       required: true,
-      default: () => {}
+      default () {
+        return {}
+      }
     },
     method: {
       type: String,

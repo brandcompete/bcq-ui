@@ -5,7 +5,8 @@
  *
  * Source of truth:
  *   - src/bcq-ui/components/index.js  -> which components are installed
- *   - each component's .vue file       -> its `name`, `props` and `emits`
+ *   - each component's .vue file       -> its `name`, `props` and `emits`, incl. those of its local mixins
+ *                                         (e.g. ./mixins/card-props.js; the component's own props win)
  *
  * Runtime prop types are mapped to TS types (String -> string, [String, Number] -> string | number, ...).
  * `required: true` props are mandatory, all others optional. Emits become `on*` handler props.
@@ -15,10 +16,8 @@
 
 const fs = require('fs')
 const path = require('path')
-const { parse, babelParse } = require('vue/compiler-sfc')
+const { root, keyName, camelize, readComponentSource, installedComponents, localMixins } = require('./component-meta.cjs')
 
-const root = path.resolve(__dirname, '..')
-const componentsDir = path.join(root, 'src/bcq-ui/components')
 const outFile = path.join(root, 'src/bcq-ui-components.d.ts')
 
 const TYPE_MAP = {
@@ -33,12 +32,6 @@ const TYPE_MAP = {
 }
 
 const warnings = []
-
-const parseJs = code => babelParse(code, { sourceType: 'module', plugins: ['jsx'] }).program
-
-const keyName = prop => (prop.key.type === 'Identifier' ? prop.key.name : prop.key.value)
-
-const camelize = str => str.replace(/-(\w)/g, (_, c) => c.toUpperCase())
 
 const handlerName = event => 'on' + camelize(event).replace(/^./, c => c.toUpperCase())
 
@@ -111,51 +104,42 @@ function readEmits (emitsNode) {
   return []
 }
 
-function readComponent (vueFile) {
-  const where = path.relative(root, vueFile)
-  const { descriptor } = parse(fs.readFileSync(vueFile, 'utf8'), { filename: vueFile })
-  const code = descriptor.script && descriptor.script.content
+// props and emits of an options object, after those of its local mixins (recursively); a prop defined again replaces the earlier one
+function readOptions (object, program, code, file) {
+  const where = path.relative(root, file)
+  const option = key => object.properties.find(p => p.key && keyName(p) === key)
+  const props = new Map()
+  let emits = []
 
-  if (!code) throw new Error(`${where}: no <script> block`)
+  localMixins(object, program, file).forEach(mixin => {
+    const options = readOptions(mixin.object, mixin.program, mixin.code, mixin.file)
+    options.props.forEach(prop => props.set(prop.name, prop))
+    emits = emits.concat(options.emits)
+  })
 
-  const exported = parseJs(code).body.find(n => n.type === 'ExportDefaultDeclaration')
-
-  if (!exported || exported.declaration.type !== 'ObjectExpression') {
-    throw new Error(`${where}: expected "export default { ... }"`)
+  const ownProps = option('props')
+  const ownEmits = option('emits')
+  if (ownProps) {
+    readProps(ownProps.value, code, where).forEach(prop => props.set(prop.name, prop))
   }
+  emits = emits.concat(readEmits(ownEmits && ownEmits.value))
 
-  const option = key => exported.declaration.properties.find(p => p.key && keyName(p) === key)
+  return {
+    props: [...props.values()],
+    emits: emits.filter((event, index) => emits.indexOf(event) === index)
+  }
+}
+
+function readComponent (vueFile) {
+  const { where, code, program, object, option } = readComponentSource(vueFile)
   const name = option('name')
-  const props = option('props')
-  const emits = option('emits')
 
   if (!name) throw new Error(`${where}: component has no "name" option`)
 
   return {
     name: name.value.value,
-    props: props ? readProps(props.value, code, where) : [],
-    emits: readEmits(emits && emits.value)
+    ...readOptions(object, program, code, vueFile)
   }
-}
-
-// installed components = exports of components/index.js (except the BcqUi installer)
-function installedComponents () {
-  const indexFile = path.join(componentsDir, 'index.js')
-  const program = parseJs(fs.readFileSync(indexFile, 'utf8'))
-
-  return program.body
-    .filter(n => n.type === 'ExportNamedDeclaration' && n.source)
-    .map(n => ({ exportName: n.specifiers[0].exported.name, dir: path.join(componentsDir, n.source.value) }))
-    .filter(c => c.exportName !== 'BcqUi')
-    .map(c => {
-      // component folder's index.js imports the .vue file
-      const index = parseJs(fs.readFileSync(path.join(c.dir, 'index.js'), 'utf8'))
-      const vueImport = index.body.find(n => n.type === 'ImportDeclaration' && n.source.value.endsWith('.vue'))
-
-      if (!vueImport) throw new Error(`${path.relative(root, c.dir)}/index.js: no .vue import found`)
-
-      return { ...c, vueFile: path.join(c.dir, vueImport.source.value) }
-    })
 }
 
 function render (components) {
