@@ -1,6 +1,6 @@
 {
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.3.0",
+  "version": "3.3.2",
   "license": "MIT",
   "type": "module",
   "private": false,
@@ -12,6 +12,7 @@
   "module": "./lib/bcq-ui.min.js",
   "style": "./lib/bcq-ui.min.css",
   "types": "./lib/bcq-ui.min.d.ts",
+  "web-types": "./lib/web-types.json",
   "sideEffects": [
     "**/*.css"
   ],
@@ -59,10 +60,11 @@
     "bcq:create": "node bcq-cli/create.cjs",
     "bcq:llms": "node bcq-cli/llms.cjs",
     "bcq:ssr": "node bcq-cli/ssr.cjs",
-    "build:bundle": "node bcq-cli/types.cjs && vite build -c vite.bundle.config.js && vite build -c vite.bundle.config.js --mode min",
+    "build:bundle": "node bcq-cli/types.cjs && vite build -c vite.bundle.config.js && vite build -c vite.bundle.config.js --mode min && node bcq-cli/web-types.cjs",
     "prepublishOnly": "npm run build:bundle",
     "dev:bundle": "npm run build:bundle && vite --mode bundle",
     "bcq:types": "node bcq-cli/types.cjs",
+    "bcq:web-types": "node bcq-cli/web-types.cjs",
     "bcq:docs-check": "node bcq-cli/docs-check.cjs",
     "bcq:docs-fix": "node bcq-cli/docs-check.cjs --fix",
     "bcq:changelog": "node bcq-cli/changelog.cjs",

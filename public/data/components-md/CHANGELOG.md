@@ -1,3 +1,11 @@
+## [3.3.2] - 2026-12-02
+
+* JetBrains IDEs: lib/web-types.json now links every component to its export in the package (source), which JetBrains IDEs need to offer completion for library components
+
+## [3.3.1] - 2026-12-02
+
+* JetBrains IDEs (WebStorm, PhpStorm, IntelliJ): autocomplete and documentation on hover for all components (props, events, slots) and directives, from the new lib/web-types.json; bc-* tags are no longer reported as unknown HTML tags
+
 ## [3.3.0] - 2026-12-02
 
 * New bc-stepper and bc-stepper-step components, for multi-step flows and wizards: v-model:step, a header with step numbers or icons, labels and hints, and completed, current and error states

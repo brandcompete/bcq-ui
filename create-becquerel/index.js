@@ -269,8 +269,9 @@ function listFiles (dir) {
 }
 
 function convertToTypeScript (root, pkg) {
-  // tsconfig.json, src/env.d.ts
+  // tsconfig.json, src/env.d.ts; tsconfig.json replaces the template's jsconfig.json
   copyDir(join(OVERLAYS_DIR, 'typescript'), root)
+  rmSync(join(root, 'jsconfig.json'), { force: true })
   // vue-axios's own types break the other packages' types for `this` (see the comment in this file),
   // so tsconfig.json points 'vue-axios' to corrected types (types only, Vite still uses the real package)
   if (pkg.dependencies['vue-axios']) {

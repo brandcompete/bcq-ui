@@ -50,10 +50,14 @@ The dependencies are installed with the package manager you ran the command with
   npm run dev
   ```
 
+  Its `jsconfig.json` puts all of `src` into one project for the editor: without it, VS Code's Vue extension gives
+  each file a project of just its own imports, so only `main.js` sees bcq-ui's types and `.vue` files get no
+  autocomplete for `<bc-*>` components.
+
   When copying it, the CLI skips `node_modules`, `dist` and lockfiles, renames `_gitignore` to `.gitignore`
   (npm strips `.gitignore` from published packages) and sets the package name.
 - TypeScript (`convertToTypeScript()` in `index.js`) is applied last, to whatever the template and features produced:
-  it copies `overlays/typescript/` (`tsconfig.json`, `src/env.d.ts`), renames the `.js` files in `TS_RENAMED_FILES` to
+  it copies `overlays/typescript/` (`tsconfig.json`, `src/env.d.ts`; `jsconfig.json` is deleted), renames the `.js` files in `TS_RENAMED_FILES` to
   `.ts` (and updates mentions of their paths), turns every `<script>` into `<script lang="ts">` with `defineComponent()`,
   adds `typescript` + `vue-tsc` and runs `vue-tsc --noEmit` before `vite build`. With axios it also copies
   `overlays/typescript-axios/` and maps `vue-axios` to those types in `tsconfig.json` (see the comment in that file).
