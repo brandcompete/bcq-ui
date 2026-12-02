@@ -751,7 +751,7 @@ const routes = [{
 }, {
   path: '/ui/treeview',
   component: PageBcTreeview,
-  render: true,
+  render: false,
   category: 'ui',
   icon: 'file-tree',
   name: 'PageBcTreeview',

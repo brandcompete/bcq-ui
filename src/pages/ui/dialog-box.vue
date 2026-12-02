@@ -13,9 +13,9 @@
             <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
               <bc-checkbox v-for="(checkbox, index) in config.propControls.checkboxes" :key="index" v-model:checked="config[checkbox['model:checked']]" :label="checkbox.label" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1']">
-              <component-work-in-progress name="bc-dialog-box" />
-            </bc-grid-col>
+<!--            <bc-grid-col :span="12" :class="['p-1']">-->
+<!--              <component-work-in-progress name="bc-dialog-box" />-->
+<!--            </bc-grid-col>-->
             <bc-grid-col :span="12" :class="['p-1']">
               <bc-btn @click="showDialogBox" roundness="sm" icon-left="window-restore" :color="config['title-color'][0]" block :class="['mb-1']">Show Dialog Box</bc-btn>
             </bc-grid-col>
