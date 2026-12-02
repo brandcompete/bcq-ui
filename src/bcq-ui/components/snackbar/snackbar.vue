@@ -12,7 +12,6 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
-import mitt from 'mitt'
 
 export default {
   name: 'BcSnackbar',

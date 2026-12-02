@@ -3,6 +3,8 @@ const en = {
   planned: 'What\'s Coming',
   existing: 'New Features, Improvements and Bugfixes',
   pageLinks: 'On This Page',
+  related: 'Related Pages',
+  pagination: 'Previous and Next Page',
   documentation: 'Documentation',
   topOfThePage: 'Top',
   scales: 'font-size',

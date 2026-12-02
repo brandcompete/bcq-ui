@@ -152,6 +152,20 @@
       opacity: .5;
     }
 
+    .ssr-page .ssr-pager
+    {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 32px 0;
+    }
+
+    .ssr-page .ssr-pager a[rel="next"]
+    {
+      margin-left: auto;
+      text-align: right;
+    }
+
     .ssr-page .ssr-header,
     .ssr-page .ssr-breadcrumb,
     .ssr-page .ssr-nav,
@@ -177,7 +191,7 @@
           <nav class="ssr-nav">
             <h2>{{appName}}</h2>
             <p>{{appDescripion}}</p>
-            <ul>{{links}}</ul>
+            {{links}}
           </nav>
           <footer class="ssr-footer">
             <p>&copy;{{years}} {{copyright}}</p>

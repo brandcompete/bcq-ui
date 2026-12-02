@@ -4,6 +4,7 @@ const { pathToFileURL } = require('url')
 const { execFileSync } = require('child_process')
 const chalk = require('chalk')
 const { marked } = require('marked')
+const { html: beautifyHtml } = require('js-beautify')
 
 const packageJson = require('../package.json')
 const HOSTNAME = packageJson.hostname
@@ -17,6 +18,8 @@ const SITE_URL = `${HOSTNAME.replace(/\/+$/, '')}/`
 const WEBSITE_ID = `${SITE_URL}#website`
 const ORGANIZATION_ID = `${SITE_URL}#organization`
 const SOFTWARE_ID = `${SITE_URL}#software`
+// most related pages listed on a docs page
+const RELATED_PAGES_LIMIT = 8
 // schema.org headlines longer than this are not shown by Google
 const HEADLINE_LENGTH = 110
 const REPOSITORY_URL = packageJson.repository && packageJson.repository.url ? packageJson.repository.url.replace(/^git\+/, '').replace(/\.git$/, '') : null
@@ -58,8 +61,17 @@ const DOCUMENTATION_COLUMNS = {
 }
 const SNAPSHOTS_DIR = path.join(__dirname, '../snapshots')
 const DIST_DIR = path.join(__dirname, '../dist')
-// collapse the whitespace of the snapshots (whitespace inside <pre> is always kept)
+// collapse the whitespace of the snapshots (whitespace inside <pre> is always kept); when false, they are indented instead
 const MINIFY_HTML = false
+// js-beautify options for the readable snapshots: 2-space indent, no line wrapping, <pre> (code samples) left as is
+const BEAUTIFY_OPTIONS = {
+  indent_size: 2,
+  indent_inner_html: true,
+  wrap_line_length: 0,
+  preserve_newlines: false,
+  extra_liners: [],
+  end_with_newline: true
+}
 
 // escapes a value inserted into HTML text or a double-quoted attribute
 function escapeHtml (string) {
@@ -443,7 +455,9 @@ class SSR {
         this.renderChildPages(item),
         extras,
         this.renderDocumentation(data.documentation),
-        codeFiles
+        codeFiles,
+        this.renderRelatedPages(item),
+        this.renderPager(item)
       ].join('\n')
     })
   }
@@ -478,11 +492,81 @@ class SSR {
       .trim()
   }
 
+  // the site navigation of every snapshot: the pages grouped by category (a heading linking to the category page),
+  // then the pages outside the categories (e.g. the sitemap)
   makeLinks () {
-    return this.sitemap.map(item => {
+    const link = item => {
       const label = escapeHtml(this.kebabToTitleCase(item.split('/').pop()))
       return `<li><a href="${item}/" title="${label}">${label}</a></li>`
+    }
+    const topLevel = this.sitemap.filter(item => item.split('/').length === 2)
+    const categories = topLevel.filter(item => this.sitemap.some(child => child.startsWith(`${item}/`)))
+    const groups = categories.map(category => {
+      const label = escapeHtml(this.lang[category.slice(1)] || this.kebabToTitleCase(category.slice(1)))
+      const children = this.sitemap.filter(child => child.startsWith(`${category}/`)).map(link).join('\n')
+      return `<section><h3><a href="${category}/" title="${label}">${label}</a></h3><ul>${children}</ul></section>`
+    })
+    const others = topLevel.filter(item => !categories.includes(item))
+    if (others.length) {
+      groups.push(`<ul>${others.map(link).join('\n')}</ul>`)
+    }
+    return groups.join('\n')
+  }
+
+  // { item: [linked docs pages] } from the v-link hrefs of every page's markdown (the pages it mentions, e.g. "built on top of card")
+  linkedPages () {
+    if (!this.linkedPagesMap) {
+      const docsPages = this.sitemap.filter(item => item.split('/').length === 3)
+      this.linkedPagesMap = {}
+      Object.keys(this.pages).forEach(item => {
+        const page = this.pages[item]
+        const hrefs = page.md ? (page.md.match(/href=["'](\/[^"'#?]*)["']/g) || []) : []
+        const linked = hrefs
+          .map(href => href.replace(/^href=["']/, '').replace(/["']$/, '').replace(/\/+$/, ''))
+          .filter(href => href !== item && docsPages.includes(href))
+        this.linkedPagesMap[item] = linked.filter((href, index) => linked.indexOf(href) === index)
+      })
+    }
+    return this.linkedPagesMap
+  }
+
+  // a docs page's related pages: the ones its text links to, then the ones linking to it
+  relatedPages (item) {
+    const linked = this.linkedPages()
+    const backlinks = Object.keys(linked).filter(other => other !== item && other.split('/').length === 3 && linked[other].includes(item))
+    const related = (linked[item] || []).concat(backlinks)
+    return related
+      .filter((other, index) => related.indexOf(other) === index && this.pages[other] && !this.pages[other].error)
+      .slice(0, RELATED_PAGES_LIMIT)
+  }
+
+  renderRelatedPages (item) {
+    const related = item.split('/').length === 3 ? this.relatedPages(item) : []
+    if (!related.length) {
+      return ''
+    }
+    const list = related.map(other => {
+      const page = this.pages[other]
+      return `<li><a href="${other}/" title="${escapeHtml(page.title)}">${escapeHtml(page.title)}</a>${page.description ? ` - ${escapeHtml(page.description)}` : ''}</li>`
     }).join('\n')
+    return `<section><h2>${escapeHtml(this.label('related'))}</h2><ul>${list}</ul></section>`
+  }
+
+  // links to the previous/next page of the same category (sitemap order)
+  renderPager (item) {
+    if (item.split('/').length !== 3) {
+      return ''
+    }
+    const category = `/${item.split('/')[1]}`
+    const siblings = this.sitemap.filter(other => other.startsWith(`${category}/`) && this.pages[other] && !this.pages[other].error)
+    const index = siblings.indexOf(item)
+    const link = (other, rel, text) => other ? `<a href="${other}/" rel="${rel}" title="${escapeHtml(this.pages[other].title)}">${text}</a>` : ''
+    const previous = link(siblings[index - 1], 'prev', `&lsaquo; ${escapeHtml((this.pages[siblings[index - 1]] || {}).title || '')}`)
+    const next = link(siblings[index + 1], 'next', `${escapeHtml((this.pages[siblings[index + 1]] || {}).title || '')} &rsaquo;`)
+    if (!previous && !next) {
+      return ''
+    }
+    return `<nav class="ssr-pager" aria-label="${escapeHtml(this.label('pagination'))}">${previous}${next}</nav>`
   }
 
   makeDocumentTitle (pageTitle) {
@@ -539,9 +623,7 @@ class SSR {
         thumbnail: item.split('/').pop(),
         datestring: new Date().toISOString()
       })
-      if (this.minify) {
-        html = this.minifyHTML(html)
-      }
+      html = this.minify ? this.minifyHTML(html) : beautifyHtml(html, BEAUTIFY_OPTIONS)
       return fs.promises.mkdir(dir, { recursive: true })
         .then(() => fs.promises.writeFile(`${dir}/index.html`, html))
     })

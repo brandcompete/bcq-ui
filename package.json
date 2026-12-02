@@ -79,6 +79,7 @@
     "chalk": "^4.1.2",
     "clipboard-copy": "^4.0.1",
     "highlight.js": "^11.11.1",
+    "js-beautify": "^2.0.3",
     "marked": "^17.0.1",
     "pinia": "^3.0.4",
     "terser": "^5.51.2",
@@ -89,5 +90,11 @@
     "vue-axios": "^3.5.2",
     "vue-router": "^4.6.4",
     "vue-virtual-scroller": "^2.0.0-beta.8"
+  },
+  "overrides": {
+    "js-beautify": {
+      "glob": "^15.0.0",
+      "minimatch": "^11.0.10"
+    }
   }
 }
