@@ -1,6 +1,9 @@
 const fs = require('fs')
 const path = require('path')
+const { pathToFileURL } = require('url')
+const { execFileSync } = require('child_process')
 const chalk = require('chalk')
+const { marked } = require('marked')
 
 const packageJson = require('../package.json')
 const HOSTNAME = packageJson.hostname
@@ -9,14 +12,54 @@ const THEME_COLOR = packageJson.themeColor
 const VENDOR = packageJson.vendor
 const VENDOR_URL = packageJson.vendorUrl
 const DESCRIPTION = packageJson.description
+const ROOT_DIR = path.join(__dirname, '..')
+const SITE_URL = `${HOSTNAME.replace(/\/+$/, '')}/`
+const WEBSITE_ID = `${SITE_URL}#website`
+const ORGANIZATION_ID = `${SITE_URL}#organization`
+const SOFTWARE_ID = `${SITE_URL}#software`
+// schema.org headlines longer than this are not shown by Google
+const HEADLINE_LENGTH = 110
+const REPOSITORY_URL = packageJson.repository && packageJson.repository.url ? packageJson.repository.url.replace(/^git\+/, '').replace(/\.git$/, '') : null
+// the library itself, in the JSON-LD of every page (the docs pages are "about" it)
+const SOFTWARE_NODE = {
+  '@type': 'SoftwareSourceCode',
+  '@id': SOFTWARE_ID,
+  name: APP_NAME,
+  description: DESCRIPTION,
+  url: SITE_URL,
+  codeRepository: REPOSITORY_URL,
+  programmingLanguage: 'JavaScript',
+  runtimePlatform: 'Vue 3',
+  license: `https://opensource.org/licenses/${packageJson.license}`,
+  version: packageJson.version,
+  sameAs: [`https://www.npmjs.com/package/${packageJson.name}`].concat(REPOSITORY_URL ? [REPOSITORY_URL] : []),
+  author: { '@id': ORGANIZATION_ID },
+  publisher: { '@id': ORGANIZATION_ID }
+}
 const INDEX_FILE_TEMPLATE = path.join(__dirname, '../bcq-cli/ssr/index.html')
 const START_YEAR = 2026
 const DESCRIPTION_META_LENGTH = 158
 const SPECIAL_WORDS = ['javascript', 'html', 'css', 'ui', 'svg', 'xml', 'js']
+const PUBLIC_DIR = path.join(__dirname, '../public')
 const JSON_FILES_DIR = path.join(__dirname, '../public/data/pages')
 const MD_FILES_DIR = path.join(__dirname, '../public/data/pages-md')
+const COMPONENTS_MD_DIR = path.join(__dirname, '../public/data/components-md')
+const LANG_FILE = path.join(__dirname, '../src/helpers/en.js')
+// pages showing another page's markdown, as in src/components/section-md
+const MD_ALIASES = {
+  '/getting-started/quick-start': '/getting-started'
+}
+// documentation table columns, as in src/components/documentation/documentation-grid.vue (the name column comes first)
+const DOCUMENTATION_COLUMNS = {
+  props: ['name', 'type', 'required', 'defaultValue', 'description'],
+  slots: ['name', 'description'],
+  events: ['event', 'returns', 'description'],
+  methods: ['method', 'returns', 'description']
+}
 const SNAPSHOTS_DIR = path.join(__dirname, '../snapshots')
 const DIST_DIR = path.join(__dirname, '../dist')
+// collapse the whitespace of the snapshots (whitespace inside <pre> is always kept)
+const MINIFY_HTML = false
 
 // escapes a value inserted into HTML text or a double-quoted attribute
 function escapeHtml (string) {
@@ -27,21 +70,80 @@ function escapeHtml (string) {
     .replace(/"/g, '&quot;')
 }
 
-// a JSON string literal (quotes included) that is safe inside <script type="application/ld+json">
-function toJsonString (string) {
-  return JSON.stringify(String(string)).replace(/</g, '\\u003c')
+// JSON that is safe inside <script type="application/ld+json">
+function toJsonLd (value) {
+  return JSON.stringify(value, null, 2).replace(/</g, '\\u003c')
 }
 
-// replaces every {{key}} with its value; values are inserted literally (no special $ patterns of String.replace)
+// { 'public/...': { modified, created } } (ISO dates of the newest and oldest commit) for the docs data, from one git log;
+// files without commits (new, or a shallow clone) are missing, and their pages fall back to the build date
+function readGitDates () {
+  try {
+    const log = execFileSync('git', ['log', '--format=@%cI', '--name-only', '--', 'public/data', 'public/code'], {
+      cwd: ROOT_DIR,
+      encoding: 'utf8',
+      maxBuffer: 64 * 1024 * 1024
+    })
+    const dates = {}
+    let date = null
+    log.split('\n').forEach(line => {
+      if (line.startsWith('@')) {
+        date = line.slice(1)
+      } else if (line && date) {
+        // newest first: the first date seen is the last modification, the last one the creation
+        dates[line] = dates[line] ? { modified: dates[line].modified, created: date } : { modified: date, created: date }
+      }
+    })
+    return dates
+  } catch (err) {
+    console.warn(chalk.yellow(`! git dates unavailable, using the build date: ${err.message}`))
+    return {}
+  }
+}
+
+// the newest/oldest of ISO dates with different time zone offsets
+function latestDate (dates) {
+  return dates.reduce((latest, date) => !latest || Date.parse(date) > Date.parse(latest) ? date : latest, null)
+}
+
+function earliestDate (dates) {
+  return dates.reduce((earliest, date) => !earliest || Date.parse(date) < Date.parse(earliest) ? date : earliest, null)
+}
+
+// replaces every {{key}} with its value in one pass: inserted values (e.g. code samples with {{ }}) are never re-scanned,
+// unknown keys stay for a later fill
 function fillTemplate (template, values) {
-  return Object.keys(values).reduce((html, key) => {
-    return html.replace(new RegExp(`{{${key}}}`, 'g'), () => values[key])
-  }, template)
+  return template.replace(/{{(\w+)}}/g, (match, key) => {
+    return Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match
+  })
+}
+
+// the docs-site UI strings (an ES module); without them, the labels fall back to their keys
+function loadLang () {
+  return import(pathToFileURL(LANG_FILE).href).then(module => module.default, () => ({}))
+}
+
+// v-link hrefs get a trailing slash (the canonical URLs, as src/components/section-md does), v-link itself is dropped
+function fixLinks (html) {
+  return String(html).replace(/<a\s[^>]*>/g, tag => {
+    if (!/\sv-link(?=[\s>/])/.test(tag)) {
+      return tag
+    }
+    return tag
+      .replace(/\sv-link(?=[\s>/])/, '')
+      .replace(/href=(["'])(\/[^"'#?]*?[^/"'#?])\1/, 'href=$1$2/$1')
+  })
+}
+
+function renderMarkdown (md) {
+  return fixLinks(marked.parse(md))
 }
 
 // the entry <script type="module"> plus its stylesheet/modulepreload <link>s, exactly as Vite wrote them into dist/index.html.
 // The URLs must stay unchanged (no ?query): the lazy chunks import the entry by that exact URL.
 // Works on a fresh build and on a rerun (then dist/index.html is the previous index snapshot, which has the same tags).
+// Resolves with { assets, fontFaces }: fontFaces are the <style> blocks with @font-face from the end of index.html's <body>
+// (the font-display override of @mdi/font, with Vite's hashed font URLs), which must stay after the stylesheet.
 function readViteAssets () {
   return fs.promises.readFile(path.join(DIST_DIR, 'index.html'), 'utf8').then(html => {
     const scripts = html.match(/<script type="module"[^>]*src="\/assets\/[^"]+"[^>]*><\/script>/g) || []
@@ -49,25 +151,301 @@ function readViteAssets () {
     if (scripts.length !== 1) {
       throw new Error(`expected 1 entry <script> in dist/index.html, found ${scripts.length}`)
     }
-    return links.concat(scripts).join('\n')
+    const fontFaces = html.match(/<style>(?:(?!<\/style>)[\s\S])*@font-face[\s\S]*?<\/style>/g) || []
+    return {
+      assets: links.concat(scripts).join('\n'),
+      fontFaces: fontFaces.join('\n')
+    }
   })
 }
 
 class SSR {
-  constructor (indexFileTemplate, appName, minify = true) {
+  constructor (indexFileTemplate, appName, lang, gitDates, minify = true) {
     this.minify = minify
+    this.lang = lang
+    this.gitDates = gitDates
+    this.buildDate = new Date().toISOString()
     this.sitemap = require('../sitemap.json')
     this.snapshotsDir = SNAPSHOTS_DIR
     this.indexFileTemplate = indexFileTemplate
     this.appName = appName
     this.links = this.makeLinks()
+    this.pages = {}
   }
 
+  // collapses whitespace to single spaces (keeping the spaces between inline elements), except inside <pre> (code samples)
   minifyHTML (html) {
     return html
-      .replace(/>\s+</g, '><')
-      .replace(/\s{2,}/g, ' ')
+      .split(/(<pre[\s>][\s\S]*?<\/pre>)/)
+      .map((part, index) => index % 2 ? part : part.replace(/\s+/g, ' '))
+      .join('')
       .trim()
+  }
+
+  label (key) {
+    return this.lang[key] || key
+  }
+
+  // { item: { title, description, md, data } } for every page, read once: the category pages list their pages' titles and descriptions
+  loadPages (items) {
+    return Promise.all(items.map(item => {
+      const isCategoryPage = item.split('/').length === 2
+      const mdItem = MD_ALIASES[item] || item
+      const mdFile = this.makeFileUrl(mdItem, 'md', mdItem.split('/').length === 2)
+      const jsonFile = this.makeFileUrl(item, 'json', isCategoryPage)
+      return Promise.all([
+        fs.promises.readFile(mdFile, 'utf8'),
+        fs.promises.readFile(jsonFile, 'utf8')
+      ]).then(([md, json]) => {
+        const data = JSON.parse(json)
+        const config = data.config || {}
+        const codeFiles = Array.isArray(config.codeFiles) ? config.codeFiles.filter(file => file && file.uri) : []
+        this.pages[item] = {
+          title: data.meta.pageTitle,
+          description: this.makePageDescriptionMeta(md),
+          md,
+          data,
+          // the files the page is rendered from (repo-relative, as git prints them), for its dates
+          jsonFile: path.relative(ROOT_DIR, jsonFile),
+          files: [jsonFile, mdFile]
+            .concat(codeFiles.map(file => path.join(PUBLIC_DIR, file.uri)))
+            .concat(config.changelogSlug ? [path.join(COMPONENTS_MD_DIR, config.changelogSlug)] : [])
+            .map(file => path.relative(ROOT_DIR, file))
+        }
+      }, err => {
+        // reported by createSnapshot() for this page
+        this.pages[item] = { error: err }
+      })
+    }))
+  }
+
+  // the last commit of any file shown on the page (incl. the listed pages of the home/category pages) and the first commit of its JSON;
+  // the build date for files without commits
+  pageDates (item) {
+    const page = this.pages[item]
+    const files = this.childPages(item)
+      .filter(child => this.pages[child] && !this.pages[child].error)
+      .reduce((all, child) => all.concat(this.pages[child].files), page.files.slice())
+    const modified = files.map(file => this.gitDates[file] ? this.gitDates[file].modified : this.buildDate)
+    const created = this.gitDates[page.jsonFile] ? this.gitDates[page.jsonFile].created : this.buildDate
+    return {
+      modified: latestDate(modified),
+      created: earliestDate([created])
+    }
+  }
+
+  // [{ name, url, path }] from the home page to the page; empty on the home page
+  breadcrumbItems (item) {
+    if (item === '/index') {
+      return []
+    }
+    const items = [{ name: this.label('home'), url: SITE_URL, path: '/' }]
+    const category = `/${item.split('/')[1]}`
+    if (category !== item) {
+      const categoryPage = this.pages[category]
+      const name = this.lang[category.slice(1)] || (categoryPage && categoryPage.title) || this.kebabToTitleCase(category.slice(1))
+      items.push({ name, url: this.makeCanonical(category), path: `${category}/` })
+    }
+    items.push({ name: this.pages[item].title, url: this.makeCanonical(item), path: `${item}/` })
+    return items
+  }
+
+  renderBreadcrumb (items) {
+    if (!items.length) {
+      return ''
+    }
+    const list = items.map((entry, index) => {
+      return index === items.length - 1
+        ? `<li aria-current="page">${escapeHtml(entry.name)}</li>`
+        : `<li><a href="${escapeHtml(entry.path)}">${escapeHtml(entry.name)}</a></li>`
+    }).join('\n')
+    return `<nav class="ssr-breadcrumb" aria-label="Breadcrumb"><ol>${list}</ol></nav>`
+  }
+
+  // schema.org type of the page: the home page, the category pages (lists of pages), the sitemap, the docs pages (articles)
+  pageType (item) {
+    if (item === '/index' || item === '/sitemap') {
+      return 'WebPage'
+    }
+    return item.split('/').length === 2 ? 'CollectionPage' : 'TechArticle'
+  }
+
+  makeHeadline (title) {
+    return title.length <= HEADLINE_LENGTH ? title : `${title.substring(0, HEADLINE_LENGTH - 3).replace(/\s+\S*$/, '')}...`
+  }
+
+  // one @graph: the website, its publisher, the library itself (what the docs pages are about), the page and its breadcrumb
+  makeJsonLd (item, { canonical, description, keywords, dates, breadcrumb }) {
+    const page = this.pages[item]
+    const type = this.pageType(item)
+    const image = {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}images/thumbnails/${item.split('/').pop()}.png`,
+      width: 1200,
+      height: 630
+    }
+    const webPage = {
+      '@type': type,
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: page.title,
+      headline: this.makeHeadline(page.title),
+      description,
+      keywords,
+      inLanguage: 'en-US',
+      image,
+      datePublished: dates.created,
+      dateModified: dates.modified,
+      isPartOf: { '@id': WEBSITE_ID },
+      publisher: { '@id': ORGANIZATION_ID }
+    }
+    if (type === 'TechArticle') {
+      webPage.author = { '@id': ORGANIZATION_ID }
+      webPage.mainEntityOfPage = canonical
+      webPage.about = { '@id': SOFTWARE_ID }
+    }
+    const graph = [{
+      '@type': 'WebSite',
+      '@id': WEBSITE_ID,
+      url: SITE_URL,
+      name: APP_NAME,
+      description: DESCRIPTION,
+      inLanguage: 'en-US',
+      publisher: { '@id': ORGANIZATION_ID }
+    }, {
+      '@type': 'Organization',
+      '@id': ORGANIZATION_ID,
+      name: VENDOR,
+      url: VENDOR_URL
+    }, SOFTWARE_NODE, webPage]
+    if (breadcrumb.length) {
+      webPage.breadcrumb = { '@id': `${canonical}#breadcrumb` }
+      graph.push({
+        '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
+        itemListElement: breadcrumb.map((entry, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: entry.name,
+          item: entry.url
+        }))
+      })
+    }
+    if (item === '/index') {
+      webPage.mainEntity = { '@id': SOFTWARE_ID }
+    }
+    return toJsonLd({
+      '@context': 'https://schema.org',
+      '@graph': graph
+    })
+  }
+
+  // the pages listed on a page: the categories on the home page, a category's pages on a category page
+  childPages (item) {
+    if (item === '/index') {
+      return this.sitemap.filter(child => child.split('/').length === 2 && child !== '/sitemap')
+    }
+    if (item.split('/').length === 2) {
+      return this.sitemap.filter(child => child.startsWith(`${item}/`))
+    }
+    return []
+  }
+
+  renderChildPages (item) {
+    const children = this.childPages(item).filter(child => this.pages[child] && !this.pages[child].error)
+    if (!children.length) {
+      return ''
+    }
+    const heading = item === '/index' ? this.label('documentation') : this.label(item.slice(1))
+    const list = children.map(child => {
+      const page = this.pages[child]
+      return `<li><a href="${child}/" title="${escapeHtml(page.title)}">${escapeHtml(page.title)}</a>${page.description ? ` - ${escapeHtml(page.description)}` : ''}</li>`
+    }).join('\n')
+    return `<section><h2>${escapeHtml(heading)}</h2><ul>${list}</ul></section>`
+  }
+
+  // the props/slots/events/methods tables of every component documented on the page; the descriptions are trusted HTML from the repo
+  renderDocumentation (documentation) {
+    if (!documentation) {
+      return ''
+    }
+    return Object.keys(documentation).map(component => {
+      const tabs = documentation[component] || {}
+      const tables = Object.keys(DOCUMENTATION_COLUMNS).map(tab => {
+        const rows = tabs[tab] ? Object.keys(tabs[tab]) : []
+        if (!rows.length) {
+          return ''
+        }
+        const columns = DOCUMENTATION_COLUMNS[tab]
+        const head = columns.map(column => `<th>${escapeHtml(this.label(column))}</th>`).join('')
+        const body = rows.map(name => {
+          const values = [].concat(tabs[tab][name])
+          const cells = values.map((value, index) => {
+            const html = fixLinks(value)
+            // every column but the description holds code, as on the docs site
+            return `<td>${index < values.length - 1 ? `<code>${html}</code>` : html}</td>`
+          }).join('')
+          const nameCell = name.includes('<') ? fixLinks(name) : `<code>${escapeHtml(name)}</code>`
+          return `<tr><td>${nameCell}</td>${cells}</tr>`
+        }).join('\n')
+        return `<h3>${escapeHtml(this.label(tab))}</h3><div class="ssr-table"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`
+      }).join('')
+      if (!tables) {
+        return ''
+      }
+      return `<section><h2>${escapeHtml(this.label('documentation'))}: <code>&lt;${escapeHtml(component)} /&gt;</code></h2>${tables}</section>`
+    }).join('')
+  }
+
+  // the code samples of the page's "code" tab (config.codeFiles)
+  renderCodeFiles (codeFiles) {
+    const files = Array.isArray(codeFiles) ? codeFiles.filter(file => file && file.uri) : []
+    return Promise.all(files.map(file => {
+      return fs.promises.readFile(path.join(PUBLIC_DIR, file.uri), 'utf8').then(code => {
+        const codeTitles = this.lang.codeFiles || {}
+        const title = codeTitles[file.title] || escapeHtml(this.kebabToTitleCase(file.title || ''))
+        const language = file.language ? ` class="language-${escapeHtml(file.language)}"` : ''
+        return `${title ? `<h2>${title}</h2>` : ''}<pre><code${language}>${escapeHtml(code.replace(/\s+$/, ''))}</code></pre>`
+      })
+    })).then(blocks => blocks.length ? `<section>${blocks.join('\n')}</section>` : '')
+  }
+
+  // page-specific content: the release notes (changelog) and the roadmap timeline
+  renderExtras (config) {
+    if (!config) {
+      return Promise.resolve('')
+    }
+    const timeline = Array.isArray(config.timeline) ? config.timeline : []
+    const timelineHtml = timeline.length ? `<section><h2>${escapeHtml(this.label('planned'))}</h2><ul>${timeline.map(entry => {
+      const label = entry.label || {}
+      const name = `<code>${escapeHtml(label.date || '')}</code>`
+      const link = entry.path ? `<a href="${escapeHtml(entry.path.replace(/\/?$/, '/'))}">${name}</a>` : name
+      return `<li>${link}${label.tagline ? ` (${escapeHtml(label.tagline)})` : ''}: ${escapeHtml((entry.event || {}).text || '')}</li>`
+    }).join('\n')}</ul></section>` : ''
+    if (!config.changelogSlug) {
+      return Promise.resolve(timelineHtml)
+    }
+    return fs.promises.readFile(path.join(COMPONENTS_MD_DIR, config.changelogSlug), 'utf8').then(md => {
+      // "[3.1.2] - 2026-11-26" -> "3.1.2 - 2026-11-26", as on the docs site
+      const changelog = renderMarkdown(md).replace(/(<h2[^>]*>)\s*\[(\d+\.\d+\.\d+[\w.-]*)\](\s*-\s*\d{4}-\d{2}-\d{2})\s*(<\/h2>)/g, '$1$2$3$4')
+      return `${timelineHtml}<section>${changelog}</section>`
+    })
+  }
+
+  renderPageContent (item, page) {
+    const data = page.data || {}
+    return Promise.all([
+      this.renderCodeFiles(data.config && data.config.codeFiles),
+      this.renderExtras(data.config)
+    ]).then(([codeFiles, extras]) => {
+      return [
+        `<section>${renderMarkdown(page.md)}</section>`,
+        this.renderChildPages(item),
+        extras,
+        this.renderDocumentation(data.documentation),
+        codeFiles
+      ].join('\n')
+    })
   }
 
   kebabToTitleCase (str) {
@@ -136,28 +514,27 @@ class SSR {
   }
 
   createSnapshot (item, dir) {
-    const isCategoryPage = item.split('/').length === 2
-    const dataFile = this.makeFileUrl(item, 'json', isCategoryPage)
-    const mdFile = this.makeFileUrl(item, 'md', isCategoryPage)
-
-    return Promise.all([
-      fs.promises.readFile(mdFile, 'utf8'),
-      fs.promises.readFile(dataFile, 'utf8')
-    ]).then(([md, data]) => {
-      const meta = JSON.parse(data).meta
-      const description = this.makePageDescriptionMeta(md)
+    const page = this.pages[item]
+    if (page.error) {
+      return Promise.reject(page.error)
+    }
+    return this.renderPageContent(item, page).then(pageContent => {
+      const meta = page.data.meta
+      const description = page.description
       const keywords = meta.keywords.join(', ')
       const canonical = this.makeCanonical(item)
+      const dates = this.pageDates(item)
+      const breadcrumb = this.breadcrumbItems(item)
+      page.dateModified = dates.modified
       let html = fillTemplate(this.indexFileTemplate, {
         links: this.links,
         pageTitle: escapeHtml(meta.pageTitle),
-        pageTitleJson: toJsonString(meta.pageTitle),
         keywords: escapeHtml(keywords),
-        keywordsJson: toJsonString(keywords),
         documentTitle: escapeHtml(this.makeDocumentTitle(meta.pageTitle)),
-        pageDescription: md,
+        breadcrumb: this.renderBreadcrumb(breadcrumb),
+        pageContent,
         pageDescriptionMeta: escapeHtml(description),
-        pageDescriptionJson: toJsonString(description),
+        jsonLd: this.makeJsonLd(item, { canonical, description, keywords, dates, breadcrumb }),
         canonical,
         thumbnail: item.split('/').pop(),
         datestring: new Date().toISOString()
@@ -170,54 +547,70 @@ class SSR {
     })
   }
 
+  // { canonical: dateModified } of the rendered pages, for the sitemap
+  lastmods () {
+    return Object.keys(this.pages).reduce((lastmods, item) => {
+      if (this.pages[item].dateModified) {
+        lastmods[this.makeCanonical(item)] = this.pages[item].dateModified
+      }
+      return lastmods
+    }, {})
+  }
+
   // resolves with the number of pages that failed
   init () {
     const items = this.sitemap.map(item => [item, `${this.snapshotsDir}${item}`])
     items.push(['/index', this.snapshotsDir]) // the index page
-    return Promise.all(items.map(([item, dir]) => {
-      return this.createSnapshot(item, dir).then(() => 0, err => {
-        console.error(chalk.red(`✗ ${item}: ${err.message}`))
-        return 1
-      })
-    })).then(results => results.reduce((sum, failed) => sum + failed, 0))
+    return this.loadPages(items.map(([item]) => item)).then(() => {
+      return Promise.all(items.map(([item, dir]) => {
+        return this.createSnapshot(item, dir).then(() => 0, err => {
+          console.error(chalk.red(`✗ ${item}: ${err.message}`))
+          return 1
+        })
+      }))
+    }).then(results => results.reduce((sum, failed) => sum + failed, 0))
   }
 }
 
-// vite-plugin-sitemap strips trailing slashes from the routes; the sitemap has to list the canonical URLs (see makeCanonical())
-function addSitemapTrailingSlashes () {
+// vite-plugin-sitemap strips trailing slashes from the routes; the sitemap has to list the canonical URLs (see makeCanonical()).
+// It also sets every lastmod to the build time: they get the pages' dateModified ({ canonical: date }) instead.
+function fixSitemap (lastmods) {
   const sitemapFile = path.join(DIST_DIR, 'sitemap.xml')
   return fs.promises.readFile(sitemapFile, 'utf8').then(xml => {
-    xml = xml.replace(/(<loc>\s*)([^<\s]*[^<\s/])(\s*<\/loc>)/g, '$1$2/$3')
+    xml = xml
+      .replace(/(<loc>\s*)([^<\s]*[^<\s/])(\s*<\/loc>)/g, '$1$2/$3')
+      .replace(/<url>[\s\S]*?<\/url>/g, block => {
+        const loc = (block.match(/<loc>\s*([^<\s]+)\s*<\/loc>/) || [])[1]
+        const lastmod = lastmods[loc]
+        return lastmod ? block.replace(/(<lastmod>\s*)[^<\s]*(\s*<\/lastmod>)/, (match, open, close) => `${open}${lastmod}${close}`) : block
+      })
     return fs.promises.writeFile(sitemapFile, xml)
   })
 }
 
 function startSsrRendering () {
+  let ssr = null
   console.log(chalk.red('Starting SSR rendering...'))
   return Promise.all([
     fs.promises.readFile(INDEX_FILE_TEMPLATE, 'utf8'),
-    readViteAssets()
-  ]).then(([indexFileTemplate, viteAssets]) => {
-    const date = new Date()
-    const currentYear = date.getFullYear()
+    readViteAssets(),
+    loadLang()
+  ]).then(([indexFileTemplate, { assets: viteAssets, fontFaces: viteFontFaces }, lang]) => {
+    const currentYear = new Date().getFullYear()
     indexFileTemplate = fillTemplate(indexFileTemplate, {
-      date: date.toISOString().slice(0, 10),
       hostname: HOSTNAME,
-      vendor: escapeHtml(VENDOR),
-      vendorJson: toJsonString(VENDOR),
-      vendorUrlJson: toJsonString(VENDOR_URL),
       themeColor: THEME_COLOR,
       appName: escapeHtml(APP_NAME),
-      appNameJson: toJsonString(APP_NAME),
       appDescripion: escapeHtml(DESCRIPTION),
       years: START_YEAR !== currentYear ? `${START_YEAR} - ${currentYear}` : currentYear,
       copyright: `<a href="${VENDOR_URL}" target="_blank" rel="noopener" title="${escapeHtml(VENDOR)}">${escapeHtml(VENDOR)}</a>`,
-      viteAssets
+      viteAssets,
+      viteFontFaces
     })
 
     // start from an empty folder, so pages removed from sitemap.json don't keep shipping their old snapshots
     return fs.promises.rm(SNAPSHOTS_DIR, { recursive: true, force: true }).then(() => {
-      const ssr = new SSR(indexFileTemplate, APP_NAME, true)
+      ssr = new SSR(indexFileTemplate, APP_NAME, lang, readGitDates(), MINIFY_HTML)
       return ssr.init()
     })
   }).then(failed => {
@@ -226,7 +619,7 @@ function startSsrRendering () {
     }
     return fs.promises.cp(SNAPSHOTS_DIR, DIST_DIR, { recursive: true })
   }).then(() => {
-    return addSitemapTrailingSlashes()
+    return fixSitemap(ssr.lastmods())
   }).then(() => {
     console.log(chalk.green('✓ SSR rendering complete'))
   })

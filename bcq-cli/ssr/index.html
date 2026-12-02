@@ -29,49 +29,166 @@
     <meta name="twitter:description" content="{{pageDescriptionMeta}}" />
     <meta name="twitter:image" content="{{hostname}}images/thumbnails/{{thumbnail}}.png" />
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": {{pageTitleJson}},
-      "headline": {{pageTitleJson}},
-      "description": {{pageDescriptionJson}},
-      "keywords": {{keywordsJson}},
-      "url": "{{canonical}}",
-      "image": "{{hostname}}images/thumbnails/{{thumbnail}}.png",
-      "inLanguage": "en-US",
-      "dateModified": "{{date}}",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": {{appNameJson}},
-        "url": "{{hostname}}"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": {{vendorJson}},
-        "url": {{vendorUrlJson}}
-      }
-    }
+{{jsonLd}}
     </script>
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     {{viteAssets}}
-    <style>.seo-block {position: fixed; clip: rect(0 0 0 0);}</style>
+    <script>try { if (JSON.parse(localStorage.getItem('__bcqui_dark__')) === false) { document.documentElement.classList.add('ssr-theme-light') } } catch (e) {}</script>
+    <style>
+    .ssr-page
+    {
+      min-height: 100vh;
+      background: var(--bg-theme-dark);
+      color: var(--text-theme-dark);
+      font-family: var(--font-family-generic);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .ssr-theme-light .ssr-page
+    {
+      background: var(--bg-theme-light);
+      color: var(--text-theme-light);
+    }
+
+    .ssr-page .ssr-page-content
+    {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 16px;
+      overflow-wrap: anywhere;
+    }
+
+    .ssr-page h1
+    {
+      font-size: 30px;
+      margin: 16px 0;
+    }
+
+    .ssr-page h2
+    {
+      font-size: 20px;
+      margin: 32px 0 12px;
+    }
+
+    .ssr-page h3
+    {
+      font-size: 16px;
+      margin: 24px 0 8px;
+    }
+
+    .ssr-page p,
+    .ssr-page ul,
+    .ssr-page ol,
+    .ssr-page pre,
+    .ssr-page .ssr-table
+    {
+      margin: 0 0 12px;
+    }
+
+    .ssr-page ul,
+    .ssr-page ol
+    {
+      padding-left: 20px;
+    }
+
+    .ssr-page a
+    {
+      color: inherit;
+      text-decoration: underline;
+    }
+
+    .ssr-page code,
+    .ssr-page pre
+    {
+      font-family: var(--font-family-monospace);
+    }
+
+    .ssr-page pre
+    {
+      padding: 12px;
+      overflow: auto;
+      border-radius: 8px;
+      background: rgba(127, 127, 127, .12);
+      overflow-wrap: normal;
+    }
+
+    .ssr-page .ssr-table
+    {
+      overflow-x: auto;
+    }
+
+    .ssr-page table
+    {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .ssr-page th,
+    .ssr-page td
+    {
+      padding: 4px 8px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(127, 127, 127, .3);
+    }
+
+    .ssr-page .ssr-breadcrumb ol
+    {
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .ssr-page .ssr-breadcrumb li
+    {
+      display: inline;
+    }
+
+    .ssr-page .ssr-breadcrumb li + li::before
+    {
+      content: "\203A";
+      margin: 0 6px;
+      opacity: .5;
+    }
+
+    .ssr-page .ssr-header,
+    .ssr-page .ssr-breadcrumb,
+    .ssr-page .ssr-nav,
+    .ssr-page .ssr-footer
+    {
+      opacity: .75;
+    }
+    </style>
   </head>
   <body>
-    <div id="app"></div>
-    <div class="seo-block">
-      <h1>{{pageTitle}}</h1>
-      <p>{{pageDescription}}</p>
-      <p>
-        <img src="{{hostname}}images/thumbnails/{{thumbnail}}.png" alt="{{pageTitle}}" width="1200" height="630" class="block m-auto" />
-      </p>
-      <h2>{{appName}}</h2>
-      <p>{{appDescripion}}</p>
-      <ul>{{links}}</ul>
-      <p>&copy;{{years}} {{copyright}}</p>
+    <!-- the pre-rendered page: visible until the app mounts, Vue's mount() replaces the content of #app -->
+    <div id="app">
+      <div class="ssr-page">
+        <div class="ssr-page-content">
+          <header class="ssr-header">
+            <a href="/" title="{{appName}}">{{appName}}</a>
+          </header>
+          <main>
+            {{breadcrumb}}
+            <h1>{{pageTitle}}</h1>
+            {{pageContent}}
+          </main>
+          <nav class="ssr-nav">
+            <h2>{{appName}}</h2>
+            <p>{{appDescripion}}</p>
+            <ul>{{links}}</ul>
+          </nav>
+          <footer class="ssr-footer">
+            <p>&copy;{{years}} {{copyright}}</p>
+          </footer>
+        </div>
+      </div>
     </div>
     <noscript>This website makes heavy use of JavaScript, which seems to be disabled in your browser.
         To view it properly, please, enable JavaScript and reload the page.</noscript>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.6.0/css/flag-icons.min.css" />
+    {{viteFontFaces}}
     <!-- ssr snapshot created @ {{datestring}} -->
   </body>
 </html>

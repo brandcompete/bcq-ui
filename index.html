@@ -54,5 +54,16 @@
     <noscript>This website makes heavy use of JavaScript, which seems to be disabled in your browser.
         To view it properly, please, enable JavaScript and reload the page.</noscript>
     <script type="module" src="/src/main.js"></script>
+    <!-- @mdi/font declares its @font-face without font-display; this copy adds it and, coming after the bundled CSS, replaces it -->
+    <style>
+    @font-face
+    {
+      font-family: "Material Design Icons";
+      src: url("/node_modules/@mdi/font/fonts/materialdesignicons-webfont.woff2?v=7.4.47") format("woff2"), url("/node_modules/@mdi/font/fonts/materialdesignicons-webfont.woff?v=7.4.47") format("woff");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    </style>
   </body>
 </html>
