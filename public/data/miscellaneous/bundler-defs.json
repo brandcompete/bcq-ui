@@ -25,6 +25,7 @@
     "ListItemIcon",
     "MeterGroupItem",
     "Radio",
+    "StepperStep",
     "TableLayoutCell",
     "TableLayoutRow",
     "TabsPanel",
@@ -680,6 +681,27 @@
       "dependencies": {
         "components": [
           "Btn",
+          "Container"
+        ],
+        "directives": []
+      }
+    },
+    {
+      "name": "Stepper",
+      "dependencies": {
+        "components": [
+          "Btn",
+          "Container",
+          "Icon",
+          "StepperStep"
+        ],
+        "directives": []
+      }
+    },
+    {
+      "name": "StepperStep",
+      "dependencies": {
+        "components": [
           "Container"
         ],
         "directives": []

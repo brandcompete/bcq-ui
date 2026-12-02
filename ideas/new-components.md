@@ -1,6 +1,6 @@
 # Idea: new components for the next releases
 
-Status: **ideas, nothing started** (notes from 2026-12-02). Suggested order at the end.
+Status: **ideas** (notes from 2026-12-02); `bc-stepper` is built (branch `feat_stepper`). Suggested order at the end.
 
 Picked to fill the gaps users notice first: the library already has most basics (forms, overlays, data display), but
 no date input, no anchored floating panel and no multi-step flow. Most of these can be assembled from existing
@@ -47,6 +47,11 @@ availability views); `bc-date-picker` is a `bc-text-field`-style input opening a
   typing a date into the input (parse with `format`) or picking only; a time picker now or later.
 
 ## 3. `<bc-stepper>` + `<bc-stepper-step>` (forms/ui)
+
+**Built** (see `CLAUDE.md` and its docs page). Differences from the proposal below: the previous/next buttons are built in
+(`actions` prop, default `true`, with `previous-label`/`next-label`/`finish-label`) instead of an `actions` slot;
+`editable` (default `false`) makes the header clickable; steps also take a reactive `valid` prop besides `before-leave`;
+no `variant` prop; instead of `linear`, an editable stepper is linear by default and `non-linear` allows free jumps (Vuetify's model).
 
 Multi-step flows and wizards (Account › Details › Confirm). Pairs with `bc-async-form`.
 

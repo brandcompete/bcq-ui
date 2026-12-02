@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.2.1
+ * Becquerel UI for Vue3 v3.3.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -6958,6 +6958,69 @@ body
 .bc-speed-dial li:not(:first-of-type)
 {
   transition: var(--bc-speed-dial-transition);
+}
+
+.bc-stepper .bc-stepper-header
+{
+  list-style: none;
+}
+.bc-stepper .bc-stepper-header-button
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+.bc-stepper .bc-stepper-header-indicator
+{
+  width: 2em;
+  height: 2em;
+  box-sizing: border-box;
+}
+.bc-stepper .bc-stepper-header-button-upcoming .bc-stepper-header-indicator
+{
+  border: 1px solid var(--border-color-light);
+}
+.bc-app-theme-dark .bc-stepper .bc-stepper-header-button-upcoming .bc-stepper-header-indicator
+{
+  border-color: var(--border-color-dark);
+}
+.bc-stepper .bc-stepper-header-button-upcoming .bc-stepper-header-labels
+{
+  opacity: .6;
+}
+.bc-stepper .bc-stepper-header-connector
+{
+  min-width: 1rem;
+  height: 1px;
+  background: var(--border-color-light);
+}
+.bc-app-theme-dark .bc-stepper .bc-stepper-header-connector
+{
+  background: var(--border-color-dark);
+}
+.bc-stepper .bc-stepper-vertical-body
+{
+  min-height: 1.5rem;
+  margin: .25rem 0;
+}
+.bc-stepper .bc-stepper-vertical-connector
+{
+  width: 1px;
+  margin-left: calc(1em - .5px);
+  background: var(--border-color-light);
+}
+.bc-app-theme-dark .bc-stepper .bc-stepper-vertical-connector
+{
+  background: var(--border-color-dark);
+}
+.bc-stepper .bc-stepper-vertical-connector.bc-stepper-vertical-connector-last
+{
+  background: transparent;
+}
+.bc-stepper .bc-stepper-vertical-body-content
+{
+  padding-left: calc(1em + .5rem - .5px);
 }
 
 .bc-switcher input + .bc-container

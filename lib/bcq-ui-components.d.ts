@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.2.1
+ * Becquerel UI for Vue3 v3.3.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -1326,6 +1326,70 @@ declare module 'vue' {
       value: string
       width?: string
       'onUpdate:value'?: (...args: any[]) => any
+    }>
+    BcStepper: DefineComponent<{
+      /** @default true */
+      actions?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default 'success' */
+      completeColor?: string
+      /** @default 'check' */
+      completeIcon?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default false */
+      editable?: boolean
+      /** @default 'alert' */
+      errorIcon?: string
+      /** @default 'check' */
+      finishIcon?: string
+      /** @default 'Finish' */
+      finishLabel?: string
+      /** @default 'semibold' */
+      fontWeight?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      /** @default false */
+      keepAlive?: boolean
+      /** @default false */
+      labelsUppercase?: boolean
+      /** @default 'chevron-right' */
+      nextIcon?: string
+      /** @default 'Next' */
+      nextLabel?: string
+      /** @default false */
+      nonLinear?: boolean
+      /** @default 'chevron-left' */
+      previousIcon?: string
+      /** @default 'Previous' */
+      previousLabel?: string
+      /** @default 'sm' */
+      size?: string
+      /** @default 0 */
+      step?: number
+      /** @default 'solid' */
+      variant?: string
+      /** @default false */
+      vertical?: boolean
+      onComplete?: (...args: any[]) => any
+      'onUpdate:step'?: (...args: any[]) => any
+    }>
+    BcStepperStep: DefineComponent<{
+      beforeLeave?: (...args: any[]) => any
+      /** @default false */
+      complete?: boolean
+      /** @default false */
+      disabled?: boolean
+      /** @default false */
+      error?: boolean
+      hint?: string
+      icon?: string
+      label: string
+      /** @default true */
+      valid?: boolean
     }>
     BcSvgIcon: DefineComponent<{
       /** @default false */

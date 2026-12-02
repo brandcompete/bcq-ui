@@ -6,7 +6,7 @@
  * Source of truth: each installed component's .vue file (see component-meta.cjs)
  *   - props: name, type, required, default (incl. the props of local mixins, e.g. ./mixins/card-props.js)
  *   - events: `emits` plus every $emit('...') in the script and template
- *   - slots: the <slot> elements of the template
+ *   - slots: the <slot> elements of the template, plus $slots.<name> used in the script or template (slots read in code, e.g. the steps of <bc-stepper>)
  *   - methods: only checks that documented methods exist (public and internal methods can't be told apart)
  * Not checked: descriptions, and the demo pages.
  *
@@ -177,6 +177,12 @@ function readSlots (ast) {
   return slots.filter((name, index) => slots.indexOf(name) === index)
 }
 
+// slot names referenced as $slots.name or $slots['name'] (components that read their slot content instead of rendering a <slot>)
+function slotReferences (code) {
+  const pattern = /\$slots(?:\.([A-Za-z_$][\w$]*)|\[\s*['"]([^'"]+)['"]\s*\])/g
+  return Array.from(code.matchAll(pattern), match => match[1] || match[2])
+}
+
 function readComponent (vueFile) {
   const { descriptor, code, program, object, option } = readComponentSource(vueFile)
   const options = readOptions(object, program, code, vueFile)
@@ -189,7 +195,7 @@ function readComponent (vueFile) {
     props: options.props,
     events: unique(options.events.concat(literalCalls(template, '\\$emit'))),
     busEvents: options.busEvents,
-    slots: readSlots(descriptor.template && descriptor.template.ast),
+    slots: unique(readSlots(descriptor.template && descriptor.template.ast).concat(slotReferences(code), slotReferences(template))),
     methods: options.methods
   }
 }

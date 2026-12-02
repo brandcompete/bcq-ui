@@ -188,7 +188,7 @@ Generates `src/bcq-ui-components.d.ts`, the TypeScript types for every component
 npm run bcq:docs-check
 ```
 
-Checks the documentation for drift: compares the props, events, slots and methods tables in `public/data/pages/**.json` with the components themselves (props incl. those of mixins, with their types, `required` and defaults; `emits` and `$emit()` calls; `<slot>`s) and lists every difference per component: missing or misspelled props, wrong types or defaults, undocumented events and slots, components without docs. Then, in an interactive terminal, it asks whether to fix what it can (default: no). Findings marked "manual" (e.g. documented events or slots that don't exist) are never changed automatically. Descriptions and demo pages are not checked.
+Checks the documentation for drift: compares the props, events, slots and methods tables in `public/data/pages/**.json` with the components themselves (props incl. those of mixins, with their types, `required` and defaults; `emits` and `$emit()` calls; `<slot>`s and `$slots.<name>` references) and lists every difference per component: missing or misspelled props, wrong types or defaults, undocumented events and slots, components without docs. Then, in an interactive terminal, it asks whether to fix what it can (default: no). Findings marked "manual" (e.g. documented events or slots that don't exist) are never changed automatically. Descriptions and demo pages are not checked.
 
 ```sh
 npm run bcq:docs-fix

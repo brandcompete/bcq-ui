@@ -1,3 +1,11 @@
+## [3.3.0] - 2026-12-02
+
+* New bc-stepper and bc-stepper-step components, for multi-step flows and wizards: v-model:step, a header with step numbers or icons, labels and hints, and completed, current and error states
+* bc-stepper: built-in previous and next buttons (actions prop; previous-label, next-label, finish-label, previous-icon, next-icon, finish-icon, variant), the complete event on the last step, and the next(), previous(), goTo() and getSteps() methods
+* bc-stepper: conditions for moving on, with the valid prop or a before-leave function (which may return a Promise) on bc-stepper-step; a step that isn't fulfilled stays current and shows the error state
+* bc-stepper: editable (clickable header steps, linear unless non-linear), vertical, keep-alive (visited steps keep their state), labels-uppercase, complete-color, complete-icon, error-icon
+* bc-stepper-step: label, hint, icon, complete, error, disabled, valid and before-leave props
+
 ## [3.2.1] - 2026-12-02
 
 * bc-async-form: the form-data default is an empty object (it returned undefined)

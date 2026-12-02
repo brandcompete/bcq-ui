@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "pageTitle": "Stepper for Vue3",
+    "keywords": [
+      "stepper",
+      "wizard",
+      "steps",
+      "multi-step form",
+      "progress"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/stepper.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "solid"
+    ],
+    "size": [
+      "sm"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "booleanProps": {
+      "actions": true,
+      "editable": false,
+      "labels-uppercase": false,
+      "non-linear": false,
+      "vertical": false
+    },
+    "stepOptions": {
+      "hints": true,
+      "icons": true,
+      "error": false
+    }
+  },
+  "documentation": {
+    "bc-stepper": {
+      "props": {
+        "<code>v-model:</code>step": ["Number", false, 0, "The current step, zero-based"],
+        "actions": ["Boolean", false, true, "Shows the built-in previous and next buttons below the content (the next button reads <code>finish-label</code> on the last step). Without them, move with the <code>next()</code>, <code>previous()</code> and <code>goTo()</code> methods or with <code>v-model:step</code>"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, used for the current step, the connectors between the passed steps and the buttons"],
+        "complete-color": ["String", false, "'success'", "One of the <a href='/content/colors' v-link>UI colors</a>, used for the indicator of completed steps"],
+        "complete-icon": ["String", false, "'check'", "<a href='/ui/icon' v-link>Icon</a> shown on completed steps. Change it together with <code>icon-provider</code>"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled: no step can be selected and the buttons are disabled"],
+        "editable": ["Boolean", false, false, "Makes the step headers clickable. Without it the headers only show the progress, and the user moves with the buttons"],
+        "error-icon": ["String", false, "'alert'", "<a href='/ui/icon' v-link>Icon</a> shown on steps in the error state. Change it together with <code>icon-provider</code>"],
+        "finish-icon": ["String", false, "'check'", "<a href='/ui/icon' v-link>Icon</a> on the right of the next button on the last step, replacing <code>next-icon</code>. Set it to an empty string to hide the icon. Change it together with <code>icon-provider</code>"],
+        "finish-label": ["String", false, "'Finish'", "Label of the next button on the last step"],
+        "font-weight": ["String", false, "'semibold'", "Font weight of the step labels, one of the font weight <a href='/content/typography' v-link>typography</a> CSS classes"],
+        "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icons</a> <code>provider</code>, for the step icons, <code>complete-icon</code>, <code>error-icon</code> and the loading button. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
+        "inert": ["Boolean", false, false, "Applies the HTML <code>inert</code> attribute"],
+        "keep-alive": ["Boolean", false, false, "Keeps the content of visited steps rendered (hidden) after leaving them, so components inside keep their internal state, e.g. a selected file or an expanded panel. Without it, a step's content is created again each time the step is shown; values bound with <code>v-model</code> to your own data are kept either way. Switching <code>vertical</code> recreates the content"],
+        "labels-uppercase": ["Boolean", false, false, "Sets the step labels, hints and button labels to uppercase"],
+        "next-icon": ["String", false, "'chevron-right'", "<a href='/ui/icon' v-link>Icon</a> on the right of the next button. Set it to an empty string to hide the icon. Change it together with <code>icon-provider</code>"],
+        "next-label": ["String", false, "'Next'", "Label of the next button"],
+        "non-linear": ["Boolean", false, false, "Lets the clickable headers (<code>editable</code>) and <code>goTo()</code> jump to any step. By default only the previous steps and the next one can be selected, so no step and none of its <code>valid</code>/<code>before-leave</code> conditions can be skipped; only the current step's conditions are checked when jumping ahead"],
+        "previous-icon": ["String", false, "'chevron-left'", "<a href='/ui/icon' v-link>Icon</a> on the left of the previous button. Set it to an empty string to hide the icon. Change it together with <code>icon-provider</code>"],
+        "previous-label": ["String", false, "'Previous'", "Label of the previous button"],
+        "size": ["String", false, "'sm'", "One of the text size <a href='/content/typography' v-link>typography</a> CSS classes, also used for the buttons"],
+        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, applied to both buttons"],
+        "vertical": ["Boolean", false, false, "Stacks the steps vertically, showing the current step's content and buttons under its header"]
+      },
+      "slots": {
+        "default": ["The <code>&lt;bc-stepper-step&gt;</code> components, directly or through <code>v-for</code>/<code>&lt;template&gt;</code>; other content is ignored"]
+      },
+      "events": {
+        "update:step": ["Number", "Emitted on updating the <code>v-model:step</code>"],
+        "complete": ["-", "Emitted when the next button (or <code>next()</code>) is used on the last step and its conditions are fulfilled"],
+        "default": ["Default", "Default JavaScript events"]
+      },
+      "methods": {
+        "next()": ["Promise", "Moves to the next step, or emits <code>complete</code> on the last one, if the current step's <code>valid</code> and <code>before-leave</code> allow it. Resolves to <code>true</code> if it moved. Call it through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank'>template ref</a>, e.g. <code>this.$refs.stepper.next()</code>"],
+        "previous()": ["Promise", "Moves to the previous step (without checking any conditions). Resolves to <code>true</code> if it moved"],
+        "goTo(index)": ["Promise", "Moves to the step with the zero-based <code>index</code>, only to the previous steps or the next one unless <code>non-linear</code>, never to disabled steps; moving forward checks the current step's conditions first. Resolves to <code>true</code> if it moved"],
+        "getSteps()": ["Array", "Returns the props of all <code>&lt;bc-stepper-step&gt;</code> components, in order, with their defaults applied"]
+      }
+    },
+    "bc-stepper-step": {
+      "props": {
+        "before-leave": ["Function", false, "undefined", "Called with <code>{ from, to }</code> before moving forward from this step (<code>to</code> is <code>null</code> when finishing). Return <code>false</code>, or a Promise resolving to <code>false</code>, to stay on the step; the next button shows a loading state while the Promise is pending. For checks that need code, e.g. validating a form on the server"],
+        "complete": ["Boolean", false, false, "Shows the step as completed (the steps before the current one are always shown as completed)"],
+        "disabled": ["Boolean", false, false, "The step can't be selected"],
+        "error": ["Boolean", false, false, "Shows the step in the error state"],
+        "hint": ["String", false, "undefined", "Smaller text under the label"],
+        "icon": ["String", false, "undefined", "<a href='/ui/icon' v-link>Icon</a> shown instead of the step number"],
+        "label": ["String", true, "undefined", "Step label shown in the header"],
+        "valid": ["Boolean", false, true, "Whether the stepper may move on from this step. Bind it to a condition, e.g. <code>:valid=\"form.email !== ''\"</code>: while it is <code>false</code>, the next button keeps the user on the step and shows it in the error state"]
+      },
+      "slots": {
+        "default": ["The step content, shown while the step is the current one"]
+      },
+      "events": {
+        "default": ["Default", "Default JavaScript events"]
+      },
+      "methods": {}
+    }
+  }
+}
