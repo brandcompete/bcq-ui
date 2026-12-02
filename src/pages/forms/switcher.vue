@@ -5,7 +5,7 @@
         <toolbar :margin="[]" :divider="false">
           <bc-grid>
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
-              <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(getSizes)" />
+              <bc-dropdown :icon="$icons.size" v-model:value="config.labelFontSize" label="label-font-size" :items="mapToDropdownArray(getSizes)" />
             </bc-grid-col>
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
               <bc-dropdown :icon="$icons.bold" v-model:value="config.labelFontWeight" label="label-font-weight" :items="mapToDropdownArray(getWeights)" />
@@ -41,6 +41,7 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <code-files :code-files="config.codeFiles" v-if="config" />
   </bc-grid>
 </template>
 <script>

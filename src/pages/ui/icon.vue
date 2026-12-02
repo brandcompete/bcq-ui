@@ -17,7 +17,6 @@ import computed from '../../mixins/computed.js'
 import props from '../../mixins/props.js'
 import Icons from '@/components/icons/index.vue'
 
-// @todo: use lazy loading, as there are too many icons
 export default {
   name: 'PageBcIcon',
   components: {

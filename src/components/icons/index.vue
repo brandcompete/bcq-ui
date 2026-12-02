@@ -16,16 +16,24 @@
       <bc-grid-col :span="12" v-if="searchable" :class="['mb-1', 'px-1']">
         <bc-text-field clearable v-model:value="search" :placeholder="getLang.searchIcons(icons.length)" :icon-left="$icons.search" />
       </bc-grid-col>
-      <bc-grid-col @click="copyIconName(icon)" :xl="3" :lg="3" :md="4" :sm="4" :xs="6" v-if="filteredIcons.length" v-for="icon in filteredIcons" :span="span" :class="['text-center', 'p-1']">
-        <bc-card @click="copyIconName(icon)" :class="['cursor-pointer']" :title="getLang.copyToClipboard(icon)">
-          <bc-card-title font-weight="normal" :class="['code', 'opacity-60']">{{ provider }}</bc-card-title>
-          <bc-divider />
-          <bc-card-text>
-            <bc-icon :name="icon" :provider="provider" :size="size" />
-          </bc-card-text>
-          <bc-divider />
-          <bc-card-title font-weight="normal" :class="['code', 'opacity-60']">{{ icon }}</bc-card-title>
-        </bc-card>
+      <bc-grid-col v-if="rows.length" :span="12">
+        <!-- only the visible rows are rendered; every row holds as many icons as the grid shows per line at the current breakpoint -->
+        <recycle-scroller page-mode key-field="id" v-slot="{item}" :items="rows" :item-size="rowHeight" :class="[`${baseCss}-scroller`]">
+          <bc-grid :class="[`${baseCss}-row`]">
+            <bc-grid-col v-for="icon in item.icons" :key="icon" :xl="3" :lg="3" :md="4" :sm="4" :xs="6" :span="span" :class="['text-center', 'p-1']">
+              <bc-card @click="copyIconName(icon)" :class="['cursor-pointer']" :title="getLang.copyToClipboard(icon)">
+                <bc-card-title font-weight="normal" :class="['code', 'opacity-60']">{{ provider }}</bc-card-title>
+                <bc-divider />
+                <bc-card-text>
+                  <bc-icon :name="icon" :provider="provider" :size="size" />
+                </bc-card-text>
+                <bc-divider />
+                <!-- truncated, so that every row has the same height, as the scroller needs -->
+                <bc-card-title font-weight="normal" :class="['code', 'opacity-60', 'truncate']">{{ icon }}</bc-card-title>
+              </bc-card>
+            </bc-grid-col>
+          </bc-grid>
+        </recycle-scroller>
       </bc-grid-col>
       <bc-grid-col v-else :span="12">
         <bc-alert :dismissible="false" :icon="$icons.alert" color="caution" variant="soft">
@@ -40,6 +48,15 @@
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 
+// icons per row for the bc-grid-col spans above (xs: 6, sm/md: 4, lg/xl: 3), by the min-widths of the grid.css breakpoints
+const COLUMNS_PER_BREAKPOINT = [
+  [1200, 4],
+  [992, 4],
+  [768, 3],
+  [576, 3],
+  [0, 2]
+]
+
 export default {
   name: 'Icons',
   mixins: [
@@ -49,24 +66,49 @@ export default {
   data () {
     return {
       baseCss: 'icons',
+      columns: 4,
       icons: [],
+      // estimate until the first rendered row is measured
+      rowHeight: 160,
       search: ''
     }
   },
+  watch: {
+    rows () {
+      this.measureRowHeight()
+    }
+  },
+  computed: {
+    filteredIcons () {
+      const term = this.search ? this.search.toLowerCase() : ''
+      return term ? this.icons.filter(icon => icon.toLowerCase().indexOf(term) > -1) : this.icons
+    },
+    rows () {
+      const rows = []
+      const columns = this.columns
+      this.filteredIcons.forEach((icon, index) => {
+        if (index % columns === 0) {
+          rows.push({
+            id: rows.length,
+            icons: []
+          })
+        }
+        rows[rows.length - 1].icons.push(icon)
+      })
+      return rows
+    }
+  },
   props: {
-    searchable: {
-      type: Boolean,
-      default: true
-    },
-    title: {
-      type: String
-    },
     provider: {
       type: String,
       default: 'mdi'
     },
     providerUrl: {
       type: String
+    },
+    searchable: {
+      type: Boolean,
+      default: true
     },
     size: {
       type: Number,
@@ -75,27 +117,48 @@ export default {
     span: {
       type: Number,
       default: 3
-    }
-  },
-  computed: {
-    filteredIcons () {
-      return this.icons.filter(icon => {
-        const search = this.search
-        const term = search ? search.toLowerCase() : ''
-        return icon.toLowerCase().indexOf(term) > -1
-      })
+    },
+    title: {
+      type: String
     }
   },
   mounted () {
     this.init()
   },
+  beforeUnmount () {
+    window.removeEventListener('resize', this.onResize)
+  },
   methods: {
     init () {
+      this.updateColumns()
+      window.addEventListener('resize', this.onResize)
       this.getIcons()
     },
     getIcons () {
       this.$http({url: `/data/icons/${this.provider}.json`}).then(response => {
         this.icons = response.data
+      })
+    },
+    onResize () {
+      this.updateColumns()
+      // the cards may change height with the width, even if the column count stays the same
+      this.measureRowHeight()
+    },
+    updateColumns () {
+      const width = window.innerWidth
+      this.columns = COLUMNS_PER_BREAKPOINT.find(breakpoint => width >= breakpoint[0])[1]
+    },
+    measureRowHeight (attempts = 10) {
+      this.$nextTick(() => {
+        window.requestAnimationFrame(() => {
+          const row = this.$el && this.$el.querySelector ? this.$el.querySelector(`.${this.baseCss}-row`) : null
+          if (row && row.offsetHeight) {
+            this.rowHeight = row.offsetHeight
+          } else if (attempts > 1 && this.rows.length) {
+            // the scroller renders its first rows a frame or two after the data changes
+            this.measureRowHeight(attempts - 1)
+          }
+        })
       })
     },
     copyIconName (icon) {

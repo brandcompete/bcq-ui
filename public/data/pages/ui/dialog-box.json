@@ -34,6 +34,12 @@
     "title-font-size": [
       "sm"
     ],
+    "codeFiles": [{
+      "uri": "/code/dialog-box.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": []
+    }],
     "propControls": {
       "checkboxes": [{
         "label": "dismiss-button",
@@ -61,9 +67,38 @@
   },
   "documentation": {
     "bc-dialog-box": {
-      "props": {},
-      "slots": {},
-      "events": {},
+      "props": {
+        "<code>v-model:</code>visible": ["Boolean", false, false, "Dialog box visibility. Set to <code>false</code> by the component itself when the user dismisses it"],
+        "backdrop-blur": ["Boolean", false, true, "Blur the page behind the dialog box"],
+        "content-height": ["String", false, "undefined", "Height of the content area, e.g. <code>'300px'</code>. Ignored in <code>full-screen</code> mode, where the content fills the space below the title bar"],
+        "content-overflow": ["String", false, "undefined", "CSS <code>overflow</code> of the content area, e.g. <code>'auto'</code> together with <code>content-height</code>. Always <code>'auto'</code> in <code>full-screen</code> mode"],
+        "content-padding": ["Array", false, "['p-1']", "An array of CSS padding classes for the content area, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "dismiss-button": ["Boolean", false, true, "Show a close icon at the right end of the title bar"],
+        "dismiss-on-route-change": ["Boolean", false, true, "Close the dialog box when the route path changes"],
+        "elevation": ["String", false, "'3xl'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes. Ignored in <code>full-screen</code> mode"],
+        "full-screen": ["Boolean", false, false, "Cover the whole viewport, without a backdrop, shadow or rounded corners"],
+        "icon": ["String", false, "undefined", "Optional <a href='/ui/icon' v-link>icon</a> at the left end of the title bar. Double-clicking it closes the dialog box"],
+        "icon-provider": ["String", false, "undefined", "<a href='/ui/icon' v-link>Icon</a> <code>provider</code> of the title bar icons. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
+        "max-width": ["String", false, "'60%'", "CSS <code>max-width</code> of the dialog box. Ignored in <code>full-screen</code> mode"],
+        "min-width": ["String", false, "'480px'", "CSS <code>min-width</code> of the dialog box. Ignored in <code>full-screen</code> mode"],
+        "modal": ["Boolean", false, true, "Show a backdrop that covers the page and blocks clicks on it. With <code>false</code> the page behind stays usable"],
+        "modal-inert": ["Boolean", false, false, "Make the backdrop transparent (no color, no blur), while it still blocks clicks on the page"],
+        "persistent": ["Boolean", false, true, "Keep the dialog box open when the backdrop is clicked. With <code>false</code> a click on the backdrop closes it"],
+        "roundness": ["String", false, "'xl'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>. Ignored in <code>full-screen</code> mode"],
+        "title": ["String|Number", false, "undefined", "Title bar text, truncated if it doesn't fit"],
+        "title-bar": ["Boolean", false, true, "Show the title bar (<code>icon</code>, <code>title</code> and <code>dismiss-button</code>)"],
+        "title-color": ["String", false, "'primary'", "Title bar background. One of the <a href='/content/colors' v-link>UI colors</a>"],
+        "title-divider": ["Boolean", false, true, "Show a <a href='/ui/divider' v-link>divider</a> below the title bar"],
+        "title-font-size": ["String", false, "undefined", "Title bar font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "title-font-weight": ["String", false, "undefined", "Title bar font weight. One of the <a href='/content/typography' v-link>typography</a> font-weight treatments"],
+        "z-index": ["Number", false, 1000, "Component CSS <code>z-index</code>"]
+      },
+      "slots": {
+        "default": ["The dialog box content"]
+      },
+      "events": {
+        "update:visible": ["Boolean", "Emitted with <code>false</code> when the user closes the dialog box (close icon, double-click on the title bar icon, a click on the backdrop if not <code>persistent</code>) or the route changes"]
+      },
       "methods": {}
     }
   }

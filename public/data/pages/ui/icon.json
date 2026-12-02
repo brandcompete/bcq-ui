@@ -24,14 +24,14 @@
   "documentation": {
     "bc-icon": {
       "props": {
-        "name": ["String", "'home'", false, "Icon name"],
-        "provider": ["String", "'mdi'", false, "Icon provider - one of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
-        "size": ["Number | String", 1.5, false, "CSS <code>font-size</code> in <code>em</code> units (unit is appended automatically)"],
-        "tag": ["String", false, "'div'", "HTML tag or Vue component. If you set <code>'a'</code> or <code>'router-link'</code>, you need to provide <code>'href'</code> or <code>'to'</code> attributes"]
+        "name": ["String", false, "'home'", "Icon name without the provider prefix, e.g. <code>'account'</code> for <code>mdi-account</code>. Browse the Material Design icons below"],
+        "provider": ["String", false, "'mdi'", "Icon font class prefix. The rendered classes are <code>&lt;provider&gt; &lt;provider&gt;-&lt;name&gt;</code>, e.g. <code>'mdi'</code> (Material Design Icons), <code>'fa'</code> (Font Awesome), <code>'bi'</code> (Bootstrap Icons). The font's CSS must be loaded by your app"],
+        "size": ["Number|String", false, 1.5, "CSS <code>font-size</code> in <code>em</code> units, relative to the parent's font size. The unit is appended automatically, so pass a plain number such as <code>2</code> or <code>'2'</code>"],
+        "tag": ["String", false, "'i'", "HTML tag or Vue component to render. With <code>'a'</code> or <code>'router-link'</code> also set the <code>href</code> or <code>to</code> attribute"]
       },
       "slots": {},
       "events": {
-        "default": ["Default" ,"Default JavaScript events"]
+        "default": ["Default" ,"Default JavaScript events, e.g. <code>@click</code>, passed to the root element"]
       },
       "methods": {}
     }

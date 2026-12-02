@@ -60,6 +60,7 @@
         </bc-dialog-box>
       </flat-card>
     </bc-grid-col>
+    <code-files :code-files="config.codeFiles" v-if="config" />
   </bc-grid>
 </template>
 <script>

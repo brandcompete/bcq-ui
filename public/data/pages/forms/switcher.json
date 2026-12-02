@@ -11,6 +11,12 @@
     ]
   },
   "config": {
+    "codeFiles": [{
+      "uri": "/code/switcher.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": ["mb-0"]
+    }],
     "checked": true,
     "block": false,
     "disabledOptionsDropdownSelection": [
@@ -33,9 +39,22 @@
   },
   "documentation": {
     "bc-switcher": {
-      "props": {},
+      "props": {
+        "<code>v-model:</code>checked": ["Boolean", false, false, "Checked (on) state"],
+        "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
+        "label": ["String", false, "undefined", "Component label, shown to the right of the switch"],
+        "label-font-size": ["String", false, "'sm'", "Label font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "label-font-weight": ["String", false, "'normal'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
+        "label-truncate": ["Boolean", false, false, "Truncate a label that doesn't fit on one line with an ellipsis"],
+        "label-uppercase": ["Boolean", false, false, "Set the label to uppercase"],
+        "name": ["String", false, "undefined", "Optional input <code>name</code> attribute"]
+      },
       "slots": {},
-      "events": {},
+      "events": {
+        "update:checked": ["Boolean", "Emitted with the new checked state when the user toggles the switch"]
+      },
       "methods": {}
     }
   }
