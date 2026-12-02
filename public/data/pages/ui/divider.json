@@ -17,8 +17,15 @@
       "uri": "/code/divider.md",
       "title": "component-tags",
       "language": "xml",
-      "margin": ["mb-4"]
+      "margin": []
     }]
   },
-  "documentation": null
+  "documentation": {
+    "bc-divider": {
+      "props": {},
+      "slots": {},
+      "events": {},
+      "methods": {}
+    }
+  }
 }

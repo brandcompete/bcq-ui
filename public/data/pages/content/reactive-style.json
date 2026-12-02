@@ -21,5 +21,12 @@
       "margin": ["mb-4"]
     }]
   },
-  "documentation": null
+  "documentation": {
+    "bc-reactive-style": {
+      "props": {},
+      "slots": {},
+      "events": {},
+      "methods": {}
+    }
+  }
 }

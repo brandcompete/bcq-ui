@@ -77,6 +77,9 @@
   "documentation": {
     "bc-data-table": {
       "props": {
+        "<code>v-model</code>:items-per-page": ["Number", false, 10, "Rows per page (if <code>paginated-rows</code> is enabled)"],
+        "<code>v-model</code>:page": ["Number", false, 0, "Current page, zero-based (if <code>paginated-rows</code> is enabled)"],
+        "<code>v-model</code>:selected": ["Array", false, "[]", "Selected items (if <code>selectable-rows</code> is enabled), in the order of <code>items</code>. The items aren't modified"],
         "<code>v-model</code>:visible-columns": ["Array", false, "[]", "Array of default visible columns if data sets are large"],
         "clickable-rows": ["Boolean", false, "undefined", "Sets the rows cursor to <code>pointer</code>"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, applied to the <a href='/ui/pager' v-link>pager</a> buttons (if <code>paginated-rows</code> is enabled)"],
@@ -92,12 +95,10 @@
         "item-key": ["String", false, "undefined", "Item property that identifies a row (e.g. <code>'id'</code>), so the selection survives reloading <code>items</code>. Without it, rows are identified by the item objects themselves"],
         "items": ["Array", false, "[]", "Row items, (check the code samples above)"],
         "items-font-size": ["String", false, "'sm'", "Items font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
-        "<code>v-model</code>:items-per-page": ["Number", false, 10, "Rows per page (if <code>paginated-rows</code> is enabled)"],
         "items-per-page-label": ["String", false, "'Rows per page'", "Label of the rows per page dropdown (if <code>paginated-rows</code> is enabled)"],
         "items-per-page-options": ["Array", false, "[10, 25, 50, 100]", "Options of the rows per page dropdown (if <code>paginated-rows</code> is enabled). An empty array hides the dropdown"],
         "no-matching-records-found-label": ["String", false, "'No matching records found...'", "Label to display if <code>searchable</code> is enabled and search/filtering yielded no results"],
         "padding": ["Array", false, "['p-1']", "Cell <code>padding</code>, as specified in the <a href='/content/utility-css-classes' v-link>padding</a> utility CSS classes"],
-        "<code>v-model</code>:page": ["Number", false, 0, "Current page, zero-based (if <code>paginated-rows</code> is enabled)"],
         "page-info-label": ["String", false, "'{from}-{to} of {total}'", "Rows range label next to the pager (if <code>paginated-rows</code> is enabled)"],
         "paginated-rows": ["Boolean", false, false, "Show the rows page by page with a <a href='/ui/pager' v-link>pager</a> instead of virtual scrolling"],
         "pager-props": ["Object", false, "{}", "Props passed to the <a href='/ui/pager' v-link>pager</a>, merged over <code>{ align: 'right', color, variant, size: items-font-size, visiblePages: 7, ellipsis: true }</code>"],
@@ -105,7 +106,6 @@
         "searchable": ["Boolean", false, false, "Enable row search/filtering. Only the visible columns are searched, minus headers with <code>searchable: false</code>"],
         "selectable-rows": ["Boolean", false, false, "Adds a <a href='/forms/checkbox' v-link>checkbox</a> column for selecting rows. The header checkbox (de)selects all rows matching the search, on all pages"],
         "select-all-label": ["String", false, "'Select all rows'", "<code>aria-label</code> of the header checkbox (if <code>selectable-rows</code> is enabled)"],
-        "<code>v-model</code>:selected": ["Array", false, "[]", "Selected items (if <code>selectable-rows</code> is enabled), in the order of <code>items</code>. The items aren't modified"],
         "searchable-icon": ["String", false, "'filter'", "Search/filter input icon (if <code>searchable</code> is enabled)"],
         "searchable-label": ["String", false, "'Filter Rows...'", "Search/filter input label (if <code>searchable</code> is enabled)"],
         "search-input-align": ["String", false, "'left'", "Search/filter input alignment (if <code>searchable</code> is enabled), one of <code>'left'</code> or <code>'right'</code>"],
