@@ -78,6 +78,7 @@ export { meta as asyncForm } from '../../public/data/pages/forms/async-form.json
 export { meta as checkbox } from '../../public/data/pages/forms/checkbox.json'
 export { meta as chipInput } from '../../public/data/pages/forms/chip-input.json'
 export { meta as dropdown } from '../../public/data/pages/forms/dropdown.json'
+export { meta as otpInput } from '../../public/data/pages/forms/otp-input.json'
 export { meta as radioGroup } from '../../public/data/pages/forms/radio-group.json'
 export { meta as rangeSlider } from '../../public/data/pages/forms/range-slider.json'
 export { meta as slider } from '../../public/data/pages/forms/slider.json'

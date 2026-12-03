@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.5.0] - 2026-12-03
+
+* New bc-otp-input component, for one-time passwords and verification codes: one field per character, v-model:value (an array, one character per field), length, mask
+* bc-otp-input: typing moves to the next field, Backspace in an empty field clears the previous one, pasting (or an SMS autofill) fills the fields
+* bc-otp-input: characters prop ('numeric', 'alpha', 'alphanumeric', 'any' or a RegExp); refused characters show the field in the error state; numeric codes bring up the number keyboard on phones
+* bc-otp-input: label, hint and labels-uppercase props; visual separators between groups of fields (separators, separator, separator slot)
+* bc-otp-input: complete event (the code as a string, once every field is filled), error and autofocus props, clear() and focus() methods
+* bc-otp-input: arrow keys, Home and End move between the fields, Delete clears the current one; every field has an aria-label (field-label prop), described by the label and hint
+* bc-otp-input: uppercase and readonly props; roundness and border-width for the fields
+* bc-text-field: max-length and min-length now set the HTML maxlength and minlength attributes (they set max and min, so the length wasn't limited)
+
 ## [3.4.0] - 2026-12-03
 
 * New bc-chip-input component, for entering a list of values (tags, keywords, emails) as chips: v-model:chips, the chips wrap onto new lines and the text field takes the remaining space

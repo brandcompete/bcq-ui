@@ -573,6 +573,17 @@
       }
     },
     {
+      "name": "OtpInput",
+      "dependencies": {
+        "components": [
+          "Container",
+          "TextField",
+          "TextFieldLabel"
+        ],
+        "directives": []
+      }
+    },
+    {
       "name": "Pager",
       "dependencies": {
         "components": [

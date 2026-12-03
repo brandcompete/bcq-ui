@@ -1,0 +1,129 @@
+{
+  "meta": {
+    "pageTitle": "OTP Input for Vue3",
+    "keywords": [
+      "otp input",
+      "one-time password",
+      "one-time code",
+      "verification code",
+      "pin input",
+      "2fa"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/otp-input.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": []
+    }],
+    "label": "Type your OTP password",
+    "length": [
+      "6"
+    ],
+    "lengthOptions": [
+      "4",
+      "6",
+      "8"
+    ],
+    "characters": [
+      "numeric"
+    ],
+    "characterHints": {
+      "numeric": "Numbers only",
+      "alpha": "Letters only",
+      "alphanumeric": "Letters and numbers",
+      "any": "Any character"
+    },
+    "separators": [
+      "in the middle"
+    ],
+    "separatorOptions": [
+      "none",
+      "in the middle"
+    ],
+    "fontSize": [
+      "sm"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "roundness": [
+      "sm"
+    ],
+    "roundnessOptions": [
+      "none",
+      "sm",
+      "md",
+      "lg",
+      "xl",
+      "circle"
+    ],
+    "borderWidth": [
+      "1"
+    ],
+    "borderWidthOptions": [
+      "1",
+      "2",
+      "3"
+    ],
+    "booleanProps": {
+      "error": false,
+      "labels-uppercase": false,
+      "mask": false,
+      "readonly": false,
+      "uppercase": false
+    },
+    "demoOptions": {
+      "labels": false
+    }
+  },
+  "documentation": {
+    "bc-otp-input": {
+      "props": {
+        "<code>v-model:</code>value": ["Array", false, "[]", "The code, one character per field, e.g. <code>['1', '2', '3', '4']</code>; empty fields are empty strings. Join it to get the code as a string: <code>value.join('')</code>. The component keeps its own copy and emits a new array on every change"],
+        "autofocus": ["Boolean", false, false, "Focuses the first field when the component is mounted, for screens where the code is the only input"],
+        "border-width": ["Number", false, 1, "Border thickness of the fields, as on the <a href='/forms/text-field' v-link>text field</a>"],
+        "characters": ["String|RegExp", false, "'numeric'", "The characters the fields accept: <code>'numeric'</code> (<code>0-9</code>), <code>'alpha'</code> (<code>a-z</code>, <code>A-Z</code>), <code>'alphanumeric'</code> or <code>'any'</code> (any character but whitespace), or a RegExp tested against a single character, e.g. <code>/^[0-9A-F]$/</code>. A refused character isn't entered and shows its field, the label and the hint in the error state until the field gets a valid character or loses the focus. With <code>'numeric'</code>, phones show the number keyboard"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled: it can't be clicked or focused"],
+        "error": ["Boolean", false, false, "Shows all fields, the label and the hint in the error state, e.g. after the server rejected the code. Combine it with <code>clear()</code> to let the user try again"],
+        "field-label": ["String", false, "'Character {index} of {length}'", "What screen readers announce for each field (its <code>aria-label</code>); <code>{index}</code> and <code>{length}</code> are replaced with the field's position and the number of fields. Translate it for other languages. The label and the hint are announced as the fields' description"],
+        "font-size": ["String", false, "'sm'", "Font size of the fields and the separators, one of the text size <a href='/content/typography' v-link>typography</a> CSS classes"],
+        "hint": ["String", false, "undefined", "Smaller text under the fields"],
+        "inert": ["Boolean", false, false, "Applies the HTML <code>inert</code> attribute"],
+        "label": ["String", false, "undefined", "Label above the fields"],
+        "labels-uppercase": ["Boolean", false, false, "Sets the label and the hint to uppercase"],
+        "length": ["Number", false, 4, "The number of fields, i.e. the length of the code"],
+        "mask": ["Boolean", false, false, "Hides the entered characters, like a password field"],
+        "placeholder": ["String", false, "'○'", "Placeholder of every empty field"],
+        "readonly": ["Boolean", false, false, "Shows the code without letting it be changed, e.g. a recovery code to copy: the fields can still be focused, selected and copied, but typing, pasting, Backspace and Delete do nothing"],
+        "roundness": ["String", false, "'sm'", "Corner roundness of the fields, one of the <code>border-radius</code> CSS classes in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>, e.g. <code>'none'</code>, <code>'lg'</code> or <code>'circle'</code>"],
+        "separator": ["String", false, "'–'", "The character shown at the <code>separators</code> positions. Use the <code>separator</code> slot for anything else, e.g. an icon"],
+        "separators": ["Array", false, "[]", "Positions after which a separator is shown, e.g. <code>[3]</code> between the 3rd and the 4th field of a six-digit code. Purely visual: separators aren't part of the value and can't be focused. Positions outside <code>1</code> to <code>length - 1</code> are ignored"],
+        "size": ["String", false, "'48px'", "Width of every field, any CSS length; the fields are square"],
+        "uppercase": ["Boolean", false, false, "Turns typed and pasted letters into uppercase before they are checked and entered, for codes that aren't case-sensitive: <code>ab12</code> and <code>AB12</code> give the same value"]
+      },
+      "slots": {
+        "separator": ["Content of every separator instead of the <code>separator</code> character, with <code>{ index }</code>, the position after which it is shown"]
+      },
+      "events": {
+        "update:value": ["Array", "Emitted on updating the <code>v-model:value</code>, with a new array"],
+        "complete": ["String", "Emitted when every field is filled, with the code as a string, e.g. <code>'123456'</code>: the usual moment to submit or verify it. Emitted again when a character of a complete code is changed"],
+        "default": ["Default", "Default JavaScript events"]
+      },
+      "methods": {
+        "clear()": ["-", "Empties every field (emitting <code>update:value</code>), removes the error state of refused characters and focuses the first field, e.g. after a wrong code. Call it through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank' rel='noopener'>template ref</a>, e.g. <code>this.$refs.otp.clear()</code>"],
+        "focus(index)": ["-", "Focuses the field with the zero-based <code>index</code>, the first one by default"]
+      }
+    }
+  }
+}

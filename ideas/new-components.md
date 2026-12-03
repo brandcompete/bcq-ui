@@ -68,6 +68,12 @@ A Ctrl/⌘+K search dialog with keyboard navigation over actions or pages. Built
   (`copyToClipboard` in `src/mixins/methods.js`) to move into the library.
 - **`<bc-otp-input>`**: `length` separate boxes for one-time codes, `v-model:value` (string), auto-advance, Backspace
   goes back, pasting a whole code fills all boxes, `type` (`'number'`/`'text'`), `mask`, emitting `complete`.
+  Built and documented (differs from this plan: `v-model:value` is an array, one character per field; `characters`
+  (`'numeric'` default, `'alpha'`, `'alphanumeric'`, `'any'` or a RegExp) instead of `type`; refused characters show the
+  field in the error state). Also `label`, `hint`, `labels-uppercase`, visual-only `separators` (positions) + `separator`
+  (character or slot). Then: `complete`, `error`, `autofocus`, `clear()`/`focus()`, arrow keys/Home/End/Delete, per-field
+  `aria-label` (`field-label`) + `aria-describedby` (label, hint). Then: `uppercase`, `readonly` (native readonly:
+  focusable and copyable), `roundness`/`border-width` passed to the fields.
 
 ## Not proposed (already covered)
 

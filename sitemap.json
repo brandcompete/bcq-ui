@@ -78,6 +78,7 @@
   "/forms/checkbox",
   "/forms/chip-input",
   "/forms/dropdown",
+  "/forms/otp-input",
   "/forms/radio-group",
   "/forms/range-slider",
   "/forms/slider",

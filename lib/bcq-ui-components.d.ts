@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.4.0
+ * Becquerel UI for Vue3 v3.5.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -1030,6 +1030,48 @@ declare module 'vue' {
       width?: string
       /** @default 1000 */
       zIndex?: number
+    }>
+    BcOtpInput: DefineComponent<{
+      /** @default false */
+      autofocus?: boolean
+      /** @default 1 */
+      borderWidth?: number
+      /** @default 'numeric' */
+      characters?: string | any
+      /** @default false */
+      disabled?: boolean
+      /** @default false */
+      error?: boolean
+      /** @default 'Character {index} of {length}' */
+      fieldLabel?: string
+      hint?: string
+      /** @default false */
+      inert?: boolean
+      /** @default 4 */
+      length?: number
+      label?: string
+      /** @default false */
+      labelsUppercase?: boolean
+      /** @default false */
+      mask?: boolean
+      /** @default '○' */
+      placeholder?: string
+      /** @default false */
+      readonly?: boolean
+      /** @default 'sm' */
+      roundness?: string
+      /** @default 'sm' */
+      fontSize?: string
+      /** @default '–' */
+      separator?: string
+      separators?: any[]
+      /** @default '48px' */
+      size?: string
+      /** @default false */
+      uppercase?: boolean
+      value?: any[]
+      'onUpdate:value'?: (...args: any[]) => any
+      onComplete?: (...args: any[]) => any
     }>
     BcPager: DefineComponent<{
       /** @default 'center' */
