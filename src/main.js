@@ -51,10 +51,13 @@ const app = createApp({
     }
   },
   watch: {
-    '$route.path' (newPath) {
-      const path = this.$route.path
+    '$route.path' (path) {
       if (!this.hasTrailingSlash(path) && this.getConfig.addTrailingSlashToUrl) {
-        window.history.replaceState(newPath, null,`${path}/`)
+        // keep vue-router's history state ({ back, current, forward, position, scroll }):
+        // replacing it breaks the next push/replace (it rebuilds the url from state.current)
+        const { search, hash } = window.location
+        const current = `${path}/${search}${hash}`
+        window.history.replaceState({ ...window.history.state, current }, '', current)
       }
     }
   },
