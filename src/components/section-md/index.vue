@@ -117,7 +117,7 @@ export default {
       this.select('h5, h6, p, ul, ol, div, span, pre, table').forEach(item => {
         item.classList.add('text-sm', 'mb-3')
         if (['OL', 'UL'].includes(item.tagName)) {
-          item.classList.add('list-disc', 'list-style-position-inside')
+          item.classList.add(item.tagName === 'OL' ? 'list-decimal' : 'list-disc', 'list-style-position-inside')
         }
       })
       this.ready = true

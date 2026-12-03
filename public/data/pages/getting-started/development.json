@@ -6,7 +6,11 @@
       "boilerplate",
       "scaffold",
       "development",
-      "cli"
+      "cli",
+      "typescript",
+      "web-types",
+      "documentation",
+      "build"
     ],
     "links": [
       "getting-started"
@@ -15,7 +19,7 @@
   "config": {
     "codeFiles": [{
       "uri": "/code/development.md",
-      "title": "run-bcq-cli",
+      "title": "bcq-commands",
       "language": "bash",
       "margin": ["mb-4"]
     }]

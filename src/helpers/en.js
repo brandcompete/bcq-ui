@@ -89,7 +89,7 @@ const en = {
   download: 'Download',
   cssVariablesEditorInfo: 'This is a visual editor for the variables.css file of Becquerel UI. You can modify the file and then download and replace the one in your project.',
   codeFiles: {
-    'run-bcq-cli': 'Run BCQ CLI',
+    'bcq-commands': 'Development commands',
     'component-tags': 'Vue component (all slots, events and props, including optional)',
     'notification-configuration': 'Notification config',
     'notification-showing-a-message': 'Showing a notification',

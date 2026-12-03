@@ -46,23 +46,6 @@ availability views); `bc-date-picker` is a `bc-text-field`-style input opening a
 - Open questions: the value as ISO string vs `Date` (ISO strings are timezone-safe and JSON-friendly: recommended);
   typing a date into the input (parse with `format`) or picking only; a time picker now or later.
 
-## 3. `<bc-stepper>` + `<bc-stepper-step>` (forms/ui)
-
-**Built** (see `CLAUDE.md` and its docs page). Differences from the proposal below: the previous/next buttons are built in
-(`actions` prop, default `true`, with `previous-label`/`next-label`/`finish-label`) instead of an `actions` slot;
-`editable` (default `false`) makes the header clickable; steps also take a reactive `valid` prop besides `before-leave`;
-no `variant` prop; instead of `linear`, an editable stepper is linear by default and `non-linear` allows free jumps (Vuetify's model).
-
-Multi-step flows and wizards (Account › Details › Confirm). Pairs with `bc-async-form`.
-
-- `bc-stepper` props: `v-model:step` (zero-based, like `v-model:page` in `bc-data-table`), `vertical`, `linear`
-  (only completed steps and the next one are clickable), `color`, `variant`, `size`.
-- `bc-stepper-step` props: `label`, `hint`, `icon`, `complete`, `error`, `disabled`, `before-leave` (function
-  returning `true`/`false` or a Promise: validation before moving on).
-- Slots: step content (`default`), `actions` (`{ next, previous, step, last }`, for custom buttons).
-- Events: `update:step`, `complete` (after the last step).
-- Rendering like `bc-tabs`/`bc-tabs-panel`: the parent collects its steps, only the current step's content is shown.
-
 ## 4. `<bc-chip-input>` (forms)
 
 Tags input: type, press Enter (or comma), get a `bc-chip`; Backspace on an empty input removes the last chip.

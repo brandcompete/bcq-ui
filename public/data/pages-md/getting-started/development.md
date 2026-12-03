@@ -1,3 +1,68 @@
-If you're planning to develop new components for the library, the easiest approach is to use our small CLI. It guides 
-you through scaffolding a new component, creating the necessary files, and generating a demo page. After using the 
-CLI, make sure to follow the additional steps required once the boilerplate has been generated.
+This page is for developing and maintaining the library itself. It covers the workflow for adding or changing a component, and the <code>npm run</code> commands we built for it: a scaffolder for new components, generators for the TypeScript and IDE types, a check that keeps the documentation in sync with the components, and the build steps behind this website. All commands run from the repository root, after <code>npm install</code>.
+
+The repository holds three things: the component library in <code>src/bcq-ui/</code> (its entry is <code>src/lib.js</code>, the published npm bundle is built into <code>lib/</code>), this documentation website (everything else in <code>src/</code>, using the library sources directly) and the <a href="/getting-started/project-configurator" v-link>project scaffolder</a> in <code>create-becquerel/</code>, a separate npm package. Changes in <code>src/bcq-ui/</code> affect the published library, all other changes only this website.
+
+## Workflow
+
+1. Start the website with <code>npm run dev</code>. It uses the unbundled library sources, so changes in <code>src/bcq-ui/</code> show up immediately.
+2. For a new component, run <code>npm run bcq:create</code>. It creates the component, its demo page, documentation files and thumbnail, and registers them everywhere they need to be (see below).
+3. Do the manual steps the scaffolder prints: pick an icon for the page in <code>src/helpers/router.js</code>, document the props, slots, events and methods in <code>public/data/pages/&lt;category&gt;/&lt;name&gt;.json</code>, describe the component in <code>public/data/pages-md/&lt;category&gt;/&lt;name&gt;.md</code>, build a demo in <code>src/pages/&lt;category&gt;/&lt;name&gt;.vue</code> and add the component to <code>public/data/miscellaneous/bundler-defs.json</code>, used by the <a href="/getting-started/bundler" v-link>library bundler</a>.
+4. Run <code>npm run bcq:docs-check</code> to compare the documentation tables with the component, and let it fix what it can.
+5. Run <code>npm run dev:bundle</code> and check the demo again, this time running on the built npm bundle instead of the sources.
+6. Add an entry to the changelog in <code>public/data/components-md/CHANGELOG.md</code> (the root <code>CHANGELOG.md</code> is a copy, overwritten by the build).
+7. Run <code>npm run build</code> before committing: the bundle in <code>lib/</code> is committed to git and must always match the sources.
+
+## Running the website
+
+<code>npm run dev</code> starts the Vite dev server with hot reload for this website, running on the library sources (<code>src/lib.js</code>).
+
+<code>npm run dev:bundle</code> builds the npm bundle (<code>npm run build:bundle</code>), then starts the dev server with the website running on the bundled files from <code>lib/</code> instead of the sources: its JavaScript, CSS and <code>variables.css</code>. Every page should look and work exactly as with <code>npm run dev</code>; any difference is a bundling bug. Prefix it with <code>BCQ_BUNDLE=full</code> to test the readable files instead of the minified ones.
+
+<code>npm run preview</code> serves the production build from <code>dist/</code> locally. Run <code>npm run build</code> first.
+
+## Building
+
+<code>npm run build</code> is the one full build. It copies the changelog (<code>npm run bcq:changelog</code>) and the CSS variables (<code>npm run bcq:variables</code>), builds the website into <code>dist/</code> (including <code>sitemap.xml</code>), writes <code>dist/llms.txt</code> (<code>npm run bcq:llms</code>) and the pre-rendered pages (<code>npm run bcq:ssr</code>), and finally builds the npm bundle (<code>npm run build:bundle</code>).
+
+<code>npm run build:bundle</code> builds only the library, for a quick rebuild after changing something in <code>src/bcq-ui/</code>. It empties <code>lib/</code> and fills it with:
+
+- <code>bcq-ui.js</code> and <code>bcq-ui.min.js</code>: the library as an ES module, readable and minified; <code>vue</code>, <code>mitt</code> and <code>@mdi/font</code> stay external
+- <code>bcq-ui.css</code> and <code>bcq-ui.min.css</code>: the library styles, readable and minified
+- <code>variables.css</code>: the CSS variables (colors, fonts, etc.), which users copy, customize and import before the library styles; they are deliberately not part of the bundled CSS
+- <code>bcq-ui.d.ts</code>, <code>bcq-ui.min.d.ts</code> and <code>bcq-ui-components.d.ts</code>: the TypeScript types (<code>npm run bcq:types</code>)
+- <code>web-types.json</code>: component and directive descriptions for JetBrains IDEs (<code>npm run bcq:web-types</code>)
+
+Every file in <code>lib/</code> starts with a header holding the library name, version and license, taken from <code>package.json</code>, so rebuild after changing the version.
+## Tools
+
+### Scaffolding a component: <code>npm run bcq:create</code>
+
+Asks for a category (<code>content</code>, <code>ui</code> or <code>forms</code>, picked with the arrow keys) and a name in SentenceCase, e.g. <code>DatePicker</code>, and refuses names that already exist. It then creates the component folder in <code>src/bcq-ui/components/</code>, the demo page, the documentation markdown, the page metadata and the code snippet from the templates in <code>bcq-cli/templates/</code>, and a random thumbnail for social media previews. It also registers the new files: the component export in <code>src/bcq-ui/components/index.js</code>, the page route in <code>src/helpers/router.js</code>, its metadata in <code>src/helpers/meta.js</code> and its URL in <code>sitemap.json</code>, each inserted alphabetically. At the end it prints the remaining manual steps (see the workflow above).
+
+### Checking the documentation: <code>npm run bcq:docs-check</code>
+
+Compares the props, events, slots and methods tables in <code>public/data/pages/**.json</code> with the components themselves and lists every difference per component: missing or misspelled props, wrong types, <code>required</code> flags or defaults, <code>v-model</code> props without their <code>update:</code> event, undocumented events and slots, documented methods that don't exist, and components without documentation. It reads props from mixins too, events from <code>emits</code> and <code>$emit()</code> calls, and slots from <code>&lt;slot&gt;</code> elements and <code>$slots</code> references. Descriptions and demo pages are not checked. In an interactive terminal it then asks whether to fix what it can (the default answer is no).
+
+<code>npm run bcq:docs-fix</code> runs the same check and fixes without asking: it renames misspelled prop rows (keeping their descriptions), corrects types, <code>required</code> flags and defaults, and adds rows for undocumented props, events and slots, with an empty description to fill in. Findings marked "manual", such as documented events or slots that don't exist, are never changed automatically. The JSON is edited as text, so its formatting is kept; review the changes with <code>git diff</code> before committing.
+
+### TypeScript types: <code>npm run bcq:types</code>
+
+Generates <code>src/bcq-ui-components.d.ts</code> from the <code>name</code>, <code>props</code> and <code>emits</code> of every component (including those of their mixins). It adds the components to Vue's <code>GlobalComponents</code>, so editors autocomplete and type-check <code>&lt;bc-*&gt;</code> tags and their props and events in templates. New components need nothing extra as long as they use the usual Options API shape. Runs as part of <code>npm run build:bundle</code>; never edit the generated file by hand.
+
+### JetBrains IDE support: <code>npm run bcq:web-types</code>
+
+Generates <code>lib/web-types.json</code> in the <a href="https://github.com/JetBrains/web-types" target="_blank" rel="noopener">web-types</a> format, referenced by the <code>web-types</code> field in <code>package.json</code>. WebStorm, PhpStorm and IntelliJ can't see components registered with <code>app.use(BcqUi)</code> and only use the TypeScript types with the Vue Language Server, so without this file they report <code>&lt;bc-*&gt;</code> tags as unknown HTML. With it they autocomplete the components with their props, events and slots, and the <code>v-*</code> directives, and show their documentation on hover. The props, events and slots come from the components (read like the documentation check does), their descriptions from the documentation tables, and each component's description and link from its page on this website. Runs at the end of <code>npm run build:bundle</code>.
+
+### Thumbnails: <code>npm run bcq:thumbnail -- &lt;kebab-name&gt; [--force]</code>
+
+Draws a random 1200x630 PNG (the size used for social media previews) of geometric shapes in the brand colors on a dark background and saves it as <code>public/images/thumbnails/&lt;kebab-name&gt;.png</code>. It refuses to overwrite an existing thumbnail unless <code>--force</code> is given, so run it with <code>--force</code> until you like the result. Already part of <code>npm run bcq:create</code>.
+
+### Copies: <code>npm run bcq:changelog</code> and <code>npm run bcq:variables</code>
+
+<code>npm run bcq:changelog</code> copies <code>public/data/components-md/CHANGELOG.md</code>, the changelog shown in the <a href="/getting-started/release-notes" v-link>release notes</a>, over the root <code>CHANGELOG.md</code>. <code>npm run bcq:variables</code> copies <code>src/bcq-ui/styles/variables.css</code> to <code>public/code/variables.css</code>, so this website always shows the current CSS variables. Edit only the originals; both copies are overwritten at the start of <code>npm run build</code>.
+
+### Search engines and LLMs: <code>npm run bcq:ssr</code> and <code>npm run bcq:llms</code>
+
+<code>npm run bcq:ssr</code> writes a pre-rendered static HTML page for every route into <code>snapshots/</code> (copied into <code>dist/</code> by the build), for crawlers and social media previews: the page's text, documentation tables and code samples, related pages, breadcrumbs and structured data (JSON-LD), with dates taken from git. The pre-rendered content stays visible until the app has loaded and replaced it. The build fails if a page can't be rendered.
+
+<code>npm run bcq:llms</code> writes <code>dist/llms.txt</code>, a summary of the documentation in <code>public/data/pages-md/</code> for LLMs and AI assistants. Both run as part of <code>npm run build</code>.
