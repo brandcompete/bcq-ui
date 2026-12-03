@@ -1,18 +1,19 @@
 <template>
-  <bc-container tag="router-link" to="/" :title="getConfig.appName" v-gradient-text="gradientText" :class="componentCssClasses" :style="style">
-    {{ getConfig.appAbbreviation }}
-    <bc-reactive-style>
-    .logo::before
-    {
-      content: "";
-      position: absolute;
-      padding: {{ borderWidth }}px;
-      background: linear-gradient(45deg, {{ getConfig.homePageGradient[0] }}, {{ getConfig.homePageGradient[1] }});
-      inset: 0;
-      border-radius: inherit;
-      mask: conic-gradient(#000 0 0) content-box exclude, conic-gradient(#000 0 0);
-    }
-    </bc-reactive-style>
+  <bc-container tag="router-link" to="/" :title="getConfig.appName" :class="componentCssClasses">
+    <!-- decorative: the link's title names the site -->
+    <img src="/images/icons/logo.svg" :class="[`${baseCss}-image`, 'm-auto', 'mt-2', 'mb-4']" :style="style" />
+<!--    <bc-reactive-style>-->
+<!--    .logo::before-->
+<!--    {-->
+<!--      content: "";-->
+<!--      position: absolute;-->
+<!--      padding: {{ borderWidth }}px;-->
+<!--      background: linear-gradient(45deg, {{ getConfig.homePageGradient[0] }}, {{ getConfig.homePageGradient[1] }});-->
+<!--      inset: 0;-->
+<!--      border-radius: inherit;-->
+<!--      mask: conic-gradient(#000 0 0) content-box exclude, conic-gradient(#000 0 0);-->
+<!--    }-->
+<!--    </bc-reactive-style>-->
   </bc-container>
 </template>
 <script>
@@ -35,17 +36,9 @@ export default {
       type: Number,
       default: 96
     },
-    fontSize: {
-      type: String,
-      default: '2xl'
-    },
-    fontWeight: {
-      type: String,
-      default: 'bold'
-    },
     elevation: {
       type: String,
-      default: 'xl'
+      default: 'none'
     },
     borderWidth: {
       type: Number,
@@ -57,35 +50,29 @@ export default {
       const width = `${this.size}px`
       return {
         width,
-        height: width,
-        lineHeight: `calc(${width} - ${this.borderWidth / 2}px)`
-      }
-    },
-    gradientText () {
-      const colors = this.getConfig.homePageGradient
-      return {
-        tilt: 45,
-        colors: [
-          colors[1],
-          colors[0]
-        ]
+        height: width
       }
     },
     componentCssClasses () {
       return [
         this.baseCss,
-        `text-${this.fontSize}`,
-        `font-${this.fontWeight}`,
         `shadow-${this.elevation}`,
-        'border-round-full',
-        'text-center',
+        // 'border-round-full',
         'm-auto',
-        'uppercase',
-        'mb-3',
+        // 'mb-3',
         'select-none',
-        'relative'
+          'block'
+        // 'relative'
       ]
     }
   }
 }
 </script>
+<style>
+.logo .logo-image
+{
+  width: 56%;
+  height: 56%;
+  pointer-events: none;
+}
+</style>

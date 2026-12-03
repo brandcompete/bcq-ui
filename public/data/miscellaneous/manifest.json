@@ -41,12 +41,12 @@
     "sizes": "16x16",
     "type": "image/png"
   }, {
-    "src": "/images/icons/safari-pinned-tab.svg",
-    "sizes": "256x256",
+    "src": "/images/icons/logo.svg",
+    "sizes": "any",
     "type": "image/svg+xml"
   }, {
     "src": "/images/icons/favicon.ico",
-    "sizes": "32x32",
+    "sizes": "16x16 32x32 48x48",
     "type": "image/x-icon"
   }],
   "theme_color": "#212121",

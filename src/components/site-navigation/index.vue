@@ -122,7 +122,7 @@ export default {
 <style>
 .site-navigation .site-navigation-search-results
 {
-  height: calc(100dvh - 238px);
+  height: calc(100dvh - 256px);
 }
 
 @media screen and (max-width: 880px)
