@@ -8,8 +8,8 @@
               <bc-heading :divider="false" :margin="['ml-1']" font-size="base">{{ getConfig.appName }}</bc-heading>
             </bc-table-layout-cell>
             <bc-table-layout-cell x-align="right">
-              <bc-icon :name="$icons.npm" :class="['cursor-pointer', 'mr-2']" tag="a" :href="`https://www.npmjs.com/package/${getConfig.name}`" target="_blank" />
-              <bc-icon :name="$icons.github" :class="['cursor-pointer', 'mr-2']" tag="a" :href="getConfig.repository.url.replace('.git', '')" target="_blank" />
+              <bc-icon :name="$icons.npm" :class="['cursor-pointer', 'mr-2']" tag="a" aria-label="npm" :href="`https://www.npmjs.com/package/${getConfig.name}`" target="_blank" />
+              <bc-icon :name="$icons.github" :class="['cursor-pointer', 'mr-2']" tag="a" aria-label="GitHub" :href="getConfig.repository.url.replace('.git', '')" target="_blank" />
               <bc-icon :name="$icons[dark ? 'light' : 'dark']" :class="['cursor-pointer']" :title="getLang.setTheme(dark)" @click="toggleTheme" />
             </bc-table-layout-cell>
           </bc-table-layout-row>
@@ -19,7 +19,7 @@
         <bc-table-layout v-if="sidebarLeft.expanded" :class="['cursor-pointer', 'categories', 'white-space-nowrap', 'transition-all', 'transition-duration-500', 'opacity-70', 'hover:opacity-100']">
           <bc-table-layout-row>
             <bc-table-layout-cell :class="['white-space-nowrap']">
-              <bc-icon :title="getLang[item.category]" tag="router-link" :to="item.path" :name="$icons[item.icon]" v-for="(item, index) in sidebarLeftControls" :key="index" :class="['mr-2']" />
+              <bc-icon :title="getLang[item.category]" :aria-label="getLang[item.category]" tag="router-link" :to="item.path" :name="$icons[item.icon]" v-for="(item, index) in sidebarLeftControls" :key="index" :class="['mr-2']" />
             </bc-table-layout-cell>
           </bc-table-layout-row>
         </bc-table-layout>

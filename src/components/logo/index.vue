@@ -1,7 +1,7 @@
 <template>
   <bc-container tag="router-link" to="/" :title="getConfig.appName" :class="componentCssClasses">
     <!-- decorative: the link's title names the site -->
-    <img src="/images/icons/logo.svg" :class="[`${baseCss}-image`, 'm-auto', 'mt-2', 'mb-4']" :style="style" />
+    <img src="/images/icons/logo.svg" :alt="getConfig.appName" :class="[`${baseCss}-image`, 'm-auto', 'mt-2', 'mb-4']" :style="style" />
 <!--    <bc-reactive-style>-->
 <!--    .logo::before-->
 <!--    {-->
