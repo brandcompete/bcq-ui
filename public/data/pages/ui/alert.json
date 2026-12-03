@@ -50,13 +50,14 @@
         "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "size": ["String", false, "'sm'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "unselectable": ["Boolean", false, true, "Apply <code>.select-none</code> CSS class to the root element"],
-        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"]
+        "variant": ["String", false, "'outline'", "One of the <a href='/content/colors' v-link>UI color</a> variants"]
       },
       "slots": {
         "default": ["The default Vue slot"]
       },
       "events": {
-        "default": ["Default" ,"Default JavaScript events"]
+        "default": ["Default" ,"Default JavaScript events"],
+        "update:visible": ["Boolean", "Emitted on updating the <code>v-model:visible</code>"]
       },
       "methods": {}
     }

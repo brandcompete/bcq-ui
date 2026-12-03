@@ -194,12 +194,12 @@
       "props": {
         "accept-charset": ["String", false, "undefined", "Specifies the character encodings that are to be used for the form submission"],
         "action": ["String", false, "undefined", "URL to which the form will be submitted"],
-        "auto-complete": ["String", false, "'on'", "Enable or disable the form auto completion, one of <code>on</code> or <code>off</code>"],
+        "autocomplete": ["String", false, "'on'", "Enable or disable the form auto completion, one of <code>on</code> or <code>off</code>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "enctype": ["String", false, "application/x-www-form-urlencoded", "Form data enctype, one of <code>text/plain</code>, <code>multipart/form-data</code> or <code>application/x-www-form-urlencoded</code>"],
-        "form-data": ["Object", false, "{}", "Input field models"],
+        "form-data": ["Object", true, "{}", "Input field models"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
-        "name": ["String", false, true, "Optional form <code>name</code> attribute"],
+        "name": ["String", false, "undefined", "Optional form <code>name</code> attribute"],
         "method": ["String", false, "GET", "Form method, one of <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, etc."]
       },
       "slots": {

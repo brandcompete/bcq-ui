@@ -54,7 +54,7 @@
     "bc-skeleton-loader": {
       "props": {
         "animation": ["String", false, "'pulse'", "One of the CSS <a href='/content/css-animations' v-link>animations</a> or <code>'none'</code>"],
-        "block": ["Boolean", false, false, "Render as <code>block</code> or <code>inline-block</code> level element"],
+        "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "color": ["String", false, "'secondary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "elevation": ["String", false, "'md'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
         "height": ["String", false, "'16px'", "CSS <code>height</code> in any suitable unit. Width can be set directly in a <code>style</code> attribute or via the <a href='/content/utility-css-classes' v-link>width</a> utility CSS classes"],

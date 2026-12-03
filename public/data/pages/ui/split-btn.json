@@ -90,17 +90,16 @@
   "documentation": {
     "bc-split-btn": {
       "props": {
-        "<code>v-model:</code>value": ["String", false, true, "Default selection"],
+        "<code>v-model:</code>value": ["String", true, "undefined", "Default selection"],
         "block": ["Boolean", false, false, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
-        "dropdown-z-index": ["Number", false, 900, "CSS <code>z-index</code> of the dropdown"],
-        "elevation": ["String", false, "'md'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "elevation": ["String", false, "'sm'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
         "font-weight": ["String", false, "'medium'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
         "icon-collapse": ["String", false, "'chevron-up'", "Collapse <a href='/ui/icon' v-link>icon</a>, rendered on the right"],
         "icon-expand": ["String", false, "'chevron-down'", "Expand <a href='/ui/icon' v-link>icon</a>, rendered on the right"],
         "icon-header": ["Boolean", false, false, "Show header <a href='/ui/icon' v-link>icon</a>, taken from the <code>leftIcon</code> key of the <code>items</code> array item"],
-        "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
+        "icons-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "items": ["Array", false, [], "Items array: <code>[{ title: String, subTitle: String, disabled: Boolean, inert: Boolean, value: String, iconLeft: String, iconRight: String }]</code>"],
         "items-dropdown-width": ["String", false, "undefined", "Optional CSS <code>width</code> of the items dropdown"],

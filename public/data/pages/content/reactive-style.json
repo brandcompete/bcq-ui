@@ -24,7 +24,9 @@
   "documentation": {
     "bc-reactive-style": {
       "props": {},
-      "slots": {},
+      "slots": {
+        "default": ["The default Vue slot"]
+      },
       "events": {},
       "methods": {}
     }

@@ -121,7 +121,8 @@
         "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"]
       },
       "slots": {
-        "label": ["Custom label that can be formatted via the <code>slotProps.data</code> object"]
+        "label": ["Custom label that can be formatted via the <code>slotProps.data</code> object"],
+        "default": ["The default Vue slot"]
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
@@ -130,8 +131,8 @@
     },
     "bc-meter-group-item": {
       "props": {
-        "<code>v-model:</code>value": ["String", false, true, "Item value in percentage, e.g: <code>'50%'</code>"],
-        "color": ["String", false, "'#ababab'", "Any supported CSS <code>color</code> value (hex, named, hsl(a), rgb(a), etc.)"],
+        "<code>v-model:</code>value": ["String", true, "undefined", "Item value in percentage, e.g: <code>'50%'</code>"],
+        "color": ["Array", false, "[ '#ababab' ]", "Any supported CSS <code>color</code> value (hex, named, hsl(a), rgb(a), etc.)"],
         "icon": ["String", false, "undefined", "Optional component <a href='/ui/icon' v-link>icon</a>"],
         "label": ["String", false, "undefined", "Optional component label"]
       },

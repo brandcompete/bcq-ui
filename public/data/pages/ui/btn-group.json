@@ -125,7 +125,7 @@
     "bc-btn-group": {
       "props": {
         "<code>v-model:</code>selection": ["Array", false, "[]", "Selection(s) by button <code>name</code> name. Check the <code>buttons</code> and <code>exclusive</code> props"],
-        "block": ["Boolean", false, false, "Render as <code>block</code> or <code>inline-block</code> level element"],
+        "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "buttons": ["Array", false, "[]", "<code>[{ name: String (required), label: String, hint: String, icon: String, disabled: Boolean, inert: Boolean }</code>"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
@@ -136,7 +136,7 @@
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "size": ["String", false, "'sm'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
-        "uppercase": ["Boolean", false, true, "Sets button labels to uppercase"],
+        "uppercase": ["Boolean", false, false, "Sets button labels to uppercase"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"],
         "width": ["String", false, "undefined", "Component CSS <code>width</code> in any suitable unit"]
       },

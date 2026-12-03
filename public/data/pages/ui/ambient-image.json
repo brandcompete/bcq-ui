@@ -66,7 +66,7 @@
       "props": {
         "aspect-ratio": ["String", false, "'4/3'", "Image CSS <code>aspect-ratio</code>"],
         "background-size": ["String", false, "'cover'", "Background size, any possible value, supported in CSS"],
-        "block": ["Boolean", false, false, "Render as <code>block</code> or <code>inline-block</code> level element"],
+        "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "blur": ["Number", false, 14, "Ambience blur factor"],
         "error-icon": ["String", false, "'image-broken-variant'", "Icon in case of image loading error"],
         "height": ["String", false, "undefined", "Image height, if set <code>aspect-ratio</code> will be ignored"],
@@ -76,7 +76,8 @@
         "loading-icon": ["String", false, "'loading'", "Loading spinner icon"],
         "opacity": ["Number", false, 0.9, "Ambience opacity, <code>0</code> (fully transparent) to <code>1</code> (fully opaque)"],
         "options": ["Object", false, "{ root: null, rootMargin: '0px', scrollMargin: '0px', threshold: 1 }", "<a rel='noopener' href='https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API' rel='noopener' target='_blank'>IntersectionObserver</a> options"],
-        "spread": ["Number", true, 14, "Ambience spread"],
+        "roundness": ["String", false, "'xl'", ""],
+        "spread": ["Number", false, 14, "Ambience spread"],
         "src": ["String", true, "undefined", "Required image <code>src</code>"],
         "tag": ["String", false, "'figure'", "HTML tag or Vue component in which the component will render. If you set <code>'a'</code> or <code>'router-link'</code>, you need to provide <code>'href'</code> or <code>'to'</code> attributes"],
         "to": ["String", false, "undefined", "Route if <code>tag</code> is <code>'router-link'</code>"],

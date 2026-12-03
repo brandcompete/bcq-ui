@@ -201,9 +201,24 @@
   },
   "documentation": {
     "bc-treeview": {
-      "props": {},
+      "props": {
+        "checkboxes": ["Boolean", false, false, ""],
+        "checkboxes-icon-checked": ["String", false, "'checkbox-marked-outline'", ""],
+        "checkboxes-icon-unchecked": ["String", false, "'checkbox-blank-outline'", ""],
+        "disabled": ["Boolean", false, false, ""],
+        "icon-file": ["String", false, "'file'", ""],
+        "icon-folder-closed": ["String", false, "'folder'", ""],
+        "icon-folder-open": ["String", false, "'folder-open'", ""],
+        "icon-provider": ["String", false, "'mdi'", ""],
+        "inert": ["Boolean", false, false, ""],
+        "items": ["Object", true, "undefined", ""],
+        "show-icon-file": ["Boolean", false, true, ""],
+        "size": ["String", false, "'sm'", ""]
+      },
       "slots": {},
-      "events": {},
+      "events": {
+        "item-click": ["", ""]
+      },
       "methods": {}
     }
   }

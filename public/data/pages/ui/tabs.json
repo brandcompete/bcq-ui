@@ -61,11 +61,12 @@
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "compact": ["Boolean", false, false, "Controls the prominence of the tab buttons"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
-        "font-weight": ["String", false, "'normal'", "One of the font weight <a href='/content/typography' v-link>typography</a> CSS classes"],
-        "icon-provider": ["String", false, "'mdi'", "Icons provider prefix"],
+        "font-weight": ["String", false, "'semibold'", "One of the font weight <a href='/content/typography' v-link>typography</a> CSS classes"],
+        "icons-provider": ["String", false, "'mdi'", "Icons provider prefix"],
         "inert": ["Boolean", false, false, "Applies the HTML <code>inert</code> attribute"],
         "selected-tab-marker-height": ["Number", false, 3, "Height of the selected tab marker"],
         "size": ["String", false, "'sm'", "One of the text size typography CSS classes"],
+        "tab-panel-height": ["String", false, "undefined", ""],
         "uppercase": ["Boolean", false, true, "Sets the tab button labels to uppercase"]
       },
       "slots": {

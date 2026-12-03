@@ -74,7 +74,9 @@
       "slots": {
         "default": ["The default Vue slot"],
         "top": ["Top slot (item slot)"],
-        "bottom": ["Bottom slot (item slot)"]
+        "bottom": ["Bottom slot (item slot)"],
+        "left": [""],
+        "right": [""]
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"],

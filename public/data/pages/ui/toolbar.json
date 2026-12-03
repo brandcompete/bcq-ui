@@ -57,7 +57,8 @@
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "elevation": ["String", false, "'md'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
         "height": ["String", false, "undefined", "CSS <code>height</code> in any suitable unit"],
-        "padding": ["Array", false, "['p-1']", "An array of CSS padding classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "inert": ["Boolean", false, false, ""],
+        "padding": ["Array", false, "['py-1', 'px-2']", "An array of CSS padding classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "size": ["String", false, "'md'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"]

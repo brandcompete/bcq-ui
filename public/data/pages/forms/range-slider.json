@@ -81,7 +81,7 @@
         "label": ["String", false, "undefined", "Optional component label, rendered at the top left"],
         "labels-uppercase": ["Boolean", false, false, "Sets <code>label</code> and <code>hint</code> to uppercase"],
         "max": ["Number | String", false, 100, "Max possible value. Negative value is allowed"],
-        "min": ["Number | String", false, 0, "Min possible value. Negative value is allowed"],
+        "min": ["Number", false, 0, "Min possible value. Negative value is allowed"],
         "min-max-labels": ["Boolean", false, true, "Toggle the <code>min</code> and <code>max</code> value labels"],
         "name": ["String", false, "undefined", "Optional input <code>name</code> attribute"],
         "rounded": ["Boolean", false, true, "Render the slider and the slider thumb rounded or square"],

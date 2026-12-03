@@ -34,15 +34,15 @@
   "documentation": {
     "bc-banner": {
       "props": {
-        "<code>v-model:</code>visible": ["Boolean", false, "undefined", "Visibility state"],
+        "<code>v-model:</code>visible": ["Boolean", false, false, "Visibility state"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
-        "dismissible": ["Boolean", false, true, "Allow dismiss on user click"],
+        "dismissible": ["Boolean", false, false, "Allow dismiss on user click"],
         "dismissIcon": ["String", false, "'close'", "Optional component <a href='/ui/icons' v-link>icon</a>"],
         "elevation": ["String", false, "'none'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "padding": ["Array", false, "['p-2']", "An array of CSS padding classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
-        "roundness": ["String", false, "'npne'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
-        "size": ["String", false, "'sm'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "roundness": ["String", false, "'none'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "size": ["String", false, "'lg'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"],
         "x-align": ["String", false, "'center'", "One of the alignment <a href='/content/utility-css-classes' v-link>utility</a> CSS classes"]
       },

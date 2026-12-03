@@ -83,7 +83,7 @@
         "padding": ["Array", false, "['p-1']", "An array of CSS padding classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "tag": ["String", false, "'div'", "HTML tag or Vue component. If you set <code>'a'</code> or <code>'router-link'</code>, you need to provide <code>'href'</code> or <code>'to'</code> attributes"],
-        "uppercase": ["Boolean", false, true, "Sets the content of the component to uppercase"],
+        "uppercase": ["Boolean", false, false, "Sets the content of the component to uppercase"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"],
         "width": ["String", false, "undefined", "Component CSS <code>width</code>"]
       },

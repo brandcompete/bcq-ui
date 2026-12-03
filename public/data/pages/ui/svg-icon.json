@@ -40,7 +40,7 @@
         "block": ["Boolean", false, false, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "color": ["String", false, "'#000000'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "name": ["String", true, "undefined", "Required icon name, essentially the symbol <code>id</code> in your SVG sprite"],
-        "size": ["String", true, "'24px'", "Icon <code>height</code> and <code>width</code>"]
+        "size": ["String", false, "'24px'", "Icon <code>height</code> and <code>width</code>"]
       },
       "slots": {},
       "events": {

@@ -77,7 +77,7 @@
   "documentation": {
     "bc-upload": {
       "props": {
-        "block": ["Boolean", false, false, "Render as <code>block</code> or <code>inline-block</code> level element"],
+        "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "clearable": ["Boolean", false, true, "Allow users to remove single files or fully reset the <code>FileList</code>"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "color-file-too-big": ["String", false, "'danger'", "One of the <a href='/content/colors' v-link>UI colors</a>"],

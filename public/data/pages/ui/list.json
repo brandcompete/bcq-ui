@@ -50,7 +50,7 @@
         "elevation": ["String", false, "'none'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
         "hoverable": ["Boolean", false, false, "Apply CSS hover classes to the list items"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
-        "max-height": ["String", false, false, "Apply CSS <code>max-height</code> and <code>overflow: hidden</code> to the root element"]
+        "max-height": ["String", false, "undefined", "Apply CSS <code>max-height</code> and <code>overflow: hidden</code> to the root element"]
       },
       "slots": {
         "default": ["The default Vue slot"]
@@ -104,8 +104,8 @@
     },
     "bc-list-item-content-title": {
       "props": {
-        "font-size": ["String", false, "'xs'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
-        "font-weight": ["String", false, "'normal'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
+        "font-size": ["String", false, "'sm'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "font-weight": ["String", false, "'semibold'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
         "truncate": ["Boolean", false, true, "Apply CSS ellipsis for long lines"]
       },
       "slots": {
@@ -116,7 +116,7 @@
       },
       "methods": {}
     },
-    "bc-list-icon": {
+    "bc-list-item-icon": {
       "props": {
         "padding": ["Array", false, "['p-1']", "An array of CSS padding classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"]
       },

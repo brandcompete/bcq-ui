@@ -68,7 +68,7 @@
   "documentation": {
     "bc-color-picker": {
       "props": {
-        "<code>v-model:</<code>value": ["String", false, false, "Color picker model, hex color value, prefixed with <code>#</code>"],
+        "<code>v-model:</code>value": ["String", true, "undefined", "Color picker model, hex color value, prefixed with <code>#</code>"],
         "block": ["Boolean", false, false, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "elevation": ["String", false, "'sm'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
@@ -85,7 +85,9 @@
         "size": ["String", false, "'32px'", "Color preview <code>width</code> and <code>height</code>"]
       },
       "slots": {},
-      "events": {},
+      "events": {
+        "update:value": ["String", "Emitted on updating the <code>v-model:value</code>"]
+      },
       "methods": {}
     }
   }

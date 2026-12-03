@@ -118,7 +118,8 @@
         "sm": ["Number", false, "undefined", "Column span in <code>min-width: 576px</code>. Value must be between <code>1</code> and <code>12</code>"],
         "span": ["Number | String", false, "undefined", "Column span, value must be between <code>1</code> and <code>12</code>"],
         "width": ["String", false, "undefined", "Column width, use with <code>fixed: true</code>"],
-        "xl": ["Number", false, "undefined", "Column span in <code>min-width: 1200px</code>. Value must be between <code>1</code> and <code>12</code>"]
+        "xl": ["Number", false, "undefined", "Column span in <code>min-width: 1200px</code>. Value must be between <code>1</code> and <code>12</code>"],
+        "xs": ["Number", false, "undefined", ""]
       },
       "slots": {
         "default": ["The default Vue slot"]

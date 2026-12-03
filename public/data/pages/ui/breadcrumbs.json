@@ -23,9 +23,9 @@
   "documentation": {
     "bc-breadcrumbs": {
       "props": {
-        "divider": ["Boolean", false, "'&amp;raquo'", "Optional breadcrumb items separator"],
+        "divider": ["String", false, "'&raquo;'", "Optional breadcrumb items separator"],
         "font-size": ["String", false, "'sm'", "One of the text size <a href='/content/typography' v-link>typography</a> CSS classes"],
-        "last-item-disabled": ["Boolean", true, true, "Disable the last breadcrumb item (current route)"],
+        "last-item-disabled": ["Boolean", false, true, "Disable the last breadcrumb item (current route)"],
         "target": ["String", false, "'_self'", "One of the HTML <code>target</code> attribute values"],
         "underline": ["Boolean", false, true, "Underline links by default"],
         "use-router": ["Boolean", false, true, "Render breadcrumbs as <code>'router-link'</code> or <code>'a'</code> tags"],

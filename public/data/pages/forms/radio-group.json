@@ -49,8 +49,8 @@
   "documentation": {
     "bc-radio-group": {
       "props": {
-        "<code>v-model:</code>value": ["Number | String", false, false, "Radio group value model"],
-        "block": ["Boolean", false, false, "Render as <code>block</code> or <code>inline-block</code> level element"],
+        "<code>v-model:</code>value": ["Number | String", false, "undefined", "Radio group value model"],
+        "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "label-font-weight": ["String", false, "'normal'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
         "label-uppercase": ["Boolean", false, false, "Sets labels to uppercase"],
@@ -58,7 +58,7 @@
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "icon-unchecked": ["String", false, "'radiobox-blank'", "Unchecked radio <a href='/ui/icon' v-link>icon</a>"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
-        "name": ["String", false, true, "Required radio group <code>name</code> attribute"],
+        "name": ["String", true, "undefined", "Required radio group <code>name</code> attribute"],
         "size": ["String", false, "'sm'", "Component size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "vertical": ["Boolean", false, true, "Renders the radio buttons in a vertical or horizontal list"],
         "x-align": ["String", false, "'left'", "Horizontal alignment, one of <code>left</code>, <code>center</code> or <code>right</code>"]
@@ -77,11 +77,12 @@
         "label": ["String", false, "undefined", "Component label"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
-        "value": ["Number | String", false, "undefined", "Component value"]
+        "<code>v-model:</code>value": ["Number | String", false, "undefined", "Component value"]
       },
       "slots": {},
       "events": {
-        "default": ["Default" ,"Default JavaScript events"]
+        "default": ["Default" ,"Default JavaScript events"],
+        "update:value": ["String | Number", "Emitted on updating the <code>v-model:value</code>"]
       },
       "methods": {}
     }

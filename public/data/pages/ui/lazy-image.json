@@ -144,7 +144,7 @@
       "props": {
         "aspect-ratio": ["String", false, "'4/3'", "Image CSS <code>aspect-ratio</code>"],
         "background-size": ["String", false, "'cover'", "Background size, any possible value, supported in CSS"],
-        "block": ["Boolean", false, false, "Render as <code>block</code> or <code>inline-block</code> level element"],
+        "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "error-icon": ["String", false, "'image-broken-variant'", "Icon in case of image loading error"],
         "height": ["String", false, "undefined", "Image height, if set <code>aspect-ratio</code> will be ignored"],
         "href": ["String", false, "undefined", "URL/URI if <code>tag</code> is <code>'a'</code>"],

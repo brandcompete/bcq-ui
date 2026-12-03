@@ -43,7 +43,7 @@
         "footer-height": ["Number", false, 42, "Height of the footer slot in pixels"],
         "header": ["Object", false, "{ elevation: 'none', zIndex: 800 }", "Header slot configuration"],
         "header-height": ["Number", false, 42, "Height of the header slot in pixels"],
-        "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
+        "icons-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "main": ["Object", false, "{ maxWidth: '960px', minWidth: '200px' }", "Main slot configuration"],
         "footer": ["Object", false, "{ elevation: 'none', zIndex: 800 }", "Footer slot configuration"],
         "sidebars-collapsed-width": ["Number", false, 42, "Width of a collapsed sidebar in pixels"],

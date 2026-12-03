@@ -78,7 +78,7 @@
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "items": ["Number", false, 5, "Number of the rating items"],
         "label": ["String", false, "undefined", "Optional component label, rendered at the top"],
-        "labels-uppercase": ["Boolean", false, true, "Sets <code>label</code> and <code>hint</code> to uppercase"],
+        "labels-uppercase": ["Boolean", false, false, "Sets <code>label</code> and <code>hint</code> to uppercase"],
         "no-rating": ["Boolean", false, false, "Displays an additional icon to set the rating to <code>0</code>"]
       },
       "slots": {},

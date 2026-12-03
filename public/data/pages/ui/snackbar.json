@@ -47,7 +47,7 @@
       "props": {
         "bottom": ["Boolean", false, true, "Render at the bottom or top of the page"],
         "dismiss-icon": ["String", false, "'close-circle-outline'", "Dismiss icon"],
-        "elevation": ["String", false, "'md'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "elevation": ["String", false, "'xl'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "offset": ["Number", false, 3, "Snackbar top or bottom offset. Value should be between <code>0</code> and <code>8</code>"],
         "padding": ["Array", false, "['p-2']", "An array of CSS padding classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],

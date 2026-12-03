@@ -29,6 +29,7 @@
   "documentation": {
     "bc-heading": {
       "props": {
+        "href": ["String", false, "undefined", ""],
         "tag": ["String", false, "'div'", "HTML tag or Vue component. If you set <code>'a'</code> or <code>'router-link'</code>, you need to provide <code>'href'</code> or <code>'to'</code> attributes"],
         "font-size": ["String", false, "'sm'", "One of the text size <a href='/content/typography' v-link>typography</a> CSS classes"],
         "font-weight": ["String", false, "'semibold'", "One of the font weight <a href='/content/typography' v-link>typography</a> CSS classes"],
@@ -36,6 +37,7 @@
         "divider-margin": ["Boolean", false, "[]", "Array of <a href='/content/utility-css-classes' v-link>utility</a> CSS margin classes"],
         "padding": ["Array", false, "[]", "Array of <a href='/content/utility-css-classes' v-link>utility</a> CSS padding classes"],
         "margin": ["Array", false, "[]", "Array of <a href='/content/utility-css-classes' v-link>utility</a> CSS margin classes"],
+        "to": ["String", false, "undefined", ""],
         "truncate": ["Boolean", false, true, "Apply CSS ellipsis"]
       },
       "slots": {

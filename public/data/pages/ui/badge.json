@@ -73,12 +73,13 @@
       "props": {
         "<code>v-model:</code>visible": ["Boolean", false, true, "Toggle badge visibility"],
         "color": ["String", false, "'danger'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
+        "font-weight": ["String", false, "'bold'", ""],
         "icon": ["String", false, "undefined", "Optionally, show <a href='/ui/icon' v-link>icon</a>, instead of <code>value</code>"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "offset": ["Number", false, 2, "Badge offset, relative to the target element, <code>0</code> to <code>8</code>"],
         "placement": ["String", false, "'top-right'", "Badge placement, relative to the target element, one of <code>'top-right'</code>, <code>'bottom-right'</code>, <code>'bottom-left'</code> and <code>'top-left'</code>"],
         "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
-        "value": ["Number | String", true, "undefined", "Badge value/text"],
+        "value": ["Number | String", false, "undefined", "Badge value/text"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"]
       },
       "slots": {

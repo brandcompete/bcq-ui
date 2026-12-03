@@ -58,7 +58,7 @@
         "first-last-buttons": ["Boolean", false, true, "Show first and last buttons"],
         "font-weight": ["String", false, "'medium'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
-        "icons": ["Object", false, "{ prev: 'chevron-left', next: 'chevron-right', first: 'chevron-double-left', last: 'chevron-double-right' }"],
+        "icons": ["Object", false, "{ prev: 'chevron-left', next: 'chevron-right', first: 'chevron-double-left', last: 'chevron-double-right' }", ""],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "pages": ["Number", true, "undefined", "Number of pages"],
         "prev-next-buttons": ["Boolean", false, true, "Show previous and next buttons"],
