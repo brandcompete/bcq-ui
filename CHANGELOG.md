@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.4.0] - 2026-12-03
+
+* New bc-chip-input component, for entering a list of values (tags, keywords, emails) as chips: v-model:chips, the chips wrap onto new lines and the text field takes the remaining space
+* bc-chip-input: separators prop (keys that add a chip, default Enter and comma), pasted text is split into several chips, values are trimmed, allow-duplicates and max props
+* bc-chip-input: chips are removed with their dismiss icon or Backspace in the empty field; add and remove events for every chip
+* bc-chip-input: label, hint, labels-uppercase and error props, a validate function whose error message is shown in place of the hint, case-sensitive duplicate check (can be turned off), icon and icon-provider
+* bc-chip-input: editable (double-click a chip to edit it in the field, the edit event) and readonly props
+* bc-text-field: the keydown and keyup events were swapped (keydown was emitted on key-up and the other way round)
+
 ## [3.3.2] - 2026-12-02
 
 * JetBrains IDEs: lib/web-types.json now links every component to its export in the package (source), which JetBrains IDEs need to offer completion for library components

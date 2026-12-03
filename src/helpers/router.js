@@ -87,6 +87,7 @@ const PageBcVid = () => import('../pages/ui/vid.vue')
 // form components
 const PageBcAsyncForm = () => import('../pages/forms/async-form.vue')
 const PageBcCheckbox = () => import('../pages/forms/checkbox.vue')
+const PageBcChipInput = () => import('../pages/forms/chip-input.vue')
 const PageBcDropdown = () => import('../pages/forms/dropdown.vue')
 const PageBcRadioGroup = () => import('../pages/forms/radio-group.vue')
 const PageBcRangeSlider = () => import('../pages/forms/range-slider.vue')
@@ -797,6 +798,14 @@ const routes = [{
   icon: 'checkbox-marked-outline',
   name: 'PageBcCheckbox',
   meta: meta.checkbox
+}, {
+  path: '/forms/chip-input',
+  component: PageBcChipInput,
+  render: true,
+  category: 'forms',
+  icon: 'tag-multiple',
+  name: 'PageBcChipInput',
+  meta: meta.chipInput
 }, {
   path: '/ui/color-picker',
   component: PageBcColorPicker,

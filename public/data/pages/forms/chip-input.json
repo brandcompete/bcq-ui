@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "pageTitle": "Chip Input for Vue3",
+    "keywords": [
+      "chip input",
+      "chip",
+      "tags input",
+      "tags",
+      "multiple values"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/chip-input.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": []
+    }],
+    "chips": [
+      "Vue",
+      "React",
+      "Angular",
+      "Svelte"
+    ],
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "solid"
+    ],
+    "fontSize": [
+      "sm"
+    ],
+    "max": [
+      "no limit"
+    ],
+    "maxOptions": [
+      "no limit",
+      "5",
+      "8",
+      "10"
+    ],
+    "separators": [
+      "Enter, comma"
+    ],
+    "separatorOptions": {
+      "Enter, comma": ["Enter", ","],
+      "Enter, comma, semicolon": ["Enter", ",", ";"],
+      "Enter, Tab": ["Enter", "Tab"],
+      "Enter": ["Enter"]
+    },
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "booleanProps": {
+      "allow-duplicates": false,
+      "case-sensitive": true,
+      "dismissible": true,
+      "editable": true,
+      "error": false,
+      "labels-uppercase": false,
+      "readonly": false
+    },
+    "demoOptions": {
+      "label": true,
+      "hint": true,
+      "validate (no digits)": true
+    }
+  },
+  "documentation": {
+    "bc-chip-input": {
+      "props": {
+        "<code>v-model:</code>chips": ["Array", false, "[]", "The chips, an array of strings. The component keeps its own copy, so a plain <code>:chips</code> binding sets the initial chips; bind it with <code>v-model:chips</code> to get the changes back"],
+        "allow-duplicates": ["Boolean", false, false, "Allows the same chip more than once. Without it, a value that is already a chip isn't added and stays in the field. Values are compared after trimming"],
+        "case-sensitive": ["Boolean", false, true, "Compares the values case-sensitively when looking for duplicates. Set it to <code>false</code> to treat e.g. <code>Vue</code> and <code>vue</code> as the same chip"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, used for the <a href='/ui/chip' v-link>chips</a>"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled: it can't be clicked or focused"],
+        "dismissible": ["Boolean", false, true, "Shows a dismiss icon on every chip, and lets Backspace in the empty field remove the last chip"],
+        "editable": ["Boolean", false, true, "Lets the user edit a chip by double-clicking it: its text goes back into the field (the chip is dimmed meanwhile), and a separator key saves it in place, with the same duplicate and <code>validate</code> checks as a new chip. Emptying the text removes the chip, Escape cancels the editing"],
+        "error": ["Boolean", false, false, "Shows the field, the label and the hint in the error state, e.g. when a form's validation fails"],
+        "font-size": ["String", false, "'sm'", "Font size of the chips, one of the text size <a href='/content/typography' v-link>typography</a> CSS classes"],
+        "hint": ["String", false, "undefined", "Smaller text under the component. While a value refused by <code>validate</code> is in the field, its message is shown instead"],
+        "icon": ["String", false, "'tag-multiple'", "<a href='/ui/icon' v-link>Icon</a> on the left of the text field, without the provider prefix. Set it to an empty string to hide it. Change it together with <code>icon-provider</code>"],
+        "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
+        "inert": ["Boolean", false, false, "Applies the HTML <code>inert</code> attribute"],
+        "label": ["String", false, "undefined", "Label above the component"],
+        "labels-uppercase": ["Boolean", false, false, "Sets the label and the hint to uppercase"],
+        "max": ["Number", false, "undefined", "The maximum number of chips; without it there is no limit. Once it is reached, typed values stay in the field and pasted values are dropped"],
+        "placeholder": ["String", false, "'Type and press Enter...'", "Placeholder of the text field"],
+        "readonly": ["Boolean", false, false, "Shows only the chips, without the text field and the dismiss icons, e.g. to display the values of a saved form. Label and hint are still shown"],
+        "separators": ["Array", false, "['Enter', ',']", "The keys that turn the typed text into a chip, as <a href='https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key' target='_blank' rel='noopener'><code>KeyboardEvent.key</code></a> values, e.g. <code>'Enter'</code>, <code>'Tab'</code>, <code>','</code> or <code>';'</code>. A separator key is never typed into the field. The single-character ones, line breaks and tabs also split pasted text into several chips"],
+        "validate": ["Function", false, "undefined", "Called with the value and the current chips before a chip is added: return <code>true</code> to add it, <code>false</code> or an error message to refuse it, e.g. <code>value => value.includes('@') || 'Not an email address'</code>. A refused typed value stays in the field and its message is shown in place of the hint, in the error state, until the user types again; refused pasted values are dropped"],
+        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, used for the chips"]
+      },
+      "slots": {},
+      "events": {
+        "update:chips": ["Array", "Emitted on updating the <code>v-model:chips</code>, with a new array"],
+        "add": ["String, Number", "Emitted for every added chip, with the chip and its index"],
+        "edit": ["String, Number, String", "Emitted when an edited chip is saved, with the new chip, its index and the previous chip"],
+        "remove": ["String, Number", "Emitted when a chip is removed (with its dismiss icon or Backspace), with the chip and the index it had"],
+        "default": ["Default", "Default JavaScript events"]
+      },
+      "methods": {}
+    }
+  }
+}

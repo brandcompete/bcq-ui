@@ -384,6 +384,48 @@ declare module 'vue' {
       width?: string
       'onUpdate:visible'?: (...args: any[]) => any
     }>
+    BcChipInput: DefineComponent<{
+      /** @default false */
+      allowDuplicates?: boolean
+      /** @default true */
+      caseSensitive?: boolean
+      chips?: any[]
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default true */
+      dismissible?: boolean
+      /** @default true */
+      editable?: boolean
+      /** @default false */
+      error?: boolean
+      /** @default 'sm' */
+      fontSize?: string
+      hint?: string
+      /** @default 'tag-multiple' */
+      icon?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      label?: string
+      /** @default false */
+      labelsUppercase?: boolean
+      max?: number
+      /** @default 'Type and press Enter...' */
+      placeholder?: string
+      /** @default false */
+      readonly?: boolean
+      separators?: any[]
+      validate?: (...args: any[]) => any
+      /** @default 'solid' */
+      variant?: string
+      'onUpdate:chips'?: (...args: any[]) => any
+      onAdd?: (...args: any[]) => any
+      onEdit?: (...args: any[]) => any
+      onRemove?: (...args: any[]) => any
+    }>
     BcCollapsible: DefineComponent<{
       /** @default 200 */
       animationSpeed?: number

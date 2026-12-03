@@ -276,6 +276,20 @@
       }
     },
     {
+      "name": "ChipInput",
+      "dependencies": {
+        "components": [
+          "Chip",
+          "Container",
+          "Grid",
+          "GridCol",
+          "TextField",
+          "TextFieldLabel"
+        ],
+        "directives": []
+      }
+    },
+    {
       "name": "Collapsible",
       "dependencies": {
         "components": [

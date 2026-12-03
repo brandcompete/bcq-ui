@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.3.2
+ * Becquerel UI for Vue3 v3.4.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -6396,6 +6396,16 @@ body
 .bc-chip .bc-chip-icon-cell .bc-icon
 {
   font-size: inherit;
+}
+
+.bc-chip-input .bc-chip-input-field
+{
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+.bc-chip-input .bc-chip-input-error
+{
+  color: var(--text-field-color-error);
 }
 
 .bc-collapsible-item .bc-collapsible-item-header .bc-collapsible-item-header-icon

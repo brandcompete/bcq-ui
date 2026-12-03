@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.3.2",
+  "version": "3.4.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -1508,6 +1508,159 @@
               "description": "The default Vue slot"
             }
           ]
+        },
+        {
+          "name": "BcChipInput",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcChipInput"
+          },
+          "description": "The <code>chip-input</code> component collects a list of short values, such as tags, keywords, email addresses or skills, and shows each one as a <a href=\"https://bcq-ui.brandcompete.com/ui/chip/\">chip</a> in front of a <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text field</a>. The user types a value and presses Enter (or another separator key) to add it; the chips wrap onto new lines as the list grows, and the field always takes the space that is left.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/chip-input/",
+          "props": [
+            {
+              "name": "allow-duplicates",
+              "type": "boolean",
+              "default": "false",
+              "description": "Allows the same chip more than once. Without it, a value that is already a chip isn't added and stays in the field. Values are compared after trimming"
+            },
+            {
+              "name": "case-sensitive",
+              "type": "boolean",
+              "default": "true",
+              "description": "Compares the values case-sensitively when looking for duplicates. Set it to <code>false</code> to treat e.g. <code>Vue</code> and <code>vue</code> as the same chip"
+            },
+            {
+              "name": "chips",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The chips, an array of strings. The component keeps its own copy, so a plain <code>:chips</code> binding sets the initial chips; bind it with <code>v-model:chips</code> to get the changes back"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, used for the <a href='https://bcq-ui.brandcompete.com/ui/chip/'>chips</a>"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled: it can't be clicked or focused"
+            },
+            {
+              "name": "dismissible",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows a dismiss icon on every chip, and lets Backspace in the empty field remove the last chip"
+            },
+            {
+              "name": "editable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Lets the user edit a chip by double-clicking it: its text goes back into the field (the chip is dimmed meanwhile), and a separator key saves it in place, with the same duplicate and <code>validate</code> checks as a new chip. Emptying the text removes the chip, Escape cancels the editing"
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the field, the label and the hint in the error state, e.g. when a form's validation fails"
+            },
+            {
+              "name": "font-size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size of the chips, one of the text size <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> CSS classes"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "Smaller text under the component. While a value refused by <code>validate</code> is in the field, its message is shown instead"
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "default": "'tag-multiple'",
+              "description": "<a href='https://bcq-ui.brandcompete.com/ui/icon/'>Icon</a> on the left of the text field, without the provider prefix. Set it to an empty string to hide it. Change it together with <code>icon-provider</code>"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Applies the HTML <code>inert</code> attribute"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "Label above the component"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the label and the hint to uppercase"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "description": "The maximum number of chips; without it there is no limit. Once it is reached, typed values stay in the field and pasted values are dropped"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "default": "'Type and press Enter...'",
+              "description": "Placeholder of the text field"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows only the chips, without the text field and the dismiss icons, e.g. to display the values of a saved form. Label and hint are still shown"
+            },
+            {
+              "name": "separators",
+              "type": "any[]",
+              "default": "[ 'Enter', ',' ]",
+              "description": "The keys that turn the typed text into a chip, as <a href='https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key' target='_blank' rel='noopener'><code>KeyboardEvent.key</code></a> values, e.g. <code>'Enter'</code>, <code>'Tab'</code>, <code>','</code> or <code>';'</code>. A separator key is never typed into the field. The single-character ones, line breaks and tabs also split pasted text into several chips"
+            },
+            {
+              "name": "validate",
+              "type": "(...args: any[]) => any",
+              "description": "Called with the value and the current chips before a chip is added: return <code>true</code> to add it, <code>false</code> or an error message to refuse it, e.g. <code>value => value.includes('@') || 'Not an email address'</code>. A refused typed value stays in the field and its message is shown in place of the hint, in the error state, until the user types again; refused pasted values are dropped"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, used for the chips"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:chips",
+                "description": "Emitted on updating the <code>v-model:chips</code>, with a new array"
+              },
+              {
+                "name": "add",
+                "description": "Emitted for every added chip, with the chip and its index"
+              },
+              {
+                "name": "edit",
+                "description": "Emitted when an edited chip is saved, with the new chip, its index and the previous chip"
+              },
+              {
+                "name": "remove",
+                "description": "Emitted when a chip is removed (with its dismiss icon or Backspace), with the chip and the index it had"
+              }
+            ]
+          }
         },
         {
           "name": "BcCollapsible",
