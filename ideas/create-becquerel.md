@@ -267,3 +267,42 @@ Add an "Initialize a git repository?" question, default yes, with `--git` / `--n
 - If `git init` fails, show a warning and continue; the project itself is fine.
 - Update `--help`, `create-becquerel/README.md`, the root README ("Creating a new project with BCQ" options and
   "How the create CLI works") and CLAUDE.md.
+
+## Planned: Options API or Composition API (not built yet, 2026-12-03)
+Add an "API style:" select prompt (Options API / Composition API) with `--options-api` / `--composition-api` flags
+(names to be decided); without a TTY the default applies. This only changes the code generated into the new project:
+the library itself stays Options API and works the same with both. Release as a minor version (with or after the git
+option).
+
+What depends on the API style today (all of it is Options API):
+- `template/src/App.vue` (`data()` with `dark`, the `components` block registering `PageHelloWorld`),
+  `template/src/pages/hello-world.vue`, the router overlay's page/route, and the Pinia overlay's options store
+  (`src/stores/counter.js`) + `src/components/pinia-counter.vue` (`mapState`/`mapActions`).
+- The feature `edits` in `index.js` that target those files, e.g. the router's edit removing `PageHelloWorld`'s import
+  and registration from `App.vue`'s `components` block, which doesn't exist with `<script setup>`. A missing `find`
+  throws, so every such edit needs a Composition API variant.
+- `convertToTypeScript()`: it turns `<script>` into `<script lang="ts">` + `defineComponent()` by replacing
+  `<script>\n` / `export default {\n` / `}\n</script>`. With `<script setup>` it should become `<script setup lang="ts">`
+  and skip `defineComponent()`; `src/env.d.ts` (typing `this.$emitter`) has no use there.
+- Globals: `this.$emitter` (mitt), `this.$http`/`this.axios` (vue-axios) and `this.$route` aren't reachable from
+  `<script setup>`. Composition API code needs `useRoute()`/`useRouter()`, an injected or imported emitter
+  (e.g. `app.provide('emitter', emitter)` in `main.js` + `inject('emitter')`, or a shared `src/emitter.js` module) and
+  an imported axios instance. Decide what the generated `main.js` provides.
+- Pinia: a setup store (`defineStore('counter', () => { ... })`) + `useCounterStore()` in the component, instead of the
+  options store with `mapState`/`mapActions`.
+
+Approach: unlike TypeScript, Options -> Composition is not a mechanical text conversion, so ship both versions of the
+affected files (e.g. `overlays/composition/` replacing the template's `.vue` files and `overlays/pinia-composition/`
+for the store/component), applied before the feature edits, with Composition API variants of those edits. Keep the
+anchor comments (`<!-- installed options -->`, `<!-- examples -->`) identical in both versions.
+
+Open questions:
+1. Default: Options API (matches the library and every example in the docs site) or Composition API (Vue's own
+   default in `create-vue`)? Leaning towards Options API.
+2. Flag names: `--options-api`/`--composition-api`, or `--api options|composition` (like `--theme dark|light`).
+3. How to expose the event bus to Composition API code (provide/inject vs a module); the library components keep
+   using `this.$emitter` from `app.config.globalProperties` either way.
+
+Testing: every option combination (router, axios, Pinia, JS/TS) × both API styles: install, type check (TS), build,
+headless render with no console errors, Pinia counter working. Update `--help`, `create-becquerel/README.md`, the root
+README and CLAUDE.md.

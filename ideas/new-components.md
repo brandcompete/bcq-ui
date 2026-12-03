@@ -46,26 +46,6 @@ availability views); `bc-date-picker` is a `bc-text-field`-style input opening a
 - Open questions: the value as ISO string vs `Date` (ISO strings are timezone-safe and JSON-friendly: recommended);
   typing a date into the input (parse with `format`) or picking only; a time picker now or later.
 
-## 4. `<bc-chip-input>` (forms)
-
-Tags input: type, press Enter (or comma), get a `bc-chip`; Backspace on an empty input removes the last chip.
-
-- Props: `v-model:value` (array of strings), `suggestions` (array; filtered while typing, shown in a `bc-popover`
-  list), `allow-custom` (only suggestions vs anything), `max`, `unique` (default `true`), `separators`
-  (default `['Enter', ',']`), plus the `bc-text-field` ones (`label`, `hint`, `placeholder`, `error`, `block`) and the
-  `bc-chip` ones (`chip-color`, `chip-variant`).
-- Events: `update:value`, `add`, `remove`.
-- Paste: split pasted text by the separators.
-- Built and documented (names differ from the plan above: `v-model:chips` instead of `v-model:value`, `allow-duplicates`
-  (default `false`) instead of `unique`): `max`, `separators` (`KeyboardEvent.key` values; single characters, line
-  breaks and tabs also split pasted text), trimmed values (empty ones ignored), `add`/`remove` events (chip, index),
-  Backspace on the empty field. No inner `<form>`: separator keys are handled on keydown, so the component can sit
-  inside a `bc-async-form`. Then: `label`/`hint` (rendered by the chip input itself, above/below the whole component,
-  not by the inner text field), `labels-uppercase`, `error`, `validate(value, chips)` (true, false or a message shown
-  in place of the hint until the user types again), `case-sensitive`, `icon`/`icon-provider`; `disabled` makes the
-  root inert (not focusable); `editable` (double-click puts a chip back in the field, saved in place, the `edit` event) and `readonly`. Not planned for now: object chips, keyboard navigation between chips. `block` was left out: the component is always full width. Next: suggestions, after
-  `bc-popover`.
-
 ## 5. `<bc-command-palette>` (ui)
 
 A Ctrl/⌘+K search dialog with keyboard navigation over actions or pages. Built from `bc-dialog-box`, `bc-text-field`,
