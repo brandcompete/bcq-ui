@@ -65,7 +65,7 @@ export default {
     setTitle () {
       const category = this.category
       const lang = this.getLang
-      return lang.uiCategoryPageTitle(lang[category], this.routes.length, category)
+      return lang.uiCategoryPageTitle(lang[category], this.visibleRoutes.length, category)
     }
   },
   mounted () {
