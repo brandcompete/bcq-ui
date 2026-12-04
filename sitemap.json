@@ -57,6 +57,7 @@
   "/ui/multiline-ellipsis",
   "/ui/notification",
   "/ui/pager",
+  "/ui/popover",
   "/ui/progressbar",
   "/ui/rating",
   "/ui/skeleton-loader",

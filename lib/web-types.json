@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -4387,6 +4387,141 @@
               }
             ]
           }
+        },
+        {
+          "name": "BcPopover",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcPopover"
+          },
+          "description": "The <code>popover</code> component is a floating panel anchored to another element, for real content: text, forms, lists or pickers. It sits between the <a href=\"https://bcq-ui.brandcompete.com/ui/tooltip/\">tooltip</a>, which shows a short text, and the <a href=\"https://bcq-ui.brandcompete.com/ui/dialog-box/\">dialog box</a>, which covers the screen: the page stays usable around it.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/popover/",
+          "props": [
+            {
+              "name": "anchor",
+              "description": "The element the panel is positioned next to: an element, a component <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank' rel='noopener'>template ref</a> or a CSS selector, e.g. <code>'#cart-btn'</code>. Without it, the <code>activator</code> slot is the anchor. Without an <code>activator</code> slot, the <code>trigger</code> events are listened on the anchor"
+            },
+            {
+              "name": "close-delay",
+              "type": "number",
+              "default": "150",
+              "description": "Milliseconds before a <code>trigger=\"hover\"</code> popover closes after the pointer left the activator or the panel; long enough to move the pointer from one to the other"
+            },
+            {
+              "name": "close-on-click-outside",
+              "type": "boolean",
+              "default": "true",
+              "description": "Closes the popover on a click outside the panel and the activator. Clicks inside a popover opened from this one's panel don't count as outside. A button outside the popover that opens and closes it itself (e.g. with <code>trigger=\"manual\"</code>) needs <code>@pointerdown.stop</code>, otherwise its press closes the popover and its click opens it again"
+            },
+            {
+              "name": "close-on-escape",
+              "type": "boolean",
+              "default": "true",
+              "description": "Closes the popover with the Escape key; with nested popovers, the innermost one first. If the focus was inside the panel, it returns to the activator"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "The popover doesn't open; it closes if it is open"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'xl'",
+              "description": "Shadow of the panel, one of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>elevation</a> CSS classes"
+            },
+            {
+              "name": "flip",
+              "type": "boolean",
+              "default": "true",
+              "description": "Moves the panel to the opposite side of the anchor when it doesn't fit in the viewport on the side set by <code>placement</code> and there is more room on the other side. Along the anchor, the panel is always kept inside the viewport"
+            },
+            {
+              "name": "max-height",
+              "type": "string",
+              "description": "Maximum height of the panel, any CSS length; longer content scrolls"
+            },
+            {
+              "name": "max-width",
+              "type": "string",
+              "description": "Maximum width of the panel, any CSS length"
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "default": "8",
+              "description": "Distance between the anchor and the panel, in pixels"
+            },
+            {
+              "name": "open-delay",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds before a <code>trigger=\"hover\"</code> popover opens, so it doesn't open when the pointer only passes over the activator"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "'bottom-start'",
+              "description": "Where the panel goes: the side of the anchor (<code>'top'</code>, <code>'right'</code>, <code>'bottom'</code>, <code>'left'</code>), centered on it, or with <code>-start</code>/<code>-end</code> aligned with the anchor's start or end edge, e.g. <code>'bottom-start'</code> (below, left edges aligned) or <code>'right-end'</code> (on the right, bottom edges aligned)"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'lg'",
+              "description": "Corner roundness of the panel, one of the <code>border-radius</code> CSS classes in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "teleport-to",
+              "type": [
+                "string",
+                "boolean"
+              ],
+              "default": "'.bc-app'",
+              "description": "CSS selector of the element the panel is moved into (with Vue's <a href='https://vuejs.org/guide/built-ins/teleport.html' target='_blank' rel='noopener'>Teleport</a>), so parents with <code>overflow: hidden</code> don't clip it. The default keeps it inside <a href='https://bcq-ui.brandcompete.com/content/app/'>bc-app</a>, which the dark theme needs. <code>false</code> renders it in place"
+            },
+            {
+              "name": "trigger",
+              "type": "string",
+              "default": "'click'",
+              "description": "What opens the popover: <code>'click'</code> (a click on the activator toggles it), <code>'hover'</code> (pointer over the activator or the panel, or the keyboard focus on the activator), <code>'focus'</code> (the focus in the activator or the panel, e.g. a text field) or <code>'manual'</code> (only <code>v-model:visible</code> and the methods)"
+            },
+            {
+              "name": "visible",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the popover is open. Optional: without it the popover opens and closes on its own, with it the parent can open and close it too, e.g. with <code>trigger=\"manual\"</code>"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "description": "Width of the panel, any CSS length; by default it fits its content"
+            },
+            {
+              "name": "z-index",
+              "type": "number",
+              "default": "1100",
+              "description": "<code>z-index</code> of the panel; the default is above <a href='https://bcq-ui.brandcompete.com/ui/dialog-box/'>dialog boxes</a>, so popovers work inside them"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:visible",
+                "description": "Emitted on updating the <code>v-model:visible</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "activator",
+              "description": "The element that opens the popover, e.g. a button, with <code>{ visible, open, close, toggle, attrs }</code>. With <code>trigger=\"click\"</code>, <code>'hover'</code> or <code>'focus'</code> the popover listens to it on its own, so don't call <code>toggle</code> from it as well. Bind <code>attrs</code> (<code>aria-haspopup</code>, <code>aria-expanded</code>, <code>aria-controls</code>) to the button for screen readers: <code>v-bind=\"attrs\"</code>"
+            },
+            {
+              "name": "default",
+              "description": "The content of the panel, with <code>{ close }</code>, e.g. for a Cancel button. The panel has no padding of its own: add it with a class on <code>bc-popover</code>, e.g. <code>:class=\"['p-2']\"</code>; classes and other attributes go to the panel"
+            }
+          ]
         },
         {
           "name": "BcProgressbar",

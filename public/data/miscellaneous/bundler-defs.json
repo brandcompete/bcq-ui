@@ -594,6 +594,16 @@
       }
     },
     {
+      "name": "Popover",
+      "dependencies": {
+        "components": [
+          "Card",
+          "Container"
+        ],
+        "directives": []
+      }
+    },
+    {
       "name": "Progressbar",
       "dependencies": {
         "components": [

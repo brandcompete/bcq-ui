@@ -68,6 +68,7 @@ const PageBcMeterGroup = () => import('../pages/ui/meter-group.vue')
 const PageBcMultilineEllipsis = () => import('../pages/ui/multiline-ellipsis.vue')
 const PageBcNotification = () => import('../pages/ui/notification.vue')
 const PageBcPager = () => import('../pages/ui/pager.vue')
+const PageBcPopover = () => import('../pages/ui/popover.vue')
 const PageBcProgressbar = () => import('../pages/ui/progressbar.vue')
 const PageBcRating = () => import('../pages/ui/rating.vue')
 const PageBcSkeletonLoader = () => import('../pages/ui/skeleton-loader.vue')
@@ -647,6 +648,14 @@ const routes = [{
   icon: 'page-last',
   name: 'PageBcPager',
   meta: meta.pager
+}, {
+  path: '/ui/popover',
+  component: PageBcPopover,
+  render: true,
+  category: 'ui',
+  icon: 'message-processing-outline',
+  name: 'PageBcPopover',
+  meta: meta.popover
 }, {
   path: '/ui/progressbar',
   component: PageBcProgressbar,

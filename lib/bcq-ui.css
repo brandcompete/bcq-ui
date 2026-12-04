@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.5.0
+ * Becquerel UI for Vue3 v3.6.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -6849,6 +6849,48 @@ body
 .bc-otp-input .bc-otp-input-error
 {
   color: var(--text-field-color-error);
+}
+
+.bc-popover
+{
+  --bc-popover-shift: 6px;
+}
+.bc-popover-enter-active,
+.bc-popover-leave-active
+{
+  transition: opacity .2s ease, transform .2s ease;
+}
+.bc-popover-enter-from,
+.bc-popover-leave-to
+{
+  opacity: 0;
+}
+.bc-popover.bc-popover-bottom.bc-popover-enter-from,
+.bc-popover.bc-popover-bottom.bc-popover-leave-to
+{
+  transform: translateY(calc(var(--bc-popover-shift) * -1));
+}
+.bc-popover.bc-popover-top.bc-popover-enter-from,
+.bc-popover.bc-popover-top.bc-popover-leave-to
+{
+  transform: translateY(var(--bc-popover-shift));
+}
+.bc-popover.bc-popover-right.bc-popover-enter-from,
+.bc-popover.bc-popover-right.bc-popover-leave-to
+{
+  transform: translateX(calc(var(--bc-popover-shift) * -1));
+}
+.bc-popover.bc-popover-left.bc-popover-enter-from,
+.bc-popover.bc-popover-left.bc-popover-leave-to
+{
+  transform: translateX(var(--bc-popover-shift));
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-popover
+  {
+    --bc-popover-shift: 0px;
+}
 }
 
 .bc-radio-icon-cell

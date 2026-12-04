@@ -1100,6 +1100,41 @@ declare module 'vue' {
       visiblePages?: number
       'onUpdate:page'?: (...args: any[]) => any
     }>
+    BcPopover: DefineComponent<{
+      anchor?: any
+      /** @default 150 */
+      closeDelay?: number
+      /** @default true */
+      closeOnClickOutside?: boolean
+      /** @default true */
+      closeOnEscape?: boolean
+      /** @default false */
+      disabled?: boolean
+      /** @default 'xl' */
+      elevation?: string
+      /** @default true */
+      flip?: boolean
+      maxHeight?: string
+      maxWidth?: string
+      /** @default 8 */
+      offset?: number
+      /** @default 0 */
+      openDelay?: number
+      /** @default 'bottom-start' */
+      placement?: string
+      /** @default 'lg' */
+      roundness?: string
+      /** @default '.bc-app' */
+      teleportTo?: string | boolean
+      /** @default 'click' */
+      trigger?: string
+      /** @default false */
+      visible?: boolean
+      width?: string
+      /** @default 1100 */
+      zIndex?: number
+      'onUpdate:visible'?: (...args: any[]) => any
+    }>
     BcProgressbar: DefineComponent<{
       /** @default true */
       block?: boolean

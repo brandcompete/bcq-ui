@@ -1,3 +1,12 @@
+## [3.6.0] - 2026-12-04
+
+* New bc-popover component, a floating panel anchored to another element for real content (text, forms, lists): activator and default slots, v-model:visible
+* bc-popover: placement (top, right, bottom, left, each centered or with -start/-end), offset, flip to the opposite side when there's no room; always kept inside the viewport and following its anchor on scroll and resize
+* bc-popover: trigger prop ('click', 'hover' with open-delay and close-delay, 'focus' or 'manual'), close-on-click-outside and close-on-escape, disabled; open(), close(), toggle() and updatePosition() methods
+* bc-popover: anchor prop (an element, template ref or CSS selector) to position it next to another element than the activator
+* bc-popover: teleported into bc-app (teleport-to prop), so parents with overflow: hidden don't clip it; width, max-width, max-height, elevation, roundness and z-index props
+* bc-popover: nested popovers (clicks inside an inner one don't close the outer one, Escape closes the innermost first); aria attributes for the activator, the focus moves into the panel and back to the activator
+
 ## [3.5.0] - 2026-12-03
 
 * New bc-otp-input component, for one-time passwords and verification codes: one field per character, v-model:value (an array, one character per field), length, mask

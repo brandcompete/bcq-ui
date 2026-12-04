@@ -1,6 +1,6 @@
 # Idea: new components for the next releases
 
-Status: **ideas** (notes from 2026-12-02); `bc-stepper` is built (branch `feat_stepper`). Suggested order at the end.
+Status: **ideas** (notes from 2026-12-02); `bc-stepper` is built (branch `feat_stepper`); `bc-popover` is built (branch `feat/bc-popover`). Suggested order at the end.
 
 Picked to fill the gaps users notice first: the library already has most basics (forms, overlays, data display), but
 no date input, no anchored floating panel and no multi-step flow. Most of these can be assembled from existing
@@ -29,6 +29,7 @@ only) and `bc-dialog-box` (covers the screen).
 - Teleport to `body` (or a `teleport-to` prop), so `overflow: hidden` parents don't clip it.
 - Payoff: `bc-date-picker`, `bc-chip-input` suggestions and `bc-dropdown` could all use it; it also solves the
   roadmap item "bc-dropdown: dynamic dropdown position".
+- Built: own positioning (no `@floating-ui/dom` dependency). Differs from this plan: `teleport-to` defaults to `.bc-app` instead of `body` (the dark theme needs the `.bc-app` ancestor; `false` renders in place); the activator slot also gets `open`, `close` and `attrs` (aria attributes to bind on the button), the default slot gets `{ close }`; added `open-delay`/`close-delay` for `hover`, `disabled`, and the methods `open()`, `close()`, `toggle()`, `updatePosition()`. Nested popovers register with their parent (outside clicks, Escape). Not yet: an arrow pointing at the anchor, `width="anchor"` (match the anchor's width, for the dropdown), using it in `bc-dropdown`.
 
 ## 2. `<bc-date-picker>` + `<bc-calendar>` (forms)
 
