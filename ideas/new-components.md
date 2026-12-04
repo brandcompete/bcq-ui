@@ -1,9 +1,9 @@
 # Idea: new components for the next releases
 
-Status: **ideas** (notes from 2026-12-02); `bc-stepper` is built (branch `feat_stepper`); `bc-popover` is built (branch `feat/bc-popover`). Suggested order at the end.
+Status: **ideas** (notes from 2026-12-02).
 
 Picked to fill the gaps users notice first: the library already has most basics (forms, overlays, data display), but
-no date input, no anchored floating panel and no multi-step flow. Most of these can be assembled from existing
+no date input yet. Most of these can be assembled from existing
 components. `bc-date-picker`, `bc-stepper` and `bc-chip-input` existed in the previous (Vue 2) version of Becquerel,
 so their old API and demos are a starting point: port and adapt rather than design from scratch.
 
@@ -12,26 +12,7 @@ the common props (`color: 'primary'`, `variant`, `size`, `roundness`, `elevation
 `iconProvider: 'mdi'`), `bc-*` CSS classes from `componentCssClasses`. New components start with `npm run bcq:create`;
 `npm run bcq:docs-check` keeps their docs tables in sync once the props settle.
 
-## 1. `<bc-popover>` (overlay, building block)
-
-A floating panel anchored to any element, for real content (forms, lists, pickers). Sits between `bc-tooltip` (text
-only) and `bc-dialog-box` (covers the screen).
-
-- Props: `v-model:visible`, `anchor` (element, ref or CSS selector; default: the `activator` slot), `placement`
-  (`'bottom-start'`, `'top'`, `'right-end'`, ...), `offset`, `flip` (move to the opposite side when there's no room,
-  default `true`), `trigger` (`'click'`, `'hover'`, `'focus'`, `'manual'`), `close-on-click-outside`,
-  `close-on-escape`, `width` / `max-width` / `max-height`, `z-index`, plus `elevation`, `roundness`.
-- Slots: `activator` (`{ toggle, visible }`), `default`.
-- Events: `update:visible`.
-- Positioning: own small implementation (`getBoundingClientRect` + viewport checks, re-positioned on scroll/resize via
-  `ResizeObserver`) or `@floating-ui/dom` as a `dependency` (small, battle-tested, but a new runtime dependency of
-  the library). Decide before starting.
-- Teleport to `body` (or a `teleport-to` prop), so `overflow: hidden` parents don't clip it.
-- Payoff: `bc-date-picker`, `bc-chip-input` suggestions and `bc-dropdown` could all use it; it also solves the
-  roadmap item "bc-dropdown: dynamic dropdown position".
-- Built: own positioning (no `@floating-ui/dom` dependency). Differs from this plan: `teleport-to` defaults to `.bc-app` instead of `body` (the dark theme needs the `.bc-app` ancestor; `false` renders in place); the activator slot also gets `open`, `close` and `attrs` (aria attributes to bind on the button), the default slot gets `{ close }`; added `open-delay`/`close-delay` for `hover`, `disabled`, and the methods `open()`, `close()`, `toggle()`, `updatePosition()`. Nested popovers register with their parent (outside clicks, Escape). Not yet: an arrow pointing at the anchor, `width="anchor"` (match the anchor's width, for the dropdown), using it in `bc-dropdown`.
-
-## 2. `<bc-date-picker>` + `<bc-calendar>` (forms)
+## 1. `<bc-date-picker>` + `<bc-calendar>` (forms)
 
 The most obvious missing form control. `bc-calendar` is the month grid on its own (usable inline, e.g. for
 availability views); `bc-date-picker` is a `bc-text-field`-style input opening a `bc-calendar` in a `bc-popover`.
@@ -47,7 +28,7 @@ availability views); `bc-date-picker` is a `bc-text-field`-style input opening a
 - Open questions: the value as ISO string vs `Date` (ISO strings are timezone-safe and JSON-friendly: recommended);
   typing a date into the input (parse with `format`) or picking only; a time picker now or later.
 
-## 5. `<bc-command-palette>` (ui)
+## 2. `<bc-command-palette>` (ui)
 
 A Ctrl/⌘+K search dialog with keyboard navigation over actions or pages. Built from `bc-dialog-box`, `bc-text-field`,
 `bc-list` and `bc-kbd`, so it shows off the library.
@@ -60,35 +41,10 @@ A Ctrl/⌘+K search dialog with keyboard navigation over actions or pages. Built
 - The docs site could use it as its own search (all routes from `src/helpers/router.js`): the demo doubles as a
   real feature.
 
-## 6. Smaller additions
+## 3. Smaller additions
 
 - **`<bc-carousel>`**: slides (default slot, one child per slide), arrows, dots, swipe (pointer events), `autoplay`
   with `interval`, `loop`, `v-model:slide`. Combines well with `bc-lazy-image` / `bc-ambient-image`.
 - **`<bc-copy-btn>`**: a `bc-btn` that copies its `text` prop and briefly shows a check icon
   (`copied-icon`, `copied-duration`), emitting `copy`. The docs site already has the clipboard logic
   (`copyToClipboard` in `src/mixins/methods.js`) to move into the library.
-- **`<bc-otp-input>`**: `length` separate boxes for one-time codes, `v-model:value` (string), auto-advance, Backspace
-  goes back, pasting a whole code fills all boxes, `type` (`'number'`/`'text'`), `mask`, emitting `complete`.
-  Built and documented (differs from this plan: `v-model:value` is an array, one character per field; `characters`
-  (`'numeric'` default, `'alpha'`, `'alphanumeric'`, `'any'` or a RegExp) instead of `type`; refused characters show the
-  field in the error state). Also `label`, `hint`, `labels-uppercase`, visual-only `separators` (positions) + `separator`
-  (character or slot). Then: `complete`, `error`, `autofocus`, `clear()`/`focus()`, arrow keys/Home/End/Delete, per-field
-  `aria-label` (`field-label`) + `aria-describedby` (label, hint). Then: `uppercase`, `readonly` (native readonly:
-  focusable and copyable), `roundness`/`border-width` passed to the fields.
-
-## Not proposed (already covered)
-
-Accordion (`bc-collapsible`), toast (`bc-snackbar`, `bc-notification`), select/autocomplete (`bc-dropdown` with
-`searchable`), segmented control (`bc-btn-group`), stat/metric (`bc-kpi`), file input (`bc-upload`), tree
-(`bc-treeview`).
-
-## Suggested order
-
-1. `bc-popover`: small to moderate effort, and the base for 2 and 4 (and the dropdown positioning roadmap item).
-2. `bc-date-picker` / `bc-calendar`: biggest gap, biggest effort; port the Vue 2 version's API.
-3. `bc-chip-input` or `bc-stepper`: mid-size, both ports of the old versions.
-4. `bc-command-palette`: mid-size, also gives the docs site a search.
-5. The smaller ones whenever there's a gap in a release.
-
-Alternatively, or in between: a release finishing the open roadmap items of existing components (half-star
-`bc-rating`, full-width `bc-snackbar`/`bc-notification` on small screens, the rest of `bc-treeview`).

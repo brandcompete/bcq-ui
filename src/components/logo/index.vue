@@ -1,19 +1,6 @@
 <template>
   <bc-container tag="router-link" to="/" :title="getConfig.appName" :class="componentCssClasses">
-    <!-- decorative: the link's title names the site -->
     <img src="/images/icons/logo.svg" :alt="getConfig.appName" :class="[`${baseCss}-image`, 'm-auto', 'mt-2', 'mb-4']" :style="style" />
-<!--    <bc-reactive-style>-->
-<!--    .logo::before-->
-<!--    {-->
-<!--      content: "";-->
-<!--      position: absolute;-->
-<!--      padding: {{ borderWidth }}px;-->
-<!--      background: linear-gradient(45deg, {{ getConfig.homePageGradient[0] }}, {{ getConfig.homePageGradient[1] }});-->
-<!--      inset: 0;-->
-<!--      border-radius: inherit;-->
-<!--      mask: conic-gradient(#000 0 0) content-box exclude, conic-gradient(#000 0 0);-->
-<!--    }-->
-<!--    </bc-reactive-style>-->
   </bc-container>
 </template>
 <script>
