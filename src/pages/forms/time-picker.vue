@@ -143,10 +143,11 @@ export default {
       value: this.now(false, 1),
       visible: false,
       lastChange: null,
+      // the demos start at the current time (the meeting rounded to its quarter hour, within its office hours)
       examples: {
-        meeting: null,
-        alarm: '07:00',
-        lap: null
+        meeting: this.clampTime(this.now(false, 15), '08:00', '18:00'),
+        alarm: this.now(false, 1),
+        lap: this.now(true, 1)
       }
     }
   },
@@ -173,6 +174,13 @@ export default {
       const pad = value => String(value).padStart(2, '0')
       const minutes = Math.floor(date.getMinutes() / step) * step
       return `${pad(date.getHours())}:${pad(minutes)}${withSeconds ? `:${pad(date.getSeconds())}` : ''}`
+    },
+    // 'HH:mm' strings compare like times
+    clampTime (time, min, max) {
+      if (time < min) {
+        return min
+      }
+      return time > max ? max : time
     },
     onUpdateValue ($event) {
       this.log('@update:value', 'bc-time-picker', $event)

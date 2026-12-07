@@ -149,13 +149,16 @@ export default {
   data () {
     return {
       config: null,
-      value: null,
+      // methods are set up before data, so isoDate() is available here: the demos start at today
+      value: this.isoDate(),
       visible: false,
       lastChange: null,
       examples: {
-        booking: [],
-        report: [],
-        birthday: null
+        // three days from today (min-range 3, both ends included)
+        booking: [this.isoDate(), this.isoDate(2)],
+        // the last seven days, today included
+        report: [this.isoDate(-6), this.isoDate()],
+        birthday: this.isoDate()
       }
     }
   },

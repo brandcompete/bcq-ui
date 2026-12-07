@@ -175,7 +175,7 @@ export default {
     return {
       config: null,
       value: isoDate(),
-      rangeValue: [isoDate(2), isoDate(8)],
+      rangeValue: [isoDate(), isoDate(6)],
       month: isoDate().slice(0, 7),
       limits: {
         min: isoDate(-20),
