@@ -18,9 +18,35 @@ this.$bcq.loading(true)
 ```
 
 - Promise-based `confirm()` / `prompt()` remove most dialog boilerplate in apps.
-- The plugin creates its own `mitt` instance when the app has no `$emitter`: one setup step less (keep using the app's
-  one when it exists, so the event names keep working: no breaking change).
 - Types in `src/lib.d.ts` (augmenting `ComponentCustomProperties`).
+
+### Backwards compatibility: the event bus
+
+Decided (2026-12-07): no second bus system. `$bcq` is a layer over the existing `$emitter`, which the library creates
+only when the app hasn't (`mitt` is already a library dependency):
+
+```js
+// in BcqUi's install (app, opts)
+const globals = app.config.globalProperties
+if (!globals.$emitter) {
+  // no bus from the app: the library brings its own
+  globals.$emitter = mitt()
+}
+globals.$bcq = createApi(globals)
+```
+
+- **Existing apps don't change.** All current setups (`src/main.js`, the `create-becquerel` template,
+  `public/code/bcq-ui-main-js.md`) create `$emitter` before `app.use(BcqUi)`, so the check finds it and the library
+  uses their instance; every event name (`'bc-snackbar:message'`, ...) and app-side `this.$emitter.on()` keeps
+  working.
+- **New apps may skip the `mitt()` line**; `this.$emitter` still exists for app code.
+- **`$bcq` only emits the existing events** (e.g. `snackbar('Saved')` emits `'bc-snackbar:message'`), so old and new
+  calls can be mixed, even in one component.
+- **Rule: never keep a reference to the bus**; look up `globals.$emitter` on every call. An app that sets `$emitter`
+  after `app.use()` replaces the library's instance: the components follow (they read `this.$emitter` on every call),
+  a `$bcq` holding the first instance would emit to nobody. Optionally a development-only warning for that case.
+- The `mitt()` line stays in the docs snippet and the template as long as wanted, later marked optional. No deprecation,
+  no major version: nothing that works today stops working.
 
 ## 2. Global defaults and locale through `app.use()`
 
