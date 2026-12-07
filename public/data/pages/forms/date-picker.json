@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "pageTitle": "Date Picker for Vue3",
+    "keywords": [
+      "date picker",
+      "datepicker",
+      "date input",
+      "date range picker",
+      "calendar"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/date-picker.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": []
+    }],
+    "labels": {
+      "single": "Date",
+      "range": "Period",
+      "hint": "Type a date or pick one",
+      "today": "Today",
+      "next7Days": "Next 7 days",
+      "clear": "Clear"
+    },
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "solid"
+    ],
+    "size": [
+      "sm"
+    ],
+    "roundness": [
+      "sm"
+    ],
+    "roundnessOptions": [
+      "none",
+      "sm",
+      "md",
+      "lg",
+      "full"
+    ],
+    "locale": [
+      "en-GB"
+    ],
+    "format": [
+      "locale default"
+    ],
+    "formatOptions": [
+      "locale default",
+      "dd.MM.yyyy",
+      "d.M.yyyy",
+      "yyyy-MM-dd",
+      "MM/dd/yyyy"
+    ],
+    "months": [
+      "1"
+    ],
+    "monthsOptions": [
+      "1",
+      "2",
+      "3"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert",
+      "readonly"
+    ],
+    "booleanProps": {
+      "range": false,
+      "month-year-picker": true,
+      "clearable": true,
+      "editable": true,
+      "close-on-select": true,
+      "show-week-numbers": false,
+      "labels-uppercase": false,
+      "error": false
+    },
+    "demoOptions": {
+      "min-max": false,
+      "disabled-weekends": false,
+      "footer-slot": false
+    },
+    "examples": {
+      "booking": {
+        "caption": "booking: a range from today on, at least 2 nights (min-range 3), two months",
+        "label": "Check-in – check-out",
+        "hint": "Pick your arrival and departure",
+        "night": "night",
+        "nights": "nights"
+      },
+      "report": {
+        "caption": "reporting period: past dates, up to 92 days (max-range), presets in the footer slot",
+        "label": "Period",
+        "presets": {
+          "last7Days": "Last 7 days",
+          "last30Days": "Last 30 days",
+          "lastMonth": "Last month"
+        }
+      },
+      "birthday": {
+        "caption": "birthday: a fixed format, typed, or picked via the month/year picker (click the title)",
+        "label": "Date of birth",
+        "hint": "yyyy-mm-dd"
+      }
+    }
+  },
+  "documentation": {
+    "bc-date-picker": {
+      "props": {
+        "<code>v-model:</code>value": ["String|Array", false, "undefined", "The selected date as an ISO string (<code>'2026-12-02'</code>), or with <code>range</code> an array of two ISO strings in ascending order. Cleared, it is <code>null</code> (<code>[]</code> with <code>range</code>)"],
+        "<code>v-model:</code>month": ["String", false, "undefined", "The (first) month shown in the calendar, as <code>'YYYY-MM'</code>. Without it the calendar opens on the month of the selected date, or on the current month"],
+        "<code>v-model:</code>visible": ["Boolean", false, false, "Whether the calendar is open"],
+        "allow-disabled-in-range": ["Boolean", false, false, "With <code>range</code>: lets a range span disabled dates. By default a range can't cross one: once the start is picked, the days beyond the nearest disabled date are disabled, and such a typed range is refused"],
+        "block": ["Boolean", false, true, "Takes the full width of its container, otherwise it is <code>width</code> wide"],
+        "calendar-props": ["Object", false, "{}", "Further <a href='/ui/calendar' v-link>calendar</a> props, e.g. <code>{ roundness: 'md', labels: { ... } }</code>"],
+        "clearable": ["Boolean", false, false, "Shows a clear icon in the field"],
+        "close-on-select": ["Boolean", false, true, "Closes the calendar once a date (or with <code>range</code> the end of the range) is picked"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, used by the calendar"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "disabled-dates": ["Array|Function", false, "undefined", "Dates that can't be picked or typed: an array of ISO strings, or a function receiving an ISO string and returning <code>true</code> for a disabled date"],
+        "editable": ["Boolean", false, true, "Dates can be typed into the field (in <code>format</code>). With <code>false</code> they can only be picked"],
+        "error": ["Boolean", false, false, "Shows the field in the error state"],
+        "first-day-of-week": ["Number", false, 1, "The first column of the calendar's weeks, <code>0</code> (Sunday) to <code>6</code> (Saturday)"],
+        "format": ["String", false, "undefined", "How dates are shown and typed, with the tokens <code>yyyy</code>, <code>yy</code>, <code>MM</code>, <code>M</code>, <code>dd</code> and <code>d</code>, e.g. <code>'dd.MM.yyyy'</code>. Defaults to the numeric date format of <code>locale</code> (<code>'dd/MM/yyyy'</code> for <code>en-GB</code>, <code>'MM/dd/yyyy'</code> for <code>en-US</code>). Typing is lenient: single digits, a 2-digit year and spaces around the separators are accepted"],
+        "hint": ["String", false, "undefined", "The text field's hint"],
+        "icon": ["String", false, "'calendar-month'", "The field's icon, which also opens and closes the calendar"],
+        "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
+        "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
+        "label": ["String", false, "undefined", "The text field's label"],
+        "labels-uppercase": ["Boolean", false, false, "Uppercase label and hint"],
+        "locale": ["String", false, "undefined", "BCP 47 locale of the default <code>format</code> and the calendar's month and weekday names, e.g. <code>'de-DE'</code>. Defaults to the browser's locale"],
+        "max": ["String", false, "undefined", "The latest date that can be picked or typed, as an ISO string"],
+        "max-range": ["Number", false, "undefined", "With <code>range</code>: the longest range in days, both ends included, e.g. <code>90</code>"],
+        "min": ["String", false, "undefined", "The earliest date that can be picked or typed, as an ISO string"],
+        "min-range": ["Number", false, "undefined", "With <code>range</code>: the shortest range in days, both ends included, e.g. <code>3</code> for a stay of at least two nights"],
+        "months": ["Number", false, 1, "Number of months shown side by side in the calendar"],
+        "months-before": ["Number", false, 0, "With <code>months</code>: how many of the shown months come before the selected (or current) month, for picking past ranges"],
+        "month-year-picker": ["Boolean", false, true, "The month title is a button that switches to a month grid, whose year title switches to a year grid, for jumping to distant dates (e.g. a birthday)"],
+        "name": ["String", false, "undefined", "The input's <code>name</code>"],
+        "placeholder": ["String", false, "undefined", "The field's placeholder. Defaults to <code>format</code> in lowercase (e.g. <code>dd.mm.yyyy</code>, twice with <code>range</code>)"],
+        "placement": ["String", false, "'bottom-start'", "Where the calendar opens, one of the <a href='/ui/popover' v-link>popover</a> placements"],
+        "popover-props": ["Object", false, "{}", "Further <a href='/ui/popover' v-link>popover</a> props, e.g. <code>{ elevation: 'md', teleportTo: false }</code>. The panel is at least as wide as the field (<code>{ matchAnchorWidth: false }</code> turns that off)"],
+        "range": ["Boolean", false, false, "Picks a date range: two clicks in the calendar, or two dates typed with the <code>separator</code> between them. <code>value</code> is then an array of two dates"],
+        "readonly": ["Boolean", false, false, "Shows the value without letting it change"],
+        "roundness": ["String", false, "'sm'", "Text field roundness. One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "separator": ["String", false, "' – '", "Between the two dates of a range in the field. Typing also accepts a spaced hyphen (<code>' - '</code>)"],
+        "show-outside-days": ["Boolean", false, true, "Shows the days of the neighbouring months in the calendar"],
+        "show-week-numbers": ["Boolean", false, false, "Adds the ISO 8601 week numbers to the calendar"],
+        "size": ["String", false, "'sm'", "Font size of the field and the calendar. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "text-field-props": ["Object", false, "{}", "Further <a href='/forms/text-field' v-link>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"],
+        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, used for the selected dates"],
+        "weekday-format": ["String", false, "'short'", "Length of the calendar's weekday names, one of <code>'narrow'</code>, <code>'short'</code> or <code>'long'</code>"],
+        "width": ["String", false, "'16em'", "Width of the field without <code>block</code>"]
+      },
+      "slots": {
+        "day": ["The content of a calendar day, see the <a href='/ui/calendar' v-link>calendar</a>'s <code>day</code> slot"],
+        "footer": ["Below the calendar, e.g. for preset buttons. Slot props: <code>select(value)</code> (picks a date or a range), <code>clear()</code> and <code>close()</code>"]
+      },
+      "events": {
+        "change": ["String|Array|null", "Emitted when the value is final and differs from the last one: on picking, on clearing, and after typing on Enter, leaving the field or closing. Unlike <code>update:value</code> not on every typed date, e.g. for saving"],
+        "update:value": ["String|Array|null", "Emitted on updating the <code>v-model:value</code>: on picking, on typing a valid date (or range) and on clearing"],
+        "update:month": ["String", "Emitted on updating the <code>v-model:month</code>, when the calendar moves to another month"],
+        "update:visible": ["Boolean", "Emitted on updating the <code>v-model:visible</code>, when the calendar opens or closes"],
+        "default": ["Default" ,"Default JavaScript events"]
+      },
+      "methods": {
+        "open()": ["-", "Opens the calendar"],
+        "close()": ["-", "Closes the calendar"],
+        "toggle()": ["-", "Opens or closes the calendar"],
+        "focus()": ["-", "Focuses the text field"],
+        "clear()": ["-", "Clears the value"],
+        "select(value)": ["-", "Picks a date (an ISO string) or with <code>range</code> a range (an array of two)"]
+      }
+    }
+  }
+}

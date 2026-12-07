@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.6.0",
+  "version": "3.7.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -1042,6 +1042,201 @@
           }
         },
         {
+          "name": "BcCalendar",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcCalendar"
+          },
+          "description": "The <code>calendar</code> component is an inline month view for picking a date, or with <code>range</code> a date range, bound with <code>v-model:value</code> as timezone-safe ISO strings (<code>'2026-12-02'</code>). Month and weekday names come from <code>Intl.DateTimeFormat</code> in the given <code>locale</code>, without a date library. Limit the choice with <code>min</code>, <code>max</code> and <code>disabled-dates</code>, show several <code>months</code> side by side, follow the shown month with <code>v-model:month</code> (e.g. to load its data) and mark days with the <code>day</code> slot. For a date input, use the <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date picker</a>. Arrow keys, Home/End and PageUp/PageDown move the focus, Enter selects.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/calendar/",
+          "props": [
+            {
+              "name": "allow-disabled-in-range",
+              "type": "boolean",
+              "default": "false",
+              "description": "With <code>range</code>: lets a range span disabled dates. By default a range can't cross one: once the start is picked, the days beyond the nearest disabled date are disabled"
+            },
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "false",
+              "description": "Takes the full width of its container"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, used for the selected dates, the range and the navigation buttons"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "disabled-dates",
+              "type": [
+                "any[]",
+                "(...args: any[]) => any"
+              ],
+              "description": "Dates that can't be selected: an array of ISO strings, or a function receiving an ISO string and returning <code>true</code> for a disabled date"
+            },
+            {
+              "name": "first-day-of-week",
+              "type": "number",
+              "default": "1",
+              "description": "The first column of the week, <code>0</code> (Sunday) to <code>6</code> (Saturday)"
+            },
+            {
+              "name": "font-weight",
+              "type": "string",
+              "default": "'medium'",
+              "description": "Font weight of the month title. One of the CSS <code>font-weight</code> <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> classes"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."
+            },
+            {
+              "name": "icons",
+              "type": "Record<string, any>",
+              "default": "{ prev: 'chevron-left', next: 'chevron-right' }",
+              "description": "Icons of the previous and next month buttons"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the component without a visual clue"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{ prev: 'Previous month', next: 'Next month', prevYear: 'Previous year', nextYear: 'Next year', prevYears: 'Previous years', nextYears: 'Next years', week: '#' }",
+              "description": "Accessible labels of the previous and next buttons (by month, and in the month/year picker by year and by 12 years) and the header of the week numbers column. Keys left out keep their default"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "BCP 47 locale of the month and weekday names, e.g. <code>'de-DE'</code>, formatted with <code>Intl.DateTimeFormat</code>. Defaults to the browser's locale"
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "description": "The latest selectable date, as an ISO string"
+            },
+            {
+              "name": "max-range",
+              "type": "number",
+              "description": "With <code>range</code>: the longest range in days, both ends included (once the start is picked, the days beyond it are disabled), e.g. <code>90</code>"
+            },
+            {
+              "name": "min",
+              "type": "string",
+              "description": "The earliest selectable date, as an ISO string"
+            },
+            {
+              "name": "min-range",
+              "type": "number",
+              "description": "With <code>range</code>: the shortest range in days, both ends included, e.g. <code>3</code> for a stay of at least two nights. Picking the start again then cancels the pick"
+            },
+            {
+              "name": "month",
+              "type": "string",
+              "description": "The (first) month shown, as <code>'YYYY-MM'</code>. Without it the calendar starts on the month of the selected date, or on the current month (see <code>months-before</code>)"
+            },
+            {
+              "name": "month-year-picker",
+              "type": "boolean",
+              "default": "true",
+              "description": "The month title is a button that switches to a month grid, whose year title switches to a year grid, for jumping to distant dates (e.g. a birthday). Arrow keys, PageUp/PageDown and Enter work there too; Escape goes back"
+            },
+            {
+              "name": "months",
+              "type": "number",
+              "default": "1",
+              "description": "Number of months shown side by side (wrapping when there's no room), e.g. <code>2</code> to pick a range across a month boundary without navigating. One previous/next pair moves them all; between two months the outside days are hidden"
+            },
+            {
+              "name": "months-before",
+              "type": "number",
+              "default": "0",
+              "description": "With <code>months</code>: how many of the shown months come before the month the calendar starts on (the selected date's or the current one), e.g. <code>months: 3</code> with <code>months-before: 2</code> shows the last two months and the current one, for picking past ranges. Ignored when <code>v-model:month</code> is set"
+            },
+            {
+              "name": "range",
+              "type": "boolean",
+              "default": "false",
+              "description": "Selects a date range: the first click sets the start, the second the end (Escape cancels). <code>value</code> is then an array of two dates"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'full'",
+              "description": "Shape of the day cells and navigation buttons. One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "show-outside-days",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the days of the previous and next months that fill the first and last weeks; clicking one also moves to its month"
+            },
+            {
+              "name": "show-week-numbers",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds a column with the ISO 8601 week numbers"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Component font size, which also scales the day cells. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "value",
+              "type": [
+                "string",
+                "any[]"
+              ],
+              "description": "The selected date as an ISO string (<code>'2026-12-02'</code>), or with <code>range</code> an array of two ISO strings (<code>['2026-12-02', '2026-12-09']</code>), always in ascending order"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, used for the selected dates"
+            },
+            {
+              "name": "weekday-format",
+              "type": "string",
+              "default": "'short'",
+              "description": "Length of the weekday names, one of <code>'narrow'</code>, <code>'short'</code> or <code>'long'</code>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:month",
+                "description": "Emitted on updating the <code>v-model:month</code>, when navigating to another month (e.g. to load its data)"
+              },
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>: on selecting a date, or with <code>range</code> on selecting the end of a range"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "day",
+              "description": "The content of a day cell (default: the day of month). Slot props: <code>date</code> (ISO string), <code>day</code>, <code>label</code>, <code>outside</code>, <code>today</code>, <code>disabled</code>, <code>selected</code>, <code>rangeStart</code>, <code>rangeEnd</code>, <code>inRange</code>, <code>band</code>"
+            }
+          ]
+        },
+        {
           "name": "BcCard",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -1948,6 +2143,193 @@
           }
         },
         {
+          "name": "BcCommandPalette",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcCommandPalette"
+          },
+          "description": "The <code>command-palette</code> component is a <kbd>⌘</kbd> <kbd>K</kbd> / <kbd>Ctrl</kbd> <kbd>K</kbd> search dialog for jumping to pages or running actions from the keyboard. Pass it a flat list of <code>items</code> (label, icon, group, keywords, description, shortcut) and handle the <code>select</code> event; it filters while typing (accents and case ignored, matches highlighted, optionally fuzzy), groups the results, and handles the arrow keys, Enter and Escape. The <code>shortcut</code> opens it from anywhere on the page, and the <code>item</code>, <code>empty</code> and <code>footer</code> slots customize it. Try the demo: it searches this site.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/command-palette/",
+          "props": [
+            {
+              "name": "backdrop-blur",
+              "type": "boolean",
+              "default": "true",
+              "description": "Blurs the page behind the palette"
+            },
+            {
+              "name": "close-on-select",
+              "type": "boolean",
+              "default": "true",
+              "description": "Closes the palette after an item is selected"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the active item"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'3xl'",
+              "description": "Shadow of the panel"
+            },
+            {
+              "name": "fuzzy-search",
+              "type": "boolean",
+              "default": "false",
+              "description": "Also matches the typed characters in order (e.g. <code>dtp</code> finds <i>Date Picker</i>). Without it, every typed word must appear in the label, keywords, group or description"
+            },
+            {
+              "name": "hints",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the keyboard hints (↑ ↓, ↵, Esc) at the bottom; replaced by the <code>footer</code> slot"
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "default": "'magnify'",
+              "description": "Icon of the search field"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Icon provider of the search field and the items' icons"
+            },
+            {
+              "name": "items",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The items: <code>[{ label, value, icon, group, keywords, description, shortcut, disabled }]</code>. Only <code>label</code> is required. Items with the same <code>group</code> are listed under it; <code>keywords</code> (an array or string) are searched but not shown; <code>shortcut</code> (e.g. <code>'mod+shift+p'</code>) is only displayed, as keys"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers and the hints, merged over <code>{ dialog: 'Command palette', results: 'Results', navigate: 'to navigate', select: 'to select', close: 'to close' }</code>"
+            },
+            {
+              "name": "max-height",
+              "type": "string",
+              "default": "'min(26em, 60vh)'",
+              "description": "Maximum height of the results; longer lists scroll"
+            },
+            {
+              "name": "max-results",
+              "type": "number",
+              "description": "Shows at most this many results, the best first"
+            },
+            {
+              "name": "no-results-text",
+              "type": "string",
+              "default": "'No results'",
+              "description": "Shown when nothing matches; replaced by the <code>empty</code> slot"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "default": "'Type a command or search…'",
+              "description": "Placeholder of the search field"
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "default": "''",
+              "description": "The search text; cleared when the palette closes"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'xl'",
+              "description": "Border radius of the panel"
+            },
+            {
+              "name": "shortcut",
+              "type": "string",
+              "default": "'mod+k'",
+              "description": "The keys that open and close the palette from anywhere on the page: modifiers (<code>mod</code>, which is ⌘ on macOS and Ctrl elsewhere, <code>ctrl</code>, <code>meta</code>, <code>alt</code>, <code>shift</code>) and a key, joined with <code>+</code>. <code>null</code> turns it off"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'md'",
+              "description": "Font size of the palette"
+            },
+            {
+              "name": "teleport-to",
+              "type": [
+                "string",
+                "boolean"
+              ],
+              "default": "'.bc-app'",
+              "description": "Where the palette is rendered (a CSS selector), so no parent can clip it; <code>false</code> renders it in place"
+            },
+            {
+              "name": "top",
+              "type": "string",
+              "default": "'12vh'",
+              "description": "Distance of the panel from the top of the viewport. The panel isn't centered vertically, so the search field stays put while the results change"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'soft'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, for the active item"
+            },
+            {
+              "name": "visible",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the palette is open. The palette also opens and closes itself (shortcut, Escape, outside click, selecting), so it works without <code>v-model</code>"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "default": "'640px'",
+              "description": "Width of the panel, at most the viewport's width minus a margin"
+            },
+            {
+              "name": "z-index",
+              "type": "number",
+              "default": "1200",
+              "description": "z-index of the palette"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "select",
+                "description": "Emitted when an item is selected (click or Enter), with the item"
+              },
+              {
+                "name": "update:query",
+                "description": "Emitted on updating the <code>v-model:query</code>"
+              },
+              {
+                "name": "update:visible",
+                "description": "Emitted on updating the <code>v-model:visible</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "item",
+              "description": "Custom content of an item. Slot props: <code>{ item, active, segments }</code>; <code>segments</code> is the label split into <code>{ text, match }</code> parts, to highlight the matched characters"
+            },
+            {
+              "name": "empty",
+              "description": "Shown when nothing matches, instead of <code>no-results-text</code>. Slot props: <code>{ query }</code>"
+            },
+            {
+              "name": "footer",
+              "description": "Replaces the keyboard hints at the bottom. Slot props: <code>{ close, query }</code>"
+            }
+          ]
+        },
+        {
           "name": "BcContainer",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -2348,6 +2730,304 @@
             {
               "name": "footer",
               "description": "Footer slot"
+            }
+          ]
+        },
+        {
+          "name": "BcDatePicker",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcDatePicker"
+          },
+          "description": "The <code>date-picker</code> component is a <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text field</a> that opens a <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a> in a <a href=\"https://bcq-ui.brandcompete.com/ui/popover/\">popover</a>, for a single date or with <code>range</code> a date range, bound with <code>v-model:value</code> as ISO strings. Dates can be picked or typed: the <code>format</code> defaults to the <code>locale</code>'s (e.g. <code>dd.mm.yyyy</code>) and the value follows as soon as the text is a valid date. It supports every calendar option (<code>min</code>, <code>max</code>, <code>disabled-dates</code>, several <code>months</code>), a <code>footer</code> slot for presets, and ArrowDown, Enter and Escape on the keyboard. For times, use the <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time picker</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/date-picker/",
+          "props": [
+            {
+              "name": "allow-disabled-in-range",
+              "type": "boolean",
+              "default": "false",
+              "description": "With <code>range</code>: lets a range span disabled dates. By default a range can't cross one: once the start is picked, the days beyond the nearest disabled date are disabled, and such a typed range is refused"
+            },
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "true",
+              "description": "Takes the full width of its container, otherwise it is <code>width</code> wide"
+            },
+            {
+              "name": "calendar-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Further <a href='https://bcq-ui.brandcompete.com/ui/calendar/'>calendar</a> props, e.g. <code>{ roundness: 'md', labels: { ... } }</code>"
+            },
+            {
+              "name": "clearable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a clear icon in the field"
+            },
+            {
+              "name": "close-on-select",
+              "type": "boolean",
+              "default": "true",
+              "description": "Closes the calendar once a date (or with <code>range</code> the end of the range) is picked"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, used by the calendar"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "disabled-dates",
+              "type": [
+                "any[]",
+                "(...args: any[]) => any"
+              ],
+              "description": "Dates that can't be picked or typed: an array of ISO strings, or a function receiving an ISO string and returning <code>true</code> for a disabled date"
+            },
+            {
+              "name": "editable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Dates can be typed into the field (in <code>format</code>). With <code>false</code> they can only be picked"
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the field in the error state"
+            },
+            {
+              "name": "first-day-of-week",
+              "type": "number",
+              "default": "1",
+              "description": "The first column of the calendar's weeks, <code>0</code> (Sunday) to <code>6</code> (Saturday)"
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "description": "How dates are shown and typed, with the tokens <code>yyyy</code>, <code>yy</code>, <code>MM</code>, <code>M</code>, <code>dd</code> and <code>d</code>, e.g. <code>'dd.MM.yyyy'</code>. Defaults to the numeric date format of <code>locale</code> (<code>'dd/MM/yyyy'</code> for <code>en-GB</code>, <code>'MM/dd/yyyy'</code> for <code>en-US</code>). Typing is lenient: single digits, a 2-digit year and spaces around the separators are accepted"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "The text field's hint"
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "default": "'calendar-month'",
+              "description": "The field's icon, which also opens and closes the calendar"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the component without a visual clue"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The text field's label"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Uppercase label and hint"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "BCP 47 locale of the default <code>format</code> and the calendar's month and weekday names, e.g. <code>'de-DE'</code>. Defaults to the browser's locale"
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "description": "The latest date that can be picked or typed, as an ISO string"
+            },
+            {
+              "name": "max-range",
+              "type": "number",
+              "description": "With <code>range</code>: the longest range in days, both ends included, e.g. <code>90</code>"
+            },
+            {
+              "name": "min",
+              "type": "string",
+              "description": "The earliest date that can be picked or typed, as an ISO string"
+            },
+            {
+              "name": "min-range",
+              "type": "number",
+              "description": "With <code>range</code>: the shortest range in days, both ends included, e.g. <code>3</code> for a stay of at least two nights"
+            },
+            {
+              "name": "month",
+              "type": "string",
+              "description": "The (first) month shown in the calendar, as <code>'YYYY-MM'</code>. Without it the calendar opens on the month of the selected date, or on the current month"
+            },
+            {
+              "name": "month-year-picker",
+              "type": "boolean",
+              "default": "true",
+              "description": "The month title is a button that switches to a month grid, whose year title switches to a year grid, for jumping to distant dates (e.g. a birthday)"
+            },
+            {
+              "name": "months",
+              "type": "number",
+              "default": "1",
+              "description": "Number of months shown side by side in the calendar"
+            },
+            {
+              "name": "months-before",
+              "type": "number",
+              "default": "0",
+              "description": "With <code>months</code>: how many of the shown months come before the selected (or current) month, for picking past ranges"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The input's <code>name</code>"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "description": "The field's placeholder. Defaults to <code>format</code> in lowercase (e.g. <code>dd.mm.yyyy</code>, twice with <code>range</code>)"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "'bottom-start'",
+              "description": "Where the calendar opens, one of the <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> placements"
+            },
+            {
+              "name": "popover-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Further <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> props, e.g. <code>{ elevation: 'md', teleportTo: false }</code>. The panel is at least as wide as the field (<code>{ matchAnchorWidth: false }</code> turns that off)"
+            },
+            {
+              "name": "range",
+              "type": "boolean",
+              "default": "false",
+              "description": "Picks a date range: two clicks in the calendar, or two dates typed with the <code>separator</code> between them. <code>value</code> is then an array of two dates"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the value without letting it change"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Text field roundness. One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "separator",
+              "type": "string",
+              "default": "' – '",
+              "description": "Between the two dates of a range in the field. Typing also accepts a spaced hyphen (<code>' - '</code>)"
+            },
+            {
+              "name": "show-outside-days",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the days of the neighbouring months in the calendar"
+            },
+            {
+              "name": "show-week-numbers",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds the ISO 8601 week numbers to the calendar"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size of the field and the calendar. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "text-field-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Further <a href='https://bcq-ui.brandcompete.com/forms/text-field/'>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"
+            },
+            {
+              "name": "value",
+              "type": [
+                "string",
+                "any[]"
+              ],
+              "description": "The selected date as an ISO string (<code>'2026-12-02'</code>), or with <code>range</code> an array of two ISO strings in ascending order. Cleared, it is <code>null</code> (<code>[]</code> with <code>range</code>)"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, used for the selected dates"
+            },
+            {
+              "name": "visible",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the calendar is open"
+            },
+            {
+              "name": "weekday-format",
+              "type": "string",
+              "default": "'short'",
+              "description": "Length of the calendar's weekday names, one of <code>'narrow'</code>, <code>'short'</code> or <code>'long'</code>"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "default": "'16em'",
+              "description": "Width of the field without <code>block</code>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "change",
+                "description": "Emitted when the value is final and differs from the last one: on picking, on clearing, and after typing on Enter, leaving the field or closing. Unlike <code>update:value</code> not on every typed date, e.g. for saving"
+              },
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>: on picking, on typing a valid date (or range) and on clearing"
+              },
+              {
+                "name": "update:visible",
+                "description": "Emitted on updating the <code>v-model:visible</code>, when the calendar opens or closes"
+              },
+              {
+                "name": "update:month",
+                "description": "Emitted on updating the <code>v-model:month</code>, when the calendar moves to another month"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "day",
+              "description": "The content of a calendar day, see the <a href='https://bcq-ui.brandcompete.com/ui/calendar/'>calendar</a>'s <code>day</code> slot"
+            },
+            {
+              "name": "footer",
+              "description": "Below the calendar, e.g. for preset buttons. Slot props: <code>select(value)</code> (picks a date or a range), <code>clear()</code> and <code>close()</code>"
             }
           ]
         },
@@ -4438,6 +5118,12 @@
               "description": "Moves the panel to the opposite side of the anchor when it doesn't fit in the viewport on the side set by <code>placement</code> and there is more room on the other side. Along the anchor, the panel is always kept inside the viewport"
             },
             {
+              "name": "match-anchor-width",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the panel at least as wide as the anchor when it opens above or below it"
+            },
+            {
               "name": "max-height",
               "type": "string",
               "description": "Maximum height of the panel, any CSS length; longer content scrolls"
@@ -6213,7 +6899,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcTextField"
           },
-          "description": "Our <code>bc-text-field component</code> is an HTML input/textarea on steroids, designed to handle almost any text-entry scenario with a single, consistent API. It supports all common input types, including text, password, number, email, tel, date, datetime-local, month, etc., as well as multi-line textarea mode (with optional auto-resize). Built-in left and right icons make it easy to add visual cues, actions, or status indicators without extra markup. The component provides a flexible, polished foundation for <a href=\"https://bcq-ui.brandcompete.com/forms/\">forms</a> and data-entry interfaces across your Vue applications.",
+          "description": "Our <code>bc-text-field component</code> is an HTML input/textarea on steroids, designed to handle almost any text-entry scenario with a single, consistent API. It supports all common input types, including text, password, number, email, tel, date, datetime-local, month, etc., as well as multi-line textarea mode (with optional auto-resize). The date and time types use the browser's native pickers; for a consistent, styleable alternative, use the <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date picker</a> (with ranges) or the <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time picker</a>. Built-in left and right icons make it easy to add visual cues, actions, or status indicators without extra markup. The component provides a flexible, polished foundation for <a href=\"https://bcq-ui.brandcompete.com/forms/\">forms</a> and data-entry interfaces across your Vue applications.",
           "doc-url": "https://bcq-ui.brandcompete.com/forms/text-field/",
           "props": [
             {
@@ -6594,6 +7280,234 @@
               }
             ]
           }
+        },
+        {
+          "name": "BcTimePicker",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcTimePicker"
+          },
+          "description": "The <code>time-picker</code> component is a <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text field</a> that opens a clock face, or scrollable columns for hours, minutes and optionally seconds with <code>view=\"columns\"</code>, in a <a href=\"https://bcq-ui.brandcompete.com/ui/popover/\">popover</a>, bound with <code>v-model:value</code> as a 24-hour string (<code>'14:30'</code>). Times can be picked or typed (<code>9:30</code>, <code>0930</code>, <code>9.30 pm</code>); the 12- or 24-hour display and the AM/PM words follow the <code>locale</code>. Limit the choice with <code>min</code>, <code>max</code> and <code>minute-step</code>, and add buttons such as Now with the <code>footer</code> slot. For dates, use the <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date picker</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/time-picker/",
+          "props": [
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "true",
+              "description": "Takes the full width of its container, otherwise it is <code>width</code> wide"
+            },
+            {
+              "name": "clearable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a clear icon in the field"
+            },
+            {
+              "name": "close-on-select",
+              "type": "boolean",
+              "default": "true",
+              "description": "Closes the panel after <code>select()</code> (e.g. a button in the <code>footer</code> slot). Picking in the columns keeps it open"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the selected options"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "editable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Times can be typed into the field. With <code>false</code> they can only be picked"
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the field in the error state"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "The text field's hint"
+            },
+            {
+              "name": "hour12",
+              "type": "boolean",
+              "default": "null",
+              "description": "<code>true</code> for a 12-hour clock with an AM/PM column, <code>false</code> for 24 hours. <code>null</code> follows the <code>locale</code> (e.g. 12 hours for <code>en-US</code>, 24 for <code>de-DE</code>)"
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "default": "'clock-outline'",
+              "description": "The field's icon, which also opens and closes the panel"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the component without a visual clue"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The text field's label"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{ hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM' }",
+              "description": "Accessible labels of the columns. Keys left out keep their default"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Uppercase label and hint"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "BCP 47 locale of the clock (12 or 24 hours, unless <code>hour12</code>) and of the AM/PM words, e.g. <code>'ko-KR'</code>. Defaults to the browser's locale"
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "description": "The latest time that can be picked or typed, <code>'HH:mm'</code> or <code>'HH:mm:ss'</code>"
+            },
+            {
+              "name": "min",
+              "type": "string",
+              "description": "The earliest time that can be picked or typed, <code>'HH:mm'</code> or <code>'HH:mm:ss'</code>. Without a value, picking starts from it"
+            },
+            {
+              "name": "minute-step",
+              "type": "number",
+              "default": "1",
+              "description": "The minutes offered, e.g. <code>15</code> for 00, 15, 30 and 45. Typed times must be on a step too"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The input's <code>name</code>"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "description": "The field's placeholder. Defaults to <code>hh:mm</code> (<code>hh:mm:ss</code> with <code>seconds</code>, plus AM/PM for a 12-hour clock)"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "'bottom-start'",
+              "description": "Where the panel opens, one of the <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> placements"
+            },
+            {
+              "name": "popover-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Further <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> props, e.g. <code>{ elevation: 'md', teleportTo: false }</code>. The panel is at least as wide as the field (<code>{ matchAnchorWidth: false }</code> turns that off)"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the value without letting it change"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Text field roundness. One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "second-step",
+              "type": "number",
+              "default": "1",
+              "description": "With <code>seconds</code>: the seconds offered, e.g. <code>5</code>"
+            },
+            {
+              "name": "seconds",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds a seconds column; the value is then <code>'HH:mm:ss'</code>"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size of the field and the panel. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "text-field-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Further <a href='https://bcq-ui.brandcompete.com/forms/text-field/'>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "description": "The time as a 24-hour string, <code>'HH:mm'</code> (<code>'14:30'</code>), or with <code>seconds</code> <code>'HH:mm:ss'</code>. No date and no timezone. Cleared, it is <code>null</code>"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, for the selected options"
+            },
+            {
+              "name": "view",
+              "type": "string",
+              "default": "'clock'",
+              "description": "The panel: <code>clock</code> (a clock face: pick or drag the hand, the hours first, then the minutes and seconds; a 24-hour clock has the hours 13-23 and 00 on an inner ring; arrow keys move the hand, PageUp/PageDown by five) or <code>columns</code> (scrollable lists of hours, minutes and seconds)"
+            },
+            {
+              "name": "visible",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the panel is open"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "description": "Width of the field without <code>block</code>. Defaults to a width that fits the time (wider with seconds, AM/PM or <code>clearable</code>)"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "change",
+                "description": "Emitted when the value is final and differs from the last one: when the panel closes after picking, on clearing, on <code>select()</code>, and after typing on Enter or leaving the field. Unlike <code>update:value</code> not on every pick or typed time, e.g. for saving"
+              },
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>: on every pick in the columns, on typing a valid time and on clearing"
+              },
+              {
+                "name": "update:visible",
+                "description": "Emitted on updating the <code>v-model:visible</code>, when the panel opens or closes"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "footer",
+              "description": "Below the columns, e.g. for a Now button. Slot props: <code>select(value)</code> (sets a time), <code>clear()</code> and <code>close()</code>"
+            }
+          ]
         },
         {
           "name": "BcToolbar",

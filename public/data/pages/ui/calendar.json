@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "pageTitle": "Calendar for Vue3",
+    "keywords": [
+      "calendar",
+      "date",
+      "date range",
+      "month view",
+      "inline calendar"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/calendar.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "solid"
+    ],
+    "size": [
+      "sm"
+    ],
+    "roundness": [
+      "full"
+    ],
+    "roundnessOptions": [
+      "none",
+      "sm",
+      "md",
+      "lg",
+      "full"
+    ],
+    "locale": [
+      "en-GB"
+    ],
+    "firstDayOfWeek": [
+      "1"
+    ],
+    "firstDayOfWeekOptions": [
+      "0",
+      "1",
+      "6"
+    ],
+    "weekdayNames": {
+      "0": "Sunday",
+      "1": "Monday",
+      "6": "Saturday"
+    },
+    "weekdayFormat": [
+      "short"
+    ],
+    "weekdayFormatOptions": [
+      "narrow",
+      "short",
+      "long"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "booleanProps": {
+      "month-year-picker": true,
+      "show-week-numbers": false,
+      "show-outside-days": true
+    },
+    "demoOptions": {
+      "min-max": false,
+      "disabled-weekends": false,
+      "day-slot": false
+    },
+    "range": {
+      "months": [
+        "2"
+      ],
+      "monthsOptions": [
+        "1",
+        "2",
+        "3"
+      ],
+      "monthsBefore": [
+        "0"
+      ],
+      "monthsBeforeOptions": [
+        "0",
+        "1",
+        "2"
+      ],
+      "minRange": [
+        "none"
+      ],
+      "minRangeOptions": [
+        "none",
+        "3",
+        "7"
+      ],
+      "maxRange": [
+        "none"
+      ],
+      "maxRangeOptions": [
+        "none",
+        "7",
+        "14"
+      ],
+      "allowDisabledInRange": false,
+      "disabledWeekends": false
+    },
+    "examples": {
+      "range": {
+        "caption": "range: click a start date, then an end date (Escape cancels); months-before 1 or 2 shows the past months first; with min-range, max-range or disabled weekends, the days that can't end the range are disabled once the start is picked",
+        "presetsCaption": "set the value from outside",
+        "presets": {
+          "next7Days": "Next 7 days",
+          "next14Days": "Next 14 days",
+          "thisMonth": "This month",
+          "nextMonth": "Next month"
+        },
+        "clear": "Clear",
+        "selectedCaption": "selected range",
+        "none": "No range selected",
+        "day": "day",
+        "days": "days",
+        "night": "night",
+        "nights": "nights"
+      }
+    }
+  },
+  "documentation": {
+    "bc-calendar": {
+      "props": {
+        "<code>v-model:</code>value": ["String|Array", false, "undefined", "The selected date as an ISO string (<code>'2026-12-02'</code>), or with <code>range</code> an array of two ISO strings (<code>['2026-12-02', '2026-12-09']</code>), always in ascending order"],
+        "<code>v-model:</code>month": ["String", false, "undefined", "The (first) month shown, as <code>'YYYY-MM'</code>. Without it the calendar starts on the month of the selected date, or on the current month (see <code>months-before</code>)"],
+        "allow-disabled-in-range": ["Boolean", false, false, "With <code>range</code>: lets a range span disabled dates. By default a range can't cross one: once the start is picked, the days beyond the nearest disabled date are disabled"],
+        "block": ["Boolean", false, false, "Takes the full width of its container"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, used for the selected dates, the range and the navigation buttons"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "disabled-dates": ["Array|Function", false, "undefined", "Dates that can't be selected: an array of ISO strings, or a function receiving an ISO string and returning <code>true</code> for a disabled date"],
+        "first-day-of-week": ["Number", false, 1, "The first column of the week, <code>0</code> (Sunday) to <code>6</code> (Saturday)"],
+        "font-weight": ["String", false, "'medium'", "Font weight of the month title. One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
+        "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
+        "icons": ["Object", false, "{ prev: 'chevron-left', next: 'chevron-right' }", "Icons of the previous and next month buttons"],
+        "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
+        "labels": ["Object", false, "{ prev: 'Previous month', next: 'Next month', prevYear: 'Previous year', nextYear: 'Next year', prevYears: 'Previous years', nextYears: 'Next years', week: '#' }", "Accessible labels of the previous and next buttons (by month, and in the month/year picker by year and by 12 years) and the header of the week numbers column. Keys left out keep their default"],
+        "locale": ["String", false, "undefined", "BCP 47 locale of the month and weekday names, e.g. <code>'de-DE'</code>, formatted with <code>Intl.DateTimeFormat</code>. Defaults to the browser's locale"],
+        "max": ["String", false, "undefined", "The latest selectable date, as an ISO string"],
+        "max-range": ["Number", false, "undefined", "With <code>range</code>: the longest range in days, both ends included (once the start is picked, the days beyond it are disabled), e.g. <code>90</code>"],
+        "min": ["String", false, "undefined", "The earliest selectable date, as an ISO string"],
+        "min-range": ["Number", false, "undefined", "With <code>range</code>: the shortest range in days, both ends included, e.g. <code>3</code> for a stay of at least two nights. Picking the start again then cancels the pick"],
+        "months": ["Number", false, 1, "Number of months shown side by side (wrapping when there's no room), e.g. <code>2</code> to pick a range across a month boundary without navigating. One previous/next pair moves them all; between two months the outside days are hidden"],
+        "months-before": ["Number", false, 0, "With <code>months</code>: how many of the shown months come before the month the calendar starts on (the selected date's or the current one), e.g. <code>months: 3</code> with <code>months-before: 2</code> shows the last two months and the current one, for picking past ranges. Ignored when <code>v-model:month</code> is set"],
+        "month-year-picker": ["Boolean", false, true, "The month title is a button that switches to a month grid, whose year title switches to a year grid, for jumping to distant dates (e.g. a birthday). Arrow keys, PageUp/PageDown and Enter work there too; Escape goes back"],
+        "range": ["Boolean", false, false, "Selects a date range: the first click sets the start, the second the end (Escape cancels). <code>value</code> is then an array of two dates"],
+        "roundness": ["String", false, "'full'", "Shape of the day cells and navigation buttons. One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "show-outside-days": ["Boolean", false, true, "Shows the days of the previous and next months that fill the first and last weeks; clicking one also moves to its month"],
+        "show-week-numbers": ["Boolean", false, false, "Adds a column with the ISO 8601 week numbers"],
+        "size": ["String", false, "'sm'", "Component font size, which also scales the day cells. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, used for the selected dates"],
+        "weekday-format": ["String", false, "'short'", "Length of the weekday names, one of <code>'narrow'</code>, <code>'short'</code> or <code>'long'</code>"]
+      },
+      "slots": {
+        "day": ["The content of a day cell (default: the day of month). Slot props: <code>date</code> (ISO string), <code>day</code>, <code>label</code>, <code>outside</code>, <code>today</code>, <code>disabled</code>, <code>selected</code>, <code>rangeStart</code>, <code>rangeEnd</code>, <code>inRange</code>, <code>band</code>"]
+      },
+      "events": {
+        "update:value": ["String|Array", "Emitted on updating the <code>v-model:value</code>: on selecting a date, or with <code>range</code> on selecting the end of a range"],
+        "update:month": ["String", "Emitted on updating the <code>v-model:month</code>, when navigating to another month (e.g. to load its data)"],
+        "default": ["Default" ,"Default JavaScript events"]
+      },
+      "methods": {
+        "cancelRange()": ["-", "With <code>range</code>: drops a half-picked range (the start is picked, the end isn't yet), as Escape does. A complete range stays; <code>v-model:value</code> doesn't change"],
+        "focus()": ["-", "Focuses the current day: the selected date, today or the last focused day"]
+      }
+    }
+  }
+}

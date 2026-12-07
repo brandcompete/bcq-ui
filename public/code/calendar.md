@@ -1,0 +1,35 @@
+<bc-calendar
+  @update:value="Function"
+  @update:month="Function"
+  v-model:value="String|Array"
+  v-model:month="String"
+  :allow-disabled-in-range="Boolean"
+  :block="Boolean"
+  color="String"
+  :disabled="Boolean"
+  :disabled-dates="Array|Function"
+  :first-day-of-week="Number"
+  font-weight="String"
+  icon-provider="String"
+  :icons="Object"
+  :inert="Boolean"
+  :labels="Object"
+  locale="String"
+  max="String"
+  :max-range="Number"
+  min="String"
+  :min-range="Number"
+  :months="Number"
+  :months-before="Number"
+  :month-year-picker="Boolean"
+  :range="Boolean"
+  roundness="String"
+  :show-outside-days="Boolean"
+  :show-week-numbers="Boolean"
+  size="String"
+  variant="String"
+  weekday-format="String">
+  <template v-slot:day="{ date, day, selected, today, disabled }">
+    {{ day }}
+  </template>
+</bc-calendar>

@@ -45,7 +45,9 @@ function tsType (node, where) {
   }
   if (node.type === 'ArrayExpression') {
     const types = [...new Set(node.elements.map(el => tsType(el, where)))]
-    return types.length ? types.join(' | ') : 'any'
+    // a function type inside a union must be parenthesized: any[] | ((...args: any[]) => any)
+    const union = types.map(type => types.length > 1 && type.includes('=>') ? `(${type})` : type)
+    return union.length ? union.join(' | ') : 'any'
   }
   if (node.type === 'NullLiteral') return 'any'
   warnings.push(`${where}: unsupported prop type expression, using any`)

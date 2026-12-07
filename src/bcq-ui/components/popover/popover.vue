@@ -81,6 +81,8 @@ export default {
       isVisible: this.visible,
       rendered: this.visible,
       positioned: false,
+      // match-anchor-width: the anchor's width, as the panel's min-width
+      anchorWidth: null,
       top: 0,
       left: 0,
       currentPlacement: this.placement,
@@ -122,6 +124,9 @@ export default {
     },
     flip () {
       this.updatePosition()
+    },
+    matchAnchorWidth () {
+      this.updatePosition()
     }
   },
   computed: {
@@ -146,6 +151,7 @@ export default {
         top: `${this.top}px`,
         left: `${this.left}px`,
         width: this.width,
+        minWidth: this.anchorWidth,
         maxWidth: this.maxWidth,
         maxHeight: this.maxHeight,
         zIndex: this.zIndex,
@@ -189,6 +195,10 @@ export default {
     flip: {
       type: Boolean,
       default: true
+    },
+    matchAnchorWidth: {
+      type: Boolean,
+      default: false
     },
     maxHeight: {
       type: String
@@ -447,7 +457,8 @@ export default {
       this.close()
     },
     onDocumentKeyDown ($event) {
-      if ($event.key !== 'Escape' || !this.closeOnEscape) {
+      // defaultPrevented: the content used the key itself (e.g. bc-calendar cancelling a half-picked range)
+      if ($event.key !== 'Escape' || !this.closeOnEscape || $event.defaultPrevented) {
         return
       }
       // the innermost open popover closes first
@@ -484,12 +495,15 @@ export default {
         return
       }
       const anchorRect = anchor.getBoundingClientRect()
+      const [side, align = 'center'] = this.placement.split('-')
+      // above or below the anchor: at least as wide as it (set on the element too, so this pass measures the new size)
+      this.anchorWidth = this.matchAnchorWidth && ['top', 'bottom'].includes(side) ? `${anchorRect.width}px` : null
+      panel.style.minWidth = this.anchorWidth || ''
       // offsetWidth/-Height: the size without the opening transition's transform
       const size = {
         width: panel.offsetWidth,
         height: panel.offsetHeight
       }
-      const [side, align = 'center'] = this.placement.split('-')
       let position = this.computePosition(side, align, anchorRect, size)
       let currentSide = side
       if (this.flip && this.overflowsSide(side, position, size)) {

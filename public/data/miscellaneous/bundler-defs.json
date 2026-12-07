@@ -221,6 +221,17 @@
       }
     },
     {
+      "name": "Calendar",
+      "dependencies": {
+        "components": [
+          "Btn",
+          "Container",
+          "Icon"
+        ],
+        "directives": []
+      }
+    },
+    {
       "name": "Card",
       "dependencies": {
         "components": [
@@ -319,6 +330,24 @@
       }
     },
     {
+      "name": "CommandPalette",
+      "dependencies": {
+        "components": [
+          "Card",
+          "Container",
+          "Divider",
+          "Icon",
+          "Kbd",
+          "TableLayout",
+          "TextField",
+          "TextFieldLabel"
+        ],
+        "directives": [
+          "scroll-lock"
+        ]
+      }
+    },
+    {
       "name": "ContextMenu",
       "dependencies": {
         "components": [
@@ -339,6 +368,23 @@
           "TableLayout",
           "TextField",
           "Icon"
+        ],
+        "directives": []
+      }
+    },
+    {
+      "name": "DatePicker",
+      "dependencies": {
+        "components": [
+          "Btn",
+          "Calendar",
+          "Card",
+          "Container",
+          "Icon",
+          "Popover",
+          "TableLayout",
+          "TextField",
+          "TextFieldLabel"
         ],
         "directives": []
       }
@@ -797,6 +843,22 @@
           "Container",
           "Icon",
           "TableLayout",
+          "TextFieldLabel"
+        ],
+        "directives": []
+      }
+    },
+    {
+      "name": "TimePicker",
+      "dependencies": {
+        "components": [
+          "Btn",
+          "Card",
+          "Container",
+          "Icon",
+          "Popover",
+          "TableLayout",
+          "TextField",
           "TextFieldLabel"
         ],
         "directives": []

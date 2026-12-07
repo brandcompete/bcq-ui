@@ -263,6 +263,56 @@ declare module 'vue' {
       width?: string
       'onUpdate:selection'?: (...args: any[]) => any
     }>
+    BcCalendar: DefineComponent<{
+      /** @default false */
+      allowDisabledInRange?: boolean
+      /** @default false */
+      block?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      disabledDates?: any[] | ((...args: any[]) => any)
+      /** @default 1 */
+      firstDayOfWeek?: number
+      /** @default 'medium' */
+      fontWeight?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      icons?: Record<string, any>
+      /** @default false */
+      inert?: boolean
+      labels?: Record<string, any>
+      locale?: string
+      max?: string
+      maxRange?: number
+      min?: string
+      minRange?: number
+      month?: string
+      /** @default 1 */
+      months?: number
+      /** @default 0 */
+      monthsBefore?: number
+      /** @default true */
+      monthYearPicker?: boolean
+      /** @default false */
+      range?: boolean
+      /** @default 'full' */
+      roundness?: string
+      /** @default true */
+      showOutsideDays?: boolean
+      /** @default false */
+      showWeekNumbers?: boolean
+      /** @default 'sm' */
+      size?: string
+      value?: string | any[]
+      /** @default 'solid' */
+      variant?: string
+      /** @default 'short' */
+      weekdayFormat?: string
+      'onUpdate:month'?: (...args: any[]) => any
+      'onUpdate:value'?: (...args: any[]) => any
+    }>
     BcCard: DefineComponent<{
       /** @default 2 */
       borderWidth?: string | number
@@ -496,6 +546,56 @@ declare module 'vue' {
       value: string
       'onUpdate:value'?: (...args: any[]) => any
     }>
+    BcCommandPalette: DefineComponent<{
+      /** @default true */
+      backdropBlur?: boolean
+      /** @default true */
+      closeOnSelect?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default '3xl' */
+      elevation?: string
+      /** @default false */
+      fuzzySearch?: boolean
+      /** @default true */
+      hints?: boolean
+      /** @default 'magnify' */
+      icon?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      items?: any[]
+      labels?: Record<string, any>
+      /** @default 'min(26em, 60vh)' */
+      maxHeight?: string
+      maxResults?: number
+      /** @default 'No results' */
+      noResultsText?: string
+      /** @default 'Type a command or search…' */
+      placeholder?: string
+      /** @default '' */
+      query?: string
+      /** @default 'xl' */
+      roundness?: string
+      /** @default 'mod+k' */
+      shortcut?: string
+      /** @default 'md' */
+      size?: string
+      /** @default '.bc-app' */
+      teleportTo?: string | boolean
+      /** @default '12vh' */
+      top?: string
+      /** @default 'soft' */
+      variant?: string
+      /** @default false */
+      visible?: boolean
+      /** @default '640px' */
+      width?: string
+      /** @default 1200 */
+      zIndex?: number
+      onSelect?: (...args: any[]) => any
+      'onUpdate:query'?: (...args: any[]) => any
+      'onUpdate:visible'?: (...args: any[]) => any
+    }>
     BcContainer: DefineComponent<{
       /** @default 'block' */
       display?: string
@@ -605,6 +705,84 @@ declare module 'vue' {
       'onUpdate:selected'?: (...args: any[]) => any
       onRowClick?: (...args: any[]) => any
       onRowDblclick?: (...args: any[]) => any
+    }>
+    BcDatePicker: DefineComponent<{
+      /** @default true */
+      block?: boolean
+      /** @default false */
+      clearable?: boolean
+      /** @default true */
+      closeOnSelect?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default true */
+      editable?: boolean
+      /** @default false */
+      error?: boolean
+      hint?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      label?: string
+      /** @default false */
+      labelsUppercase?: boolean
+      locale?: string
+      name?: string
+      placeholder?: string
+      /** @default 'bottom-start' */
+      placement?: string
+      popoverProps?: Record<string, any>
+      /** @default false */
+      readonly?: boolean
+      /** @default 'sm' */
+      roundness?: string
+      /** @default 'sm' */
+      size?: string
+      textFieldProps?: Record<string, any>
+      /** @default 'solid' */
+      variant?: string
+      /** @default false */
+      visible?: boolean
+      /** @default false */
+      allowDisabledInRange?: boolean
+      calendarProps?: Record<string, any>
+      disabledDates?: any[] | ((...args: any[]) => any)
+      /** @default 1 */
+      firstDayOfWeek?: number
+      format?: string
+      /** @default 'calendar-month' */
+      icon?: string
+      max?: string
+      maxRange?: number
+      min?: string
+      minRange?: number
+      month?: string
+      /** @default 1 */
+      months?: number
+      /** @default 0 */
+      monthsBefore?: number
+      /** @default true */
+      monthYearPicker?: boolean
+      /** @default false */
+      range?: boolean
+      /** @default ' – ' */
+      separator?: string
+      /** @default true */
+      showOutsideDays?: boolean
+      /** @default false */
+      showWeekNumbers?: boolean
+      value?: string | any[]
+      /** @default 'short' */
+      weekdayFormat?: string
+      /** @default '16em' */
+      width?: string
+      onChange?: (...args: any[]) => any
+      'onUpdate:value'?: (...args: any[]) => any
+      'onUpdate:visible'?: (...args: any[]) => any
+      'onUpdate:month'?: (...args: any[]) => any
     }>
     BcDialogBox: DefineComponent<{
       /** @default true */
@@ -1114,6 +1292,8 @@ declare module 'vue' {
       elevation?: string
       /** @default true */
       flip?: boolean
+      /** @default false */
+      matchAnchorWidth?: boolean
       maxHeight?: string
       maxWidth?: string
       /** @default 8 */
@@ -1673,6 +1853,67 @@ declare module 'vue' {
       unselectable?: boolean
       /** @default 'solid' */
       variant?: string
+    }>
+    BcTimePicker: DefineComponent<{
+      /** @default true */
+      block?: boolean
+      /** @default false */
+      clearable?: boolean
+      /** @default true */
+      closeOnSelect?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default true */
+      editable?: boolean
+      /** @default false */
+      error?: boolean
+      hint?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      label?: string
+      /** @default false */
+      labelsUppercase?: boolean
+      locale?: string
+      name?: string
+      placeholder?: string
+      /** @default 'bottom-start' */
+      placement?: string
+      popoverProps?: Record<string, any>
+      /** @default false */
+      readonly?: boolean
+      /** @default 'sm' */
+      roundness?: string
+      /** @default 'sm' */
+      size?: string
+      textFieldProps?: Record<string, any>
+      /** @default 'solid' */
+      variant?: string
+      /** @default false */
+      visible?: boolean
+      /** @default null */
+      hour12?: boolean
+      /** @default 'clock-outline' */
+      icon?: string
+      labels?: Record<string, any>
+      max?: string
+      min?: string
+      /** @default 1 */
+      minuteStep?: number
+      /** @default 1 */
+      secondStep?: number
+      /** @default false */
+      seconds?: boolean
+      value?: string
+      /** @default 'clock' */
+      view?: string
+      width?: string
+      onChange?: (...args: any[]) => any
+      'onUpdate:value'?: (...args: any[]) => any
+      'onUpdate:visible'?: (...args: any[]) => any
     }>
     BcToolbar: DefineComponent<{
       /** @default 'secondary' */

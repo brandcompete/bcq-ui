@@ -1,30 +1,25 @@
+## [3.7.0] - 2026-12-07
+
+* New bc-calendar component, an inline month view for picking a date or a date range (v-model:value as ISO strings): min, max and disabled dates, min-range and max-range, several months side by side, a month/year picker for distant dates, localized names, week numbers, a day slot and keyboard navigation
+* New bc-date-picker component, a text field that opens a bc-calendar in a bc-popover, for a single date or a range: dates can be typed (in the locale's format or a custom one) or picked, every calendar option, clearable, a footer slot for presets and a change event for final values
+* New bc-time-picker component, a text field that opens a clock face or scrollable hour, minute and optional second columns in a bc-popover (v-model:value as 'HH:mm'): typed or picked times, the locale's 12- or 24-hour clock and AM/PM words, min, max, minute and second steps, a footer slot and a change event
+* New bc-command-palette component, a ⌘K / Ctrl+K search dialog for pages and actions: grouped items with icons, descriptions and shortcut keys, accent-insensitive and optional fuzzy search with highlighted matches, full keyboard support, and item, empty and footer slots
+* Fixed the mx-auto utility class, which set only the right margin
+* bc-popover: new match-anchor-width prop (the panel at least as wide as its anchor); Escape no longer closes the popover when its content already handled the key (e.g. a calendar cancelling a range)
+* TypeScript types: props accepting both a function and another type (e.g. disabled-dates) produced invalid TypeScript
+
 ## [3.6.0] - 2026-12-04
 
-* New bc-popover component, a floating panel anchored to another element for real content (text, forms, lists): activator and default slots, v-model:visible
-* bc-popover: placement (top, right, bottom, left, each centered or with -start/-end), offset, flip to the opposite side when there's no room; always kept inside the viewport and following its anchor on scroll and resize
-* bc-popover: trigger prop ('click', 'hover' with open-delay and close-delay, 'focus' or 'manual'), close-on-click-outside and close-on-escape, disabled; open(), close(), toggle() and updatePosition() methods
-* bc-popover: anchor prop (an element, template ref or CSS selector) to position it next to another element than the activator
-* bc-popover: teleported into bc-app (teleport-to prop), so parents with overflow: hidden don't clip it; width, max-width, max-height, elevation, roundness and z-index props
-* bc-popover: nested popovers (clicks inside an inner one don't close the outer one, Escape closes the innermost first); aria attributes for the activator, the focus moves into the panel and back to the activator
+* New bc-popover component, a floating panel anchored to another element, for rich content such as forms and lists: 12 placements with flipping and viewport clamping, click, hover, focus or manual triggers, teleported so overflow doesn't clip it, nested popovers and keyboard focus handling
 
 ## [3.5.0] - 2026-12-03
 
-* New bc-otp-input component, for one-time passwords and verification codes: one field per character, v-model:value (an array, one character per field), length, mask
-* bc-otp-input: typing moves to the next field, Backspace in an empty field clears the previous one, pasting (or an SMS autofill) fills the fields
-* bc-otp-input: characters prop ('numeric', 'alpha', 'alphanumeric', 'any' or a RegExp); refused characters show the field in the error state; numeric codes bring up the number keyboard on phones
-* bc-otp-input: label, hint and labels-uppercase props; visual separators between groups of fields (separators, separator, separator slot)
-* bc-otp-input: complete event (the code as a string, once every field is filled), error and autofocus props, clear() and focus() methods
-* bc-otp-input: arrow keys, Home and End move between the fields, Delete clears the current one; every field has an aria-label (field-label prop), described by the label and hint
-* bc-otp-input: uppercase and readonly props; roundness and border-width for the fields
+* New bc-otp-input component, for one-time passwords and verification codes: one field per character, auto-advance while typing, pasting or SMS autofill fills every field, numeric/alphabetic/custom characters, separators between groups and a complete event once the code is filled
 * bc-text-field: max-length and min-length now set the HTML maxlength and minlength attributes (they set max and min, so the length wasn't limited)
 
 ## [3.4.0] - 2026-12-03
 
-* New bc-chip-input component, for entering a list of values (tags, keywords, emails) as chips: v-model:chips, the chips wrap onto new lines and the text field takes the remaining space
-* bc-chip-input: separators prop (keys that add a chip, default Enter and comma), pasted text is split into several chips, values are trimmed, allow-duplicates and max props
-* bc-chip-input: chips are removed with their dismiss icon or Backspace in the empty field; add and remove events for every chip
-* bc-chip-input: label, hint, labels-uppercase and error props, a validate function whose error message is shown in place of the hint, case-sensitive duplicate check (can be turned off), icon and icon-provider
-* bc-chip-input: editable (double-click a chip to edit it in the field, the edit event) and readonly props
+* New bc-chip-input component, for entering a list of values (tags, keywords, emails) as chips: separator keys and pasting add chips, Backspace or the dismiss icon removes them, duplicate check, max, validation and editable chips
 * bc-text-field: the keydown and keyup events were swapped (keydown was emitted on key-up and the other way round)
 
 ## [3.3.2] - 2026-12-02
@@ -37,11 +32,7 @@
 
 ## [3.3.0] - 2026-12-02
 
-* New bc-stepper and bc-stepper-step components, for multi-step flows and wizards: v-model:step, a header with step numbers or icons, labels and hints, and completed, current and error states
-* bc-stepper: built-in previous and next buttons (actions prop; previous-label, next-label, finish-label, previous-icon, next-icon, finish-icon, variant), the complete event on the last step, and the next(), previous(), goTo() and getSteps() methods
-* bc-stepper: conditions for moving on, with the valid prop or a before-leave function (which may return a Promise) on bc-stepper-step; a step that isn't fulfilled stays current and shows the error state
-* bc-stepper: editable (clickable header steps, linear unless non-linear), vertical, keep-alive (visited steps keep their state), labels-uppercase, complete-color, complete-icon, error-icon
-* bc-stepper-step: label, hint, icon, complete, error, disabled, valid and before-leave props
+* New bc-stepper and bc-stepper-step components, for multi-step flows and wizards (v-model:step): built-in previous/next buttons, step validation (valid or an async before-leave), completed and error states, editable and non-linear navigation, a vertical layout and keep-alive steps
 
 ## [3.2.1] - 2026-12-02
 

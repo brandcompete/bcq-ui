@@ -107,6 +107,7 @@
         "disabled": ["Boolean", false, false, "The popover doesn't open; it closes if it is open"],
         "elevation": ["String", false, "'xl'", "Shadow of the panel, one of the <a href='/content/elevation' v-link>elevation</a> CSS classes"],
         "flip": ["Boolean", false, true, "Moves the panel to the opposite side of the anchor when it doesn't fit in the viewport on the side set by <code>placement</code> and there is more room on the other side. Along the anchor, the panel is always kept inside the viewport"],
+        "match-anchor-width": ["Boolean", false, "false", "Makes the panel at least as wide as the anchor when it opens above or below it"],
         "max-height": ["String", false, "undefined", "Maximum height of the panel, any CSS length; longer content scrolls"],
         "max-width": ["String", false, "undefined", "Maximum width of the panel, any CSS length"],
         "offset": ["Number", false, 8, "Distance between the anchor and the panel, in pixels"],

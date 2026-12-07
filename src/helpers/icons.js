@@ -52,6 +52,8 @@ const icons = {
   wrap: 'wrap',
   wrapDisabled: 'wrap-disabled',
   bell: 'bell',
+  calendar: 'calendar-month',
+  clock: 'clock-outline',
   position: 'arrow-all',
   xAlign: 'align-horizontal-center',
   yAlign: 'align-vertical-center',

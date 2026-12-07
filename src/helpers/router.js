@@ -47,10 +47,12 @@ const PageBcBanner = () => import('../pages/ui/banner.vue')
 const PageBcBreadcrumbs = () => import('../pages/ui/breadcrumbs.vue')
 const PageBcBtn = () => import('../pages/ui/btn.vue')
 const PageBcBtnGroup = () => import('../pages/ui/btn-group.vue')
+const PageBcCalendar = () => import('../pages/ui/calendar.vue')
 const PageBcCard = () => import('../pages/ui/card.vue')
 const PageBcChip = () => import('../pages/ui/chip.vue')
 const PageBcCollapsible = () => import('../pages/ui/collapsible.vue')
 const PageBcColorPicker = () => import('../pages/ui/color-picker.vue')
+const PageBcCommandPalette = () => import('../pages/ui/command-palette.vue')
 const PageBcContextMenu = () => import('../pages/ui/context-menu.vue')
 const PageBcDataTable = () => import('../pages/ui/data-table.vue')
 const PageBcDialogBox = () => import('../pages/ui/dialog-box.vue')
@@ -89,6 +91,7 @@ const PageBcVid = () => import('../pages/ui/vid.vue')
 const PageBcAsyncForm = () => import('../pages/forms/async-form.vue')
 const PageBcCheckbox = () => import('../pages/forms/checkbox.vue')
 const PageBcChipInput = () => import('../pages/forms/chip-input.vue')
+const PageBcDatePicker = () => import('../pages/forms/date-picker.vue')
 const PageBcDropdown = () => import('../pages/forms/dropdown.vue')
 const PageBcOtpInput = () => import('../pages/forms/otp-input.vue')
 const PageBcRadioGroup = () => import('../pages/forms/radio-group.vue')
@@ -96,6 +99,7 @@ const PageBcRangeSlider = () => import('../pages/forms/range-slider.vue')
 const PageBcSlider = () => import('../pages/forms/slider.vue')
 const PageBcSwitcher = () => import('../pages/forms/switcher.vue')
 const PageBcTextField = () => import('../pages/forms/text-field.vue')
+const PageBcTimePicker = () => import('../pages/forms/time-picker.vue')
 const PageBcUpload = () => import('../pages/forms/upload.vue')
 
 // directives
@@ -449,6 +453,14 @@ const routes = [{
   name: 'PageBcBtnGroup',
   meta: meta.btnGroup
 }, {
+  path: '/ui/calendar',
+  component: PageBcCalendar,
+  render: true,
+  category: 'ui',
+  icon: 'calendar-month',
+  name: 'PageBcCalendar',
+  meta: meta.calendar
+}, {
   path: '/ui/card',
   component: PageBcCard,
   render: true,
@@ -480,6 +492,14 @@ const routes = [{
   icon: 'palette',
   name: 'PageBcColorPicker',
   meta: meta.colorPicker
+}, {
+  path: '/ui/command-palette',
+  component: PageBcCommandPalette,
+  render: true,
+  category: 'ui',
+  icon: 'apple-keyboard-command',
+  name: 'PageBcCommandPalette',
+  meta: meta.commandPalette
 }, {
   path: '/content/container',
   component: PageBcContainer,
@@ -825,6 +845,14 @@ const routes = [{
   name: 'PageBcColorPicker',
   meta: meta.colorPicker
 }, {
+  path: '/forms/date-picker',
+  component: PageBcDatePicker,
+  render: true,
+  category: 'forms',
+  icon: 'calendar-edit',
+  name: 'PageBcDatePicker',
+  meta: meta.datePicker
+}, {
   path: '/forms/dropdown',
   component: PageBcDropdown,
   render: true,
@@ -888,6 +916,14 @@ const routes = [{
   icon: 'form-textbox',
   name: 'PageBcTextField',
   meta: meta.textField
+}, {
+  path: '/forms/time-picker',
+  component: PageBcTimePicker,
+  render: true,
+  category: 'forms',
+  icon: 'clock-outline',
+  name: 'PageBcTimePicker',
+  meta: meta.timePicker
 }, {
   path: '/forms/upload',
   component: PageBcUpload,

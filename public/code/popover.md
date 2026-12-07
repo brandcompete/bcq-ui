@@ -8,6 +8,7 @@
   :disabled="Boolean"
   :elevation="String"
   :flip="Boolean"
+  :match-anchor-width="Boolean"
   :max-height="String"
   :max-width="String"
   :offset="Number"

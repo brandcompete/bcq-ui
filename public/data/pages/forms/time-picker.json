@@ -1,0 +1,156 @@
+{
+  "meta": {
+    "pageTitle": "Time Picker for Vue3",
+    "keywords": [
+      "time picker",
+      "timepicker",
+      "time input",
+      "clock",
+      "hours and minutes"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/time-picker.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": []
+    }],
+    "labels": {
+      "label": "Time",
+      "hint": "Type a time or pick one",
+      "now": "Now",
+      "clear": "Clear"
+    },
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "solid"
+    ],
+    "size": [
+      "sm"
+    ],
+    "locale": [
+      "en-GB"
+    ],
+    "hour12": [
+      "locale default"
+    ],
+    "hour12Options": [
+      "locale default",
+      "12-hour",
+      "24-hour"
+    ],
+    "minuteStep": [
+      "1"
+    ],
+    "minuteStepOptions": [
+      "1",
+      "5",
+      "15",
+      "30"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert",
+      "readonly"
+    ],
+    "booleanProps": {
+      "seconds": false,
+      "clearable": true,
+      "editable": true,
+      "labels-uppercase": false,
+      "error": false
+    },
+    "clockView": true,
+    "demoOptions": {
+      "office-hours": false,
+      "footer-slot": false
+    },
+    "officeHours": {
+      "min": "08:30",
+      "max": "17:30"
+    },
+    "examples": {
+      "meeting": {
+        "caption": "meeting: the columns view, 15-minute steps within office hours (min 08:00, max 18:00)",
+        "label": "Starts at"
+      },
+      "alarm": {
+        "caption": "alarm: 12-hour clock whatever the locale (hour12), a Now button in the footer slot",
+        "label": "Wake me up at",
+        "now": "Now"
+      },
+      "lap": {
+        "caption": "lap time: with seconds, typed (e.g. 1:05:30 or 10530)",
+        "label": "Lap time"
+      }
+    }
+  },
+  "documentation": {
+    "bc-time-picker": {
+      "props": {
+        "<code>v-model:</code>value": ["String", false, "undefined", "The time as a 24-hour string, <code>'HH:mm'</code> (<code>'14:30'</code>), or with <code>seconds</code> <code>'HH:mm:ss'</code>. No date and no timezone. Cleared, it is <code>null</code>"],
+        "<code>v-model:</code>visible": ["Boolean", false, false, "Whether the panel is open"],
+        "block": ["Boolean", false, true, "Takes the full width of its container, otherwise it is <code>width</code> wide"],
+        "clearable": ["Boolean", false, false, "Shows a clear icon in the field"],
+        "close-on-select": ["Boolean", false, true, "Closes the panel after <code>select()</code> (e.g. a button in the <code>footer</code> slot). Picking in the columns keeps it open"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the selected options"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "editable": ["Boolean", false, true, "Times can be typed into the field. With <code>false</code> they can only be picked"],
+        "error": ["Boolean", false, false, "Shows the field in the error state"],
+        "hint": ["String", false, "undefined", "The text field's hint"],
+        "hour12": ["Boolean", false, "null", "<code>true</code> for a 12-hour clock with an AM/PM column, <code>false</code> for 24 hours. <code>null</code> follows the <code>locale</code> (e.g. 12 hours for <code>en-US</code>, 24 for <code>de-DE</code>)"],
+        "icon": ["String", false, "'clock-outline'", "The field's icon, which also opens and closes the panel"],
+        "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
+        "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
+        "label": ["String", false, "undefined", "The text field's label"],
+        "labels": ["Object", false, "{ hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM' }", "Accessible labels of the columns. Keys left out keep their default"],
+        "labels-uppercase": ["Boolean", false, false, "Uppercase label and hint"],
+        "locale": ["String", false, "undefined", "BCP 47 locale of the clock (12 or 24 hours, unless <code>hour12</code>) and of the AM/PM words, e.g. <code>'ko-KR'</code>. Defaults to the browser's locale"],
+        "max": ["String", false, "undefined", "The latest time that can be picked or typed, <code>'HH:mm'</code> or <code>'HH:mm:ss'</code>"],
+        "min": ["String", false, "undefined", "The earliest time that can be picked or typed, <code>'HH:mm'</code> or <code>'HH:mm:ss'</code>. Without a value, picking starts from it"],
+        "minute-step": ["Number", false, 1, "The minutes offered, e.g. <code>15</code> for 00, 15, 30 and 45. Typed times must be on a step too"],
+        "name": ["String", false, "undefined", "The input's <code>name</code>"],
+        "placeholder": ["String", false, "undefined", "The field's placeholder. Defaults to <code>hh:mm</code> (<code>hh:mm:ss</code> with <code>seconds</code>, plus AM/PM for a 12-hour clock)"],
+        "placement": ["String", false, "'bottom-start'", "Where the panel opens, one of the <a href='/ui/popover' v-link>popover</a> placements"],
+        "popover-props": ["Object", false, "{}", "Further <a href='/ui/popover' v-link>popover</a> props, e.g. <code>{ elevation: 'md', teleportTo: false }</code>. The panel is at least as wide as the field (<code>{ matchAnchorWidth: false }</code> turns that off)"],
+        "readonly": ["Boolean", false, false, "Shows the value without letting it change"],
+        "roundness": ["String", false, "'sm'", "Text field roundness. One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "second-step": ["Number", false, 1, "With <code>seconds</code>: the seconds offered, e.g. <code>5</code>"],
+        "seconds": ["Boolean", false, false, "Adds a seconds column; the value is then <code>'HH:mm:ss'</code>"],
+        "size": ["String", false, "'sm'", "Font size of the field and the panel. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "text-field-props": ["Object", false, "{}", "Further <a href='/forms/text-field' v-link>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"],
+        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, for the selected options"],
+        "view": ["String", false, "'clock'", "The panel: <code>clock</code> (a clock face: pick or drag the hand, the hours first, then the minutes and seconds; a 24-hour clock has the hours 13-23 and 00 on an inner ring; arrow keys move the hand, PageUp/PageDown by five) or <code>columns</code> (scrollable lists of hours, minutes and seconds)"],
+        "width": ["String", false, "undefined", "Width of the field without <code>block</code>. Defaults to a width that fits the time (wider with seconds, AM/PM or <code>clearable</code>)"]
+      },
+      "slots": {
+        "footer": ["Below the columns, e.g. for a Now button. Slot props: <code>select(value)</code> (sets a time), <code>clear()</code> and <code>close()</code>"]
+      },
+      "events": {
+        "change": ["String|null", "Emitted when the value is final and differs from the last one: when the panel closes after picking, on clearing, on <code>select()</code>, and after typing on Enter or leaving the field. Unlike <code>update:value</code> not on every pick or typed time, e.g. for saving"],
+        "update:value": ["String|null", "Emitted on updating the <code>v-model:value</code>: on every pick in the columns, on typing a valid time and on clearing"],
+        "update:visible": ["Boolean", "Emitted on updating the <code>v-model:visible</code>, when the panel opens or closes"],
+        "default": ["Default" ,"Default JavaScript events"]
+      },
+      "methods": {
+        "open()": ["-", "Opens the panel"],
+        "close()": ["-", "Closes the panel"],
+        "toggle()": ["-", "Opens or closes the panel"],
+        "focus()": ["-", "Focuses the text field"],
+        "clear()": ["-", "Clears the value"],
+        "select(value)": ["-", "Sets the time (<code>'HH:mm'</code> or <code>'HH:mm:ss'</code>)"]
+      }
+    }
+  }
+}

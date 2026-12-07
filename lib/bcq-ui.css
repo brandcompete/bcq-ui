@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.6.0
+ * Becquerel UI for Vue3 v3.7.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -4259,6 +4259,7 @@ body
 
 .mx-auto
 {
+  margin-left: auto;
   margin-right: auto;
 }
 
@@ -6359,6 +6360,154 @@ body
   content: unset;
 }
 
+.bc-calendar .bc-calendar-months
+{
+  gap: 0.5em 2em;
+}
+.bc-calendar .bc-calendar-table
+{
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+.bc-calendar .bc-calendar-weekday,
+.bc-calendar .bc-calendar-week-number
+{
+  font-size: 0.8em;
+  text-align: center;
+}
+.bc-calendar .bc-calendar-week-number
+{
+  padding-right: 0.5em;
+}
+.bc-calendar .bc-calendar-title-btn
+{
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding-top: 0.25em;
+  padding-bottom: 0.25em;
+}
+.bc-calendar .bc-calendar-title-btn:hover
+{
+  background: rgba(127, 127, 127, 0.18);
+}
+.bc-calendar .bc-calendar-title-btn:focus-visible
+{
+  outline: solid 2px currentColor;
+}
+
+/* as wide as the day grid (7 days of 2.5em), so the panel keeps its width */
+.bc-calendar .bc-calendar-picker-table
+{
+  width: 17.5em;
+}
+.bc-calendar .bc-calendar-picker-item
+{
+  width: 5.5em;
+  height: 3.25em;
+  margin: 0.125em 0;
+  padding: 0;
+  border: none;
+  font: inherit;
+}
+.bc-calendar .bc-calendar-picker-item:not(.bc-calendar-day-selected)
+{
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+.bc-calendar .bc-calendar-picker-item:not(.bc-calendar-day-selected):not(.bc-calendar-day-disabled):hover
+{
+  background: rgba(127, 127, 127, 0.18);
+}
+.bc-calendar .bc-calendar-picker-item:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--text-theme-light);
+}
+.bc-app-theme-dark .bc-calendar .bc-calendar-picker-item:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--text-theme-dark);
+}
+.bc-calendar .bc-calendar-day
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5em;
+  height: 2.5em;
+  margin: 1px 0;
+  padding: 0;
+  border: none;
+  font: inherit;
+}
+
+/* only the unselected days: the selected ones get background, color and outline from the bg-<color>-<variant> class */
+.bc-calendar .bc-calendar-day:not(.bc-calendar-day-selected)
+{
+  background: transparent;
+  color: inherit;
+  outline: none;
+}
+.bc-calendar .bc-calendar-day:not(.bc-calendar-day-selected):not(.bc-calendar-day-disabled):hover
+{
+  background: rgba(127, 127, 127, 0.18);
+}
+.bc-calendar .bc-calendar-day-today:not(.bc-calendar-day-selected)
+{
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+/* a box-shadow ring in the theme text color (not currentColor, which is white on a selected solid day), so the
+   outline variant keeps its outline while focused */
+.bc-calendar .bc-calendar-day:focus-visible
+{
+  z-index: 1;
+  box-shadow: 0 0 0 2px var(--text-theme-light);
+}
+.bc-calendar .bc-calendar-day-today:not(.bc-calendar-day-selected):focus-visible
+{
+  box-shadow: inset 0 0 0 1px currentColor, 0 0 0 2px var(--text-theme-light);
+}
+.bc-app-theme-dark .bc-calendar .bc-calendar-day:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--text-theme-dark);
+}
+.bc-app-theme-dark .bc-calendar .bc-calendar-day-today:not(.bc-calendar-day-selected):focus-visible
+{
+  box-shadow: inset 0 0 0 1px currentColor, 0 0 0 2px var(--text-theme-dark);
+}
+.bc-calendar .bc-calendar-day-selected
+{
+  font-weight: 600;
+}
+.bc-calendar .bc-calendar-day-outside
+{
+  opacity: 0.45;
+}
+.bc-calendar .bc-calendar-day-disabled
+{
+  opacity: 0.3;
+  cursor: default;
+  text-decoration: line-through;
+}
+.bc-calendar .bc-calendar-band
+{
+  top: 1px;
+  bottom: 1px;
+  left: 0;
+  right: 0;
+  outline: none;
+}
+.bc-calendar .bc-calendar-band.bc-calendar-band-start
+{
+  left: 50%;
+}
+.bc-calendar .bc-calendar-band.bc-calendar-band-end
+{
+  right: 50%;
+}
+
 .bc-card
 {
   border-color: var(--border-color-light);
@@ -6429,6 +6578,76 @@ body
 .bc-app-theme-dark .bc-collapsible-item-expanded .bc-collapsible-item-header
 {
   background: var(--collapsible-header-background-expanded-dark);
+}
+
+.bc-command-palette
+{
+  background: var(--semi-transparent-light);
+}
+.bc-app-theme-dark .bc-command-palette
+{
+  background: var(--semi-transparent-dark);
+}
+.bc-command-palette.bc-command-palette-backdrop-blur
+{
+  backdrop-filter: var(--backdrop-blur);
+}
+
+/* near the top, not centered: the height changes while typing, the search field stays put */
+.bc-command-palette .bc-command-palette-panel
+{
+  left: 50%;
+  max-width: calc(100vw - 2em);
+  transform: translateX(-50%);
+}
+.bc-command-palette .bc-command-palette-results
+{
+  overscroll-behavior: contain;
+}
+.bc-command-palette .bc-command-palette-option
+{
+  min-height: 2.5em;
+}
+.bc-command-palette .bc-command-palette-mark
+{
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* bc-kbd is square (an inline aspect-ratio): keys such as Ctrl or Esc need their width */
+.bc-command-palette .bc-command-palette-kbd
+{
+  aspect-ratio: auto !important;
+  min-width: 1.75em;
+  line-height: 1.6;
+}
+.bc-command-palette .bc-command-palette-option-icon
+{
+  font-size: 1.25em;
+  opacity: 0.75;
+}
+.bc-command-palette-enter-active,
+.bc-command-palette-leave-active
+{
+  transition: opacity 0.15s ease;
+}
+.bc-command-palette-enter-active .bc-command-palette-panel,
+.bc-command-palette-leave-active .bc-command-palette-panel
+{
+  transition: transform 0.15s ease;
+}
+.bc-command-palette-enter-from,
+.bc-command-palette-leave-to
+{
+  opacity: 0;
+}
+.bc-command-palette-enter-from .bc-command-palette-panel,
+.bc-command-palette-leave-to .bc-command-palette-panel
+{
+  transform: translateX(-50%) scale(0.97);
 }
 
 .bc-data-table .bc-data-table-table-header-row,
@@ -7198,6 +7417,152 @@ body
   {
     word-break: break-all;
 }
+}
+
+.bc-time-picker-columns
+{
+  gap: 0.125em;
+}
+
+/* 7 options high, scrolled to the selected one */
+.bc-time-picker-column
+{
+  height: 15.75em;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.bc-time-picker-column + .bc-time-picker-column
+{
+  border-left: solid 1px rgba(127, 127, 127, 0.25);
+}
+.bc-time-picker-option
+{
+  width: 2.75em;
+  height: 2.25em;
+  line-height: 2.25em;
+  margin: 1px 0;
+  outline: none;
+}
+.bc-time-picker-option:not(.bc-time-picker-option-selected)
+{
+  background: transparent;
+  outline: none;
+}
+.bc-time-picker-option:not(.bc-time-picker-option-selected):not(.bc-time-picker-option-disabled):hover
+{
+  background: rgba(127, 127, 127, 0.18);
+}
+.bc-time-picker-option:focus-visible
+{
+  box-shadow: inset 0 0 0 2px var(--text-theme-light);
+}
+.bc-app-theme-dark .bc-time-picker-option:focus-visible
+{
+  box-shadow: inset 0 0 0 2px var(--text-theme-dark);
+}
+.bc-time-picker-option-selected
+{
+  font-weight: 600;
+}
+
+/* clock view: the dial's colors come from --bc-time-picker-*-light/-dark, set from color and variant */
+.bc-time-picker-clock
+{
+  --bc-time-picker-fill: var(--bc-time-picker-fill-light);
+  --bc-time-picker-text: var(--bc-time-picker-text-light);
+  --bc-time-picker-line: var(--bc-time-picker-line-light);
+}
+.bc-app-theme-dark .bc-time-picker-clock
+{
+  --bc-time-picker-fill: var(--bc-time-picker-fill-dark);
+  --bc-time-picker-text: var(--bc-time-picker-text-dark);
+  --bc-time-picker-line: var(--bc-time-picker-line-dark);
+}
+.bc-time-picker-clock-header
+{
+  font-size: 2em;
+  line-height: 1.2;
+}
+.bc-time-picker-clock-part,
+.bc-time-picker-clock-period
+{
+  border: none;
+  font: inherit;
+  outline: none;
+}
+.bc-time-picker-clock-part:not(.bc-time-picker-option-selected),
+.bc-time-picker-clock-period:not(.bc-time-picker-option-selected)
+{
+  background: transparent;
+  color: inherit;
+}
+.bc-time-picker-clock-period
+{
+  font-size: 0.4em;
+  line-height: 1.8;
+}
+.bc-time-picker-clock-part:focus-visible,
+.bc-time-picker-clock-period:focus-visible
+{
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+/* touch-action: dragging the hand doesn't scroll the page */
+.bc-time-picker-clock-dial
+{
+  width: 14em;
+  height: 14em;
+  touch-action: none;
+  cursor: pointer;
+}
+.bc-time-picker-clock-dial:focus-visible .bc-time-picker-clock-face
+{
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.bc-time-picker-clock-face
+{
+  fill: rgba(127, 127, 127, 0.12);
+}
+.bc-time-picker-clock-hand
+{
+  stroke: var(--bc-time-picker-line);
+  stroke-width: 2;
+}
+.bc-time-picker-clock-knob,
+.bc-time-picker-clock-center
+{
+  fill: var(--bc-time-picker-fill);
+  stroke: var(--bc-time-picker-line);
+  stroke-width: 1;
+}
+.bc-time-picker-clock-number
+{
+  fill: currentColor;
+  font-size: 13px;
+  pointer-events: none;
+  user-select: none;
+}
+.bc-time-picker-clock-number-inner
+{
+  font-size: 10px;
+  opacity: 0.75;
+}
+.bc-time-picker-clock-number-selected
+{
+  fill: var(--bc-time-picker-text);
+  font-weight: 600;
+  opacity: 1;
+}
+.bc-time-picker-clock-number-disabled
+{
+  opacity: 0.25;
+}
+.bc-time-picker-option-disabled
+{
+  opacity: 0.3;
+  cursor: default;
+  text-decoration: line-through;
 }
 
 .bc-toolbar .bc-toolbar-icon + .bc-toolbar-title,

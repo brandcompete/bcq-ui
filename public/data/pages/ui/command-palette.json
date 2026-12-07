@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "pageTitle": "Command Palette for Vue3",
+    "keywords": [
+      "command palette",
+      "command menu",
+      "ctrl+k",
+      "cmd+k",
+      "quick search",
+      "spotlight",
+      "launcher"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/command-palette.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": []
+    }],
+    "labels": {
+      "open": "Search the docs",
+      "pages": "Pages",
+      "actions": "Actions",
+      "toggleTheme": "Toggle dark theme",
+      "copyUrl": "Copy the page URL",
+      "copyUrlDescription": "The address of this page, to share",
+      "scrollTop": "Scroll to the top",
+      "copied": "Copied"
+    },
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "soft"
+    ],
+    "size": [
+      "md"
+    ],
+    "roundness": [
+      "xl"
+    ],
+    "roundnessOptions": [
+      "none",
+      "sm",
+      "md",
+      "lg",
+      "xl",
+      "2xl"
+    ],
+    "booleanProps": {
+      "fuzzy-search": false,
+      "hints": true,
+      "backdrop-blur": true,
+      "close-on-select": true
+    },
+    "examples": {
+      "editor": {
+        "caption": "editor commands: descriptions, shortcuts, a disabled item, no global shortcut",
+        "open": "Editor commands",
+        "placeholder": "Run a command…",
+        "items": [
+          { "label": "Bold", "value": "bold", "icon": "format-bold", "group": "Format", "shortcut": "mod+b" },
+          { "label": "Italic", "value": "italic", "icon": "format-italic", "group": "Format", "shortcut": "mod+i" },
+          { "label": "Insert link", "value": "link", "icon": "link-variant", "group": "Format", "shortcut": "mod+shift+u", "keywords": ["url", "anchor"] },
+          { "label": "Undo", "value": "undo", "icon": "undo", "group": "Edit", "shortcut": "mod+z" },
+          { "label": "Redo", "value": "redo", "icon": "redo", "group": "Edit", "shortcut": "mod+shift+z", "disabled": true, "description": "Nothing to redo" },
+          { "label": "Save", "value": "save", "icon": "content-save", "group": "File", "shortcut": "mod+s", "description": "Saves a new version" },
+          { "label": "Export as PDF", "value": "pdf", "icon": "file-pdf-box", "group": "File", "keywords": ["download", "print"] }
+        ],
+        "last": "last command"
+      },
+      "colors": {
+        "caption": "the item and empty slots: color swatches, fuzzy search, at most 6 results",
+        "open": "Pick a color",
+        "placeholder": "Search colors…",
+        "empty": "No color matches"
+      }
+    }
+  },
+  "documentation": {
+    "bc-command-palette": {
+      "props": {
+        "<code>v-model:</code>query": ["String", false, "''", "The search text; cleared when the palette closes"],
+        "<code>v-model:</code>visible": ["Boolean", false, "false", "Whether the palette is open. The palette also opens and closes itself (shortcut, Escape, outside click, selecting), so it works without <code>v-model</code>"],
+        "backdrop-blur": ["Boolean", false, "true", "Blurs the page behind the palette"],
+        "close-on-select": ["Boolean", false, "true", "Closes the palette after an item is selected"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the active item"],
+        "elevation": ["String", false, "'3xl'", "Shadow of the panel"],
+        "fuzzy-search": ["Boolean", false, "false", "Also matches the typed characters in order (e.g. <code>dtp</code> finds <i>Date Picker</i>). Without it, every typed word must appear in the label, keywords, group or description"],
+        "hints": ["Boolean", false, "true", "Shows the keyboard hints (↑ ↓, ↵, Esc) at the bottom; replaced by the <code>footer</code> slot"],
+        "icon": ["String", false, "'magnify'", "Icon of the search field"],
+        "icon-provider": ["String", false, "'mdi'", "Icon provider of the search field and the items' icons"],
+        "items": ["Array", false, "[]", "The items: <code>[{ label, value, icon, group, keywords, description, shortcut, disabled }]</code>. Only <code>label</code> is required. Items with the same <code>group</code> are listed under it; <code>keywords</code> (an array or string) are searched but not shown; <code>shortcut</code> (e.g. <code>'mod+shift+p'</code>) is only displayed, as keys"],
+        "labels": ["Object", false, "{}", "Texts for screen readers and the hints, merged over <code>{ dialog: 'Command palette', results: 'Results', navigate: 'to navigate', select: 'to select', close: 'to close' }</code>"],
+        "max-height": ["String", false, "'min(26em, 60vh)'", "Maximum height of the results; longer lists scroll"],
+        "max-results": ["Number", false, "undefined", "Shows at most this many results, the best first"],
+        "no-results-text": ["String", false, "'No results'", "Shown when nothing matches; replaced by the <code>empty</code> slot"],
+        "placeholder": ["String", false, "'Type a command or search…'", "Placeholder of the search field"],
+        "roundness": ["String", false, "'xl'", "Border radius of the panel"],
+        "shortcut": ["String", false, "'mod+k'", "The keys that open and close the palette from anywhere on the page: modifiers (<code>mod</code>, which is ⌘ on macOS and Ctrl elsewhere, <code>ctrl</code>, <code>meta</code>, <code>alt</code>, <code>shift</code>) and a key, joined with <code>+</code>. <code>null</code> turns it off"],
+        "size": ["String", false, "'md'", "Font size of the palette"],
+        "teleport-to": ["String|Boolean", false, "'.bc-app'", "Where the palette is rendered (a CSS selector), so no parent can clip it; <code>false</code> renders it in place"],
+        "top": ["String", false, "'12vh'", "Distance of the panel from the top of the viewport. The panel isn't centered vertically, so the search field stays put while the results change"],
+        "variant": ["String", false, "'soft'", "One of the <a href='/content/colors' v-link>UI color</a> variants, for the active item"],
+        "width": ["String", false, "'640px'", "Width of the panel, at most the viewport's width minus a margin"],
+        "z-index": ["Number", false, "1200", "z-index of the palette"]
+      },
+      "slots": {
+        "empty": ["Shown when nothing matches, instead of <code>no-results-text</code>. Slot props: <code>{ query }</code>"],
+        "footer": ["Replaces the keyboard hints at the bottom. Slot props: <code>{ close, query }</code>"],
+        "item": ["Custom content of an item. Slot props: <code>{ item, active, segments }</code>; <code>segments</code> is the label split into <code>{ text, match }</code> parts, to highlight the matched characters"]
+      },
+      "events": {
+        "select": ["Object", "Emitted when an item is selected (click or Enter), with the item"],
+        "update:query": ["String", "Emitted on updating the <code>v-model:query</code>"],
+        "update:visible": ["Boolean", "Emitted on updating the <code>v-model:visible</code>"]
+      },
+      "methods": {
+        "open()": ["-", "Opens the palette. Call the methods through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank' rel='noopener'>template ref</a>, e.g. <code>this.$refs.palette.open()</code>"],
+        "close()": ["-", "Closes the palette"],
+        "toggle()": ["-", "Opens or closes the palette"],
+        "focus()": ["-", "Focuses the search field"],
+        "shortcutKeys(shortcut)": ["Array", "The keys of a shortcut as shown to the user, e.g. <code>['⌘', 'K']</code> on macOS and <code>['Ctrl', 'K']</code> elsewhere; the palette's own <code>shortcut</code> without an argument. Handy for a button that opens the palette"]
+      }
+    }
+  }
+}
