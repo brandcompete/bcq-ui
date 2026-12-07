@@ -1,3 +1,7 @@
+## [3.7.1] - 2026-12-07
+
+* bc-layout: on small screens (floating sidebars), a collapsed sidebar no longer leaves an empty gap when the layout has no such sidebar (e.g. no sidebar-right slot)
+
 ## [3.7.0] - 2026-12-07
 
 * New bc-calendar component, an inline month view for picking a date or a date range (v-model:value as ISO strings): min, max and disabled dates, min-range and max-range, several months side by side, a month/year picker for distant dates, localized names, week numbers, a day slot and keyboard navigation

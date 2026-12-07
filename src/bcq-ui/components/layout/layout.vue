@@ -1,4 +1,4 @@
-<template>
+ <template>
   <bc-container :class="componentCssClasses">
     <aside v-if="ifSlotsSidebarLeft" :class="sidebarLeftCssClasses">
       <bc-container>
@@ -57,14 +57,14 @@
       .{{ baseCss }}-header,
       .{{ baseCss }}-footer
       {
-        margin-left: {{ sidebarLeftInternal.expanded ? null : sidebarsCollapsedWidthInternal }}px;
-        margin-right: {{ sidebarRightInternal.expanded ? null : sidebarsCollapsedWidthInternal }}px;
+        margin-left: {{ $slots['sidebar-left'] && !sidebarLeftInternal.expanded ? sidebarsCollapsedWidthInternal : 0 }}px;
+        margin-right: {{ $slots['sidebar-right'] && !sidebarRightInternal.expanded ? sidebarsCollapsedWidthInternal : 0 }}px;
       }
       .{{ baseCss }}-header,
       .{{ baseCss }}-footer
       {
-        padding-left: {{ sidebarLeftInternal.expanded ? sidebarsCollapsedWidthInternal : null }}px;
-        padding-right: {{ sidebarRightInternal.expanded ? sidebarsCollapsedWidthInternal : null }}px;
+        padding-left: {{ $slots['sidebar-left'] && sidebarLeftInternal.expanded ? sidebarsCollapsedWidthInternal : 0 }}px;
+        padding-right: {{ $slots['sidebar-right'] && sidebarRightInternal.expanded ? sidebarsCollapsedWidthInternal : 0 }}px;
       }
       </bc-reactive-style>
       <bc-reactive-style>
