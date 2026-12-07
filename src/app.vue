@@ -10,6 +10,7 @@
             <bc-table-layout-cell x-align="right">
               <bc-icon :name="$icons.npm" :class="['cursor-pointer', 'mr-2']" tag="a" aria-label="npm" :href="`https://www.npmjs.com/package/${getConfig.name}`" target="_blank" />
               <bc-icon :name="$icons.github" :class="['cursor-pointer', 'mr-2']" tag="a" aria-label="GitHub" :href="getConfig.repository.url.replace('.git', '')" target="_blank" />
+              <bc-icon :name="$icons.search" :class="['cursor-pointer', 'mr-2']" role="button" tabindex="0" :aria-label="getLang.siteSearch.open" :title="siteSearchTitle" @click="siteSearchVisible = true" @keydown.enter="siteSearchVisible = true" />
               <bc-icon :name="$icons[dark ? 'light' : 'dark']" :class="['cursor-pointer']" :title="getLang.setTheme(dark)" @click="toggleTheme" />
             </bc-table-layout-cell>
           </bc-table-layout-row>
@@ -89,11 +90,21 @@
     <bc-context-menu />
     <bc-svg-icon-sprite :color="dark ? '#fff' : '#000'" />
     <bc-navigator-online />
+    <!-- on the command palette's demo page, ⌘K / Ctrl+K belongs to the demo -->
+    <bc-command-palette
+      ref="siteSearch"
+      v-model:visible="siteSearchVisible"
+      :items="siteSearchItems"
+      :shortcut="$route.path === '/ui/command-palette' ? null : 'mod+k'"
+      :placeholder="getLang.siteSearch.placeholder"
+      :no-results-text="getLang.siteSearch.noResults"
+      @select="onSiteSearchSelect" />
   </bc-app>
 </template>
 <script>
 import computed from './mixins/computed.js'
 import methods from '@/mixins/methods.js'
+import siteSearch from '@/mixins/site-search.js'
 import PageTitle from './components/page-title/index.vue'
 import Documentation from './components/documentation/index.vue'
 import SiteNavigation from './components/site-navigation/index.vue'
@@ -128,7 +139,8 @@ export default {
   },
   mixins: [
     methods,
-    computed
+    computed,
+    siteSearch
   ],
   data () {
     return {
@@ -137,6 +149,9 @@ export default {
       siteWorkInProgress: this.$config.siteWorkInProgress,
       dark: this.$config.dark,
       page: null,
+      siteSearchVisible: false,
+      // the search icon's title with the shortcut (⌘+K on macOS, Ctrl+K elsewhere), from the palette once it is mounted
+      siteSearchTitle: null,
       sidebarLeftControls: [{
         icon: 'home',
         path: '/',
@@ -207,6 +222,7 @@ export default {
   },
   methods: {
     init () {
+      this.siteSearchTitle = `${this.getLang.siteSearch.open} (${this.$refs.siteSearch.shortcutKeys('mod+k').join('+')})`
       this.toggleHighlightJsCssTheme()
       this.emulateVueRouterLinks()
       this.onResize()

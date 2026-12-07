@@ -1,6 +1,6 @@
 # Idea: site-wide search with `<bc-command-palette>`
 
-Status: **idea** (2026-12-07), to come back to.
+Status: **phase 1 done** (2026-12-07, branch `dev/site-search`): the palette is the site's search on every page; full-text search (phase 2) is still an idea.
 
 The docs site has no search beyond the sidebar filter. `<bc-command-palette>` (done 2026-12-07) could be the site's
 search, with ⌘K / Ctrl+K working on every page, not only on its demo page.
@@ -21,11 +21,11 @@ search, with ⌘K / Ctrl+K working on every page, not only on its demo page.
 - The demo page then needs `:shortcut="null"` on its own palette (two palettes on one shortcut would both toggle),
   or keeps the shortcut and the site palette steps aside there.
 
-## Suggested scope (discussed 2026-12-07, postponed)
+## Scope
 
-1. **Phase 1:** the plan above: titles, keywords and categories of all pages plus the actions (theme, copy URL, scroll
-   to top, GitHub, npm, changelog), the header button, the shared item list, the demo palette without the shortcut. Work
-   on a `dev/site-search` branch.
+1. **Phase 1 (done):** titles, keywords and categories of all pages plus links to GitHub and npm, a magnifier icon in
+   the header (its title shows the shortcut), the shared item list, the demo palette keeping ⌘K on its own page. Actions
+   (theme, copy URL, scroll to top) were tried and dropped: not needed.
 2. **Phase 2, only if phase 1 isn't enough:** full-text search over the page contents with a build-time index (see
    below).
 
@@ -35,5 +35,5 @@ search, with ⌘K / Ctrl+K working on every page, not only on its demo page.
   not only titles and keywords? That needs an index built at build time (e.g. by a `bcq-cli` script, like `llms.txt`),
   loaded on the first opening. Results could then jump to an anchor (`page-anchors`).
 - Recent pages first when the query is empty (localStorage, like the theme)?
-- More actions: open the GitHub repository, npm, the changelog, the library bundler; switch the sidebar.
+- More links (the changelog, the library bundler)? Actions were dropped in phase 1.
 - Items' `description`: the category, or the first sentence of the page's markdown?

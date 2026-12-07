@@ -1,8 +1,10 @@
 <template>
   <bc-container :class="componentCssClasses">
     <bc-divider :class="['my-1']" />
-    &copy;{{ date.getFullYear() }} <a :class="['hover:underline']" :href="getConfig.website" rel="noopener" target="_blank" v-text="getConfig.vendor" />&nbsp;
-    <router-link to="/sitemap" :class="['underline']" :title="getLang.sitemap">{{ getConfig.version }}</router-link>
+    <bc-container :class="['pt-2']">
+      &copy;{{ date.getFullYear() }} <a :class="['hover:underline']" :href="getConfig.website" rel="noopener" target="_blank" v-text="getConfig.vendor" />&nbsp;
+      <router-link to="/sitemap" :class="['underline']" :title="getLang.sitemap">{{ getConfig.version }}</router-link>
+    </bc-container>
   </bc-container>
 </template>
 <script>

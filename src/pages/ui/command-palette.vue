@@ -21,7 +21,7 @@
             </bc-grid-col>
           </bc-grid>
         </toolbar>
-        <!-- the docs pages and a few actions: the demo doubles as the site's search -->
+        <!-- the site's own search items and actions (src/mixins/site-search.js, also used by App.vue); on this page ⌘K / Ctrl+K opens this palette -->
         <bc-container :class="['px-2', 'py-4', 'text-center']">
           <bc-btn block roundness="sm" variant="soft" :icon-left="$icons.search" @click="visible = true">
             {{ config.labels.open }}
@@ -32,7 +32,7 @@
             v-model:visible="visible"
             v-model:query="query"
             v-bind="config.booleanProps"
-            :items="siteItems"
+            :items="siteSearchItems"
             :color="config.color[0]"
             :variant="config.variant[0]"
             :size="config.size[0]"
@@ -109,13 +109,15 @@
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 import props from '../../mixins/props.js'
+import siteSearch from '../../mixins/site-search.js'
 
 export default {
   name: 'PageBcCommandPalette',
   mixins: [
     props,
     methods,
-    computed
+    computed,
+    siteSearch
   ],
   data () {
     return {
@@ -131,36 +133,6 @@ export default {
     }
   },
   computed: {
-    // every docs page (route metadata only, never the lazy component), grouped by category, plus a few actions
-    siteItems () {
-      const labels = this.config.labels
-      const pages = this.getRoutes.filter(route => route.render && route.meta && route.meta.pageTitle).map(route => ({
-        label: this.removeForVue(route.meta.pageTitle),
-        value: route.path,
-        icon: route.icon,
-        group: this.getLang[route.category] || labels.pages,
-        keywords: route.meta.keywords || []
-      }))
-      const actions = [{
-        label: labels.toggleTheme,
-        value: 'theme',
-        icon: this.$icons.theme,
-        group: labels.actions,
-        keywords: ['dark', 'light', 'mode']
-      }, {
-        label: labels.copyUrl,
-        value: 'copy-url',
-        icon: this.$icons.copy,
-        group: labels.actions,
-        description: labels.copyUrlDescription
-      }, {
-        label: labels.scrollTop,
-        value: 'scroll-top',
-        icon: 'arrow-up',
-        group: labels.actions
-      }]
-      return [...actions, ...pages]
-    },
     colorItems () {
       return this.getUiColors.map(color => ({
         label: color,
@@ -184,19 +156,7 @@ export default {
     onSelect (item) {
       this.lastSelect = item.value
       this.log('@select', 'bc-command-palette', item)
-      switch (item.value) {
-        case 'theme':
-          this.$emitter.emit('theme:toggle')
-          break
-        case 'copy-url':
-          this.copyToClipboard(window.location.href)
-          break
-        case 'scroll-top':
-          window.scrollTo({ top: 0, behavior: 'smooth' })
-          break
-        default:
-          this.$router.push(item.value)
-      }
+      this.onSiteSearchSelect(item)
     },
     onUpdateVisible ($event) {
       this.log('@update:visible', 'bc-command-palette', $event)
@@ -205,6 +165,7 @@ export default {
 }
 </script>
 <style>
+/* bc-kbd is square (an inline aspect-ratio): Ctrl needs its width */
 .command-palette-demo-kbd
 {
   aspect-ratio: auto !important;

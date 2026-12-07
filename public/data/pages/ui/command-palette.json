@@ -23,14 +23,7 @@
       "margin": []
     }],
     "labels": {
-      "open": "Search the docs",
-      "pages": "Pages",
-      "actions": "Actions",
-      "toggleTheme": "Toggle dark theme",
-      "copyUrl": "Copy the page URL",
-      "copyUrlDescription": "The address of this page, to share",
-      "scrollTop": "Scroll to the top",
-      "copied": "Copied"
+      "open": "Search the docs"
     },
     "color": [
       "primary"

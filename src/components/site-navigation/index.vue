@@ -1,8 +1,8 @@
 <template>
   <bc-container :class="[baseCss]">
-    <bc-container :class="['mb-2', `${baseCss}-search-field`]">
-      <bc-text-field clearable :icon-left="$icons.search" :placeholder="getLang.search" v-model:value="search" size="sm" @focusin="showSearchResults" @focusout="hideSearchResults" />
-    </bc-container>
+<!--    <bc-container :class="['mb-2', `${baseCss}-search-field`]">-->
+<!--      <bc-text-field clearable :icon-left="$icons.search" :placeholder="getLang.search" v-model:value="search" size="sm" @focusin="showSearchResults" @focusout="hideSearchResults" />-->
+<!--    </bc-container>-->
     <bc-container :class="[`${baseCss}-search-results`, 'overflow-auto']">
       <bc-container v-for="(items, category) in categories" v-if="!searchFocused">
         <bc-container>
@@ -122,7 +122,7 @@ export default {
 <style>
 .site-navigation .site-navigation-search-results
 {
-  height: calc(100dvh - 256px);
+  height: calc(100dvh - 229px);
 }
 
 @media screen and (max-width: 880px)
