@@ -21,6 +21,14 @@ search, with ⌘K / Ctrl+K working on every page, not only on its demo page.
 - The demo page then needs `:shortcut="null"` on its own palette (two palettes on one shortcut would both toggle),
   or keeps the shortcut and the site palette steps aside there.
 
+## Suggested scope (discussed 2026-12-07, postponed)
+
+1. **Phase 1:** the plan above: titles, keywords and categories of all pages plus the actions (theme, copy URL, scroll
+   to top, GitHub, npm, changelog), the header button, the shared item list, the demo palette without the shortcut. Work
+   on a `dev/site-search` branch.
+2. **Phase 2, only if phase 1 isn't enough:** full-text search over the page contents with a build-time index (see
+   below).
+
 ## Open questions
 
 - Search the page contents too (headings or text from `public/data/pages-md`, props from the `documentation` tables),
