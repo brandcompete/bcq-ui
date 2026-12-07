@@ -103,7 +103,7 @@
             <bc-divider />
             <div :class="footerCssClasses">
               <slot name="footer" :close="close" :query="currentQuery">
-                <span v-for="hint in hintItems" :key="hint.label" :class="['flex', 'flex-row', 'align-items-center', 'mr-3']">
+                <span v-for="hint in hintItems" :key="hint.label" :class="['flex', 'flex-row', 'align-items-center', 'mr-3', 'p-2']">
                   <bc-kbd
                     v-for="(key, keyIndex) in hint.keys"
                     :key="keyIndex"
@@ -111,7 +111,7 @@
                     color="secondary"
                     size="xs"
                     :padding="['px-1']"
-                    :class="[`${baseCss}-kbd`, 'mr-1']" />
+                    :class="[`${baseCss}-kbd`, 'mr-2']" />
                   <span v-text="hint.label" />
                 </span>
               </slot>
