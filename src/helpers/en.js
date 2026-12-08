@@ -94,6 +94,7 @@ const en = {
   cssVariablesEditor: 'Variables Editor',
   download: 'Download',
   viewPageOnGitHub: 'View page on GitHub',
+  viewSourceOnGitHub: 'View source on GitHub',
   cssVariablesEditorInfo: 'This is a visual editor for the variables.css file of Becquerel UI. You can modify the file and then download and replace the one in your project.',
   siteSearch: {
     open: 'Search',

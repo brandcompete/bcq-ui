@@ -12,7 +12,23 @@
             <bc-heading tag="h1" :truncate="false" v-gradient-text="{ tilt: 90, colors: getConfig.homePageGradient }" font-size="2xl" :divider="false">{{ removeForVue(page.meta.pageTitle) }} {{ isHomePage ? getConfig.version : null }}</bc-heading>
           </bc-table-layout-cell>
           <bc-table-layout-cell>
-            <bc-icon v-if="getCurrentRoute" v-gradient-text="{ tilt: 90, colors: getConfig.homePageGradient }" :name="getCurrentRoute.icon" :size="3" />
+            <!-- a GitHub badge marks the icon as the link to the source; clicks on icon and badge both reach the badge's root -->
+            <bc-badge
+              v-if="getCurrentRoute"
+              :visible="Boolean(sourceSlug)"
+              :icon="$icons.github"
+              color="secondary"
+              placement="top-right"
+              :offset="1"
+              :class="[`${baseCss}-source-badge`, sourceSlug ? 'cursor-pointer' : null]"
+              @click="sourceSlug ? toGitHubSource(sourceSlug) : null">
+              <bc-icon
+                v-gradient-text="{ tilt: 90, colors: getConfig.homePageGradient }"
+                v-bind="sourceSlug ? sourceLinkAttributes : {}"
+                :name="getCurrentRoute.icon"
+                :size="3"
+                @keydown.enter="sourceSlug ? toGitHubSource(sourceSlug) : null" />
+            </bc-badge>
           </bc-table-layout-cell>
         </bc-table-layout-row>
       </bc-table-layout>
@@ -35,6 +51,14 @@
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 
+// the categories whose pages document one component or directive
+const SOURCE_CATEGORIES = [
+  'content',
+  'directives',
+  'forms',
+  'ui'
+]
+
 export default {
   name: 'PageTitle',
   mixins: [
@@ -47,18 +71,50 @@ export default {
       breadcrumbs: []
     }
   },
-  props: {
-    page: {
-      type: Object
-    }
-  },
   watch: {
     page () {
       this.setDocumentMeta(this.page.meta)
       this.setBreadcrumbs()
     }
   },
+  computed: {
+    // the component or directive the page documents, e.g. 'text-field'; null for pages without one of their own
+    // (getting started, sitemap, home, category pages, and style pages such as colors or typography)
+    sourceSlug () {
+      const [, category, slug] = this.getCurrentPath.split('/')
+      if (!slug || !SOURCE_CATEGORIES.includes(category)) {
+        return null
+      }
+      const context = this.$.appContext
+      if (category === 'directives') {
+        return context.directives[slug] ? slug : null
+      }
+      const name = `Bc${slug.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('')}`
+      return context.components[name] ? slug : null
+    },
+    sourceLinkAttributes () {
+      return {
+        role: 'link',
+        tabindex: 0,
+        title: this.getLang.viewSourceOnGitHub,
+        'aria-label': this.getLang.viewSourceOnGitHub
+      }
+    }
+  },
+  props: {
+    page: {
+      type: Object
+    }
+  },
   methods: {
+    // opens the library source on GitHub: a component's folder (src/bcq-ui/components/<slug>, with its index.js, local
+    // mixins and helpers) or, on a directive page, the directive's file (src/bcq-ui/directives/<slug>.js; the directives
+    // share one folder); tooltip is both, so the page's category decides
+    toGitHubSource (slug, branch = 'main') {
+      const directive = this.getCurrentPath.split('/')[1] === 'directives'
+      const path = directive ? `blob/${branch}/src/bcq-ui/directives/${slug}.js` : `tree/${branch}/src/bcq-ui/components/${slug}`
+      window.open(`${this.getConfig.repository.url.replace('.git', '')}/${path}`, '_blank', 'noopener')
+    },
     setBreadcrumbs () {
       const parts = this.$route.path.split('/')
       const breadcrumbs = []
@@ -78,6 +134,12 @@ export default {
 }
 </script>
 <style>
+/* the badge's value ignores the pointer by default: here it is part of the link */
+.page-title .page-title-source-badge .bc-badge-value
+{
+  pointer-events: auto;
+}
+
 @media (max-width: 575.98px) {
   .page-title .bc-breadcrumbs
   {
