@@ -870,7 +870,7 @@ declare module 'vue' {
       /** @default false */
       inert?: boolean
       items?: any[]
-      /** @default 900 */
+      /** @default 1100 */
       itemsZIndex?: number
       label?: string
       /** @default 'label' */
@@ -1613,7 +1613,7 @@ declare module 'vue' {
       inert?: boolean
       items?: any[]
       itemsDropdownWidth?: string
-      /** @default 900 */
+      /** @default 1100 */
       itemsZIndex?: number
       /** @default 'full' */
       roundness?: string

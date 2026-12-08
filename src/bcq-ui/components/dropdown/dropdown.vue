@@ -1,10 +1,11 @@
 <template>
-  <div role="listbox" ref="dropdown" :class="componentCssClasses" :inert="inert" :style="{width}">
+  <div role="listbox" ref="dropdown" :data-dropdown="id" :class="componentCssClasses" :inert="inert" :style="{width}">
     <bc-container v-if="$slots['top']">
       <slot name="top" />
     </bc-container>
     <bc-container :class="[expanded ? null : 'relative']">
-      <bc-container @click="toggleDropdown" :class="[`${baseCss}-header`, 'overflow-hidden']" v-if="!expanded">
+      <!-- pointerdown, not click: an open list's outside-click handling (also pointerdown) then sees the same press -->
+      <bc-container @pointerdown="onHeaderPointerDown" :class="[`${baseCss}-header`, 'overflow-hidden']" v-if="!expanded">
         <bc-text-field-label v-if="label" :text="label" :class="[`${baseCss}-hint`, 'mb-1', 'text-left', labelsCssClasses]" />
         <bc-container :title="title" :class="[`${baseCss}-header-controls`, `border-round-${this.roundness}`]">
           <bc-table-layout y-align="middle" equal-cells>
@@ -23,8 +24,8 @@
         </bc-container>
         <bc-text-field-label v-if="hint" :text="hint" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
       </bc-container>
-      <bc-container :class="dropdownCssClasses" :style="{zIndex: itemsZIndex}">
-        <bc-card :border-width="1">
+      <!-- the items: in a bc-popover under the header (teleported, so no container clips them), or inline when expanded -->
+      <component ref="panel" :is="expanded ? 'bc-card' : 'bc-popover'" v-bind="panelBindings" :class="panelCssClasses" @update:visible="hidden = !$event">
           <bc-card-text :font-size="size" v-if="searchable">
             <bc-text-field v-model:value="search" :size="size" :placeholder="searchLabel" :icon-left="iconSearchable" :icon-provider="iconProvider" />
           </bc-card-text>
@@ -45,10 +46,10 @@
               </bc-table-layout>
             </recycle-scroller>
           </bc-card-text>
-        </bc-card>
-      </bc-container>
+      </component>
       <bc-reactive-style>
-      .bc-dropdown .bc-dropdown-dropdown-item
+      .bc-dropdown .bc-dropdown-dropdown-item,
+      .bc-dropdown-panel .bc-dropdown-dropdown-item
       {
         min-height: {{ itemHeight }}px;
       }
@@ -71,7 +72,10 @@ export default {
   ],
   data () {
     return {
+      id: `bc-dropdown-${this.uuid()}`,
       hidden: true,
+      // the header's width, measured when the list opens
+      panelWidth: null,
       search: '',
       itemHeight: 30.81,
       cellPadding: 'p-1',
@@ -152,7 +156,7 @@ export default {
     },
     itemsZIndex: {
       type: Number,
-      default: 900
+      default: 1100
     },
     label: {
       type: String
@@ -282,37 +286,66 @@ export default {
         'bc-container'
       ]
     },
-    dropdownCssClasses () {
+    // the items' container: a bc-card when expanded, otherwise a bc-popover anchored to the header controls
+    panelBindings () {
+      if (this.expanded) {
+        return {
+          borderWidth: 1
+        }
+      }
+      return {
+        visible: !this.hidden,
+        // a data attribute, not the id: an id set on the component replaces the element's own
+        anchor: `[data-dropdown="${this.id}"] .${this.baseCss}-header-controls`,
+        trigger: 'manual',
+        placement: 'bottom-start',
+        offset: 4,
+        // as wide as the header: the list's content (search field, long labels) would widen the panel
+        width: this.panelWidth,
+        matchAnchorWidth: true,
+        roundness: this.roundness,
+        zIndex: this.itemsZIndex,
+        disabled: this.disabled || this.inert
+      }
+    },
+    panelCssClasses () {
       return [
         `${this.baseCss}-dropdown`,
-        this.expanded ? null : 'absolute',
-        'w-full',
-        'transition-all',
-        'transition-duration-300',
-        this.hidden ? ['opacity-0', 'clip-0', 'pointer-events-none'] : ['opacity-100']
+        // the popover is teleported out of .bc-dropdown: its styles hang on this class
+        `${this.baseCss}-panel`,
+        this.error ? this.errorCssClass : null,
+        `text-${this.size}`,
+        // the popover gets its width from the header (match-anchor-width)
+        this.expanded ? 'w-full' : null
       ]
     }
   },
   mounted () {
-    document.addEventListener('click', this.documentClick)
     if (this.expanded) {
       this.hidden = false
     }
-    this.$emitter.on('bc-dropdown-hide', $event => {
-      // this.hidden = true
-      // console.log($event)
-      this.documentClick($event)
-    })
+    // e.g. bc-dialog-box: clicks in its body close the open dropdowns
+    this.$emitter.on('bc-dropdown-hide', this.onHideEvent)
   },
   beforeUnmount () {
-    document.removeEventListener('click', this.documentClick)
+    this.$emitter.off('bc-dropdown-hide', this.onHideEvent)
   },
   methods: {
     toggleDropdown () {
       const emitter = this.$emitter
+      if (this.hidden) {
+        const controls = this.$refs.dropdown?.querySelector(`.${this.baseCss}-header-controls`)
+        this.panelWidth = controls ? `${controls.getBoundingClientRect().width}px` : null
+      }
       this.hidden = !this.hidden
       if (emitter) {
         emitter.emit('bc-tooltip:hide')
+      }
+    },
+    // primary button only (a right click shouldn't toggle the list)
+    onHeaderPointerDown ($event) {
+      if ($event.button === 0) {
+        this.toggleDropdown()
       }
     },
     sortItems (key, descending = false) {
@@ -347,38 +380,46 @@ export default {
       }
       this.$emit('update:value', value)
     },
-    documentClick (e) {
-      let el = this.$refs['dropdown']
-      let target = e.target
-      if (el && el !== target && !el.contains(target) && !this.expanded) {
-        this.hidden = true
+    // closes the list unless the event happened in the dropdown or in its (teleported) list
+    onHideEvent ($event) {
+      const target = $event?.target
+      const el = this.$refs.dropdown
+      const panel = this.$refs.panel
+      if (this.expanded || !target || (el && el.contains(target)) || (panel?.containsElement && panel.containsElement(target))) {
+        return
       }
+      this.hidden = true
     }
   }
 }
 </script>
 <style>
-.bc-dropdown .bc-dropdown-dropdown-item-selected
+.bc-dropdown .bc-dropdown-dropdown-item-selected,
+.bc-dropdown-panel .bc-dropdown-dropdown-item-selected
 {
   background-color: var(--dropdown-item-selected-light);
 }
 
-.bc-dropdown .bc-dropdown-dropdown-item:hover
+.bc-dropdown .bc-dropdown-dropdown-item:hover,
+.bc-dropdown-panel .bc-dropdown-dropdown-item:hover
 {
   background-color: var(--dropdown-item\:hover-light);
 }
 
-.bc-app-theme-dark .bc-dropdown .bc-dropdown-dropdown-item-selected
+.bc-app-theme-dark .bc-dropdown .bc-dropdown-dropdown-item-selected,
+.bc-app-theme-dark .bc-dropdown-panel .bc-dropdown-dropdown-item-selected
 {
   background-color: var(--dropdown-item-selected-dark);
 }
 
-.bc-app-theme-dark .bc-dropdown .bc-dropdown-dropdown-item:hover
+.bc-app-theme-dark .bc-dropdown .bc-dropdown-dropdown-item:hover,
+.bc-app-theme-dark .bc-dropdown-panel .bc-dropdown-dropdown-item:hover
 {
   background-color: var(--dropdown-item\:hover-dark);
 }
 
-.bc-dropdown .bc-dropdown-icon-cell
+.bc-dropdown .bc-dropdown-icon-cell,
+.bc-dropdown-panel .bc-dropdown-icon-cell
 {
   width: var(--icon-cell-width);
 }
@@ -413,7 +454,8 @@ export default {
   border-color: var(--dropdown-color-error);
 }
 
-.bc-dropdown.bc-dropdown-error .bc-dropdown-dropdown
+.bc-dropdown.bc-dropdown-error .bc-dropdown-dropdown,
+.bc-dropdown-panel.bc-dropdown-error
 {
   color: var(--dropdown-color-error);
 }

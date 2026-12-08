@@ -6945,23 +6945,28 @@ body
   border-bottom-color: var(--border-color-dark);
 }
 
-.bc-dropdown .bc-dropdown-dropdown-item-selected
+.bc-dropdown .bc-dropdown-dropdown-item-selected,
+.bc-dropdown-panel .bc-dropdown-dropdown-item-selected
 {
   background-color: var(--dropdown-item-selected-light);
 }
-.bc-dropdown .bc-dropdown-dropdown-item:hover
+.bc-dropdown .bc-dropdown-dropdown-item:hover,
+.bc-dropdown-panel .bc-dropdown-dropdown-item:hover
 {
   background-color: var(--dropdown-item\:hover-light);
 }
-.bc-app-theme-dark .bc-dropdown .bc-dropdown-dropdown-item-selected
+.bc-app-theme-dark .bc-dropdown .bc-dropdown-dropdown-item-selected,
+.bc-app-theme-dark .bc-dropdown-panel .bc-dropdown-dropdown-item-selected
 {
   background-color: var(--dropdown-item-selected-dark);
 }
-.bc-app-theme-dark .bc-dropdown .bc-dropdown-dropdown-item:hover
+.bc-app-theme-dark .bc-dropdown .bc-dropdown-dropdown-item:hover,
+.bc-app-theme-dark .bc-dropdown-panel .bc-dropdown-dropdown-item:hover
 {
   background-color: var(--dropdown-item\:hover-dark);
 }
-.bc-dropdown .bc-dropdown-icon-cell
+.bc-dropdown .bc-dropdown-icon-cell,
+.bc-dropdown-panel .bc-dropdown-icon-cell
 {
   width: var(--icon-cell-width);
 }
@@ -6989,7 +6994,8 @@ body
 {
   border-color: var(--dropdown-color-error);
 }
-.bc-dropdown.bc-dropdown-error .bc-dropdown-dropdown
+.bc-dropdown.bc-dropdown-error .bc-dropdown-dropdown,
+.bc-dropdown-panel.bc-dropdown-error
 {
   color: var(--dropdown-color-error);
 }

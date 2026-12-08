@@ -1,7 +1,8 @@
 <template>
   <bc-container :display="block ? 'block' : 'inline-block'" :inert="inert" :class="componentCssClasses" :style="componentStyles">
-    <bc-container :class="['relative', `${baseCss}-inner-wrapper`]">
-      <bc-table-layout :class="btnHeaderCssClasses">
+    <!-- the shadow and the rounding are on this wrapper, so the shadow follows the buttons' shape -->
+    <bc-container :data-split-btn="id" :class="innerWrapperCssClasses">
+      <bc-table-layout>
         <bc-table-layout-row>
           <bc-table-layout-cell :class="[`${baseCss}-btn-cell`]">
             <bc-btn @click="onClick()" :icon-left="headerIcon" :color="color" :font-weight="fontWeight" :size="size" :uppercase="uppercase" :variant="variant" elevation="none" roundness="none" block :class="btnCssClasses">{{ label }}</bc-btn>
@@ -11,26 +12,38 @@
           </bc-table-layout-cell>
         </bc-table-layout-row>
       </bc-table-layout>
-      <bc-container @click.prevent.stop v-if="items.length" :class="dropdownCssClasses" :style="dropdownStyles">
-        <bc-card :border-width="1" :elevation="elevation">
-          <bc-card-text :padding="[]" x-align="left">
-            <bc-list divider hoverable>
-              <bc-list-item @click="onClick(item.value)" v-for="item in items" :class="[disabled || inert ? null : 'cursor-pointer']" :disabled="item.disabled" :inert="item.inert">
-                <bc-list-item-icon v-if="ifItemIcons('iconLeft')">
-                  <bc-icon :provider="iconsProvider" :name="item.iconLeft || 'home'" :class="[!item.iconLeft ? 'invisible' : null]" />
-                </bc-list-item-icon>
-                <bc-list-item-content>
-                  <bc-list-item-content-title v-if="item.title" v-text="item.title" />
-                  <bc-list-item-content-sub-title v-if="item.subTitle" v-text="item.subTitle" />
-                </bc-list-item-content>
-                <bc-list-item-icon v-if="ifItemIcons('iconRight')">
-                  <bc-icon :provider="iconsProvider" :name="item.iconRight || 'home'" :class="[!item.iconRight ? 'invisible' : null]" />
-                </bc-list-item-icon>
-              </bc-list-item>
-            </bc-list>
-          </bc-card-text>
-        </bc-card>
-      </bc-container>
+      <!-- the items: a popover under the buttons (teleported, so no container clips them; it flips above when there is no room) -->
+      <bc-popover
+        v-if="items.length"
+        trigger="manual"
+        placement="bottom-end"
+        match-anchor-width
+        :offset="4"
+        :visible="expanded"
+        :anchor="`[data-split-btn='${id}']`"
+        :width="itemsDropdownWidth || anchorWidth"
+        :z-index="itemsZIndex"
+        :elevation="elevation"
+        :disabled="disabled || inert"
+        :class="[`${baseCss}-dropdown`]"
+        @update:visible="expanded = $event">
+        <bc-card-text :padding="[]" x-align="left">
+          <bc-list divider hoverable>
+            <bc-list-item @click="onClick(item.value)" v-for="item in items" :class="[disabled || inert ? null : 'cursor-pointer']" :disabled="item.disabled" :inert="item.inert">
+              <bc-list-item-icon v-if="ifItemIcons('iconLeft')">
+                <bc-icon :provider="iconsProvider" :name="item.iconLeft || 'home'" :class="[!item.iconLeft ? 'invisible' : null]" />
+              </bc-list-item-icon>
+              <bc-list-item-content>
+                <bc-list-item-content-title v-if="item.title" v-text="item.title" />
+                <bc-list-item-content-sub-title v-if="item.subTitle" v-text="item.subTitle" />
+              </bc-list-item-content>
+              <bc-list-item-icon v-if="ifItemIcons('iconRight')">
+                <bc-icon :provider="iconsProvider" :name="item.iconRight || 'home'" :class="[!item.iconRight ? 'invisible' : null]" />
+              </bc-list-item-icon>
+            </bc-list-item>
+          </bc-list>
+        </bc-card-text>
+      </bc-popover>
     </bc-container>
   </bc-container>
 </template>
@@ -44,17 +57,12 @@ export default {
   ],
   data () {
     return {
+      id: `bc-split-btn-${this.uuid()}`,
       expanded: false,
-      bottom: null,
+      // the buttons' width, measured on opening: the default width of the items (their content would widen the panel)
+      anchorWidth: null,
       hideEvent: 'bc-split-btn:hide',
       baseCss: this.componentBaseCss('split-btn')
-    }
-  },
-  watch: {
-    expanded () {
-      if (this.expanded) {
-        this.dropdownPosition()
-      }
     }
   },
   computed: {
@@ -75,23 +83,6 @@ export default {
       const index = items.findIndex(item => item.value === this.value)
       return items[this.updateLabelOnValueUpdate ? index : 0].title
     },
-    dropdownCssClasses () {
-      return [
-        'absolute',
-        'right-0',
-        'transition-opacity',
-        'transition-duration-300',
-        `${this.baseCss}-dropdown`,
-         this.expanded ? 'opacity-100' : ['opacity-0', 'pointer-events-none']
-      ]
-    },
-    dropdownStyles () {
-      return {
-        zIndex: this.itemsZIndex,
-        width: this.itemsDropdownWidth,
-        bottom: this.bottom
-      }
-    },
     componentCssClasses () {
       return [
         this.baseCss,
@@ -99,9 +90,11 @@ export default {
         this.disabled && !this.inert ? 'disabled' : null
       ]
     },
-    btnHeaderCssClasses () {
+    innerWrapperCssClasses () {
       return [
-        this.makeElevation(this.elevation)
+        `${this.baseCss}-inner-wrapper`,
+        this.makeElevation(this.elevation),
+        this.makeBorderRadius(this.roundness)
       ]
     },
     btnCssClasses () {
@@ -115,12 +108,6 @@ export default {
         this.makeBorderRadius(this.roundness),
         'border-noround-left'
       ]
-    },
-    innerWrapper () {
-      return this.$el.querySelector(`.${this.baseCss}-inner-wrapper`)
-    },
-    dropdown () {
-      return this.$el.querySelector(`.${this.baseCss}-dropdown`)
     }
   },
   emits: [
@@ -178,7 +165,7 @@ export default {
     },
     itemsZIndex: {
       type: Number,
-      default: 900
+      default: 1100
     },
     roundness: {
       type: String,
@@ -215,13 +202,13 @@ export default {
     this.unbind()
   },
   methods: {
+    // the popover closes on outside clicks and Escape; the event closes the other split buttons' items
     bind () {
-      document.addEventListener('click', this.hideDropdown)
       this.$emitter.on(this.hideEvent, this.hideDropdown)
     },
     unbind () {
-      document.removeEventListener('click', this.hideDropdown)
-      this.$emitter.off(this.hideEvent)
+      // only this instance's listener (without the handler, mitt would remove every split button's)
+      this.$emitter.off(this.hideEvent, this.hideDropdown)
     },
     onClick (value) {
       this.$emit('update:value', value || this.value)
@@ -231,21 +218,17 @@ export default {
       return this.items.filter(item => item[position]).length > 0
     },
     toggle () {
+      // the event closes this one too: remember the state first, so a second click closes it
+      const expanded = this.expanded
+      if (!expanded) {
+        const wrapper = this.$el.querySelector(`[data-split-btn='${this.id}']`)
+        this.anchorWidth = wrapper ? `${wrapper.getBoundingClientRect().width}px` : null
+      }
       this.$emitter.emit('bc-split-btn:hide')
-      this.expanded = !this.expanded
+      this.expanded = !expanded
     },
     hideDropdown () {
       this.expanded = false
-    },
-    dropdownPosition () {
-      const innerWrapper = this.innerWrapper
-      const dropdown = this.dropdown
-      const rect = innerWrapper.getBoundingClientRect()
-      const menuHeight = dropdown.offsetHeight
-      const viewportHeight = window.innerHeight
-      const spaceBelow = viewportHeight - rect.bottom
-      const spaceAbove = rect.top
-      this.bottom = spaceBelow < menuHeight && spaceAbove > menuHeight ? `${rect.height}px` : null
     }
   }
 }

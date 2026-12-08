@@ -3357,8 +3357,8 @@
             {
               "name": "items-zindex",
               "type": "number",
-              "default": "900",
-              "description": "Items dropdown CSS <code>z-index</code>"
+              "default": "1100",
+              "description": "CSS <code>z-index</code> of the items list, a <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> teleported to <code>.bc-app</code> (so containers with <code>overflow: hidden</code> don't clip it); above a <a href='https://bcq-ui.brandcompete.com/ui/dialog-box/'>dialog box</a> (1000) by default"
             },
             {
               "name": "label",
@@ -6262,7 +6262,7 @@
               "name": "elevation",
               "type": "string",
               "default": "'sm'",
-              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes, for the buttons and the items list"
             },
             {
               "name": "font-weight",
@@ -6309,13 +6309,13 @@
             {
               "name": "items-dropdown-width",
               "type": "string",
-              "description": "Optional CSS <code>width</code> of the items dropdown"
+              "description": "Optional CSS <code>width</code> of the items list; by default it is as wide as the buttons"
             },
             {
               "name": "items-zindex",
               "type": "number",
-              "default": "900",
-              "description": "Items dropdown CSS <code>z-index</code>"
+              "default": "1100",
+              "description": "CSS <code>z-index</code> of the items list, a <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> teleported to <code>.bc-app</code> (so containers with <code>overflow: hidden</code> don't clip it); above a <a href='https://bcq-ui.brandcompete.com/ui/dialog-box/'>dialog box</a> (1000) by default"
             },
             {
               "name": "roundness",
