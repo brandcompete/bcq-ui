@@ -628,6 +628,13 @@ declare module 'vue' {
       color?: string
       /** @default false */
       disabled?: boolean
+      /** @default false */
+      filterable?: boolean
+      filterDatePickerProps?: Record<string, any>
+      filterLabels?: Record<string, any>
+      filters?: Record<string, any>
+      /** @default 'chevron-down' */
+      filterSelectIcon?: string
       headers?: any[]
       /** @default 'sm' */
       headersFontSize?: string
@@ -688,8 +695,10 @@ declare module 'vue' {
       visibleColumnsContextMenuHeight?: string
       /** @default '300px' */
       visibleColumnsContextMenuWidth?: string
-      /** @default 1000 */
+      /** @default 1100 */
       visibleColumnsContextMenuZIndex?: number
+      /** @default 'Visible columns' */
+      visibleColumnsLabel?: string
       unselectableRows?: boolean
       /** @default 'solid' */
       variant?: string
@@ -703,6 +712,7 @@ declare module 'vue' {
       'onUpdate:page'?: (...args: any[]) => any
       'onUpdate:itemsPerPage'?: (...args: any[]) => any
       'onUpdate:selected'?: (...args: any[]) => any
+      'onUpdate:filters'?: (...args: any[]) => any
       onRowClick?: (...args: any[]) => any
       onRowDblclick?: (...args: any[]) => any
     }>

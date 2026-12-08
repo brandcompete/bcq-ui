@@ -15,9 +15,29 @@
             <div v-if="selectableRows" role="columnheader" :class="[thCssClasses, `${baseCss}-select-cell`]" @click.stop @dblclick.stop>
               <bc-checkbox :block="false" :checked="allRowsSelected" :indeterminate="someRowsSelected && !allRowsSelected" :icon-provider="iconProvider" :aria-label="selectAllLabel" @update:checked="setAllRowsSelected" />
             </div>
-            <div role="columnheader" v-for="header in columns" :key="header.value" :aria-sort="ariaSort(header.value)" :class="[thCssClasses, sortable ? ['cursor-pointer', 'select-none'] : null, header.cssClasses || []]" :data-col="header.value" @click="sortable && toggleSort(header.value)">
+            <div role="columnheader" v-for="(header, index) in columns" :key="header.value" :aria-sort="ariaSort(header.value)" :class="[thCssClasses, sortable ? ['cursor-pointer', 'select-none'] : null, header.cssClasses || []]" :data-col="header.value" @click="sortable && toggleSort(header.value)">
               <span v-text="header.label" :class="['inline-block']" />
               <bc-icon v-if="sortable" size="1.25" :provider="iconProvider" :class="['align-middle', 'opacity-50', 'ml-1']" :name="sortingIcons(header.value)" />
+              <!-- column filter: under the label and the sort icon; its clicks don't sort and its right clicks don't open the columns menu -->
+              <div v-if="isColumnFilterable(header)" :id="`${id}-filter-${index}`" :class="filterCssClasses(header)" @click.stop @dblclick.stop @contextmenu.stop>
+                <div v-if="columnFilterType(header) === 'number'" :class="['flex', 'gap-1']">
+                  <bc-text-field block type="number" :size="headersFontSize" :value="filterBound(header.value, 'min')" :placeholder="currentFilterLabels.min" :icon-provider="iconProvider" :class="['flex-1', 'min-w-0']" @update:value="setFilterBound(header.value, 'min', $event)" />
+                  <bc-text-field block type="number" :size="headersFontSize" :value="filterBound(header.value, 'max')" :placeholder="currentFilterLabels.max" :icon-provider="iconProvider" :class="['flex-1', 'min-w-0']" @update:value="setFilterBound(header.value, 'max', $event)" />
+                </div>
+                <template v-else-if="columnFilterType(header) === 'select'">
+                  <!-- a read-only field opening a list of the column's values (teleported: the header clips its content) -->
+                  <bc-text-field block clearable :size="headersFontSize" :value="selectFilterText(header.value)" :placeholder="currentFilterLabels.all" :icon-right="filterSelectIcon" :icon-provider="iconProvider" @update:value="$event === '' && setFilter(header.value, [])" @pointerdown="onSelectFilterPointerDown(header.value, $event)" @keydown="onSelectFilterKeyDown(header.value, $event)" />
+                  <bc-popover ref="filterPopovers" trigger="manual" placement="bottom-start" match-anchor-width max-height="260px" :visible="openFilter === header.value" :anchor="`#${id}-filter-${index} .bc-text-field-wrapper`" :class="['p-2']" @update:visible="setFilterOpen(header.value, $event)">
+                    <bc-container :data-filter-options="header.value" :class="['flex', 'flex-column', 'gap-1', makeFontSize(itemsFontSize)]">
+                      <bc-checkbox v-for="option in filterOptions(header)" :key="option" :label="option" :checked="isFilterOptionChecked(header.value, option)" :icon-provider="iconProvider" @update:checked="setFilterOption(header.value, option, $event)" />
+                      <bc-container v-if="!filterOptions(header).length" v-text="noMatchingRecordsFoundLabel" :class="['p-1', 'opacity-50']" />
+                    </bc-container>
+                  </bc-popover>
+                </template>
+                <bc-date-picker v-else-if="columnFilterType(header) === 'date'" block clearable range :size="headersFontSize" :color="color" :value="currentFilters[header.value] || []" :placeholder="currentFilterLabels.date" :icon-provider="iconProvider" v-bind="filterDatePickerProps" @update:value="setFilter(header.value, $event)" />
+                <bc-btn-group v-else-if="columnFilterType(header) === 'boolean'" block exclusive :size="headersFontSize" :color="color" :variant="variant" :buttons="booleanFilterButtons" :selection="[booleanFilterSelection(header.value)]" :icon-provider="iconProvider" @update:selection="setBooleanFilter(header.value, $event[0])" />
+                <bc-text-field v-else block clearable :size="headersFontSize" :value="currentFilters[header.value] || ''" :placeholder="currentFilterLabels.text" :icon-provider="iconProvider" @update:value="setFilter(header.value, $event)" />
+              </div>
             </div>
           </div>
         </div>
@@ -70,7 +90,7 @@
             <div v-if="selectableRows" data-measure-select :class="[thCssClasses, `${baseCss}-select-cell`]">
               <bc-checkbox :block="false" :icon-provider="iconProvider" />
             </div>
-            <div v-for="header in columns" :key="header.value" data-measure-header :class="[thCssClasses, header.cssClasses || []]">
+            <div v-for="header in columns" :key="header.value" data-measure-header :class="[thCssClasses, header.cssClasses || [], isColumnFilterable(header) ? `${baseCss}-measure-filter-${columnFilterType(header)}` : null]">
               <span v-text="header.label" :class="['inline-block']" />
               <bc-icon v-if="sortable" size="1.25" :provider="iconProvider" :class="['align-middle', 'opacity-50', 'ml-1']" :name="sortingIcons(header.value)" />
             </div>
@@ -100,21 +120,28 @@
     <bc-container v-if="$slots['footer']">
       <slot name="footer" />
     </bc-container>
+    <!-- the visible columns menu: a popover anchored to an invisible point where the header was right-clicked -->
     <template v-if="toggleColumns">
-      <bc-card @click.prevent.stop :class="visibleColumnsContextMenuStyles" :style="visibleColumnsContextMenuCoords" elevation="2xl">
-        <bc-card-text :padding="[]">
-          <bc-list divider clickable hoverable :max-height="visibleColumnsContextMenuHeight" :style="{width: visibleColumnsContextMenuWidth}">
-            <bc-list-item v-for="header in headers" @click="toggleColumn(header.value)" :class="[currentVisibleColumns.includes(header.value) ? 'opacity-100' : 'opacity-50']">
-              <bc-list-item-icon>
-                <bc-checkbox :class="['pointer-events-none']" :checked="currentVisibleColumns.includes(header.value)" />
-              </bc-list-item-icon>
-              <bc-list-item-content>
-                <bc-list-item-content-sub-title :class="['text-sm']" v-text="header.label" />
-              </bc-list-item-content>
-            </bc-list-item>
-          </bc-list>
-        </bc-card-text>
-      </bc-card>
+      <span :id="`${id}-columns-menu-anchor`" :class="`${baseCss}-columns-menu-anchor`" :style="columnsMenuAnchorStyle" aria-hidden="true" />
+      <bc-popover
+        trigger="manual"
+        placement="bottom-start"
+        :offset="2"
+        :visible="columnsMenuVisible"
+        :anchor="`#${id}-columns-menu-anchor`"
+        :width="visibleColumnsContextMenuWidth"
+        :max-height="visibleColumnsContextMenuHeight"
+        :z-index="visibleColumnsContextMenuZIndex"
+        :aria-label="visibleColumnsLabel"
+        @update:visible="columnsMenuVisible = $event">
+        <bc-list divider hoverable>
+          <bc-list-item v-for="header in headers" :key="header.value" :class="[currentVisibleColumns.includes(header.value) ? 'opacity-100' : 'opacity-50']">
+            <bc-list-item-content :class="['px-2', 'py-1']">
+              <bc-checkbox block :label="header.label" :checked="currentVisibleColumns.includes(header.value)" :icon-provider="iconProvider" :class="['text-sm']" @update:checked="toggleColumn(header.value)" />
+            </bc-list-item-content>
+          </bc-list-item>
+        </bc-list>
+      </bc-popover>
     </template>
   </bc-container>
 </template>
@@ -123,6 +150,7 @@ import {
   toRaw
 } from 'vue'
 import methods from '../../mixins/methods'
+import { ISO_DATE, toIso } from '../calendar/dates.js'
 
 // @todo drag and drop to rearrange columns
 
@@ -154,6 +182,37 @@ import methods from '../../mixins/methods'
 const MEASURED_LEADING_ROWS = 20
 // row height used until the first measurement
 const DEFAULT_ROW_HEIGHT = 32
+// the column filters' texts, merged with the filter-labels prop
+const DEFAULT_FILTER_LABELS = {
+  text: 'Filter...',
+  min: 'Min',
+  max: 'Max',
+  all: 'All',
+  selected: '{count} selected',
+  date: 'Date range',
+  any: 'Any',
+  yes: 'Yes',
+  no: 'No'
+}
+const FILTER_TYPES = [
+  'text',
+  'number',
+  'select',
+  'date',
+  'boolean'
+]
+// cell texts a boolean filter reads as true or false (lowercase, trimmed); anything else matches neither
+const TRUE_TEXTS = ['true', 'yes', '1', 'on']
+const FALSE_TEXTS = ['false', 'no', '0', 'off']
+// a copy of a filters object with its values (arrays, {min, max}) copied too: the prop and the emitted objects are never shared
+const copyFilters = filters => {
+  const copy = {}
+  Object.keys(filters || {}).forEach(key => {
+    const value = filters[key]
+    copy[key] = Array.isArray(value) ? [...value] : (value && typeof value === 'object' ? {...value} : value)
+  })
+  return copy
+}
 // a single formatted number, optionally with a short prefix/suffix: $42, $1,605.03, -3.5, 12 %, 1,000 EUR
 const NUMBER_PATTERN = /^[^\d\s-]{0,3}\s?-?(\d+|\d{1,3}(,\d{3})+)(\.\d+)?\s?[^\d\s]{0,3}$/
 
@@ -169,7 +228,9 @@ export default {
       sortKey: null,
       sortDirection: 'ascending',
       search: '',
-      visibleColumnsContextMenuCoords: null,
+      // the visible columns menu: open state and the viewport point it opens at
+      columnsMenuVisible: false,
+      columnsMenuPoint: {x: 0, y: 0},
       // own copy of visible-columns: toggling works without v-model, and the parent's array is never mutated
       currentVisibleColumns: [...this.visibleColumns],
       columnWidths: {},
@@ -178,6 +239,10 @@ export default {
       selectColumnWidth: 0,
       currentPage: this.page,
       currentItemsPerPage: this.itemsPerPage,
+      // own copy of v-model:filters, keyed by header value; filters of hidden columns are kept, but don't apply
+      currentFilters: copyFilters(this.filters),
+      // the header value of the select filter whose list is open
+      openFilter: null,
       // keys (itemKey values, or the item objects themselves) of the selected rows
       selectedKeys: new Set(this.selected.map(item => this.rowKey(item)))
     }
@@ -187,6 +252,7 @@ export default {
     'update:page',
     'update:itemsPerPage',
     'update:selected',
+    'update:filters',
     'row-click',
     'row-dblclick'
   ],
@@ -201,6 +267,32 @@ export default {
     disabled: {
       type: Boolean,
       default: false
+    },
+    filterable: {
+      type: Boolean,
+      default: false
+    },
+    filterDatePickerProps: {
+      type: Object,
+      default () {
+        return {}
+      }
+    },
+    filterLabels: {
+      type: Object,
+      default () {
+        return {}
+      }
+    },
+    filters: {
+      type: Object,
+      default () {
+        return {}
+      }
+    },
+    filterSelectIcon: {
+      type: String,
+      default: 'chevron-down'
     },
     headers: {
       type: Array,
@@ -376,7 +468,11 @@ export default {
     },
     visibleColumnsContextMenuZIndex: {
       type: Number,
-      default: 1000
+      default: 1100
+    },
+    visibleColumnsLabel: {
+      type: String,
+      default: 'Visible columns'
     },
     unselectableRows: {
       type: Boolean
@@ -413,11 +509,11 @@ export default {
     }
   },
   computed: {
-    visibleColumnsContextMenuStyles () {
-      return [
-        this.visibleColumnsContextMenuCoords ? 'opacity-100' : ['opacity-0', 'pointer-events-none'],
-        'fixed'
-      ]
+    columnsMenuAnchorStyle () {
+      return {
+        left: `${this.columnsMenuPoint.x}px`,
+        top: `${this.columnsMenuPoint.y}px`
+      }
     },
     columns () {
       return this.toggleColumns ? this.headers.filter(header => this.currentVisibleColumns.includes(header.value)) : this.headers
@@ -435,6 +531,11 @@ export default {
         rows = rows.filter(row =>
           columns.some(header => this.cellText(row.item[header.value]).toLowerCase().includes(search))
         )
+      }
+      // column filters: a row must match every active one
+      const activeFilters = this.activeFilters
+      if (activeFilters.length) {
+        rows = rows.filter(row => activeFilters.every(header => this.matchesFilter(header, this.currentFilters[header.value], row.item)))
       }
       // if sortable
       const header = this.headers.find(header => header.value === this.sortKey)
@@ -460,6 +561,36 @@ export default {
           return String(a.value).localeCompare(String(b.value), undefined, {sensitivity: 'base', numeric: true}) * dir
         })
         .map(entry => entry.row)
+    },
+    currentFilterLabels () {
+      return {
+        ...DEFAULT_FILTER_LABELS,
+        ...this.filterLabels
+      }
+    },
+    booleanFilterButtons () {
+      const labels = this.currentFilterLabels
+      return ['any', 'yes', 'no'].map(name => ({name, label: labels[name]}))
+    },
+    // the visible filterable columns with a filter set
+    activeFilters () {
+      return this.columns.filter(header => this.isColumnFilterable(header) && !this.isEmptyFilter(this.currentFilters[header.value]))
+    },
+    // the distinct values of every visible select-filtered column (each element of an array cell), sorted
+    columnValues () {
+      const values = {}
+      this.columns.filter(header => this.isColumnFilterable(header) && this.columnFilterType(header) === 'select' && !header.filterItems).forEach(header => {
+        const set = new Set()
+        this.items.forEach(item => {
+          this.filterValues(item[header.value]).forEach(value => {
+            if (value !== '') {
+              set.add(value)
+            }
+          })
+        })
+        values[header.value] = [...set].sort((a, b) => a.localeCompare(b, undefined, {sensitivity: 'base', numeric: true}))
+      })
+      return values
     },
     pageCount () {
       return Math.max(Math.ceil(this.rows.length / this.currentItemsPerPage), 1)
@@ -548,7 +679,8 @@ export default {
     headerRowStyle () {
       return {
         gridTemplateColumns: this.gridTemplateColumns,
-        alignItems: this.yAlign,
+        // with filters the cells fill the header's height: labels on top, filters below, the select-all checkbox centered
+        alignItems: this.filterable ? 'stretch' : this.yAlign,
         // the body's vertical scrollbar takes this space next to the rows
         paddingRight: `${this.scrollbarWidth}px`,
         minWidth: `${this.columnsMinWidth + this.scrollbarWidth}px`
@@ -658,6 +790,15 @@ export default {
     search () {
       this.setPage(0)
     },
+    currentFilters () {
+      this.setPage(0)
+    },
+    // v-model:filters changed by the parent
+    filters (value) {
+      if (JSON.stringify(value || {}) !== JSON.stringify(this.currentFilters)) {
+        this.currentFilters = copyFilters(value)
+      }
+    },
     sortKey () {
       this.setPage(0)
     },
@@ -694,8 +835,10 @@ export default {
   mounted () {
     this.init()
   },
+  updated () {
+    this.syncFilterInputs()
+  },
   beforeUnmount () {
-    document.removeEventListener('click', this.documentClick)
     this.resizeObserver?.disconnect()
   },
   methods: {
@@ -737,13 +880,13 @@ export default {
       const parentWidth = parseInt(parentStyle.width, 10)
       const parentPaddingLeft = parseInt(parentStyle.paddingLeft, 10) || 0
       const parentPaddingRight = parseInt(parentStyle.paddingRight, 10) || 0
-      document.addEventListener('click', this.documentClick)
       $el.style.maxWidth = `${parentWidth - parentPaddingRight - parentPaddingLeft}px`
       $el.classList.remove('hidden')
       // the measuring grid changes size when its content (fonts, slots, data) does; the scroller when its scrollbar appears
       this.resizeObserver = new ResizeObserver(() => this.measure())
       this.resizeObserver.observe(this.$refs.measure)
       this.observeBody()
+      this.syncFilterInputs()
     },
     // the header can't be scrolled by the user (overflow: hidden), it mirrors the rows' horizontal scroll
     syncHeaderScroll ($event) {
@@ -859,22 +1002,20 @@ export default {
     ariaSort (key) {
       return this.sortable && this.sortKey === key ? this.sortDirection : null
     },
-    documentClick (e) {
-      this.hideVisibleColumnsContextMenu()
-    },
+    // opens the visible columns menu where the header was right-clicked (flipping and keeping it in the viewport is
+    // the popover's job); the context menu key gives no pointer position, the menu then opens under the header's start
     showVisibleColumnsContextMenu ($event) {
-      const margin = 8
       if (!this.toggleColumns) {
         return
       }
-      this.visibleColumnsContextMenuCoords = {
-        left: `${Math.min(Math.max($event.clientX, margin), window.innerWidth - parseInt(this.visibleColumnsContextMenuWidth, 10) - margin)}px`,
-        top: `${Math.min(Math.max($event.clientY, margin), window.innerHeight -  parseInt(this.visibleColumnsContextMenuHeight, 10) - margin)}px`,
-        zIndex: this.visibleColumnsContextMenuZIndex
-      }
-    },
-    hideVisibleColumnsContextMenu () {
-      this.visibleColumnsContextMenuCoords = null
+      const fromKeyboard = !$event.clientX && !$event.clientY
+      const rect = this.$refs.header.getBoundingClientRect()
+      this.columnsMenuPoint = fromKeyboard ? {x: rect.left, y: rect.bottom} : {x: $event.clientX, y: $event.clientY}
+      // a menu that is open was just closed by this right click's pointerdown (an outside click): reopen it a tick later, at the new point
+      this.columnsMenuVisible = false
+      this.$nextTick(() => {
+        this.columnsMenuVisible = true
+      })
     },
     toggleSort (key) {
       if (this.sortKey === key) {
@@ -889,6 +1030,187 @@ export default {
     },
     onRowClick (item) {
       this.$emit('row-click', item)
+    },
+    isColumnFilterable (header) {
+      return this.filterable && header.filterable !== false
+    },
+    columnFilterType (header) {
+      return FILTER_TYPES.includes(header.filterType) ? header.filterType : 'text'
+    },
+    filterCssClasses (header) {
+      return [
+        `${this.baseCss}-filter`,
+        `${this.baseCss}-filter-${this.columnFilterType(header)}`,
+        'select-text',
+        'cursor-auto',
+        'mt-1'
+      ]
+    },
+    // the values a select filter compares: the cell's text, or each element of an array cell
+    filterValues (value) {
+      return Array.isArray(value) ? value.map(element => this.cellText(element)) : [this.cellText(value)]
+    },
+    filterOptions (header) {
+      return header.filterItems ? header.filterItems.map(value => String(value)) : (this.columnValues[header.value] || [])
+    },
+    isEmptyFilter (filter) {
+      if (filter === null || filter === undefined) {
+        return true
+      }
+      if (typeof filter === 'string') {
+        return !filter.trim()
+      }
+      if (Array.isArray(filter)) {
+        return !filter.length
+      }
+      if (typeof filter === 'object') {
+        return (filter.min ?? null) === null && (filter.max ?? null) === null
+      }
+      return false
+    },
+    matchesFilter (header, filter, item) {
+      const value = item[header.value]
+      if (typeof header.filter === 'function') {
+        return Boolean(header.filter(value, filter, item))
+      }
+      switch (this.columnFilterType(header)) {
+        case 'number': {
+          const number = this.sortValue(value, 'number')
+          const min = filter.min ?? null
+          const max = filter.max ?? null
+          return typeof number === 'number' && (min === null || number >= min) && (max === null || number <= max)
+        }
+        case 'select':
+          return this.filterValues(value).some(text => filter.includes(text))
+        case 'date': {
+          const date = this.filterDate(value)
+          return date !== null && date >= filter[0] && date <= filter[filter.length - 1]
+        }
+        case 'boolean':
+          return this.filterBoolean(value) === filter
+        default:
+          return this.cellText(value).toLowerCase().includes(String(filter).trim().toLowerCase())
+      }
+    },
+    // a cell as an ISO date for the date filter: the date as written for strings starting with one
+    // ('2015-08-03T11:36:29 -03:00' is 2015-08-03 wherever the table is viewed), the local date otherwise; null if none
+    filterDate (value) {
+      if (value === null || value === undefined || value === '' || typeof value === 'boolean') {
+        return null
+      }
+      const written = typeof value === 'string' ? value.trim().slice(0, 10) : null
+      if (written && ISO_DATE.test(written)) {
+        return written
+      }
+      const time = this.sortValue(value, 'date')
+      return time === null ? null : toIso(new Date(time))
+    },
+    // a cell as true/false for the boolean filter, or null (empty or unknown: matches neither)
+    filterBoolean (value) {
+      if (typeof value === 'boolean') {
+        return value
+      }
+      if (typeof value === 'number') {
+        return value !== 0
+      }
+      const text = typeof value === 'string' ? value.trim().toLowerCase() : null
+      return TRUE_TEXTS.includes(text) ? true : (FALSE_TEXTS.includes(text) ? false : null)
+    },
+    booleanFilterSelection (key) {
+      const filter = this.currentFilters[key]
+      return filter === true ? 'yes' : (filter === false ? 'no' : 'any')
+    },
+    setBooleanFilter (key, name) {
+      this.setFilter(key, name === 'yes' ? true : (name === 'no' ? false : null))
+    },
+    // sets (or, when empty, removes) one column's filter and emits a new filters object
+    setFilter (key, value) {
+      const filters = copyFilters(this.currentFilters)
+      if (this.isEmptyFilter(value)) {
+        delete filters[key]
+      } else {
+        filters[key] = value
+      }
+      this.currentFilters = filters
+      this.$emit('update:filters', copyFilters(filters))
+    },
+    filterBound (key, bound) {
+      return this.currentFilters[key]?.[bound] ?? ''
+    },
+    setFilterBound (key, bound, text) {
+      const filter = {...this.currentFilters[key]}
+      const number = parseFloat(text)
+      if (isNaN(number)) {
+        delete filter[bound]
+      } else {
+        filter[bound] = number
+      }
+      this.setFilter(key, filter)
+    },
+    selectFilterText (key) {
+      const selected = this.currentFilters[key]
+      if (!Array.isArray(selected) || !selected.length) {
+        return ''
+      }
+      return selected.length === 1 ? selected[0] : this.currentFilterLabels.selected.replace('{count}', selected.length)
+    },
+    isFilterOptionChecked (key, option) {
+      const selected = this.currentFilters[key]
+      return Array.isArray(selected) && selected.includes(option)
+    },
+    setFilterOption (key, option, checked) {
+      const selected = Array.isArray(this.currentFilters[key]) ? this.currentFilters[key].filter(value => value !== option) : []
+      if (checked) {
+        selected.push(option)
+      }
+      this.setFilter(key, selected)
+    },
+    setFilterOpen (key, visible) {
+      if (visible) {
+        this.openFilter = key
+      } else if (this.openFilter === key) {
+        this.openFilter = null
+      }
+    },
+    // pressing the field toggles the list, the clear icon only clears; pointerdown, not click: the field is a <label>
+    onSelectFilterPointerDown (key, $event) {
+      const target = $event.target
+      if (target.closest('.bc-icon') && !target.closest('.bc-text-field-icon-right')) {
+        return
+      }
+      this.setFilterOpen(key, this.openFilter !== key)
+    },
+    onSelectFilterKeyDown (key, $event) {
+      if (['Enter', ' ', 'ArrowDown'].includes($event.key)) {
+        $event.preventDefault()
+        this.setFilterOpen(key, true)
+        // the panel is rendered a few ticks later (deferred teleport): then its first checkbox gets the focus
+        setTimeout(() => {
+          const panel = (this.$refs.filterPopovers || []).map(popover => popover.getPanelElement()).find(element => element)
+          panel?.querySelector('input')?.focus({preventScroll: true})
+        }, 50)
+      } else if (['Backspace', 'Delete'].includes($event.key)) {
+        $event.preventDefault()
+        this.setFilter(key, [])
+      }
+    },
+    // the text field doesn't pass attributes to its input: the select filters' inputs are made read-only here
+    syncFilterInputs () {
+      if (!this.filterable || !this.$el?.querySelectorAll) {
+        return
+      }
+      this.$el.querySelectorAll(`.${this.baseCss}-filter-select input`).forEach(input => {
+        input.readOnly = true
+        input.setAttribute('aria-haspopup', 'dialog')
+      })
+    },
+    // public: removes every column filter (also those of hidden columns)
+    clearFilters () {
+      this.openFilter = null
+      if (Object.keys(this.currentFilters).length) {
+        this.currentFilters = {}
+        this.$emit('update:filters', {})
+      }
     },
     toggleColumn (column) {
       const visible = this.currentVisibleColumns.includes(column)
@@ -951,6 +1273,15 @@ export default {
   background: var(--data-table-row-selected);
 }
 
+/* the invisible point the visible columns menu is anchored to */
+.bc-data-table .bc-data-table-columns-menu-anchor
+{
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
 .bc-data-table .bc-data-table-select-cell
 {
   display: flex;
@@ -979,6 +1310,39 @@ export default {
 .bc-data-table .bc-data-table-measure-row
 {
   display: contents;
+}
+
+/* the filter inputs don't take the header's uppercase/bold text, and fit their column instead of widening it */
+.bc-data-table .bc-data-table-filter
+{
+  min-width: 0;
+  text-transform: none;
+  font-weight: normal;
+}
+
+.bc-data-table .bc-data-table-filter-select input
+{
+  cursor: pointer;
+  caret-color: transparent;
+}
+
+/* a filtered column is at least wide enough for its input (the inputs themselves aren't measured) */
+.bc-data-table .bc-data-table-measure-filter-text,
+.bc-data-table .bc-data-table-measure-filter-select
+{
+  min-width: 8rem;
+}
+
+.bc-data-table .bc-data-table-measure-filter-number,
+.bc-data-table .bc-data-table-measure-filter-boolean
+{
+  min-width: 10rem;
+}
+
+/* room for a typed or picked range (two dates) */
+.bc-data-table .bc-data-table-measure-filter-date
+{
+  min-width: 14rem;
 }
 
 .bc-data-table .bc-data-table-measure-grid .bc-data-table-table-cell

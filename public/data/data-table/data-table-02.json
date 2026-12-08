@@ -3,7 +3,8 @@
     "firstName",
     "lastName",
     "balance",
-    "gender"
+    "gender",
+    "created"
   ],
   "headers": [{
     "value": "firstName",
@@ -15,23 +16,29 @@
     "slot": "last-name"
   }, {
     "value": "gender",
-    "label": "Gender"
+    "label": "Gender",
+    "filterType": "select"
   }, {
     "value": "isActive",
-    "label": "Active"
+    "label": "Active",
+    "filterType": "boolean"
   }, {
     "value": "balance",
-    "label": "Balance"
+    "label": "Balance",
+    "filterType": "number"
   }, {
     "value": "picture",
     "label": "Picture",
+    "filterable": false,
     "slot": "image"
   }, {
     "value": "age",
-    "label": "Age"
+    "label": "Age",
+    "filterType": "number"
   }, {
     "value": "eyeColor",
-    "label": "Eye Color"
+    "label": "Eye Color",
+    "filterType": "select"
   }, {
     "value": "company",
     "label": "Company"
@@ -59,15 +66,18 @@
   }, {
     "value": "created",
     "label": "Created",
-    "sortType": "date"
+    "sortType": "date",
+    "filterType": "date"
   }, {
     "value": "modified",
     "label": "Modified",
-    "sortType": "date"
+    "sortType": "date",
+    "filterType": "date"
   }, {
     "value": "accessed",
     "label": "Accessed",
-    "sortType": "date"
+    "sortType": "date",
+    "filterType": "date"
   }, {
     "value": "latitude",
     "label": "Latitude"

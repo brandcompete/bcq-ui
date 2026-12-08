@@ -31,6 +31,7 @@
     "disabledOptionsDropdownSelection": [
       "not disabled"
     ],
+    "filterable": false,
     "disabledOptionsDropdown": [
       "not disabled",
       "disabled",
@@ -77,13 +78,18 @@
   "documentation": {
     "bc-data-table": {
       "props": {
+        "<code>v-model</code>:filters": ["Object", false, "{}", "Column filters (if <code>filterable</code> is enabled), keyed by header <code>value</code>: a string for <code>text</code> columns, <code>{ min, max }</code> (either may be left out) for <code>number</code> columns, an array of the checked values for <code>select</code> columns, <code>[start, end]</code> (ISO dates) for <code>date</code> columns, <code>true</code> or <code>false</code> for <code>boolean</code> columns, e.g. <code>{ firstName: 'jo', age: { min: 30 }, gender: ['female'] }</code>. Filters of hidden columns are kept, but don't apply. A new object is emitted on every change"],
         "<code>v-model</code>:items-per-page": ["Number", false, 10, "Rows per page (if <code>paginated-rows</code> is enabled)"],
         "<code>v-model</code>:page": ["Number", false, 0, "Current page, zero-based (if <code>paginated-rows</code> is enabled)"],
         "<code>v-model</code>:selected": ["Array", false, "[]", "Selected items (if <code>selectable-rows</code> is enabled), in the order of <code>items</code>. The items aren't modified"],
         "<code>v-model</code>:visible-columns": ["Array", false, "[]", "Array of default visible columns if data sets are large"],
         "clickable-rows": ["Boolean", false, false, "Sets the rows cursor to <code>pointer</code>"],
-        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, applied to the <a href='/ui/pager' v-link>pager</a> buttons (if <code>paginated-rows</code> is enabled)"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, applied to the <a href='/ui/pager' v-link>pager</a> buttons (if <code>paginated-rows</code> is enabled) and the column filters' <code>boolean</code> buttons and <code>date</code> pickers (if <code>filterable</code> is enabled)"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "filterable": ["Boolean", false, false, "Shows a filter under every column header's label and sort icon. A row must match every filter (and the search, if <code>searchable</code>); the filters apply before sorting and paging. Per header, <code>filterType</code> (<code>'text'</code>, the default: contains, case-insensitive; <code>'number'</code>: min/max; <code>'select'</code>: a list of the column's values, or of <code>filterItems</code>; <code>'date'</code>: a <a href='/forms/date-picker' v-link>date picker</a> range, matching the date as written at the start of a cell, e.g. 2015-08-03 for <code>'2015-08-03T11:36:29 -03:00'</code>; <code>'boolean'</code>: any/yes/no, reading <code>true</code>, <code>1</code>, <code>'yes'</code>, <code>'on'</code> as yes and <code>false</code>, <code>0</code>, <code>'no'</code>, <code>'off'</code> as no; empty cells match neither), a custom <code>filter</code> function or <code>filterable: false</code> can be set (check the code samples above)"],
+        "filter-date-picker-props": ["Object", false, "{}", "Props passed to the <a href='/forms/date-picker' v-link>date pickers</a> of the <code>date</code> column filters, e.g. <code>{ locale: 'de-DE' }</code>"],
+        "filter-labels": ["Object", false, "{}", "Texts of the column filters (if <code>filterable</code> is enabled), merged over <code>{ text: 'Filter...', min: 'Min', max: 'Max', all: 'All', selected: '{count} selected', date: 'Date range', any: 'Any', yes: 'Yes', no: 'No' }</code>"],
+        "filter-select-icon": ["String", false, "'chevron-down'", "Icon of the <code>select</code> column filters (if <code>filterable</code> is enabled)"],
         "headers": ["Array", false, "[]", "Headers array (check the code samples above)"],
         "headers-font-size": ["String", false, "'sm'", "Headers font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "headers-font-weight": ["String", false, "'semibold'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
@@ -97,14 +103,14 @@
         "items-font-size": ["String", false, "'sm'", "Items font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "items-per-page-label": ["String", false, "'Rows per page'", "Label of the rows per page dropdown (if <code>paginated-rows</code> is enabled)"],
         "items-per-page-options": ["Array", false, "[10, 25, 50, 100]", "Options of the rows per page dropdown (if <code>paginated-rows</code> is enabled). An empty array hides the dropdown"],
-        "no-matching-records-found-label": ["String", false, "'No matching records found...'", "Label to display if <code>searchable</code> is enabled and search/filtering yielded no results"],
+        "no-matching-records-found-label": ["String", false, "'No matching records found...'", "Label to display if search/filtering yielded no results (also in an empty <code>select</code> column filter)"],
         "padding": ["Array", false, "['p-1']", "Cell <code>padding</code>, as specified in the <a href='/content/utility-css-classes' v-link>padding</a> utility CSS classes"],
         "page-info-label": ["String", false, "'{from}-{to} of {total}'", "Rows range label next to the pager (if <code>paginated-rows</code> is enabled)"],
         "paginated-rows": ["Boolean", false, false, "Show the rows page by page with a <a href='/ui/pager' v-link>pager</a> instead of virtual scrolling"],
         "pager-props": ["Object", false, "{}", "Props passed to the <a href='/ui/pager' v-link>pager</a>, merged over <code>{ align: 'right', color, variant, size: items-font-size, visiblePages: 7, ellipsis: true }</code>"],
         "row-height": ["Number", false, "undefined", "Fixed row height in <code>px</code>. All rows share one height (cells don't wrap); by default it is measured from the header and a sample of rows"],
         "searchable": ["Boolean", false, false, "Enable row search/filtering. Only the visible columns are searched, minus headers with <code>searchable: false</code>"],
-        "selectable-rows": ["Boolean", false, false, "Adds a <a href='/forms/checkbox' v-link>checkbox</a> column for selecting rows. The header checkbox (de)selects all rows matching the search, on all pages"],
+        "selectable-rows": ["Boolean", false, false, "Adds a <a href='/forms/checkbox' v-link>checkbox</a> column for selecting rows. The header checkbox (de)selects all rows matching the search and the column filters, on all pages"],
         "select-all-label": ["String", false, "'Select all rows'", "<code>aria-label</code> of the header checkbox (if <code>selectable-rows</code> is enabled)"],
         "searchable-icon": ["String", false, "'filter'", "Search/filter input icon (if <code>searchable</code> is enabled)"],
         "searchable-label": ["String", false, "'Filter Rows...'", "Search/filter input label (if <code>searchable</code> is enabled)"],
@@ -112,12 +118,13 @@
         "search-input-clearable": ["Boolean", false, true, "Clearable search/filter input (if <code>searchable</code> is enabled)"],
         "search-input-grid-span": ["Number", false, 4, "Search/filter input grid span if <code>searchable</code> is enabled (possible value: <code>1-12</code>)"],
         "sortable": ["Boolean", false, false, "Enable row sorting. Per header, <code>sortType</code> (<code>'auto'</code>, <code>'number'</code>, <code>'date'</code>, <code>'string'</code>) or a <code>sort</code> compare function can be set (check the code samples above). Empty values always sort last"],
-        "toggle-columns": ["Boolean", false, false, "Used in conjunction with <code>v-model:visible-columns</code>"],
-        "visible-columns-context-menu-height": ["String", false, "'236px'", "CSS <code>height</code> of the visible columns context menu (accessible on headers right-click)"],
-        "visible-columns-context-menu-width": ["String", false, "'300px'", "CSS <code>width</code> of the visible columns context menu (accessible on headers right-click)"],
-        "visible-columns-context-menu-z-index": ["Number", false, 1000, "CSS <code>z-index</code> of the visible columns context menu (accessible on headers right-click)"],
+        "toggle-columns": ["Boolean", false, false, "Right-clicking the headers (or the context menu key) opens a <a href='/ui/popover' v-link>popover</a> with a checkbox per column, to show or hide columns. Used in conjunction with <code>v-model:visible-columns</code>"],
+        "visible-columns-context-menu-height": ["String", false, "'236px'", "CSS <code>max-height</code> of the visible columns menu (if <code>toggle-columns</code> is enabled); longer lists scroll"],
+        "visible-columns-context-menu-width": ["String", false, "'300px'", "CSS <code>width</code> of the visible columns menu (if <code>toggle-columns</code> is enabled)"],
+        "visible-columns-context-menu-z-index": ["Number", false, 1100, "CSS <code>z-index</code> of the visible columns menu (if <code>toggle-columns</code> is enabled). The menu is teleported to <code>.bc-app</code>, so it must be above a <a href='/ui/dialog-box' v-link>dialog box</a> (1000) holding the table"],
+        "visible-columns-label": ["String", false, "'Visible columns'", "<code>aria-label</code> of the visible columns menu (if <code>toggle-columns</code> is enabled)"],
         "unselectable-rows": ["Boolean", false, false, "Apply the <code>select-none</code> <a href='/content/utility-css-classes' v-link>utility CSS class</a> to the rows"],
-        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, applied to the <a href='/ui/pager' v-link>pager</a> buttons (if <code>paginated-rows</code> is enabled)"],
+        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, applied to the <a href='/ui/pager' v-link>pager</a> buttons (if <code>paginated-rows</code> is enabled) and the column filters' <code>boolean</code> buttons (if <code>filterable</code> is enabled)"],
         "x-align": ["String", false, "'left'", "Global horizontal alignment, one of <code>'left'</code>, <code>'center'</code> or <code>'right'</code>"],
         "y-align": ["String", false, "'center'", "Global vertical alignment, one of <code>'start'</code>, <code>'center'</code> or <code>'end'</code>"],
         "zebra-rows": ["Boolean", false, false, "Apply zebra styling to rows"]
@@ -131,11 +138,13 @@
         "update:visibleColumns": ["Array", "Emitted on updating the <code>v-model:visible-columns</code>"],
         "update:page": ["Number", "Emitted on changing the page (if <code>paginated-rows</code> is enabled)"],
         "update:itemsPerPage": ["Number", "Emitted on changing the rows per page (if <code>paginated-rows</code> is enabled)"],
+        "update:filters": ["Object", "Emitted on updating the <code>v-model:filters</code> (if <code>filterable</code> is enabled)"],
         "update:selected": ["Array", "Emitted on changing the selected rows (if <code>selectable-rows</code> is enabled)"],
         "row-click": ["Object" ,"Emitted on row <code>click</code>"],
         "row-dblclick": ["Object" ,"Emitted on row <code>dblclick</code>"]
       },
       "methods": {
+        "clearFilters()": ["-", "Removes every column filter, also those of hidden columns, and emits <code>update:filters</code> with <code>{}</code>. Call it through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank'>template ref</a>, e.g. <code>this.$refs.dataTable.clearFilters()</code>"],
         "getSelectedRows()": ["Array", "Returns a new array of the selected items (if <code>selectable-rows</code> is enabled), in the order of <code>items</code>: the original item objects, not reactive copies. Call it through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank'>template ref</a>, e.g. <code>this.$refs.dataTable.getSelectedRows()</code>"]
       }
     }

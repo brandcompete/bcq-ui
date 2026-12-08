@@ -2429,7 +2429,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcDataTable"
           },
-          "description": "Becquerel's <code>bc-data-table</code> is a flexible component for displaying large datasets in a responsive grid/table layout. It includes built-in sorting, filtering and global search, pagination, and column visibility controls, making it easy to explore and manage complex data. It also supports custom column templates for rendering formatted values, badges, icons, actions, or fully custom Vue content, while remaining performant and easy to integrate into data-driven applications.",
+          "description": "Becquerel's <code>bc-data-table</code> is a flexible component for displaying large datasets in a responsive grid/table layout. It includes built-in sorting, per-column filters and global search, pagination, and column visibility controls, making it easy to explore and manage complex data. It also supports custom column templates for rendering formatted values, badges, icons, actions, or fully custom Vue content, while remaining performant and easy to integrate into data-driven applications.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/data-table/",
           "props": [
             {
@@ -2442,13 +2442,43 @@
               "name": "color",
               "type": "string",
               "default": "'primary'",
-              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, applied to the <a href='https://bcq-ui.brandcompete.com/ui/pager/'>pager</a> buttons (if <code>paginated-rows</code> is enabled)"
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, applied to the <a href='https://bcq-ui.brandcompete.com/ui/pager/'>pager</a> buttons (if <code>paginated-rows</code> is enabled) and the column filters' <code>boolean</code> buttons and <code>date</code> pickers (if <code>filterable</code> is enabled)"
             },
             {
               "name": "disabled",
               "type": "boolean",
               "default": "false",
               "description": "Sets the component to disabled"
+            },
+            {
+              "name": "filter-date-picker-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Props passed to the <a href='https://bcq-ui.brandcompete.com/forms/date-picker/'>date pickers</a> of the <code>date</code> column filters, e.g. <code>{ locale: 'de-DE' }</code>"
+            },
+            {
+              "name": "filter-labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts of the column filters (if <code>filterable</code> is enabled), merged over <code>{ text: 'Filter...', min: 'Min', max: 'Max', all: 'All', selected: '{count} selected', date: 'Date range', any: 'Any', yes: 'Yes', no: 'No' }</code>"
+            },
+            {
+              "name": "filter-select-icon",
+              "type": "string",
+              "default": "'chevron-down'",
+              "description": "Icon of the <code>select</code> column filters (if <code>filterable</code> is enabled)"
+            },
+            {
+              "name": "filterable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a filter under every column header's label and sort icon. A row must match every filter (and the search, if <code>searchable</code>); the filters apply before sorting and paging. Per header, <code>filterType</code> (<code>'text'</code>, the default: contains, case-insensitive; <code>'number'</code>: min/max; <code>'select'</code>: a list of the column's values, or of <code>filterItems</code>; <code>'date'</code>: a <a href='https://bcq-ui.brandcompete.com/forms/date-picker/'>date picker</a> range, matching the date as written at the start of a cell, e.g. 2015-08-03 for <code>'2015-08-03T11:36:29 -03:00'</code>; <code>'boolean'</code>: any/yes/no, reading <code>true</code>, <code>1</code>, <code>'yes'</code>, <code>'on'</code> as yes and <code>false</code>, <code>0</code>, <code>'no'</code>, <code>'off'</code> as no; empty cells match neither), a custom <code>filter</code> function or <code>filterable: false</code> can be set (check the code samples above)"
+            },
+            {
+              "name": "filters",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Column filters (if <code>filterable</code> is enabled), keyed by header <code>value</code>: a string for <code>text</code> columns, <code>{ min, max }</code> (either may be left out) for <code>number</code> columns, an array of the checked values for <code>select</code> columns, <code>[start, end]</code> (ISO dates) for <code>date</code> columns, <code>true</code> or <code>false</code> for <code>boolean</code> columns, e.g. <code>{ firstName: 'jo', age: { min: 30 }, gender: ['female'] }</code>. Filters of hidden columns are kept, but don't apply. A new object is emitted on every change"
             },
             {
               "name": "headers",
@@ -2536,7 +2566,7 @@
               "name": "no-matching-records-found-label",
               "type": "string",
               "default": "'No matching records found...'",
-              "description": "Label to display if <code>searchable</code> is enabled and search/filtering yielded no results"
+              "description": "Label to display if search/filtering yielded no results (also in an empty <code>select</code> column filter)"
             },
             {
               "name": "padding",
@@ -2619,7 +2649,7 @@
               "name": "selectable-rows",
               "type": "boolean",
               "default": "false",
-              "description": "Adds a <a href='https://bcq-ui.brandcompete.com/forms/checkbox/'>checkbox</a> column for selecting rows. The header checkbox (de)selects all rows matching the search, on all pages"
+              "description": "Adds a <a href='https://bcq-ui.brandcompete.com/forms/checkbox/'>checkbox</a> column for selecting rows. The header checkbox (de)selects all rows matching the search and the column filters, on all pages"
             },
             {
               "name": "selected",
@@ -2637,7 +2667,7 @@
               "name": "toggle-columns",
               "type": "boolean",
               "default": "false",
-              "description": "Used in conjunction with <code>v-model:visible-columns</code>"
+              "description": "Right-clicking the headers (or the context menu key) opens a <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> with a checkbox per column, to show or hide columns. Used in conjunction with <code>v-model:visible-columns</code>"
             },
             {
               "name": "unselectable-rows",
@@ -2649,7 +2679,7 @@
               "name": "variant",
               "type": "string",
               "default": "'solid'",
-              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, applied to the <a href='https://bcq-ui.brandcompete.com/ui/pager/'>pager</a> buttons (if <code>paginated-rows</code> is enabled)"
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, applied to the <a href='https://bcq-ui.brandcompete.com/ui/pager/'>pager</a> buttons (if <code>paginated-rows</code> is enabled) and the column filters' <code>boolean</code> buttons (if <code>filterable</code> is enabled)"
             },
             {
               "name": "visible-columns",
@@ -2661,19 +2691,25 @@
               "name": "visible-columns-context-menu-height",
               "type": "string",
               "default": "'236px'",
-              "description": "CSS <code>height</code> of the visible columns context menu (accessible on headers right-click)"
+              "description": "CSS <code>max-height</code> of the visible columns menu (if <code>toggle-columns</code> is enabled); longer lists scroll"
             },
             {
               "name": "visible-columns-context-menu-width",
               "type": "string",
               "default": "'300px'",
-              "description": "CSS <code>width</code> of the visible columns context menu (accessible on headers right-click)"
+              "description": "CSS <code>width</code> of the visible columns menu (if <code>toggle-columns</code> is enabled)"
             },
             {
               "name": "visible-columns-context-menu-zindex",
               "type": "number",
-              "default": "1000",
-              "description": "CSS <code>z-index</code> of the visible columns context menu (accessible on headers right-click)"
+              "default": "1100",
+              "description": "CSS <code>z-index</code> of the visible columns menu (if <code>toggle-columns</code> is enabled). The menu is teleported to <code>.bc-app</code>, so it must be above a <a href='https://bcq-ui.brandcompete.com/ui/dialog-box/'>dialog box</a> (1000) holding the table"
+            },
+            {
+              "name": "visible-columns-label",
+              "type": "string",
+              "default": "'Visible columns'",
+              "description": "<code>aria-label</code> of the visible columns menu (if <code>toggle-columns</code> is enabled)"
             },
             {
               "name": "x-align",
@@ -2711,6 +2747,10 @@
               {
                 "name": "update:selected",
                 "description": "Emitted on changing the selected rows (if <code>selectable-rows</code> is enabled)"
+              },
+              {
+                "name": "update:filters",
+                "description": "Emitted on updating the <code>v-model:filters</code> (if <code>filterable</code> is enabled)"
               },
               {
                 "name": "row-click",

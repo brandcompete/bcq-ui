@@ -6695,6 +6695,15 @@ body
 {
   background: var(--data-table-row-selected);
 }
+
+/* the invisible point the visible columns menu is anchored to */
+.bc-data-table .bc-data-table-columns-menu-anchor
+{
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
 .bc-data-table .bc-data-table-select-cell
 {
   display: flex;
@@ -6721,6 +6730,37 @@ body
 .bc-data-table .bc-data-table-measure-row
 {
   display: contents;
+}
+
+/* the filter inputs don't take the header's uppercase/bold text, and fit their column instead of widening it */
+.bc-data-table .bc-data-table-filter
+{
+  min-width: 0;
+  text-transform: none;
+  font-weight: normal;
+}
+.bc-data-table .bc-data-table-filter-select input
+{
+  cursor: pointer;
+  caret-color: transparent;
+}
+
+/* a filtered column is at least wide enough for its input (the inputs themselves aren't measured) */
+.bc-data-table .bc-data-table-measure-filter-text,
+.bc-data-table .bc-data-table-measure-filter-select
+{
+  min-width: 8rem;
+}
+.bc-data-table .bc-data-table-measure-filter-number,
+.bc-data-table .bc-data-table-measure-filter-boolean
+{
+  min-width: 10rem;
+}
+
+/* room for a typed or picked range (two dates) */
+.bc-data-table .bc-data-table-measure-filter-date
+{
+  min-width: 14rem;
 }
 .bc-data-table .bc-data-table-measure-grid .bc-data-table-table-cell
 {

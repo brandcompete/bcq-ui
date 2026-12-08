@@ -14,10 +14,10 @@
               <bc-dropdown :icon="$icons.filter" v-model:value="config.searchInputAlign" label="search-input-align" :disabled="!config.searchable" :items="mapToDropdownArray(config.searchInputAlignments)" :visible-items="config.searchInputAlignments.length" />
             </bc-grid-col>
             <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
-              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :disabled="!config.paginatedRows" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :disabled="!config.paginatedRows && !config.filterable" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
             </bc-grid-col>
             <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
-              <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :disabled="!config.paginatedRows" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
+              <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :disabled="!config.paginatedRows && !config.filterable" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
             </bc-grid-col>
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
               <bc-checkbox v-model:checked="config.sortable" label="sortable" :block="false" />
@@ -43,6 +43,9 @@
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
               <bc-checkbox v-model:checked="config.selectableRows" label="selectable-rows" :block="false" />
             </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
+              <bc-checkbox v-model:checked="config.filterable" label="filterable" :block="false" />
+            </bc-grid-col>
           </bc-grid>
         </toolbar>
         <bc-grid>
@@ -56,6 +59,9 @@
                   :clickable-rows="config.clickableRows"
                   :color="config.color[0]"
                   :disabled="config.disabledOptionsDropdownSelection[0] === 'disabled'"
+                  :filterable="config.filterable"
+                  v-model:filters="filters"
+                  @update:filters="onFilters"
                   :headers="config.dataTable.headers"
                   :headers-font-size="config.headersFontSize[0]"
                   :headers-uppercase="config.headersUppercase"
@@ -121,6 +127,7 @@ export default {
     return {
       ready: false,
       selectedRows: [],
+      filters: {},
       config: null
     }
   },
@@ -150,6 +157,9 @@ export default {
     },
     onRowDblclick ($event) {
       this.log('@row-dblclick', 'bc-data-table', $event)
+    },
+    onFilters ($event) {
+      this.log('@update:filters', 'bc-data-table', $event)
     },
     onSelected ($event) {
       this.log('@update:selected', 'bc-data-table', {selectedRows: $event.length})
