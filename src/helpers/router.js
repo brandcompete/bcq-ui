@@ -72,7 +72,6 @@ const PageBcNotification = () => import('../pages/ui/notification.vue')
 const PageBcPager = () => import('../pages/ui/pager.vue')
 const PageBcPopover = () => import('../pages/ui/popover.vue')
 const PageBcProgressbar = () => import('../pages/ui/progressbar.vue')
-const PageBcRating = () => import('../pages/ui/rating.vue')
 const PageBcSkeletonLoader = () => import('../pages/ui/skeleton-loader.vue')
 const PageBcSnackbar = () => import('../pages/ui/snackbar.vue')
 const PageBcSparklines = () => import('../pages/ui/sparklines.vue')
@@ -96,6 +95,7 @@ const PageBcDropdown = () => import('../pages/forms/dropdown.vue')
 const PageBcOtpInput = () => import('../pages/forms/otp-input.vue')
 const PageBcRadioGroup = () => import('../pages/forms/radio-group.vue')
 const PageBcRangeSlider = () => import('../pages/forms/range-slider.vue')
+const PageBcRating = () => import('../pages/forms/rating.vue')
 const PageBcSlider = () => import('../pages/forms/slider.vue')
 const PageBcSwitcher = () => import('../pages/forms/switcher.vue')
 const PageBcTextField = () => import('../pages/forms/text-field.vue')
@@ -685,14 +685,6 @@ const routes = [{
   name: 'PageBcProgressbar',
   meta: meta.progressbar
 }, {
-  path: '/ui/rating',
-  component: PageBcRating,
-  render: true,
-  category: 'ui',
-  icon: 'star',
-  name: 'PageBcRating',
-  meta: meta.rating
-}, {
   path: '/ui/skeleton-loader',
   component: PageBcSkeletonLoader,
   render: true,
@@ -885,7 +877,7 @@ const routes = [{
   name: 'PageBcRangeSlider',
   meta: meta.rangeSlider
 }, {
-  path: '/ui/rating',
+  path: '/forms/rating',
   component: PageBcRating,
   render: true,
   category: 'forms',
@@ -1012,6 +1004,11 @@ const routes = [{
   icon: 'tooltip',
   name: 'PageBcTooltipDirective',
   meta: meta.tooltipDirective
+}, {
+  // moved from the ui category (3.8.0)
+  path: '/ui/rating',
+  redirect: '/forms/rating',
+  render: false
 }, {
   path: '/:pathMatch(.*)*',
   redirect: '/',

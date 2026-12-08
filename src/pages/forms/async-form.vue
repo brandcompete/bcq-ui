@@ -7,7 +7,7 @@
         <flat-card>
           <bc-grid>
             <bc-grid-col :class="['p-1']" :xl="field.span" :lg="field.span" :sm="12" :xs="12" :md="field.span" v-for="(field, name) in config.formData" :key="name">
-              <bc-card elevation="none">
+              <bc-card elevation="none" :class="['h-full']">
                 <bc-card-text>
                   <bc-text-field
                     v-if="field.input === 'text'"
@@ -33,11 +33,31 @@
                     v-model:value="field['model:value']"
                     clearable
                     :label="getLang[name]" />
+                  <bc-time-picker
+                    v-if="field.input === 'time-picker'"
+                    v-model:value="field['model:value']"
+                    clearable
+                    :label="getLang[name]" />
                   <bc-otp-input
                     v-if="field.input === 'otp-input'"
                     v-model:value="field['model:value']"
                     :length="field.length"
                     :label="getLang[name]" />
+                  <bc-chip-input
+                    v-if="field.input === 'chip-input'"
+                    v-model:chips="field['model:chips']"
+                    :max="field.max"
+                    :label="getLang[name]" />
+                  <bc-rating
+                    v-if="field.input === 'rating'"
+                    v-model:value="field['model:value']"
+                    :items="field.items"
+                    :label="getLang[name]" />
+                  <template v-if="field.input === 'color-picker'">
+                    <!-- the color picker's own label shows the value, so the field name goes above it -->
+                    <bc-text-field-label :text="getLang[name]" :class="['mb-1', 'text-left']" />
+                    <bc-color-picker v-model:value="field['model:value']" />
+                  </template>
                   <bc-switcher
                     v-if="field.input === 'switcher'"
                     v-model:checked="field['model:checked']"

@@ -15,7 +15,8 @@
       "select",
       "input",
       "text",
-      "text field"
+      "text field",
+      "rating"
     ],
     "links": [
       "forms"

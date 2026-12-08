@@ -80,7 +80,7 @@
       "event": {
         "text": "Add option for half star rating"
       },
-      "path": "/ui/rating"
+      "path": "/forms/rating"
     }, {
       "label": {
         "date": "bc-switcher",

@@ -1,5 +1,5 @@
 <template>
-  <div role="listbox" ref="dropdown" :data-dropdown="id" :class="componentCssClasses" :inert="inert" :style="{width}">
+  <div ref="dropdown" :data-dropdown="id" :class="componentCssClasses" :inert="inert" :style="{width}">
     <bc-container v-if="$slots['top']">
       <slot name="top" />
     </bc-container>
@@ -7,7 +7,18 @@
       <!-- pointerdown, not click: an open list's outside-click handling (also pointerdown) then sees the same press -->
       <bc-container @pointerdown="onHeaderPointerDown" :class="[`${baseCss}-header`, 'overflow-hidden']" v-if="!expanded">
         <bc-text-field-label v-if="label" :text="label" :class="[`${baseCss}-hint`, 'mb-1', 'text-left', labelsCssClasses]" />
-        <bc-container :title="title" :class="[`${baseCss}-header-controls`, `border-round-${this.roundness}`]">
+        <!-- the keyboard focus stays here while the list is open (aria-activedescendant points at the active item) -->
+        <bc-container
+          role="combobox"
+          aria-haspopup="listbox"
+          :tabindex="disabled || inert ? null : 0"
+          :title="title"
+          :aria-label="label"
+          :aria-expanded="hidden ? 'false' : 'true'"
+          :aria-controls="listId"
+          :aria-activedescendant="!hidden && activeIndex > -1 ? optionId(activeIndex) : null"
+          :class="[`${baseCss}-header-controls`, `border-round-${this.roundness}`, 'outline-none']"
+          @keydown="onKeyDown($event, 'header')">
           <bc-table-layout y-align="middle" equal-cells>
             <bc-table-layout-row>
               <bc-table-layout-cell :class="[cellPadding, `${baseCss}-icon-cell`]" v-if="icon" x-align="center">
@@ -27,14 +38,30 @@
       <!-- the items: in a bc-popover under the header (teleported, so no container clips them), or inline when expanded -->
       <component ref="panel" :is="expanded ? 'bc-card' : 'bc-popover'" v-bind="panelBindings" :class="panelCssClasses" @update:visible="hidden = !$event">
           <bc-card-text :font-size="size" v-if="searchable">
-            <bc-text-field v-model:value="search" :size="size" :placeholder="searchLabel" :icon-left="iconSearchable" :icon-provider="iconProvider" />
+            <bc-text-field ref="search" v-model:value="search" :size="size" :placeholder="searchLabel" :icon-left="iconSearchable" :icon-provider="iconProvider" @keydown="onKeyDown($event, 'search')" />
           </bc-card-text>
-          <bc-card-text :font-size="size">
+          <!-- expanded: the list is the Tab stop itself -->
+          <bc-card-text
+            :font-size="size"
+            :tabindex="expanded && !disabled && !inert ? 0 : null"
+            :aria-activedescendant="expanded && activeIndex > -1 ? optionId(activeIndex) : null"
+            :class="[expanded ? [`${baseCss}-list-focus`, 'outline-none'] : null]"
+            @keydown="expanded && onKeyDown($event, 'list')"
+            @focus="expanded && activeIndex < 0 && activateInitial()">
             <bc-alert v-if="searchable" :roundness="roundness" :visible="!filtered.length" :dismissible="false" :color="searchableColor" :variant="searchableVariant">
               <div :class="['text-center']">{{ searchableNoResultsText }}</div>
             </bc-alert>
-            <recycle-scroller v-if="filtered.length" :key-field="valueKey" v-slot="{item}" :style="{height: itemHeight * visibleItems + 'px'}" :items="filtered" :item-size="itemHeight" :class="['bc-list']">
-              <bc-table-layout equal-cells @click="toggleItem($event, item)" y-align="middle" :class="['cursor-pointer', 'transition-all', 'transition-duration-200', `${baseCss}-dropdown-item`, value.includes(item[valueKey]) ? `${baseCss}-dropdown-item-selected` : null, item.disabled ? 'disabled' : null]">
+            <recycle-scroller ref="scroller" v-if="filtered.length" role="listbox" :id="listId" :aria-multiselectable="multiple ? 'true' : null" :key-field="valueKey" v-slot="{item, index}" :style="{height: itemHeight * visibleItems + 'px'}" :items="filtered" :item-size="itemHeight" :class="['bc-list']">
+              <bc-table-layout
+                role="option"
+                equal-cells
+                y-align="middle"
+                :id="optionId(index)"
+                :aria-selected="value.includes(item[valueKey]) ? 'true' : 'false'"
+                :aria-disabled="item.disabled ? 'true' : null"
+                :class="['cursor-pointer', 'transition-all', 'transition-duration-200', `${baseCss}-dropdown-item`, value.includes(item[valueKey]) ? `${baseCss}-dropdown-item-selected` : null, index === activeIndex ? `${baseCss}-dropdown-item-active` : null, item.disabled ? 'disabled' : null]"
+                @click="toggleItem($event, item)"
+                @mousemove="activeIndex = index">
                 <bc-table-layout-row>
                   <bc-table-layout-cell :class="[cellPadding, `${baseCss}-icon-cell`]" x-align="center" v-if="multiple">
                     <bc-icon :name="value.includes(item[valueKey]) ? iconMultipleChecked : iconMultipleUnchecked" :provider="iconProvider" />
@@ -77,6 +104,10 @@ export default {
       // the header's width, measured when the list opens
       panelWidth: null,
       search: '',
+      // the keyboard's active item (an index into filtered), -1 for none
+      activeIndex: -1,
+      // type-ahead: the letters typed in a row
+      typed: '',
       itemHeight: 30.81,
       cellPadding: 'p-1',
       baseCss: this.componentBaseCss('dropdown')
@@ -242,9 +273,40 @@ export default {
       if (this.expanded) {
         this.hidden = false
       }
+    },
+    // (expanded lists are always open: their active item starts when they get the focus)
+    hidden (value) {
+      if (this.expanded) {
+        return
+      }
+      if (value) {
+        // closing with the focus in the list (e.g. the search field): back to the header
+        const panel = this.$refs.panel?.getPanelElement?.()
+        if (panel && panel.contains(document.activeElement)) {
+          this.focusHeader()
+        }
+        this.activeIndex = -1
+      } else {
+        this.activateInitial()
+        // searchable: typing filters right away
+        if (this.searchable) {
+          this.focusSearch()
+        }
+      }
+    },
+    activeIndex () {
+      this.syncSearchAttributes()
+    },
+    // a new search: the first match becomes the active item
+    search () {
+      this.activeIndex = this.nextEnabledIndex(-1, 1)
+      this.scrollToActive()
     }
   },
   computed: {
+    listId () {
+      return `${this.id}-list`
+    },
     labelsCssClasses () {
       return ['px-1', 'select-none', this.labelsUppercase ? 'uppercase' : null, this.error ? this.errorCssClass : null]
     },
@@ -329,6 +391,7 @@ export default {
   },
   beforeUnmount () {
     this.$emitter.off('bc-dropdown-hide', this.onHideEvent)
+    clearTimeout(this.typedTimeout)
   },
   methods: {
     toggleDropdown () {
@@ -360,25 +423,193 @@ export default {
         return 0
       }
     },
+    // a click or Enter/Space: multiple toggles the item and stays open, single selects it and closes
     toggleItem ($event, item) {
-      let value = this.value
-      const multiple = this.multiple
-      const id = item[this.valueKey]
-      if (multiple) {
-        $event.stopPropagation()
-        if (value.includes(id)) {
-          value.splice(value.findIndex(item => item === id), 1).sort()
-        } else {
-          value.push(id)
-        }
-        value.sort()
-      } else if (!multiple && value[0] !== id) {
-        if (!this.expanded) {
-          this.hidden = true
-        }
-        value = [id]
+      if (!item || item.disabled) {
+        return
       }
-      this.$emit('update:value', value)
+      const id = item[this.valueKey]
+      if (this.multiple) {
+        $event?.stopPropagation()
+        // a new array: the value prop is never modified
+        const value = this.value.includes(id) ? this.value.filter(valueId => valueId !== id) : [...this.value, id]
+        this.$emit('update:value', value.sort())
+        return
+      }
+      if (!this.expanded) {
+        this.hidden = true
+      }
+      if (this.value[0] !== id) {
+        this.$emit('update:value', [id])
+      }
+    },
+    optionId (index) {
+      return `${this.id}-option-${index}`
+    },
+    // the next enabled item from index in direction (1 or -1); stays put at the ends
+    nextEnabledIndex (index, direction) {
+      const items = this.filtered
+      for (let i = index + direction; i >= 0 && i < items.length; i += direction) {
+        if (!items[i]?.disabled) {
+          return i
+        }
+      }
+      return index >= 0 && index < items.length ? index : -1
+    },
+    // on opening (or focusing an expanded list): the first selected item, else the first enabled one
+    activateInitial () {
+      const selected = this.filtered.findIndex(item => this.value.includes(item[this.valueKey]) && !item.disabled)
+      this.activeIndex = selected > -1 ? selected : this.nextEnabledIndex(-1, 1)
+      this.$nextTick(this.scrollToActive)
+    },
+    setActive (index) {
+      if (index > -1) {
+        this.activeIndex = index
+        this.scrollToActive()
+      }
+    },
+    // keeps the active item inside the scroller (virtualized: only its scrollTop can be set)
+    scrollToActive () {
+      const scroller = this.$refs.scroller?.$el
+      const index = this.activeIndex
+      if (!scroller || index < 0) {
+        return
+      }
+      const top = index * this.itemHeight
+      const bottom = top + this.itemHeight
+      if (top < scroller.scrollTop) {
+        scroller.scrollTop = top
+      } else if (bottom > scroller.scrollTop + scroller.clientHeight) {
+        scroller.scrollTop = bottom - scroller.clientHeight
+      }
+    },
+    focusHeader () {
+      this.$refs.dropdown?.querySelector(`.${this.baseCss}-header-controls`)?.focus({preventScroll: true})
+    },
+    // the list is rendered a few ticks after opening (deferred teleport) and stays invisible, so unfocusable, until the
+    // popover has placed it: retries until the search field has the focus
+    focusSearch (attempts = 15) {
+      if (this.hidden) {
+        return
+      }
+      const input = this.$refs.search?.$refs?.input
+      if (input) {
+        this.syncSearchAttributes()
+        input.focus({preventScroll: true})
+      }
+      if ((!input || document.activeElement !== input) && attempts > 0) {
+        setTimeout(() => this.focusSearch(attempts - 1), 30)
+      }
+    },
+    // the text field doesn't pass attributes to its input: the search field's combobox attributes are set here
+    syncSearchAttributes () {
+      const input = this.$refs.search?.$refs?.input
+      if (!input) {
+        return
+      }
+      input.setAttribute('role', 'combobox')
+      input.setAttribute('aria-autocomplete', 'list')
+      input.setAttribute('aria-expanded', 'true')
+      input.setAttribute('aria-controls', this.listId)
+      if (this.activeIndex > -1) {
+        input.setAttribute('aria-activedescendant', this.optionId(this.activeIndex))
+      } else {
+        input.removeAttribute('aria-activedescendant')
+      }
+    },
+    // source: 'header' (the closed or open dropdown's field), 'search' (the search field) or 'list' (an expanded list)
+    onKeyDown ($event, source) {
+      const key = $event.key
+      const open = this.expanded || !this.hidden
+      if (!open) {
+        if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(key)) {
+          $event.preventDefault()
+          this.toggleDropdown()
+        } else if (this.isTypeAhead($event)) {
+          $event.preventDefault()
+          this.toggleDropdown()
+          // searchable: the letter starts the search; otherwise it jumps to a matching item
+          if (this.searchable) {
+            this.search = key
+          } else {
+            this.$nextTick(() => this.typeAhead(key))
+          }
+        }
+        return
+      }
+      const page = Math.max(this.visibleItems - 1, 1)
+      // in the search field, Home/End/Space edit the text
+      const inSearch = source === 'search'
+      switch (key) {
+        case 'ArrowDown':
+          $event.preventDefault()
+          this.setActive(this.nextEnabledIndex(this.activeIndex, 1))
+          break
+        case 'ArrowUp':
+          $event.preventDefault()
+          this.setActive(this.nextEnabledIndex(this.activeIndex, -1))
+          break
+        case 'PageDown':
+          $event.preventDefault()
+          this.setActive(this.nextEnabledIndex(Math.min(this.activeIndex + page, this.filtered.length) - 1, 1))
+          break
+        case 'PageUp':
+          $event.preventDefault()
+          this.setActive(this.nextEnabledIndex(Math.max(this.activeIndex - page, 0) + 1, -1))
+          break
+        case 'Home':
+        case 'End':
+          if (!inSearch) {
+            $event.preventDefault()
+            this.setActive(key === 'Home' ? this.nextEnabledIndex(-1, 1) : this.nextEnabledIndex(this.filtered.length, -1))
+          }
+          break
+        case 'Enter':
+          $event.preventDefault()
+          this.toggleItem(null, this.filtered[this.activeIndex])
+          break
+        case ' ':
+          if (!inSearch) {
+            $event.preventDefault()
+            this.toggleItem(null, this.filtered[this.activeIndex])
+          }
+          break
+        case 'Tab':
+          if (!this.expanded) {
+            this.hidden = true
+          }
+          break
+        default:
+          if (!inSearch && this.isTypeAhead($event)) {
+            this.typeAhead(key)
+          }
+      }
+    },
+    isTypeAhead ($event) {
+      return $event.key.length === 1 && $event.key !== ' ' && !$event.ctrlKey && !$event.metaKey && !$event.altKey
+    },
+    // jumps to the first item starting with the letters typed within half a second; one letter repeated cycles
+    typeAhead (key) {
+      clearTimeout(this.typedTimeout)
+      this.typedTimeout = setTimeout(() => {
+        this.typed = ''
+      }, 500)
+      this.typed += key.toLowerCase()
+      const typed = this.typed
+      const repeated = typed.split('').every(letter => letter === typed[0])
+      const text = repeated ? typed[0] : typed
+      const items = this.filtered
+      const count = items.length
+      // a new letter starts at the next item, more letters of a word at the active one
+      const start = repeated || this.activeIndex < 0 ? this.activeIndex + 1 : this.activeIndex
+      for (let i = 0; i < count; i++) {
+        const index = (start + i + count) % count
+        const item = items[index]
+        if (!item.disabled && String(item[this.labelKey]).toLowerCase().startsWith(text)) {
+          this.setActive(index)
+          return
+        }
+      }
     },
     // closes the list unless the event happened in the dropdown or in its (teleported) list
     onHideEvent ($event) {
@@ -404,6 +635,32 @@ export default {
 .bc-dropdown-panel .bc-dropdown-dropdown-item:hover
 {
   background-color: var(--dropdown-item\:hover-light);
+}
+
+/* the keyboard's active item looks like a hovered one */
+.bc-dropdown .bc-dropdown-dropdown-item-active,
+.bc-dropdown-panel .bc-dropdown-dropdown-item-active
+{
+  background-color: var(--dropdown-item\:hover-light);
+}
+
+.bc-app-theme-dark .bc-dropdown .bc-dropdown-dropdown-item-active,
+.bc-app-theme-dark .bc-dropdown-panel .bc-dropdown-dropdown-item-active
+{
+  background-color: var(--dropdown-item\:hover-dark);
+}
+
+/* keyboard focus on the field (or an expanded list) */
+.bc-dropdown .bc-dropdown-header-controls:focus-visible,
+.bc-dropdown .bc-dropdown-list-focus:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--dropdown-color-light);
+}
+
+.bc-app-theme-dark .bc-dropdown .bc-dropdown-header-controls:focus-visible,
+.bc-app-theme-dark .bc-dropdown .bc-dropdown-list-focus:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--dropdown-color-dark);
 }
 
 .bc-app-theme-dark .bc-dropdown .bc-dropdown-dropdown-item-selected,

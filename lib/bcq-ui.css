@@ -6964,6 +6964,30 @@ body
 {
   background-color: var(--dropdown-item\:hover-light);
 }
+
+/* the keyboard's active item looks like a hovered one */
+.bc-dropdown .bc-dropdown-dropdown-item-active,
+.bc-dropdown-panel .bc-dropdown-dropdown-item-active
+{
+  background-color: var(--dropdown-item\:hover-light);
+}
+.bc-app-theme-dark .bc-dropdown .bc-dropdown-dropdown-item-active,
+.bc-app-theme-dark .bc-dropdown-panel .bc-dropdown-dropdown-item-active
+{
+  background-color: var(--dropdown-item\:hover-dark);
+}
+
+/* keyboard focus on the field (or an expanded list) */
+.bc-dropdown .bc-dropdown-header-controls:focus-visible,
+.bc-dropdown .bc-dropdown-list-focus:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--dropdown-color-light);
+}
+.bc-app-theme-dark .bc-dropdown .bc-dropdown-header-controls:focus-visible,
+.bc-app-theme-dark .bc-dropdown .bc-dropdown-list-focus:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--dropdown-color-dark);
+}
 .bc-app-theme-dark .bc-dropdown .bc-dropdown-dropdown-item-selected,
 .bc-app-theme-dark .bc-dropdown-panel .bc-dropdown-dropdown-item-selected
 {

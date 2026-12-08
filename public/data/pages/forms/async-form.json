@@ -98,16 +98,33 @@
       "birthday": {
         "input": "date-picker",
         "model:value": "",
-        "span": 6
+        "span": 4
+      },
+      "callbackTime": {
+        "input": "time-picker",
+        "model:value": "",
+        "span": 4
       },
       "verificationCode": {
         "input": "otp-input",
         "model:value": [],
+        "span": 4,
+        "length": 4
+      },
+      "skills": {
+        "input": "chip-input",
+        "model:chips": ["Vue", "JavaScript"],
         "span": 6,
-        "length": 6
+        "max": 10
+      },
+      "rating": {
+        "input": "rating",
+        "model:value": 4,
+        "span": 6,
+        "items": 5
       },
       "age": {
-        "span": 12,
+        "span": 6,
         "model:value": 50,
         "input": "slider",
         "step": 1,
@@ -116,7 +133,7 @@
         "minMaxLabels": true
       },
       "workExperience": {
-        "span": 12,
+        "span": 6,
         "model:value": [5, 10],
         "input": "range-slider",
         "step": 1,
@@ -171,7 +188,12 @@
       "subscribeToMailingList": {
         "input": "switcher",
         "model:checked": false,
-        "span": 12
+        "span": 6
+      },
+      "favoriteColor": {
+        "input": "color-picker",
+        "model:value": "#42d392",
+        "span": 6
       },
       "frameworks": {
         "input": "radio-group",
