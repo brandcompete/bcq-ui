@@ -44,6 +44,37 @@
       "disabled",
       "inert"
     ],
+    "masks": [{
+      "key": "date",
+      "label": "Date",
+      "mask": "##.##.####",
+      "maskPlaceholder": "_",
+      "icon": "calendar-month",
+      "caption": "mask=\"##.##.####\" with mask-placeholder=\"_\""
+    }, {
+      "key": "phone",
+      "label": "Phone",
+      "mask": "+49 ### #######",
+      "maskPlaceholder": "_",
+      "type": "tel",
+      "unmaskedValue": true,
+      "icon": "phone",
+      "caption": "a fixed +49 prefix; unmasked-value emits the digits only"
+    }, {
+      "key": "iban",
+      "label": "IBAN",
+      "mask": "AA## NNNN NNNN NNNN NNNN NN",
+      "maskPlaceholder": "_",
+      "icon": "bank",
+      "caption": "A letter, # digit, N letter or digit"
+    }, {
+      "key": "card",
+      "label": "Card number",
+      "mask": "card",
+      "maskPlaceholder": "_",
+      "icon": "credit-card-outline",
+      "caption": "a function mask: 15 digits for numbers starting with 34 or 37, else 16"
+    }],
     "labelsUppercase": false,
     "multiline": false,
     "autoResize": false,
@@ -127,6 +158,8 @@
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "label": ["String | Number", false, "undefined", "Optional component label, rendered at the top"],
         "labels-uppercase": ["Boolean", false, false, "Sets the <code>label</code> and <code>hint</code> prop values to uppercase"],
+        "mask": ["String | Function", false, "undefined", "Input mask for the text-like types (<code>'text'</code>, <code>'tel'</code>, <code>'search'</code>, <code>'url'</code>, <code>'password'</code>), not <code>multiline</code>: <code>#</code> a digit, <code>A</code> a letter, <code>N</code> a letter or digit, <code>*</code> any character, <code>\\</code> makes the next character literal; every other character is inserted by the mask, e.g. <code>'##.##.####'</code>. Characters that don't fit are skipped, pasted formatted text is accepted. A function gets the current text and returns the pattern, for masks that depend on the input (e.g. card types)"],
+        "mask-placeholder": ["String", false, "undefined", "With a <code>mask</code> and no <code>placeholder</code>: shows the pattern with every token replaced by this character, e.g. <code>'_'</code> gives <code>__.__.____</code>"],
         "max-length": ["Number", false, "undefined", "HTML <code>maxlength</code> attribute: the maximum number of characters, for the text-like input types and <code>multiline</code>"],
         "min-height": ["String", false, "undefined", "Optional height of the component of <code>multiline</code> is set to <code>true</code>"],
         "min-length": ["Number", false, "undefined", "HTML <code>minlength</code> attribute: the minimum number of characters, for the text-like input types and <code>multiline</code>"],
@@ -142,6 +175,7 @@
         "size": ["String", false, "'sm'", "Component size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "spellcheck": ["Boolean", false, false, "Enable or disable browser's inbuilt spellcheck for HTML inputs. One of <code>'on'</code>, <code>'off'</code> or custom value"],
         "touched-css-class": ["String", false, "'bc-text-field-touched'", "Default or user-defined touched CSS class"],
+        "unmasked-value": ["Boolean", false, false, "With a <code>mask</code>: <code>v-model:value</code> holds only the typed characters, without the characters the mask inserts (<code>'4917012345'</code> instead of <code>'+49 170 12345'</code>); the value from outside may be either"],
         "type": ["String", false, "'text'", "Input type, one of <code>'text'</code>, <code>'date'</code>, <code>'datetime-local'</code>, <code>'email'</code>, <code>'month'</code>, <code>'number'</code>, <code>'password'</code>, <code>'search'</code>, <code>'tel'</code>, <code>'time'</code>, <code>'url'</code> or <code>'week'</code>"],
         "width": ["String", false, "undefined", "Component CSS <code>width</code> in any supported value"]
       },
@@ -159,9 +193,12 @@
         "icon-left-click": ["User defined" ,"Triggered on left icon click"],
         "icon-right-click": ["User defined" ,"Triggered on right icon click"],
         "keyup": ["User defined" ,"Triggered on input key-up"],
-        "keydown": ["User defined" ,"Triggered on input key-down"]
+        "keydown": ["User defined" ,"Triggered on input key-down"],
+        "mask-complete": ["Boolean", "With a <code>mask</code>: emitted when every character of the mask gets filled (<code>true</code>) or no longer is (<code>false</code>)"]
       },
-      "methods": {}
+      "methods": {
+        "isMaskComplete()": ["Boolean", "Whether a <code>mask</code> is set and every character of it is filled"]
+      }
     }
   }
 }

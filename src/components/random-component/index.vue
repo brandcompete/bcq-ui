@@ -64,7 +64,7 @@ export default {
   methods: {
     showRandomComponent () {
       this.component = this.getRandomArrayItem(this.getRoutes.filter(route => route.render).filter(route => this.categories.includes(route.category)))
-      if (this.component.path === this.$route.path) {
+      if (this.component.path === this.getCurrentPath) {
         this.showRandomComponent()
       }
     },

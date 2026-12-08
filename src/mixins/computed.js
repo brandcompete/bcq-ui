@@ -61,8 +61,13 @@ const computed = {
         'transition-duration-300'
       ]
     },
+    // the route's path without a trailing slash: the site's URLs end with one (nginx serves the snapshot folders at
+    // /<path>/), the routes are defined without it, and a first load keeps it in $route.path
+    getCurrentPath () {
+      return this.$route.path.replace(/(.)\/+$/, '$1')
+    },
     getCurrentRoute () {
-      return this.getRoutes.find(route => route.path === this.$route.path)
+      return this.getRoutes.find(route => route.path === this.getCurrentPath)
     }
   }
 }

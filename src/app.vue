@@ -95,7 +95,7 @@
       ref="siteSearch"
       v-model:visible="siteSearchVisible"
       :items="siteSearchItems"
-      :shortcut="$route.path === '/ui/command-palette' ? null : 'mod+k'"
+      :shortcut="getCurrentPath === '/ui/command-palette' ? null : 'mod+k'"
       :placeholder="getLang.siteSearch.placeholder"
       :no-results-text="getLang.siteSearch.noResults"
       @select="onSiteSearchSelect" />

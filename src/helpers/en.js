@@ -93,6 +93,7 @@ const en = {
   rightClickTableHeaders: 'Right click on table headers to hide/show columns',
   cssVariablesEditor: 'Variables Editor',
   download: 'Download',
+  viewPageOnGitHub: 'View page on GitHub',
   cssVariablesEditorInfo: 'This is a visual editor for the variables.css file of Becquerel UI. You can modify the file and then download and replace the one in your project.',
   siteSearch: {
     open: 'Search',
@@ -142,6 +143,8 @@ const en = {
   consoleWrap (wrap) {
     return `${wrap ? 'Disable' : 'Enable'} line-wrap`
   },
+  masks: 'Masks',
+  maskComplete: 'Complete',
   highlightLayoutSlot (slot) {
     return `Show the ${slot} of this page`
   },

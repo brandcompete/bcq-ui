@@ -1,0 +1,121 @@
+// input mask helpers for bc-text-field: plain functions, no component state
+// pattern tokens: # digit, A letter, N letter or digit, * any character; \ makes the next character a literal;
+// every other character is a literal, inserted by the mask (e.g. the dots of '##.##.####')
+
+const TOKENS = {
+  '#': char => /\d/.test(char),
+  A: char => /\p{L}/u.test(char),
+  N: char => /[\p{L}\d]/u.test(char),
+  '*': () => true
+}
+
+// the pattern as one entry per character of the masked text: { test } for tokens, { literal } for fixed characters
+const parseMask = (pattern = '') => {
+  const parts = []
+  const chars = Array.from(pattern)
+  for (let index = 0; index < chars.length; index++) {
+    const char = chars[index]
+    if (char === '\\' && index < chars.length - 1) {
+      index++
+      parts.push({ literal: chars[index] })
+    } else if (TOKENS[char]) {
+      parts.push({ test: TOKENS[char] })
+    } else {
+      parts.push({ literal: char })
+    }
+  }
+  return parts
+}
+
+// the text formatted by the pattern: characters that don't fit a token are skipped, literals are inserted;
+// stops at the end of the text, so no literal is added after the last typed character
+const applyMask = (text, pattern) => {
+  const chars = Array.from(text == null ? '' : String(text))
+  let masked = ''
+  let index = 0
+  // the text carries the literals so far (e.g. a pasted '+49 170...'), rather than only what was typed
+  let aligned = true
+  parseMask(pattern).every(part => {
+    if (index >= chars.length) {
+      return false
+    }
+    if (part.literal !== undefined) {
+      masked += part.literal
+      // the literal typed or pasted along (e.g. a formatted value): consumed; a letter or digit only while the text
+      // carries the literals, so a typed 4 isn't taken for the 4 of a '+49' prefix
+      if (chars[index] === part.literal && (aligned || !/[\p{L}\d]/u.test(part.literal))) {
+        index++
+      } else {
+        aligned = false
+      }
+      return true
+    }
+    while (index < chars.length && !part.test(chars[index])) {
+      index++
+    }
+    if (index >= chars.length) {
+      return false
+    }
+    masked += chars[index]
+    index++
+    return true
+  })
+  return masked
+}
+
+// the characters of a masked text that fill tokens, without the literals
+const unmask = (masked, pattern) => {
+  const parts = parseMask(pattern)
+  return Array.from(masked == null ? '' : String(masked)).filter((char, index) => parts[index] && parts[index].test).join('')
+}
+
+const tokenCount = pattern => parseMask(pattern).filter(part => part.test).length
+
+// every token of the pattern is filled
+const isMaskComplete = (masked, pattern) => {
+  const count = tokenCount(pattern)
+  return count > 0 && unmask(masked, pattern).length === count
+}
+
+// the pattern with every token replaced by char, e.g. '__.__.____'
+const maskPlaceholder = (pattern, char) => {
+  return parseMask(pattern).map(part => part.test ? char : part.literal).join('')
+}
+
+// the caret position after rawCount filled tokens; skipLiterals moves it past the literals that follow
+// (after typing, so the next character goes after an inserted separator)
+const maskCaretPosition = (masked, pattern, rawCount, skipLiterals) => {
+  const parts = parseMask(pattern)
+  const length = Array.from(masked).length
+  let position = 0
+  let count = 0
+  for (let index = 0; index < length && count < rawCount; index++) {
+    if (parts[index] && parts[index].test) {
+      count++
+      position = index + 1
+    }
+  }
+  if (skipLiterals || rawCount === 0) {
+    while (position < length && parts[position] && parts[position].literal !== undefined) {
+      position++
+    }
+  }
+  return position
+}
+
+// a numeric keyboard on touch devices when every token is a digit
+const isNumericMask = pattern => {
+  const parts = parseMask(pattern)
+  return parts.some(part => part.test) && parts.every(part => part.literal !== undefined || part.test === TOKENS['#'])
+}
+
+export {
+  applyMask,
+  isMaskComplete,
+  isNumericMask,
+  maskCaretPosition,
+  maskPlaceholder,
+  parseMask,
+  tokenCount,
+  unmask
+}

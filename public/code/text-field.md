@@ -7,6 +7,7 @@
   @keydown="Function($event)"
   @focusin="Function($event)"
   @focusout="Function($event)"
+  @mask-complete="Function($event)"
   :autocomplete="Boolean"
   :autofocus="Boolean"
   :auto-resize="Boolean"
@@ -28,6 +29,8 @@
   :inert="Boolean"
   :label="String"
   :labels-uppercase="Boolean"
+  :mask="String | Function"
+  :mask-placeholder="String"
   :max-length="Number"
   :min-height="String"
   :min-length="Number"
@@ -44,4 +47,5 @@
   :spellcheck="Boolean"
   :touched-css-class="String"
   :type="String"
+  :unmasked-value="Boolean"
   :width="String" />

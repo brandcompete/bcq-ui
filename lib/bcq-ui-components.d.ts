@@ -1818,6 +1818,8 @@ declare module 'vue' {
       label?: string | number
       /** @default false */
       labelsUppercase?: boolean
+      mask?: string | ((...args: any[]) => any)
+      maskPlaceholder?: string
       maxLength?: number
       minHeight?: string
       minLength?: number
@@ -1842,6 +1844,8 @@ declare module 'vue' {
       touchedCssClass?: string
       /** @default 'text' */
       type?: string
+      /** @default false */
+      unmaskedValue?: boolean
       value?: string | number
       width?: string
       'onUpdate:value'?: (...args: any[]) => any
@@ -1851,6 +1855,7 @@ declare module 'vue' {
       onFocusout?: (...args: any[]) => any
       onKeyup?: (...args: any[]) => any
       onKeydown?: (...args: any[]) => any
+      onMaskComplete?: (...args: any[]) => any
     }>
     BcTextFieldLabel: DefineComponent<{
       text?: string | number

@@ -77,6 +77,31 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <!-- masks: the same fields, each with its v-model:value and the mask-complete state -->
+    <bc-grid-col :span="12">
+      <flat-card :margin="['mb-4']">
+        <bc-heading :margin="['mx-2', 'mt-2']">{{ getLang.masks }}</bc-heading>
+        <bc-grid>
+          <bc-grid-col v-for="example in config.masks" :key="example.key" :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-2']">
+            <bc-text-field
+              v-model:value="maskValues[example.key]"
+              @mask-complete="maskComplete[example.key] = $event"
+              :mask="example.mask === 'card' ? cardMask : example.mask"
+              :mask-placeholder="example.maskPlaceholder"
+              :unmasked-value="example.unmaskedValue"
+              :type="example.type || 'text'"
+              :icon-left="example.icon"
+              :label="example.label"
+              :hint="maskComplete[example.key] ? getLang.maskComplete : null"
+              clearable />
+            <bc-container :class="['mt-2', 'text-center']">
+              <code-chunk>v-model:value: {{ JSON.stringify(maskValues[example.key] || '') }}</code-chunk>
+            </bc-container>
+            <bc-container :class="['mt-1', 'opacity-50', 'text-center']" v-text="example.caption" />
+          </bc-grid-col>
+        </bc-grid>
+      </flat-card>
+    </bc-grid-col>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -94,7 +119,9 @@ export default {
   ],
   data () {
     return {
-      config: null
+      config: null,
+      maskValues: {},
+      maskComplete: {}
     }
   },
   computed: {
@@ -113,6 +140,10 @@ export default {
       this.getPageMeta().then(data => {
         this.config = data.config
       })
+    },
+    // card numbers starting with 34 or 37 have 15 digits, grouped 4-6-5
+    cardMask (text) {
+      return /^3[47]/.test(text.replace(/\D/g, '')) ? '#### ###### #####' : '#### #### #### ####'
     },
     makeLabelOrHint (type = 'label') {
       return this.config[type] ? `${this.getLang.type}: ${this.config.type[0]} (${type})` : null

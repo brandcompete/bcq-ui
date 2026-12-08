@@ -16,7 +16,7 @@
             </bc-table-layout-cell>
             <bc-table-layout-cell :class="['w-full', 'p-1']" y-align="middle">
               <component
-                @input="$emit('update:value', $event.target.value)"
+                @input="onInput"
                 @focusin="onFocusIn"
                 @focusout="onFocusOut"
                 @keyup="$emit('keyup', $event)"
@@ -29,13 +29,14 @@
                 :name="name"
                 :type="type"
                 :pattern="pattern"
-                :placeholder="placeholder"
+                :placeholder="currentPlaceholder"
+                :inputmode="inputMode"
                 :autocomplete="autocomplete"
                 :autofocus="autofocus"
                 :class="['outline-none', `${baseCss}-input`, 'w-full', 'background-none', type === 'number' ? 'text-right' : null]"
                 :rows="rows"
                 :cols="cols"
-                :value="value"
+                :value="hasMask ? maskedText : value"
                 :readonly="readonly"
                 :style="textareaStyle" />
             </bc-table-layout-cell>
@@ -45,7 +46,7 @@
             <bc-table-layout-cell v-if="type === 'password' && reveal && focus" :y-align="iconAlign" x-align="center" :class="['p-1']">
               <bc-icon :name="iconReveal" :provider="iconProvider" :class="['cursor-pointer']" @mousedown="toggleType('text')" @mouseup="toggleType('password')" />
             </bc-table-layout-cell>
-            <bc-table-layout-cell v-if="clearable" :y-align="iconAlign" x-align="center" :class="['p-1', !value ? 'disabled' : null]">
+            <bc-table-layout-cell v-if="clearable" :y-align="iconAlign" x-align="center" :class="clearCellCssClasses">
               <bc-icon :name="iconClear" :provider="iconProvider" :class="['cursor-pointer']" @click="clearInput" />
             </bc-table-layout-cell>
             <bc-table-layout-cell v-if="iconRight" :y-align="iconAlign" x-align="center" :class="['p-1']">
@@ -63,6 +64,16 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import { applyMask, isMaskComplete, isNumericMask, maskCaretPosition, maskPlaceholder, unmask } from './mask'
+
+// the input types whose caret can be set (setSelectionRange throws on the others)
+const MASKABLE_TYPES = [
+  'password',
+  'search',
+  'tel',
+  'text',
+  'url'
+]
 
 // @todo: hover classes
 // @todo: height should be the same with or without icons
@@ -76,10 +87,36 @@ export default {
     return {
       focus: false,
       touched: false,
+      // with a mask: the formatted text shown in the input, and whether every token of the mask is filled
+      maskedText: '',
+      maskComplete: false,
       baseCss: this.componentBaseCss('text-field')
     }
   },
   computed: {
+    // the clear icon: hidden while the field is empty and not focused (it would only clutter the view), dimmed while empty
+    clearCellCssClasses () {
+      const empty = this.value == null || this.value === ''
+      return [
+        'p-1',
+        'transition-all',
+        'transition-duration-300',
+        empty ? (this.focus ? 'disabled' : ['opacity-0', 'pointer-events-none']) : null
+      ]
+    },
+    hasMask () {
+      return Boolean(this.mask) && !this.multiline && MASKABLE_TYPES.includes(this.type)
+    },
+    currentPlaceholder () {
+      if (this.placeholder || !this.hasMask || !this.maskPlaceholder) {
+        return this.placeholder
+      }
+      return maskPlaceholder(this.getMaskPattern(''), this.maskPlaceholder)
+    },
+    // a numeric keyboard on touch devices for digit-only masks
+    inputMode () {
+      return this.hasMask && typeof this.mask === 'string' && isNumericMask(this.mask) ? 'numeric' : null
+    },
     is () {
       return this.multiline ? 'textarea' : 'input'
     },
@@ -118,6 +155,14 @@ export default {
   watch: {
     value () {
       this.isValue()
+      this.syncMask()
+      // emptied from outside (e.g. the clear icon, a form reset) while the input isn't focused: no longer looks focused
+      if ((this.value == null || this.value === '') && document.activeElement !== this.$refs.input) {
+        this.focus = false
+      }
+    },
+    mask () {
+      this.syncMask()
     }
   },
   emits: [
@@ -127,7 +172,8 @@ export default {
     'focusin',
     'focusout',
     'keyup',
-    'keydown'
+    'keydown',
+    'mask-complete'
   ],
   props: {
     autocomplete: {
@@ -216,6 +262,15 @@ export default {
       type: Boolean,
       default: false
     },
+    mask: {
+      type: [
+        String,
+        Function
+      ]
+    },
+    maskPlaceholder: {
+      type: String
+    },
     maxLength: {
       type: Number
     },
@@ -296,6 +351,10 @@ export default {
         ].includes(value)
       }
     },
+    unmaskedValue: {
+      type: Boolean,
+      default: false
+    },
     value: {
       type: [
         String,
@@ -312,6 +371,69 @@ export default {
   methods: {
     init () {
       this.isValue()
+      this.syncMask()
+    },
+    // a function mask gets the current text and returns the pattern (e.g. a card number's pattern by its first digits)
+    getMaskPattern (text) {
+      return typeof this.mask === 'function' ? String(this.mask(text == null ? '' : String(text)) || '') : this.mask
+    },
+    // the value from outside (masked or raw) formatted for the input
+    syncMask () {
+      if (!this.hasMask) {
+        return
+      }
+      const text = this.value == null ? '' : String(this.value)
+      this.maskedText = applyMask(text, this.getMaskPattern(text))
+      this.updateMaskComplete()
+    },
+    updateMaskComplete () {
+      const complete = isMaskComplete(this.maskedText, this.getMaskPattern(this.maskedText))
+      if (complete !== this.maskComplete) {
+        this.maskComplete = complete
+        this.$emit('mask-complete', complete)
+      }
+    },
+    isMaskComplete () {
+      return this.hasMask && this.maskComplete
+    },
+    onInput ($event) {
+      if (!this.hasMask) {
+        this.$emit('update:value', $event.target.value)
+        return
+      }
+      const input = $event.target
+      const text = input.value
+      const caret = input.selectionStart == null ? text.length : input.selectionStart
+      let pattern = this.getMaskPattern(text)
+      // the filled tokens before the caret: where the caret goes in the formatted text
+      let rawBefore = unmask(applyMask(text.slice(0, caret), pattern), pattern).length
+      let masked = applyMask(text, pattern)
+      // a backspace that only removed a literal (e.g. the dot of a date) would change nothing: remove the character before it
+      if ($event.inputType === 'deleteContentBackward' && masked === this.maskedText && rawBefore > 0) {
+        const raw = unmask(masked, pattern)
+        const shorter = raw.slice(0, rawBefore - 1) + raw.slice(rawBefore)
+        pattern = this.getMaskPattern(shorter)
+        masked = applyMask(shorter, pattern)
+        rawBefore--
+      }
+      const typed = Boolean($event.inputType) && $event.inputType.startsWith('insert')
+      // after deleting, no separators left at the end (the caret would sit before them)
+      if (!typed) {
+        masked = applyMask(unmask(masked, pattern), pattern)
+      }
+      // the input shows the formatted text even if the prop doesn't change (e.g. a skipped character)
+      input.value = masked
+      const position = maskCaretPosition(masked, pattern, rawBefore, typed)
+      if (document.activeElement === input) {
+        input.setSelectionRange(position, position)
+      }
+      this.maskedText = masked
+      this.updateMaskComplete()
+      const value = this.unmaskedValue ? unmask(masked, pattern) : masked
+      // a skipped character changes nothing
+      if (value !== (this.value == null ? '' : String(this.value))) {
+        this.$emit('update:value', value)
+      }
     },
     clearInput () {
       this.$emit('update:value', null)

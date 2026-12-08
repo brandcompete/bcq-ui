@@ -15,10 +15,14 @@
               <bc-list-item-content>
                 <bc-list-item-content-title font-weight="normal" v-text="removeForVue(route.meta.pageTitle)" />
               </bc-list-item-content>
+              <bc-list-item-icon>
+                <bc-icon :name="$icons.github" :class="[[route.path, route.path + '/'].includes($route.path) ? ['opacity-50', 'hover:opacity-100'] : ['opacity-0', 'pointer-events-none'], 'transition-opacity', 'transition-duration-300']" :title="getLang.viewPageOnGitHub" @click.stop.prevent="toGitHubPage($route.path)" />
+              </bc-list-item-icon>
             </bc-list-item>
           </bc-list>
         </bc-container>
       </bc-container>
+      <!-- old search -->
       <bc-container v-else>
         <bc-list v-if="searchRoutes.length">
           <bc-list-item v-for="(route, index) in searchRoutes" :key="index" tag="router-link" :href="makeHref(route.path)" :to="route.path">
@@ -36,6 +40,7 @@
           <p :class="['opacity-75']">{{ getLang.tryDifferentSearch }}</p>
         </bc-alert>
       </bc-container>
+      <!-- / old search -->
     </bc-container>
     <copyright-notice />
   </bc-container>
@@ -81,6 +86,10 @@ export default {
     }
   },
   methods: {
+    toGitHubPage (slug, branch ='main', where = 'pages') {
+      const url = `${this.getConfig.repository.url.replace('.git', '')}/tree/${branch}/src/${where}/${slug.replace('/', '')}.vue`
+      window.open(url, '_blank')
+    },
     init () {
       const routes = this.getRoutes.filter(route => route.render)
       const categories = {}
