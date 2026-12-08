@@ -889,7 +889,7 @@
               "name": "size",
               "type": "string",
               "default": "'sm'",
-              "description": "Component font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+              "description": "Component size: the font size and the paddings. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
             },
             {
               "name": "tag",

@@ -80,7 +80,7 @@
         "tag": ["String", false, "'button'", "HTML tag or Vue component. If you set <code>'a'</code> or <code>'router-link'</code>, you need to provide <code>'href'</code> or <code>'to'</code> attributes"],
         "to": ["String", false, "undefined", "If <code>tag='router-link'</code> you must provide the <code>to</code> URI"],
         "type": ["String", false, "'button'", "One of <code>'button'</code>, <code>'submit'</code> or <code>'reset'</code>"],
-        "size": ["String", false, "'sm'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "size": ["String", false, "'sm'", "Component size: the font size and the paddings. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"],
         "uppercase": ["Boolean", false, false, "Renders the button label uppercase"],
         "width": ["String", false, "undefined", "Component CSS <code>width</code> in any suitable unit"]

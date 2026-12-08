@@ -16,13 +16,13 @@
             <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
               <bc-checkbox v-for="(checkbox, index) in config.propControls.checkboxes" :key="index" :block="false" v-model:checked="config[checkbox['model:checked']]" :label="checkbox.label" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1']">
-              <component-work-in-progress name="bc-btn" />
-            </bc-grid-col>
+<!--            <bc-grid-col :span="12" :class="['p-1']">-->
+<!--              <component-work-in-progress name="bc-btn" />-->
+<!--            </bc-grid-col>-->
           </bc-grid>
         </toolbar>
         <bc-grid v-for="color in getUiColors">
-          <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="6" v-for="variant in getUiColorVariants" :class="['p-1']">
+          <bc-grid-col :xl="columnSpan" :lg="columnSpan" :md="narrowColumnSpan" :sm="12" :xs="12" v-for="variant in getUiColorVariants" :class="['p-1']">
             <bc-heading v-if="color === 'primary'" font-weight="normal" font-size="sm" :class="['mb-4', 'text-center']">{{ variant }}</bc-heading>
             <bc-btn
               :tag="config.tag"
@@ -61,6 +61,21 @@ export default {
     return {
       size: null,
       config: null
+    }
+  },
+  computed: {
+    // the larger the buttons, the fewer columns, so they keep room for their label: four, above xl two, above 5xl one
+    columnSpan () {
+      const sizes = this.getSizes
+      const index = sizes.indexOf(this.config.size[0])
+      if (index > sizes.indexOf('5xl')) {
+        return 12
+      }
+      return index > sizes.indexOf('xl') ? 6 : 3
+    },
+    // md screens: two columns, one above 5xl (sm and xs: always one)
+    narrowColumnSpan () {
+      return this.columnSpan === 12 ? 12 : 6
     }
   },
   mounted () {

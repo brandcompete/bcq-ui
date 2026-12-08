@@ -5,7 +5,7 @@
         <bc-table-layout-cell v-if="iconLeft" x-align="right" :class="[`${baseCss}-icon`, `${baseCss}-icon-left`]">
           <bc-icon v-if="iconLeft" :name="iconLeft" :provider="iconProvider" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell x-align="center" :class="['px-1']">
+        <bc-table-layout-cell x-align="center" :class="[`${baseCss}-label-cell`]">
           <template v-if="icon && (!iconLeft && !iconRight) && !loading">
             <div :class="labelCssClasses">{{ baseCss }}</div>
             <bc-icon :provider="iconProvider" :name="icon" :class="[`${baseCss}-icon-only`]" />
@@ -25,7 +25,6 @@
 <script>
 import methods from '../../mixins/methods'
 
-// @todo: fix the paddings when there are icons (also for icon only buttons)
 export default {
   name: 'BcBtn',
   mixins: [
@@ -42,33 +41,12 @@ export default {
         width: this.width
       }
     },
-    paddingLabels () {
-      const iconLeft = this.iconLeft
-      const iconRight = this.iconRight
-      const paddings = {
-        '3xs': [iconLeft ? null : 'pl-1', iconRight ? null : 'pr-1', 'py-1'],
-        '2xs': [iconLeft ? null : 'pl-2', iconRight ? null : 'pr-2', 'py-1'],
-        'xs': [iconLeft ? null : 'pl-2', iconRight ? null : 'pr-2', 'py-1'],
-        'sm': [iconLeft ? null : 'pl-2', iconRight ? null : 'pr-2', 'py-1'],
-        'md': [iconLeft ? null : 'pl-2', iconRight ? null : 'pr-2', 'py-1'],
-        'lg': [iconLeft ? null : 'pl-3', iconRight ? null : 'pr-3', 'py-1'],
-        'xl': [iconLeft ? null : 'pl-3', iconRight ? null : 'pr-3', 'py-2'],
-        '2xl': [iconLeft ? null : 'pl-3', iconRight ? null : 'pr-3', 'py-2'],
-        '3xl': [iconLeft ? null : 'pl-3', iconRight ? null : 'pr-3', 'py-2'],
-        '4xl': [iconLeft ? null : 'pl-4', iconRight ? null : 'pr-4', 'py-3'],
-        '5xl': [iconLeft ? null : 'pl-4', iconRight ? null : 'pr-4', 'py-3'],
-        '6xl': [iconLeft ? null : 'pl-5', iconRight ? null : 'pr-5', 'py-4'],
-        '7xl': [iconLeft ? null : 'pl-5', iconRight ? null : 'pr-5', 'py-4'],
-        '8xl': [iconLeft ? null : 'pl-6', iconRight ? null : 'pr-6', 'py-5']
-      }
-      return paddings[this.size] || []
-    },
     labelCssClasses () {
       return [
         `${this.baseCss}-label`,
         'truncate',
-        `font-${this.fontWeight}`,
-        this.paddingLabels]
+        `font-${this.fontWeight}`
+      ]
     },
     componentCssClasses () {
       const baseCss = this.baseCss
@@ -77,6 +55,8 @@ export default {
         baseCss,
         this.loading ? `${baseCss}-loading` : null,
         this.icon ? `${baseCss}-icon-only` : null,
+        this.iconLeft ? `${baseCss}-with-icon-left` : null,
+        this.iconRight ? `${baseCss}-with-icon-right` : null,
         this.block ? ['block', 'w-full'] : ['inline-block', 'align-middle'],
         this.uppercase ? 'uppercase' : null,
         this.disabled && !this.inert ? ['disabled'] : null,
@@ -183,6 +163,126 @@ export default {
 }
 </script>
 <style>
+/* paddings per size (.bc-btn-<size>): --bc-btn-padding-y above and below the label, --bc-btn-padding-x at the sides */
+.bc-btn-3xs
+{
+  --bc-btn-padding-y: 2px;
+  --bc-btn-padding-x: 6px;
+}
+
+.bc-btn-2xs
+{
+  --bc-btn-padding-y: 3px;
+  --bc-btn-padding-x: 8px;
+}
+
+.bc-btn-xs
+{
+  --bc-btn-padding-y: 4px;
+  --bc-btn-padding-x: 10px;
+}
+
+.bc-btn-sm
+{
+  --bc-btn-padding-y: 4px;
+  --bc-btn-padding-x: 12px;
+}
+
+.bc-btn-base,
+.bc-btn-md
+{
+  --bc-btn-padding-y: 6px;
+  --bc-btn-padding-x: 14px;
+}
+
+.bc-btn-lg
+{
+  --bc-btn-padding-y: 7px;
+  --bc-btn-padding-x: 16px;
+}
+
+.bc-btn-xl
+{
+  --bc-btn-padding-y: 8px;
+  --bc-btn-padding-x: 18px;
+}
+
+.bc-btn-2xl
+{
+  --bc-btn-padding-y: 10px;
+  --bc-btn-padding-x: 24px;
+}
+
+.bc-btn-3xl
+{
+  --bc-btn-padding-y: 12px;
+  --bc-btn-padding-x: 28px;
+}
+
+.bc-btn-4xl
+{
+  --bc-btn-padding-y: 14px;
+  --bc-btn-padding-x: 32px;
+}
+
+.bc-btn-5xl
+{
+  --bc-btn-padding-y: 16px;
+  --bc-btn-padding-x: 40px;
+}
+
+.bc-btn-6xl
+{
+  --bc-btn-padding-y: 20px;
+  --bc-btn-padding-x: 48px;
+}
+
+.bc-btn-7xl
+{
+  --bc-btn-padding-y: 22px;
+  --bc-btn-padding-x: 52px;
+}
+
+.bc-btn-8xl
+{
+  --bc-btn-padding-y: 24px;
+  --bc-btn-padding-x: 60px;
+}
+
+.bc-btn .bc-btn-label
+{
+  padding: var(--bc-btn-padding-y, 4px) var(--bc-btn-padding-x, 12px);
+}
+
+/* next to an icon: the icon takes the outer padding (a bit less, it has some space of its own), the label keeps a gap */
+.bc-btn .bc-btn-icon-left
+{
+  padding-left: calc(var(--bc-btn-padding-x, 12px) * .75);
+}
+
+.bc-btn .bc-btn-icon-right
+{
+  padding-right: calc(var(--bc-btn-padding-x, 12px) * .75);
+}
+
+.bc-btn.bc-btn-with-icon-left .bc-btn-label
+{
+  padding-left: .25em;
+}
+
+.bc-btn.bc-btn-with-icon-right .bc-btn-label
+{
+  padding-right: .25em;
+}
+
+/* icon only and loading: square, the icon is as wide as the hidden label's line is high */
+.bc-btn.bc-btn-icon-only .bc-btn-label-cell,
+.bc-btn.bc-btn-loading .bc-btn-label-cell
+{
+  padding-left: var(--bc-btn-padding-y, 4px);
+  padding-right: var(--bc-btn-padding-y, 4px);
+}
+
 .bc-btn:active
 {
   outline: solid 1px var(--text-theme-dark);

@@ -1,5 +1,6 @@
 ## [3.8.0] - 2026-12-08
 
+* bc-btn: every size now has its own paddings, growing with the font size (base had none, xs to md shared one); icons keep a distance from the button's edge, and icon-only and loading buttons are square
 * bc-data-table: column filters (new filterable prop), shown under each header's label and sort icon: text (contains), number (min/max), select (checkboxes of the column's values), date (a date range) or boolean (any/yes/no) per header, custom filter functions, v-model:filters and a public clearFilters() method; they combine with the search, apply before sorting and paging, and select-all covers the filtered rows. The visible columns menu (toggle-columns) is now a bc-popover: it stays in the viewport, isn't clipped, closes on Escape or an outside click, opens with the context menu key and can be used with the keyboard; new visible-columns-label prop (its aria-label); the visible-columns-context-menu-z-index default is now 1100 (the menu is teleported, so it must be above a dialog box)
 
 ## [3.7.1] - 2026-12-07
