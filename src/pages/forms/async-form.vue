@@ -28,6 +28,16 @@
                     :label="field.label"
                     :visible-items="field.items.length"
                     :items="field.items" />
+                  <bc-date-picker
+                    v-if="field.input === 'date-picker'"
+                    v-model:value="field['model:value']"
+                    clearable
+                    :label="getLang[name]" />
+                  <bc-otp-input
+                    v-if="field.input === 'otp-input'"
+                    v-model:value="field['model:value']"
+                    :length="field.length"
+                    :label="getLang[name]" />
                   <bc-switcher
                     v-if="field.input === 'switcher'"
                     v-model:checked="field['model:checked']"

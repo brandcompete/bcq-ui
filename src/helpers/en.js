@@ -43,6 +43,8 @@ const en = {
   lastName: 'Surname',
   email: 'Email',
   phoneNumber: 'Phone Number',
+  birthday: 'Birthday',
+  verificationCode: 'Verification Code',
   message: 'Message',
   agreeToTos: 'Agree to terms of service',
   subscribeToMailingList: 'Subscribe to mailing list',

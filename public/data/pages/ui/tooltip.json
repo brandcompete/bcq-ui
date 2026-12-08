@@ -51,13 +51,13 @@
         "color": ["String", false, "'secondary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "elevation": ["String", false, "'xl'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
-        "placement": ["String", false, "'top'", "Tooltip placement, relative to the target element, one of <code>'top'</code>, <code>'right'</code>, <code>'bottom'</code> and <code>'left'</code>"],
+        "placement": ["String", false, "'top'", "Tooltip placement, relative to the target element, one of <code>'top'</code>, <code>'right'</code>, <code>'bottom'</code> and <code>'left'</code>. Without room on that side it flips to the opposite one"],
         "pointer": ["Boolean", false, true, "Tooltip pointer"],
         "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "size": ["String", false, "'sm'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"],
         "width": ["String", false, "undefined", "Component CSS <code>width</code> in any suitable unit"],
-        "z-index": ["Number", false, 1000, "Component CSS <code>z-index</code>"]
+        "z-index": ["Number", false, 1300, "CSS <code>z-index</code> of the tooltip, a <a href='/ui/popover' v-link>popover</a> teleported to <code>.bc-app</code>; above dialog boxes, popovers and the command palette by default"]
       },
       "slots": {},
       "events": {

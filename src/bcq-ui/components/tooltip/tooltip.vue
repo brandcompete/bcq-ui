@@ -1,16 +1,33 @@
 <template>
-  <bc-container :class="componentCssClasses" :style="componentStyle">
-    <bc-table-layout :class="['relative']" y-align="top">
-      <bc-table-layout-row>
-        <bc-table-layout-cell :class="['p-1', dismissible ? 'pr-0' : null]">
-          <bc-container v-html="content" />
-        </bc-table-layout-cell>
-        <bc-table-layout-cell v-if="dismissibleInternal" :class="['p-1', 'pl-0', `${baseCss}-close-icon-cell`]" x-align="center">
-          <bc-icon :name="dismissIcon" :provider="iconProvider" :class="['cursor-pointer']" @click="dismiss" />
-        </bc-table-layout-cell>
-      </bc-table-layout-row>
-    </bc-table-layout>
-  </bc-container>
+  <!-- one instance in the app, shown through the event bus: a bc-popover anchored to the target. The panel itself is
+  invisible (no background, border or shadow); the colored box inside it is the tooltip, with its callout -->
+  <bc-popover
+    ref="popover"
+    trigger="manual"
+    :visible="!hidden"
+    :anchor="target"
+    :placement="placementInternal || placement"
+    :offset="pointer ? 12 : 4"
+    :width="widthInternal"
+    :z-index="zIndexInternal || zIndex"
+    :border-width="0"
+    :close-on-click-outside="false"
+    elevation="none"
+    :class="[`${baseCss}-panel`]"
+    @update:visible="!$event && dismiss()">
+    <bc-container :class="componentCssClasses">
+      <bc-table-layout :class="['relative']" y-align="top">
+        <bc-table-layout-row>
+          <bc-table-layout-cell :class="['p-1', dismissibleInternal ? 'pr-0' : null]">
+            <bc-container v-html="content" />
+          </bc-table-layout-cell>
+          <bc-table-layout-cell v-if="dismissibleInternal" :class="['p-1', 'pl-0', `${baseCss}-close-icon-cell`]" x-align="center">
+            <bc-icon :name="dismissIcon" :provider="iconProvider" :class="['cursor-pointer']" @click="dismiss" />
+          </bc-table-layout-cell>
+        </bc-table-layout-row>
+      </bc-table-layout>
+    </bc-container>
+  </bc-popover>
 </template>
 <script>
 import methods from '../../mixins/methods'
@@ -22,45 +39,34 @@ export default {
   ],
   data () {
     return {
-      position: {
-        top: null,
-        left: null,
-        zIndex: null
-      },
       hidden: true,
+      // the element the tooltip points at (data.target of bc-tooltip:show)
+      target: null,
+      zIndexInternal: null,
       baseCss: this.componentBaseCss('tooltip'),
       colorInternal: null,
       sizeInternal: null,
       placementInternal: null,
       roundnessInternal: null,
       dismissibleInternal: false,
-      widthInternal: null,
+      widthInternal: undefined,
       content: null
     }
   },
   computed: {
+    // the colored box (the popover places it; the callout side follows the popover's placement, flipped or not)
     componentCssClasses () {
       const baseCss = this.baseCss
       return [
         baseCss,
-        `${baseCss}-${this.placementInternal}`,
-        this.hidden ? ['opacity-0', 'pointer-events-none'] : ['opacity-100'],
         this.pointer ? `${baseCss}-pointer` : null,
         this.colorInternal,
         this.sizeInternal,
         this.roundnessInternal,
         this.makeElevation(this.elevation),
-        'transition-opacity',
-        'transition-duration-500',
-        'fixed',
+        'relative',
         'cursor-default'
       ]
-    },
-    componentStyle () {
-      return {
-        ... this.position,
-        width: this.widthInternal
-      }
     }
   },
   props: {
@@ -116,71 +122,44 @@ export default {
     },
     zIndex: {
       type: Number,
-      default: 1000
+      default: 1300
     }
   },
   mounted () {
     this.bind()
   },
   beforeUnmount () {
+    const emitter = this.$emitter
+    emitter.off('bc-tooltip:show', this.show)
+    emitter.off('bc-tooltip:hide', this.dismiss)
     window.removeEventListener('scroll', this.dismiss)
   },
   methods: {
     bind () {
       const emitter = this.$emitter
-      emitter.on('bc-tooltip:show', data => {
-        const $el = this.$el
-        const boundingClientRect = data.target.getBoundingClientRect()
-        delete this.position.transform
-        this.position.zIndex = data.zIndex || this.zIndex
-        this.position.top = `${boundingClientRect.top}px`
-        this.position.left = `${boundingClientRect.left}px`
-        this.colorInternal = this.makeUiColorVariant(data.color || this.color, data.variant || this.variant)
-        this.sizeInternal = this.makeFontSize(data.size || this.size)
-        this.placementInternal = data.placement || this.placement
-        this.roundnessInternal = this.makeBorderRadius(data.roundness || this.roundness)
-        this.dismissibleInternal = data.dismissible || this.dismissible
-        this.widthInternal = data.width || this.width || 'auto'
-        this.content = data.content
-        const targetHeight = boundingClientRect.height
-        const targetWidth = boundingClientRect.width
-        const tooltipOffsetWidth = $el.offsetWidth
-        const tooltipOffsetHeight = $el.offsetHeight
-        const centerX = (targetWidth / 2) - (tooltipOffsetWidth / 2)
-        const centerY = (targetHeight / 2) - (tooltipOffsetHeight / 2)
-        switch (this.placementInternal) {
-          case 'top':
-            this.position.transform = `translate(${centerX}px, ${tooltipOffsetHeight * -1}px)`
-            break
-          case 'bottom':
-            this.position.transform = `translate(${centerX}px, ${targetHeight}px)`
-            break
-          case 'right':
-            this.position.transform = `translate(${targetWidth}px, ${centerY}px)`
-            break
-          case 'left':
-            this.position.transform = `translate(${tooltipOffsetWidth * -1}px, ${centerY}px)`
-            break
-        }
-        this.hidden = false
-        /**
-         * {
-         *   target: HTMLElement
-         *   content: data.content
-         *   zIndex: data.zIndex || this.zIndex
-         *   color: data.color || this.color
-         *   variant: data.variant || this.variant,
-         *   size: data.size || this.size,
-         *   placement: data.placement || this.placement
-         *   roundness: data.roundness || this.roundness,
-         *   width: data.width || this.width
-         * }
-         */
-      })
-      emitter.on('bc-tooltip:hide', () => {
-        this.dismiss()
-      })
+      emitter.on('bc-tooltip:show', this.show)
+      emitter.on('bc-tooltip:hide', this.dismiss)
+      // the target may scroll away: the tooltip closes rather than following it
       window.addEventListener('scroll', this.dismiss)
+    },
+    /**
+     * data: {
+     *   target: HTMLElement,
+     *   content: String (HTML),
+     *   zIndex, color, variant, size, placement, roundness, width, dismissible: override the props
+     * }
+     */
+    show (data) {
+      this.target = data.target
+      this.zIndexInternal = data.zIndex || this.zIndex
+      this.colorInternal = this.makeUiColorVariant(data.color || this.color, data.variant || this.variant)
+      this.sizeInternal = this.makeFontSize(data.size || this.size)
+      this.placementInternal = data.placement || this.placement
+      this.roundnessInternal = this.makeBorderRadius(data.roundness || this.roundness)
+      this.dismissibleInternal = data.dismissible || this.dismissible
+      this.widthInternal = data.width || this.width || undefined
+      this.content = data.content
+      this.hidden = false
     },
     dismiss () {
       this.hidden = true
@@ -189,6 +168,16 @@ export default {
 }
 </script>
 <style>
+/* the popover panel only places the tooltip: no background, and the callout may stick out of it */
+.bc-popover.bc-tooltip-panel,
+.bc-app-theme-dark .bc-popover.bc-tooltip-panel
+{
+  background: transparent;
+  overflow: visible;
+}
+
+/* the callout: a rotated square, clipped to a triangle, pointing at the target's center
+(--bc-popover-anchor-x/-y from the popover, kept clear of the rounded corners) */
 .bc-tooltip.bc-tooltip-pointer::after
 {
   content: '';
@@ -198,75 +187,48 @@ export default {
   box-shadow: inherit;
   display: block;
   position: absolute;
-  left: 50%;
   transform: rotate(45deg);
   z-index: 0;
 }
 
-.bc-tooltip.bc-tooltip-pointer.bc-tooltip-top
+.bc-popover-top .bc-tooltip.bc-tooltip-pointer::after,
+.bc-popover-bottom .bc-tooltip.bc-tooltip-pointer::after
 {
-  margin-top: -12px;
+  left: clamp(12px, var(--bc-popover-anchor-x, 50%), calc(100% - 12px));
+  margin-left: -8px;
 }
 
-.bc-tooltip.bc-tooltip-pointer.bc-tooltip-bottom
+.bc-popover-right .bc-tooltip.bc-tooltip-pointer::after,
+.bc-popover-left .bc-tooltip.bc-tooltip-pointer::after
 {
-  margin-top: 12px;
-}
-
-.bc-tooltip.bc-tooltip-pointer.bc-tooltip-left
-{
-  margin-left: -12px;
-}
-
-.bc-tooltip.bc-tooltip-pointer.bc-tooltip-right
-{
-  margin-left: 12px;
-}
-
-.bc-tooltip.bc-tooltip-top.bc-tooltip-pointer::after,
-.bc-tooltip.bc-tooltip-bottom.bc-tooltip-pointer::after
-{
-  margin-left: -4px;
-}
-
-.bc-tooltip.bc-tooltip-right.bc-tooltip-pointer::after,
-.bc-tooltip.bc-tooltip-left.bc-tooltip-pointer::after
-{
+  top: clamp(12px, var(--bc-popover-anchor-y, 50%), calc(100% - 12px));
   margin-top: -8px;
   margin-left: -8px;
 }
 
-.bc-tooltip.bc-tooltip-top.bc-tooltip-pointer::after
+.bc-popover-top .bc-tooltip.bc-tooltip-pointer::after
 {
   top: 100%;
   margin-top: -8px;
   clip-path: polygon(0 100%, 100% 100%, 100% 0);
 }
 
-.bc-tooltip.bc-tooltip-bottom.bc-tooltip-pointer::after
+.bc-popover-bottom .bc-tooltip.bc-tooltip-pointer::after
 {
   top: 0;
   margin-top: -8px;
   clip-path: polygon(0 100%, 0 0, 100% 0);
-
 }
 
-.bc-tooltip.bc-tooltip-right.bc-tooltip-pointer::after
+.bc-popover-right .bc-tooltip.bc-tooltip-pointer::after
 {
   left: 0;
-  top: 50%;
   clip-path: polygon(0 0, 0% 100%, 100% 100%);
 }
 
-.bc-tooltip.bc-tooltip-left.bc-tooltip-pointer::after
+.bc-popover-left .bc-tooltip.bc-tooltip-pointer::after
 {
   left: 100%;
-  top: 50%;
   clip-path: polygon(0 0, 100% 0, 100% 100%);
-}
-
-.bc-tooltip .bc-tooltip-close-icon-cell
-{
-  /*min-width: var(--icon-cell-width);*/
 }
 </style>

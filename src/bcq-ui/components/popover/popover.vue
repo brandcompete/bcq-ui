@@ -14,7 +14,7 @@
         tabindex="-1"
         :elevation="elevation"
         :roundness="roundness"
-        :border-width="1"
+        :border-width="borderWidth"
         :class="componentCssClasses"
         :style="componentStyle"
         @mouseenter="onPanelMouseEnter"
@@ -83,6 +83,8 @@ export default {
       positioned: false,
       // match-anchor-width: the anchor's width, as the panel's min-width
       anchorWidth: null,
+      // the anchor's center, relative to the panel's top left corner (for arrows: --bc-popover-anchor-x/-y)
+      anchorCenter: {x: 0, y: 0},
       top: 0,
       left: 0,
       currentPlacement: this.placement,
@@ -152,6 +154,8 @@ export default {
         left: `${this.left}px`,
         width: this.width,
         minWidth: this.anchorWidth,
+        '--bc-popover-anchor-x': `${this.anchorCenter.x}px`,
+        '--bc-popover-anchor-y': `${this.anchorCenter.y}px`,
         maxWidth: this.maxWidth,
         maxHeight: this.maxHeight,
         zIndex: this.zIndex,
@@ -171,6 +175,10 @@ export default {
   props: {
     anchor: {
       type: null
+    },
+    borderWidth: {
+      type: Number,
+      default: 1
     },
     closeDelay: {
       type: Number,
@@ -521,6 +529,10 @@ export default {
       this.left = Math.round(Math.max(VIEWPORT_MARGIN, Math.min(position.left, maxLeft)))
       this.top = Math.round(Math.max(VIEWPORT_MARGIN, Math.min(position.top, maxTop)))
       this.currentPlacement = align === 'center' ? currentSide : `${currentSide}-${align}`
+      this.anchorCenter = {
+        x: Math.round(anchorRect.left + anchorRect.width / 2 - this.left),
+        y: Math.round(anchorRect.top + anchorRect.height / 2 - this.top)
+      }
     },
     computePosition (side, align, anchorRect, size) {
       const offset = this.offset

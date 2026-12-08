@@ -51,12 +51,24 @@ export default {
   },
   mounted () {
     this.init()
+    // the items emit '<menu>:<item>' events (built in onContextMenu): one wildcard listener logs them all
+    this.$emitter.on('*', this.onMenuEvent)
+  },
+  beforeUnmount () {
+    this.$emitter.off('*', this.onMenuEvent)
   },
   methods: {
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config
       })
+    },
+    // logs the clicks on this page's menu items in the on-page console
+    onMenuEvent (type, data) {
+      const menus = this.config ? Object.keys(this.config.menus) : []
+      if (typeof type === 'string' && menus.some(menu => type.startsWith(`${menu}:`))) {
+        this.log(`@${type}`, 'bc-context-menu', {title: data.item.title, data: data.item.event.data})
+      }
     },
     onContextMenu ($event, menu, index) {
       const pageConfig = this.config

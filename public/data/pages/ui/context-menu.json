@@ -113,7 +113,7 @@
         "font-weight-title": ["String", false, "'normal'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
         "icons-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "roundness": ["String", false, "'xl'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
-        "z-index": ["Number", false, 2000, "Component CSS <code>z-index</code>"]
+        "z-index": ["Number", false, 2000, "CSS <code>z-index</code> of the menu, a <a href='/ui/popover' v-link>popover</a> teleported to <code>.bc-app</code>"]
       },
       "slots": {},
       "events": {

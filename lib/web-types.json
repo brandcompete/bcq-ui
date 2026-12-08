@@ -2419,7 +2419,7 @@
               "name": "z-index",
               "type": "number",
               "default": "2000",
-              "description": "Component CSS <code>z-index</code>"
+              "description": "CSS <code>z-index</code> of the menu, a <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> teleported to <code>.bc-app</code>"
             }
           ]
         },
@@ -5122,6 +5122,12 @@
               "description": "The element the panel is positioned next to: an element, a component <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank' rel='noopener'>template ref</a> or a CSS selector, e.g. <code>'#cart-btn'</code>. Without it, the <code>activator</code> slot is the anchor. Without an <code>activator</code> slot, the <code>trigger</code> events are listened on the anchor"
             },
             {
+              "name": "border-width",
+              "type": "number",
+              "default": "1",
+              "description": "Panel border width in <code>px</code>. The panel also gets <code>--bc-popover-anchor-x</code> and <code>--bc-popover-anchor-y</code>: the anchor's center relative to its top left corner, e.g. to draw an arrow that points at the anchor wherever the panel was moved to stay in the viewport"
+            },
+            {
               "name": "close-delay",
               "type": "number",
               "default": "150",
@@ -7747,7 +7753,7 @@
               "name": "placement",
               "type": "string",
               "default": "'top'",
-              "description": "Tooltip placement, relative to the target element, one of <code>'top'</code>, <code>'right'</code>, <code>'bottom'</code> and <code>'left'</code>"
+              "description": "Tooltip placement, relative to the target element, one of <code>'top'</code>, <code>'right'</code>, <code>'bottom'</code> and <code>'left'</code>. Without room on that side it flips to the opposite one"
             },
             {
               "name": "pointer",
@@ -7781,8 +7787,8 @@
             {
               "name": "z-index",
               "type": "number",
-              "default": "1000",
-              "description": "Component CSS <code>z-index</code>"
+              "default": "1300",
+              "description": "CSS <code>z-index</code> of the tooltip, a <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> teleported to <code>.bc-app</code>; above dialog boxes, popovers and the command palette by default"
             }
           ]
         },

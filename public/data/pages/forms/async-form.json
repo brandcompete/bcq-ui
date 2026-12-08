@@ -95,6 +95,17 @@
         "span": 4,
         "icon": "calendar"
       },
+      "birthday": {
+        "input": "date-picker",
+        "model:value": "",
+        "span": 6
+      },
+      "verificationCode": {
+        "input": "otp-input",
+        "model:value": [],
+        "span": 6,
+        "length": 6
+      },
       "age": {
         "span": 12,
         "model:value": 50,

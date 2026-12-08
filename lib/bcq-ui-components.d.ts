@@ -1297,6 +1297,8 @@ declare module 'vue' {
     }>
     BcPopover: DefineComponent<{
       anchor?: any
+      /** @default 1 */
+      borderWidth?: number
       /** @default 150 */
       closeDelay?: number
       /** @default true */
@@ -1990,7 +1992,7 @@ declare module 'vue' {
       /** @default 'solid' */
       variant?: string
       width?: string
-      /** @default 1000 */
+      /** @default 1300 */
       zIndex?: number
     }>
     BcTreeview: DefineComponent<{

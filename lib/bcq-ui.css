@@ -6752,6 +6752,15 @@ body
   transform: translateX(-50%) scale(0.97);
 }
 
+/* the invisible point the menu is anchored to */
+.bc-context-menu .bc-context-menu-anchor
+{
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
 .bc-data-table .bc-data-table-table-header-row,
 .bc-data-table .bc-data-table-table-body-row
 {
@@ -7719,6 +7728,16 @@ body
   padding-left: 0;
 }
 
+/* the popover panel only places the tooltip: no background, and the callout may stick out of it */
+.bc-popover.bc-tooltip-panel,
+.bc-app-theme-dark .bc-popover.bc-tooltip-panel
+{
+  background: transparent;
+  overflow: visible;
+}
+
+/* the callout: a rotated square, clipped to a triangle, pointing at the target's center
+(--bc-popover-anchor-x/-y from the popover, kept clear of the rounded corners) */
 .bc-tooltip.bc-tooltip-pointer::after
 {
   content: '';
@@ -7728,64 +7747,43 @@ body
   box-shadow: inherit;
   display: block;
   position: absolute;
-  left: 50%;
   transform: rotate(45deg);
   z-index: 0;
 }
-.bc-tooltip.bc-tooltip-pointer.bc-tooltip-top
+.bc-popover-top .bc-tooltip.bc-tooltip-pointer::after,
+.bc-popover-bottom .bc-tooltip.bc-tooltip-pointer::after
 {
-  margin-top: -12px;
+  left: clamp(12px, var(--bc-popover-anchor-x, 50%), calc(100% - 12px));
+  margin-left: -8px;
 }
-.bc-tooltip.bc-tooltip-pointer.bc-tooltip-bottom
+.bc-popover-right .bc-tooltip.bc-tooltip-pointer::after,
+.bc-popover-left .bc-tooltip.bc-tooltip-pointer::after
 {
-  margin-top: 12px;
-}
-.bc-tooltip.bc-tooltip-pointer.bc-tooltip-left
-{
-  margin-left: -12px;
-}
-.bc-tooltip.bc-tooltip-pointer.bc-tooltip-right
-{
-  margin-left: 12px;
-}
-.bc-tooltip.bc-tooltip-top.bc-tooltip-pointer::after,
-.bc-tooltip.bc-tooltip-bottom.bc-tooltip-pointer::after
-{
-  margin-left: -4px;
-}
-.bc-tooltip.bc-tooltip-right.bc-tooltip-pointer::after,
-.bc-tooltip.bc-tooltip-left.bc-tooltip-pointer::after
-{
+  top: clamp(12px, var(--bc-popover-anchor-y, 50%), calc(100% - 12px));
   margin-top: -8px;
   margin-left: -8px;
 }
-.bc-tooltip.bc-tooltip-top.bc-tooltip-pointer::after
+.bc-popover-top .bc-tooltip.bc-tooltip-pointer::after
 {
   top: 100%;
   margin-top: -8px;
   clip-path: polygon(0 100%, 100% 100%, 100% 0);
 }
-.bc-tooltip.bc-tooltip-bottom.bc-tooltip-pointer::after
+.bc-popover-bottom .bc-tooltip.bc-tooltip-pointer::after
 {
   top: 0;
   margin-top: -8px;
   clip-path: polygon(0 100%, 0 0, 100% 0);
 }
-.bc-tooltip.bc-tooltip-right.bc-tooltip-pointer::after
+.bc-popover-right .bc-tooltip.bc-tooltip-pointer::after
 {
   left: 0;
-  top: 50%;
   clip-path: polygon(0 0, 0% 100%, 100% 100%);
 }
-.bc-tooltip.bc-tooltip-left.bc-tooltip-pointer::after
+.bc-popover-left .bc-tooltip.bc-tooltip-pointer::after
 {
   left: 100%;
-  top: 50%;
   clip-path: polygon(0 0, 100% 0, 100% 100%);
-}
-.bc-tooltip .bc-tooltip-close-icon-cell
-{
-  /*min-width: var(--icon-cell-width);*/
 }
 
 .bc-treeview li
