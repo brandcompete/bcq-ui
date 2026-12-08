@@ -6336,6 +6336,12 @@
               "description": "Button font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
             },
             {
+              "name": "toggle-label",
+              "type": "string",
+              "default": "'More options'",
+              "description": "Accessible name (<code>aria-label</code>) of the arrow button and of its items menu"
+            },
+            {
               "name": "update-label-on-value-update",
               "type": "boolean",
               "default": "true",

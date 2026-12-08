@@ -122,6 +122,12 @@ const methods = {
     isOdd (number) {
       return number % 2
     },
+    // grid column span for a layout of perRow columns: the columns of an incomplete last row share the full width
+    // (e.g. 3 per row: one column left spans 12, two span 6)
+    gridColSpan (index, count, perRow) {
+      const rest = count % perRow
+      return rest && index >= count - rest ? 12 / rest : 12 / perRow
+    },
     rnd () {
       return `rnd=${this.uuid()}`
     },

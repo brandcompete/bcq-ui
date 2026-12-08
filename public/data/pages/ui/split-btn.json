@@ -51,20 +51,20 @@
       "iconLeft": "react",
       "iconRight": "chevron-double-right"
     }, {
-      "title": "Angular",
-      "subTitle": "Angular Subtitle",
-      "disabled": false,
-      "inert": false,
-      "value": "angular",
-      "iconLeft": "angular",
-      "iconRight": "chevron-double-right"
-    }, {
       "title": "jQuery (disabled)",
       "subTitle": "jQuery Subtitle",
       "disabled": true,
       "inert": false,
       "value": "jquery",
       "iconLeft": "jquery",
+      "iconRight": "chevron-double-right"
+    }, {
+      "title": "Angular",
+      "subTitle": "Angular Subtitle",
+      "disabled": false,
+      "inert": false,
+      "value": "angular",
+      "iconLeft": "angular",
       "iconRight": "chevron-double-right"
     }, {
       "title": "JavaScript (inert)",
@@ -106,6 +106,7 @@
         "items-z-index": ["Number", false, 1100, "CSS <code>z-index</code> of the items list, a <a href='/ui/popover' v-link>popover</a> teleported to <code>.bc-app</code> (so containers with <code>overflow: hidden</code> don't clip it); above a <a href='/ui/dialog-box' v-link>dialog box</a> (1000) by default"],
         "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "size": ["String", false, "'sm'", "Button font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "toggle-label": ["String", false, "'More options'", "Accessible name (<code>aria-label</code>) of the arrow button and of its items menu"],
         "update-label-on-value-update": ["Boolean", false, true, "Update the button label and icon upon dropdown item selection"],
         "uppercase": ["Boolean", false, false, "Sets the button label to uppercase"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"],

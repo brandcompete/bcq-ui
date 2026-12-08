@@ -1,7 +1,7 @@
 <template>
   <flat-card :class="[baseCss]" v-if="!hide.includes(subTitle)" :title="subTitle" :data-anchor="subTitle">
     <bc-grid>
-      <bc-grid-col v-for="(item, index) in config.items" :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1', cols(index)]">
+      <bc-grid-col v-for="(item, index) in config.items" :xl="span(index, 3)" :lg="span(index, 3)" :md="span(index, 2)" :sm="span(index, 2)" :xs="12" :class="['p-1']">
         <bc-card elevation="none" :class="['text-center']">
           <bc-card-text>
             <bc-table-layout y-align="middle">
@@ -60,9 +60,8 @@ export default {
     }
   },
   methods: {
-    cols (index) {
-      const length = this.config.items.length
-      return length === 1 ? 'col' : (index === length - 1 || index === length - 2) && !this.isOdd(length) ? 'col' : null
+    span (index, perRow) {
+      return this.gridColSpan(index, this.config.items.length, perRow)
     }
   }
 }

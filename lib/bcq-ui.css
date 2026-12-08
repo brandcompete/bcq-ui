@@ -7417,6 +7417,16 @@ body
   padding-left: 20px;
 }
 
+/* the focused item looks hovered (the list is teleported: no .bc-split-btn ancestor) */
+.bc-app .bc-split-btn-menu .bc-split-btn-item:focus
+{
+  background: var(--router-link\:hover-light);
+}
+.bc-app.bc-app-theme-dark .bc-split-btn-menu .bc-split-btn-item:focus
+{
+  background: var(--router-link\:hover-dark);
+}
+
 .bc-speed-dial li:not(:first-of-type)
 {
   transition: var(--bc-speed-dial-transition);

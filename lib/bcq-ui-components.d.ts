@@ -1628,6 +1628,8 @@ declare module 'vue' {
       roundness?: string
       /** @default 'sm' */
       size?: string
+      /** @default 'More options' */
+      toggleLabel?: string
       /** @default true */
       updateLabelOnValueUpdate?: boolean
       /** @default false */

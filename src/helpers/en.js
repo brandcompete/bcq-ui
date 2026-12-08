@@ -142,6 +142,9 @@ const en = {
   consoleWrap (wrap) {
     return `${wrap ? 'Disable' : 'Enable'} line-wrap`
   },
+  highlightLayoutSlot (slot) {
+    return `Show the ${slot} of this page`
+  },
   setTheme (dark) {
     return `Set ${dark ? 'light' : 'dark'} theme`
   },
