@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.7.1",
+  "version": "3.8.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -4116,7 +4116,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcLayout"
           },
-          "description": "The <code>layout</code> component provides a flexible foundation for building application page structures. Along with the <a href=\"https://bcq-ui.brandcompete.com/content/app/\">app</a> It organizes the interface into a header, footer, main content area, and optional left and right sidebar slots. The component supports configurable widths, elevation levels, and smooth animations for expanding and collapsing sidebars. Designed for composability and control, it enables developers to quickly assemble responsive and interactive application layouts.",
+          "description": "The <code>layout</code> component provides a flexible foundation for building application page structures. Along with the <a href=\"https://bcq-ui.brandcompete.com/content/app/\">app</a>, it organizes the interface into a header, footer, main content area, and optional left and right sidebar slots. The component supports configurable widths, elevation levels, and smooth animations for expanding and collapsing sidebars. Designed for composability and control, it enables developers to quickly assemble responsive and interactive application layouts. This website is built with it: click a slot in the demo below to see where it is on this page.",
           "doc-url": "https://bcq-ui.brandcompete.com/content/layout/",
           "props": [
             {

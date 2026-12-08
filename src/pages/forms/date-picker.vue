@@ -102,6 +102,7 @@
               :max-range="92"
               :max="isoDate()"
               :label="config.examples.report.label"
+              :hint="config.examples.report.hint"
               :color="config.color[0]"
               :locale="config.locale[0]"
               :show-outside-days="false">

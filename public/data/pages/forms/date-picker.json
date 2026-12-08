@@ -103,6 +103,7 @@
       "report": {
         "caption": "reporting period: past dates, up to 92 days (max-range), presets in the footer slot",
         "label": "Period",
+        "hint": "Up to 92 days in the past",
         "presets": {
           "last7Days": "Last 7 days",
           "last30Days": "Last 30 days",
