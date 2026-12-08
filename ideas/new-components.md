@@ -31,8 +31,23 @@ for real apps than any single new component).
   reuse the dropdown's `bc-popover` panel and its keyboard/ARIA code (combobox, `aria-activedescendant`, type-ahead).
 - **`<bc-checkbox-group>`**: the counterpart of `<bc-radio-group>`: `v-model:value` as an array, horizontal or
   vertical layout, an optional "select all" checkbox with an indeterminate (partly checked) state.
-- **Input masks**: phone numbers, IBAN, credit cards, postcodes. Either a `mask` prop on `<bc-text-field>` or a
-  `v-mask` directive, so every text input gets it.
+- **Input masks**: phone numbers, IBAN, credit cards, postcodes. Decided (2026-12-08): a `mask` prop on
+  `<bc-text-field>`, not a `v-mask` directive:
+  - a directive runs on the component's root, not its `<input>` (`<bc-text-field>` doesn't forward attributes to it), so
+    it would have to search the DOM for the input;
+  - a mask decides the value (masked `+49 170 1234567` or raw `491701234567`); a directive rewriting the input's text
+    behind the component would let the emitted value, `currentValue` and the shown text drift apart;
+  - caret position after inserted separators, paste, deleting across separators, a pattern placeholder (`__/__/____`)
+    and "is the value complete" (validation, the `error` state) all belong inside the field;
+  - library directives are for behaviour that works on any element (ripple, tooltip, intersect); field behaviour is
+    props (`clearable`, `reveal`, `max-length`).
+
+  The logic goes into pure helpers (parse, format, unmask, caret position) in their own module, e.g.
+  `text-field/mask.js` (like `calendar/dates.js`), so a thin directive for plain `<input>`s could wrap them later if
+  asked for. Components built on the text field get it through their pass-through props (e.g. the date picker's
+  `text-field-props`). API sketch: `mask="+## ### #######"` (`#` digit, `A` letter, `*` any character) or a
+  function for dynamic masks (card types, phone formats per country), plus a prop to emit the raw instead of the masked
+  value.
 - **Segmented control**: a few options as joined buttons instead of radios. `<bc-btn-group>` nearly does it (the data
   table's Any/Yes/No filter uses it); it would need its own `v-model:value` and radio-group semantics for screen
   readers.
