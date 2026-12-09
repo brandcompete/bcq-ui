@@ -27,7 +27,7 @@ const config = {
   description,
   repository,
   dark: storedTheme === null || storedTheme,
-  showPageData: process.env.NODE_ENV === 'development',
+  showPageData: true, // process.env.NODE_ENV === 'development',
   siteWorkInProgress: false,
   showLoadingOverlayInHttpRequests: false,
   appAbbreviation: 'BCQ',
