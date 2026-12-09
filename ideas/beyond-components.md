@@ -109,9 +109,56 @@ requests from users' apps. A mailing list needs a sign-up form and a provider, a
 
 Suggested start, if picked up: 1 and 2 (cheapest, reach the actual users), then 3 and 4.
 
-## 7. Smaller ones
+## 7. Smaller bundles: importable components and auto-import
+
+Status: **for later** (discussed 2026-12-09). Question behind it: should a second `create` package scaffold apps
+with a custom bundle (e.g. without `<bc-terminal>`)? No: the size comes from how the library is packaged, so the fix
+belongs in the library, and `create-becquerel` then only gets one more option.
+
+Today every app gets everything: `lib/bcq-ui.min.js` is ~80 KB gzipped (+ ~30 KB CSS) and its only export is the
+`BcqUi` plugin, whose `install()` registers all components and directives globally, so bundlers can't drop unused
+ones. Components also use each other through global registration (`<bc-date-picker>` renders `<bc-text-field>`,
+`<bc-popover>`, `<bc-calendar>`), which is why `public/data/miscellaneous/bundler-defs.json` lists their dependencies
+by hand for the Library Bundler page.
+
+Plan, in order:
+
+1. **Importable components.** Each component imports and registers the `bc-*` components it renders in its own
+   `components` option (as the stepper already does with `BcStepperActions`), so it works without global registration.
+   `src/lib.js` exports every component (and directive) by name next to the default plugin:
+   `import { BcBtn, BcTerminal } from '@martin.ivanov.brandcompete/bcq-ui'`. `app.use(BcqUi)` keeps working unchanged,
+   so nothing breaks. The bundle must stay tree-shakeable: no side effects at module level, `sideEffects` in
+   `package.json` limited to the CSS. `bundler-defs.json` dependencies could then be generated from the imports (or the
+   Library Bundler page dropped).
+2. **Auto-import resolver** for `unplugin-vue-components` (as Vuetify and Element Plus ship): `<bc-terminal>` in a
+   template imports only that component at build time; nobody picks components up front (a "which components?"
+   prompt goes stale as the app grows). Shipped from the package, e.g. `@martin.ivanov.brandcompete/bcq-ui/resolver`.
+   Directives (`v-tooltip`, `v-ripple`, ...) need the resolver's directive support or explicit imports.
+3. **create-becquerel option** `--auto-import` (maybe the default later): a `FEATURES` entry adding
+   `unplugin-vue-components` + the resolver in `vite.config` instead of `app.use(BcqUi)`; the StackBlitz projects
+   follow the template automatically.
+
+Open questions and limits:
+
+- **App-wide singletons** opened through the event bus (`<bc-tooltip>`, `<bc-context-menu>`, `<bc-snackbar>`,
+  `<bc-command-palette>`'s global shortcut) are invisible to the resolver when only `$emitter.emit()` uses them: they
+  stay explicit imports/registrations in `App.vue`.
+- **CSS** stays one file: most of it is the shared utility classes, which apps use directly in their templates;
+  per-component CSS would save little and risk missing styles. `variables.css` is unaffected.
+- **Types**: `src/bcq-ui-components.d.ts` keeps augmenting `GlobalComponents`; `src/lib.d.ts` needs the named
+  exports; `web-types.json` already points each component at its named export in `components/index.js`.
+- `RecycleScroller` is still resolved globally by `<bc-dropdown>`/`<bc-data-table>` (registered by the app); decide
+  whether they import it themselves (then `vue-virtual-scroller` becomes a dependency or peer dependency).
+- Verifying: `npm run dev:bundle` for the plugin path, plus a scaffolded project importing a few components by name
+  and checking the built size and that every example in `public/examples` still runs.
+
+Effort: step 1 is the work (~90 components to give local registrations, then test with the examples); 2 and 3 are
+small afterwards.
+
+## 8. Smaller ones
 
 - Public date/time utilities: export `formatDate`, `parseDate`, `localeFormat`, `parseTime`, `formatTime` (they
   exist in `calendar/dates.js` and `time-picker/times.js`) from the package.
 - A "Recipes" docs section: a form with validation, a CRUD table, a settings page.
-- StackBlitz links to the `create-becquerel` template, to try the library without installing it.
+- StackBlitz links to the `create-becquerel` template, to try the library without installing it: done (3.9.1) as
+  "Open in StackBlitz" for every component and directive example (`src/helpers/stackblitz.js`).
