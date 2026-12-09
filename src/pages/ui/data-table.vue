@@ -49,6 +49,9 @@
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
               <bc-checkbox v-model:checked="config.resizableColumns" label="resizable-columns" :block="false" />
             </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
+              <bc-checkbox v-model:checked="config.reorderableColumns" label="reorderable-columns" :block="false" />
+            </bc-grid-col>
           </bc-grid>
         </toolbar>
         <bc-grid>
@@ -60,6 +63,8 @@
                   @row-dblclick="onRowDblclick"
                   v-model:visible-columns="config.dataTable.visibleColumns"
                   :clickable-rows="config.clickableRows"
+                  v-model:column-order="columnOrder"
+                  @update:column-order="onColumnOrder"
                   v-model:column-widths="columnWidths"
                   @update:column-widths="onColumnWidths"
                   :color="config.color[0]"
@@ -79,6 +84,7 @@
                   :padding="config.padding"
                   :paginated-rows="config.paginatedRows"
                   v-model:page="config.page"
+                  :reorderable-columns="config.reorderableColumns"
                   :resizable-columns="config.resizableColumns"
                   v-model:items-per-page="config.itemsPerPage"
                   :selectable-rows="config.selectableRows"
@@ -135,6 +141,7 @@ export default {
       selectedRows: [],
       filters: {},
       columnWidths: {},
+      columnOrder: [],
       config: null
     }
   },
@@ -167,6 +174,9 @@ export default {
     },
     onFilters ($event) {
       this.log('@update:filters', 'bc-data-table', $event)
+    },
+    onColumnOrder ($event) {
+      this.log('@update:column-order', 'bc-data-table', $event)
     },
     onColumnWidths ($event) {
       this.log('@update:column-widths', 'bc-data-table', $event)

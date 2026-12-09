@@ -1,7 +1,7 @@
 ## [3.9.0] - 2026-12-08
 
-* bc-text-field: input masks (new mask prop: # digit, A letter, N letter or digit, * any character, or a function returning the pattern), for phone numbers, dates, IBANs, card numbers and the like: separators are inserted while typing, characters that don't fit are skipped, pasted formatted text is accepted; new mask-placeholder prop (shows the pattern while empty), unmasked-value prop (v-model:value without the inserted characters), mask-complete event and isMaskComplete() method; the clear icon (clearable) is hidden while the field is empty and not focused, dimmed while it is empty and focused; a field emptied from outside while not focused (clear icon, form reset) no longer keeps its focused look; the clear icon also works for the number 0
-* bc-data-table: column resizing (new resizable-columns prop): drag a header's right edge, or focus its handle and use the arrow keys, double-click it to restore the measured width; v-model:column-widths (fixed widths in px, keyed by header value, e.g. to persist them), min-column-width and resize-column-label props, resizable: false per header, a public resetColumnWidths() method; the rows read the column layout from a CSS variable, so resizing doesn't re-render every row; sortable columns always show both sort arrows (larger now), the current direction's at full opacity and the other dimmed
+* bc-text-field: input masks (new mask prop, plus mask-placeholder, unmasked-value, mask-complete and isMaskComplete()); the clear icon is hidden while the field is empty and not focused
+* bc-data-table: resizable columns (resizable-columns, v-model:column-widths) and drag-and-drop column reordering (reorderable-columns, v-model:column-order); sortable columns always show both sort arrows, the inactive one dimmed; zebra, hovered and selected rows are visible in the dark theme (new -dark variables)
 
 ## [3.8.0] - 2026-12-08
 

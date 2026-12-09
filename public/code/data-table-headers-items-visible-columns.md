@@ -40,6 +40,13 @@
   isActive: true // boolean: true or false (any: no entry)
 }
 
+// v-model:column-order: header values (set by dragging the headers if reorderable-columns is set); every header is listed on emitting, hidden ones too, and headers missing from it follow in the order of headers
+[
+  'lastName',
+  'firstName',
+  'age'
+]
+
 // v-model:column-widths, keyed by header value: fixed widths in px (set by dragging the header edges if resizable-columns is set); columns without one get their measured width
 {
   firstName: 180,

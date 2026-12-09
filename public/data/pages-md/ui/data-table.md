@@ -19,4 +19,5 @@ are never modified), and the header checkbox selects or deselects every row matc
 
 Set <code>resizable-columns</code> to resize the columns by dragging the right edge of their headers (or with the arrow keys on a
 focused edge; a double click restores the measured width). <code>v-model:column-widths</code> holds the widths, so they can be saved
-and passed back in.
+and passed back in. Set <code>reorderable-columns</code> to move columns by dragging their headers sideways; the order is in
+<code>v-model:column-order</code>.

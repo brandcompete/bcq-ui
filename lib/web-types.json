@@ -2445,6 +2445,12 @@
               "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, applied to the <a href='https://bcq-ui.brandcompete.com/ui/pager/'>pager</a> buttons (if <code>paginated-rows</code> is enabled) and the column filters' <code>boolean</code> buttons and <code>date</code> pickers (if <code>filterable</code> is enabled)"
             },
             {
+              "name": "column-order",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The columns' order, as header <code>value</code>s, e.g. <code>['lastName', 'firstName', 'age']</code>; set by dragging the headers (if <code>reorderable-columns</code> is enabled), and a new array listing every header (hidden ones included) is emitted on each drop. Headers it doesn't list follow in the order of <code>headers</code>; the <code>headers</code> array itself is never modified. Pass it back in to persist the order"
+            },
+            {
               "name": "column-widths",
               "type": "Record<string, any>",
               "default": "{}",
@@ -2609,6 +2615,12 @@
               "type": "boolean",
               "default": "false",
               "description": "Show the rows page by page with a <a href='https://bcq-ui.brandcompete.com/ui/pager/'>pager</a> instead of virtual scrolling"
+            },
+            {
+              "name": "reorderable-columns",
+              "type": "boolean",
+              "default": "false",
+              "description": "Drag a column header sideways to move the column; a line shows where it will be dropped, and near the table's edges a wide table scrolls. A short press is still a click (sorting, if <code>sortable</code>), and the filters and resize handles don't start a drag. The order is in <code>v-model:column-order</code>; the visible columns menu (<code>toggle-columns</code>) follows it"
             },
             {
               "name": "resizable-columns",
@@ -2779,6 +2791,10 @@
               {
                 "name": "update:columnWidths",
                 "description": "Emitted on updating the <code>v-model:column-widths</code>: when a resize drag ends, on each arrow key and on restoring a width"
+              },
+              {
+                "name": "update:columnOrder",
+                "description": "Emitted on updating the <code>v-model:column-order</code>: when a column is dropped at a new place"
               },
               {
                 "name": "row-click",

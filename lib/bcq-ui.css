@@ -6808,6 +6808,20 @@ body
   background: var(--data-table-row-selected);
 }
 
+/* dark theme: light tints instead of dark ones (the fallbacks serve copies of variables.css older than these variables) */
+.bc-app-theme-dark .bc-data-table.bc-data-table-hoverable .bc-data-table-table-body-row:hover
+{
+  background: var(--data-table-row-\:hover-dark, rgba(255, 255, 255, .11));
+}
+.bc-app-theme-dark .bc-data-table.bc-data-table-zebra-rows .bc-data-table-table-body-row-even
+{
+  background: var(--data-table-zebra-rows-even-dark, rgba(255, 255, 255, .07));
+}
+.bc-app-theme-dark .bc-data-table .bc-data-table-table-body-row.bc-data-table-table-body-row-selected
+{
+  background: var(--data-table-row-selected-dark, rgba(255, 255, 255, .15));
+}
+
 /* the sort arrows, stacked: each icon box is cut to the chevron's height (the glyph overflows it, centered) */
 .bc-data-table .bc-data-table-sort-icons .bc-data-table-sort-icon
 {
@@ -6821,6 +6835,53 @@ body
 .bc-data-table .bc-data-table-sort-icons .bc-data-table-sort-icon-active
 {
   opacity: 1;
+}
+
+/* column reordering: horizontal drags on a header move the column (vertical ones still scroll the page on touch) */
+.bc-data-table .bc-data-table-reorderable-cell
+{
+  touch-action: pan-y;
+}
+.bc-data-table .bc-data-table-reorder-source
+{
+  opacity: .4;
+}
+.bc-data-table .bc-data-table-table-header-row
+{
+  position: relative;
+}
+.bc-data-table .bc-data-table-drop-indicator
+{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: currentColor;
+  pointer-events: none;
+}
+.bc-data-table .bc-data-table-drag-ghost
+{
+  position: fixed;
+  z-index: 1300;
+  transform: translate(12px, 8px);
+  pointer-events: none;
+  border-radius: 4px;
+  border: 1px solid var(--border-color-light);
+  background: var(--card-background-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+  opacity: .95;
+}
+.bc-app-theme-dark .bc-data-table .bc-data-table-drag-ghost
+{
+  border-color: var(--border-color-dark);
+  background: var(--card-background-dark);
+}
+.bc-data-table.bc-data-table-reordering,
+.bc-data-table.bc-data-table-reordering *
+{
+  cursor: grabbing;
+  user-select: none;
 }
 
 /* resizable columns: a manual width may be narrower than the content, which is clipped */

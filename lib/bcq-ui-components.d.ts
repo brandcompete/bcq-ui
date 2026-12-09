@@ -633,6 +633,7 @@ declare module 'vue' {
       clickableRows?: boolean
       /** @default 'primary' */
       color?: string
+      columnOrder?: any[]
       columnWidths?: Record<string, any>
       /** @default false */
       disabled?: boolean
@@ -678,6 +679,8 @@ declare module 'vue' {
       /** @default false */
       paginatedRows?: boolean
       pagerProps?: Record<string, any>
+      /** @default false */
+      reorderableColumns?: boolean
       /** @default false */
       resizableColumns?: boolean
       /** @default 'Resize column {label}' */
@@ -728,6 +731,7 @@ declare module 'vue' {
       'onUpdate:selected'?: (...args: any[]) => any
       'onUpdate:filters'?: (...args: any[]) => any
       'onUpdate:columnWidths'?: (...args: any[]) => any
+      'onUpdate:columnOrder'?: (...args: any[]) => any
       onRowClick?: (...args: any[]) => any
       onRowDblclick?: (...args: any[]) => any
     }>

@@ -15,7 +15,7 @@
             <div v-if="selectableRows" role="columnheader" :class="[thCssClasses, `${baseCss}-select-cell`]" @click.stop @dblclick.stop>
               <bc-checkbox :block="false" :checked="allRowsSelected" :indeterminate="someRowsSelected && !allRowsSelected" :icon-provider="iconProvider" :aria-label="selectAllLabel" @update:checked="setAllRowsSelected" />
             </div>
-            <div role="columnheader" v-for="(header, index) in columns" :key="header.value" :aria-sort="ariaSort(header.value)" :class="[thCssClasses, sortable ? ['cursor-pointer', 'select-none'] : null, isColumnResizable(header) ? `${baseCss}-resizable-cell` : null, header.cssClasses || []]" :data-col="header.value" @click="sortable && toggleSort(header.value)">
+            <div role="columnheader" v-for="(header, index) in columns" :key="header.value" :aria-sort="ariaSort(header.value)" :class="[thCssClasses, sortable ? ['cursor-pointer', 'select-none'] : null, isColumnResizable(header) ? `${baseCss}-resizable-cell` : null, reorderableColumns ? `${baseCss}-reorderable-cell` : null, reorderColumn === header.value ? `${baseCss}-reorder-source` : null, header.cssClasses || []]" :data-col="header.value" @pointerdown="startReorder(header, $event)" @click="onHeaderClick(header)">
               <span v-text="header.label" :class="['inline-block']" />
               <span v-if="sortable" :class="[`${baseCss}-sort-icons`, 'inline-flex', 'flex-column', 'align-middle', 'ml-1']" aria-hidden="true">
                 <bc-icon name="chevron-up" size="1.5" :provider="iconProvider" :class="sortIconCssClasses(header.value, 'ascending')" />
@@ -44,6 +44,8 @@
               <!-- column resizing: drag the right edge, arrow keys when focused, double click for the measured width again -->
               <span v-if="isColumnResizable(header)" role="separator" aria-orientation="vertical" tabindex="0" :aria-label="resizeColumnLabel.replace('{label}', header.label)" :aria-valuenow="currentColumnWidths[header.value] || measuredColumnWidths[header.value]" :aria-valuemin="minColumnWidth" :class="[`${baseCss}-resize-handle`, resizingColumn === header.value ? `${baseCss}-resize-handle-active` : null]" @pointerdown="startResize(header, $event)" @click.stop @dblclick.stop="resetColumnWidth(header.value)" @keydown="onResizeKeyDown(header, $event)" />
             </div>
+            <!-- column reordering: where the dragged column would be dropped -->
+            <span v-if="reorderColumn && dropIndicatorLeft !== null" :class="`${baseCss}-drop-indicator`" :style="{left: `${dropIndicatorLeft}px`}" aria-hidden="true" />
           </div>
         </div>
         <!-- pagination: only the current page's rows are rendered -->
@@ -128,6 +130,8 @@
     <bc-container v-if="$slots['footer']">
       <slot name="footer" />
     </bc-container>
+    <!-- column reordering: the dragged column's label follows the pointer -->
+    <div v-if="reorderColumn" :class="[`${baseCss}-drag-ghost`, thCssClasses, makeFontSize(headersFontSize)]" :style="{left: `${reorderPoint.x}px`, top: `${reorderPoint.y}px`}" aria-hidden="true" v-text="reorderLabel" />
     <!-- the visible columns menu: a popover anchored to an invisible point where the header was right-clicked -->
     <template v-if="toggleColumns">
       <span :id="`${id}-columns-menu-anchor`" :class="`${baseCss}-columns-menu-anchor`" :style="columnsMenuAnchorStyle" aria-hidden="true" />
@@ -143,7 +147,7 @@
         :aria-label="visibleColumnsLabel"
         @update:visible="columnsMenuVisible = $event">
         <bc-list divider hoverable>
-          <bc-list-item v-for="header in headers" :key="header.value" :class="[currentVisibleColumns.includes(header.value) ? 'opacity-100' : 'opacity-50']">
+          <bc-list-item v-for="header in orderedHeaders" :key="header.value" :class="[currentVisibleColumns.includes(header.value) ? 'opacity-100' : 'opacity-50']">
             <bc-list-item-content :class="['px-2', 'py-1']">
               <bc-checkbox block :label="header.label" :checked="currentVisibleColumns.includes(header.value)" :icon-provider="iconProvider" :class="['text-sm']" @update:checked="toggleColumn(header.value)" />
             </bc-list-item-content>
@@ -159,8 +163,6 @@ import {
 } from 'vue'
 import methods from '../../mixins/methods'
 import { ISO_DATE, toIso } from '../calendar/dates.js'
-
-// @todo drag and drop to rearrange columns
 
 /**
  * headers:
@@ -188,6 +190,11 @@ import { ISO_DATE, toIso } from '../calendar/dates.js'
 
 // how many leading rows are always part of the measuring sample
 const MEASURED_LEADING_ROWS = 20
+// pointer movement (px) that turns a press on a header into a column drag; less is a click (sorting)
+const REORDER_THRESHOLD = 5
+// distance (px) from the table's left/right edge at which a column drag scrolls the table, and the fastest step per frame
+const REORDER_SCROLL_EDGE = 40
+const REORDER_SCROLL_STEP = 16
 // row height used until the first measurement
 const DEFAULT_ROW_HEIGHT = 32
 // the column filters' texts, merged with the filter-labels prop
@@ -246,6 +253,13 @@ export default {
       currentColumnWidths: {...this.columnWidths},
       // the header value of the column being resized by dragging
       resizingColumn: null,
+      // own copy of v-model:column-order (header values); headers missing from it follow in their own order
+      currentColumnOrder: [...this.columnOrder],
+      // column reordering: the dragged column's header value, its drop position among the visible columns, the pointer
+      reorderColumn: null,
+      dropIndex: null,
+      dropIndicatorLeft: null,
+      reorderPoint: {x: 0, y: 0},
       measuredRowHeight: null,
       scrollbarWidth: 0,
       selectColumnWidth: 0,
@@ -266,6 +280,7 @@ export default {
     'update:selected',
     'update:filters',
     'update:columnWidths',
+    'update:columnOrder',
     'row-click',
     'row-dblclick'
   ],
@@ -276,6 +291,12 @@ export default {
     color: {
       type: String,
       default: 'primary'
+    },
+    columnOrder: {
+      type: Array,
+      default () {
+        return []
+      }
     },
     columnWidths: {
       type: Object,
@@ -417,6 +438,10 @@ export default {
         return {}
       }
     },
+    reorderableColumns: {
+      type: Boolean,
+      default: false
+    },
     resizableColumns: {
       type: Boolean,
       default: false
@@ -546,8 +571,23 @@ export default {
         top: `${this.columnsMenuPoint.y}px`
       }
     },
+    // the headers in v-model:column-order; the ones it doesn't list follow, in the order of headers
+    orderedHeaders () {
+      const order = this.currentColumnOrder
+      if (!order.length) {
+        return this.headers
+      }
+      const rank = new Map(order.map((value, index) => [value, index]))
+      return this.headers
+        .map((header, index) => ({header, rank: rank.has(header.value) ? rank.get(header.value) : order.length + index}))
+        .sort((a, b) => a.rank - b.rank)
+        .map(entry => entry.header)
+    },
     columns () {
-      return this.toggleColumns ? this.headers.filter(header => this.currentVisibleColumns.includes(header.value)) : this.headers
+      return this.toggleColumns ? this.orderedHeaders.filter(header => this.currentVisibleColumns.includes(header.value)) : this.orderedHeaders
+    },
+    reorderLabel () {
+      return this.headers.find(header => header.value === this.reorderColumn)?.label
     },
     // all items wrapped with a stable key (their index in items), as <recycle-scroller /> needs a key field
     keyedItems () {
@@ -746,6 +786,7 @@ export default {
         // paginated: the rows-per-page dropdown opens below the table and must not be clipped
         this.paginatedRows ? null : 'overflow-hidden',
         this.resizingColumn ? `${baseCss}-resizing` : null,
+        this.reorderColumn ? `${baseCss}-reordering` : null,
         'w-full'
       ]
     },
@@ -841,6 +882,12 @@ export default {
     sortDirection () {
       this.setPage(0)
     },
+    // v-model:column-order changed by the parent (ignored while dragging)
+    columnOrder (value) {
+      if (!this.reorderColumn && JSON.stringify(value || []) !== JSON.stringify(this.currentColumnOrder)) {
+        this.currentColumnOrder = [...value]
+      }
+    },
     // v-model:column-widths changed by the parent (ignored while dragging)
     columnWidths (value) {
       if (!this.resizingColumn && JSON.stringify(value || {}) !== JSON.stringify(this.currentColumnWidths)) {
@@ -882,6 +929,7 @@ export default {
   },
   beforeUnmount () {
     this.resizeObserver?.disconnect()
+    cancelAnimationFrame(this.reorderScrollFrame)
   },
   methods: {
     cellSlot (header, item) {
@@ -1323,10 +1371,133 @@ export default {
         this.emitColumnWidths()
       }
     },
+    // a click that ended a column drag doesn't sort
+    onHeaderClick (header) {
+      if (this.reorderClickBlocked) {
+        return
+      }
+      if (this.sortable) {
+        this.toggleSort(header.value)
+      }
+    },
+    // column reordering: a press on a header (not on its filter or resize handle) becomes a drag once the pointer
+    // moves REORDER_THRESHOLD px; the pointer is captured, so the drag goes on outside the header
+    startReorder (header, $event) {
+      if (!this.reorderableColumns || $event.button !== 0 || $event.target.closest(`.${this.baseCss}-filter, .${this.baseCss}-resize-handle`)) {
+        return
+      }
+      const cell = $event.currentTarget
+      const startX = $event.clientX
+      const startY = $event.clientY
+      this.reorderClickBlocked = false
+      cell.setPointerCapture($event.pointerId)
+      const onMove = moveEvent => {
+        if (!this.reorderColumn) {
+          if (Math.abs(moveEvent.clientX - startX) < REORDER_THRESHOLD && Math.abs(moveEvent.clientY - startY) < REORDER_THRESHOLD) {
+            return
+          }
+          this.reorderColumn = header.value
+          // blocks the click ending the drag, whether it comes before or after lostpointercapture
+          this.reorderClickBlocked = true
+          this.reorderAutoScroll()
+        }
+        this.reorderPoint = {x: moveEvent.clientX, y: moveEvent.clientY}
+        this.updateDropTarget()
+      }
+      const onEnd = () => {
+        cell.removeEventListener('pointermove', onMove)
+        cell.removeEventListener('lostpointercapture', onEnd)
+        cancelAnimationFrame(this.reorderScrollFrame)
+        if (this.reorderColumn) {
+          // the click (if any) has come by then; a drag released outside the header has none
+          setTimeout(() => {
+            this.reorderClickBlocked = false
+          })
+          this.dropColumn(this.reorderColumn, this.dropIndex)
+        }
+        this.reorderColumn = null
+        this.dropIndex = null
+        this.dropIndicatorLeft = null
+      }
+      cell.addEventListener('pointermove', onMove)
+      cell.addEventListener('lostpointercapture', onEnd)
+    },
+    // the gap nearest to the pointer, as an index into the visible columns (0: before the first, columns.length: after
+    // the last); no indicator for the gaps on either side of the dragged column, dropping there changes nothing
+    updateDropTarget () {
+      const row = this.$refs.header?.firstElementChild
+      if (!row) {
+        return
+      }
+      const cells = [...row.querySelectorAll(':scope > [data-col]')]
+      const x = this.reorderPoint.x
+      let index = cells.findIndex(cell => {
+        const rect = cell.getBoundingClientRect()
+        return x < rect.left + rect.width / 2
+      })
+      if (index === -1) {
+        index = cells.length
+      }
+      const from = this.columns.findIndex(header => header.value === this.reorderColumn)
+      if (index === from || index === from + 1) {
+        this.dropIndex = null
+        this.dropIndicatorLeft = null
+        return
+      }
+      const rowLeft = row.getBoundingClientRect().left
+      const edge = index < cells.length ? cells[index].getBoundingClientRect().left : cells[cells.length - 1].getBoundingClientRect().right
+      this.dropIndex = index
+      this.dropIndicatorLeft = edge - rowLeft
+    },
+    // while dragging near the table's left/right edge, scroll the rows (and with them the header), faster closer to it
+    reorderAutoScroll () {
+      const body = this.bodyEl()
+      const container = this.$refs.header
+      if (body && container && this.reorderColumn) {
+        const rect = container.getBoundingClientRect()
+        const x = this.reorderPoint.x
+        let step = 0
+        if (x < rect.left + REORDER_SCROLL_EDGE) {
+          step = -Math.min(1, (rect.left + REORDER_SCROLL_EDGE - x) / REORDER_SCROLL_EDGE) * REORDER_SCROLL_STEP
+        } else if (x > rect.right - REORDER_SCROLL_EDGE) {
+          step = Math.min(1, (x - rect.right + REORDER_SCROLL_EDGE) / REORDER_SCROLL_EDGE) * REORDER_SCROLL_STEP
+        }
+        if (step) {
+          const before = body.scrollLeft
+          body.scrollLeft += step
+          if (body.scrollLeft !== before) {
+            container.scrollLeft = body.scrollLeft
+            this.updateDropTarget()
+          }
+        }
+      }
+      this.reorderScrollFrame = requestAnimationFrame(this.reorderAutoScroll)
+    },
+    // moves a column before the visible column at index (after the last visible one for columns.length); the new order
+    // lists every header, hidden ones keep their places
+    dropColumn (value, index) {
+      if (index === null || index === undefined) {
+        return
+      }
+      const order = this.orderedHeaders.map(header => header.value).filter(key => key !== value)
+      const target = this.columns[index]
+      const last = this.columns[this.columns.length - 1]
+      const position = target ? order.indexOf(target.value) : order.indexOf(last.value) + 1
+      order.splice(position, 0, value)
+      this.currentColumnOrder = order
+      this.$emit('update:columnOrder', [...order])
+    },
+    // public: the columns in the order of headers again
+    resetColumnOrder () {
+      if (this.currentColumnOrder.length) {
+        this.currentColumnOrder = []
+        this.$emit('update:columnOrder', [])
+      }
+    },
     toggleColumn (column) {
       const visible = this.currentVisibleColumns.includes(column)
-      // a new array, in the order of the headers
-      const columns = this.headers.map(header => header.value).filter(value => value === column ? !visible : this.currentVisibleColumns.includes(value))
+      // a new array, in the order of the columns
+      const columns = this.orderedHeaders.map(header => header.value).filter(value => value === column ? !visible : this.currentVisibleColumns.includes(value))
       this.currentVisibleColumns = columns
       this.$emit('update:visibleColumns', columns)
     }
@@ -1385,6 +1556,22 @@ export default {
   background: var(--data-table-row-selected);
 }
 
+/* dark theme: light tints instead of dark ones (the fallbacks serve copies of variables.css older than these variables) */
+.bc-app-theme-dark .bc-data-table.bc-data-table-hoverable .bc-data-table-table-body-row:hover
+{
+  background: var(--data-table-row-\:hover-dark, rgba(255, 255, 255, .11));
+}
+
+.bc-app-theme-dark .bc-data-table.bc-data-table-zebra-rows .bc-data-table-table-body-row-even
+{
+  background: var(--data-table-zebra-rows-even-dark, rgba(255, 255, 255, .07));
+}
+
+.bc-app-theme-dark .bc-data-table .bc-data-table-table-body-row.bc-data-table-table-body-row-selected
+{
+  background: var(--data-table-row-selected-dark, rgba(255, 255, 255, .15));
+}
+
 /* the sort arrows, stacked: each icon box is cut to the chevron's height (the glyph overflows it, centered) */
 .bc-data-table .bc-data-table-sort-icons .bc-data-table-sort-icon
 {
@@ -1399,6 +1586,59 @@ export default {
 .bc-data-table .bc-data-table-sort-icons .bc-data-table-sort-icon-active
 {
   opacity: 1;
+}
+
+/* column reordering: horizontal drags on a header move the column (vertical ones still scroll the page on touch) */
+.bc-data-table .bc-data-table-reorderable-cell
+{
+  touch-action: pan-y;
+}
+
+.bc-data-table .bc-data-table-reorder-source
+{
+  opacity: .4;
+}
+
+.bc-data-table .bc-data-table-table-header-row
+{
+  position: relative;
+}
+
+.bc-data-table .bc-data-table-drop-indicator
+{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: currentColor;
+  pointer-events: none;
+}
+
+.bc-data-table .bc-data-table-drag-ghost
+{
+  position: fixed;
+  z-index: 1300;
+  transform: translate(12px, 8px);
+  pointer-events: none;
+  border-radius: 4px;
+  border: 1px solid var(--border-color-light);
+  background: var(--card-background-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+  opacity: .95;
+}
+
+.bc-app-theme-dark .bc-data-table .bc-data-table-drag-ghost
+{
+  border-color: var(--border-color-dark);
+  background: var(--card-background-dark);
+}
+
+.bc-data-table.bc-data-table-reordering,
+.bc-data-table.bc-data-table-reordering *
+{
+  cursor: grabbing;
+  user-select: none;
 }
 
 /* resizable columns: a manual width may be narrower than the content, which is clipped */
