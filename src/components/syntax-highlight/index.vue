@@ -78,7 +78,7 @@ export default {
     },
     whiteSpaceBreakSpaces: {
       type: Boolean,
-      default: true
+      default: false
     },
     title: {
       type: String
@@ -129,3 +129,11 @@ export default {
   }
 }
 </script>
+<style>
+/* long lines scroll inside the code block: without this, a flex or grid parent (e.g. a bc-grid-col, min-width: auto)
+   would grow to the longest line, widening the page instead */
+.syntax-highlight
+{
+  contain: inline-size;
+}
+</style>

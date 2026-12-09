@@ -34,7 +34,7 @@
     <bc-dialog-box :persistent="false" :min-width="dialogWidth" v-model:visible="dialog" :icon="$icons.bundler" title-color="discovery" :title="getLang.bundleCode">
       <bc-grid>
         <bc-grid-col :span="4" :class="['p-1']" v-for="(data, file) in dialogPanels">
-          <syntax-highlight highlight-plain-text :white-space-break-spaces="false" :margin="[]" :title="file" :data="getTemplateData(data)" language="javascript" />
+          <syntax-highlight highlight-plain-text :margin="[]" :title="file" :data="getTemplateData(data)" language="javascript" />
         </bc-grid-col>
       </bc-grid>
     </bc-dialog-box>
