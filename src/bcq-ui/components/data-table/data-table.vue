@@ -15,9 +15,12 @@
             <div v-if="selectableRows" role="columnheader" :class="[thCssClasses, `${baseCss}-select-cell`]" @click.stop @dblclick.stop>
               <bc-checkbox :block="false" :checked="allRowsSelected" :indeterminate="someRowsSelected && !allRowsSelected" :icon-provider="iconProvider" :aria-label="selectAllLabel" @update:checked="setAllRowsSelected" />
             </div>
-            <div role="columnheader" v-for="(header, index) in columns" :key="header.value" :aria-sort="ariaSort(header.value)" :class="[thCssClasses, sortable ? ['cursor-pointer', 'select-none'] : null, header.cssClasses || []]" :data-col="header.value" @click="sortable && toggleSort(header.value)">
+            <div role="columnheader" v-for="(header, index) in columns" :key="header.value" :aria-sort="ariaSort(header.value)" :class="[thCssClasses, sortable ? ['cursor-pointer', 'select-none'] : null, isColumnResizable(header) ? `${baseCss}-resizable-cell` : null, header.cssClasses || []]" :data-col="header.value" @click="sortable && toggleSort(header.value)">
               <span v-text="header.label" :class="['inline-block']" />
-              <bc-icon v-if="sortable" size="1.25" :provider="iconProvider" :class="['align-middle', 'opacity-50', 'ml-1']" :name="sortingIcons(header.value)" />
+              <span v-if="sortable" :class="[`${baseCss}-sort-icons`, 'inline-flex', 'flex-column', 'align-middle', 'ml-1']" aria-hidden="true">
+                <bc-icon name="chevron-up" size="1.5" :provider="iconProvider" :class="sortIconCssClasses(header.value, 'ascending')" />
+                <bc-icon name="chevron-down" size="1.5" :provider="iconProvider" :class="sortIconCssClasses(header.value, 'descending')" />
+              </span>
               <!-- column filter: under the label and the sort icon; its clicks don't sort and its right clicks don't open the columns menu -->
               <div v-if="isColumnFilterable(header)" :id="`${id}-filter-${index}`" :class="filterCssClasses(header)" @click.stop @dblclick.stop @contextmenu.stop>
                 <div v-if="columnFilterType(header) === 'number'" :class="['flex', 'gap-1']">
@@ -38,6 +41,8 @@
                 <bc-btn-group v-else-if="columnFilterType(header) === 'boolean'" block exclusive :size="headersFontSize" :color="color" :variant="variant" :buttons="booleanFilterButtons" :selection="[booleanFilterSelection(header.value)]" :icon-provider="iconProvider" @update:selection="setBooleanFilter(header.value, $event[0])" />
                 <bc-text-field v-else block clearable :size="headersFontSize" :value="currentFilters[header.value] || ''" :placeholder="currentFilterLabels.text" :icon-provider="iconProvider" @update:value="setFilter(header.value, $event)" />
               </div>
+              <!-- column resizing: drag the right edge, arrow keys when focused, double click for the measured width again -->
+              <span v-if="isColumnResizable(header)" role="separator" aria-orientation="vertical" tabindex="0" :aria-label="resizeColumnLabel.replace('{label}', header.label)" :aria-valuenow="currentColumnWidths[header.value] || measuredColumnWidths[header.value]" :aria-valuemin="minColumnWidth" :class="[`${baseCss}-resize-handle`, resizingColumn === header.value ? `${baseCss}-resize-handle-active` : null]" @pointerdown="startResize(header, $event)" @click.stop @dblclick.stop="resetColumnWidth(header.value)" @keydown="onResizeKeyDown(header, $event)" />
             </div>
           </div>
         </div>
@@ -92,7 +97,10 @@
             </div>
             <div v-for="header in columns" :key="header.value" data-measure-header :class="[thCssClasses, header.cssClasses || [], isColumnFilterable(header) ? `${baseCss}-measure-filter-${columnFilterType(header)}` : null]">
               <span v-text="header.label" :class="['inline-block']" />
-              <bc-icon v-if="sortable" size="1.25" :provider="iconProvider" :class="['align-middle', 'opacity-50', 'ml-1']" :name="sortingIcons(header.value)" />
+              <span v-if="sortable" :class="[`${baseCss}-sort-icons`, 'inline-flex', 'flex-column', 'align-middle', 'ml-1']" aria-hidden="true">
+                <bc-icon name="chevron-up" size="1.5" :provider="iconProvider" :class="sortIconCssClasses(header.value, 'ascending')" />
+                <bc-icon name="chevron-down" size="1.5" :provider="iconProvider" :class="sortIconCssClasses(header.value, 'descending')" />
+              </span>
             </div>
           </div>
           <div v-for="(item, index) in measuredItems" :key="index" :class="[`${baseCss}-measure-row`, makeFontSize(itemsFontSize)]">
@@ -233,7 +241,11 @@ export default {
       columnsMenuPoint: {x: 0, y: 0},
       // own copy of visible-columns: toggling works without v-model, and the parent's array is never mutated
       currentVisibleColumns: [...this.visibleColumns],
-      columnWidths: {},
+      // widths measured in the hidden grid, and the manual ones (v-model:column-widths), keyed by header value
+      measuredColumnWidths: {},
+      currentColumnWidths: {...this.columnWidths},
+      // the header value of the column being resized by dragging
+      resizingColumn: null,
       measuredRowHeight: null,
       scrollbarWidth: 0,
       selectColumnWidth: 0,
@@ -253,6 +265,7 @@ export default {
     'update:itemsPerPage',
     'update:selected',
     'update:filters',
+    'update:columnWidths',
     'row-click',
     'row-dblclick'
   ],
@@ -263,6 +276,12 @@ export default {
     color: {
       type: String,
       default: 'primary'
+    },
+    columnWidths: {
+      type: Object,
+      default () {
+        return {}
+      }
     },
     disabled: {
       type: Boolean,
@@ -364,6 +383,10 @@ export default {
       type: String,
       default: 'sm'
     },
+    minColumnWidth: {
+      type: Number,
+      default: 48
+    },
     noMatchingRecordsFoundLabel: {
       type: String,
       default: 'No matching records found...'
@@ -393,6 +416,14 @@ export default {
       default () {
         return {}
       }
+    },
+    resizableColumns: {
+      type: Boolean,
+      default: false
+    },
+    resizeColumnLabel: {
+      type: String,
+      default: 'Resize column {label}'
     },
     rowHeight: {
       type: Number
@@ -651,7 +682,12 @@ export default {
     // fixed minimum (measured) width for every column, extra space is shared proportionally
     gridTemplateColumns () {
       const columns = this.columns.map(header => {
-        const width = this.columnWidths[header.value]
+        // a manual width is fixed, the others share the remaining space
+        const manual = this.currentColumnWidths[header.value]
+        if (manual) {
+          return `${manual}px`
+        }
+        const width = this.measuredColumnWidths[header.value]
         return width ? `minmax(${width}px, ${width}fr)` : 'minmax(0, 1fr)'
       })
       // the selection column keeps its measured width
@@ -661,7 +697,7 @@ export default {
       return columns.join(' ') || 'auto'
     },
     columnsMinWidth () {
-      return this.columns.reduce((sum, header) => sum + (this.columnWidths[header.value] || 0), this.selectableRows ? this.selectColumnWidth : 0)
+      return this.columns.reduce((sum, header) => sum + (this.currentColumnWidths[header.value] || this.measuredColumnWidths[header.value] || 0), this.selectableRows ? this.selectColumnWidth : 0)
     },
     // selection state of the rows matching the search (all pages)
     allRowsSelected () {
@@ -672,13 +708,14 @@ export default {
     },
     // the rows area scrolls horizontally (so its scrollbars stay in view), the header follows it
     tableStyle () {
+      // the rows read the columns from a variable: changing them (e.g. while resizing) doesn't re-render every row
       return {
-        '--bc-data-table-columns-min-width': `${this.columnsMinWidth}px`
+        '--bc-data-table-columns-min-width': `${this.columnsMinWidth}px`,
+        '--bc-data-table-grid-columns': this.gridTemplateColumns
       }
     },
     headerRowStyle () {
       return {
-        gridTemplateColumns: this.gridTemplateColumns,
         // with filters the cells fill the header's height: labels on top, filters below, the select-all checkbox centered
         alignItems: this.filterable ? 'stretch' : this.yAlign,
         // the body's vertical scrollbar takes this space next to the rows
@@ -689,14 +726,12 @@ export default {
     // paginated rows aren't recycled, so they may grow taller than the measured height
     pagedRowStyle () {
       return {
-        gridTemplateColumns: this.gridTemplateColumns,
         alignItems: this.yAlign,
         minHeight: `${this.rowSize}px`
       }
     },
     bodyRowStyle () {
       return {
-        gridTemplateColumns: this.gridTemplateColumns,
         alignItems: this.yAlign,
         height: `${this.rowSize}px`
       }
@@ -710,6 +745,7 @@ export default {
         this.hoverable ? `${baseCss}-hoverable` : null,
         // paginated: the rows-per-page dropdown opens below the table and must not be clipped
         this.paginatedRows ? null : 'overflow-hidden',
+        this.resizingColumn ? `${baseCss}-resizing` : null,
         'w-full'
       ]
     },
@@ -804,6 +840,12 @@ export default {
     },
     sortDirection () {
       this.setPage(0)
+    },
+    // v-model:column-widths changed by the parent (ignored while dragging)
+    columnWidths (value) {
+      if (!this.resizingColumn && JSON.stringify(value || {}) !== JSON.stringify(this.currentColumnWidths)) {
+        this.currentColumnWidths = {...value}
+      }
     },
     // v-model:visible-columns changed by the parent
     visibleColumns (value) {
@@ -982,8 +1024,8 @@ export default {
       const selectCell = grid.querySelector('[data-measure-select]')
       this.selectColumnWidth = selectCell ? Math.ceil(selectCell.getBoundingClientRect().width) : 0
       // only assign on change, a new object would re-render every row
-      if (JSON.stringify(widths) !== JSON.stringify(this.columnWidths)) {
-        this.columnWidths = widths
+      if (JSON.stringify(widths) !== JSON.stringify(this.measuredColumnWidths)) {
+        this.measuredColumnWidths = widths
       }
       let height = 0
       grid.querySelectorAll('[data-measure-cell]').forEach(cell => {
@@ -996,8 +1038,12 @@ export default {
       const body = this.bodyEl()
       this.scrollbarWidth = body && this.height && !this.paginatedRows ? body.offsetWidth - body.clientWidth : 0
     },
-    sortingIcons (key) {
-      return this.sortKey === key ? (this.sortDirection === 'ascending' ? 'chevron-up' : 'chevron-down') : 'unfold-more-horizontal'
+    // both arrows are always shown, the one of the column's current sort direction at full opacity
+    sortIconCssClasses (key, direction) {
+      return [
+        `${this.baseCss}-sort-icon`,
+        this.sortKey === key && this.sortDirection === direction ? `${this.baseCss}-sort-icon-active` : null
+      ]
     },
     ariaSort (key) {
       return this.sortable && this.sortKey === key ? this.sortDirection : null
@@ -1212,6 +1258,71 @@ export default {
         this.$emit('update:filters', {})
       }
     },
+    isColumnResizable (header) {
+      return this.resizableColumns && header.resizable !== false
+    },
+    setColumnWidth (key, width) {
+      const value = Math.max(Math.round(width), this.minColumnWidth)
+      if (value !== this.currentColumnWidths[key]) {
+        this.currentColumnWidths = {...this.currentColumnWidths, [key]: value}
+      }
+    },
+    emitColumnWidths () {
+      this.$emit('update:columnWidths', {...this.currentColumnWidths})
+    },
+    // dragging a header's right edge: the column gets a fixed width that follows the pointer (captured, so the
+    // drag goes on outside the handle and the click that ends it doesn't sort); the width starts from the rendered one
+    startResize (header, $event) {
+      if ($event.button !== 0) {
+        return
+      }
+      $event.preventDefault()
+      const handle = $event.currentTarget
+      const startX = $event.clientX
+      const startWidth = handle.parentElement.getBoundingClientRect().width
+      const before = this.currentColumnWidths[header.value]
+      this.resizingColumn = header.value
+      handle.setPointerCapture($event.pointerId)
+      const onMove = moveEvent => this.setColumnWidth(header.value, startWidth + moveEvent.clientX - startX)
+      // after pointerup and pointercancel alike
+      const onEnd = () => {
+        handle.removeEventListener('pointermove', onMove)
+        handle.removeEventListener('lostpointercapture', onEnd)
+        this.resizingColumn = null
+        if (this.currentColumnWidths[header.value] !== before) {
+          this.emitColumnWidths()
+        }
+      }
+      handle.addEventListener('pointermove', onMove)
+      handle.addEventListener('lostpointercapture', onEnd)
+    },
+    // arrow keys on a focused handle: 10px steps, 50px with Shift
+    onResizeKeyDown (header, $event) {
+      if (!['ArrowLeft', 'ArrowRight'].includes($event.key)) {
+        return
+      }
+      $event.preventDefault()
+      const step = ($event.shiftKey ? 50 : 10) * ($event.key === 'ArrowLeft' ? -1 : 1)
+      const width = $event.currentTarget.parentElement.getBoundingClientRect().width
+      this.setColumnWidth(header.value, width + step)
+      this.emitColumnWidths()
+    },
+    // back to the measured width
+    resetColumnWidth (key) {
+      if (this.currentColumnWidths[key]) {
+        const widths = {...this.currentColumnWidths}
+        delete widths[key]
+        this.currentColumnWidths = widths
+        this.emitColumnWidths()
+      }
+    },
+    // public: every column back to its measured width
+    resetColumnWidths () {
+      if (Object.keys(this.currentColumnWidths).length) {
+        this.currentColumnWidths = {}
+        this.emitColumnWidths()
+      }
+    },
     toggleColumn (column) {
       const visible = this.currentVisibleColumns.includes(column)
       // a new array, in the order of the headers
@@ -1228,6 +1339,7 @@ export default {
 {
   display: grid;
   box-sizing: border-box;
+  grid-template-columns: var(--bc-data-table-grid-columns);
 }
 
 .bc-data-table .bc-data-table-table-header
@@ -1271,6 +1383,77 @@ export default {
 .bc-data-table .bc-data-table-table-body-row.bc-data-table-table-body-row-selected
 {
   background: var(--data-table-row-selected);
+}
+
+/* the sort arrows, stacked: each icon box is cut to the chevron's height (the glyph overflows it, centered) */
+.bc-data-table .bc-data-table-sort-icons .bc-data-table-sort-icon
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: .4em;
+  opacity: .3;
+  transition: opacity .15s;
+}
+
+.bc-data-table .bc-data-table-sort-icons .bc-data-table-sort-icon-active
+{
+  opacity: 1;
+}
+
+/* resizable columns: a manual width may be narrower than the content, which is clipped */
+.bc-data-table .bc-data-table-resizable-cell
+{
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* the drag handle on the header cell's right edge, a line shown on hover and focus */
+.bc-data-table .bc-data-table-resize-handle
+{
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+
+.bc-data-table .bc-data-table-resize-handle::after
+{
+  content: '';
+  position: absolute;
+  top: 20%;
+  right: 2px;
+  bottom: 20%;
+  width: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity .15s;
+}
+
+.bc-data-table .bc-data-table-resizable-cell:hover .bc-data-table-resize-handle::after
+{
+  opacity: .25;
+}
+
+.bc-data-table .bc-data-table-resize-handle:hover::after,
+.bc-data-table .bc-data-table-resize-handle:focus-visible::after,
+.bc-data-table .bc-data-table-resize-handle-active::after
+{
+  opacity: .75;
+}
+
+/* while dragging: the resize cursor everywhere, no text selection */
+.bc-data-table.bc-data-table-resizing,
+.bc-data-table.bc-data-table-resizing *
+{
+  cursor: col-resize;
+  user-select: none;
 }
 
 /* the invisible point the visible columns menu is anchored to */

@@ -2445,6 +2445,12 @@
               "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, applied to the <a href='https://bcq-ui.brandcompete.com/ui/pager/'>pager</a> buttons (if <code>paginated-rows</code> is enabled) and the column filters' <code>boolean</code> buttons and <code>date</code> pickers (if <code>filterable</code> is enabled)"
             },
             {
+              "name": "column-widths",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Fixed column widths in <code>px</code>, keyed by header <code>value</code>, e.g. <code>{ firstName: 180, age: 80 }</code>; set by dragging the header edges (if <code>resizable-columns</code> is enabled), and a new object is emitted when a drag ends. Columns without one get their measured width and share the remaining space. Pass it back in to persist the widths"
+            },
+            {
               "name": "disabled",
               "type": "boolean",
               "default": "false",
@@ -2563,6 +2569,12 @@
               "description": "Options of the rows per page dropdown (if <code>paginated-rows</code> is enabled). An empty array hides the dropdown"
             },
             {
+              "name": "min-column-width",
+              "type": "number",
+              "default": "48",
+              "description": "Narrowest width in <code>px</code> a column can be resized to (if <code>resizable-columns</code> is enabled)"
+            },
+            {
               "name": "no-matching-records-found-label",
               "type": "string",
               "default": "'No matching records found...'",
@@ -2597,6 +2609,18 @@
               "type": "boolean",
               "default": "false",
               "description": "Show the rows page by page with a <a href='https://bcq-ui.brandcompete.com/ui/pager/'>pager</a> instead of virtual scrolling"
+            },
+            {
+              "name": "resizable-columns",
+              "type": "boolean",
+              "default": "false",
+              "description": "Every column header gets a handle on its right edge: drag it to resize the column, or focus it and use the arrow keys (10px, 50px with Shift); double-clicking it restores the measured width. Content that doesn't fit is clipped. Per header, <code>resizable: false</code> leaves the column out. The widths are in <code>v-model:column-widths</code>"
+            },
+            {
+              "name": "resize-column-label",
+              "type": "string",
+              "default": "'Resize column {label}'",
+              "description": "<code>aria-label</code> of the resize handles (if <code>resizable-columns</code> is enabled); <code>{label}</code> is replaced with the header's label"
             },
             {
               "name": "row-height",
@@ -2751,6 +2775,10 @@
               {
                 "name": "update:filters",
                 "description": "Emitted on updating the <code>v-model:filters</code> (if <code>filterable</code> is enabled)"
+              },
+              {
+                "name": "update:columnWidths",
+                "description": "Emitted on updating the <code>v-model:column-widths</code>: when a resize drag ends, on each arrow key and on restoring a width"
               },
               {
                 "name": "row-click",

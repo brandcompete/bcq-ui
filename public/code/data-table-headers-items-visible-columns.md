@@ -6,6 +6,7 @@
   cssClasses: Array, // optional, CSS classes that will be applied to the header and its columns
   sortType: String, // optional, how the column sorts (if sortable): 'auto' (default: numbers, incl. formatted ones like "$1,605.03", then text), 'number', 'date' or 'string'
   sort: Function, // optional, custom compare function (a, b, itemA, itemB) => Number, overrides sortType
+  resizable: Boolean, // optional, false: no resize handle for this column (if the resizable-columns prop is set)
   searchable: Boolean, // optional, false excludes the column from the search (hidden columns are never searched)
   filterable: Boolean, // optional, false: no filter for this column (if the filterable prop is set)
   filterType: String, // optional, the column filter (if filterable): 'text' (default, contains), 'number' (min/max) or 'select' (checkboxes of the column's values), 'date' (a date range) or 'boolean' (any/yes/no)
@@ -37,6 +38,12 @@
   gender: ['female'], // select: the checked values
   created: ['2026-01-01', '2026-03-31'], // date: ISO dates, both ends included
   isActive: true // boolean: true or false (any: no entry)
+}
+
+// v-model:column-widths, keyed by header value: fixed widths in px (set by dragging the header edges if resizable-columns is set); columns without one get their measured width
+{
+  firstName: 180,
+  age: 80
 }
 
 // v-model:visible-columns (the toggle-columns prop must be set to true); toggling a column emits a new array, the one passed in is never modified

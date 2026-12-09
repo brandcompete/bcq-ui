@@ -57,6 +57,7 @@
     ],
     "page": 0,
     "paginatedRows": false,
+    "resizableColumns": false,
     "itemsPerPage": 10,
     "searchable": false,
     "selectableRows": false,
@@ -78,6 +79,7 @@
   "documentation": {
     "bc-data-table": {
       "props": {
+        "<code>v-model</code>:column-widths": ["Object", false, "{}", "Fixed column widths in <code>px</code>, keyed by header <code>value</code>, e.g. <code>{ firstName: 180, age: 80 }</code>; set by dragging the header edges (if <code>resizable-columns</code> is enabled), and a new object is emitted when a drag ends. Columns without one get their measured width and share the remaining space. Pass it back in to persist the widths"],
         "<code>v-model</code>:filters": ["Object", false, "{}", "Column filters (if <code>filterable</code> is enabled), keyed by header <code>value</code>: a string for <code>text</code> columns, <code>{ min, max }</code> (either may be left out) for <code>number</code> columns, an array of the checked values for <code>select</code> columns, <code>[start, end]</code> (ISO dates) for <code>date</code> columns, <code>true</code> or <code>false</code> for <code>boolean</code> columns, e.g. <code>{ firstName: 'jo', age: { min: 30 }, gender: ['female'] }</code>. Filters of hidden columns are kept, but don't apply. A new object is emitted on every change"],
         "<code>v-model</code>:items-per-page": ["Number", false, 10, "Rows per page (if <code>paginated-rows</code> is enabled)"],
         "<code>v-model</code>:page": ["Number", false, 0, "Current page, zero-based (if <code>paginated-rows</code> is enabled)"],
@@ -103,11 +105,14 @@
         "items-font-size": ["String", false, "'sm'", "Items font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "items-per-page-label": ["String", false, "'Rows per page'", "Label of the rows per page dropdown (if <code>paginated-rows</code> is enabled)"],
         "items-per-page-options": ["Array", false, "[10, 25, 50, 100]", "Options of the rows per page dropdown (if <code>paginated-rows</code> is enabled). An empty array hides the dropdown"],
+        "min-column-width": ["Number", false, 48, "Narrowest width in <code>px</code> a column can be resized to (if <code>resizable-columns</code> is enabled)"],
         "no-matching-records-found-label": ["String", false, "'No matching records found...'", "Label to display if search/filtering yielded no results (also in an empty <code>select</code> column filter)"],
         "padding": ["Array", false, "['p-1']", "Cell <code>padding</code>, as specified in the <a href='/content/utility-css-classes' v-link>padding</a> utility CSS classes"],
         "page-info-label": ["String", false, "'{from}-{to} of {total}'", "Rows range label next to the pager (if <code>paginated-rows</code> is enabled)"],
         "paginated-rows": ["Boolean", false, false, "Show the rows page by page with a <a href='/ui/pager' v-link>pager</a> instead of virtual scrolling"],
         "pager-props": ["Object", false, "{}", "Props passed to the <a href='/ui/pager' v-link>pager</a>, merged over <code>{ align: 'right', color, variant, size: items-font-size, visiblePages: 7, ellipsis: true }</code>"],
+        "resizable-columns": ["Boolean", false, false, "Every column header gets a handle on its right edge: drag it to resize the column, or focus it and use the arrow keys (10px, 50px with Shift); double-clicking it restores the measured width. Content that doesn't fit is clipped. Per header, <code>resizable: false</code> leaves the column out. The widths are in <code>v-model:column-widths</code>"],
+        "resize-column-label": ["String", false, "'Resize column {label}'", "<code>aria-label</code> of the resize handles (if <code>resizable-columns</code> is enabled); <code>{label}</code> is replaced with the header's label"],
         "row-height": ["Number", false, "undefined", "Fixed row height in <code>px</code>. All rows share one height (cells don't wrap); by default it is measured from the header and a sample of rows"],
         "searchable": ["Boolean", false, false, "Enable row search/filtering. Only the visible columns are searched, minus headers with <code>searchable: false</code>"],
         "selectable-rows": ["Boolean", false, false, "Adds a <a href='/forms/checkbox' v-link>checkbox</a> column for selecting rows. The header checkbox (de)selects all rows matching the search and the column filters, on all pages"],
@@ -138,6 +143,7 @@
         "update:visibleColumns": ["Array", "Emitted on updating the <code>v-model:visible-columns</code>"],
         "update:page": ["Number", "Emitted on changing the page (if <code>paginated-rows</code> is enabled)"],
         "update:itemsPerPage": ["Number", "Emitted on changing the rows per page (if <code>paginated-rows</code> is enabled)"],
+        "update:columnWidths": ["Object", "Emitted on updating the <code>v-model:column-widths</code>: when a resize drag ends, on each arrow key and on restoring a width"],
         "update:filters": ["Object", "Emitted on updating the <code>v-model:filters</code> (if <code>filterable</code> is enabled)"],
         "update:selected": ["Array", "Emitted on changing the selected rows (if <code>selectable-rows</code> is enabled)"],
         "row-click": ["Object" ,"Emitted on row <code>click</code>"],
@@ -145,6 +151,7 @@
       },
       "methods": {
         "clearFilters()": ["-", "Removes every column filter, also those of hidden columns, and emits <code>update:filters</code> with <code>{}</code>. Call it through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank'>template ref</a>, e.g. <code>this.$refs.dataTable.clearFilters()</code>"],
+        "resetColumnWidths()": ["-", "Gives every column its measured width again and emits <code>update:columnWidths</code> with <code>{}</code>. Call it through a template ref"],
         "getSelectedRows()": ["Array", "Returns a new array of the selected items (if <code>selectable-rows</code> is enabled), in the order of <code>items</code>: the original item objects, not reactive copies. Call it through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank'>template ref</a>, e.g. <code>this.$refs.dataTable.getSelectedRows()</code>"]
       }
     }

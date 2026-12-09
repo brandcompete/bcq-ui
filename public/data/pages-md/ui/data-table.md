@@ -16,3 +16,7 @@ and the current rows range below the table (<code>v-model:page</code>, <code>v-m
 Set <code>selectable-rows</code> to add a checkbox column: <code>v-model:selected</code> holds the selected items (the items themselves
 are never modified), and the header checkbox selects or deselects every row matching the search, on all pages. Set
 <code>item-key</code> to an identifying property (e.g. <code>'id'</code>) to keep the selection when <code>items</code> is reloaded.
+
+Set <code>resizable-columns</code> to resize the columns by dragging the right edge of their headers (or with the arrow keys on a
+focused edge; a double click restores the measured width). <code>v-model:column-widths</code> holds the widths, so they can be saved
+and passed back in.

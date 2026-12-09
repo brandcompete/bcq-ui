@@ -626,6 +626,7 @@ declare module 'vue' {
       clickableRows?: boolean
       /** @default 'primary' */
       color?: string
+      columnWidths?: Record<string, any>
       /** @default false */
       disabled?: boolean
       /** @default false */
@@ -658,6 +659,8 @@ declare module 'vue' {
       itemsPerPageOptions?: any[]
       /** @default 'sm' */
       itemsFontSize?: string
+      /** @default 48 */
+      minColumnWidth?: number
       /** @default 'No matching records found...' */
       noMatchingRecordsFoundLabel?: string
       padding?: any[]
@@ -668,6 +671,10 @@ declare module 'vue' {
       /** @default false */
       paginatedRows?: boolean
       pagerProps?: Record<string, any>
+      /** @default false */
+      resizableColumns?: boolean
+      /** @default 'Resize column {label}' */
+      resizeColumnLabel?: string
       rowHeight?: number
       /** @default false */
       searchable?: boolean
@@ -713,6 +720,7 @@ declare module 'vue' {
       'onUpdate:itemsPerPage'?: (...args: any[]) => any
       'onUpdate:selected'?: (...args: any[]) => any
       'onUpdate:filters'?: (...args: any[]) => any
+      'onUpdate:columnWidths'?: (...args: any[]) => any
       onRowClick?: (...args: any[]) => any
       onRowDblclick?: (...args: any[]) => any
     }>

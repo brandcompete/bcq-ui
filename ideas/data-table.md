@@ -3,7 +3,7 @@
 Status: **ideas, nothing started** (notes from 2026-12-01). Suggested order: server-side mode first, then row expansion or
 column resizing, depending on what users ask for.
 
-## Already done (bcq-ui 3.2.0, column filters 3.8.0)
+## Already done (bcq-ui 3.2.0, column filters 3.8.0, column resizing 3.9.0)
 
 Virtual scrolling (`vue-virtual-scroller`, `row-height`), pagination (`paginated-rows`, `v-model:page`,
 `v-model:items-per-page`, `pager-props`; `bc-pager` got `visible-pages` + `ellipsis`), selectable rows
@@ -41,12 +41,14 @@ An `expanded` slot that shows a detail panel under a row (e.g. via a chevron cel
 - With virtual scrolling, rows can't simply grow: needs `DynamicScroller` (measured row heights) or an expanded row
   rendered as an extra item of its own height.
 
-### 3. Column resizing
+### 3. Column resizing (done, 3.9.0)
 
-Drag a header's right edge to resize its column.
+Drag a header's right edge to resize its column (`resizable-columns`, `v-model:column-widths`, `min-column-width`,
+`resizable: false` per header, arrow keys on the focused handle, double click restores the measured width,
+`resetColumnWidths()`). A manual width is a plain `<w>px` track, the measured ones keep `minmax`. Details in
+`CLAUDE.md`.
 
-- A manual width replaces the measured one in `columnWidths` (plain `<w>px` track instead of `minmax`).
-- Possibly a `v-model:column-widths` so the parent can persist the widths.
+- Possible follow-ups: a width per header in the headers themselves (`width`), Escape to cancel a drag, RTL.
 
 ### 4. Drag-and-drop column reordering
 

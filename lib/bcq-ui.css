@@ -6766,6 +6766,7 @@ body
 {
   display: grid;
   box-sizing: border-box;
+  grid-template-columns: var(--bc-data-table-grid-columns);
 }
 .bc-data-table .bc-data-table-table-header
 {
@@ -6805,6 +6806,73 @@ body
 .bc-data-table .bc-data-table-table-body-row.bc-data-table-table-body-row-selected
 {
   background: var(--data-table-row-selected);
+}
+
+/* the sort arrows, stacked: each icon box is cut to the chevron's height (the glyph overflows it, centered) */
+.bc-data-table .bc-data-table-sort-icons .bc-data-table-sort-icon
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: .4em;
+  opacity: .3;
+  transition: opacity .15s;
+}
+.bc-data-table .bc-data-table-sort-icons .bc-data-table-sort-icon-active
+{
+  opacity: 1;
+}
+
+/* resizable columns: a manual width may be narrower than the content, which is clipped */
+.bc-data-table .bc-data-table-resizable-cell
+{
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* the drag handle on the header cell's right edge, a line shown on hover and focus */
+.bc-data-table .bc-data-table-resize-handle
+{
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+  outline: none;
+}
+.bc-data-table .bc-data-table-resize-handle::after
+{
+  content: '';
+  position: absolute;
+  top: 20%;
+  right: 2px;
+  bottom: 20%;
+  width: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.bc-data-table .bc-data-table-resizable-cell:hover .bc-data-table-resize-handle::after
+{
+  opacity: .25;
+}
+.bc-data-table .bc-data-table-resize-handle:hover::after,
+.bc-data-table .bc-data-table-resize-handle:focus-visible::after,
+.bc-data-table .bc-data-table-resize-handle-active::after
+{
+  opacity: .75;
+}
+
+/* while dragging: the resize cursor everywhere, no text selection */
+.bc-data-table.bc-data-table-resizing,
+.bc-data-table.bc-data-table-resizing *
+{
+  cursor: col-resize;
+  user-select: none;
 }
 
 /* the invisible point the visible columns menu is anchored to */
