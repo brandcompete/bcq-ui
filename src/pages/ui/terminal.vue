@@ -1,6 +1,6 @@
 <template>
   <bc-grid v-if="config">
-    <bc-grid-col :span="12">
+    <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
           <bc-grid>
