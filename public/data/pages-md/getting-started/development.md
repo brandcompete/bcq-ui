@@ -55,7 +55,11 @@ Generates <code>lib/web-types.json</code> in the <a href="https://github.com/Jet
 
 ### Thumbnails: <code>npm run bcq:thumbnail -- &lt;kebab-name&gt; [--force]</code>
 
-Draws a random 1200x630 PNG (the size used for social media previews) of geometric shapes in the brand colors on a dark background and saves it as <code>public/images/thumbnails/&lt;kebab-name&gt;.png</code>. It refuses to overwrite an existing thumbnail unless <code>--force</code> is given, so run it with <code>--force</code> until you like the result. Already part of <code>npm run bcq:create</code>.
+Draws a random 1200x630 PNG (the size used for social media previews) of geometric shapes in the brand colors on a dark background and saves it as <code>public/images/thumbnails/&lt;kebab-name&gt;.png</code>. It refuses to overwrite an existing thumbnail unless <code>--force</code> is given, so run it with <code>--force</code> until you like the result. Already part of <code>npm run bcq:create</code>. The random image is a placeholder until the demo is done.
+
+### Demo screenshots: <code>npm run bcq:screenshot --&lt;kebab-name&gt;</code>
+
+Replaces a page's thumbnail with a picture of the page: its title and its first demo card, in the dark theme, on the brand background. It starts this website and Google Chrome in the background (set <code>CHROME_PATH</code> if Chrome isn't found), so it needs Chrome installed. Run it once a new demo is done, e.g. <code>npm run bcq:screenshot --range-slider</code> (several pages: <code>--range-slider --slider</code>), or with <code>--all</code> for every component and directive page after a visual change across the library. The page names also work without the dashes (<code>npm run bcq:screenshot range-slider</code>). Pages without a demo card keep their random image, or get one if they have none. It isn't part of the build, so the images only change when you decide to.
 
 ### Copies: <code>npm run bcq:changelog</code> and <code>npm run bcq:variables</code>
 

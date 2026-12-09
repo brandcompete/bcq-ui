@@ -181,6 +181,7 @@ The workflow for adding a component and every tool below are described in detail
 - `npm run bcq:types` - generates `src/bcq-ui-components.d.ts`, the TypeScript types of the components (part of `build:bundle`)
 - `npm run bcq:web-types` - generates `lib/web-types.json` for JetBrains IDEs (part of `build:bundle`)
 - `npm run bcq:thumbnail -- <kebab-name> [--force]` - generates a random social-sharing thumbnail for a page
+- `npm run bcq:screenshot --<kebab-name> | --all` - replaces a page's thumbnail with its title and demo (needs Google Chrome)
 - `npm run bcq:changelog` - copies `public/data/components-md/CHANGELOG.md` over the root `CHANGELOG.md` (part of `build`)
 - `npm run bcq:variables` - copies `src/bcq-ui/styles/variables.css` to `public/code/variables.css` (part of `build`)
 - `npm run bcq:llms` - regenerates `dist/llms.txt` (part of `build`)

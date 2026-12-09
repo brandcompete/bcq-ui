@@ -26,3 +26,7 @@ $ npm run bcq:ssr
 
 # New random thumbnail for a page
 $ npm run bcq:thumbnail -- <kebab-name> --force
+
+# Thumbnail from the demo (one page, or --all)
+$ npm run bcq:screenshot --<kebab-name>
+$ npm run bcq:screenshot --all

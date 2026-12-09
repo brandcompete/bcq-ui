@@ -5,5 +5,5 @@ STEP 3: Just a few remaining manual tasks:
      3.3. Add relevant details and information to /public/data/pages-md/category/kebabCaseName.md
      3.4. Create a meaningful and useful demo, showing the props, slots and the core functionality of the component in /src/pages/category/kebabCaseName.vue
      3.5: Add the component and its sub-component dependencies (Becquerel components, if any) to /public/data/miscellaneous/bundler-defs.json
-     3.6: A random "kebabCaseName.png" thumbnail was generated in /public/images/thumbnails. If you don't like it, generate a new one with "npm run bcq:thumbnail -- kebabCaseName --force"
+     3.6: A random "kebabCaseName.png" thumbnail was generated in /public/images/thumbnails as a placeholder. Once the demo is done, replace it with a screenshot of the demo: "npm run bcq:screenshot --kebabCaseName"
      3.7: Once deployed, check the sharing previews of the new page for different platforms (Facebook, WhatsApp, Google, Telegram, LinkedIn, X, Discord, etc.) on https://microlink.io/tools/sharing-debugger
