@@ -69,6 +69,11 @@ export default {
   },
   mounted () {
     this.init()
+    // the site search (command palette) asks for the picked page's item, as a page load does
+    this.$emitter.on('site-navigation:show-route', this.scrollToRoute)
+  },
+  beforeUnmount () {
+    this.$emitter.off('site-navigation:show-route', this.scrollToRoute)
   },
   computed: {
     searchRoutes () {
@@ -104,11 +109,15 @@ export default {
       })
       this.categories = categories
       this.sleep(200).then(() => {
-        this.scrollToElement(this.getRouterLinkNode(), {block: 'center', container: 'all', inline: 'nearest', behavior: 'smooth'})
+        this.scrollToRoute()
       })
     },
-    getRouterLinkNode (path) {
-      return `[data-route-path="${path || this.$route.path}"]`
+    scrollToRoute (path) {
+      this.scrollToElement(this.getRouterLinkNode(path), {block: 'center', container: 'all', inline: 'nearest', behavior: 'smooth'})
+    },
+    // the items' attribute has the trailing slash, a pushed route's path doesn't
+    getRouterLinkNode (path = this.$route.path) {
+      return `[data-route-path="${this.makeDataRoutePathAttribute({path: path.replace(/\/$/, '')})}"]`
     },
     showSearchResults () {
       this.searchFocused = true

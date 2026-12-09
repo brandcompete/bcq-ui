@@ -30,13 +30,15 @@ const siteSearch = {
     }
   },
   methods: {
-    // links open in a new tab, everything else is a page
+    // links open in a new tab, everything else is a page, whose item the site navigation then scrolls to
     onSiteSearchSelect (item) {
       const value = item.value
       if (/^https?:\/\//.test(value)) {
         window.open(value, '_blank', 'noopener')
       } else {
-        this.$router.push(value)
+        this.$router.push(value).then(() => {
+          this.$emitter.emit('site-navigation:show-route', value)
+        })
       }
     }
   }
