@@ -305,4 +305,16 @@
   --data-table-zebra-rows-even-dark: rgba(255, 255, 255, .07);
   --data-table-row-\:hover-dark: rgba(255, 255, 255, .11);
   --data-table-row-selected-dark: rgba(255, 255, 255, .15);
+
+  /* <bc-terminal />: dark in both themes, like a real terminal */
+  --terminal-background: rgb(24, 24, 27);
+  --terminal-title-bar: rgb(39, 39, 42);
+  --terminal-border: rgba(255, 255, 255, .08);
+  --terminal-prompt: rgb(66, 211, 146);
+  --terminal-command: rgb(250, 250, 250);
+  --terminal-output: rgb(170, 170, 178);
+  --terminal-comment: rgb(113, 113, 122);
+  --terminal-success: rgb(74, 222, 128);
+  --terminal-warning: rgb(250, 204, 21);
+  --terminal-error: rgb(248, 113, 113);
 }

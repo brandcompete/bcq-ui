@@ -1,3 +1,7 @@
+## [3.10.0] - 2026-12-09
+
+* New bc-terminal component: shell commands and their output in a terminal window, with a prompt that can't be selected, colored output, comment, success, warning and error lines, a title bar, a copy button for the commands only and an optional typing animation (typing, restart())
+
 ## [3.9.1] - 2026-12-09
 
 * bc-tabs: panels written out one by one work (they crashed unless they came from a v-for), and a valueless disabled attribute disables a tab

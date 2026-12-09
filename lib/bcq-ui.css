@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.9.1
+ * Becquerel UI for Vue3 v3.10.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -7693,6 +7693,114 @@ body
 .bc-app-theme-dark .bc-tabs .bc-tabs-tabs-buttons-button-selected
 {
   background: var(--bg-tab-button-selected-dark);
+}
+
+/* fallbacks: projects whose own variables.css copy predates bc-terminal have no --terminal-* variables */
+.bc-terminal
+{
+  background: var(--terminal-background, rgb(24, 24, 27));
+  border: solid 1px var(--terminal-border, rgba(255, 255, 255, .08));
+  color: var(--terminal-output, rgb(170, 170, 178));
+}
+.bc-terminal .bc-terminal-title-bar
+{
+  background: var(--terminal-title-bar, rgb(39, 39, 42));
+  border-bottom: solid 1px var(--terminal-border, rgba(255, 255, 255, .08));
+  color: var(--terminal-output, rgb(170, 170, 178));
+  min-height: 36px;
+}
+
+/* the title stays centered, clear of the copy button on the right */
+.bc-terminal .bc-terminal-title
+{
+  padding: 0 32px;
+}
+.bc-terminal .bc-terminal-copy
+{
+  background: transparent;
+  border: none;
+  color: var(--terminal-output, rgb(170, 170, 178));
+  font-size: 1.1em;
+  opacity: .6;
+  padding: 4px;
+  right: 8px;
+  top: 4px;
+  transition: opacity .2s;
+  z-index: 1;
+}
+.bc-terminal .bc-terminal-copy:hover,
+.bc-terminal .bc-terminal-copy:focus-visible,
+.bc-terminal .bc-terminal-copy-copied
+{
+  opacity: 1;
+}
+.bc-terminal .bc-terminal-copy-copied
+{
+  color: var(--terminal-success, rgb(74, 222, 128));
+}
+.bc-terminal .bc-terminal-screen
+{
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.bc-terminal .bc-terminal-screen code
+{
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+}
+.bc-terminal .bc-terminal-prompt
+{
+  color: var(--terminal-prompt, rgb(66, 211, 146));
+}
+.bc-terminal .bc-terminal-line-command
+{
+  color: var(--terminal-command, rgb(250, 250, 250));
+}
+.bc-terminal .bc-terminal-line-comment
+{
+  color: var(--terminal-comment, rgb(113, 113, 122));
+}
+.bc-terminal .bc-terminal-line-success
+{
+  color: var(--terminal-success, rgb(74, 222, 128));
+}
+.bc-terminal .bc-terminal-line-warning
+{
+  color: var(--terminal-warning, rgb(250, 204, 21));
+}
+.bc-terminal .bc-terminal-line-error
+{
+  color: var(--terminal-error, rgb(248, 113, 113));
+}
+.bc-terminal .bc-terminal-cursor
+{
+  animation: bc-terminal-blink 1s steps(1) infinite;
+  background: var(--terminal-command, rgb(250, 250, 250));
+  display: inline-block;
+  height: 1.1em;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+  width: .55em;
+}
+@keyframes bc-terminal-blink
+{
+50%
+  {
+    opacity: 0;
+}
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-terminal .bc-terminal-cursor
+  {
+    animation: none;
+}
 }
 
 .bc-text-field .bc-text-field-wrapper

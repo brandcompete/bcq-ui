@@ -178,6 +178,8 @@ const MEASURE = `(() => {
 
 async function capture (page, baseUrl, route) {
   await page.send('Emulation.setDeviceMetricsOverride', { width: VIEWPORT_WIDTH, height: VIEWPORT_HEIGHT, deviceScaleFactor: SCALE, mobile: false })
+  // reduced motion: animated demos (e.g. bc-terminal typing) show their final state in a still image
+  await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] })
   await page.send('Page.navigate', { url: `${baseUrl}${route.slice(1)}/` })
   await wait(500)
   // a route the docs site doesn't render (e.g. a component taken out for now) ends up on another page

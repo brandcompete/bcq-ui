@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.9.1",
+  "version": "3.10.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -6977,6 +6977,135 @@
               "description": "The default Vue slot"
             }
           ]
+        },
+        {
+          "name": "BcTerminal",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcTerminal"
+          },
+          "description": "The <code>terminal</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows shell commands and their output in a terminal window, for install instructions, tutorials and landing pages. Commands follow a <code>prompt</code> that can't be selected, and the copy button copies only the commands. Output, comments, successes, warnings and errors get their own colors. With <code>typing</code>, the lines play back once the terminal scrolls into view: commands are typed character by character, and nothing around the terminal moves while they appear. The terminal is dark in both themes; its colors are CSS variables.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/terminal/",
+          "props": [
+            {
+              "name": "copied-icon",
+              "type": "string",
+              "default": "'check'",
+              "description": "Copy button <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> for two seconds after copying"
+            },
+            {
+              "name": "copied-label",
+              "type": "string",
+              "default": "'Copied'",
+              "description": "Copy button <code>title</code> and <code>aria-label</code> after copying"
+            },
+            {
+              "name": "copy-icon",
+              "type": "string",
+              "default": "'content-copy'",
+              "description": "Copy button <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a>"
+            },
+            {
+              "name": "copy-label",
+              "type": "string",
+              "default": "'Copy commands'",
+              "description": "Copy button <code>title</code> and <code>aria-label</code>"
+            },
+            {
+              "name": "copyable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows a copy button in the top right corner, which copies the commands only, one per line, without prompts"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'md'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "description": "Screen <code>height</code>, e.g. <code>'200px'</code>; longer content scrolls, following the typed lines. Without it, the terminal is as tall as its lines"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Copy button <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>"
+            },
+            {
+              "name": "idle-prompt",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows an empty prompt with a blinking cursor after the lines (after the typing animation, with <code>typing</code>)"
+            },
+            {
+              "name": "line-delay",
+              "type": "number",
+              "default": "400",
+              "description": "Typing animation: pause before each line, in milliseconds"
+            },
+            {
+              "name": "lines",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The lines: a string is a command, an object <code>{ type, text, prompt }</code> sets the line type (<code>'command'</code>, <code>'output'</code>, the default for objects, <code>'comment'</code>, <code>'success'</code>, <code>'warning'</code> or <code>'error'</code>), its text (may contain line breaks) and a command's own prompt (check the code samples)"
+            },
+            {
+              "name": "prompt",
+              "type": "string",
+              "default": "'$'",
+              "description": "Prompt shown before commands, e.g. <code>'&gt;'</code>, <code>'PS C:\\app&gt;'</code> or <code>'user@host:~$'</code>. Prompts can't be selected, so selected text contains the commands only"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "description": "Text in the title bar, also the terminal's <code>aria-label</code>"
+            },
+            {
+              "name": "title-bar",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the title bar with the <code>title</code>"
+            },
+            {
+              "name": "typing",
+              "type": "boolean",
+              "default": "false",
+              "description": "Plays the lines once the terminal scrolls into view: commands are typed character by character, other lines appear after <code>line-delay</code>. The space of the lines is reserved, so nothing around it moves. Users who prefer reduced motion get all lines at once"
+            },
+            {
+              "name": "typing-speed",
+              "type": "number",
+              "default": "40",
+              "description": "Typing animation: milliseconds per typed character"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "copy",
+                "description": "Emitted after the copy button copied the commands, with the copied text"
+              },
+              {
+                "name": "typing-end",
+                "description": "Emitted when the typing animation has shown every line"
+              }
+            ]
+          }
         },
         {
           "name": "BcTextField",

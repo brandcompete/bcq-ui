@@ -111,6 +111,7 @@ const en = {
     'bcq-commands': 'Development commands',
     'component-tags': 'Vue component (all slots, events and props, including optional)',
     'runnable-example': 'Runnable example',
+    'terminal-lines': 'Lines and methods',
     'notification-configuration': 'Notification config',
     'notification-showing-a-message': 'Showing a notification',
     'snackbar-message-configuration': 'Snackbar message configuration',

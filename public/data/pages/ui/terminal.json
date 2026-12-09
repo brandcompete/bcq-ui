@@ -1,0 +1,121 @@
+{
+  "meta": {
+    "pageTitle": "Terminal for Vue3",
+    "keywords": [
+      "terminal",
+      "console",
+      "shell",
+      "command line",
+      "cli",
+      "typing animation"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/terminal.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/code/terminal-lines.md",
+      "title": "terminal-lines",
+      "language": "javascript",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/terminal.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "title": "my-app",
+    "size": [
+      "sm"
+    ],
+    "prompt": [
+      "$"
+    ],
+    "prompts": [
+      "$",
+      ">",
+      "%",
+      "~ $",
+      "user@host:~$"
+    ],
+    "typing": true,
+    "titleBar": true,
+    "copyable": true,
+    "idlePrompt": true,
+    "lines": [
+      { "type": "comment", "text": "# create a project with Becquerel UI" },
+      "npm create becquerel@latest my-app",
+      { "type": "success", "text": "✔ Project created in ./my-app" },
+      "cd my-app",
+      "npm install",
+      { "text": "added 42 packages in 4s" },
+      { "type": "warning", "text": "npm warn deprecated inflight@1.0.6: not supported" },
+      "npm run dev",
+      { "text": "  VITE v8.3.8  ready in 312 ms\n\n  ➜  Local:   http://localhost:5173/" }
+    ],
+    "windowsLines": [
+      "npm run build",
+      { "text": "vite v8.3.8 building for production..." },
+      { "type": "error", "text": "✘ [ERROR] Could not resolve \"./pages/settings.vue\"" },
+      { "type": "comment", "text": "# fix the import and try again" },
+      "npm run build",
+      { "type": "success", "text": "✓ built in 1.42s" }
+    ],
+    "logLines": [
+      { "type": "comment", "text": "[09:41:02] deploy started" },
+      { "text": "[09:41:03] pulling image app:3.9.1" },
+      { "text": "[09:41:07] starting 3 containers" },
+      { "type": "warning", "text": "[09:41:09] health check slow on web-2" },
+      { "type": "success", "text": "[09:41:12] web-1 healthy" },
+      { "type": "success", "text": "[09:41:12] web-2 healthy" },
+      { "type": "success", "text": "[09:41:13] web-3 healthy" },
+      { "type": "success", "text": "[09:41:13] deploy finished" }
+    ]
+  },
+  "documentation": {
+    "bc-terminal": {
+      "props": {
+        "copied-icon": ["String", false, "'check'", "Copy button <a href='/ui/icon' v-link>icon</a> for two seconds after copying"],
+        "copied-label": ["String", false, "'Copied'", "Copy button <code>title</code> and <code>aria-label</code> after copying"],
+        "copy-icon": ["String", false, "'content-copy'", "Copy button <a href='/ui/icon' v-link>icon</a>"],
+        "copy-label": ["String", false, "'Copy commands'", "Copy button <code>title</code> and <code>aria-label</code>"],
+        "copyable": ["Boolean", false, true, "Shows a copy button in the top right corner, which copies the commands only, one per line, without prompts"],
+        "elevation": ["String", false, "'md'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "height": ["String", false, "undefined", "Screen <code>height</code>, e.g. <code>'200px'</code>; longer content scrolls, following the typed lines. Without it, the terminal is as tall as its lines"],
+        "icon-provider": ["String", false, "'mdi'", "Copy button <a href='/ui/icon' v-link>icon</a> <code>provider</code>"],
+        "idle-prompt": ["Boolean", false, false, "Shows an empty prompt with a blinking cursor after the lines (after the typing animation, with <code>typing</code>)"],
+        "line-delay": ["Number", false, 400, "Typing animation: pause before each line, in milliseconds"],
+        "lines": ["Array", false, "[]", "The lines: a string is a command, an object <code>{ type, text, prompt }</code> sets the line type (<code>'command'</code>, <code>'output'</code>, the default for objects, <code>'comment'</code>, <code>'success'</code>, <code>'warning'</code> or <code>'error'</code>), its text (may contain line breaks) and a command's own prompt (check the code samples)"],
+        "prompt": ["String", false, "'$'", "Prompt shown before commands, e.g. <code>'&gt;'</code>, <code>'PS C:\\app&gt;'</code> or <code>'user@host:~$'</code>. Prompts can't be selected, so selected text contains the commands only"],
+        "roundness": ["String", false, "'md'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "size": ["String", false, "'sm'", "Font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "title": ["String", false, "undefined", "Text in the title bar, also the terminal's <code>aria-label</code>"],
+        "title-bar": ["Boolean", false, true, "Shows the title bar with the <code>title</code>"],
+        "typing": ["Boolean", false, false, "Plays the lines once the terminal scrolls into view: commands are typed character by character, other lines appear after <code>line-delay</code>. The space of the lines is reserved, so nothing around it moves. Users who prefer reduced motion get all lines at once"],
+        "typing-speed": ["Number", false, 40, "Typing animation: milliseconds per typed character"]
+      },
+      "slots": {},
+      "events": {
+        "copy": ["String", "Emitted after the copy button copied the commands, with the copied text"],
+        "typing-end": ["null", "Emitted when the typing animation has shown every line"],
+        "default": ["Default" ,"Default JavaScript events"]
+      },
+      "methods": {
+        "restart()": ["-", "Plays the typing animation again from the first line (only with <code>typing</code>). Call the methods through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank' rel='noopener'>template ref</a>, e.g. <code>this.$refs.terminal.restart()</code>"],
+        "copy()": ["Promise", "Copies the commands to the clipboard, like the copy button; resolves to <code>true</code>, or <code>false</code> when the browser refuses (e.g. no clipboard access outside https)"]
+      }
+    }
+  }
+}

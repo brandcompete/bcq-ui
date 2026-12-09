@@ -80,6 +80,7 @@ const PageBcSplitBtn = () => import('../pages/ui/split-btn.vue')
 const PageBcStepper = () => import('../pages/ui/stepper.vue')
 const PageBcSvgIcon = () => import('../pages/ui/svg-icon.vue')
 const PageBcTabs = () => import('../pages/ui/tabs.vue')
+const PageBcTerminal = () => import('../pages/ui/terminal.vue')
 const PageBcTimeline = () => import('../pages/ui/timeline.vue')
 const PageBcToolbar = () => import('../pages/ui/toolbar.vue')
 const PageBcTooltip = () => import('../pages/ui/tooltip.vue')
@@ -756,6 +757,14 @@ const routes = [{
   icon: 'tab',
   name: 'PageBcTabs',
   meta: meta.tabs
+}, {
+  path: '/ui/terminal',
+  component: PageBcTerminal,
+  render: true,
+  category: 'ui',
+  icon: 'console',
+  name: 'PageBcTerminal',
+  meta: meta.terminal
 }, {
   path: '/ui/timeline',
   component: PageBcTimeline,

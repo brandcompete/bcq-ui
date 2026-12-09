@@ -17,6 +17,13 @@ the common props (`color: 'primary'`, `variant`, `size`, `roundness`, `elevation
 - **`<bc-copy-btn>`**: a `bc-btn` that copies its `text` prop and briefly shows a check icon
   (`copied-icon`, `copied-duration`), emitting `copy`. The docs site already has the clipboard logic
   (`copyToClipboard` in `src/mixins/methods.js`) to move into the library.
+- **`<bc-terminal>`**: the display mode is done (3.10.0): `lines` (strings are commands, objects set the type),
+  prompt, title bar, copy button for the commands only, typing animation. Not an emulator: real terminals (ANSI codes,
+  cursor control, process output) are xterm.js's job. Planned next, an interactive mode on top of the same API: an
+  `interactive` prop adding an input line after the lines (focus on click, ↑/↓ history), a `commands` object of
+  name → handler (returning text, line objects or a Promise; unknown names print "command not found"), a `command`
+  event for handling input in the app, built-ins `clear` and `help`, the output area as `role="log"`. The docs
+  site's install commands (`install-bcq`) use the display mode; the development command list could too.
 
 ## 2. Form components
 

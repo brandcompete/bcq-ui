@@ -49,6 +49,7 @@ const icons = {
   components: 'application-brackets',
   cancel: 'cancel',
   console: 'console',
+  replay: 'replay',
   clear: 'close',
   wrap: 'wrap',
   wrapDisabled: 'wrap-disabled',

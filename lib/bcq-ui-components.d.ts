@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.9.1
+ * Becquerel UI for Vue3 v3.10.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -1791,6 +1791,43 @@ declare module 'vue' {
       disabled?: boolean
       icon?: string
       label?: string
+    }>
+    BcTerminal: DefineComponent<{
+      /** @default 'check' */
+      copiedIcon?: string
+      /** @default 'Copied' */
+      copiedLabel?: string
+      /** @default true */
+      copyable?: boolean
+      /** @default 'content-copy' */
+      copyIcon?: string
+      /** @default 'Copy commands' */
+      copyLabel?: string
+      /** @default 'md' */
+      elevation?: string
+      height?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      idlePrompt?: boolean
+      /** @default 400 */
+      lineDelay?: number
+      lines?: any[]
+      /** @default '$' */
+      prompt?: string
+      /** @default 'md' */
+      roundness?: string
+      /** @default 'sm' */
+      size?: string
+      title?: string
+      /** @default true */
+      titleBar?: boolean
+      /** @default false */
+      typing?: boolean
+      /** @default 40 */
+      typingSpeed?: number
+      onCopy?: (...args: any[]) => any
+      onTypingEnd?: (...args: any[]) => any
     }>
     BcTextField: DefineComponent<{
       /** @default 'on' */

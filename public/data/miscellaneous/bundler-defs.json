@@ -837,6 +837,16 @@
       }
     },
     {
+      "name": "Terminal",
+      "dependencies": {
+        "components": [
+          "Container",
+          "Icon"
+        ],
+        "directives": []
+      }
+    },
+    {
       "name": "TextField",
       "dependencies": {
         "components": [

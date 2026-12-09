@@ -5,10 +5,11 @@
       <a :class="['underline']" href="https://www.npmjs.com/package/create-becquerel" target="_blank">interactive cli</a>,
       which scaffolds a Vue 3 + Vite project with Becquerel UI already installed and configured. It asks for the project name, theme (dark/light),
       language (js/ts), and whether to add <code>vue-router</code>, <code>axios</code> + <code>vue-axios</code> and <code>pinia</code>.</p>
-    <syntax-highlight title="CLI" url="/code/install-bcq-ui-cli.md" language="bash" />
+    <bc-terminal title="Create a project" :lines="terminals.cli" typing :class="['mb-4']" />
+    <bc-terminal title="Options" :lines="terminals.cliOptions" :class="['mb-4']" />
     <bc-heading font-size="xl" font-weight="normal" :margin="['mb-4']">Manual Installation</bc-heading>
     <p :class="['mb-4', 'text-sm']">You can also install Becquerel UI and its dependencies manually.</p>
-    <syntax-highlight title="Install BCQ, VirtualScroller, Mitt and the MDI Icon Font" url="/code/install-bcq-ui.md" language="bash" />
+    <bc-terminal title="Install BCQ, VirtualScroller, Mitt and the MDI Icon Font" :lines="terminals.manual" :class="['mb-4']" />
     <syntax-highlight title="ES6: Add to your main.js" url="/code/bcq-ui-main-js.md" language="javascript" />
     <syntax-highlight title="TypeScript: add to your main.ts instead of main.js" url="/code/bcq-ui-main-ts.md" language="typescript" />
     <syntax-highlight title="TypeScript: create src/bcq-ui-env.d.ts (types this.$emitter)" url="/code/bcq-ui-env-d-ts.md" language="typescript" />
@@ -31,6 +32,35 @@ export default {
   data () {
     return {
       baseCss: 'install-bcq',
+      terminals: {
+        cli: [],
+        cliOptions: [],
+        manual: []
+      }
+    }
+  },
+  mounted () {
+    this.loadTerminal('cli', '/code/install-bcq-ui-cli.md')
+    this.loadTerminal('cliOptions', '/code/install-bcq-ui-cli-options.md')
+    this.loadTerminal('manual', '/code/install-bcq-ui.md')
+  },
+  methods: {
+    // the shell sessions are kept as text: "$ " starts a command, "# " a comment, anything else is output
+    loadTerminal (name, url) {
+      this.$http(`${url}?${this.rnd()}`).then(response => {
+        this.terminals[name] = response.data.split('\n').filter(line => line.trim()).map(line => {
+          if (line.startsWith('$ ')) {
+            return line.slice(2)
+          }
+          if (line.startsWith('# ')) {
+            return { type: 'comment', text: line }
+          }
+          if (line.startsWith('✔')) {
+            return { type: 'success', text: line }
+          }
+          return { text: line }
+        })
+      })
     }
   }
 }
