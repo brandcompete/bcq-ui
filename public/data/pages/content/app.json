@@ -17,7 +17,13 @@
       "uri": "/code/app.md",
       "title": "component-tags",
       "language": "xml",
-      "margin": ["mb-0"]
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/content/app.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }]
   },
   "documentation": {

@@ -1,6 +1,6 @@
 <template>
   <bc-container :class="componentCssClasses" :data-avatar-group-id="id">
-    <slot /><bc-avatar :tile="limitTile" :size="limitSize" :elevation="limitElevation" :color="limitColor" :variant="limitVariant" :font-size="limitFontSize" :font-weight="limitFontWeight" :class="[`${baseCss}-limit`, limit > 0 ? null : 'hidden']">{{ limitLabel(hiddenAvatars) }}</bc-avatar>
+    <slot /><bc-avatar :tile="limitTile" :size="limitSize" :elevation="limitElevation" :color="limitColor" :variant="limitVariant" :font-size="limitFontSize" :font-weight="limitFontWeight" :class="[`${baseCss}-limit`, hiddenAvatars > 0 ? null : 'hidden']">{{ limitLabel(hiddenAvatars) }}</bc-avatar>
     <bc-reactive-style>
     .{{ baseCss }}[data-avatar-group-id="{{ id }}"] .bc-avatar
     {
@@ -97,35 +97,17 @@ export default {
     getLimitAvatar () {
       return this.$el.querySelector('.bc-avatar-group-limit')
     },
+    // limit 0: every avatar, no "+" avatar; otherwise the first limit avatars, plus the "+" avatar for the rest
     setLimit () {
       const avatars = this.getAvatars()
       const limitAvatar = this.getLimitAvatar()
-      const limit = this.limit
+      const limit = this.limit > 0 ? this.limit : avatars.length
       const hidden = 'hidden'
-      this.hiddenAvatars = limit === 1 ? avatars.length : avatars.length - limit
-      avatars.forEach(avatar => {
-        avatar.classList.add(hidden)
+      this.hiddenAvatars = Math.max(avatars.length - limit, 0)
+      avatars.forEach((avatar, index) => {
+        avatar.classList[index < limit ? 'remove' : 'add'](hidden)
       })
-      switch (limit) {
-        case 1:
-          avatars.forEach(avatar => {
-            avatar.classList.add(hidden)
-          })
-          break
-        case 0:
-          avatars.forEach(avatar => {
-            avatar.classList.remove(hidden)
-          })
-          break
-        default:
-          for (let step = 0; step < limit; step ++) {
-            const avatar = avatars[step]
-            if (avatar) {
-              avatars[step].classList.remove(hidden)
-            }
-          }
-      }
-      limitAvatar.classList[limit === avatars.length ? 'add' : 'remove'](hidden)
+      limitAvatar.classList[this.hiddenAvatars > 0 ? 'remove' : 'add'](hidden)
     }
   }
 }

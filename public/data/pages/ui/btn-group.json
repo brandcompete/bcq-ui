@@ -118,7 +118,13 @@
       "uri": "/code/btn-group-buttons.md",
       "title": "btn-group-buttons",
       "language": "javascript",
-      "margin": ["mb-0"]
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/btn-group.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }]
   },
   "documentation": {

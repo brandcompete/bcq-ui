@@ -16,7 +16,13 @@
       "uri": "/code/radio-group.md",
       "title": "component-tags",
       "language": "xml",
-      "margin": ["mb-0"]
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/forms/radio-group.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }],
     "model:value": "strandberg",
     "vertical": true,

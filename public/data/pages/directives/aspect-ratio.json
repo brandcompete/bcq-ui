@@ -13,7 +13,14 @@
     "codeFiles": [{
       "uri": "/code/aspect-ratio.md",
       "title": "directive",
-      "language": "xml"
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/directives/aspect-ratio.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
     }],
     "ratios": [{
       "ratio": "16/9",

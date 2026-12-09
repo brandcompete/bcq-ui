@@ -17,6 +17,12 @@
       "title": "component-tags",
       "language": "xml",
       "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/content/brand-color.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
     }],
     "colors": {
       "brandcompete": "#a81214",
@@ -33,9 +39,7 @@
         "name": ["String", true, "undefined", "The CSS class name that will be used for the generated class selectors"],
         "swatches": ["Object", false, "{ 50: 95, 100: 90, 200: 80, 300: 70, 400: 65, 600: 40, 700: 30, 800: 20, 900: 10, 950: 7.5, 1000: 5 }", "Lightness presets. Check the <a href='/content/colors' v-link>colors</a> page for more info and insight"]
       },
-      "slots": {
-        "default": ["The default Vue slot"]
-      },
+      "slots": {},
       "events": {},
       "methods": {}
     }

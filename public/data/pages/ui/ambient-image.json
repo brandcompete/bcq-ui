@@ -19,10 +19,16 @@
       "uri": "/code/ambient-image.md",
       "title": "component-tags",
       "language": "xml",
-      "margin": ["mb-0"],
+      "margin": ["mb-4"],
       "step": "0.1",
       "min": "0",
       "max": "1"
+    }, {
+      "uri": "/examples/ui/ambient-image.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }],
     "sliders": [{
       "name": "opacity",

@@ -31,8 +31,15 @@
       "language": "xml",
       "margin": [
         "mt-4",
-        "mb-0"
+        "mb-4"
       ]
+    }, {
+      "uri": "/examples/content/layout.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "stackblitzLayout": true,
+      "margin": []
     }]
   },
   "documentation": {
@@ -62,7 +69,9 @@
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
       },
-      "methods": {}
+      "methods": {
+        "toggleSidebar(sidebar)": ["-", "Expands or collapses a sidebar: <code>'sidebarLeft'</code> or <code>'sidebarRight'</code>. Call it through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank' rel='noopener'>template ref</a>, e.g. <code>this.$refs.layout.toggleSidebar('sidebarLeft')</code>"]
+      }
     }
   }
 }

@@ -18,6 +18,12 @@
       "uri": "/code/date-picker.md",
       "title": "component-tags",
       "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/forms/date-picker.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
       "margin": []
     }],
     "labels": {

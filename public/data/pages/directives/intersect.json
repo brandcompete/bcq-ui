@@ -28,6 +28,12 @@
       "title": "intersect-callback",
       "language": "javascript",
       "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/directives/intersect.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
     }]
   },
   "documentation": null

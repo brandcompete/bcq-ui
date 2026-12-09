@@ -46,8 +46,14 @@
       "title": "component-tags",
       "language": "xml",
       "margin": [
-        "mb-0"
+        "mb-4"
       ]
+    }, {
+      "uri": "/examples/ui/toolbar.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }]
   },
   "documentation": {

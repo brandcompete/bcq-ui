@@ -63,6 +63,8 @@ const en = {
   age: 'Age',
   paragraphs: 'Paragraphs',
   copy: 'Copy',
+  openInStackBlitz: 'Open in StackBlitz',
+  stackBlitzDescription: title => `A runnable Becquerel UI example: ${title}`,
   animation: 'Animation',
   copiedToClipboard: 'Copied to clipboard',
   twelveColumnGrid: '12 Column Grid',
@@ -108,6 +110,7 @@ const en = {
   codeFiles: {
     'bcq-commands': 'Development commands',
     'component-tags': 'Vue component (all slots, events and props, including optional)',
+    'runnable-example': 'Runnable example',
     'notification-configuration': 'Notification config',
     'notification-showing-a-message': 'Showing a notification',
     'snackbar-message-configuration': 'Snackbar message configuration',

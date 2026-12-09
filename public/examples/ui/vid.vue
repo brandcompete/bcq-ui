@@ -1,0 +1,26 @@
+<template>
+  <bc-container :class="['p-4']">
+    <bc-container :class="['flex', 'flex-wrap', 'gap-2', 'mb-4']">
+      <bc-btn v-for="(video, index) in videos" :key="video" size="xs" :variant="index === current ? 'solid' : 'outline'" @click="current = index">Video {{ index + 1 }}</bc-btn>
+    </bc-container>
+    <!-- width and height only set the aspect ratio: the video fills its container -->
+    <bc-vid :src="videos[current]" :width="16" :height="9" @load="loaded++" />
+    <p :class="['mt-2', 'opacity-70']">Iframe loads: {{ loaded }}</p>
+  </bc-container>
+</template>
+<script>
+export default {
+  name: 'PageExample',
+  data () {
+    return {
+      current: 0,
+      loaded: 0,
+      videos: [
+        'https://www.youtube.com/embed/1Gi5KtoWY8U',
+        'https://www.youtube.com/embed/46qjDJ0lLdE',
+        'https://www.youtube.com/embed/xSayYNy28TA'
+      ]
+    }
+  }
+}
+</script>

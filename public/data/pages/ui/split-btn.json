@@ -84,7 +84,13 @@
       "uri": "/code/split-btn-items.md",
       "title": "split-btn-items",
       "language": "javascript",
-      "margin": ["mb-0"]
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/split-btn.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }]
   },
   "documentation": {

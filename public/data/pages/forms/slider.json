@@ -22,7 +22,13 @@
       "uri": "/code/slider.md",
       "title": "component-tags",
       "language": "xml",
-      "margin": ["mb-0"]
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/forms/slider.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }],
     "color": [
       "primary"

@@ -23,7 +23,14 @@
     "codeFiles": [{
       "uri": "/code/liquid-glass.md",
       "title": "directive",
-      "language": "xml"
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/directives/liquid-glass.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }],
     "selectedBackground": [
       "/images/misc/stormy-weather-at-freshwater-bay.jpg"

@@ -38,6 +38,12 @@
       "uri": "/code/dialog-box.md",
       "title": "component-tags",
       "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/dialog-box.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
       "margin": []
     }],
     "propControls": {

@@ -31,6 +31,7 @@
   </bc-container>
 </template>
 <script>
+import { Fragment } from 'vue'
 import methods from '../../mixins/methods'
 
 export default {
@@ -156,16 +157,15 @@ export default {
   },
   methods: {
     init () {
-      const tabsPanelsChildren = this.$slots.default()[0].children.filter(tabsPanel => tabsPanel.type.name === 'BcTabsPanel')
-      const tabsPanels = []
-      tabsPanelsChildren.forEach((tabsPanel, index) => {
-        tabsPanels.push({
-          label: tabsPanel.props.label,
-          icon: tabsPanel.props.icon || null,
-          disabled: tabsPanel.props.disabled || null
-        })
+      this.tabsPanels = this.getTabsPanelVNodes().map(tabsPanel => {
+        const props = tabsPanel.props || {}
+        return {
+          label: props.label,
+          icon: props.icon || null,
+          // a valueless attribute (<bc-tabs-panel disabled>) arrives as ''
+          disabled: props.disabled === '' || !!props.disabled || null
+        }
       })
-      this.tabsPanels = tabsPanels
       this.getTabsPanels().forEach((panel, index) => {
         panel.setAttribute('data-tabs-panel', index.toString())
         if (index === this.defaultTab) {
@@ -173,6 +173,16 @@ export default {
         }
         panel.style.height = this.tabPanelHeight
       })
+    },
+    // the <bc-tabs-panel> vnodes of the default slot, written out or from v-for/<template> (fragments)
+    getTabsPanelVNodes () {
+      const collect = vnodes => vnodes.reduce((panels, vnode) => {
+        if (vnode.type === Fragment && Array.isArray(vnode.children)) {
+          return panels.concat(collect(vnode.children))
+        }
+        return vnode.type && vnode.type.name === 'BcTabsPanel' ? panels.concat(vnode) : panels
+      }, [])
+      return this.$slots.default ? collect(this.$slots.default()) : []
     },
     getTabsPanels () {
       return this.$el.querySelectorAll('.bc-tabs-panel')

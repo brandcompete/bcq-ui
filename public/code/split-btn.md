@@ -4,7 +4,6 @@
   :block="Boolean"
   :color="String"
   :disabled="Boolean"
-  :dropdown-z-index="Number"
   :elevation="String"
   :font-weight="String"
   :icon-collapse="String"

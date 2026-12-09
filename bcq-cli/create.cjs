@@ -25,6 +25,7 @@ async function steps() {
     let componentNameVueFileContent
     let manualTasksFileContent
     let pageVueFileContent
+    let exampleFileContent
 
     console.log(mainColor(`\n*** Welcome to ${title}! ***`))
     console.log(accentColor('This will create a boilerplate for your new component, add necessary files, initial meta data and create a demo page'))
@@ -57,7 +58,8 @@ async function steps() {
           `src/pages/${category}/${kebab}.vue`,
           `public/data/pages-md/${category}/${kebab}.md`,
           `public/data/pages/${category}/${kebab}.json`,
-          `public/code/${kebab}.md`
+          `public/code/${kebab}.md`,
+          `public/examples/${category}/${kebab}.vue`
         ].find(file => existsSync(`./${file}`))
         if (existing) {
           return `"${value}" would overwrite the existing ${existing}`
@@ -126,6 +128,7 @@ async function steps() {
       .replace(/componentName/g, componentName)
       .replace(/tagName/g, tagName)
       .replace(/kebabCaseName/g, kebabCaseName)
+      .replace(/"\/examples\/category\//, `"/examples/${category}/`)
     const pageJsonFileName = `./public/data/pages/${category}/${kebabCaseName}.json`
     if (!dryRun) {
       await fs.writeFile(pageJsonFileName, pageJsonFileContent)
@@ -140,6 +143,17 @@ async function steps() {
       await fs.writeFile(codeMdFileName, codeMdFileContent)
     }
     console.log(chalk.dim('[created file]:     '), accentColor(codeMdFileName))
+
+    // create /public/examples/CATEGORY/COMPONENT-NAME.vue: a minimal runnable example (opened in StackBlitz from the
+    // sidebar), registered in the page json's codeFiles by the page.json.md template
+    exampleFileContent = await fs.readFile('./bcq-cli/templates/example.vue.md', { encoding: 'utf8' })
+    exampleFileContent = exampleFileContent.replace(/tagName/g, tagName)
+    const exampleFileName = `./public/examples/${category}/${kebabCaseName}.vue`
+    if (!dryRun) {
+      await fs.mkdir(`./public/examples/${category}`, { recursive: true })
+      await fs.writeFile(exampleFileName, exampleFileContent)
+    }
+    console.log(chalk.dim('[created file]:     '), accentColor(exampleFileName))
 
     // create /public/images/thumbnails/COMPONENT-NAME.png (random social-sharing image, see bcq-cli/thumbnail.cjs)
     const thumbnailFileName = `./public/images/thumbnails/${kebabCaseName}.png`

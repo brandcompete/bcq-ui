@@ -1,6 +1,6 @@
 <template>
   <li :class="componentCssClasses">
-    <component :is="parent.useRouter ? 'router-link' : 'a'" :to="to" :href="to" :target="parent.target" :class="['inline-block']">
+    <component :is="usesRouter ? 'router-link' : 'a'" :to="to" :href="to" :target="parent.target" :class="['inline-block']">
       <slot />
     </component>
     <span v-if="parent.divider" v-html="parent.divider" :class="dividerCssClasses" />
@@ -22,6 +22,11 @@ export default {
   computed: {
     parent () {
       return this.$parent.$props
+    },
+    // use-router defaults to true; without vue-router installed the items are plain links
+    usesRouter () {
+      // read from the app config: this.$router itself warns when it isn't installed
+      return this.parent.useRouter && !!this.$.appContext.config.globalProperties.$router
     },
     dividerCssClasses () {
       return [

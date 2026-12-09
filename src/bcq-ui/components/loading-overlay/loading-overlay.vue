@@ -46,9 +46,6 @@ export default {
       ]
     }
   },
-  emits: [
-    'update:visible'
-  ],
   props: {
     icon: {
       type: String,

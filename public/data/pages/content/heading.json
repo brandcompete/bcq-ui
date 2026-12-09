@@ -23,7 +23,13 @@
       "uri": "/code/heading.md",
       "title": "component-tags",
       "language": "xml",
-      "margin": ["mb-0"]
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/content/heading.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }]
   },
   "documentation": {
@@ -34,7 +40,7 @@
         "font-size": ["String", false, "'sm'", "One of the text size <a href='/content/typography' v-link>typography</a> CSS classes"],
         "font-weight": ["String", false, "'semibold'", "One of the font weight <a href='/content/typography' v-link>typography</a> CSS classes"],
         "divider": ["Boolean", false, true, "Render a divider below the text"],
-        "divider-margin": ["Boolean", false, "[]", "Array of <a href='/content/utility-css-classes' v-link>utility</a> CSS margin classes"],
+        "divider-margin": ["Array", false, "[]", "Array of <a href='/content/utility-css-classes' v-link>utility</a> CSS margin classes"],
         "padding": ["Array", false, "[]", "Array of <a href='/content/utility-css-classes' v-link>utility</a> CSS padding classes"],
         "margin": ["Array", false, "[]", "Array of <a href='/content/utility-css-classes' v-link>utility</a> CSS margin classes"],
         "to": ["String", false, "undefined", ""],

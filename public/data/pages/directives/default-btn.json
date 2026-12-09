@@ -14,7 +14,14 @@
     "codeFiles": [{
       "uri": "/code/default-btn.md",
       "title": "directive",
-      "language": "xml"
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/directives/default-btn.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }],
     "btnLabel": "Hit \"Enter\" or \"Space\" "
   },

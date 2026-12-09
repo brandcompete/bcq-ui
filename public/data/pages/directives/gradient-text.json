@@ -16,7 +16,14 @@
     "codeFiles": [{
       "uri": "/code/gradient-text.md",
       "title": "directive",
-      "language": "xml"
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/directives/gradient-text.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
     }],
     "items": {
       "Vue: The Progressive JavaScript Framework": {

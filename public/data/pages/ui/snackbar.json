@@ -39,7 +39,13 @@
       "uri": "/code/snackbar-send-message.md",
       "title": "sending-a-message-to-snackbar",
       "language": "javascript",
-      "margin": ["mb-0"]
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/snackbar.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }]
   },
   "documentation": {

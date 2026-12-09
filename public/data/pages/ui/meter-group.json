@@ -17,7 +17,13 @@
       "uri": "/code/meter-group.md",
       "title": "component-tags",
       "language": "xml",
-      "margin": ["mb-0"]
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/meter-group.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }],
     "meterLabelSize": ["sm"],
     "labelsUppercase": false,
@@ -131,15 +137,14 @@
     },
     "bc-meter-group-item": {
       "props": {
-        "<code>v-model:</code>value": ["String", true, "undefined", "Item value in percentage, e.g: <code>'50%'</code>"],
         "color": ["Array", false, "[ '#ababab' ]", "Any supported CSS <code>color</code> value (hex, named, hsl(a), rgb(a), etc.)"],
         "icon": ["String", false, "undefined", "Optional component <a href='/ui/icon' v-link>icon</a>"],
-        "label": ["String", false, "undefined", "Optional component label"]
+        "label": ["String", false, "undefined", "Optional component label"],
+        "value": ["String", true, "undefined", "Item value in percentage, e.g: <code>'50%'</code>"]
       },
       "slots": {},
       "events": {
         "item-click": ["Object", "Emitted on item click"],
-        "update:value": ["String", "Emitted on <code>v-model:value</code> update"],
         "default": ["Default" ,"Default JavaScript events"]
       },
       "methods": {}

@@ -33,6 +33,7 @@ const icons = {
   variant: 'invert-colors',
   paragraph: 'format-paragraph',
   copy: 'content-copy',
+  stackblitz: 'lightning-bolt',
   grid: 'grid',
   animation: 'animation',
   reload: 'reload',

@@ -6,7 +6,7 @@
   :icon="String"
   :icon-no-rating="String"
   :icons-provider="String"
-  :icons-size="String"
+  :icons-size="Number"
   :inert="Boolean"
   :items="Number"
   :label="String"

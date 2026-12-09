@@ -15,8 +15,11 @@
               <bc-list-item-content>
                 <bc-list-item-content-title font-weight="normal" v-text="removeForVue(route.meta.pageTitle)" />
               </bc-list-item-content>
+              <bc-list-item-icon v-if="isCurrentRoute(route) && exampleCode">
+                <bc-icon :name="$icons.stackblitz" :class="['opacity-50', 'hover:opacity-100', 'transition-opacity', 'transition-duration-300']" :title="getLang.openInStackBlitz" @click.stop.prevent="openExample" />
+              </bc-list-item-icon>
               <bc-list-item-icon>
-                <bc-icon :name="$icons.github" :class="[[route.path, route.path + '/'].includes($route.path) ? ['opacity-50', 'hover:opacity-100'] : ['opacity-0', 'pointer-events-none'], 'transition-opacity', 'transition-duration-300']" :title="getLang.viewPageOnGitHub" @click.stop.prevent="toGitHubPage($route.path)" />
+                <bc-icon :name="$icons.github" :class="[isCurrentRoute(route) ? ['opacity-50', 'hover:opacity-100'] : ['opacity-0', 'pointer-events-none'], 'transition-opacity', 'transition-duration-300']" :title="getLang.viewPageOnGitHub" @click.stop.prevent="toGitHubPage($route.path)" />
               </bc-list-item-icon>
             </bc-list-item>
           </bc-list>
@@ -49,6 +52,8 @@
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 import CopyrightNotice from '@/components/copyright-notice/index.vue'
+import { PageStore } from '../../stores/page.js'
+import stackBlitz from '../../helpers/stackblitz.js'
 
 export default {
   name: 'SiteNavigation',
@@ -64,7 +69,25 @@ export default {
       baseCss: 'site-navigation',
       categories: null,
       search: '',
-      searchFocused: false
+      searchFocused: false,
+      // the current page's runnable example (public/examples), loaded ahead so the click opens StackBlitz at once
+      exampleCode: null
+    }
+  },
+  watch: {
+    exampleUri: {
+      immediate: true,
+      handler (uri) {
+        this.exampleCode = null
+        if (uri) {
+          stackBlitz.preload()
+          this.$http(uri).then(response => {
+            if (this.exampleUri === uri) {
+              this.exampleCode = response.data
+            }
+          })
+        }
+      }
     }
   },
   mounted () {
@@ -76,6 +99,19 @@ export default {
     this.$emitter.off('site-navigation:show-route', this.scrollToRoute)
   },
   computed: {
+    // the codeFiles entry with "stackblitz": true of the current page; the store still holds the previous page's
+    // data while the next one loads, hence the title check
+    exampleFile () {
+      const page = PageStore().page
+      const meta = this.$route.meta
+      if (!page || !page.meta || !meta || page.meta.pageTitle !== meta.pageTitle) {
+        return null
+      }
+      return ((page.config && page.config.codeFiles) || []).find(item => item.stackblitz) || null
+    },
+    exampleUri () {
+      return this.exampleFile ? this.exampleFile.uri : null
+    },
     searchRoutes () {
       // const routes = this.arrayUniqueBy(this.getRoutes, 'path')
       return this.arrayUniqueBy(this.getRoutes, 'path')
@@ -116,6 +152,19 @@ export default {
       this.scrollToElement(this.getRouterLinkNode(path), {block: 'center', container: 'all', inline: 'nearest', behavior: 'smooth'})
     },
     // the items' attribute has the trailing slash, a pushed route's path doesn't
+    isCurrentRoute (route) {
+      return [route.path, route.path + '/'].includes(this.$route.path)
+    },
+    openExample () {
+      const title = this.removeForVue(this.$route.meta.pageTitle)
+      stackBlitz.open({
+        title: `${title} - ${this.getConfig.appName}`,
+        description: this.getLang.stackBlitzDescription(title),
+        code: this.exampleCode,
+        dark: !!document.querySelector('.bc-app-theme-dark'),
+        layout: !!this.exampleFile.stackblitzLayout
+      })
+    },
     getRouterLinkNode (path = this.$route.path) {
       return `[data-route-path="${this.makeDataRoutePathAttribute({path: path.replace(/\/$/, '')})}"]`
     },

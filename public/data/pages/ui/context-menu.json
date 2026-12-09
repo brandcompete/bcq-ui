@@ -29,6 +29,12 @@
       "uri": "/code/context-menu-subscribe.md",
       "title": "context-menu-subscribe",
       "language": "javascript",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/context-menu.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
       "margin": []
     }],
     "cols": 4,

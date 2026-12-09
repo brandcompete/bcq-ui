@@ -971,7 +971,7 @@ declare module 'vue' {
       xl?: number
     }>
     BcHeading: DefineComponent<{
-      dividerMargin?: any
+      dividerMargin?: any[]
       /** @default 'div' */
       tag?: string
       /** @default 'sm' */
@@ -1170,7 +1170,6 @@ declare module 'vue' {
       visible?: boolean
       /** @default 1100 */
       zIndex?: number
-      'onUpdate:visible'?: (...args: any[]) => any
     }>
     BcLoremIpsum: DefineComponent<{
       /** @default 1 */
@@ -1201,7 +1200,6 @@ declare module 'vue' {
       icon?: string
       label?: string
       value: string
-      'onUpdate:value'?: (...args: any[]) => any
       onItemClick?: (...args: any[]) => any
     }>
     BcMultilineEllipsis: DefineComponent<{
@@ -1209,7 +1207,9 @@ declare module 'vue' {
       /** @default 'p' */
       tag?: string
     }>
-    BcNavigatorOnline: DefineComponent<{}>
+    BcNavigatorOnline: DefineComponent<{
+      onChange?: (...args: any[]) => any
+    }>
     BcNotification: DefineComponent<{
       /** @default true */
       bottom?: boolean

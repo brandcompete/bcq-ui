@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.9.1] - 2026-12-09
+
+* bc-tabs: panels written out one by one work (they crashed unless they came from a v-for), and a valueless disabled attribute disables a tab
+* bc-avatar-group: the default limit 0 shows every avatar without the "+" avatar, and limit 1 shows one avatar plus "+N" (it hid them all)
+* bc-breadcrumbs: without vue-router the items are plain links, even with use-router left at its default
+* bc-collapsible: in single mode, opening an item only closes the items of the same collapsible; the items remove their event listeners when they unmount
+* bc-navigator-online: removes its online/offline listeners when it unmounts
+* bc-meter-group: items written out one by one (not from a v-for) no longer crash it
+* bc-loading-overlay, bc-meter-group-item: visible and value are plain props; their never-emitted update:visible and update:value events are gone (an existing v-model still works)
+* bc-heading: divider-margin is typed as an Array
+* v-intersect: the root, rootMargin, scrollMargin and threshold options are read from the directive value (they were ignored), and the observer disconnects when the element unmounts
+* v-resize: the window listener is removed when the element unmounts (it used a Vue 2 hook), and a new callback replaces the old one
+* v-aspect-ratio, v-gradient-text: they update when their value changes
+* docs: every component and directive page has a runnable example, which opens in StackBlitz from the sidebar; corrected code samples and docs tables (multiline-ellipsis, split-btn, context-menu, meter-group, progressbar, rating, heading, brand-color, layout, pager)
+
 ## [3.9.0] - 2026-12-08
 
 * bc-text-field: input masks (new mask prop, plus mask-placeholder, unmasked-value, mask-complete and isMaskComplete()); the clear icon is hidden while the field is empty and not focused

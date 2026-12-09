@@ -30,7 +30,6 @@ export default {
     }
   },
   emits: [
-    'update:value',
     'item-click'
   ],
   props: {

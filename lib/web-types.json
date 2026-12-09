@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.9.0",
+  "version": "3.9.1",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -3777,6 +3777,7 @@
             },
             {
               "name": "divider-margin",
+              "type": "any[]",
               "default": "[]",
               "description": "Array of <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility</a> CSS margin classes"
             },
@@ -4595,7 +4596,7 @@
               "name": "icon",
               "type": "string",
               "default": "'loading'",
-              "description": "Spinner <a href='https://bcq-ui.brandcompete.com/ui/icons/'>icon</a>"
+              "description": "Spinner <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a>"
             },
             {
               "name": "icon-provider",
@@ -4621,15 +4622,7 @@
               "default": "1100",
               "description": "Component CSS <code>z-index</code>"
             }
-          ],
-          "js": {
-            "events": [
-              {
-                "name": "update:visible",
-                "description": "Emitted on <code>v-model:visible</code> update"
-              }
-            ]
-          }
+          ]
         },
         {
           "name": "BcLoremIpsum",
@@ -4767,10 +4760,6 @@
           ],
           "js": {
             "events": [
-              {
-                "name": "update:value",
-                "description": "Emitted on <code>v-model:value</code> update"
-              },
               {
                 "name": "item-click",
                 "description": "Emitted on item click"
@@ -5104,7 +5093,7 @@
               "name": "page",
               "type": "number",
               "required": true,
-              "description": "Current selected page"
+              "description": "Current selected page, zero-based: <code>0</code> is the first page"
             },
             {
               "name": "pages",

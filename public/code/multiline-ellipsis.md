@@ -1,3 +1,3 @@
 <bc-multiline-ellipsis
-  :clamp="Number"
+  :line-clamp="Number"
   :tag="String">Long content that needs clamping...</bc-multiline-ellipsis>

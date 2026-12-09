@@ -28,7 +28,7 @@
                     <span v-else :class="['inline-block', 'align-middle', `border-round-${config.roundness}`, 'm-1']" :style="{background: slotProps.data.color[0], width: config.height, height: config.height}" />
                     <span :class="['inline-block']">{{ slotProps.data.label }} ({{ slotProps.data.value }})</span>
                   </template>
-                  <bc-meter-group-item @item-click="onItemClick" :color="item.color" :icon="item.icon" :label="item.label" v-model:value="item.value" v-for="item in group.items" />
+                  <bc-meter-group-item @item-click="onItemClick" :color="item.color" :icon="item.icon" :label="item.label" :value="item.value" v-for="item in group.items" />
                 </bc-meter-group>
               </bc-card-text>
             </bc-card>

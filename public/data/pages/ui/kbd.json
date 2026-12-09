@@ -15,6 +15,12 @@
       "uri": "/code/kbd.md",
       "title": "component-tags",
       "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/kbd.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
       "margin": []
     }],
     "size": [

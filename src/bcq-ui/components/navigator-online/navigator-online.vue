@@ -6,6 +6,9 @@ export default {
       online: null
     }
   },
+  emits: [
+    'change'
+  ],
   watch: {
     online () {
       this.$emit('change', {
@@ -17,13 +20,21 @@ export default {
     return null
   },
   mounted () {
-    addEventListener('online', () => {
-      this.online = true
-    })
-    addEventListener('offline', () => {
-      this.online = false
-    })
+    window.addEventListener('online', this.setOnline)
+    window.addEventListener('offline', this.setOffline)
     this.online = navigator.onLine
+  },
+  unmounted () {
+    window.removeEventListener('online', this.setOnline)
+    window.removeEventListener('offline', this.setOffline)
+  },
+  methods: {
+    setOnline () {
+      this.online = true
+    },
+    setOffline () {
+      this.online = false
+    }
   }
 }
 </script>

@@ -16,6 +16,12 @@
       "uri": "/code/banner.md",
       "title": "component-tags",
       "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/banner.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
       "margin": []
     }],
     "banners": 1,

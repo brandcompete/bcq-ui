@@ -29,6 +29,7 @@ export default {
   },
   props: {
     dividerMargin: {
+      type: Array,
       default () {
         return []
       }

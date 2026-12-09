@@ -86,7 +86,7 @@
     <bc-snackbar />
     <bc-notification />
     <bc-tooltip />
-    <bc-loading-overlay v-model:visible="loadingOverlay" />
+    <bc-loading-overlay :visible="loadingOverlay" />
     <bc-context-menu />
     <bc-svg-icon-sprite :color="dark ? '#fff' : '#000'" />
     <bc-navigator-online />
@@ -178,7 +178,7 @@ export default {
         category: 'directives'
       }],
       sidebarLeft: {
-        width: 260,
+        width: 280,
         elevation: 'none',
         iconOpen: 'menu-close',
         iconClose: 'menu-open',
@@ -187,7 +187,7 @@ export default {
         overflow: 'hidden'
       },
       sidebarRight: {
-        width: 260,
+        width: 280,
         elevation: 'none',
         iconOpen: 'menu-open',
         iconClose: 'menu-close',

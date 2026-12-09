@@ -18,6 +18,12 @@
       "title": "component-tags",
       "language": "xml",
       "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/vid.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }],
     "videos": [
       "https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Ftheophagyst%2Fvideos%2F1542188023133148%2F&show_text=false&width=560&t=0",

@@ -14,7 +14,14 @@
     "codeFiles": [{
       "uri": "/code/scroll-lock.md",
       "title": "directive",
-      "language": "xml"
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/directives/scroll-lock.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }]
   },
   "documentation": null

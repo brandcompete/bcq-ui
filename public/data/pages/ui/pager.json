@@ -15,7 +15,13 @@
       "uri": "/code/pager.md",
       "title": "component-tags",
       "language": "xml",
-      "margin": ["mb-0"]
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/pager.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }],
     "prevNextButtons": true,
     "firstLastButtons": true,
@@ -49,7 +55,7 @@
   "documentation": {
     "bc-pager": {
       "props": {
-        "<code>v-model:</code>page": ["Number", true, "undefined", "Current selected page"],
+        "<code>v-model:</code>page": ["Number", true, "undefined", "Current selected page, zero-based: <code>0</code> is the first page"],
         "align": ["String", false, "'center'", "Horizontal alignment, one of <code>'left'</code>, <code>'center'</code> or <code>'right'</code>"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],

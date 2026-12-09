@@ -15,6 +15,12 @@
       "title": "component-tags",
       "language": "xml",
       "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/icon.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }],
     "iconProviders": [{
       "title": "Material Design Icons",

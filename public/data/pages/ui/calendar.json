@@ -18,6 +18,12 @@
       "uri": "/code/calendar.md",
       "title": "component-tags",
       "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/calendar.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
       "margin": []
     }],
     "color": [

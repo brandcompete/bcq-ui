@@ -22,6 +22,12 @@
       "uri": "/code/data-table-headers-items-visible-columns.md",
       "title": "data-table-headers-items-visible-columns",
       "language": "javascript",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/data-table.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
       "margin": []
     }],
     "grids": [

@@ -12,6 +12,12 @@
       "margin": [
         "mb-4"
       ]
+    }, {
+      "uri": "/examples/category/kebabCaseName.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }]
   },
   "documentation": {

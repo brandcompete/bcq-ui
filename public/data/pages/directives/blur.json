@@ -14,7 +14,14 @@
     "codeFiles": [{
       "uri": "/code/blur.md",
       "title": "directive",
-      "language": "xml"
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/directives/blur.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
     }],
     "lorems": 6,
     "guitar": "/images/guitars/strandberg-boden-prog-7/image-0{index}.jpg",

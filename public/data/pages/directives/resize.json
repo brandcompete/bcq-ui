@@ -13,7 +13,14 @@
     "codeFiles": [{
       "uri": "/code/resize.md",
       "title": "directive",
-      "language": "xml"
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/directives/resize.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
     }]
   },
   "documentation": null

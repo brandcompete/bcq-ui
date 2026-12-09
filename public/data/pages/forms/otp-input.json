@@ -19,6 +19,12 @@
       "uri": "/code/otp-input.md",
       "title": "component-tags",
       "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/forms/otp-input.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
       "margin": []
     }],
     "label": "Type your OTP password",

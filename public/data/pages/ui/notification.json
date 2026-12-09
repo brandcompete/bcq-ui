@@ -50,7 +50,13 @@
       "uri": "/code/notification-show-notification.md",
       "title": "notification-showing-a-message",
       "language": "javascript",
-      "margin": ["mb-0"]
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/notification.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }]
   },
   "documentation": {

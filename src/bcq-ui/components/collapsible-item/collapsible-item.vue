@@ -128,6 +128,13 @@ export default {
   created () {
     this.bind()
   },
+  unmounted () {
+    const emitter = this.$emitter
+    const events = this.events
+    emitter.off(events.collapse, this.onCollapse)
+    emitter.off(events.expandAll, this.expand)
+    emitter.off(events.collapseAll, this.collapse)
+  },
   methods: {
     init () {
       this.multiple = this.parent.multiple
@@ -136,23 +143,30 @@ export default {
       const events = this.events
       this.$emit(events.update, !this.expanded)
       if (!this.multiple) {
-        this.$emitter.emit(events.collapse, this.id)
+        // only the other items of the same collapsible close
+        this.$emitter.emit(events.collapse, {
+          id: this.id,
+          collapsible: this.$parent
+        })
       }
     },
     bind () {
       const emitter = this.$emitter
       const events = this.events
-      emitter.on(events.collapse, id => {
-        if (this.id !== id) {
-          this.$emit(events.update, false)
-        }
-      })
-      emitter.on(events.expandAll, id => {
-        this.$emit(events.update, true)
-      })
-      emitter.on(events.collapseAll, id => {
-        this.$emit(events.update, false)
-      })
+      emitter.on(events.collapse, this.onCollapse)
+      emitter.on(events.expandAll, this.expand)
+      emitter.on(events.collapseAll, this.collapse)
+    },
+    onCollapse ({ id, collapsible }) {
+      if (this.id !== id && collapsible === this.$parent) {
+        this.collapse()
+      }
+    },
+    expand () {
+      this.$emit(this.events.update, true)
+    },
+    collapse () {
+      this.$emit(this.events.update, false)
     }
   }
 }

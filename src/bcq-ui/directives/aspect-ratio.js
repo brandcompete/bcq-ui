@@ -1,9 +1,10 @@
+const setAspectRatio = (el, binding) => {
+  el.style.aspectRatio = binding && binding.value ? binding.value : ''
+}
+
 const AspectRatio = {
-  mounted (el, binding) {
-    if (binding && binding.value) {
-      el.style.aspectRatio = binding.value
-    }
-  }
+  mounted: setAspectRatio,
+  updated: setAspectRatio
 }
 
 export default AspectRatio

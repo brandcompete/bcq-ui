@@ -13,6 +13,7 @@
   </bc-container>
 </template>
 <script>
+import { Fragment } from 'vue'
 import methods from '../../mixins/methods'
 
 export default {
@@ -94,10 +95,17 @@ export default {
     this.init()
   },
   methods: {
+    // the props of the <bc-meter-group-item>s, written out or from v-for/<template> (fragments), comments skipped
     init () {
+      const collect = vnodes => vnodes.reduce((items, vnode) => {
+        if (vnode.type === Fragment && Array.isArray(vnode.children)) {
+          return items.concat(collect(vnode.children))
+        }
+        return vnode.type && vnode.type.name === 'BcMeterGroupItem' ? items.concat(vnode) : items
+      }, [])
       if (this.$slots.default) {
-        this.$slots.default()[0].children.filter(tabsPanel => tabsPanel.type.name === 'BcMeterGroupItem').forEach(child => {
-          this.items.push(child.props)
+        collect(this.$slots.default()).forEach(child => {
+          this.items.push(child.props || {})
         })
       }
     },

@@ -79,6 +79,12 @@
       "title": "timeline-items",
       "language": "javascript",
       "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/timeline.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }],
     "color": [
       "success"

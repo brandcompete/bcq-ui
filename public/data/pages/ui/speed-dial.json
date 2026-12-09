@@ -98,7 +98,13 @@
       "uri": "/code/speed-dial-items.md",
       "title": "speed-dial-items",
       "language": "javascript",
-      "margin": ["mb-0"]
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/speed-dial.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
     }]
   },
   "documentation": {

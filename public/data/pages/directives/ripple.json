@@ -12,7 +12,14 @@
     "codeFiles": [{
       "uri": "/code/ripple.md",
       "title": "directive",
-      "language": "xml"
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/directives/ripple.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
     }]
   },
   "documentation": null

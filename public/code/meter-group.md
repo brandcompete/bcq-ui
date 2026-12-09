@@ -6,7 +6,7 @@
   :label="String"
   :labels-uppercase="Boolean"
   :meter-label-size="String"
-  :roundness="Boolean">
+  roundness="String">
   <template v-slot:label="slotProps">
     <!--
     You can use the slotProps.data (icon, label, color, value) object 
@@ -16,9 +16,8 @@
   </template>
   <bc-meter-group-item
     v-for="item in items"
-    v-model:value="item.value (String)"
     @item-click="Function"
-    @update:value="Function"
+    :value="item.value (String)"
     :color="item.color (Array)"
     :label="item.label (String)"
     :icon="item.icon (String)" />
