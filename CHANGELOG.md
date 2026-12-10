@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.11.0] - 2026-12-10
+
+* bc-range-slider: clicking the track moves the nearer thumb there, and dragging from the click moves it on (only the thumbs could be dragged before)
+* bc-data-table: sticky-columns keeps the first columns (and the selection column) in view while scrolling sideways; expandable-rows opens a detail panel under a row (expanded slot, v-model:expanded, single-expand, expand-on-click, setRowExpanded()/collapseRows()), with pagination and virtual scrolling
+* bc-treeview: finished and on the docs site: items as an array of { value, label, icon, children } nodes, v-model:opened, v-model:selected (checking a folder checks its contents, or selection-mode "independent") and v-model:active, keyboard navigation, search, lazy loading (load-children), prepend/label/append slots and expandAll()/collapseAll(); it no longer writes into the items, and the old format still works
+* New bc-checkbox-group form component: checkboxes from items with an array v-model:value, vertical or in a row, an optional select all checkbox with a partly checked state, disabled items and a max
+* New bc-bottom-navigation component: a bar of main destinations with icons, labels (always, selected or never), active icons and badges; items switch a v-model:value or are vue-router or plain links, and the bar can be fixed and hide on scroll
+* New bc-bottom-sheet component: a panel sliding up from the bottom, closed by dragging or flinging it down, with optional snap points (v-model:snap), modal or non-modal, persistent, and header/footer slots
+* bc-color-picker: a custom panel instead of the browser's color input: saturation/brightness area, hue and alpha sliders, per-format sliders for fine tuning, a text field, named colors, swatches and an eye dropper. The v-model accepts hex, rgb(a), hsl(a), lab and named colors, its format is detected and kept, and a dropdown converts it (allow-format-change); new change event and open()/close()/toggle() methods
+
 ## [3.10.0] - 2026-12-09
 
 * New bc-terminal component: shell commands and their output in a terminal window, with a prompt that can't be selected, colored output, comment, success, warning and error lines, a title bar, a copy button for the commands only and an optional typing animation (typing, restart())
