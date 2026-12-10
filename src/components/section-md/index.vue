@@ -7,6 +7,7 @@ import {
 } from 'marked'
 
 import methods from '@/mixins/methods.js'
+import { linkComponentNames } from '@/helpers/changelog-links.js'
 import computed from '@/mixins/computed.js'
 
 export default {
@@ -28,6 +29,11 @@ export default {
     }
   },
   props: {
+    // links bc-*/v-* names to their docs pages (the release notes)
+    linkComponents: {
+      type: Boolean,
+      default: false
+    },
     slug: {
       type: String
     },
@@ -70,7 +76,9 @@ export default {
         url
       }).then(response => {
         if (response.status === 200 && response.data) {
-          this.content = marked(response.data)
+          const html = marked(response.data)
+          // route metadata only (path, render), never component; hidden routes (redirects) are left out
+          this.content = this.linkComponents ? linkComponentNames(html, this.$router.options.routes.filter(route => route.render !== false).map(route => route.path)) : html
           if (this.setMetaContent) {
             const metaDescription = this.getMetaDescription()
             if (metaDescription) {

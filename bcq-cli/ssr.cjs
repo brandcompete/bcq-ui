@@ -48,6 +48,7 @@ const JSON_FILES_DIR = path.join(__dirname, '../public/data/pages')
 const MD_FILES_DIR = path.join(__dirname, '../public/data/pages-md')
 const COMPONENTS_MD_DIR = path.join(__dirname, '../public/data/components-md')
 const LANG_FILE = path.join(__dirname, '../src/helpers/en.js')
+const CHANGELOG_LINKS_FILE = path.join(__dirname, '../src/helpers/changelog-links.js')
 // pages showing another page's markdown, as in src/components/section-md
 const MD_ALIASES = {
   '/getting-started/quick-start': '/getting-started'
@@ -437,9 +438,12 @@ class SSR {
     if (!config.changelogSlug) {
       return Promise.resolve(timelineHtml)
     }
-    return fs.promises.readFile(path.join(COMPONENTS_MD_DIR, config.changelogSlug), 'utf8').then(md => {
-      // "[3.1.2] - 2026-11-26" -> "3.1.2 - 2026-11-26", as on the docs site
-      const changelog = renderMarkdown(md).replace(/(<h2[^>]*>)\s*\[(\d+\.\d+\.\d+[\w.-]*)\](\s*-\s*\d{4}-\d{2}-\d{2})\s*(<\/h2>)/g, '$1$2$3$4')
+    return Promise.all([
+      fs.promises.readFile(path.join(COMPONENTS_MD_DIR, config.changelogSlug), 'utf8'),
+      import(pathToFileURL(CHANGELOG_LINKS_FILE).href)
+    ]).then(([md, { linkComponentNames }]) => {
+      // component/directive names link to their pages, as on the docs site; "[3.1.2] - 2026-11-26" -> "3.1.2 - 2026-11-26"
+      const changelog = fixLinks(linkComponentNames(marked.parse(md), this.sitemap)).replace(/(<h2[^>]*>)\s*\[(\d+\.\d+\.\d+[\w.-]*)\](\s*-\s*\d{4}-\d{2}-\d{2})\s*(<\/h2>)/g, '$1$2$3$4')
       return `${timelineHtml}<section>${changelog}</section>`
     })
   }
