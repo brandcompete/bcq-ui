@@ -1,6 +1,10 @@
 <template>
   <bc-container tag="router-link" to="/" :title="getConfig.appName" :class="componentCssClasses">
-    <img src="/images/icons/logo.svg" :alt="getConfig.appName" :class="[`${baseCss}-image`, 'm-auto', 'mt-2', 'mb-4']" :style="style" />
+    <span :class="[`${baseCss}-mark`, 'relative', 'block', 'm-auto', 'mt-2', 'mb-4']" :style="style">
+      <img src="/images/icons/logo.svg" :alt="getConfig.appName" :class="[`${baseCss}-image`, 'block']" />
+      <!-- the library version (package.json), as a release tag at the V's bottom right -->
+      <span v-if="showVersion" :class="[`${baseCss}-version`, 'absolute', 'font-bold', 'border-round-full', 'white-space-nowrap']">{{ getConfig.version }}</span>
+    </span>
   </bc-container>
 </template>
 <script>
@@ -19,6 +23,10 @@ export default {
     }
   },
   props: {
+    showVersion: {
+      type: Boolean,
+      default: true
+    },
     size: {
       type: Number,
       default: 96
@@ -58,8 +66,27 @@ export default {
 <style>
 .logo .logo-image
 {
-  width: 56%;
-  height: 56%;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+}
+
+/* dark text on the brand green (readable in both themes), ringed in the sidebar's background where it overlaps the V */
+.logo .logo-version
+{
+  left: 62%;
+  bottom: 2px;
+  padding: 1px 6px;
+  font-size: 13px;
+  line-height: 20px;
+  font-family: var(--font-family-monospace);
+  color: rgb(24, 24, 24);
+  background-color: rgb(66, 211, 146);
+  /*box-shadow: 0 0 0 3px var(--card-background-light);*/
+}
+
+.bc-app-theme-dark .logo .logo-version
+{
+  box-shadow: 0 0 0 3px var(--card-background-dark);
 }
 </style>
