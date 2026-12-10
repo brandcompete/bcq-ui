@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.13.0",
+  "version": "3.13.1",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
