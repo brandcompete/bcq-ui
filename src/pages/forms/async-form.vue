@@ -8,8 +8,9 @@
           <bc-grid>
             <bc-grid-col :class="['p-1']" :xl="field.span" :lg="field.span" :sm="12" :xs="12" :md="field.span" v-for="(field, name) in config.formData" :key="name">
               <bc-card elevation="none" :class="['h-full']">
-                <!-- the rating and the switcher are small: centered in their card, both ways -->
-                <bc-card-text :class="['rating', 'switcher'].includes(field.input) ? ['h-full', 'flex', 'align-items-center', 'justify-content-center'] : (field.input === 'checkbox' ? ['h-full', 'flex', 'align-items-center'] : null)">
+                <!-- the field fills the card above its v-model -->
+                <bc-card-text :class="['h-full', 'flex', 'flex-column']">
+                  <bc-container :class="fieldCssClasses(field)">
                   <bc-text-field
                     v-if="field.input === 'text'"
                     v-model:value="field['model:value']"
@@ -17,7 +18,9 @@
                     :auto-resize="true"
                     :rows="10"
                     :label="getLang[name]"
-                    :placeholder="getLang[name]"
+                    :placeholder="field.mask ? null : getLang[name]"
+                    :mask="field.mask"
+                    :mask-placeholder="field.maskPlaceholder"
                     :min-height="field.minHeight"
                     :icon-left="field.icon"
                     :type="field.type" />
@@ -83,9 +86,6 @@
                     :max="field.max"
                     :min-max-labels="field.minMaxLabels"
                     :label="getLang[name]" />
-                  <bc-alert color="discovery" variant="soft" :dismissible="false" v-if="['slider', 'range-slider'].includes(field.input)" :class="['m-1']">
-                    <code-chunk :class="['text-center']">v-model:value: {{ JSON.stringify(field['model:value']) }}</code-chunk>
-                  </bc-alert>
                   <template v-if="field.input === 'radio-group'">
                     <bc-text-field-label :text="getLang[name]" :class="['mb-1', 'text-left']" />
                     <bc-radio-group
@@ -119,8 +119,6 @@
                         range
                         :months="field.months" />
                     </bc-container>
-                    <bc-divider :class="['my-2']" />
-                    <code-chunk :class="['text-center']">v-model:value: {{ JSON.stringify(field['model:value']) }}</code-chunk>
                   </template>
                   <bc-upload
                     v-if="field.input === 'upload'"
@@ -131,6 +129,11 @@
                     :multiple="field.multiple"
                     :file-list-image-thumbnail-size="field.fileListImageThumbnailSize"
                     :class="['mt-1']" />
+                  </bc-container>
+                  <template v-if="modelKey(field)">
+                    <bc-divider :class="['my-2']" />
+                    <code-chunk :class="['text-center', 'word-break-all']">v-{{ modelKey(field) }}: {{ JSON.stringify(field[modelKey(field)]) }}</code-chunk>
+                  </template>
                 </bc-card-text>
               </bc-card>
             </bc-grid-col>
@@ -171,8 +174,45 @@ export default {
   methods: {
     init () {
       this.getPageMeta().then(data => {
+        this.applyPhoneFormat(data.config)
         this.config = data.config
       })
+    },
+    // the phone field's country code and format, shown as the mask placeholder: the country comes from the system time
+    // zone (where the user is, e.g. Europe/Sofia -> BG), else from the browser language's region (en-GB -> GB, which
+    // says nothing about the location); countries missing from phoneFormats keep the field's own mask (+359)
+    applyPhoneFormat (config) {
+      const field = config.formData.phoneNumber
+      const format = config.phoneFormats[this.timeZoneRegion(config) || this.languageRegion()]
+      if (field && format) {
+        field.mask = `${format.code} ${format.format}`
+      }
+    },
+    timeZoneRegion (config) {
+      try {
+        return config.phoneTimeZones[Intl.DateTimeFormat().resolvedOptions().timeZone] || null
+      } catch (error) {
+        return null
+      }
+    },
+    languageRegion () {
+      try {
+        return new Intl.Locale(navigator.language).maximize().region
+      } catch (error) {
+        return null
+      }
+    },
+    // the rating and the switcher are small: centered in the space above the v-model, both ways; the checkbox vertically
+    fieldCssClasses (field) {
+      const classes = ['flex-grow-1']
+      if (['rating', 'switcher'].includes(field.input)) {
+        return classes.concat(['flex', 'align-items-center', 'justify-content-center'])
+      }
+      return field.input === 'checkbox' ? classes.concat(['flex', 'align-items-center']) : classes
+    },
+    // the field's v-model key in the config, e.g. model:value or model:checked (the upload has none)
+    modelKey (field) {
+      return Object.keys(field).find(key => key.startsWith('model:')) || null
     },
     onSubmit ($event) {
       this.log('@submit', 'bc-async-form', $event)

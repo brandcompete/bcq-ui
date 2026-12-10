@@ -7912,6 +7912,13 @@ body
 {
   pointer-events: none;
 }
+
+/* sideways drags on the track move a thumb (vertical ones still scroll the page on touch) */
+.bc-range-slider:not(.disabled) .bc-range-slider-track
+{
+  cursor: pointer;
+  touch-action: pan-y;
+}
 .bc-range-slider:not(.disabled) input[type="range"]::-webkit-slider-thumb
 {
   pointer-events: all;

@@ -1,5 +1,6 @@
 ## [3.11.0] - 2026-12-10
 
+* bc-range-slider: clicking the track moves the nearer thumb there, and dragging from the click moves it on (only the thumbs could be dragged before)
 * bc-data-table: sticky-columns keeps the first columns (and the selection column) in view while scrolling sideways; expandable-rows opens a detail panel under a row (expanded slot, v-model:expanded, single-expand, expand-on-click, setRowExpanded()/collapseRows()), with pagination and virtual scrolling
 * bc-treeview: finished and on the docs site: items as an array of { value, label, icon, children } nodes, v-model:opened, v-model:selected (checking a folder checks its contents, or selection-mode "independent") and v-model:active, keyboard navigation, search, lazy loading (load-children), prepend/label/append slots and expandAll()/collapseAll(); it no longer writes into the items, and the old format still works
 * New bc-checkbox-group form component: checkboxes from items with an array v-model:value, vertical or in a row, an optional select all checkbox with a partly checked state, disabled items and a max

@@ -10,7 +10,8 @@
       </bc-table-layout-row>
       <bc-table-layout-row>
         <bc-table-layout-cell x-align="right" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="min" />
-        <bc-table-layout-cell :class="['w-full', 'p-1', 'bcq-tooltip-top']" :data-tooltip="makeTooltip">
+        <!-- the inputs only take presses on their thumbs (they overlap); a press on the track moves the nearer thumb there -->
+        <bc-table-layout-cell :class="['w-full', 'p-1', 'bcq-tooltip-top', `${baseCss}-track`]" :data-tooltip="makeTooltip" @pointerdown="onTrackPointerDown">
           <input @input="onInput" :min="min" :max="max" :value="value[0]" :step="step" :name="makeName('top')" :class="[inputSliderCssClasses, `${baseCss}-top-slider`]" type="range" />
           <input @input="onInput" :min="min" :max="max" :value="value[1]" :step="step" :name="makeName('bottom')" :class="[inputSliderCssClasses, `${baseCss}-bottom-slider`]" type="range" :style="bottomSliderStyles" />
           <bc-container :style="rangeStyle" :class="rangeCssClasses" v-if="showSelectedRange" />
@@ -176,6 +177,75 @@ export default {
     }
   },
   methods: {
+    // a press on the track (not on a thumb, which the input handles itself): the nearer thumb jumps to the pointer and
+    // follows it until the press ends, as a native slider's thumb does
+    onTrackPointerDown ($event) {
+      if (this.disabled || $event.button !== 0 || $event.target.tagName === 'INPUT') {
+        return
+      }
+      const value = this.valueAt($event.clientX)
+      if (value === null) {
+        return
+      }
+      const [low, high] = this.value
+      // the nearer end; on a tie (both thumbs on one spot) the side the press is on
+      let index = Math.abs(value - low) < Math.abs(value - high) ? 0 : 1
+      if (low === high) {
+        index = value < low ? 0 : 1
+      }
+      $event.preventDefault()
+      this.dragIndex = index
+      this.setEnd(value)
+      this.getSliders[this.dragIndex].focus()
+      const cell = $event.currentTarget
+      cell.setPointerCapture($event.pointerId)
+      const onMove = moveEvent => {
+        const moved = this.valueAt(moveEvent.clientX)
+        if (moved !== null) {
+          this.setEnd(moved)
+        }
+      }
+      const onEnd = () => {
+        cell.removeEventListener('pointermove', onMove)
+        cell.removeEventListener('lostpointercapture', onEnd)
+      }
+      cell.addEventListener('pointermove', onMove)
+      cell.addEventListener('lostpointercapture', onEnd)
+    },
+    // the value under a pointer position: the thumb's center runs from half a thumb inside the track's left edge to half a
+    // thumb inside its right edge; snapped to step and kept within min/max
+    valueAt (clientX) {
+      const input = this.getSliders[0]
+      const min = parseFloat(this.min)
+      const max = parseFloat(this.max)
+      if (!input || !(max > min)) {
+        return null
+      }
+      const rect = input.getBoundingClientRect()
+      const thumb = this.height * 2
+      const ratio = Math.min(Math.max((clientX - rect.left - thumb / 2) / Math.max(rect.width - thumb, 1), 0), 1)
+      let value = min + ratio * (max - min)
+      const step = parseFloat(this.step)
+      if (step > 0) {
+        const decimals = (String(this.step).split('.')[1] || '').length
+        value = parseFloat((min + Math.round((value - min) / step) * step).toFixed(decimals))
+      }
+      return Math.min(Math.max(value, min), max)
+    },
+    // moves the dragged end; crossing the other end swaps them, so the dragged thumb keeps following the pointer
+    setEnd (value) {
+      const values = [...this.value]
+      values[this.dragIndex] = value
+      if (values[0] > values[1]) {
+        values.reverse()
+        this.dragIndex = 1 - this.dragIndex
+        // the keyboard focus follows the moving thumb
+        this.getSliders[this.dragIndex].focus()
+      }
+      if (values[0] !== this.value[0] || values[1] !== this.value[1]) {
+        this.$emit('update:value', values)
+      }
+    },
     onInput () {
       const slides = this.getSliders
       let sliderTopValue = parseFloat(slides[0].value)
@@ -198,6 +268,13 @@ export default {
 .bc-range-slider input[type="range"]
 {
   pointer-events: none;
+}
+
+/* sideways drags on the track move a thumb (vertical ones still scroll the page on touch) */
+.bc-range-slider:not(.disabled) .bc-range-slider-track
+{
+  cursor: pointer;
+  touch-action: pan-y;
 }
 
 .bc-range-slider:not(.disabled) input[type="range"]::-webkit-slider-thumb

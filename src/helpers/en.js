@@ -74,7 +74,7 @@ const en = {
   twelveColumnGrid: '12 Column Grid',
   responsiveGrid: 'Responsive Grid (Resize the Viewport)',
   clickToViewRipple: 'Click to View Ripple',
-  workExperience: 'Years of work experience',
+  workingHours: 'Preferred Working Hours',
   tooltip: 'Tooltip',
   theBcBtn: 'The bc-btn component is just a normal HTML button on steroids',
   hoverToShowTooltip: 'Hover to Show Tooltip',
