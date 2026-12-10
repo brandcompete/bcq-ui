@@ -686,6 +686,183 @@
           ]
         },
         {
+          "name": "BcBottomSheet",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcBottomSheet"
+          },
+          "description": "The <code>bottom-sheet</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> slides a panel up from the bottom of the screen, for actions, sharing, filters or details on mobile layouts. Drag its handle or header down, or fling it, to close it; <code>snap-points</code> give it fixed heights to drag between. It is modal by default, with a backdrop, a scroll lock and the focus kept inside; non-modal sheets leave the page usable. Escape and the backdrop close it unless it is <code>persistent</code>, and the <code>header</code> and <code>footer</code> slots hold a custom title and actions.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/bottom-sheet/",
+          "props": [
+            {
+              "name": "backdrop-blur",
+              "type": "boolean",
+              "default": "false",
+              "description": "Blurs the page behind a modal sheet"
+            },
+            {
+              "name": "content-padding",
+              "type": "any[]",
+              "default": "[ 'px-4', 'pb-4' ]",
+              "description": "Check the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>padding</a> utility CSS classes"
+            },
+            {
+              "name": "dismiss-button",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a close button in the header"
+            },
+            {
+              "name": "dismiss-icon",
+              "type": "string",
+              "default": "'close'",
+              "description": "Close button <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a>"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'3xl'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+            },
+            {
+              "name": "footer-padding",
+              "type": "any[]",
+              "default": "[ 'px-4', 'py-3' ]",
+              "description": "Padding of the <code>footer</code> slot. Check the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>padding</a> utility CSS classes"
+            },
+            {
+              "name": "handle",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the drag handle at the top. With several snap points it is also a button: a click moves to the next snap point, the arrow keys up and down"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Close button <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults: <code>{ dialog: 'Bottom sheet', dismiss: 'Close', handle: 'Resize' }</code>; <code>dialog</code> is used when there is no <code>title</code>"
+            },
+            {
+              "name": "max-height",
+              "type": "string",
+              "default": "'90vh'",
+              "description": "Maximum height; taller content scrolls inside the sheet"
+            },
+            {
+              "name": "max-width",
+              "type": "string",
+              "default": "'640px'",
+              "description": "Maximum width; narrower viewports get a full-width sheet"
+            },
+            {
+              "name": "modal",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows a backdrop, stops the page from scrolling and keeps the focus in the sheet. Without it the page stays usable and the sheet doesn't take the focus"
+            },
+            {
+              "name": "persistent",
+              "type": "boolean",
+              "default": "false",
+              "description": "The backdrop, Escape and swiping down don't close the sheet; close it with <code>v-model:visible</code> or a button"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'xl'",
+              "description": "Roundness of the top corners. One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "snap",
+              "type": "number",
+              "default": "0",
+              "description": "Index of the current snap point in <code>snap-points</code>"
+            },
+            {
+              "name": "snap-points",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Heights the sheet can be dragged between, e.g. <code>['40%', '90%']</code>: percentages and <code>vh</code> of the viewport height, pixels as numbers or <code>'px'</code>. Without them the sheet is as tall as its content"
+            },
+            {
+              "name": "swipe-to-close",
+              "type": "boolean",
+              "default": "true",
+              "description": "Dragging the handle or the header down, or flinging it, closes the sheet"
+            },
+            {
+              "name": "teleport-to",
+              "type": [
+                "string",
+                "boolean"
+              ],
+              "default": "'.bc-app'",
+              "description": "Where the sheet is rendered (a CSS selector); <code>false</code> renders it in place"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "description": "Title in the header, also the dialog's accessible name"
+            },
+            {
+              "name": "title-font-size",
+              "type": "string",
+              "default": "'lg'",
+              "description": "Check the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> CSS classes"
+            },
+            {
+              "name": "title-font-weight",
+              "type": "string",
+              "default": "'semibold'",
+              "description": "One of the CSS <code>font-weight</code> <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> classes"
+            },
+            {
+              "name": "visible",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows or hides the sheet"
+            },
+            {
+              "name": "z-index",
+              "type": "number",
+              "default": "1000",
+              "description": "CSS <code>z-index</code> of the sheet and backdrop (popovers, e.g. dropdown lists, are 1100, so they open above the sheet)"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:visible",
+                "description": "Emitted on updating the <code>v-model:visible</code>"
+              },
+              {
+                "name": "update:snap",
+                "description": "Emitted on updating the <code>v-model:snap</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "header",
+              "description": "Replaces the title; dragging it moves the sheet too"
+            },
+            {
+              "name": "default",
+              "description": "The sheet's content, scrolling when it is taller than the sheet"
+            },
+            {
+              "name": "footer",
+              "description": "Content fixed at the bottom, e.g. actions"
+            }
+          ]
+        },
+        {
           "name": "BcBrandColor",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

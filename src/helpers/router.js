@@ -44,6 +44,7 @@ const PageBcAvatar = () => import('../pages/ui/avatar.vue')
 const PageBcAvatarGroup = () => import('../pages/ui/avatar-group.vue')
 const PageBcBadge = () => import('../pages/ui/badge.vue')
 const PageBcBanner = () => import('../pages/ui/banner.vue')
+const PageBcBottomSheet = () => import('../pages/ui/bottom-sheet.vue')
 const PageBcBreadcrumbs = () => import('../pages/ui/breadcrumbs.vue')
 const PageBcBtn = () => import('../pages/ui/btn.vue')
 const PageBcBtnGroup = () => import('../pages/ui/btn-group.vue')
@@ -421,6 +422,14 @@ const routes = [{
   icon: 'bullhorn',
   name: 'PageBcBanner',
   meta: meta.banner
+}, {
+  path: '/ui/bottom-sheet',
+  component: PageBcBottomSheet,
+  render: true,
+  category: 'ui',
+  icon: 'dock-bottom',
+  name: 'PageBcBottomSheet',
+  meta: meta.bottomSheet
 }, {
   path: '/content/brand-color',
   component: PageBcBrandColor,

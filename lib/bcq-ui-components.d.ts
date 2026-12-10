@@ -178,6 +178,51 @@ declare module 'vue' {
       xAlign?: string
       'onUpdate:visible'?: (...args: any[]) => any
     }>
+    BcBottomSheet: DefineComponent<{
+      /** @default false */
+      backdropBlur?: boolean
+      contentPadding?: any[]
+      /** @default false */
+      dismissButton?: boolean
+      /** @default 'close' */
+      dismissIcon?: string
+      /** @default '3xl' */
+      elevation?: string
+      footerPadding?: any[]
+      /** @default true */
+      handle?: boolean
+      /** @default 'mdi' */
+      iconProvider?: string
+      labels?: Record<string, any>
+      /** @default '90vh' */
+      maxHeight?: string
+      /** @default '640px' */
+      maxWidth?: string
+      /** @default true */
+      modal?: boolean
+      /** @default false */
+      persistent?: boolean
+      /** @default 'xl' */
+      roundness?: string
+      /** @default 0 */
+      snap?: number
+      snapPoints?: any[]
+      /** @default true */
+      swipeToClose?: boolean
+      /** @default '.bc-app' */
+      teleportTo?: string | boolean
+      title?: string
+      /** @default 'lg' */
+      titleFontSize?: string
+      /** @default 'semibold' */
+      titleFontWeight?: string
+      /** @default false */
+      visible?: boolean
+      /** @default 1000 */
+      zIndex?: number
+      'onUpdate:visible'?: (...args: any[]) => any
+      'onUpdate:snap'?: (...args: any[]) => any
+    }>
     BcBrandColor: DefineComponent<{
       hex: string
       name: string

@@ -48,6 +48,20 @@
       }
     },
     {
+      "name": "BottomSheet",
+      "dependencies": {
+        "components": [
+          "Btn",
+          "Card",
+          "Container",
+          "Icon"
+        ],
+        "directives": [
+          "scroll-lock"
+        ]
+      }
+    },
+    {
       "name": "BrandColor",
       "checked": true,
       "dependencies": {

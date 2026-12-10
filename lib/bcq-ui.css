@@ -6276,6 +6276,114 @@ body
   width: var(--icon-cell-width);
 }
 
+.bc-bottom-sheet-backdrop
+{
+  background: var(--semi-transparent-light);
+}
+.bc-app-theme-dark .bc-bottom-sheet-backdrop
+{
+  background: var(--semi-transparent-dark);
+}
+.bc-bottom-sheet-backdrop.bc-bottom-sheet-backdrop-blur
+{
+  backdrop-filter: var(--backdrop-blur);
+}
+
+/* teleported: plain bc-bottom-sheet selectors. Centered at the bottom, rounded on top only */
+.bc-bottom-sheet
+{
+  left: 50%;
+  bottom: 0;
+  width: 100%;
+  transform: translate(-50%, var(--bc-bottom-sheet-offset, 0px));
+  transition: transform 0.25s ease, height 0.25s ease;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+.bc-bottom-sheet.bc-bottom-sheet-dragging
+{
+  transition: none;
+  user-select: none;
+}
+.bc-bottom-sheet .bc-bottom-sheet-draggable
+{
+  cursor: grab;
+  touch-action: none;
+}
+.bc-bottom-sheet.bc-bottom-sheet-dragging .bc-bottom-sheet-draggable
+{
+  cursor: grabbing;
+}
+.bc-bottom-sheet .bc-bottom-sheet-handle
+{
+  display: block;
+  width: 36px;
+  height: 5px;
+  border-radius: 9999px;
+  background: currentColor;
+  opacity: 0.3;
+}
+.bc-bottom-sheet .bc-bottom-sheet-handle-button
+{
+  border: 0;
+  padding: 0;
+  cursor: inherit;
+}
+
+/* a larger target around the small handle */
+.bc-bottom-sheet .bc-bottom-sheet-handle-button::before
+{
+  content: '';
+  position: absolute;
+  inset: -12px -24px;
+}
+.bc-bottom-sheet .bc-bottom-sheet-handle-button
+{
+  position: relative;
+}
+.bc-bottom-sheet .bc-bottom-sheet-handle-button:focus-visible
+{
+  opacity: 1;
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.bc-bottom-sheet .bc-bottom-sheet-content
+{
+  overscroll-behavior: contain;
+}
+.bc-bottom-sheet-enter-active,
+.bc-bottom-sheet-leave-active
+{
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bc-bottom-sheet-enter-from,
+.bc-bottom-sheet-leave-to
+{
+  transform: translate(-50%, 100%);
+}
+.bc-bottom-sheet-backdrop-enter-active,
+.bc-bottom-sheet-backdrop-leave-active
+{
+  transition: opacity 0.3s ease;
+}
+.bc-bottom-sheet-backdrop-enter-from,
+.bc-bottom-sheet-backdrop-leave-to
+{
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-bottom-sheet,
+  .bc-bottom-sheet-enter-active,
+  .bc-bottom-sheet-leave-active,
+  .bc-bottom-sheet-backdrop-enter-active,
+  .bc-bottom-sheet-backdrop-leave-active
+  {
+    transition: none;
+}
+}
+
 .bc-breadcrumbs.bc-breadcrumbs-last-item-disabled li:last-of-type
 {
   opacity: .5;

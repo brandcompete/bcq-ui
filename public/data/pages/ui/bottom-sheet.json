@@ -1,0 +1,120 @@
+{
+  "meta": {
+    "pageTitle": "Bottom Sheet for Vue3",
+    "keywords": [
+      "bottom sheet",
+      "bottom drawer",
+      "action sheet",
+      "sheet",
+      "drawer",
+      "swipe",
+      "snap points",
+      "mobile"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/bottom-sheet.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/bottom-sheet.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "modal": true,
+    "persistent": false,
+    "swipeToClose": true,
+    "handle": true,
+    "dismissButton": false,
+    "backdropBlur": false,
+    "showFooter": true,
+    "snapPointsSelection": [
+      "none"
+    ],
+    "snapPointsOptions": [
+      "none",
+      "40%, 90%",
+      "25%, 50%, 90%"
+    ],
+    "maxWidth": [
+      "100%"
+    ],
+    "maxWidths": [
+      "480px",
+      "640px",
+      "960px",
+      "100%"
+    ],
+    "shareTargets": [
+      { "label": "Email", "icon": "email-outline" },
+      { "label": "Message", "icon": "message-outline" },
+      { "label": "LinkedIn", "icon": "linkedin" },
+      { "label": "Print", "icon": "printer-outline" }
+    ],
+    "paragraphs": [
+      "Without snap points the sheet is as tall as its content, up to max-height (90vh by default); longer content scrolls inside the sheet, while the page behind a modal sheet doesn't scroll.",
+      "With snap points the sheet has fixed heights to move between: drag the handle, click it, or focus it and use the arrow keys. Percentages are shares of the viewport height.",
+      "On wide screens the sheet stays max-width wide and centered at the bottom."
+    ],
+    "categories": [
+      "Shoes",
+      "Jackets",
+      "Accessories"
+    ]
+  },
+  "documentation": {
+    "bc-bottom-sheet": {
+      "props": {
+        "<code>v-model:</code>visible": ["Boolean", false, false, "Shows or hides the sheet"],
+        "<code>v-model:</code>snap": ["Number", false, 0, "Index of the current snap point in <code>snap-points</code>"],
+        "backdrop-blur": ["Boolean", false, false, "Blurs the page behind a modal sheet"],
+        "content-padding": ["Array", false, "['px-4', 'pb-4']", "Check the <a href='/content/utility-css-classes' v-link>padding</a> utility CSS classes"],
+        "dismiss-button": ["Boolean", false, false, "Shows a close button in the header"],
+        "dismiss-icon": ["String", false, "'close'", "Close button <a href='/ui/icon' v-link>icon</a>"],
+        "elevation": ["String", false, "'3xl'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "footer-padding": ["Array", false, "['px-4', 'py-3']", "Padding of the <code>footer</code> slot. Check the <a href='/content/utility-css-classes' v-link>padding</a> utility CSS classes"],
+        "handle": ["Boolean", false, true, "Shows the drag handle at the top. With several snap points it is also a button: a click moves to the next snap point, the arrow keys up and down"],
+        "icon-provider": ["String", false, "'mdi'", "Close button <a href='/ui/icon' v-link>icon</a> <code>provider</code>"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults: <code>{ dialog: 'Bottom sheet', dismiss: 'Close', handle: 'Resize' }</code>; <code>dialog</code> is used when there is no <code>title</code>"],
+        "max-height": ["String", false, "'90vh'", "Maximum height; taller content scrolls inside the sheet"],
+        "max-width": ["String", false, "'640px'", "Maximum width; narrower viewports get a full-width sheet"],
+        "modal": ["Boolean", false, true, "Shows a backdrop, stops the page from scrolling and keeps the focus in the sheet. Without it the page stays usable and the sheet doesn't take the focus"],
+        "persistent": ["Boolean", false, false, "The backdrop, Escape and swiping down don't close the sheet; close it with <code>v-model:visible</code> or a button"],
+        "roundness": ["String", false, "'xl'", "Roundness of the top corners. One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "snap-points": ["Array", false, "[]", "Heights the sheet can be dragged between, e.g. <code>['40%', '90%']</code>: percentages and <code>vh</code> of the viewport height, pixels as numbers or <code>'px'</code>. Without them the sheet is as tall as its content"],
+        "swipe-to-close": ["Boolean", false, true, "Dragging the handle or the header down, or flinging it, closes the sheet"],
+        "teleport-to": ["String|Boolean", false, "'.bc-app'", "Where the sheet is rendered (a CSS selector); <code>false</code> renders it in place"],
+        "title": ["String", false, "undefined", "Title in the header, also the dialog's accessible name"],
+        "title-font-size": ["String", false, "'lg'", "Check the <a href='/content/typography' v-link>typography</a> CSS classes"],
+        "title-font-weight": ["String", false, "'semibold'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
+        "z-index": ["Number", false, 1000, "CSS <code>z-index</code> of the sheet and backdrop (popovers, e.g. dropdown lists, are 1100, so they open above the sheet)"]
+      },
+      "slots": {
+        "default": ["The sheet's content, scrolling when it is taller than the sheet"],
+        "header": ["Replaces the title; dragging it moves the sheet too"],
+        "footer": ["Content fixed at the bottom, e.g. actions"]
+      },
+      "events": {
+        "update:visible": ["Boolean", "Emitted on updating the <code>v-model:visible</code>"],
+        "update:snap": ["Number", "Emitted on updating the <code>v-model:snap</code>"]
+      },
+      "methods": {
+        "open()": ["-", "Opens the sheet. Call the methods through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank' rel='noopener'>template ref</a>"],
+        "close()": ["-", "Closes the sheet"],
+        "toggle()": ["-", "Opens or closes the sheet"],
+        "snapTo(index)": ["-", "Moves the sheet to a snap point"],
+        "focus()": ["-", "Focuses the first focusable element in the sheet, else the sheet itself"]
+      }
+    }
+  }
+}
