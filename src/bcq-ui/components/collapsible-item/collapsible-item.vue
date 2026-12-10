@@ -157,7 +157,14 @@ export default {
       emitter.on(events.expandAll, this.expand)
       emitter.on(events.collapseAll, this.collapse)
     },
-    onCollapse ({ id, collapsible }) {
+    // { id, collapsible }: the other items of that collapsible close; no payload (emitted as null, as before 3.9.1):
+    // every item closes
+    onCollapse (payload) {
+      if (!payload) {
+        this.collapse()
+        return
+      }
+      const { id, collapsible } = payload
       if (this.id !== id && collapsible === this.$parent) {
         this.collapse()
       }
