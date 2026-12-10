@@ -1,20 +1,20 @@
 # Idea: upcoming `<bc-data-table>` features
 
-Status: **ideas, nothing started**. Suggested order: server-side mode first, then row expansion or sticky columns,
-depending on what users ask for. How the table works today: the `<bc-data-table>` notes in `CLAUDE.md`.
+Status: **ideas, nothing started**. Next: server-side mode. How the table works today: the `<bc-data-table>` notes in `CLAUDE.md`.
 
 Things to keep in mind for every feature below:
 
 - The row markup exists three times in the template (paginated rows, virtual rows, the hidden measuring grid); keep
   them in sync.
-- Virtual scrolling needs one fixed row height (`RecycleScroller` with `item-size`); anything that makes rows differ
-  in height only works in paginated mode, or needs `DynamicScroller`.
+- Virtual scrolling gives `RecycleScroller` a fixed row height (`item-size`), or with `expandable-rows` per-row sizes
+  (`size-field`, `scrollerRows`) measured from the detail panels; rows differing in height otherwise only work in
+  paginated mode.
 - Column widths come from the hidden `max-content` measuring grid (`measuredColumnWidths`, `minmax(<w>px, <w>fr)`
   tracks) or from `v-model:column-widths` (plain `<w>px` tracks); the rows read them from `--bc-data-table-grid-columns`.
 
 ## Larger features
 
-### 1. Server-side mode
+### Server-side mode
 
 The parent loads the rows from an API page by page instead of passing all of them.
 
@@ -25,26 +25,10 @@ The parent loads the rows from an API page by page instead of passing all of the
 - A `loading` prop fits well here (see below).
 - Open question: virtual scrolling with remote data (load blocks of rows as the user scrolls) or pagination only.
 
-### 2. Row expansion
-
-An `expanded` slot that shows a detail panel under a row (e.g. via a chevron cell, like the checkbox column).
-
-- Easy in paginated mode (rows already have a `min-height`, not a fixed height).
-- With virtual scrolling, rows can't simply grow: needs `DynamicScroller` (measured row heights) or an expanded row
-  rendered as an extra item of its own height.
-
-### 3. Sticky first column(s)
-
-Keep the first column(s) (e.g. name, or the checkbox column) visible while scrolling sideways, useful for wide
-tables like `data-table-02.json`.
-
-- `position: sticky; left: 0` on those cells in the header and the rows, with a background (needs a theme-aware
-  CSS variable, like `--data-table-row-selected`).
-- A prop such as `sticky-columns="1"`.
-- Pairs with pinning columns for reordering (see below): sticky columns shouldn't be draggable.
-
 ## Smaller additions
 
+- **Row expansion extras**: an expand-all button in the header, animating the opening.
+- **Sticky columns extras**: sticky columns on the right (e.g. actions), `sticky: true` per header.
 - **Selection extras**: shift-click to select a range of rows, and a single-select mode, e.g.
   `selectable-rows="single"` (would change `selectable-rows` from Boolean to Boolean | String). Both build on the
   existing selection code (`selectedKeys`, `setRowSelected()`).

@@ -8,7 +8,8 @@
           <bc-grid>
             <bc-grid-col :class="['p-1']" :xl="field.span" :lg="field.span" :sm="12" :xs="12" :md="field.span" v-for="(field, name) in config.formData" :key="name">
               <bc-card elevation="none" :class="['h-full']">
-                <bc-card-text>
+                <!-- the rating and the switcher are small: centered in their card, both ways -->
+                <bc-card-text :class="['rating', 'switcher'].includes(field.input) ? ['h-full', 'flex', 'align-items-center', 'justify-content-center'] : (field.input === 'checkbox' ? ['h-full', 'flex', 'align-items-center'] : null)">
                   <bc-text-field
                     v-if="field.input === 'text'"
                     v-model:value="field['model:value']"
@@ -85,12 +86,42 @@
                   <bc-alert color="discovery" variant="soft" :dismissible="false" v-if="['slider', 'range-slider'].includes(field.input)" :class="['m-1']">
                     <code-chunk :class="['text-center']">v-model:value: {{ JSON.stringify(field['model:value']) }}</code-chunk>
                   </bc-alert>
-                  <bc-radio-group
-                    v-if="field.input === 'radio-group'"
-                    v-model:value="field['model:value']"
-                    :name="field.name">
-                    <bc-radio v-for="item in field.radios" :value="item" :label="item" />
-                  </bc-radio-group>
+                  <template v-if="field.input === 'radio-group'">
+                    <bc-text-field-label :text="getLang[name]" :class="['mb-1', 'text-left']" />
+                    <bc-radio-group
+                      v-model:value="field['model:value']"
+                      :name="field.name">
+                      <bc-radio v-for="item in field.radios" :key="item" :value="item" :label="item" />
+                    </bc-radio-group>
+                  </template>
+                  <template v-if="field.input === 'checkbox-group'">
+                    <bc-text-field-label :text="getLang[name]" :class="['mb-1', 'text-left']" />
+                    <bc-checkbox-group
+                      v-model:value="field['model:value']"
+                      :name="field.name"
+                      :aria-label="getLang[name]"
+                      :select-all="field.selectAll"
+                      :items="field.items" />
+                  </template>
+                  <template v-if="field.input === 'btn-group'">
+                    <bc-text-field-label :text="getLang[name]" :class="['mb-1', 'text-left']" />
+                    <bc-btn-group
+                      v-model:selection="field['model:selection']"
+                      exclusive
+                      block
+                      :buttons="field.buttons" />
+                  </template>
+                  <template v-if="field.input === 'calendar'">
+                    <bc-text-field-label :text="getLang[name]" :class="['mb-1', 'text-left']" />
+                    <bc-container :class="['flex', 'justify-content-center']">
+                      <bc-calendar
+                        v-model:value="field['model:value']"
+                        range
+                        :months="field.months" />
+                    </bc-container>
+                    <bc-divider :class="['my-2']" />
+                    <code-chunk :class="['text-center']">v-model:value: {{ JSON.stringify(field['model:value']) }}</code-chunk>
+                  </template>
                   <bc-upload
                     v-if="field.input === 'upload'"
                     :label="field.label"

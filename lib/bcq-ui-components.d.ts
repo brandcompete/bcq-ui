@@ -778,6 +778,15 @@ declare module 'vue' {
       /** @default false */
       disabled?: boolean
       /** @default false */
+      expandableRows?: boolean
+      expanded?: any[]
+      /** @default 'chevron-right' */
+      expandIcon?: string
+      /** @default false */
+      expandOnClick?: boolean
+      /** @default 'Toggle row details' */
+      expandRowLabel?: string
+      /** @default false */
       filterable?: boolean
       filterDatePickerProps?: Record<string, any>
       filterLabels?: Record<string, any>
@@ -844,7 +853,11 @@ declare module 'vue' {
       /** @default 4 */
       searchInputGridSpan?: number
       /** @default false */
+      singleExpand?: boolean
+      /** @default false */
       sortable?: boolean
+      /** @default 0 */
+      stickyColumns?: number
       /** @default false */
       toggleColumns?: boolean
       visibleColumns?: any[]
@@ -872,6 +885,7 @@ declare module 'vue' {
       'onUpdate:filters'?: (...args: any[]) => any
       'onUpdate:columnWidths'?: (...args: any[]) => any
       'onUpdate:columnOrder'?: (...args: any[]) => any
+      'onUpdate:expanded'?: (...args: any[]) => any
       onRowClick?: (...args: any[]) => any
       onRowDblclick?: (...args: any[]) => any
     }>

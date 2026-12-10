@@ -7,6 +7,7 @@
   @update:filters="Function($event)"
   @update:column-order="Function($event)"
   @update:column-widths="Function($event)"
+  @update:expanded="Function($event)"
   v-model:visible-columns="Array"
   v-model:page="Number"
   v-model:items-per-page="Number"
@@ -14,9 +15,14 @@
   v-model:filters="Object"
   v-model:column-order="Array"
   v-model:column-widths="Object"
+  v-model:expanded="Array"
   :clickable-rows="Boolean"
   :color="String"
   :disabled="Boolean"
+  :expandable-rows="Boolean"
+  :expand-icon="String"
+  :expand-on-click="Boolean"
+  :expand-row-label="String"
   :filterable="Boolean"
   :filter-date-picker-props="Object"
   :filter-labels="Object"
@@ -52,7 +58,9 @@
   :search-input-align="String"
   :search-input-clearable="Boolean"
   :search-input-grid-span="Number"
+  :single-expand="Boolean"
   :sortable="Boolean"
+  :sticky-columns="Number"
   :toggle-columns="Boolean"
   :visible-columns-context-menu-height="String"
   :visible-columns-context-menu-width="String"
@@ -65,6 +73,7 @@
   :zebra-rows="Boolean">
     <template v-slot:header>optional header slot</template>
     <template v-slot:footer>optional footer slot</template>
+    <template v-slot:expanded="{ item, index }">detail panel of an expanded row (expandable-rows)</template>
     <!-- examples of custom components, check the header props example how to define them -->
     <template v-slot:first-name="slotProps">
       <!-- check documentation and the Headers, Items and Visible Columns Props section -->

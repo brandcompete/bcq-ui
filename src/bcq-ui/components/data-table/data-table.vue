@@ -12,10 +12,11 @@
       <div role="table" :aria-rowcount="rows.length + 1" :class="tableCssClasses" :style="tableStyle">
         <div ref="header" role="rowgroup" :class="theadCssClasses" @contextmenu.prevent="showVisibleColumnsContextMenu" @wheel.passive="onHeaderWheel">
           <div role="row" aria-rowindex="1" :class="theadTrCssClasses" :style="headerRowStyle">
-            <div v-if="selectableRows" role="columnheader" :class="[thCssClasses, `${baseCss}-select-cell`]" @click.stop @dblclick.stop>
+            <div v-if="expandableRows" role="columnheader" :aria-label="expandRowLabel" :class="[thCssClasses, `${baseCss}-expand-cell`, stickyCellCssClasses(0)]" :style="stickyCellStyle(0)" @click.stop @dblclick.stop />
+            <div v-if="selectableRows" role="columnheader" :class="[thCssClasses, `${baseCss}-select-cell`, stickyCellCssClasses(selectTrack)]" :style="stickyCellStyle(selectTrack)" @click.stop @dblclick.stop>
               <bc-checkbox :block="false" :checked="allRowsSelected" :indeterminate="someRowsSelected && !allRowsSelected" :icon-provider="iconProvider" :aria-label="selectAllLabel" @update:checked="setAllRowsSelected" />
             </div>
-            <div role="columnheader" v-for="(header, index) in columns" :key="header.value" :aria-sort="ariaSort(header.value)" :class="[thCssClasses, sortable ? ['cursor-pointer', 'select-none'] : null, isColumnResizable(header) ? `${baseCss}-resizable-cell` : null, reorderableColumns ? `${baseCss}-reorderable-cell` : null, reorderColumn === header.value ? `${baseCss}-reorder-source` : null, header.cssClasses || []]" :data-col="header.value" @pointerdown="startReorder(header, $event)" @click="onHeaderClick(header)">
+            <div role="columnheader" v-for="(header, index) in columns" :key="header.value" :aria-sort="ariaSort(header.value)" :class="[thCssClasses, sortable ? ['cursor-pointer', 'select-none'] : null, isColumnResizable(header) ? `${baseCss}-resizable-cell` : null, reorderableColumns ? `${baseCss}-reorderable-cell` : null, reorderColumn === header.value ? `${baseCss}-reorder-source` : null, stickyCellCssClasses(leadingTracks + index), header.cssClasses || []]" :style="stickyCellStyle(leadingTracks + index)" :data-col="header.value" @pointerdown="startReorder(header, $event)" @click="onHeaderClick(header)">
               <span v-text="header.label" :class="['inline-block']" />
               <span v-if="sortable" :class="[`${baseCss}-sort-icons`, 'inline-flex', 'flex-column', 'align-middle', 'ml-1']" aria-hidden="true">
                 <bc-icon name="chevron-up" size="1.5" :provider="iconProvider" :class="sortIconCssClasses(header.value, 'ascending')" />
@@ -50,13 +51,22 @@
         </div>
         <!-- pagination: only the current page's rows are rendered -->
         <div v-if="paginatedRows" ref="pagedBody" role="rowgroup" :class="tBodyCssClasses" @scroll.passive="syncHeaderScroll">
-          <div role="row" v-for="(row, index) in pagedRows" :key="row.key" :aria-rowindex="pageOffset + index + 2" :class="[tBodyTrCssClasses, zebraRows && index % 2 ? `${baseCss}-table-body-row-even` : null, selectableRows && isRowSelected(row.item) ? `${baseCss}-table-body-row-selected` : null]" :style="pagedRowStyle" @dblclick="onDblClick(row.item)" @click="onRowClick(row.item)">
-            <div v-if="selectableRows" role="cell" :class="[`${baseCss}-table-cell`, `${baseCss}-select-cell`]" @click.stop @dblclick.stop>
+          <div role="row" v-for="(row, index) in pagedRows" :key="row.key" :aria-rowindex="pageOffset + index + 2" :class="[tBodyTrCssClasses, zebraRows && index % 2 ? `${baseCss}-table-body-row-even` : null, selectableRows && isRowSelected(row.item) ? `${baseCss}-table-body-row-selected` : null, isRowExpanded(row.item) ? `${baseCss}-table-body-row-expanded` : null]" :style="pagedRowStyle" @dblclick="onDblClick(row.item)" @click="onRowClick(row.item)">
+            <div v-if="expandableRows" role="cell" :class="[`${baseCss}-table-cell`, `${baseCss}-expand-cell`, stickyCellCssClasses(0)]" :style="stickyCellStyle(0)" @click.stop @dblclick.stop>
+              <button type="button" :aria-expanded="isRowExpanded(row.item) ? 'true' : 'false'" :aria-controls="isRowExpanded(row.item) ? expandedPanelId(row.key) : null" :aria-label="expandRowLabel" :class="[`${baseCss}-expand-button`, isRowExpanded(row.item) ? `${baseCss}-expand-button-open` : null]" @click="toggleRowExpanded(row.item)">
+                <bc-icon :name="expandIcon" :provider="iconProvider" />
+              </button>
+            </div>
+            <div v-if="selectableRows" role="cell" :class="[`${baseCss}-table-cell`, `${baseCss}-select-cell`, stickyCellCssClasses(selectTrack)]" :style="stickyCellStyle(selectTrack)" @click.stop @dblclick.stop>
               <bc-checkbox :block="false" :checked="isRowSelected(row.item)" :icon-provider="iconProvider" @update:checked="setRowSelected(row.item, $event)" />
             </div>
-            <div role="cell" v-for="header in columns" :key="header.value" :class="[tdCssClasses, header.cssClasses || [], row.item[header.value]?.cssClasses || []]" :data-col="header.value">
+            <div role="cell" v-for="(header, columnIndex) in columns" :key="header.value" :class="[tdCssClasses, stickyCellCssClasses(leadingTracks + columnIndex), header.cssClasses || [], row.item[header.value]?.cssClasses || []]" :style="stickyCellStyle(leadingTracks + columnIndex)" :data-col="header.value">
               <slot v-if="cellSlot(header, row.item)" :name="cellSlot(header, row.item)" :data="row.item[header.value]" />
-              <template v-else>{{ row.item[header.value] }}</template>
+              <span v-else :class="`${baseCss}-cell-text`">{{ row.item[header.value] }}</span>
+            </div>
+            <!-- row expansion: the detail panel spans every column, under the cells -->
+            <div v-if="expandableRows && isRowExpanded(row.item)" :ref="el => observeExpandedPanel(el, row.key)" :id="expandedPanelId(row.key)" role="cell" :aria-colspan="columns.length + leadingTracks" :class="[`${baseCss}-expanded-panel`]" @click.stop @dblclick.stop>
+              <slot name="expanded" :item="row.item" :index="row.key" />
             </div>
           </div>
           <bc-container v-if="!rows.length" v-text="noMatchingRecordsFoundLabel" :class="['text-center', 'p-3', 'opacity-50', 'text-xs', 'uppercase', 'font-semibold']" />
@@ -68,20 +78,30 @@
           role="rowgroup"
           key-field="key"
           skip-hover
-          :items="rows"
-          :item-size="rowSize"
+          size-field="size"
+          :items="scrollerRows"
+          :item-size="expandableRows ? null : rowSize"
           :page-mode="!height"
           :style="height ? {height} : null"
           :class="tBodyCssClasses"
           @scroll.passive="syncHeaderScroll">
           <template v-slot="{item: row, index}">
-            <div role="row" :aria-rowindex="index + 2" :class="[tBodyTrCssClasses, zebraRows && index % 2 ? `${baseCss}-table-body-row-even` : null, selectableRows && isRowSelected(row.item) ? `${baseCss}-table-body-row-selected` : null]" :style="bodyRowStyle" @dblclick="onDblClick(row.item)" @click="onRowClick(row.item)">
-              <div v-if="selectableRows" role="cell" :class="[`${baseCss}-table-cell`, `${baseCss}-select-cell`]" @click.stop @dblclick.stop>
+            <div role="row" :aria-rowindex="index + 2" :class="[tBodyTrCssClasses, zebraRows && index % 2 ? `${baseCss}-table-body-row-even` : null, selectableRows && isRowSelected(row.item) ? `${baseCss}-table-body-row-selected` : null, isRowExpanded(row.item) ? `${baseCss}-table-body-row-expanded` : null]" :style="virtualRowStyle(row)" @dblclick="onDblClick(row.item)" @click="onRowClick(row.item)">
+              <div v-if="expandableRows" role="cell" :class="[`${baseCss}-table-cell`, `${baseCss}-expand-cell`, stickyCellCssClasses(0)]" :style="stickyCellStyle(0)" @click.stop @dblclick.stop>
+                <button type="button" :aria-expanded="isRowExpanded(row.item) ? 'true' : 'false'" :aria-controls="isRowExpanded(row.item) ? expandedPanelId(row.key) : null" :aria-label="expandRowLabel" :class="[`${baseCss}-expand-button`, isRowExpanded(row.item) ? `${baseCss}-expand-button-open` : null]" @click="toggleRowExpanded(row.item)">
+                  <bc-icon :name="expandIcon" :provider="iconProvider" />
+                </button>
+              </div>
+              <div v-if="selectableRows" role="cell" :class="[`${baseCss}-table-cell`, `${baseCss}-select-cell`, stickyCellCssClasses(selectTrack)]" :style="stickyCellStyle(selectTrack)" @click.stop @dblclick.stop>
                 <bc-checkbox :block="false" :checked="isRowSelected(row.item)" :icon-provider="iconProvider" @update:checked="setRowSelected(row.item, $event)" />
               </div>
-              <div role="cell" v-for="header in columns" :key="header.value" :class="[tdCssClasses, header.cssClasses || [], row.item[header.value]?.cssClasses || []]" :data-col="header.value">
+              <div role="cell" v-for="(header, columnIndex) in columns" :key="header.value" :class="[tdCssClasses, stickyCellCssClasses(leadingTracks + columnIndex), header.cssClasses || [], row.item[header.value]?.cssClasses || []]" :style="stickyCellStyle(leadingTracks + columnIndex)" :data-col="header.value">
                 <slot v-if="cellSlot(header, row.item)" :name="cellSlot(header, row.item)" :data="row.item[header.value]" />
-                <template v-else>{{ row.item[header.value] }}</template>
+                <span v-else :class="`${baseCss}-cell-text`">{{ row.item[header.value] }}</span>
+              </div>
+              <!-- row expansion: the detail panel spans every column, under the cells -->
+              <div v-if="expandableRows && isRowExpanded(row.item)" :ref="el => observeExpandedPanel(el, row.key)" :id="expandedPanelId(row.key)" role="cell" :aria-colspan="columns.length + leadingTracks" :class="[`${baseCss}-expanded-panel`]" @click.stop @dblclick.stop>
+                <slot name="expanded" :item="row.item" :index="row.key" />
               </div>
             </div>
           </template>
@@ -197,6 +217,9 @@ const REORDER_SCROLL_EDGE = 40
 const REORDER_SCROLL_STEP = 16
 // row height used until the first measurement
 const DEFAULT_ROW_HEIGHT = 32
+// row expansion: the width (px) of the expand column, and the height assumed for a detail panel until it is measured
+const EXPAND_COLUMN_WIDTH = 40
+const DEFAULT_EXPANDED_HEIGHT = 120
 // the column filters' texts, merged with the filter-labels prop
 const DEFAULT_FILTER_LABELS = {
   text: 'Filter...',
@@ -270,7 +293,13 @@ export default {
       // the header value of the select filter whose list is open
       openFilter: null,
       // keys (itemKey values, or the item objects themselves) of the selected rows
-      selectedKeys: new Set(this.selected.map(item => this.rowKey(item)))
+      selectedKeys: new Set(this.selected.map(item => this.rowKey(item))),
+      // keys of the expanded rows (like selectedKeys), and the measured heights of their detail panels by row index
+      expandedKeys: new Set(this.expanded.map(item => this.rowKey(item))),
+      expandedHeights: {},
+      // sticky columns: the left offset (px) of every sticky track, and the rows area's visible width
+      stickyLefts: [],
+      bodyWidth: 0
     }
   },
   emits: [
@@ -281,6 +310,7 @@ export default {
     'update:filters',
     'update:columnWidths',
     'update:columnOrder',
+    'update:expanded',
     'row-click',
     'row-dblclick'
   ],
@@ -307,6 +337,28 @@ export default {
     disabled: {
       type: Boolean,
       default: false
+    },
+    expandableRows: {
+      type: Boolean,
+      default: false
+    },
+    expanded: {
+      type: Array,
+      default () {
+        return []
+      }
+    },
+    expandIcon: {
+      type: String,
+      default: 'chevron-right'
+    },
+    expandOnClick: {
+      type: Boolean,
+      default: false
+    },
+    expandRowLabel: {
+      type: String,
+      default: 'Toggle row details'
     },
     filterable: {
       type: Boolean,
@@ -500,9 +552,17 @@ export default {
         return value > 0 && value <= 12
       }
     },
+    singleExpand: {
+      type: Boolean,
+      default: false
+    },
     sortable: {
       type: Boolean,
       default: false
+    },
+    stickyColumns: {
+      type: Number,
+      default: 0
     },
     toggleColumns: {
       type: Boolean,
@@ -719,6 +779,27 @@ export default {
     rowSize () {
       return this.rowHeight || this.measuredRowHeight || DEFAULT_ROW_HEIGHT
     },
+    // the tracks before the data columns: the expand column, then the selection column
+    leadingTracks () {
+      return (this.expandableRows ? 1 : 0) + (this.selectableRows ? 1 : 0)
+    },
+    selectTrack () {
+      return this.expandableRows ? 1 : 0
+    },
+    // sticky-columns counts the data columns; the expand and selection columns stick with them
+    stickyTrackCount () {
+      return this.stickyColumns > 0 ? this.leadingTracks + Math.min(this.stickyColumns, this.columns.length) : 0
+    },
+    // virtual scrolling with expandable rows: every row has its own size (an expanded one includes its panel)
+    scrollerRows () {
+      if (!this.expandableRows) {
+        return this.rows
+      }
+      return this.rows.map(row => ({
+        ...row,
+        size: this.isRowExpanded(row.item) ? this.rowSize + (this.expandedHeights[row.key] ?? DEFAULT_EXPANDED_HEIGHT) : this.rowSize
+      }))
+    },
     // fixed minimum (measured) width for every column, extra space is shared proportionally
     gridTemplateColumns () {
       const columns = this.columns.map(header => {
@@ -734,10 +815,13 @@ export default {
       if (this.selectableRows) {
         columns.unshift(this.selectColumnWidth ? `${this.selectColumnWidth}px` : 'max-content')
       }
+      if (this.expandableRows) {
+        columns.unshift(`${EXPAND_COLUMN_WIDTH}px`)
+      }
       return columns.join(' ') || 'auto'
     },
     columnsMinWidth () {
-      return this.columns.reduce((sum, header) => sum + (this.currentColumnWidths[header.value] || this.measuredColumnWidths[header.value] || 0), this.selectableRows ? this.selectColumnWidth : 0)
+      return this.columns.reduce((sum, header) => sum + (this.currentColumnWidths[header.value] || this.measuredColumnWidths[header.value] || 0), (this.selectableRows ? this.selectColumnWidth : 0) + (this.expandableRows ? EXPAND_COLUMN_WIDTH : 0))
     },
     // selection state of the rows matching the search (all pages)
     allRowsSelected () {
@@ -749,10 +833,19 @@ export default {
     // the rows area scrolls horizontally (so its scrollbars stay in view), the header follows it
     tableStyle () {
       // the rows read the columns from a variable: changing them (e.g. while resizing) doesn't re-render every row
-      return {
+      const style = {
         '--bc-data-table-columns-min-width': `${this.columnsMinWidth}px`,
-        '--bc-data-table-grid-columns': this.gridTemplateColumns
+        '--bc-data-table-grid-columns': this.gridTemplateColumns,
+        '--bc-data-table-body-width': this.bodyWidth ? `${this.bodyWidth}px` : '100%',
+        // sticky cells stretch to the row's height (to cover what scrolls under them) and align their content themselves
+        '--bc-data-table-y-align': this.yAlign,
+        '--bc-data-table-x-justify': {left: 'flex-start', center: 'center', right: 'flex-end'}[this.xAlign]
       }
+      // the sticky cells read their offsets from variables too
+      this.stickyLefts.forEach((left, track) => {
+        style[`--bc-data-table-sticky-${track}`] = `${left}px`
+      })
+      return style
     },
     headerRowStyle () {
       return {
@@ -767,13 +860,9 @@ export default {
     pagedRowStyle () {
       return {
         alignItems: this.yAlign,
-        minHeight: `${this.rowSize}px`
-      }
-    },
-    bodyRowStyle () {
-      return {
-        alignItems: this.yAlign,
-        height: `${this.rowSize}px`
+        minHeight: `${this.rowSize}px`,
+        // expandable: the cells on the first line, the detail panel on the second
+        gridTemplateRows: this.expandableRows ? 'minmax(0, 1fr) auto' : null
       }
     },
     componentCssClasses () {
@@ -787,6 +876,8 @@ export default {
         this.paginatedRows ? null : 'overflow-hidden',
         this.resizingColumn ? `${baseCss}-resizing` : null,
         this.reorderColumn ? `${baseCss}-reordering` : null,
+        this.stickyTrackCount ? `${baseCss}-has-sticky` : null,
+        this.filterable ? `${baseCss}-filterable` : null,
         'w-full'
       ]
     },
@@ -848,7 +939,10 @@ export default {
   watch: {
     // re-measure when the measured content changes (the ResizeObserver misses changes that keep the grid's size)
     columns () {
-      this.$nextTick(this.measure)
+      this.$nextTick(() => {
+        this.measure()
+        this.observeSticky()
+      })
     },
     measuredItems () {
       this.$nextTick(this.measure)
@@ -905,6 +999,16 @@ export default {
         this.selectedKeys = new Set(keys)
       }
     },
+    // v-model:expanded changed by the parent
+    expanded (value) {
+      const keys = value.map(item => this.rowKey(item))
+      if (keys.length !== this.expandedKeys.size || keys.some(key => !this.expandedKeys.has(key))) {
+        this.expandedKeys = new Set(keys)
+      }
+    },
+    stickyTrackCount () {
+      this.$nextTick(this.observeSticky)
+    },
     // drop the selected keys whose rows are gone (e.g. items reloaded without an item-key)
     items () {
       const keys = new Set(this.items.map(item => this.rowKey(item)))
@@ -912,6 +1016,11 @@ export default {
       if (kept.length !== this.selectedKeys.size) {
         this.selectedKeys = new Set(kept)
         this.emitSelected()
+      }
+      const keptExpanded = [...this.expandedKeys].filter(key => keys.has(key))
+      if (keptExpanded.length !== this.expandedKeys.size) {
+        this.expandedKeys = new Set(keptExpanded)
+        this.emitExpanded()
       }
     },
     // stay on an existing page when the rows shrink
@@ -929,6 +1038,8 @@ export default {
   },
   beforeUnmount () {
     this.resizeObserver?.disconnect()
+    this.stickyObserver?.disconnect()
+    this.panelObserver?.disconnect()
     cancelAnimationFrame(this.reorderScrollFrame)
   },
   methods: {
@@ -976,6 +1087,7 @@ export default {
       this.resizeObserver = new ResizeObserver(() => this.measure())
       this.resizeObserver.observe(this.$refs.measure)
       this.observeBody()
+      this.observeSticky()
       this.syncFilterInputs()
     },
     // the header can't be scrolled by the user (overflow: hidden), it mirrors the rows' horizontal scroll
@@ -983,6 +1095,9 @@ export default {
       if (this.$refs.header) {
         this.$refs.header.scrollLeft = $event.target.scrollLeft
       }
+      // the last sticky column casts a shadow once the rows are scrolled sideways; an attribute, not a class binding, so
+      // scrolling never re-renders the table
+      this.$el.toggleAttribute('data-scrolled-x', $event.target.scrollLeft > 0)
     },
     // horizontal wheel/trackpad scrolling over the header scrolls the rows
     onHeaderWheel ($event) {
@@ -1085,6 +1200,123 @@ export default {
       this.measuredRowHeight = height ? Math.ceil(height + border) : null
       const body = this.bodyEl()
       this.scrollbarWidth = body && this.height && !this.paginatedRows ? body.offsetWidth - body.clientWidth : 0
+      this.bodyWidth = body ? body.clientWidth : 0
+      this.measureSticky()
+    },
+    // sticky columns: each offset is the width of the header cells before it (the header has the rows' tracks); not
+    // offsetLeft, which includes the shift of a cell that is stuck while scrolled
+    measureSticky () {
+      const row = this.$refs.header?.firstElementChild
+      const cells = row ? [...row.querySelectorAll(':scope > [role="columnheader"]')].slice(0, this.stickyTrackCount) : []
+      let left = 0
+      const lefts = cells.map(cell => {
+        const offset = left
+        left += cell.getBoundingClientRect().width
+        return Math.round(offset * 100) / 100
+      })
+      if (lefts.join() !== this.stickyLefts.join()) {
+        this.stickyLefts = lefts
+      }
+    },
+    // the offsets change with the widths of the sticky header cells (resizing, filters, fonts)
+    observeSticky () {
+      this.stickyObserver?.disconnect()
+      const row = this.$refs.header?.firstElementChild
+      if (!row || !this.stickyTrackCount) {
+        this.stickyLefts = []
+        return
+      }
+      this.stickyObserver = this.stickyObserver || new ResizeObserver(() => this.measureSticky())
+      ;[...row.querySelectorAll(':scope > [role="columnheader"]')].slice(0, this.stickyTrackCount).forEach(cell => this.stickyObserver.observe(cell))
+      this.measureSticky()
+    },
+    stickyCellCssClasses (track) {
+      if (track >= this.stickyTrackCount) {
+        return null
+      }
+      return [
+        `${this.baseCss}-sticky-cell`,
+        track === this.stickyTrackCount - 1 ? `${this.baseCss}-sticky-cell-last` : null
+      ]
+    },
+    // a fixed variable name per track: a changed offset doesn't re-render the rows
+    stickyCellStyle (track) {
+      return track < this.stickyTrackCount ? {left: `var(--bc-data-table-sticky-${track}, 0px)`} : null
+    },
+    // virtual rows have a fixed height: the measured one, plus the detail panel when expanded
+    virtualRowStyle (row) {
+      return {
+        alignItems: this.yAlign,
+        height: `${row.size || this.rowSize}px`,
+        gridTemplateRows: this.expandableRows ? 'minmax(0, 1fr) auto' : null
+      }
+    },
+    // row expansion
+    isRowExpanded (item) {
+      return this.expandableRows && this.expandedKeys.has(this.rowKey(item))
+    },
+    toggleRowExpanded (item) {
+      this.setRowExpanded(item, !this.isRowExpanded(item))
+    },
+    // public: expands or collapses a row (single-expand collapses the others)
+    setRowExpanded (item, expanded) {
+      const key = this.rowKey(item)
+      if (expanded) {
+        if (this.singleExpand) {
+          this.expandedKeys.clear()
+        }
+        this.expandedKeys.add(key)
+      } else {
+        this.expandedKeys.delete(key)
+      }
+      this.emitExpanded()
+    },
+    // public: collapses every row
+    collapseRows () {
+      if (this.expandedKeys.size) {
+        this.expandedKeys.clear()
+        this.emitExpanded()
+      }
+    },
+    emitExpanded () {
+      this.$emit('update:expanded', toRaw(this.items).filter(item => this.expandedKeys.has(this.rowKey(item))))
+    },
+    expandedPanelId (key) {
+      return `${this.id}-expanded-${key}`
+    },
+    // virtual scrolling: the detail panels report their heights, which become part of their rows' sizes; the ref
+    // function is called with null when the panel goes, and the closure knows which row it was
+    observeExpandedPanel (el, key) {
+      if (this.paginatedRows) {
+        return
+      }
+      if (!this.panelObserver) {
+        this.panelElements = new Map()
+        this.panelKeys = new WeakMap()
+        this.panelObserver = new ResizeObserver(entries => {
+          const heights = {}
+          entries.forEach(entry => {
+            const rowKey = this.panelKeys.get(entry.target)
+            const height = Math.ceil(entry.target.offsetHeight)
+            if (rowKey !== undefined && height && this.expandedHeights[rowKey] !== height) {
+              heights[rowKey] = height
+            }
+          })
+          if (Object.keys(heights).length) {
+            this.expandedHeights = {...this.expandedHeights, ...heights}
+          }
+        })
+      }
+      const previous = this.panelElements.get(key)
+      if (previous && previous !== el) {
+        this.panelObserver.unobserve(previous)
+        this.panelElements.delete(key)
+      }
+      if (el) {
+        this.panelElements.set(key, el)
+        this.panelKeys.set(el, key)
+        this.panelObserver.observe(el)
+      }
     },
     // both arrows are always shown, the one of the column's current sort direction at full opacity
     sortIconCssClasses (key, direction) {
@@ -1123,6 +1355,9 @@ export default {
       this.$emit('row-dblclick', item)
     },
     onRowClick (item) {
+      if (this.expandOnClick) {
+        this.toggleRowExpanded(item)
+      }
       this.$emit('row-click', item)
     },
     isColumnFilterable (header) {
@@ -1383,7 +1618,7 @@ export default {
     // column reordering: a press on a header (not on its filter or resize handle) becomes a drag once the pointer
     // moves REORDER_THRESHOLD px; the pointer is captured, so the drag goes on outside the header
     startReorder (header, $event) {
-      if (!this.reorderableColumns || $event.button !== 0 || $event.target.closest(`.${this.baseCss}-filter, .${this.baseCss}-resize-handle`)) {
+      if (!this.reorderableColumns || this.columns.indexOf(header) < this.stickyTrackCount - this.leadingTracks || $event.button !== 0 || $event.target.closest(`.${this.baseCss}-filter, .${this.baseCss}-resize-handle`)) {
         return
       }
       const cell = $event.currentTarget
@@ -1438,6 +1673,7 @@ export default {
       if (index === -1) {
         index = cells.length
       }
+      index = Math.max(index, this.stickyTrackCount - this.leadingTracks)
       const from = this.columns.findIndex(header => header.value === this.reorderColumn)
       if (index === from || index === from + 1) {
         this.dropIndex = null
@@ -1542,34 +1778,174 @@ export default {
 
 .bc-data-table.bc-data-table-hoverable .bc-data-table-table-body-row:hover
 {
+  --bc-data-table-row-tint: var(--data-table-row-\:hover);
   background: var(--data-table-row-\:hover);
 }
 
 .bc-data-table.bc-data-table-zebra-rows .bc-data-table-table-body-row-even
 {
+  --bc-data-table-row-tint: var(--data-table-zebra-rows-even);
   background: var(--data-table-zebra-rows-even);
 }
 
 /* after zebra-rows and hover, with the same specificity */
 .bc-data-table .bc-data-table-table-body-row.bc-data-table-table-body-row-selected
 {
+  --bc-data-table-row-tint: var(--data-table-row-selected);
   background: var(--data-table-row-selected);
 }
 
 /* dark theme: light tints instead of dark ones (the fallbacks serve copies of variables.css older than these variables) */
 .bc-app-theme-dark .bc-data-table.bc-data-table-hoverable .bc-data-table-table-body-row:hover
 {
+  --bc-data-table-row-tint: var(--data-table-row-\:hover-dark, rgba(255, 255, 255, .11));
   background: var(--data-table-row-\:hover-dark, rgba(255, 255, 255, .11));
 }
 
 .bc-app-theme-dark .bc-data-table.bc-data-table-zebra-rows .bc-data-table-table-body-row-even
 {
+  --bc-data-table-row-tint: var(--data-table-zebra-rows-even-dark, rgba(255, 255, 255, .07));
   background: var(--data-table-zebra-rows-even-dark, rgba(255, 255, 255, .07));
 }
 
 .bc-app-theme-dark .bc-data-table .bc-data-table-table-body-row.bc-data-table-table-body-row-selected
 {
+  --bc-data-table-row-tint: var(--data-table-row-selected-dark, rgba(255, 255, 255, .15));
   background: var(--data-table-row-selected-dark, rgba(255, 255, 255, .15));
+}
+
+/* sticky columns: stay at their offset while the rest scrolls under them; opaque, with the row's tint painted on top,
+   and as high as the row (the div raises the specificity above .bc-data-table-resizable-cell's position: relative) */
+.bc-data-table div.bc-data-table-sticky-cell
+{
+  position: sticky;
+  z-index: 1;
+  align-self: stretch;
+  background-color: var(--data-table-sticky-background, var(--card-background-light));
+  background-image: linear-gradient(var(--bc-data-table-row-tint, transparent), var(--bc-data-table-row-tint, transparent));
+}
+
+.bc-app-theme-dark .bc-data-table div.bc-data-table-sticky-cell
+{
+  background-color: var(--data-table-sticky-background-dark, var(--card-background-dark));
+}
+
+/* stretched, a sticky cell aligns its content like the row aligns the other cells (a filterable header stretches every
+   cell anyway, with the filter under the label) */
+.bc-data-table .bc-data-table-table-body div.bc-data-table-sticky-cell,
+.bc-data-table:not(.bc-data-table-filterable) .bc-data-table-table-header div.bc-data-table-sticky-cell
+{
+  display: flex;
+  align-items: var(--bc-data-table-y-align, center);
+  justify-content: var(--bc-data-table-x-justify, flex-start);
+}
+
+.bc-data-table .bc-data-table-table-body div.bc-data-table-sticky-cell:not(.bc-data-table-select-cell):not(.bc-data-table-expand-cell) > *
+{
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bc-data-table div.bc-data-table-sticky-cell.bc-data-table-select-cell,
+.bc-data-table div.bc-data-table-sticky-cell.bc-data-table-expand-cell
+{
+  align-items: center;
+  justify-content: center;
+}
+
+.bc-data-table .bc-data-table-sticky-cell .bc-data-table-cell-text
+{
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* a shadow on the last sticky column while the rows are scrolled sideways */
+.bc-data-table .bc-data-table-sticky-cell-last
+{
+  transition: box-shadow .15s;
+}
+
+.bc-data-table[data-scrolled-x] .bc-data-table-sticky-cell-last
+{
+  box-shadow: 6px 0 6px -4px rgba(0, 0, 0, .25);
+}
+
+.bc-app-theme-dark .bc-data-table[data-scrolled-x] .bc-data-table-sticky-cell-last
+{
+  box-shadow: 6px 0 6px -4px rgba(0, 0, 0, .6);
+}
+
+/* the scroller clips its rows' wrapper, which would make it the sticky cells' scroll container */
+.bc-data-table.bc-data-table-has-sticky .bc-data-table-table-body .vue-recycle-scroller__item-wrapper
+{
+  overflow: visible;
+}
+
+/* row expansion: the chevron button, turned down while the row is open */
+.bc-data-table .bc-data-table-expand-cell
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bc-data-table .bc-data-table-expand-button
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.bc-data-table .bc-data-table-expand-button:hover,
+.bc-data-table .bc-data-table-expand-button:focus-visible
+{
+  background: rgba(0, 0, 0, .08);
+  outline: none;
+}
+
+.bc-app-theme-dark .bc-data-table .bc-data-table-expand-button:hover,
+.bc-app-theme-dark .bc-data-table .bc-data-table-expand-button:focus-visible
+{
+  background: rgba(255, 255, 255, .12);
+}
+
+.bc-data-table .bc-data-table-expand-button .bc-icon
+{
+  transition: transform .15s;
+}
+
+.bc-data-table .bc-data-table-expand-button-open .bc-icon
+{
+  transform: rotate(90deg);
+}
+
+/* the detail panel: the row's second line, as wide as the visible rows area and kept in view while scrolling sideways */
+.bc-data-table .bc-data-table-expanded-panel
+{
+  grid-column: 1 / -1;
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--bc-data-table-body-width, 100%);
+  white-space: normal;
+  cursor: auto;
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+  .bc-data-table .bc-data-table-expand-button .bc-icon,
+  .bc-data-table .bc-data-table-sticky-cell-last
+  {
+    transition: none;
+  }
 }
 
 /* the sort arrows, stacked: each icon box is cut to the chevron's height (the glyph overflows it, centered) */

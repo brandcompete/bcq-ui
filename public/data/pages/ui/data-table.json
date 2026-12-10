@@ -64,6 +64,26 @@
     "page": 0,
     "paginatedRows": false,
     "reorderableColumns": false,
+    "expandableRows": true,
+    "singleExpand": false,
+    "stickyColumns": [
+      "1"
+    ],
+    "stickyColumnsOptions": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "expandedFields": [
+      "company",
+      "email",
+      "phone",
+      "address",
+      "country",
+      "registered",
+      "created"
+    ],
     "resizableColumns": false,
     "itemsPerPage": 10,
     "searchable": false,
@@ -88,6 +108,7 @@
       "props": {
         "<code>v-model</code>:column-order": ["Array", false, "[]", "The columns' order, as header <code>value</code>s, e.g. <code>['lastName', 'firstName', 'age']</code>; set by dragging the headers (if <code>reorderable-columns</code> is enabled), and a new array listing every header (hidden ones included) is emitted on each drop. Headers it doesn't list follow in the order of <code>headers</code>; the <code>headers</code> array itself is never modified. Pass it back in to persist the order"],
         "<code>v-model</code>:column-widths": ["Object", false, "{}", "Fixed column widths in <code>px</code>, keyed by header <code>value</code>, e.g. <code>{ firstName: 180, age: 80 }</code>; set by dragging the header edges (if <code>resizable-columns</code> is enabled), and a new object is emitted when a drag ends. Columns without one get their measured width and share the remaining space. Pass it back in to persist the widths"],
+        "<code>v-model</code>:expanded": ["Array", false, "[]", "Expanded items (if <code>expandable-rows</code> is enabled), matched like <code>v-model:selected</code>: by <code>item-key</code>, else by the item objects themselves"],
         "<code>v-model</code>:filters": ["Object", false, "{}", "Column filters (if <code>filterable</code> is enabled), keyed by header <code>value</code>: a string for <code>text</code> columns, <code>{ min, max }</code> (either may be left out) for <code>number</code> columns, an array of the checked values for <code>select</code> columns, <code>[start, end]</code> (ISO dates) for <code>date</code> columns, <code>true</code> or <code>false</code> for <code>boolean</code> columns, e.g. <code>{ firstName: 'jo', age: { min: 30 }, gender: ['female'] }</code>. Filters of hidden columns are kept, but don't apply. A new object is emitted on every change"],
         "<code>v-model</code>:items-per-page": ["Number", false, 10, "Rows per page (if <code>paginated-rows</code> is enabled)"],
         "<code>v-model</code>:page": ["Number", false, 0, "Current page, zero-based (if <code>paginated-rows</code> is enabled)"],
@@ -96,6 +117,10 @@
         "clickable-rows": ["Boolean", false, false, "Sets the rows cursor to <code>pointer</code>"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, applied to the <a href='/ui/pager' v-link>pager</a> buttons (if <code>paginated-rows</code> is enabled) and the column filters' <code>boolean</code> buttons and <code>date</code> pickers (if <code>filterable</code> is enabled)"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "expandable-rows": ["Boolean", false, false, "Adds a column of chevron buttons that open a detail panel under the row, filled by the <code>expanded</code> slot. The panel is as wide as the visible table and stays in view while scrolling sideways. Works with pagination and with virtual scrolling (the panels' heights are measured)"],
+        "expand-icon": ["String", false, "'chevron-right'", "Icon of the expand buttons, turned down while the row is open"],
+        "expand-on-click": ["Boolean", false, false, "Clicking a row also opens or closes its detail panel"],
+        "expand-row-label": ["String", false, "'Toggle row details'", "Accessible name of the expand buttons and their column"],
         "filterable": ["Boolean", false, false, "Shows a filter under every column header's label and sort icon. A row must match every filter (and the search, if <code>searchable</code>); the filters apply before sorting and paging. Per header, <code>filterType</code> (<code>'text'</code>, the default: contains, case-insensitive; <code>'number'</code>: min/max; <code>'select'</code>: a list of the column's values, or of <code>filterItems</code>; <code>'date'</code>: a <a href='/forms/date-picker' v-link>date picker</a> range, matching the date as written at the start of a cell, e.g. 2015-08-03 for <code>'2015-08-03T11:36:29 -03:00'</code>; <code>'boolean'</code>: any/yes/no, reading <code>true</code>, <code>1</code>, <code>'yes'</code>, <code>'on'</code> as yes and <code>false</code>, <code>0</code>, <code>'no'</code>, <code>'off'</code> as no; empty cells match neither), a custom <code>filter</code> function or <code>filterable: false</code> can be set (check the code samples above)"],
         "filter-date-picker-props": ["Object", false, "{}", "Props passed to the <a href='/forms/date-picker' v-link>date pickers</a> of the <code>date</code> column filters, e.g. <code>{ locale: 'de-DE' }</code>"],
         "filter-labels": ["Object", false, "{}", "Texts of the column filters (if <code>filterable</code> is enabled), merged over <code>{ text: 'Filter...', min: 'Min', max: 'Max', all: 'All', selected: '{count} selected', date: 'Date range', any: 'Any', yes: 'Yes', no: 'No' }</code>"],
@@ -131,7 +156,9 @@
         "search-input-align": ["String", false, "'left'", "Search/filter input alignment (if <code>searchable</code> is enabled), one of <code>'left'</code> or <code>'right'</code>"],
         "search-input-clearable": ["Boolean", false, true, "Clearable search/filter input (if <code>searchable</code> is enabled)"],
         "search-input-grid-span": ["Number", false, 4, "Search/filter input grid span if <code>searchable</code> is enabled (possible value: <code>1-12</code>)"],
+        "single-expand": ["Boolean", false, false, "Only one row is open at a time: opening a row closes the others"],
         "sortable": ["Boolean", false, false, "Enable row sorting. Per header, <code>sortType</code> (<code>'auto'</code>, <code>'number'</code>, <code>'date'</code>, <code>'string'</code>) or a <code>sort</code> compare function can be set (check the code samples above). Empty values always sort last"],
+        "sticky-columns": ["Number", false, 0, "How many leading columns stay visible while scrolling sideways; the expand and selection columns stick with them. The last sticky column casts a shadow once the rows are scrolled. Sticky columns can't be reordered, and other columns can't be dropped among them. Their background is <code>--data-table-sticky-background</code> (light) and <code>--data-table-sticky-background-dark</code> in <code>variables.css</code>, the card background by default: set it to the table's surroundings"],
         "toggle-columns": ["Boolean", false, false, "Right-clicking the headers (or the context menu key) opens a <a href='/ui/popover' v-link>popover</a> with a checkbox per column, to show or hide columns. Used in conjunction with <code>v-model:visible-columns</code>"],
         "visible-columns-context-menu-height": ["String", false, "'236px'", "CSS <code>max-height</code> of the visible columns menu (if <code>toggle-columns</code> is enabled); longer lists scroll"],
         "visible-columns-context-menu-width": ["String", false, "'300px'", "CSS <code>width</code> of the visible columns menu (if <code>toggle-columns</code> is enabled)"],
@@ -146,6 +173,7 @@
       "slots": {
         "header": ["Header slot"],
         "footer": ["Footer slot"],
+        "expanded": ["The detail panel of an expanded row (if <code>expandable-rows</code> is enabled). Slot props: <code>{ item, index }</code>, <code>index</code> being the item's position in <code>items</code>"],
         "custom slots": ["Check demos and code samples for custom slots"]
       },
       "events": {
@@ -155,11 +183,14 @@
         "update:columnOrder": ["Array", "Emitted on updating the <code>v-model:column-order</code>: when a column is dropped at a new place"],
         "update:columnWidths": ["Object", "Emitted on updating the <code>v-model:column-widths</code>: when a resize drag ends, on each arrow key and on restoring a width"],
         "update:filters": ["Object", "Emitted on updating the <code>v-model:filters</code> (if <code>filterable</code> is enabled)"],
+        "update:expanded": ["Array", "Emitted on opening or closing a row's detail panel (if <code>expandable-rows</code> is enabled)"],
         "update:selected": ["Array", "Emitted on changing the selected rows (if <code>selectable-rows</code> is enabled)"],
         "row-click": ["Object" ,"Emitted on row <code>click</code>"],
         "row-dblclick": ["Object" ,"Emitted on row <code>dblclick</code>"]
       },
       "methods": {
+        "collapseRows()": ["-", "Closes every detail panel and emits <code>update:expanded</code>. Call it through a template ref"],
+        "setRowExpanded(item, expanded)": ["-", "Opens (<code>true</code>) or closes (<code>false</code>) an item's detail panel and emits <code>update:expanded</code>; with <code>single-expand</code>, opening closes the others. Call it through a template ref"],
         "clearFilters()": ["-", "Removes every column filter, also those of hidden columns, and emits <code>update:filters</code> with <code>{}</code>. Call it through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank'>template ref</a>, e.g. <code>this.$refs.dataTable.clearFilters()</code>"],
         "resetColumnOrder()": ["-", "Puts the columns back in the order of <code>headers</code> and emits <code>update:columnOrder</code> with <code>[]</code>. Call it through a template ref"],
         "resetColumnWidths()": ["-", "Gives every column its measured width again and emits <code>update:columnWidths</code> with <code>{}</code>. Call it through a template ref"],

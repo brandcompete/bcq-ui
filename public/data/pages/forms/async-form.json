@@ -205,6 +205,7 @@
         "input": "radio-group",
         "name": "frameworks",
         "model:value": "",
+        "span": 6,
         "radios": [
           "Vue",
           "React",
@@ -212,10 +213,41 @@
           "Svelte"
         ]
       },
+      "tools": {
+        "input": "checkbox-group",
+        "name": "tools",
+        "model:value": [],
+        "span": 6,
+        "selectAll": true,
+        "items": [
+          "TypeScript",
+          "Vite",
+          "Pinia",
+          "Vitest"
+        ]
+      },
+      "vacation": {
+        "input": "calendar",
+        "model:value": [],
+        "months": 2,
+        "span": 12
+      },
+      "contactMethod": {
+        "input": "btn-group",
+        "model:selection": [
+          "email"
+        ],
+        "span": 6,
+        "buttons": [
+          { "name": "email", "label": "Email", "icon": "email-outline" },
+          { "name": "phone", "label": "Phone", "icon": "phone-outline" },
+          { "name": "chat", "label": "Chat", "icon": "chat-outline" }
+        ]
+      },
       "agreeToTos": {
         "input": "checkbox",
         "model:checked": false,
-        "span": 12
+        "span": 6
       }
     },
     "buttons": [{

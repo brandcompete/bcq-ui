@@ -7144,31 +7144,159 @@ body
 }
 .bc-data-table.bc-data-table-hoverable .bc-data-table-table-body-row:hover
 {
+  --bc-data-table-row-tint: var(--data-table-row-\:hover);
   background: var(--data-table-row-\:hover);
 }
 .bc-data-table.bc-data-table-zebra-rows .bc-data-table-table-body-row-even
 {
+  --bc-data-table-row-tint: var(--data-table-zebra-rows-even);
   background: var(--data-table-zebra-rows-even);
 }
 
 /* after zebra-rows and hover, with the same specificity */
 .bc-data-table .bc-data-table-table-body-row.bc-data-table-table-body-row-selected
 {
+  --bc-data-table-row-tint: var(--data-table-row-selected);
   background: var(--data-table-row-selected);
 }
 
 /* dark theme: light tints instead of dark ones (the fallbacks serve copies of variables.css older than these variables) */
 .bc-app-theme-dark .bc-data-table.bc-data-table-hoverable .bc-data-table-table-body-row:hover
 {
+  --bc-data-table-row-tint: var(--data-table-row-\:hover-dark, rgba(255, 255, 255, .11));
   background: var(--data-table-row-\:hover-dark, rgba(255, 255, 255, .11));
 }
 .bc-app-theme-dark .bc-data-table.bc-data-table-zebra-rows .bc-data-table-table-body-row-even
 {
+  --bc-data-table-row-tint: var(--data-table-zebra-rows-even-dark, rgba(255, 255, 255, .07));
   background: var(--data-table-zebra-rows-even-dark, rgba(255, 255, 255, .07));
 }
 .bc-app-theme-dark .bc-data-table .bc-data-table-table-body-row.bc-data-table-table-body-row-selected
 {
+  --bc-data-table-row-tint: var(--data-table-row-selected-dark, rgba(255, 255, 255, .15));
   background: var(--data-table-row-selected-dark, rgba(255, 255, 255, .15));
+}
+
+/* sticky columns: stay at their offset while the rest scrolls under them; opaque, with the row's tint painted on top,
+   and as high as the row (the div raises the specificity above .bc-data-table-resizable-cell's position: relative) */
+.bc-data-table div.bc-data-table-sticky-cell
+{
+  position: sticky;
+  z-index: 1;
+  align-self: stretch;
+  background-color: var(--data-table-sticky-background, var(--card-background-light));
+  background-image: linear-gradient(var(--bc-data-table-row-tint, transparent), var(--bc-data-table-row-tint, transparent));
+}
+.bc-app-theme-dark .bc-data-table div.bc-data-table-sticky-cell
+{
+  background-color: var(--data-table-sticky-background-dark, var(--card-background-dark));
+}
+
+/* stretched, a sticky cell aligns its content like the row aligns the other cells (a filterable header stretches every
+   cell anyway, with the filter under the label) */
+.bc-data-table .bc-data-table-table-body div.bc-data-table-sticky-cell,
+.bc-data-table:not(.bc-data-table-filterable) .bc-data-table-table-header div.bc-data-table-sticky-cell
+{
+  display: flex;
+  align-items: var(--bc-data-table-y-align, center);
+  justify-content: var(--bc-data-table-x-justify, flex-start);
+}
+.bc-data-table .bc-data-table-table-body div.bc-data-table-sticky-cell:not(.bc-data-table-select-cell):not(.bc-data-table-expand-cell) > *
+{
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.bc-data-table div.bc-data-table-sticky-cell.bc-data-table-select-cell,
+.bc-data-table div.bc-data-table-sticky-cell.bc-data-table-expand-cell
+{
+  align-items: center;
+  justify-content: center;
+}
+.bc-data-table .bc-data-table-sticky-cell .bc-data-table-cell-text
+{
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* a shadow on the last sticky column while the rows are scrolled sideways */
+.bc-data-table .bc-data-table-sticky-cell-last
+{
+  transition: box-shadow .15s;
+}
+.bc-data-table[data-scrolled-x] .bc-data-table-sticky-cell-last
+{
+  box-shadow: 6px 0 6px -4px rgba(0, 0, 0, .25);
+}
+.bc-app-theme-dark .bc-data-table[data-scrolled-x] .bc-data-table-sticky-cell-last
+{
+  box-shadow: 6px 0 6px -4px rgba(0, 0, 0, .6);
+}
+
+/* the scroller clips its rows' wrapper, which would make it the sticky cells' scroll container */
+.bc-data-table.bc-data-table-has-sticky .bc-data-table-table-body .vue-recycle-scroller__item-wrapper
+{
+  overflow: visible;
+}
+
+/* row expansion: the chevron button, turned down while the row is open */
+.bc-data-table .bc-data-table-expand-cell
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bc-data-table .bc-data-table-expand-button
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.bc-data-table .bc-data-table-expand-button:hover,
+.bc-data-table .bc-data-table-expand-button:focus-visible
+{
+  background: rgba(0, 0, 0, .08);
+  outline: none;
+}
+.bc-app-theme-dark .bc-data-table .bc-data-table-expand-button:hover,
+.bc-app-theme-dark .bc-data-table .bc-data-table-expand-button:focus-visible
+{
+  background: rgba(255, 255, 255, .12);
+}
+.bc-data-table .bc-data-table-expand-button .bc-icon
+{
+  transition: transform .15s;
+}
+.bc-data-table .bc-data-table-expand-button-open .bc-icon
+{
+  transform: rotate(90deg);
+}
+
+/* the detail panel: the row's second line, as wide as the visible rows area and kept in view while scrolling sideways */
+.bc-data-table .bc-data-table-expanded-panel
+{
+  grid-column: 1 / -1;
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  width: var(--bc-data-table-body-width, 100%);
+  white-space: normal;
+  cursor: auto;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-data-table .bc-data-table-expand-button .bc-icon,
+  .bc-data-table .bc-data-table-sticky-cell-last
+  {
+    transition: none;
+}
 }
 
 /* the sort arrows, stacked: each icon box is cut to the chevron's height (the glyph overflows it, centered) */

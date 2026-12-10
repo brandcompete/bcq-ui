@@ -13,11 +13,14 @@
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
               <bc-dropdown :icon="$icons.filter" v-model:value="config.searchInputAlign" label="search-input-align" :disabled="!config.searchable" :items="mapToDropdownArray(config.searchInputAlignments)" :visible-items="config.searchInputAlignments.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
               <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :disabled="!config.paginatedRows && !config.filterable" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
             </bc-grid-col>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
               <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :disabled="!config.paginatedRows && !config.filterable" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
+              <bc-dropdown :icon="$icons.xAlign" v-model:value="config.stickyColumns" label="sticky-columns" :visible-items="config.stickyColumnsOptions.length" :items="mapToDropdownArray(config.stickyColumnsOptions)" />
             </bc-grid-col>
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
               <bc-checkbox v-model:checked="config.sortable" label="sortable" :block="false" />
@@ -52,6 +55,12 @@
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
               <bc-checkbox v-model:checked="config.reorderableColumns" label="reorderable-columns" :block="false" />
             </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
+              <bc-checkbox v-model:checked="config.expandableRows" label="expandable-rows" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'text-left']">
+              <bc-checkbox v-model:checked="config.singleExpand" label="single-expand" :disabled="!config.expandableRows" :block="false" />
+            </bc-grid-col>
           </bc-grid>
         </toolbar>
         <bc-grid>
@@ -69,6 +78,9 @@
                   @update:column-widths="onColumnWidths"
                   :color="config.color[0]"
                   :disabled="config.disabledOptionsDropdownSelection[0] === 'disabled'"
+                  :expandable-rows="config.expandableRows"
+                  v-model:expanded="expandedRows"
+                  @update:expanded="onExpanded"
                   :filterable="config.filterable"
                   v-model:filters="filters"
                   @update:filters="onFilters"
@@ -96,7 +108,9 @@
                   :search-input-align="config.searchInputAlign[0]"
                   :search-input-clearable="config.searchInputClearable"
                   :search-input-grid-span="config.searchInputGridSpan"
+                  :single-expand="config.singleExpand"
                   :sortable="config.sortable"
+                  :sticky-columns="parseInt(config.stickyColumns[0], 10)"
                   :toggle-columns="config.toggleColumns"
                   :variant="config.variant[0]"
                   :zebra-rows="config.zebraRows">
@@ -104,6 +118,14 @@
                     <bc-container v-text="getLang.rightClickTableHeaders" :class="['text-right', 'text-xs', 'uppercase', 'font-semibold', 'opacity-75', 'px-1']" />
                   </template>
 <!--                  <template v-slot:footer>footer template</template>-->
+                  <template v-slot:expanded="{ item }">
+                    <bc-container :class="['flex', 'flex-wrap', 'gap-4', 'px-3', 'py-2', 'text-sm']">
+                      <bc-container v-for="field in config.expandedFields" :key="field" v-show="item[field] !== undefined">
+                        <bc-container :class="['text-xs', 'uppercase', 'opacity-60']" v-text="field" />
+                        <bc-container v-text="item[field]" />
+                      </bc-container>
+                    </bc-container>
+                  </template>
                   <template v-slot:first-name="slotProps">
                     <bc-text-field v-model:value="slotProps.data" />
                   </template>
@@ -139,6 +161,7 @@ export default {
     return {
       ready: false,
       selectedRows: [],
+      expandedRows: [],
       filters: {},
       columnWidths: {},
       columnOrder: [],
@@ -180,6 +203,9 @@ export default {
     },
     onColumnWidths ($event) {
       this.log('@update:column-widths', 'bc-data-table', $event)
+    },
+    onExpanded ($event) {
+      this.log('@update:expanded', 'bc-data-table', {expandedRows: $event.length})
     },
     onSelected ($event) {
       this.log('@update:selected', 'bc-data-table', {selectedRows: $event.length})

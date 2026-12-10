@@ -21,3 +21,7 @@ Set <code>resizable-columns</code> to resize the columns by dragging the right e
 focused edge; a double click restores the measured width). <code>v-model:column-widths</code> holds the widths, so they can be saved
 and passed back in. Set <code>reorderable-columns</code> to move columns by dragging their headers sideways; the order is in
 <code>v-model:column-order</code>.
+
+Set <code>sticky-columns</code> to keep the first columns in view while scrolling sideways (the selection column sticks with
+them), and <code>expandable-rows</code> to open a detail panel under a row with the <code>expanded</code> slot
+(<code>v-model:expanded</code>), with pagination as well as with virtual scrolling.

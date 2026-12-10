@@ -2985,6 +2985,36 @@
               "description": "Sets the component to disabled"
             },
             {
+              "name": "expand-icon",
+              "type": "string",
+              "default": "'chevron-right'",
+              "description": "Icon of the expand buttons, turned down while the row is open"
+            },
+            {
+              "name": "expand-on-click",
+              "type": "boolean",
+              "default": "false",
+              "description": "Clicking a row also opens or closes its detail panel"
+            },
+            {
+              "name": "expand-row-label",
+              "type": "string",
+              "default": "'Toggle row details'",
+              "description": "Accessible name of the expand buttons and their column"
+            },
+            {
+              "name": "expandable-rows",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds a column of chevron buttons that open a detail panel under the row, filled by the <code>expanded</code> slot. The panel is as wide as the visible table and stays in view while scrolling sideways. Works with pagination and with virtual scrolling (the panels' heights are measured)"
+            },
+            {
+              "name": "expanded",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Expanded items (if <code>expandable-rows</code> is enabled), matched like <code>v-model:selected</code>: by <code>item-key</code>, else by the item objects themselves"
+            },
+            {
               "name": "filter-date-picker-props",
               "type": "Record<string, any>",
               "default": "{}",
@@ -3216,10 +3246,22 @@
               "description": "Selected items (if <code>selectable-rows</code> is enabled), in the order of <code>items</code>. The items aren't modified"
             },
             {
+              "name": "single-expand",
+              "type": "boolean",
+              "default": "false",
+              "description": "Only one row is open at a time: opening a row closes the others"
+            },
+            {
               "name": "sortable",
               "type": "boolean",
               "default": "false",
               "description": "Enable row sorting. Per header, <code>sortType</code> (<code>'auto'</code>, <code>'number'</code>, <code>'date'</code>, <code>'string'</code>) or a <code>sort</code> compare function can be set (check the code samples above). Empty values always sort last"
+            },
+            {
+              "name": "sticky-columns",
+              "type": "number",
+              "default": "0",
+              "description": "How many leading columns stay visible while scrolling sideways; the expand and selection columns stick with them. The last sticky column casts a shadow once the rows are scrolled. Sticky columns can't be reordered, and other columns can't be dropped among them. Their background is <code>--data-table-sticky-background</code> (light) and <code>--data-table-sticky-background-dark</code> in <code>variables.css</code>, the card background by default: set it to the table's surroundings"
             },
             {
               "name": "toggle-columns",
@@ -3319,6 +3361,10 @@
                 "description": "Emitted on updating the <code>v-model:column-order</code>: when a column is dropped at a new place"
               },
               {
+                "name": "update:expanded",
+                "description": "Emitted on opening or closing a row's detail panel (if <code>expandable-rows</code> is enabled)"
+              },
+              {
                 "name": "row-click",
                 "description": "Emitted on row <code>click</code>"
               },
@@ -3332,6 +3378,10 @@
             {
               "name": "header",
               "description": "Header slot"
+            },
+            {
+              "name": "expanded",
+              "description": "The detail panel of an expanded row (if <code>expandable-rows</code> is enabled). Slot props: <code>{ item, index }</code>, <code>index</code> being the item's position in <code>items</code>"
             },
             {
               "name": "footer",

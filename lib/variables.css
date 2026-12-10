@@ -312,6 +312,9 @@
   --data-table-zebra-rows-even-dark: rgba(255, 255, 255, .07);
   --data-table-row-\:hover-dark: rgba(255, 255, 255, .11);
   --data-table-row-selected-dark: rgba(255, 255, 255, .15);
+  /* sticky columns in <data-table />: an opaque background (the scrolled cells pass under them), the table's surroundings */
+  --data-table-sticky-background: var(--card-background-light);
+  --data-table-sticky-background-dark: var(--card-background-dark);
 
   /* <bc-terminal />: dark in both themes, like a real terminal */
   --terminal-background: rgb(24, 24, 27);
