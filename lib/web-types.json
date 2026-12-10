@@ -2480,7 +2480,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcColorPicker"
           },
-          "description": "The <code>color-picker</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> opens a panel for choosing a <a href=\"https://bcq-ui.brandcompete.com/content/colors/\">color</a> in hex, rgb(a), hsl(a), lab or one of the CSS named colors. The <code>v-model:value</code>'s format is detected and kept: an <code>hsl()</code> value opens with hue, saturation and lightness sliders for fine tuning, and picked colors come back as <code>hsl()</code> too. A dropdown converts the value to another format, unless <code>allow-format-change</code> is off. The panel also has a saturation and brightness area, hue and alpha sliders, a text field taking any supported color, optional swatches and, where the browser supports it, an eye dropper.",
+          "description": "The <code>color-picker</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> opens a panel for choosing a <a href=\"https://bcq-ui.brandcompete.com/content/colors/\">color</a>. The <code>v-model:value</code>'s format is detected and kept: an <code>hsl()</code> value opens with hue, saturation and lightness sliders for fine tuning, and picked colors come back as <code>hsl()</code> too. A dropdown converts the value to another format, unless <code>allow-format-change</code> is off. The panel also has a saturation and brightness area, hue and alpha sliders, a text field taking any supported color, optional swatches and, where the browser supports it, an eye dropper.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/color-picker/",
           "props": [
             {
@@ -2517,7 +2517,7 @@
               "name": "default-format",
               "type": "string",
               "default": "'hex'",
-              "description": "Format used while the <code>v-model:value</code> isn't a color, e.g. an empty string. One of <code>'hex'</code>, <code>'rgb'</code>, <code>'hsl'</code>, <code>'lab'</code> or <code>'named'</code>"
+              "description": "Format used while the <code>v-model:value</code> isn't a color, e.g. an empty string. One of <code>'hex'</code>, <code>'rgb'</code>, <code>'hsl'</code>, <code>'lab'</code>, <code>'lch'</code>, <code>'oklch'</code> or <code>'named'</code>"
             },
             {
               "name": "disabled",
@@ -2546,7 +2546,7 @@
             {
               "name": "formats",
               "type": "any[]",
-              "default": "[ 'hex', 'rgb', 'hsl', 'lab', 'named' ]",
+              "default": "[ 'hex', 'rgb', 'hsl', 'lab', 'lch', 'oklch', 'named' ]",
               "description": "Formats offered by the format dropdown. The <code>v-model:value</code>'s own format is always listed"
             },
             {
@@ -2606,7 +2606,13 @@
               "name": "labels",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "Texts for screen readers and tooltips, merged over the defaults: <code>{ alpha: 'Alpha', area: 'Saturation and brightness', dialog: 'Color picker', eyeDropper: 'Pick a color from the screen', format: 'Color format', hue: 'Hue', named: 'Named colors', open: 'Choose a color', swatches: 'Swatches', text: 'Color value' }</code>"
+              "description": "Texts for screen readers and tooltips, and the labels of the channel sliders, merged over the defaults (so a partial object works, e.g. for translations): <code>{ alpha: 'Alpha', area: 'Saturation and brightness', blue: 'Blue', blueYellow: 'Blue-yellow', chroma: 'Chroma', dialog: 'Color picker', eyeDropper: 'Pick a color from the screen', format: 'Color format', green: 'Green', greenRed: 'Green-red', hue: 'Hue', lightness: 'Lightness', named: 'Named colors', open: 'Choose a color', red: 'Red', saturation: 'Saturation', swatches: 'Swatches', text: 'Color value' }</code>"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the channel slider labels (<code>labels</code>) in upper case"
             },
             {
               "name": "panel-width",
@@ -2648,7 +2654,7 @@
               "name": "value",
               "type": "string",
               "required": true,
-              "description": "The color as CSS text: hex (<code>#rgb</code>, <code>#rrggbb</code>, with alpha <code>#rgba</code>, <code>#rrggbbaa</code>), <code>rgb()</code>/<code>rgba()</code>, <code>hsl()</code>/<code>hsla()</code> (comma or space syntax), <code>lab()</code> or a named color such as <code>tomato</code> or <code>transparent</code>. Its format is detected and decides what the panel shows, and picked colors are emitted in the same format and syntax"
+              "description": "The color as CSS text: hex (<code>#rgb</code>, <code>#rrggbb</code>, with alpha <code>#rgba</code>, <code>#rrggbbaa</code>), <code>rgb()</code>/<code>rgba()</code>, <code>hsl()</code>/<code>hsla()</code> (comma or space syntax), <code>lab()</code>, <code>lch()</code>, <code>oklch()</code> or a named color such as <code>tomato</code> or <code>transparent</code>. Its format is detected and decides what the panel shows, and picked colors are emitted in the same format and syntax"
             }
           ],
           "js": {

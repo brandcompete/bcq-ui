@@ -679,6 +679,8 @@ declare module 'vue' {
       labelFontWeight?: string
       labelPadding?: any[]
       labels?: Record<string, any>
+      /** @default true */
+      labelsUppercase?: boolean
       /** @default '280px' */
       panelWidth?: string
       /** @default 'bottom-start' */

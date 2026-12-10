@@ -24,6 +24,7 @@
   label-font-weight="String"
   :label-padding="Array"
   :labels="Object"
+  :labels-uppercase="Boolean"
   panel-width="String"
   placement="String"
   :popover-props="Object"
@@ -32,4 +33,4 @@
   :swatches="Array" />
 
 <!-- the v-model's format is detected and kept -->
-<bc-color-picker v-model:value="color" /> <!-- '#f44336', '#2196f3b3', 'rgb(76, 175, 80)', 'rgba(255, 152, 0, 0.6)', 'hsl(199 98% 48%)', 'lab(62 -32 54)', 'tomato', ... -->
+<bc-color-picker v-model:value="color" /> <!-- '#f44336', '#2196f3b3', 'rgb(76, 175, 80)', 'rgba(255, 152, 0, 0.6)', 'hsl(199 98% 48%)', 'lab(62 -32 54)', 'oklch(70% 0.15 160)', 'tomato', ... -->

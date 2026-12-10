@@ -23,11 +23,12 @@
               <bc-checkbox v-model:checked="config.showSwatches" label="swatches" :block="false" />
               <bc-checkbox v-model:checked="config.showIcon" label="icon" :block="false" />
               <bc-checkbox v-model:checked="config.label" label="label" :block="false" />
+              <bc-checkbox v-model:checked="config.labelsUppercase" label="labels-uppercase" :block="false" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>
         <bc-grid>
-          <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" v-for="(item, index) in config.colors" :key="index" :class="['p-1']">
+          <bc-grid-col v-for="(item, index) in config.colors" :xl="lastOddColor(index) ? 12 : 6" :lg="lastOddColor(index) ? 12 : 6" :md="lastOddColor(index) ? 12 : 6" :sm="lastOddColor(index) ? 12 : 6" :xs="12" :key="index" :class="['p-1']">
             <bc-card elevation="none" :class="['h-full']">
               <!-- left-aligned: the panel is anchored to the picker's left edge, which a centered picker would move whenever the value's length changes -->
               <bc-card-text x-align="left" :padding="['px-2', 'pt-2', 'pb-1']">
@@ -45,6 +46,7 @@
                   :label-font-weight="config.labelFontWeight[0]"
                   :disabled="config.disabledOptionsDropdownSelection[0] === 'disabled'"
                   :inert="config.disabledOptionsDropdownSelection[0] === 'inert'"
+                  :labels-uppercase="config.labelsUppercase"
                   :label="config.label" />
               </bc-card-text>
               <bc-divider :class="['my-1']" />
@@ -90,6 +92,10 @@ export default {
     },
     onChange ($event) {
       this.log('@change', 'bc-color-picker', $event)
+    },
+    // with an odd number of colors the last box takes the whole row
+    lastOddColor (index) {
+      return index === this.config.colors.length - 1 && index % 2 === 0
     }
   }
 }

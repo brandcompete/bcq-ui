@@ -11,6 +11,8 @@
       "hsl",
       "hsla",
       "lab",
+      "lch",
+      "oklch",
       "named colors",
       "eye dropper"
     ],
@@ -33,6 +35,7 @@
       "margin": []
     }],
     "label": true,
+    "labelsUppercase": true,
     "showIcon": false,
     "icon": "palette",
     "allowFormatChange": true,
@@ -80,6 +83,9 @@
       { "title": "hsla", "value": "hsla(340, 82%, 52%, 0.7)" },
       { "title": "lab", "value": "lab(62 -32 54)" },
       { "title": "lab with alpha", "value": "lab(40 60 -70 / 0.5)" },
+      { "title": "lch", "value": "lch(55 70 300)" },
+      { "title": "oklch", "value": "oklch(70% 0.15 160)" },
+      { "title": "oklch, beyond sRGB", "value": "oklch(70% 0.35 150)" },
       { "title": "named", "value": "rebeccapurple" },
       { "title": "named", "value": "tomato" },
       { "title": "named", "value": "transparent" }
@@ -88,18 +94,18 @@
   "documentation": {
     "bc-color-picker": {
       "props": {
-        "<code>v-model:</code>value": ["String", true, "undefined", "The color as CSS text: hex (<code>#rgb</code>, <code>#rrggbb</code>, with alpha <code>#rgba</code>, <code>#rrggbbaa</code>), <code>rgb()</code>/<code>rgba()</code>, <code>hsl()</code>/<code>hsla()</code> (comma or space syntax), <code>lab()</code> or a named color such as <code>tomato</code> or <code>transparent</code>. Its format is detected and decides what the panel shows, and picked colors are emitted in the same format and syntax"],
+        "<code>v-model:</code>value": ["String", true, "undefined", "The color as CSS text: hex (<code>#rgb</code>, <code>#rrggbb</code>, with alpha <code>#rgba</code>, <code>#rrggbbaa</code>), <code>rgb()</code>/<code>rgba()</code>, <code>hsl()</code>/<code>hsla()</code> (comma or space syntax), <code>lab()</code>, <code>lch()</code>, <code>oklch()</code> or a named color such as <code>tomato</code> or <code>transparent</code>. Its format is detected and decides what the panel shows, and picked colors are emitted in the same format and syntax"],
         "allow-format-change": ["Boolean", false, true, "Shows a format dropdown in the panel, which converts the value to another format. Without it, the value keeps its format"],
         "alpha": ["Boolean", false, true, "Shows the alpha (opacity) slider. Without it, picked colors are emitted without alpha"],
         "area-height": ["String", false, "'150px'", "Height of the saturation and brightness area"],
         "block": ["Boolean", false, false, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the slider thumbs and focus rings"],
-        "default-format": ["String", false, "'hex'", "Format used while the <code>v-model:value</code> isn't a color, e.g. an empty string. One of <code>'hex'</code>, <code>'rgb'</code>, <code>'hsl'</code>, <code>'lab'</code> or <code>'named'</code>"],
+        "default-format": ["String", false, "'hex'", "Format used while the <code>v-model:value</code> isn't a color, e.g. an empty string. One of <code>'hex'</code>, <code>'rgb'</code>, <code>'hsl'</code>, <code>'lab'</code>, <code>'lch'</code>, <code>'oklch'</code> or <code>'named'</code>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "elevation": ["String", false, "'sm'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes, for the color preview"],
         "eye-dropper": ["Boolean", false, true, "Shows a button picking a color from the screen, in browsers with the <a href='https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API' target='_blank' rel='noopener'>EyeDropper API</a> (Chromium-based); hidden elsewhere"],
         "eye-dropper-icon": ["String", false, "'eyedropper'", "Eye dropper button <a href='/ui/icon' v-link>icon</a>"],
-        "formats": ["Array", false, "['hex', 'rgb', 'hsl', 'lab', 'named']", "Formats offered by the format dropdown. The <code>v-model:value</code>'s own format is always listed"],
+        "formats": ["Array", false, "['hex', 'rgb', 'hsl', 'lab', 'lch', 'oklch', 'named']", "Formats offered by the format dropdown. The <code>v-model:value</code>'s own format is always listed"],
         "icon": ["String", false, "undefined", "Optional <a href='/ui/icon' v-link>icon</a> on the color preview"],
         "icon-color": ["String", false, "'secondary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
@@ -109,7 +115,8 @@
         "label-font-size": ["String", false, "'sm'", "Check the <a href='/content/typography' v-link>typography</a> CSS classes"],
         "label-font-weight": ["String", false, "'normal'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
         "label-padding": ["Array", false, "['p-2']", "Check the <a href='/content/utility-css-classes' v-link>padding</a> utility CSS classes"],
-        "labels": ["Object", false, "{}", "Texts for screen readers and tooltips, merged over the defaults: <code>{ alpha: 'Alpha', area: 'Saturation and brightness', dialog: 'Color picker', eyeDropper: 'Pick a color from the screen', format: 'Color format', hue: 'Hue', named: 'Named colors', open: 'Choose a color', swatches: 'Swatches', text: 'Color value' }</code>"],
+        "labels": ["Object", false, "{}", "Texts for screen readers and tooltips, and the labels of the channel sliders, merged over the defaults (so a partial object works, e.g. for translations): <code>{ alpha: 'Alpha', area: 'Saturation and brightness', blue: 'Blue', blueYellow: 'Blue-yellow', chroma: 'Chroma', dialog: 'Color picker', eyeDropper: 'Pick a color from the screen', format: 'Color format', green: 'Green', greenRed: 'Green-red', hue: 'Hue', lightness: 'Lightness', named: 'Named colors', open: 'Choose a color', red: 'Red', saturation: 'Saturation', swatches: 'Swatches', text: 'Color value' }</code>"],
+        "labels-uppercase": ["Boolean", false, true, "Shows the channel slider labels (<code>labels</code>) in upper case"],
         "panel-width": ["String", false, "'280px'", "Width of the panel's content"],
         "placement": ["String", false, "'bottom-start'", "Panel placement, as in <a href='/ui/popover' v-link>bc-popover</a>"],
         "popover-props": ["Object", false, "{}", "More <a href='/ui/popover' v-link>bc-popover</a> props for the panel, e.g. <code>{ teleportTo: false }</code>"],

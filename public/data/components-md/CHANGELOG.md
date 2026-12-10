@@ -1,3 +1,7 @@
+## [3.12.0] - 2026-12-10
+
+* bc-color-picker: lch() and oklch() values and formats, with lightness, chroma and hue sliders; colors beyond sRGB keep their values, are shown clipped, and the out-of-sRGB parts of the lab, lch and oklch sliders are hatched; the channel sliders are labeled with full words (Red, Lightness, ...), translatable through labels and upper case unless labels-uppercase is off
+
 ## [3.11.1] - 2026-12-10
 
 * bc-collapsible-item: emitting bc-collapsible-item:collapse without a payload closes every item again instead of throwing (broken since 3.9.1)

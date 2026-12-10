@@ -123,16 +123,18 @@
           <bc-slider
             v-for="channel in channelDefinitions"
             :key="`${currentFormat}-${channel.key}`"
-            :value="Math.round(currentChannels[channel.key])"
+            :value="channelValue(channel)"
             :min="channel.min"
             :max="channel.max"
+            :step="channel.step || 1"
             :height="8"
             :color="color"
-            :label="`${channel.label} ${Math.round(currentChannels[channel.key])}`"
+            :label="`${currentLabels[channel.label]} ${channelValue(channel)}`"
+            :labels-uppercase="labelsUppercase"
             :min-max-labels="false"
             :tooltip="false"
             :show-selected-range="false"
-            :data-label="channel.label"
+            :data-label="currentLabels[channel.label]"
             font-size="xs"
             :class="[`${baseCss}-track`]"
             :style="{ '--bc-color-picker-track': channelTrack(channel) }"
@@ -180,6 +182,7 @@ import {
   CHANNELS,
   FORMATS,
   NAMED_COLORS,
+  WIDE_GAMUT_FORMATS,
   channelsToColor,
   colorToChannels,
   colorToHex,
@@ -187,20 +190,30 @@ import {
   formatColor,
   hexToColor,
   hsvToColor,
+  isInGamut,
   namedColorList,
   nearestNamedColor,
   parseColor
 } from './colors.js'
 
+// texts for screen readers and tooltips, and the channel slider labels (the keys of CHANNELS' labels)
 const DEFAULT_LABELS = {
   alpha: 'Alpha',
   area: 'Saturation and brightness',
+  blue: 'Blue',
+  blueYellow: 'Blue-yellow',
+  chroma: 'Chroma',
   dialog: 'Color picker',
   eyeDropper: 'Pick a color from the screen',
   format: 'Color format',
+  green: 'Green',
+  greenRed: 'Green-red',
   hue: 'Hue',
+  lightness: 'Lightness',
   named: 'Named colors',
   open: 'Choose a color',
+  red: 'Red',
+  saturation: 'Saturation',
   swatches: 'Swatches',
   text: 'Color value'
 }
@@ -210,8 +223,13 @@ const FORMAT_LABELS = {
   rgb: 'RGB',
   hsl: 'HSL',
   lab: 'LAB',
+  lch: 'LCH',
+  oklch: 'OKLCH',
   named: 'Named'
 }
+
+// the out-of-sRGB parts of a channel track are hatched (the colors there are clipped)
+const OUT_OF_GAMUT_PATTERN = 'repeating-linear-gradient(135deg, rgba(0, 0, 0, .45) 0 2px, rgba(255, 255, 255, .45) 2px 4px)'
 
 // columns of the named colors grid (arrow up/down move by one row)
 const NAMED_COLUMNS = 10
@@ -487,6 +505,8 @@ export default {
           'rgb',
           'hsl',
           'lab',
+          'lch',
+          'oklch',
           'named'
         ]
       }
@@ -535,6 +555,10 @@ export default {
       default () {
         return {}
       }
+    },
+    labelsUppercase: {
+      type: Boolean,
+      default: true
     },
     panelWidth: {
       type: String,
@@ -612,7 +636,7 @@ export default {
     setColor (color) {
       this.currentColor = color
       this.hsv = colorToHsv(color, this.hsv.h)
-      this.currentChannels = colorToChannels(color, this.editFormat, this.hsv.h)
+      this.currentChannels = colorToChannels(color, this.editFormat, this.keptHue())
       if (this.currentFormat === 'named') {
         this.currentStyle = { ...this.currentStyle, name: null }
         this.snapToNamedColor()
@@ -637,7 +661,7 @@ export default {
     setHsv (hsv) {
       this.hsv = hsv
       this.currentColor = hsvToColor(hsv, this.currentColor.a)
-      this.currentChannels = colorToChannels(this.currentColor, this.editFormat, hsv.h)
+      this.currentChannels = colorToChannels(this.currentColor, this.editFormat, this.keptHue(hsv.h))
       if (this.currentFormat === 'named') {
         // the color becomes the nearest named one; the thumb stays where it was put
         this.snapToNamedColor(false)
@@ -710,13 +734,62 @@ export default {
       this.hsv = colorToHsv(this.currentColor, this.editFormat === 'hsl' ? channels.h : this.hsv.h)
       this.emitValue()
     },
-    // a gradient of the colors along one channel, the others as they are (sampled, lab isn't linear in rgb)
+    // the hue a grey keeps (it has none): lch/oklch keep their own, which differs from the hsv/hsl hue
+    keptHue (hsvHue = this.hsv.h) {
+      const ownHue = ['lch', 'oklch'].includes(this.editFormat) ? this.currentChannels.h : undefined
+      return ownHue === undefined ? hsvHue : ownHue
+    },
+    channelValue (channel) {
+      const factor = Math.pow(10, channel.decimals || 0)
+      return Math.round(this.currentChannels[channel.key] * factor) / factor
+    },
+    // a gradient of the colors along one channel, the others as they are (sampled, lab isn't linear in rgb);
+    // in the wide gamut formats the out-of-sRGB ranges are hatched
     channelTrack (channel) {
-      const stops = [0, 1, 2, 3, 4, 5, 6].map(index => {
-        const channels = { ...this.currentChannels, [channel.key]: channel.min + (channel.max - channel.min) * index / 6 }
-        return colorToHex(channelsToColor(channels, this.editFormat, 1), false)
+      const wide = WIDE_GAMUT_FORMATS.includes(this.editFormat)
+      const count = wide ? 24 : 6
+      const at = ratio => ({ ...this.currentChannels, [channel.key]: channel.min + (channel.max - channel.min) * ratio })
+      const stops = Array.from({ length: count + 1 }, (item, index) => colorToHex(channelsToColor(at(index / count), this.editFormat, 1), false))
+      const layers = wide ? this.outOfGamutLayers(ratio => isInGamut(at(ratio), this.editFormat)) : []
+      return [...layers, `linear-gradient(to right, ${stops.join(', ')})`].join(', ')
+    },
+    // background layers hatching the ranges (0-1) where inGamut is false: sampled, the edges found by bisection
+    outOfGamutLayers (inGamut) {
+      const samples = 48
+      const edge = (inside, outside) => {
+        let low = inside
+        let high = outside
+        Array.from({ length: 12 }).forEach(() => {
+          const middle = (low + high) / 2
+          if (inGamut(middle)) {
+            low = middle
+          } else {
+            high = middle
+          }
+        })
+        return (low + high) / 2
+      }
+      const ranges = []
+      let start = inGamut(0) ? null : 0
+      Array.from({ length: samples }, (item, index) => (index + 1) / samples).forEach((ratio, index) => {
+        const previous = index / samples
+        const inside = inGamut(ratio)
+        if (start === null && !inside) {
+          start = edge(previous, ratio)
+        } else if (start !== null && inside) {
+          ranges.push([start, edge(ratio, previous)])
+          start = null
+        }
       })
-      return `linear-gradient(to right, ${stops.join(', ')})`
+      if (start !== null) {
+        ranges.push([start, 1])
+      }
+      // a percentage background-position aligns that point of the layer with that point of the track
+      return ranges.map(([from, to]) => {
+        const width = Math.max(0.5, (to - from) * 100)
+        const position = width >= 100 ? 0 : from * 100 / (100 - width) * 100
+        return `${OUT_OF_GAMUT_PATTERN} ${position}% 0 / ${width}% 100% no-repeat`
+      })
     },
     setFormat (format) {
       if (!format || format === this.currentFormat) {
@@ -730,7 +803,7 @@ export default {
         this.snapToNamedColor()
         this.scrollToSelectedName()
       } else {
-        this.currentChannels = colorToChannels(this.currentColor, this.editFormat, this.hsv.h)
+        this.currentChannels = colorToChannels(this.currentColor, this.editFormat, this.keptHue())
       }
       this.emitValue()
     },

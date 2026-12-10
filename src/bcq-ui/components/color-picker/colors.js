@@ -1,8 +1,12 @@
 // color parsing, conversion and formatting for bc-color-picker, no dependencies.
 // colors are { r, g, b, a } with r/g/b 0-255 (floats, clamped into sRGB) and a 0-1.
-// formats: 'hex', 'rgb', 'hsl', 'lab' (CSS lab(), D50) and 'named' (the CSS named colors)
+// formats: 'hex', 'rgb', 'hsl', 'lab' (CSS lab(), D50), 'lch' (lab's polar form), 'oklch' (oklab's polar form)
+// and 'named' (the CSS named colors). lab, lch and oklch reach beyond sRGB: such colors are clipped into it
 
-export const FORMATS = ['hex', 'rgb', 'hsl', 'lab', 'named']
+export const FORMATS = ['hex', 'rgb', 'hsl', 'lab', 'lch', 'oklch', 'named']
+
+// formats whose channels can describe colors outside sRGB
+export const WIDE_GAMUT_FORMATS = ['lab', 'lch', 'oklch']
 
 // the CSS named colors (CSS Color 4), aliases included (aqua/cyan, fuchsia/magenta, gray/grey, ...)
 export const NAMED_COLORS = {
@@ -39,24 +43,45 @@ export const NAMED_COLORS = {
   wheat: '#f5deb3', white: '#ffffff', whitesmoke: '#f5f5f5', yellow: '#ffff00', yellowgreen: '#9acd32'
 }
 
-// the slider channels of each format (alpha is a separate slider); hex is edited as rgb
+// the slider channels of each format (alpha is a separate slider); hex is edited as rgb. label is a key of the
+// picker's labels prop
 export const CHANNELS = {
   rgb: [
-    { key: 'r', label: 'R', min: 0, max: 255 },
-    { key: 'g', label: 'G', min: 0, max: 255 },
-    { key: 'b', label: 'B', min: 0, max: 255 }
+    { key: 'r', label: 'red', min: 0, max: 255 },
+    { key: 'g', label: 'green', min: 0, max: 255 },
+    { key: 'b', label: 'blue', min: 0, max: 255 }
   ],
   hsl: [
-    { key: 'h', label: 'H', min: 0, max: 360 },
-    { key: 's', label: 'S', min: 0, max: 100 },
-    { key: 'l', label: 'L', min: 0, max: 100 }
+    { key: 'h', label: 'hue', min: 0, max: 360 },
+    { key: 's', label: 'saturation', min: 0, max: 100 },
+    { key: 'l', label: 'lightness', min: 0, max: 100 }
   ],
   lab: [
-    { key: 'l', label: 'L', min: 0, max: 100 },
-    { key: 'a', label: 'a', min: -125, max: 125 },
-    { key: 'b', label: 'b', min: -125, max: 125 }
+    { key: 'l', label: 'lightness', min: 0, max: 100 },
+    { key: 'a', label: 'greenRed', min: -125, max: 125 },
+    { key: 'b', label: 'blueYellow', min: -125, max: 125 }
+  ],
+  lch: [
+    { key: 'l', label: 'lightness', min: 0, max: 100 },
+    { key: 'c', label: 'chroma', min: 0, max: 150 },
+    { key: 'h', label: 'hue', min: 0, max: 360 }
+  ],
+  // oklch lightness is kept as a percentage; chroma is small, so its slider steps in thousandths
+  oklch: [
+    { key: 'l', label: 'lightness', min: 0, max: 100 },
+    { key: 'c', label: 'chroma', min: 0, max: 0.4, step: 0.001, decimals: 3 },
+    { key: 'h', label: 'hue', min: 0, max: 360 }
   ]
 }
+
+// chroma below this is rounding noise (e.g. white converted from lab), not a hue
+const GREY_CHROMA = {
+  lch: 0.02,
+  oklch: 0.00005
+}
+
+// linear channels this far outside 0-1 still count as sRGB (rounding noise)
+const GAMUT_TOLERANCE = 0.0005
 
 // channel differences below this are rounding noise (e.g. white converted from lab), not a hue
 const GREY_DELTA = 1e-4
@@ -210,17 +235,100 @@ export const colorToLab = ({ r, g, b }) => {
   return { l: 116 * fy - 16, a: 500 * (fx - fy), b: 200 * (fy - fz) }
 }
 
-// colors outside sRGB are clamped
-export const labToColor = ({ l, a, b }, alpha = 1) => {
+// linear sRGB (not clipped) of a lab color
+const labToLinear = ({ l, a, b }) => {
   const fy = (l + 16) / 116
   const fx = a / 500 + fy
   const fz = fy - b / 200
   const x = Math.pow(fx, 3) > EPSILON ? Math.pow(fx, 3) : (116 * fx - 16) / KAPPA
   const y = l > KAPPA * EPSILON ? Math.pow(fy, 3) : l / KAPPA
   const z = Math.pow(fz, 3) > EPSILON ? Math.pow(fz, 3) : (116 * fz - 16) / KAPPA
-  const linear = multiply(XYZ_TO_SRGB, multiply(D50_TO_D65, [x * D50_WHITE[0], y * D50_WHITE[1], z * D50_WHITE[2]]))
+  return multiply(XYZ_TO_SRGB, multiply(D50_TO_D65, [x * D50_WHITE[0], y * D50_WHITE[1], z * D50_WHITE[2]]))
+}
+
+// oklab (Björn Ottosson's matrices, as in CSS Color 4), l 0-1
+const LINEAR_TO_LMS = [
+  [0.4122214708, 0.5363325363, 0.0514459929],
+  [0.2119034982, 0.6806995451, 0.1073969566],
+  [0.0883024619, 0.2817188376, 0.6299787005]
+]
+const LMS_TO_OKLAB = [
+  [0.2104542553, 0.7936177850, -0.0040720468],
+  [1.9779984951, -2.4285922050, 0.4505937099],
+  [0.0259040371, 0.7827717662, -0.8086757660]
+]
+const OKLAB_TO_LMS = [
+  [1, 0.3963377774, 0.2158037573],
+  [1, -0.1055613458, -0.0638541728],
+  [1, -0.0894841775, -1.2914855480]
+]
+const LMS_TO_LINEAR = [
+  [4.0767416621, -3.3077115913, 0.2309699292],
+  [-1.2684380046, 2.6097574011, -0.3413193965],
+  [-0.0041960863, -0.7034186147, 1.7076147010]
+]
+
+const colorToOklab = ({ r, g, b }) => {
+  const lms = multiply(LINEAR_TO_LMS, [toLinear(r), toLinear(g), toLinear(b)]).map(Math.cbrt)
+  const [l, a, bValue] = multiply(LMS_TO_OKLAB, lms)
+  return { l, a, b: bValue }
+}
+
+const oklabToLinear = ({ l, a, b }) => {
+  const lms = multiply(OKLAB_TO_LMS, [l, a, b]).map(value => value * value * value)
+  return multiply(LMS_TO_LINEAR, lms)
+}
+
+// polar forms: hue in degrees, kept (previousHue) for greys, which have none
+const toPolar = (a, b, greyChroma, previousHue) => {
+  const c = Math.sqrt(a * a + b * b)
+  if (c < greyChroma) {
+    return { c: 0, h: previousHue }
+  }
+  return { c, h: ((Math.atan2(b, a) * 180 / Math.PI) + 360) % 360 }
+}
+
+const fromPolar = (c, h) => {
+  const angle = h * Math.PI / 180
+  return { a: c * Math.cos(angle), b: c * Math.sin(angle) }
+}
+
+export const colorToLch = (color, previousHue = 0) => {
+  const { l, a, b } = colorToLab(color)
+  return { l, ...toPolar(a, b, GREY_CHROMA.lch, previousHue) }
+}
+
+export const colorToOklch = (color, previousHue = 0) => {
+  const { l, a, b } = colorToOklab(color)
+  return { l: l * 100, ...toPolar(a, b, GREY_CHROMA.oklch, previousHue) }
+}
+
+// linear sRGB (not clipped) of a format's channels
+const channelsToLinear = (channels, format) => {
+  if (format === 'lab') {
+    return labToLinear(channels)
+  }
+  if (format === 'lch') {
+    return labToLinear({ l: channels.l, ...fromPolar(Math.max(0, channels.c), channels.h) })
+  }
+  if (format === 'oklch') {
+    return oklabToLinear({ l: channels.l / 100, ...fromPolar(Math.max(0, channels.c), channels.h) })
+  }
+  return null
+}
+
+// colors outside sRGB are clipped (each channel clamped)
+const linearToColor = (linear, alpha) => {
   const [red, green, blue] = linear.map(channel => fromLinear(clamp(channel, 0, 1)))
   return makeColor(red, green, blue, alpha)
+}
+
+export const labToColor = (channels, alpha = 1) => linearToColor(labToLinear(channels), alpha)
+
+// whether a format's channels describe a color inside sRGB (formats that can't leave it always are)
+export const isInGamut = (channels, format) => {
+  const linear = channelsToLinear(channels, format)
+  return !linear || linear.every(channel => channel >= -GAMUT_TOLERANCE && channel <= 1 + GAMUT_TOLERANCE)
 }
 
 // --- named colors ----------------------------------------------------------------------------------------------
@@ -295,7 +403,7 @@ export const parseColor = input => {
   if (NAMED_COLORS[lower]) {
     return { format: 'named', color: hexToColor(NAMED_COLORS[lower]), channels: {}, style: { name: lower } }
   }
-  const match = /^(rgba?|hsla?|lab)\(\s*(.*?)\s*\)$/.exec(lower)
+  const match = /^(rgba?|hsla?|lab|lch|oklch)\(\s*(.*?)\s*\)$/.exec(lower)
   if (!match) {
     return null
   }
@@ -306,7 +414,7 @@ export const parseColor = input => {
   if (legacy) {
     parts = match[2].split(/\s*,\s*/)
     alpha = parts.length === 4 ? parts.pop() : undefined
-    if (name === 'lab' || parts.length !== 3) {
+    if (WIDE_GAMUT_FORMATS.includes(name) || parts.length !== 3) {
       return null
     }
   } else {
@@ -336,13 +444,24 @@ export const parseColor = input => {
       const channels = { h, s: clamp(s, 0, 100), l: clamp(l, 0, 100) }
       result = { format: 'hsl', color: hslToColor(channels, a), channels }
     }
-  } else {
+  } else if (name === 'lab') {
     const l = toNumber(parts[0], 100)
     const labA = toNumber(parts[1], 125)
     const labB = toNumber(parts[2], 125)
     if (![l, labA, labB].some(isNaN)) {
       const channels = { l: clamp(l, 0, 100), a: labA, b: labB }
       result = { format: 'lab', color: labToColor(channels, a), channels }
+    }
+  } else {
+    // oklch lightness is 0-1 as a number, lch's 0-100; chroma percentages are of 150 (lch) or 0.4 (oklch)
+    const oklch = name === 'oklch'
+    const lightness = toNumber(parts[0], 100)
+    const l = oklch && !/%$/.test(parts[0]) ? lightness * 100 : lightness
+    const c = toNumber(parts[1], oklch ? 0.4 : 150)
+    const h = toHue(parts[2])
+    if (![l, c, h].some(isNaN)) {
+      const channels = { l: clamp(l, 0, 100), c: Math.max(0, c), h }
+      result = { format: name, color: channelsToColor(channels, name, a), channels }
     }
   }
   if (result) {
@@ -368,6 +487,12 @@ export const colorToChannels = (color, format, previousHue = 0) => {
   if (format === 'lab') {
     return colorToLab(color)
   }
+  if (format === 'lch') {
+    return colorToLch(color, previousHue)
+  }
+  if (format === 'oklch') {
+    return colorToOklch(color, previousHue)
+  }
   if (format === 'named') {
     return {}
   }
@@ -378,8 +503,9 @@ export const channelsToColor = (channels, format, alpha = 1) => {
   if (format === 'hsl') {
     return hslToColor(channels, alpha)
   }
-  if (format === 'lab') {
-    return labToColor(channels, alpha)
+  const linear = channelsToLinear(channels, format)
+  if (linear) {
+    return linearToColor(linear, alpha)
   }
   return makeColor(channels.r, channels.g, channels.b, alpha)
 }
@@ -404,10 +530,14 @@ export const formatColor = (color, format, style = {}, channels) => {
     parts = [round(values.r), round(values.g), round(values.b)]
   } else if (format === 'hsl') {
     parts = [round(values.h), `${round(values.s)}%`, `${round(values.l)}%`]
-  } else {
+  } else if (format === 'lab') {
     parts = [round(values.l, 2), round(values.a, 2), round(values.b, 2)]
+  } else if (format === 'lch') {
+    parts = [round(values.l, 2), round(values.c, 2), round(values.h, 2)]
+  } else {
+    parts = [`${round(values.l, 2)}%`, round(values.c, 4), round(values.h, 2)]
   }
-  if (style.legacy && format !== 'lab') {
+  if (style.legacy && !WIDE_GAMUT_FORMATS.includes(format)) {
     return a < 1 ? `${format}a(${parts.join(', ')}, ${a})` : `${format}(${parts.join(', ')})`
   }
   return a < 1 ? `${format}(${parts.join(' ')} / ${a})` : `${format}(${parts.join(' ')})`

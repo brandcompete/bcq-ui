@@ -1,6 +1,6 @@
 <template>
   <bc-container :class="['p-4']">
-    <!-- each picker keeps the format of its v-model: hex, rgb(a), hsl(a), lab or a named color -->
+    <!-- each picker keeps the format of its v-model: hex, rgb(a), hsl(a), lab, lch, oklch or a named color -->
     <bc-container :class="['flex', 'flex-wrap', 'gap-4', 'mb-4']">
       <bc-color-picker v-model:value="brand" :swatches="swatches" />
       <bc-color-picker v-model:value="accent" icon="palette" icon-color="primary" roundness="full" size="40px" />
