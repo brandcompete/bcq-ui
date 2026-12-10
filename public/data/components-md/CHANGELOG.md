@@ -1,3 +1,8 @@
+## [3.13.1] - 2026-12-11
+
+* bc-layout: swiped sidebars follow the finger and snap open or closed on release (a quick flick decides by its direction), with the floating sidebars' backdrop fading along; swipes work anywhere on the page (the browser keeps only vertical scrolling and pinch zoom), and sidebars clip their content while narrow, so it no longer spills over the header; on touch screens a closed sidebar can be pulled in from an invisible strip at the screen edge, and drags starting on the sidebar icons no longer freeze
+* bc-collapsible-item: long labels and sub-labels are truncated with an ellipsis instead of widening the header
+
 ## [3.13.0] - 2026-12-10
 
 * bc-layout: collapsed sidebars disappear by default (sidebars-collapsed-width is 0, was 42), and their expand icons move into the header, on the left or right; set sidebars-collapsed-width to 42 for the previous look. Touch swipes open and close the sidebars (swipe-sidebars)

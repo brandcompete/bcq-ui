@@ -6892,6 +6892,13 @@ body
 {
   width: var(--icon-cell-width);
 }
+
+/* a table cell grows to its content's min-content width, so the labels would widen the header instead of
+   truncating; with max-width 0 the full-width label cell only takes the room the other cells leave */
+.bc-collapsible-item .bc-collapsible-item-header .bc-table-layout-cell.w-full
+{
+  max-width: 0;
+}
 .bc-collapsible-item .bc-collapsible-item-header
 {
   background: var(--collapsible-header-background-light);
@@ -7649,9 +7656,19 @@ body
   /*min-width: 29px;*/
 }
 
+/* clipped: while narrow (dragged, animating) its content would spill over the header and main */
 .bc-layout .bc-layout-sidebar
 {
+  overflow: hidden;
   transition: width var(--sidebars-easing), visibility var(--sidebars-easing);
+}
+
+/* horizontal touch moves belong to the sidebar drag, not the browser (which would take the touch over and stop
+   it): only vertical scrolling and pinch zoom stay native. Elements scrolling sideways keep their own scrolling,
+   the browser only looks up to the nearest scroll container */
+.bc-layout.bc-layout-swipe
+{
+  touch-action: pan-y pinch-zoom;
 }
 
 /* collapsed to 0: no border line, and hidden once the transition ends (visibility stays visible while it runs) */
@@ -7670,6 +7687,42 @@ body
 .bc-layout .bc-layout-floating-sidebars-blocker
 {
   transition: opacity var(--sidebars-easing);
+}
+
+/* while dragging nothing under the finger (header icons, links, text) starts a selection, a callout or a link drag,
+   which would take the touch over and stop the drag; only while dragging, so long-press selection still works */
+.bc-layout.bc-layout-dragging,
+.bc-layout.bc-layout-dragging *
+{
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+/* the edge strips to pull a closed sidebar from: only with a touch screen, a mouse would just find them blocking
+   clicks at the page's edges */
+.bc-layout .bc-layout-swipe-area
+{
+  display: none;
+  background: transparent;
+}
+@media (any-pointer: coarse)
+{
+.bc-layout .bc-layout-swipe-area
+  {
+    display: block;
+}
+}
+
+/* the dragged sidebar and what follows it move with the finger, not behind it */
+.bc-layout.bc-layout-dragging .bc-layout-sidebar,
+.bc-layout.bc-layout-dragging .bc-layout-main,
+.bc-layout.bc-layout-dragging .bc-layout-header,
+.bc-layout.bc-layout-dragging .bc-layout-footer,
+.bc-layout.bc-layout-dragging .bc-layout-floating-sidebars-blocker
+{
+  transition: none;
 }
 .bc-layout  .bc-layout-sidebar-slot
 {

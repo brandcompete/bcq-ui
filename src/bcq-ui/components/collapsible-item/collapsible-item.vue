@@ -184,6 +184,13 @@ export default {
   width: var(--icon-cell-width);
 }
 
+/* a table cell grows to its content's min-content width, so the labels would widen the header instead of
+   truncating; with max-width 0 the full-width label cell only takes the room the other cells leave */
+.bc-collapsible-item .bc-collapsible-item-header .bc-table-layout-cell.w-full
+{
+  max-width: 0;
+}
+
 .bc-collapsible-item .bc-collapsible-item-header
 {
   background: var(--collapsible-header-background-light);

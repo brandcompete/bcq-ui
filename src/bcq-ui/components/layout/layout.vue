@@ -1,6 +1,6 @@
  <template>
   <bc-container :class="componentCssClasses">
-    <aside v-if="ifSlotsSidebarLeft" :class="sidebarLeftCssClasses">
+    <aside v-if="ifSlotsSidebarLeft" :class="sidebarLeftCssClasses" :style="dragStyle('left')">
       <bc-container>
         <bc-table-layout y-align="middle" equal-cells>
           <bc-table-layout-row>
@@ -52,8 +52,8 @@
       .{{ baseCss }}-header,
       .{{ baseCss }}-footer
       {
-        margin-left: {{ sidebarLeftInternal.expanded ? sidebarLeftInternal.width : $slots['sidebar-left'] ? sidebarsCollapsedWidthInternal : 0 }}px;
-        margin-right: {{ sidebarRightInternal.expanded ? sidebarRightInternal.width : $slots['sidebar-right'] ? sidebarsCollapsedWidthInternal : 0 }}px;
+        margin-left: {{ $slots['sidebar-left'] ? sidebarWidth('left') : 0 }}px;
+        margin-right: {{ $slots['sidebar-right'] ? sidebarWidth('right') : 0 }}px;
       }
       </bc-reactive-style>
       <bc-reactive-style v-else>
@@ -88,7 +88,7 @@
       }
       </bc-reactive-style>
     </main>
-    <aside v-if="ifSlotsSidebarRight" :class="sidebarRightCssClasses">
+    <aside v-if="ifSlotsSidebarRight" :class="sidebarRightCssClasses" :style="dragStyle('right')">
       <bc-container>
         <bc-table-layout y-align="middle" equal-cells>
           <bc-table-layout-row>
@@ -137,7 +137,11 @@
       min-height: {{ footerHeight }}px;
     }
     </bc-reactive-style>
-    <bc-container :class="floatingSidebarsBlockerCssClasses" @click="hideSidebars" v-if="sidebarLeftInternal && sidebarRightInternal" />
+    <bc-container :class="floatingSidebarsBlockerCssClasses" :style="floatingSidebarsBlockerStyle" @click="hideSidebars" v-if="sidebarLeftInternal && sidebarRightInternal" />
+    <!-- invisible edge strips to grab a closed sidebar by: a closed sidebar has nothing at the edge to touch, and
+    touches there would otherwise be left to the browser's back gesture -->
+    <span v-if="showSwipeArea('left')" aria-hidden="true" :class="[`${baseCss}-swipe-area`, `${baseCss}-swipe-area-left`, 'fixed', 'left-0', 'bottom-0']" :style="swipeAreaStyle('left')" />
+    <span v-if="showSwipeArea('right')" aria-hidden="true" :class="[`${baseCss}-swipe-area`, `${baseCss}-swipe-area-right`, 'fixed', 'right-0', 'bottom-0']" :style="swipeAreaStyle('right')" />
   </bc-container>
 </template>
 <script>
@@ -146,11 +150,17 @@ import methods from '../../mixins/methods'
 // width of the toggle icon cell when the sidebars collapse to nothing
 const TOGGLE_CELL_WIDTH = 42
 
-// swipe gestures: the shortest swipe, how much more horizontal than vertical it must be, and the screen edges
-// left alone (iOS Safari and Android use edge swipes for going back)
-const SWIPE_DISTANCE = 50
-const SWIPE_RATIO = 1.5
+// dragging the sidebars: the movement that decides between a drag and a scroll, how much more horizontal than
+// vertical a drag must be, the screen edges left alone (iOS Safari and Android use edge swipes for going back),
+// and the release speed (px/ms) that counts as a fling, which decides by its direction instead of the position
+const DRAG_LOCK = 10
+const SWIPE_RATIO = 1.2
 const SWIPE_EDGE = 20
+// width (px) of the invisible strips at the screen edges a closed sidebar can be pulled from
+const SWIPE_AREA_WIDTH = 16
+const FLING_VELOCITY = 0.3
+// a finger resting this long (ms) before lifting isn't flinging
+const FLING_PAUSE = 100
 
 // swipes starting on these are meant for them, not for the sidebars
 const SWIPE_IGNORED = 'input, textarea, select, [contenteditable=""], [contenteditable="true"], [data-no-swipe]'
@@ -175,7 +185,9 @@ export default {
       footerInternal: null,
       sidebarsCollapsedWidthInternal: null,
       toggleCellWidth: TOGGLE_CELL_WIDTH,
-      swipeStart: null
+      swipeStart: null,
+      // the sidebar following the finger: { side, opening, min, max, width }
+      drag: null
     }
   },
   props: {
@@ -276,6 +288,14 @@ export default {
       }
       return zIndex / 2 - 10
     },
+    // while a floating sidebar is dragged, the blocker fades with it
+    floatingSidebarsBlockerStyle () {
+      const drag = this.drag
+      if (!drag || !this.floatingSidebars || drag.max <= drag.min) {
+        return null
+      }
+      return { opacity: (drag.width - drag.min) / (drag.max - drag.min) }
+    },
     floatingSidebarsBlockerCssClasses () {
       return [
         `${this.baseCss}-floating-sidebars-blocker`,
@@ -301,7 +321,7 @@ export default {
       return this.$slots['footer'] && this.footerInternal
     },
     ifSlotsSidebarRightControls () {
-      return this.$slots['sidebar-right-controls'] && this.sidebarRightInternal.expanded
+      return this.$slots['sidebar-right-controls'] && this.isOpenOrDragged('right')
     },
     ifSlotsSidebarRight () {
       return this.$slots['sidebar-right'] && this.sidebarRightInternal
@@ -312,13 +332,13 @@ export default {
     },
     // collapsed to nothing: the sidebar's toggle is shown in the header instead
     sidebarLeftHidden () {
-      return Boolean(this.$slots['sidebar-left'] && this.sidebarLeftInternal && !this.sidebarLeftInternal.expanded && !this.sidebarsCollapsedWidthInternal)
+      return Boolean(this.$slots['sidebar-left'] && this.sidebarLeftInternal && !this.isOpenOrDragged('left') && !this.sidebarsCollapsedWidthInternal)
     },
     sidebarRightHidden () {
-      return Boolean(this.$slots['sidebar-right'] && this.sidebarRightInternal && !this.sidebarRightInternal.expanded && !this.sidebarsCollapsedWidthInternal)
+      return Boolean(this.$slots['sidebar-right'] && this.sidebarRightInternal && !this.isOpenOrDragged('right') && !this.sidebarsCollapsedWidthInternal)
     },
     ifSlotsSidebarLeftControls () {
-      return this.$slots['sidebar-left-controls'] && this.sidebarLeftInternal.expanded
+      return this.$slots['sidebar-left-controls'] && this.isOpenOrDragged('left')
     },
     ifSlotsSidebarLeft () {
       return this.$slots['sidebar-left'] && this.sidebarLeftInternal
@@ -345,7 +365,7 @@ export default {
       const sidebarRightInternal = this.sidebarRightInternal
       return [
         `${this.baseCss}-sidebar-slot`,
-        sidebarRightInternal.expanded ? null : 'hidden',
+        this.isOpenOrDragged('right') ? null : 'hidden',
         `overflow-${sidebarRightInternal.overflow}`,
         'p-2'
       ]
@@ -361,6 +381,8 @@ export default {
       return [
         baseCss,
         this.floatingSidebars ? `${baseCss}-floating-sidebars` : null,
+        this.swipeSidebars ? `${baseCss}-swipe` : null,
+        this.drag ? `${baseCss}-dragging` : null,
         'h-dvh-full'
       ]
     },
@@ -383,7 +405,7 @@ export default {
       const sidebarLeftInternal = this.sidebarLeftInternal
       return [
         `${this.baseCss}-sidebar-slot`,
-        sidebarLeftInternal.expanded ? null : 'hidden',
+        this.isOpenOrDragged('left') ? null : 'hidden',
         `overflow-${sidebarLeftInternal.overflow}`,
         'p-2'
       ]
@@ -416,13 +438,10 @@ export default {
   mounted () {
     this.init()
     this.$el.addEventListener('touchstart', this.onTouchStart, { passive: true })
-    this.$el.addEventListener('touchend', this.onTouchEnd, { passive: true })
-    this.$el.addEventListener('touchcancel', this.onTouchCancel, { passive: true })
   },
   beforeUnmount () {
     this.$el.removeEventListener('touchstart', this.onTouchStart)
-    this.$el.removeEventListener('touchend', this.onTouchEnd)
-    this.$el.removeEventListener('touchcancel', this.onTouchCancel)
+    this.unbindTouch()
   },
   methods: {
     init () {
@@ -447,10 +466,12 @@ export default {
         return
       }
       const touch = $event.touches[0]
-      if (touch.clientX < SWIPE_EDGE || touch.clientX > window.innerWidth - SWIPE_EDGE) {
+      let element = $event.target instanceof Element ? $event.target : null
+      // the sidebar toggles and the swipe areas sit at the screen edges, where drags are otherwise ignored
+      const onToggle = Boolean(element && element.closest(`.${this.baseCss}-header-toggle, .${this.baseCss}-sidebar-toggle-icon-cell, .${this.baseCss}-swipe-area`))
+      if (!onToggle && (touch.clientX < SWIPE_EDGE || touch.clientX > window.innerWidth - SWIPE_EDGE)) {
         return
       }
-      let element = $event.target instanceof Element ? $event.target : null
       if (element && element.closest(SWIPE_IGNORED)) {
         return
       }
@@ -461,34 +482,144 @@ export default {
         element = element.parentElement
       }
       this.swipeStart = { x: touch.clientX, y: touch.clientY }
+      this.bindTouch($event.target)
+    },
+    // the rest of a touch is dispatched to the element it started on, even once that is removed from the page
+    // (e.g. a header toggle, gone as soon as its sidebar opens), where it no longer bubbles up to the root: so the
+    // listeners go on that element. touchmove isn't passive: a sidebar drag stops the page from scrolling
+    bindTouch (target) {
+      this.unbindTouch()
+      this.touchTarget = target
+      target.addEventListener('touchmove', this.onTouchMove, { passive: false })
+      target.addEventListener('touchend', this.onTouchEnd, { passive: true })
+      target.addEventListener('touchcancel', this.onTouchCancel, { passive: true })
+    },
+    unbindTouch () {
+      const target = this.touchTarget
+      if (target) {
+        target.removeEventListener('touchmove', this.onTouchMove)
+        target.removeEventListener('touchend', this.onTouchEnd)
+        target.removeEventListener('touchcancel', this.onTouchCancel)
+      }
+      this.touchTarget = null
+    },
+    // the first DRAG_LOCK px decide: mostly horizontal starts a drag of the sidebar the direction moves, anything
+    // else is left to the page (scrolling); while dragging, the sidebar's width follows the finger
+    onTouchMove ($event) {
+      const start = this.swipeStart
+      if (!start || $event.touches.length !== 1) {
+        return
+      }
+      const touch = $event.touches[0]
+      const deltaX = touch.clientX - start.x
+      const deltaY = touch.clientY - start.y
+      if (!this.drag) {
+        if (Math.abs(deltaX) < DRAG_LOCK && Math.abs(deltaY) < DRAG_LOCK) {
+          return
+        }
+        const drag = Math.abs(deltaX) >= Math.abs(deltaY) * SWIPE_RATIO ? this.dragTarget(deltaX > 0 ? 'right' : 'left') : null
+        if (!drag) {
+          this.swipeStart = null
+          return
+        }
+        // measured from here, so the sidebar doesn't jump by the lock distance
+        start.x = touch.clientX
+        this.drag = drag
+        // a selection started by the touch (e.g. on a header icon) would take over the gesture
+        const selection = window.getSelection && window.getSelection()
+        if (selection) {
+          selection.removeAllRanges()
+        }
+      }
+      if ($event.cancelable) {
+        $event.preventDefault()
+      }
+      const drag = this.drag
+      const moved = touch.clientX - start.x
+      // the distance towards the sidebar's own edge closes it, away from it opens it
+      const outwards = drag.side === 'left' ? moved : -moved
+      const width = (drag.opening ? drag.min : drag.max) + outwards
+      drag.width = Math.min(drag.max, Math.max(drag.min, width))
+      start.samples = [...(start.samples || []).slice(-4), { x: touch.clientX, time: $event.timeStamp }]
     },
     onTouchEnd ($event) {
       const start = this.swipeStart
+      const drag = this.drag
       this.swipeStart = null
-      if (!start || $event.touches.length || !$event.changedTouches.length) {
+      if (!$event.touches.length) {
+        this.unbindTouch()
+      }
+      if (!drag) {
         return
       }
-      const touch = $event.changedTouches[0]
-      const deltaX = touch.clientX - start.x
-      const deltaY = touch.clientY - start.y
-      if (Math.abs(deltaX) < SWIPE_DISTANCE || Math.abs(deltaX) < Math.abs(deltaY) * SWIPE_RATIO) {
-        return
+      // a fling decides by its direction, a slow release by how far the sidebar is open
+      const samples = (start && start.samples) || []
+      const first = samples[0]
+      const last = samples[samples.length - 1]
+      const resting = !last || $event.timeStamp - last.time > FLING_PAUSE
+      const velocity = !resting && last.time > first.time ? (last.x - first.x) / (last.time - first.time) : 0
+      const outwardsVelocity = drag.side === 'left' ? velocity : -velocity
+      let open = drag.width - drag.min > (drag.max - drag.min) / 2
+      if (Math.abs(outwardsVelocity) > FLING_VELOCITY) {
+        open = outwardsVelocity > 0
       }
-      this.swipe(deltaX > 0 ? 'right' : 'left')
+      this[drag.side === 'left' ? 'sidebarLeftInternal' : 'sidebarRightInternal'].expanded = open
+      // in the same update as expanded: the transitions (back with the dragging class gone) run from the dragged width
+      this.drag = null
     },
     onTouchCancel () {
       this.swipeStart = null
+      this.drag = null
+      this.unbindTouch()
     },
-    // a swipe first closes the open sidebar it pushes back, otherwise opens the one it pulls in
-    swipe (direction) {
+    // a drag first closes the open sidebar it pushes back, otherwise opens the one it pulls in
+    dragTarget (direction) {
       const left = this.$slots['sidebar-left'] ? this.sidebarLeftInternal : null
       const right = this.$slots['sidebar-right'] ? this.sidebarRightInternal : null
       const [closing, opening] = direction === 'right' ? [right, left] : [left, right]
+      const make = (sidebar, isOpening) => ({
+        side: sidebar === left ? 'left' : 'right',
+        opening: isOpening,
+        min: this.sidebarsCollapsedWidthInternal || 0,
+        max: sidebar.width,
+        width: isOpening ? this.sidebarsCollapsedWidthInternal || 0 : sidebar.width
+      })
       if (closing && closing.expanded) {
-        closing.expanded = false
-      } else if (opening && !opening.expanded) {
-        opening.expanded = true
+        return make(closing, false)
       }
+      if (opening && !opening.expanded) {
+        return make(opening, true)
+      }
+      return null
+    },
+    showSwipeArea (side) {
+      const sidebar = side === 'left' ? this.sidebarLeftInternal : this.sidebarRightInternal
+      return Boolean(this.swipeSidebars && sidebar && this.$slots[`sidebar-${side}`] && !this.isOpenOrDragged(side))
+    },
+    // below the header (its icons stay tappable), just under the sidebar
+    swipeAreaStyle (side) {
+      const sidebar = side === 'left' ? this.sidebarLeftInternal : this.sidebarRightInternal
+      return {
+        top: `${this.headerHeight}px`,
+        width: `${SWIPE_AREA_WIDTH}px`,
+        zIndex: sidebar.zIndex - 1
+      }
+    },
+    isOpenOrDragged (side) {
+      const sidebar = side === 'left' ? this.sidebarLeftInternal : this.sidebarRightInternal
+      return Boolean((sidebar && sidebar.expanded) || (this.drag && this.drag.side === side))
+    },
+    // the current width: the dragged one, else expanded or collapsed
+    sidebarWidth (side) {
+      if (this.drag && this.drag.side === side) {
+        return this.drag.width
+      }
+      const sidebar = side === 'left' ? this.sidebarLeftInternal : this.sidebarRightInternal
+      return sidebar.expanded ? sidebar.width : this.sidebarsCollapsedWidthInternal
+    },
+    // inline, beating the reactive style's width, so a drag doesn't rewrite the style sheet on every move
+    dragStyle (side) {
+      return this.drag && this.drag.side === side ? { width: `${this.drag.width}px` } : null
     },
     toggleSidebar (sidebar) {
       this[`${sidebar}Internal`].expanded = !this[`${sidebar}Internal`].expanded
@@ -507,9 +638,19 @@ export default {
 }
 </script>
 <style>
+/* clipped: while narrow (dragged, animating) its content would spill over the header and main */
 .bc-layout .bc-layout-sidebar
 {
+  overflow: hidden;
   transition: width var(--sidebars-easing), visibility var(--sidebars-easing);
+}
+
+/* horizontal touch moves belong to the sidebar drag, not the browser (which would take the touch over and stop
+   it): only vertical scrolling and pinch zoom stay native. Elements scrolling sideways keep their own scrolling,
+   the browser only looks up to the nearest scroll container */
+.bc-layout.bc-layout-swipe
+{
+  touch-action: pan-y pinch-zoom;
 }
 
 /* collapsed to 0: no border line, and hidden once the transition ends (visibility stays visible while it runs) */
@@ -530,6 +671,43 @@ export default {
 .bc-layout .bc-layout-floating-sidebars-blocker
 {
   transition: opacity var(--sidebars-easing);
+}
+
+/* while dragging nothing under the finger (header icons, links, text) starts a selection, a callout or a link drag,
+   which would take the touch over and stop the drag; only while dragging, so long-press selection still works */
+.bc-layout.bc-layout-dragging,
+.bc-layout.bc-layout-dragging *
+{
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+/* the edge strips to pull a closed sidebar from: only with a touch screen, a mouse would just find them blocking
+   clicks at the page's edges */
+.bc-layout .bc-layout-swipe-area
+{
+  display: none;
+  background: transparent;
+}
+
+@media (any-pointer: coarse)
+{
+  .bc-layout .bc-layout-swipe-area
+  {
+    display: block;
+  }
+}
+
+/* the dragged sidebar and what follows it move with the finger, not behind it */
+.bc-layout.bc-layout-dragging .bc-layout-sidebar,
+.bc-layout.bc-layout-dragging .bc-layout-main,
+.bc-layout.bc-layout-dragging .bc-layout-header,
+.bc-layout.bc-layout-dragging .bc-layout-footer,
+.bc-layout.bc-layout-dragging .bc-layout-floating-sidebars-blocker
+{
+  transition: none;
 }
 
 .bc-layout  .bc-layout-sidebar-slot
