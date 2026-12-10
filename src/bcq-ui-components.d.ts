@@ -479,6 +479,40 @@ declare module 'vue' {
       'onUpdate:checked'?: (...args: any[]) => any
       'onUpdate:indeterminate'?: (...args: any[]) => any
     }>
+    BcCheckboxGroup: DefineComponent<{
+      /** @default true */
+      block?: boolean
+      /** @default false */
+      disabled?: boolean
+      /** @default 'checkbox-marked-outline' */
+      iconChecked?: string
+      /** @default 'checkbox-intermediate' */
+      iconIndeterminate?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default 'checkbox-blank-outline' */
+      iconUnchecked?: string
+      /** @default false */
+      inert?: boolean
+      items?: any[]
+      /** @default 'normal' */
+      labelFontWeight?: string
+      /** @default false */
+      labelUppercase?: boolean
+      labels?: Record<string, any>
+      max?: number
+      name?: string
+      /** @default false */
+      selectAll?: boolean
+      /** @default 'sm' */
+      size?: string
+      value?: any[]
+      /** @default true */
+      vertical?: boolean
+      /** @default 'left' */
+      xAlign?: string
+      'onUpdate:value'?: (...args: any[]) => any
+    }>
     BcChip: DefineComponent<{
       /** @default false */
       block?: boolean
@@ -2151,29 +2185,64 @@ declare module 'vue' {
       zIndex?: number
     }>
     BcTreeview: DefineComponent<{
+      /** @default true */
+      activatable?: boolean
+      active?: string | number
       /** @default false */
       checkboxes?: boolean
       /** @default 'checkbox-marked-outline' */
       checkboxesIconChecked?: string
+      /** @default 'checkbox-intermediate' */
+      checkboxesIconIndeterminate?: string
       /** @default 'checkbox-blank-outline' */
       checkboxesIconUnchecked?: string
+      /** @default 'primary' */
+      color?: string
       /** @default false */
       disabled?: boolean
+      /** @default 'chevron-right' */
+      iconExpand?: string
       /** @default 'file' */
       iconFile?: string
       /** @default 'folder' */
       iconFolderClosed?: string
       /** @default 'folder-open' */
       iconFolderOpen?: string
+      /** @default 'loading' */
+      iconLoading?: string
       /** @default 'mdi' */
-      iconProvider?: any
+      iconProvider?: string
+      /** @default '20px' */
+      indent?: string
       /** @default false */
       inert?: boolean
-      items: Record<string, any>
+      items?: any[] | Record<string, any>
+      labels?: Record<string, any>
+      loadChildren?: (...args: any[]) => any
+      /** @default false */
+      openAll?: boolean
+      /** @default true */
+      openOnClick?: boolean
+      opened?: any[]
+      /** @default 'md' */
+      roundness?: string
+      /** @default '' */
+      search?: string
+      selected?: any[]
+      /** @default 'leaf' */
+      selectionMode?: string
       /** @default true */
       showIconFile?: boolean
+      /** @default true */
+      showIcons?: boolean
       /** @default 'sm' */
       size?: string
+      /** @default 'soft' */
+      variant?: string
+      'onUpdate:active'?: (...args: any[]) => any
+      'onUpdate:opened'?: (...args: any[]) => any
+      'onUpdate:selected'?: (...args: any[]) => any
+      onItemClick?: (...args: any[]) => any
     }>
     BcUpload: DefineComponent<{
       /** @default true */

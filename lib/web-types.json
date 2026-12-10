@@ -1888,6 +1888,131 @@
           }
         },
         {
+          "name": "BcCheckboxGroup",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcCheckboxGroup"
+          },
+          "description": "The <code>checkbox-group</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">component</a> is the multiple choice counterpart of the <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio group</a>: a list of <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkboxes</a> built from <code>items</code>, whose checked values are one array in <code>v-model:value</code>. Checkboxes stack or sit in a row, and an optional \"select all\" checkbox on top checks or clears them all, showing a partly checked state in between. Single items can be disabled, keeping their state, and <code>max</code> limits how many can be checked at once.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/checkbox-group/",
+          "props": [
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "true",
+              "description": "Render as <code>block</code> or <code>inline-block</code> level element"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "icon-checked",
+              "type": "string",
+              "default": "'checkbox-marked-outline'",
+              "description": "Icon of a checked item"
+            },
+            {
+              "name": "icon-indeterminate",
+              "type": "string",
+              "default": "'checkbox-intermediate'",
+              "description": "Icon of the select all checkbox while only some items are checked"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>"
+            },
+            {
+              "name": "icon-unchecked",
+              "type": "string",
+              "default": "'checkbox-blank-outline'",
+              "description": "Icon of an unchecked item"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the HTML <code>inert</code> attribute: the group can't be clicked or focused, without the disabled look"
+            },
+            {
+              "name": "items",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The checkboxes: strings/numbers, or <code>{ value, label, disabled }</code> objects. A disabled item keeps its state, also when select all is clicked"
+            },
+            {
+              "name": "label-font-weight",
+              "type": "string",
+              "default": "'normal'",
+              "description": "Font weight of the labels. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-weight treatments; the select all label is <code>semibold</code> while this is <code>normal</code>"
+            },
+            {
+              "name": "label-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Uppercase labels"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>{ selectAll: 'Select all' }</code>"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "description": "Maximum number of checked items: once reached, the unchecked items are disabled"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The <code>name</code> of the checkboxes' inputs"
+            },
+            {
+              "name": "select-all",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds a select all checkbox on top (vertical groups indent the items under it), indeterminate while only some items are checked. It checks or clears the enabled items; with <code>max</code>, it only checks them all when that stays within it"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "value",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The values of the checked items, in the items' order (values no item has are kept at the end)"
+            },
+            {
+              "name": "vertical",
+              "type": "boolean",
+              "default": "true",
+              "description": "Stacks the checkboxes; otherwise they are in a row"
+            },
+            {
+              "name": "x-align",
+              "type": "string",
+              "default": "'left'",
+              "description": "Horizontal alignment: <code>left</code>, <code>center</code> or <code>right</code>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>"
+              }
+            ]
+          }
+        },
+        {
           "name": "BcChip",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -8386,76 +8511,227 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcTreeview"
           },
-          "description": "The <code>treeview</code> component is useful for displaying large amounts of nested data. If you are looking for a way to display large amounts of tabular data, check our <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data-table</a> component.",
+          "description": "The <code>treeview</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows nested data such as folders and files as a tree that opens and closes. Nodes have icons, an active (highlighted) node and optional checkboxes, where checking a folder checks everything inside it; open folders, checked nodes and the active node are all <code>v-model</code>s. A search filters the tree, folders can load their children when first opened, and the whole tree works with the keyboard. For large amounts of tabular data, use the <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data-table</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/treeview/",
           "props": [
             {
+              "name": "activatable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Clicking a node makes it the active one (<code>v-model:active</code>), highlighted in <code>color</code>/<code>variant</code>"
+            },
+            {
+              "name": "active",
+              "type": [
+                "string",
+                "number"
+              ],
+              "description": "The <code>value</code> of the active (highlighted) node, set by clicking a node or Enter"
+            },
+            {
               "name": "checkboxes",
               "type": "boolean",
-              "default": "false"
+              "default": "false",
+              "description": "Shows a checkbox per node, for <code>v-model:selected</code>"
             },
             {
               "name": "checkboxes-icon-checked",
               "type": "string",
-              "default": "'checkbox-marked-outline'"
+              "default": "'checkbox-marked-outline'",
+              "description": "Icon of a checked node"
+            },
+            {
+              "name": "checkboxes-icon-indeterminate",
+              "type": "string",
+              "default": "'checkbox-intermediate'",
+              "description": "Icon of a folder whose leaves are only partly checked"
             },
             {
               "name": "checkboxes-icon-unchecked",
               "type": "string",
-              "default": "'checkbox-blank-outline'"
+              "default": "'checkbox-blank-outline'",
+              "description": "Icon of an unchecked node"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the active node"
             },
             {
               "name": "disabled",
               "type": "boolean",
-              "default": "false"
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "icon-expand",
+              "type": "string",
+              "default": "'chevron-right'",
+              "description": "Icon of the open/close toggle, turned down while open"
             },
             {
               "name": "icon-file",
               "type": "string",
-              "default": "'file'"
+              "default": "'file'",
+              "description": "Icon of a leaf without its own <code>icon</code>"
             },
             {
               "name": "icon-folder-closed",
               "type": "string",
-              "default": "'folder'"
+              "default": "'folder'",
+              "description": "Icon of a closed folder without its own <code>icon</code>"
             },
             {
               "name": "icon-folder-open",
               "type": "string",
-              "default": "'folder-open'"
+              "default": "'folder-open'",
+              "description": "Icon of an open folder without its own <code>icon</code>"
+            },
+            {
+              "name": "icon-loading",
+              "type": "string",
+              "default": "'loading'",
+              "description": "Icon of the row shown while a lazy folder loads"
             },
             {
               "name": "icon-provider",
-              "default": "'mdi'"
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>"
+            },
+            {
+              "name": "indent",
+              "type": "string",
+              "default": "'20px'",
+              "description": "Indentation per level"
             },
             {
               "name": "inert",
               "type": "boolean",
-              "default": "false"
+              "default": "false",
+              "description": "Sets the HTML <code>inert</code> attribute: the tree can't be clicked or focused, without the disabled look"
             },
             {
               "name": "items",
+              "type": [
+                "any[]",
+                "Record<string, any>"
+              ],
+              "default": "[]",
+              "description": "The nodes: <code>{ value, label, icon, children, disabled, lazy, expanded }</code>, plus any data of your own (passed to the slots). Give every node a unique <code>value</code>, which the models use; without one it is its position (<code>'0.2.1'</code>). A disabled folder disables its contents. A single root object (and the old <code>{ item: { name, icon } }</code> format) also works"
+            },
+            {
+              "name": "labels",
               "type": "Record<string, any>",
-              "required": true
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>{ loading: 'Loading…', noResults: 'No matches' }</code>"
+            },
+            {
+              "name": "load-children",
+              "type": "(...args: any[]) => any",
+              "description": "Loads the children of a <code>lazy: true</code> node when it is first opened: <code>item =&gt; Promise&lt;children&gt;</code>. A loading row shows meanwhile; a rejected Promise closes the node again, so opening it retries"
+            },
+            {
+              "name": "open-all",
+              "type": "boolean",
+              "default": "false",
+              "description": "Starts with every folder open (without <code>v-model:opened</code>)"
+            },
+            {
+              "name": "open-on-click",
+              "type": "boolean",
+              "default": "true",
+              "description": "Clicking a folder's row opens or closes it; otherwise only its toggle does"
+            },
+            {
+              "name": "opened",
+              "type": "any[]",
+              "description": "The <code>value</code>s of the open folders. Without it, the items' own <code>expanded: true</code> (or <code>open-all</code>) decides what starts open"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "One of the <code>border-radius</code> CSS classes, for the rows, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "search",
+              "type": "string",
+              "default": "''",
+              "description": "Filters the tree (case and accents ignored): the matching nodes with their folders open, and everything inside matching folders; the match is highlighted"
+            },
+            {
+              "name": "selected",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The <code>value</code>s of the checked nodes (with <code>checkboxes</code>), in tree order. In the <code>leaf</code> selection mode these are only the leaves; folders show whether all or some of their leaves are checked"
+            },
+            {
+              "name": "selection-mode",
+              "type": "string",
+              "default": "'leaf'",
+              "description": "<code>'leaf'</code>: checking a folder checks its leaves, and the model holds the leaves; disabled leaves keep their state. <code>'independent'</code>: every node is checked on its own"
             },
             {
               "name": "show-icon-file",
               "type": "boolean",
-              "default": "true"
+              "default": "true",
+              "description": "Shows <code>icon-file</code> on leaves without their own <code>icon</code>"
+            },
+            {
+              "name": "show-icons",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the folder and file icons"
             },
             {
               "name": "size",
               "type": "string",
-              "default": "'sm'"
+              "default": "'sm'",
+              "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'soft'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color variants</a>, for the active node"
             }
           ],
           "js": {
             "events": [
               {
-                "name": "item-click"
+                "name": "update:active",
+                "description": "Emitted on updating the <code>v-model:active</code>"
+              },
+              {
+                "name": "update:opened",
+                "description": "Emitted on updating the <code>v-model:opened</code>"
+              },
+              {
+                "name": "update:selected",
+                "description": "Emitted on updating the <code>v-model:selected</code>"
+              },
+              {
+                "name": "item-click",
+                "description": "Emitted when an enabled node is clicked (or Enter is pressed on it): <code>{ item, key, level, $event }</code>"
               }
             ]
-          }
+          },
+          "slots": [
+            {
+              "name": "prepend",
+              "description": "Replaces a node's icon. Slot props: <code>{ item, value, level, open, active, checked, folder, disabled }</code>"
+            },
+            {
+              "name": "label",
+              "description": "Replaces a node's label (and the search highlight). Same slot props"
+            },
+            {
+              "name": "append",
+              "description": "Content after a node's label, e.g. a size or actions. Same slot props"
+            }
+          ]
         },
         {
           "name": "BcUpload",

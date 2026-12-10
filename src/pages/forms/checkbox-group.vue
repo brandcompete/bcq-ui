@@ -1,0 +1,85 @@
+<template>
+  <bc-grid v-if="config">
+    <bc-grid-col :span="12">
+      <flat-card>
+        <toolbar :divider="false" :margin="[]">
+          <bc-grid>
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+              <bc-dropdown :icon="$icons.bold" v-model:value="config.labelFontWeight" label="label-font-weight" :items="mapToDropdownArray(getWeights)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+              <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(getSizes)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+              <bc-dropdown :icon="$icons.xAlign" v-model:value="config.max" label="max" :items="mapToDropdownArray(config.maxOptions)" :visible-items="config.maxOptions.length" />
+            </bc-grid-col>
+            <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
+              <bc-checkbox v-model:checked="config.selectAll" label="select-all" :block="false" />
+              <bc-checkbox v-model:checked="config.vertical" label="vertical" :block="false" />
+              <bc-checkbox v-model:checked="config.labelUppercase" label="label-uppercase" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
+        </toolbar>
+        <bc-checkbox-group
+          v-model:value="config['model:value']"
+          @update:value="onUpdateValue"
+          name="toppings"
+          aria-label="Pizza toppings"
+          :items="config.toppings"
+          :select-all="config.selectAll"
+          :max="max"
+          :disabled="config.disabledOptionsDropdownSelection[0] === 'disabled'"
+          :inert="config.disabledOptionsDropdownSelection[0] === 'inert'"
+          :label-uppercase="config.labelUppercase"
+          :label-font-weight="config.labelFontWeight[0]"
+          :vertical="config.vertical"
+          :size="config.size[0]"
+          :class="['mb-4']" />
+        <bc-divider :class="['my-1']" />
+        <code-chunk :class="['text-center']">v-model:value: {{ JSON.stringify(config['model:value']) }}</code-chunk>
+      </flat-card>
+    </bc-grid-col>
+    <code-files :code-files="config.codeFiles" />
+  </bc-grid>
+</template>
+<script>
+import methods from '../../mixins/methods.js'
+import computed from '../../mixins/computed.js'
+import props from '../../mixins/props.js'
+
+export default {
+  name: 'PageBcCheckboxGroup',
+  mixins: [
+    props,
+    methods,
+    computed
+  ],
+  data () {
+    return {
+      config: null
+    }
+  },
+  computed: {
+    max () {
+      const max = parseInt(this.config.max[0], 10)
+      return isNaN(max) ? undefined : max
+    }
+  },
+  mounted () {
+    this.init()
+  },
+  methods: {
+    init () {
+      this.getPageMeta().then(data => {
+        this.config = data.config
+      })
+    },
+    onUpdateValue ($event) {
+      this.log('@update:value', 'bc-checkbox-group', $event)
+    }
+  }
+}
+</script>

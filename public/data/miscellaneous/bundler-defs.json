@@ -301,6 +301,16 @@
       }
     },
     {
+      "name": "CheckboxGroup",
+      "dependencies": {
+        "components": [
+          "Checkbox",
+          "Container"
+        ],
+        "directives": []
+      }
+    },
+    {
       "name": "Chip",
       "dependencies": {
         "components": [
@@ -976,7 +986,6 @@
       "name": "Treeview",
       "dependencies": {
         "components": [
-          "Checkbox",
           "Container",
           "Icon"
         ],

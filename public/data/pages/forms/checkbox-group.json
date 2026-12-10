@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "pageTitle": "Checkbox Group for Vue3",
+    "keywords": [
+      "checkbox group",
+      "checkboxes",
+      "multiple choice",
+      "select all",
+      "indeterminate"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/checkbox-group.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/forms/checkbox-group.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "model:value": [
+      "mushrooms",
+      "olives"
+    ],
+    "selectAll": true,
+    "vertical": true,
+    "labelUppercase": false,
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "labelFontWeight": [
+      "normal"
+    ],
+    "size": [
+      "sm"
+    ],
+    "max": [
+      "no max"
+    ],
+    "maxOptions": [
+      "no max",
+      "2",
+      "3",
+      "4"
+    ],
+    "toppings": [
+      { "value": "mushrooms", "label": "Mushrooms" },
+      { "value": "olives", "label": "Olives" },
+      { "value": "peppers", "label": "Peppers" },
+      { "value": "onions", "label": "Onions" },
+      { "value": "pineapple", "label": "Pineapple (sold out)", "disabled": true }
+    ]
+  },
+  "documentation": {
+    "bc-checkbox-group": {
+      "props": {
+        "<code>v-model:</code>value": ["Array", false, "[]", "The values of the checked items, in the items' order (values no item has are kept at the end)"],
+        "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "icon-checked": ["String", false, "'checkbox-marked-outline'", "Icon of a checked item"],
+        "icon-indeterminate": ["String", false, "'checkbox-intermediate'", "Icon of the select all checkbox while only some items are checked"],
+        "icon-provider": ["String", false, "'mdi'", "The <a href='/ui/icon' v-link>icon</a> <code>provider</code>"],
+        "icon-unchecked": ["String", false, "'checkbox-blank-outline'", "Icon of an unchecked item"],
+        "inert": ["Boolean", false, false, "Sets the HTML <code>inert</code> attribute: the group can't be clicked or focused, without the disabled look"],
+        "items": ["Array", false, "[]", "The checkboxes: strings/numbers, or <code>{ value, label, disabled }</code> objects. A disabled item keeps its state, also when select all is clicked"],
+        "label-font-weight": ["String", false, "'normal'", "Font weight of the labels. One of the <a href='/content/typography' v-link>typography</a> font-weight treatments; the select all label is <code>semibold</code> while this is <code>normal</code>"],
+        "label-uppercase": ["Boolean", false, false, "Uppercase labels"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>{ selectAll: 'Select all' }</code>"],
+        "max": ["Number", false, "undefined", "Maximum number of checked items: once reached, the unchecked items are disabled"],
+        "name": ["String", false, "undefined", "The <code>name</code> of the checkboxes' inputs"],
+        "select-all": ["Boolean", false, false, "Adds a select all checkbox on top (vertical groups indent the items under it), indeterminate while only some items are checked. It checks or clears the enabled items; with <code>max</code>, it only checks them all when that stays within it"],
+        "size": ["String", false, "'sm'", "Font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "vertical": ["Boolean", false, true, "Stacks the checkboxes; otherwise they are in a row"],
+        "x-align": ["String", false, "'left'", "Horizontal alignment: <code>left</code>, <code>center</code> or <code>right</code>"]
+      },
+      "slots": {},
+      "events": {
+        "update:value": ["Array", "Emitted on updating the <code>v-model:value</code>"]
+      },
+      "methods": {}
+    }
+  }
+}

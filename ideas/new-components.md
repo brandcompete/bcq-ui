@@ -36,8 +36,8 @@ for real apps than any single new component).
 - **`<bc-autocomplete>`**: free text with suggestions loaded while typing (e.g. from an API): debounce, a `loading`
   state, a "no results" text. `<bc-dropdown searchable>` only filters a fixed list and doesn't accept free text. Can
   reuse the dropdown's `bc-popover` panel and its keyboard/ARIA code (combobox, `aria-activedescendant`, type-ahead).
-- **`<bc-checkbox-group>`**: the counterpart of `<bc-radio-group>`: `v-model:value` as an array, horizontal or
-  vertical layout, an optional "select all" checkbox with an indeterminate (partly checked) state.
+- **`<bc-checkbox-group>`**: done (3.11.0). Built from an `items` prop rather than child components like
+  `<bc-radio-group>`, because "select all" needs every value; adds `max` and disabled items that keep their state.
 - **Input masks**: done (3.9.0) as a `mask` prop on `<bc-text-field>`, not a directive; the reasons and how it works:
   the `<bc-text-field>` masks note in `CLAUDE.md`. Possible follow-ups: case transforms (e.g. uppercase IBAN letters),
   the date picker passing a mask matching its `format` through `text-field-props`, a thin `v-mask` directive for plain

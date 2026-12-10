@@ -3,7 +3,11 @@
     "pageTitle": "Treeview for Vue3",
     "keywords": [
       "treeview",
-      "file tree"
+      "tree view",
+      "file tree",
+      "file explorer",
+      "nested list",
+      "hierarchy"
     ],
     "links": [
       "documentation",
@@ -14,8 +18,17 @@
     "size": [
       "sm"
     ],
-    "checkboxes": false,
-    "showFileIcon": true,
+    "checkboxes": true,
+    "showIcons": true,
+    "openOnClick": true,
+    "activatable": true,
+    "selectionMode": [
+      "leaf"
+    ],
+    "selectionModes": [
+      "leaf",
+      "independent"
+    ],
     "disabledOptionsDropdownSelection": [
       "not disabled"
     ],
@@ -24,169 +37,64 @@
       "disabled",
       "inert"
     ],
-    "treeview": {
-      "item": {
-        "name": "My Drive"
-      },
-      "expanded": true,
-      "disabled": false,
-      "checked": false,
+    "opened": [
+      "drive",
+      "bcq"
+    ],
+    "selected": [
+      "bcq/readme"
+    ],
+    "active": "bcq/components",
+    "treeview": [{
+      "value": "drive",
+      "label": ["My Drive"],
+      "icon": "google-drive",
       "children": [{
-        "item": {
-          "name": "Becquerel UI 3"
-        },
-        "expanded": true,
-        "checked": false,
-        "disabled": false,
+        "value": "bcq",
+        "label": ["Becquerel UI 3"],
+        "children": [
+          { "value": "bcq/components", "label": "bcq-components.pdf", "icon": "file-pdf-box", "size": "2.4 MB" },
+          { "value": "bcq/utilities", "label": "bcq-utility-css-classes.pdf", "icon": "file-pdf-box", "size": "1.1 MB" },
+          { "value": "bcq/typography", "label": "bcq-typography.pdf", "icon": "file-pdf-box", "size": "860 KB" },
+          { "value": "bcq/readme", "label": "README.md", "icon": "language-markdown", "size": "4 KB" }
+        ]
+      }, {
+        "value": "library",
+        "label": ["Library"],
+        "children": [
+          { "value": "library/js", "label": "bcq-ui.js", "icon": "language-javascript", "size": "310 KB" },
+          { "value": "library/css", "label": "bcq-ui.css", "icon": "language-css3", "size": "95 KB" }
+        ]
+      }, {
+        "value": "photos",
+        "label": ["Photos"],
         "children": [{
-          "item": {
-            "name": "bcq-components.pdf",
-            "icon": "file-pdf-box"
-          },
-          "checked": false,
-          "disabled": false
+          "value": "photos/2026",
+          "label": ["2026"],
+          "children": [
+            { "value": "photos/2026/alps", "label": "alps.jpg", "icon": "file-image", "size": "5.2 MB" },
+            { "value": "photos/2026/lake", "label": "lake.jpg", "icon": "file-image", "size": "4.8 MB" }
+          ]
         }, {
-          "item": {
-            "name": "bcq-utility-css-classes.pdf",
-            "icon": "file-pdf-box"
-          },
-          "checked": false,
-          "disabled": false
-        }, {
-          "item": {
-            "name": "bcq-typography.pdf",
-            "icon": "file-pdf-box"
-          },
-          "checked": false,
-          "disabled": false
-        }, {
-          "item": {
-            "name": "README.md"
-          },
-          "checked": false,
-          "disabled": false
+          "value": "photos/2025",
+          "label": ["2025"],
+          "children": [
+            { "value": "photos/2025/city", "label": "city.jpg", "icon": "file-image", "size": "3.9 MB" }
+          ]
         }]
       }, {
-        "item": {
-          "name": "Library"
-        },
-        "expanded": false,
-        "checked": false,
-        "disabled": false,
-        "children": [{
-          "item": {
-            "name": "becquerel-ui.js"
-          },
-          "checked": false,
-          "disabled": false
-        }, {
-          "item": {
-            "name": "beckquerel-ui.css"
-          },
-          "checked": false,
-          "disabled": false
-        }]
-      }, {
-        "item": {
-          "name": "System"
-        },
-        "expanded": false,
-        "checked": false,
-        "disabled": false,
-        "children": [{
-          "item": {
-            "name": "Volumes"
-          },
-          "expanded": false,
-          "disabled": false,
-          "children": [{
-            "item": {
-              "name": "becquerel-ui.js"
-            },
-            "checked": false,
-            "disabled": false
-          }, {
-            "item": {
-              "name": "beckquerel-ui.css"
-            },
-            "checked": false,
-            "disabled": false
-          }]
-        }, {
-          "item": {
-            "name": "becquerel-ui.js"
-          },
-          "checked": false,
-          "disabled": false
-        }, {
-          "item": {
-            "name": "beckquerel-ui.css"
-          },
-          "checked": false,
-          "disabled": false
-        }]
-      }, {
-        "item": {
-          "name": "Users"
-        },
-        "expanded": false,
-        "checked": false,
-        "disabled": false,
-        "children": [{
-          "item": {
-            "name": "becquerel-ui.js"
-          },
-          "checked": false,
-          "disabled": false
-        }, {
-          "item": {
-            "name": "beckquerel-ui.css"
-          },
-          "checked": false,
-          "disabled": false
-        }]
-      }, {
-        "item": {
-          "name": "Disabled Item"
-        },
-        "expanded": false,
+        "value": "shared",
+        "label": ["Shared with me (read only)"],
         "disabled": true,
-        "checked": false,
-        "children": [{
-          "item": {
-            "name": "becquerel-ui.js"
-          },
-          "checked": false,
-          "disabled": false
-        }, {
-          "item": {
-            "name": "beckquerel-ui.css"
-          },
-          "checked": false,
-          "disabled": false
-        }]
+        "children": [
+          { "value": "shared/budget", "label": "budget.xlsx", "icon": "file-excel-box", "size": "48 KB" }
+        ]
       }, {
-        "item": {
-          "name": "Another Disabled Item"
-        },
-        "expanded": false,
-        "disabled": true,
-        "checked": false,
-        "children": [{
-          "item": {
-            "name": "becquerel-ui.js"
-          },
-          "checked": false,
-          "disabled": false
-        }, {
-          "item": {
-            "name": "beckquerel-ui.css"
-          },
-          "checked": false,
-          "disabled": false
-        }]
+        "value": "notes",
+        "label": ["notes.txt"],
+        "size": "1 KB"
       }]
-    },
+    }],
     "codeFiles": [{
       "uri": "/code/treeview.md",
       "title": "component-tags",
@@ -208,24 +116,52 @@
   "documentation": {
     "bc-treeview": {
       "props": {
-        "checkboxes": ["Boolean", false, false, ""],
-        "checkboxes-icon-checked": ["String", false, "'checkbox-marked-outline'", ""],
-        "checkboxes-icon-unchecked": ["String", false, "'checkbox-blank-outline'", ""],
-        "disabled": ["Boolean", false, false, ""],
-        "icon-file": ["String", false, "'file'", ""],
-        "icon-folder-closed": ["String", false, "'folder'", ""],
-        "icon-folder-open": ["String", false, "'folder-open'", ""],
-        "icon-provider": ["String", false, "'mdi'", ""],
-        "inert": ["Boolean", false, false, ""],
-        "items": ["Object", true, "undefined", ""],
-        "show-icon-file": ["Boolean", false, true, ""],
-        "size": ["String", false, "'sm'", ""]
+        "<code>v-model:</code>active": ["String|Number", false, "undefined", "The <code>value</code> of the active (highlighted) node, set by clicking a node or Enter"],
+        "<code>v-model:</code>opened": ["Array", false, "undefined", "The <code>value</code>s of the open folders. Without it, the items' own <code>expanded: true</code> (or <code>open-all</code>) decides what starts open"],
+        "<code>v-model:</code>selected": ["Array", false, "[]", "The <code>value</code>s of the checked nodes (with <code>checkboxes</code>), in tree order. In the <code>leaf</code> selection mode these are only the leaves; folders show whether all or some of their leaves are checked"],
+        "activatable": ["Boolean", false, true, "Clicking a node makes it the active one (<code>v-model:active</code>), highlighted in <code>color</code>/<code>variant</code>"],
+        "checkboxes": ["Boolean", false, false, "Shows a checkbox per node, for <code>v-model:selected</code>"],
+        "checkboxes-icon-checked": ["String", false, "'checkbox-marked-outline'", "Icon of a checked node"],
+        "checkboxes-icon-indeterminate": ["String", false, "'checkbox-intermediate'", "Icon of a folder whose leaves are only partly checked"],
+        "checkboxes-icon-unchecked": ["String", false, "'checkbox-blank-outline'", "Icon of an unchecked node"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the active node"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "icon-expand": ["String", false, "'chevron-right'", "Icon of the open/close toggle, turned down while open"],
+        "icon-file": ["String", false, "'file'", "Icon of a leaf without its own <code>icon</code>"],
+        "icon-folder-closed": ["String", false, "'folder'", "Icon of a closed folder without its own <code>icon</code>"],
+        "icon-folder-open": ["String", false, "'folder-open'", "Icon of an open folder without its own <code>icon</code>"],
+        "icon-loading": ["String", false, "'loading'", "Icon of the row shown while a lazy folder loads"],
+        "icon-provider": ["String", false, "'mdi'", "The <a href='/ui/icon' v-link>icon</a> <code>provider</code>"],
+        "indent": ["String", false, "'20px'", "Indentation per level"],
+        "inert": ["Boolean", false, false, "Sets the HTML <code>inert</code> attribute: the tree can't be clicked or focused, without the disabled look"],
+        "items": ["Array|Object", false, "[]", "The nodes: <code>{ value, label, icon, children, disabled, lazy, expanded }</code>, plus any data of your own (passed to the slots). Give every node a unique <code>value</code>, which the models use; without one it is its position (<code>'0.2.1'</code>). A disabled folder disables its contents. A single root object (and the old <code>{ item: { name, icon } }</code> format) also works"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>{ loading: 'Loading…', noResults: 'No matches' }</code>"],
+        "load-children": ["Function", false, "undefined", "Loads the children of a <code>lazy: true</code> node when it is first opened: <code>item =&gt; Promise&lt;children&gt;</code>. A loading row shows meanwhile; a rejected Promise closes the node again, so opening it retries"],
+        "open-all": ["Boolean", false, false, "Starts with every folder open (without <code>v-model:opened</code>)"],
+        "open-on-click": ["Boolean", false, true, "Clicking a folder's row opens or closes it; otherwise only its toggle does"],
+        "roundness": ["String", false, "'md'", "One of the <code>border-radius</code> CSS classes, for the rows, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "search": ["String", false, "''", "Filters the tree (case and accents ignored): the matching nodes with their folders open, and everything inside matching folders; the match is highlighted"],
+        "selection-mode": ["String", false, "'leaf'", "<code>'leaf'</code>: checking a folder checks its leaves, and the model holds the leaves; disabled leaves keep their state. <code>'independent'</code>: every node is checked on its own"],
+        "show-icon-file": ["Boolean", false, true, "Shows <code>icon-file</code> on leaves without their own <code>icon</code>"],
+        "show-icons": ["Boolean", false, true, "Shows the folder and file icons"],
+        "size": ["String", false, "'sm'", "Font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "variant": ["String", false, "'soft'", "One of the <a href='/content/colors' v-link>UI color variants</a>, for the active node"]
       },
-      "slots": {},
+      "slots": {
+        "prepend": ["Replaces a node's icon. Slot props: <code>{ item, value, level, open, active, checked, folder, disabled }</code>"],
+        "label": ["Replaces a node's label (and the search highlight). Same slot props"],
+        "append": ["Content after a node's label, e.g. a size or actions. Same slot props"]
+      },
       "events": {
-        "item-click": ["", ""]
+        "update:active": ["String|Number", "Emitted on updating the <code>v-model:active</code>"],
+        "update:opened": ["Array", "Emitted on updating the <code>v-model:opened</code>"],
+        "update:selected": ["Array", "Emitted on updating the <code>v-model:selected</code>"],
+        "item-click": ["Object", "Emitted when an enabled node is clicked (or Enter is pressed on it): <code>{ item, key, level, $event }</code>"]
       },
-      "methods": {}
+      "methods": {
+        "expandAll()": ["undefined", "Opens every folder (not the lazy ones that haven't loaded)"],
+        "collapseAll()": ["undefined", "Closes every folder"]
+      }
     }
   }
 }

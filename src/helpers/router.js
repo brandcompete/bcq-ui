@@ -92,6 +92,7 @@ const PageBcVid = () => import('../pages/ui/vid.vue')
 // form components
 const PageBcAsyncForm = () => import('../pages/forms/async-form.vue')
 const PageBcCheckbox = () => import('../pages/forms/checkbox.vue')
+const PageBcCheckboxGroup = () => import('../pages/forms/checkbox-group.vue')
 const PageBcChipInput = () => import('../pages/forms/chip-input.vue')
 const PageBcDatePicker = () => import('../pages/forms/date-picker.vue')
 const PageBcDropdown = () => import('../pages/forms/dropdown.vue')
@@ -810,7 +811,7 @@ const routes = [{
 }, {
   path: '/ui/treeview',
   component: PageBcTreeview,
-  render: false,
+  render: true,
   category: 'ui',
   icon: 'file-tree',
   name: 'PageBcTreeview',
@@ -847,6 +848,14 @@ const routes = [{
   icon: 'checkbox-marked-outline',
   name: 'PageBcCheckbox',
   meta: meta.checkbox
+}, {
+  path: '/forms/checkbox-group',
+  component: PageBcCheckboxGroup,
+  render: true,
+  category: 'forms',
+  icon: 'checkbox-multiple-marked-outline',
+  name: 'PageBcCheckboxGroup',
+  meta: meta.checkboxGroup
 }, {
   path: '/forms/chip-input',
   component: PageBcChipInput,

@@ -8406,18 +8406,72 @@ body
   clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
 
-.bc-treeview li
+.bc-treeview .bc-treeview-row
 {
-  padding: 0 0 0 21px;
+  min-height: 2em;
+  padding: 0 6px 0 2px;
+  outline: none;
 }
-.bc-treeview > ul > li
+.bc-treeview .bc-treeview-row:not(.bc-treeview-row-active):not(.bc-treeview-row-loading):not(.disabled):hover
 {
-  padding-left: 0;
+  background: rgba(0, 0, 0, 0.05);
 }
-.bc-treeview .bc-treeview-item-label-no-file-icon
+.bc-app-theme-dark .bc-treeview .bc-treeview-row:not(.bc-treeview-row-active):not(.bc-treeview-row-loading):not(.disabled):hover
 {
-  padding-left: 9px;
-  line-height: 29px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.bc-treeview .bc-treeview-row:focus-visible
+{
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.bc-treeview .bc-treeview-indent
+{
+  width: var(--bc-treeview-indent, 20px);
+  align-self: stretch;
+}
+.bc-treeview .bc-treeview-toggle
+{
+  width: 1.5em;
+  height: 1.5em;
+}
+.bc-treeview .bc-treeview-toggle-icon
+{
+  transition: transform 0.15s ease;
+}
+.bc-treeview .bc-treeview-toggle-icon.bc-treeview-toggle-icon-open
+{
+  transform: rotate(90deg);
+}
+.bc-treeview .bc-treeview-checkbox
+{
+  padding: 0 2px;
+}
+.bc-treeview .bc-treeview-match
+{
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.bc-treeview .bc-treeview-loading-icon
+{
+  animation: bc-treeview-spin 0.8s linear infinite;
+}
+@keyframes bc-treeview-spin
+{
+to
+  {
+    transform: rotate(360deg);
+}
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-treeview .bc-treeview-toggle-icon,
+  .bc-treeview .bc-treeview-loading-icon
+  {
+    transition: none;
+    animation: none;
+}
 }
 
 .bc-upload .bc-upload-clearable-cell

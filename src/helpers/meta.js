@@ -81,6 +81,7 @@ export { meta as vid } from '../../public/data/pages/ui/vid'
 
 export { meta as asyncForm } from '../../public/data/pages/forms/async-form.json'
 export { meta as checkbox } from '../../public/data/pages/forms/checkbox.json'
+export { meta as checkboxGroup } from '../../public/data/pages/forms/checkbox-group.json'
 export { meta as chipInput } from '../../public/data/pages/forms/chip-input.json'
 export { meta as datePicker } from '../../public/data/pages/forms/date-picker.json'
 export { meta as dropdown } from '../../public/data/pages/forms/dropdown.json'
