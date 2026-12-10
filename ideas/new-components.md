@@ -1,7 +1,7 @@
 # Idea: new components for the next releases
 
-Status: **ideas** (notes from 2026-12-02; the calendar, date picker, time picker and command palette were done on 2026-12-07
-and removed from this list).
+Status: **ideas** (notes from 2026-12-02). Done and removed from this list: the calendar, date picker, time picker and
+command palette (2026-12-07), input masks (3.9.0), the terminal's display mode (3.10.0) and the checkbox group (3.11.0).
 
 Picked to fill the gaps users notice first. Most of these can be assembled from existing components.
 
@@ -17,10 +17,8 @@ the common props (`color: 'primary'`, `variant`, `size`, `roundness`, `elevation
 - **`<bc-copy-btn>`**: a `bc-btn` that copies its `text` prop and briefly shows a check icon
   (`copied-icon`, `copied-duration`), emitting `copy`. The docs site already has the clipboard logic
   (`copyToClipboard` in `src/mixins/methods.js`) to move into the library.
-- **`<bc-terminal>`**: the display mode is done (3.10.0): `lines` (strings are commands, objects set the type),
-  prompt, title bar, copy button for the commands only, typing animation. Not an emulator: real terminals (ANSI codes,
-  cursor control, process output) are xterm.js's job. Planned next, an interactive mode on top of the same API: an
-  `interactive` prop adding an input line after the lines (focus on click, ↑/↓ history), a `commands` object of
+- **`<bc-terminal>` interactive mode**: on top of the display mode's API (not an emulator: real terminals, with
+  ANSI codes, cursor control and process output, are xterm.js's job): an `interactive` prop adding an input line after the lines (focus on click, ↑/↓ history), a `commands` object of
   name → handler (returning text, line objects or a Promise; unknown names print "command not found"), a `command`
   event for handling input in the app, built-ins `clear` and `help`, the output area as `role="log"`. The docs
   site's install commands (`install-bcq`) use the display mode; the development command list could too.
@@ -36,10 +34,7 @@ for real apps than any single new component).
 - **`<bc-autocomplete>`**: free text with suggestions loaded while typing (e.g. from an API): debounce, a `loading`
   state, a "no results" text. `<bc-dropdown searchable>` only filters a fixed list and doesn't accept free text. Can
   reuse the dropdown's `bc-popover` panel and its keyboard/ARIA code (combobox, `aria-activedescendant`, type-ahead).
-- **`<bc-checkbox-group>`**: done (3.11.0). Built from an `items` prop rather than child components like
-  `<bc-radio-group>`, because "select all" needs every value; adds `max` and disabled items that keep their state.
-- **Input masks**: done (3.9.0) as a `mask` prop on `<bc-text-field>`, not a directive; the reasons and how it works:
-  the `<bc-text-field>` masks note in `CLAUDE.md`. Possible follow-ups: case transforms (e.g. uppercase IBAN letters),
+- **Input mask follow-ups** (the `mask` prop of `<bc-text-field>`, see `CLAUDE.md`): case transforms (e.g. uppercase IBAN letters),
   the date picker passing a mask matching its `format` through `text-field-props`, a thin `v-mask` directive for plain
   `<input>`s over the same helpers if asked for.
 - **Segmented control**: a few options as joined buttons instead of radios. `<bc-btn-group>` nearly does it (the data

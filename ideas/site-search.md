@@ -4,11 +4,7 @@ Status: **done** (2026-12-07). One `<bc-command-palette>` in `src/App.vue` is th
 (⌘K / Ctrl+K, or the magnifier icon in the header after the GitHub icon, its title showing the shortcut). How it is
 built: see "Site search" in `CLAUDE.md`.
 
-## What it searches
-
-- Every rendered page by title, keywords (`meta.keywords` of `public/data/pages/**.json`) and category, grouped by
-  category, then a "Links" group (GitHub, npm) last.
-- Actions (toggle the theme, copy the page URL, scroll to the top) were tried and dropped: not needed.
+Actions (toggle the theme, copy the page URL, scroll to the top) were tried and dropped: not needed.
 
 ## Decided: no full-text search index (2026-12-07)
 

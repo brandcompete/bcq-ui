@@ -160,5 +160,3 @@ small afterwards.
 - Public date/time utilities: export `formatDate`, `parseDate`, `localeFormat`, `parseTime`, `formatTime` (they
   exist in `calendar/dates.js` and `time-picker/times.js`) from the package.
 - A "Recipes" docs section: a form with validation, a CRUD table, a settings page.
-- StackBlitz links to the `create-becquerel` template, to try the library without installing it: done (3.9.1) as
-  "Open in StackBlitz" for every component and directive example (`src/helpers/stackblitz.js`).
