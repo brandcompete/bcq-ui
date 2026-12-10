@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.11.1] - 2026-12-10
+
+* bc-collapsible-item: emitting bc-collapsible-item:collapse without a payload closes every item again instead of throwing (broken since 3.9.1)
+
 ## [3.11.0] - 2026-12-10
 
 * bc-range-slider: clicking the track moves the nearer thumb there, and dragging from the click moves it on (only the thumbs could be dragged before)
