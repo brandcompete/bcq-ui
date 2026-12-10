@@ -1,3 +1,7 @@
+## [3.11.0] - 2026-12-10
+
+* bc-color-picker: a custom panel instead of the browser's color input: saturation/brightness area, hue and alpha sliders, per-format sliders for fine tuning, a text field, named colors, swatches and an eye dropper. The v-model accepts hex, rgb(a), hsl(a), lab and named colors, its format is detected and kept, and a dropdown converts it (allow-format-change); new change event and open()/close()/toggle() methods
+
 ## [3.10.0] - 2026-12-09
 
 * New bc-terminal component: shell commands and their output in a terminal window, with a prompt that can't be selected, colored output, comment, success, warning and error lines, a title bar, a copy button for the commands only and an optional typing animation (typing, restart())

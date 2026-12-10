@@ -323,10 +323,22 @@
       "name": "ColorPicker",
       "dependencies": {
         "components": [
+          "Alert",
+          "Btn",
+          "Card",
           "Container",
-          "Icon"
+          "Dropdown",
+          "Icon",
+          "Popover",
+          "ReactiveStyle",
+          "Slider",
+          "TableLayout",
+          "TextField",
+          "TextFieldLabel"
         ],
-        "directives": []
+        "directives": [
+          "AspectRatio"
+        ]
       }
     },
     {

@@ -6682,6 +6682,126 @@ body
   background: var(--collapsible-header-background-expanded-dark);
 }
 
+.bc-color-picker,
+.bc-color-picker-panel
+{
+  --bc-color-picker-accent: var(--bc-color-picker-accent-light);
+}
+.bc-app-theme-dark .bc-color-picker,
+.bc-app-theme-dark .bc-color-picker-panel
+{
+  --bc-color-picker-accent: var(--bc-color-picker-accent-dark);
+}
+
+/* the trigger: a plain button around the preview and the value */
+.bc-color-picker .bc-color-picker-trigger
+{
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+}
+.bc-color-picker .bc-color-picker-trigger:focus-visible
+{
+  outline: 2px solid var(--bc-color-picker-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* the color over a checkerboard, so transparency shows */
+.bc-color-picker .bc-color-picker-preview,
+.bc-color-picker-panel .bc-color-picker-current,
+.bc-color-picker-panel .bc-color-picker-swatch,
+.bc-color-picker-panel .bc-color-picker-named-color
+{
+  background: linear-gradient(var(--bc-color-picker-color), var(--bc-color-picker-color)), repeating-conic-gradient(#c8c8c8 0% 25%, #ffffff 0% 50%) 50% / 8px 8px;
+}
+
+/* the panel is teleported: plain bc-color-picker-* selectors */
+.bc-color-picker-panel .bc-color-picker-area
+{
+  background-image: linear-gradient(to top, #000000, transparent), linear-gradient(to right, #ffffff, transparent);
+  touch-action: none;
+  outline: none;
+  cursor: crosshair;
+}
+.bc-color-picker-panel .bc-color-picker-area:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--bc-color-picker-accent);
+}
+.bc-color-picker-panel .bc-color-picker-area-thumb
+{
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .35), 0 1px 4px rgba(0, 0, 0, .4);
+}
+.bc-color-picker-panel .bc-color-picker-current
+{
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15);
+}
+.bc-color-picker-panel .bc-slider.bc-color-picker-track input[type="range"]::-webkit-slider-runnable-track
+{
+  background: var(--bc-color-picker-track);
+}
+.bc-color-picker-panel .bc-slider.bc-color-picker-track input[type="range"]::-moz-range-track
+{
+  background: var(--bc-color-picker-track);
+}
+.bc-color-picker-panel .bc-slider.bc-color-picker-track input[type="range"]::-webkit-slider-thumb
+{
+  box-shadow: 0 0 0 2px #ffffff, 0 1px 4px rgba(0, 0, 0, .4);
+}
+.bc-color-picker-panel .bc-slider.bc-color-picker-track input[type="range"]::-moz-range-thumb
+{
+  box-shadow: 0 0 0 2px #ffffff, 0 1px 4px rgba(0, 0, 0, .4);
+}
+.bc-color-picker-panel .bc-color-picker-format
+{
+  flex-shrink: 0;
+  width: 96px;
+}
+.bc-color-picker-panel .bc-color-picker-named
+{
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  max-height: 136px;
+  overflow-y: auto;
+}
+.bc-color-picker-panel .bc-color-picker-named-color,
+.bc-color-picker-panel .bc-color-picker-swatch
+{
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15);
+}
+.bc-color-picker-panel .bc-color-picker-swatch
+{
+  width: 22px;
+}
+.bc-color-picker-panel .bc-color-picker-named-color:focus-visible,
+.bc-color-picker-panel .bc-color-picker-swatch:focus-visible
+{
+  outline: 2px solid var(--bc-color-picker-accent);
+  outline-offset: 1px;
+}
+.bc-color-picker-panel .bc-color-picker-named-color-selected
+{
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--bc-color-picker-accent);
+}
+
 .bc-command-palette
 {
   background: var(--semi-transparent-light);

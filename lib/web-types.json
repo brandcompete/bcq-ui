@@ -2040,14 +2040,44 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcColorPicker"
           },
-          "description": "A handy <a href=\"https://bcq-ui.brandcompete.com/content/colors/\">color</a> picker with support for <a href=\"https://bcq-ui.brandcompete.com/content/brand-color/\">hex</a>, rgb(a) and hsl(a) colors.",
+          "description": "The <code>color-picker</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> opens a panel for choosing a <a href=\"https://bcq-ui.brandcompete.com/content/colors/\">color</a> in hex, rgb(a), hsl(a), lab or one of the CSS named colors. The <code>v-model:value</code>'s format is detected and kept: an <code>hsl()</code> value opens with hue, saturation and lightness sliders for fine tuning, and picked colors come back as <code>hsl()</code> too. A dropdown converts the value to another format, unless <code>allow-format-change</code> is off. The panel also has a saturation and brightness area, hue and alpha sliders, a text field taking any supported color, optional swatches and, where the browser supports it, an eye dropper.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/color-picker/",
           "props": [
+            {
+              "name": "allow-format-change",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows a format dropdown in the panel, which converts the value to another format. Without it, the value keeps its format"
+            },
+            {
+              "name": "alpha",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the alpha (opacity) slider. Without it, picked colors are emitted without alpha"
+            },
+            {
+              "name": "area-height",
+              "type": "string",
+              "default": "'150px'",
+              "description": "Height of the saturation and brightness area"
+            },
             {
               "name": "block",
               "type": "boolean",
               "default": "false",
               "description": "Render as <code>block</code> or <code>inline-block</code> level element"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the slider thumbs and focus rings"
+            },
+            {
+              "name": "default-format",
+              "type": "string",
+              "default": "'hex'",
+              "description": "Format used while the <code>v-model:value</code> isn't a color, e.g. an empty string. One of <code>'hex'</code>, <code>'rgb'</code>, <code>'hsl'</code>, <code>'lab'</code> or <code>'named'</code>"
             },
             {
               "name": "disabled",
@@ -2059,12 +2089,30 @@
               "name": "elevation",
               "type": "string",
               "default": "'sm'",
-              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes, for the color preview"
+            },
+            {
+              "name": "eye-dropper",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows a button picking a color from the screen, in browsers with the <a href='https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API' target='_blank' rel='noopener'>EyeDropper API</a> (Chromium-based); hidden elsewhere"
+            },
+            {
+              "name": "eye-dropper-icon",
+              "type": "string",
+              "default": "'eyedropper'",
+              "description": "Eye dropper button <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a>"
+            },
+            {
+              "name": "formats",
+              "type": "any[]",
+              "default": "[ 'hex', 'rgb', 'hsl', 'lab', 'named' ]",
+              "description": "Formats offered by the format dropdown. The <code>v-model:value</code>'s own format is always listed"
             },
             {
               "name": "icon",
               "type": "string",
-              "description": "Optional component <a href='https://bcq-ui.brandcompete.com/ui/icons/'>icon</a>"
+              "description": "Optional <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> on the color preview"
             },
             {
               "name": "icon-color",
@@ -2094,7 +2142,7 @@
               "name": "label",
               "type": "boolean",
               "default": "true",
-              "description": "Optional component label, showing the <code>v-model:value</code>"
+              "description": "Shows the <code>v-model:value</code> next to the color preview"
             },
             {
               "name": "label-font-size",
@@ -2115,6 +2163,30 @@
               "description": "Check the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>padding</a> utility CSS classes"
             },
             {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers and tooltips, merged over the defaults: <code>{ alpha: 'Alpha', area: 'Saturation and brightness', dialog: 'Color picker', eyeDropper: 'Pick a color from the screen', format: 'Color format', hue: 'Hue', named: 'Named colors', open: 'Choose a color', swatches: 'Swatches', text: 'Color value' }</code>"
+            },
+            {
+              "name": "panel-width",
+              "type": "string",
+              "default": "'280px'",
+              "description": "Width of the panel's content"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "'bottom-start'",
+              "description": "Panel placement, as in <a href='https://bcq-ui.brandcompete.com/ui/popover/'>bc-popover</a>"
+            },
+            {
+              "name": "popover-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "More <a href='https://bcq-ui.brandcompete.com/ui/popover/'>bc-popover</a> props for the panel, e.g. <code>{ teleportTo: false }</code>"
+            },
+            {
               "name": "roundness",
               "type": "string",
               "default": "'sm'",
@@ -2127,17 +2199,27 @@
               "description": "Color preview <code>width</code> and <code>height</code>"
             },
             {
+              "name": "swatches",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Preset colors shown at the bottom of the panel, in any supported format; a picked swatch is converted to the current format"
+            },
+            {
               "name": "value",
               "type": "string",
               "required": true,
-              "description": "Color picker model, hex color value, prefixed with <code>#</code>"
+              "description": "The color as CSS text: hex (<code>#rgb</code>, <code>#rrggbb</code>, with alpha <code>#rgba</code>, <code>#rrggbbaa</code>), <code>rgb()</code>/<code>rgba()</code>, <code>hsl()</code>/<code>hsla()</code> (comma or space syntax), <code>lab()</code> or a named color such as <code>tomato</code> or <code>transparent</code>. Its format is detected and decides what the panel shows, and picked colors are emitted in the same format and syntax"
             }
           ],
           "js": {
             "events": [
               {
                 "name": "update:value",
-                "description": "Emitted on updating the <code>v-model:value</code>"
+                "description": "Emitted on updating the <code>v-model:value</code>, also while dragging"
+              },
+              {
+                "name": "change",
+                "description": "Emitted when the panel closes with a different value than it opened with"
               }
             ]
           }

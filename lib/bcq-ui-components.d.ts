@@ -524,12 +524,27 @@ declare module 'vue' {
       'onUpdate:expanded'?: (...args: any[]) => any
     }>
     BcColorPicker: DefineComponent<{
+      /** @default true */
+      allowFormatChange?: boolean
+      /** @default true */
+      alpha?: boolean
+      /** @default '150px' */
+      areaHeight?: string
       /** @default false */
       block?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default 'hex' */
+      defaultFormat?: string
       /** @default false */
       disabled?: boolean
       /** @default 'sm' */
       elevation?: string
+      /** @default true */
+      eyeDropper?: boolean
+      /** @default 'eyedropper' */
+      eyeDropperIcon?: string
+      formats?: any[]
       icon?: string
       /** @default 'secondary' */
       iconColor?: string
@@ -546,12 +561,20 @@ declare module 'vue' {
       /** @default 'normal' */
       labelFontWeight?: string
       labelPadding?: any[]
+      labels?: Record<string, any>
+      /** @default '280px' */
+      panelWidth?: string
+      /** @default 'bottom-start' */
+      placement?: string
+      popoverProps?: Record<string, any>
       /** @default 'sm' */
       roundness?: string
       /** @default '32px' */
       size?: string
+      swatches?: any[]
       value: string
       'onUpdate:value'?: (...args: any[]) => any
+      onChange?: (...args: any[]) => any
     }>
     BcCommandPalette: DefineComponent<{
       /** @default true */
