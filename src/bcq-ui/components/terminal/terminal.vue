@@ -369,9 +369,11 @@ export default {
 }
 
 /* the title stays centered, clear of the copy button on the right */
+/* width 0 + flex-grow: a long title is truncated instead of making the terminal (and its parents) as wide as the text */
 .bc-terminal .bc-terminal-title
 {
   padding: 0 32px;
+  width: 0;
 }
 
 .bc-terminal .bc-terminal-copy

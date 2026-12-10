@@ -1230,7 +1230,7 @@ declare module 'vue' {
     BcLayout: DefineComponent<{
       /** @default 'mdi' */
       iconsProvider?: string
-      /** @default 42 */
+      /** @default 0 */
       sidebarsCollapsedWidth?: number
       /** @default false */
       floatingSidebars?: boolean
@@ -1242,6 +1242,8 @@ declare module 'vue' {
       footerHeight?: number
       sidebarLeft?: Record<string, any>
       sidebarRight?: Record<string, any>
+      /** @default true */
+      swipeSidebars?: boolean
       main?: Record<string, any>
       header?: Record<string, any>
       footer?: Record<string, any>

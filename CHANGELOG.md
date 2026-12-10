@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.13.0] - 2026-12-10
+
+* bc-layout: collapsed sidebars disappear by default (sidebars-collapsed-width is 0, was 42), and their expand icons move into the header, on the left or right; set sidebars-collapsed-width to 42 for the previous look. Touch swipes open and close the sidebars (swipe-sidebars)
+* bc-terminal: a long title is truncated instead of widening the terminal and its container (it caused a horizontal scrollbar on narrow screens)
+
 ## [3.12.0] - 2026-12-10
 
 * bc-color-picker: lch() and oklch() values and formats, with lightness, chroma and hue sliders; colors beyond sRGB keep their values, are shown clipped, and the out-of-sRGB parts of the lab, lch and oklch sliders are hatched; the channel sliders are labeled with full words (Red, Lightness, ...), translatable through labels and upper case unless labels-uppercase is off

@@ -53,8 +53,9 @@
         "icons-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "main": ["Object", false, "{ maxWidth: '960px', minWidth: '200px' }", "Main slot configuration"],
         "footer": ["Object", false, "{ elevation: 'none', zIndex: 800 }", "Footer slot configuration"],
-        "sidebars-collapsed-width": ["Number", false, 42, "Width of a collapsed sidebar in pixels"],
+        "sidebars-collapsed-width": ["Number", false, 0, "Width of a collapsed sidebar in pixels. With <code>0</code> a collapsed sidebar disappears and its expand icon moves into the header, on its side (the header is then rendered even without a <code>header</code> slot)"],
         "sidebar-left": ["Object", false, "{ width: 260, elevation: 'none', iconOpen: 'menu-close', iconClose: 'menu-open', expanded: true, zIndex: 900, overflow: 'auto' }", "Left sidebar slot configuration"],
+        "swipe-sidebars": ["Boolean", false, true, "Touch swipes open and close the sidebars: swiping right closes an open right sidebar, otherwise opens the left one, and the other way round. Swipes starting in form fields, in content that scrolls sideways, in elements with a <code>data-no-swipe</code> attribute or at the screen edges (the browser's back gesture) are ignored"],
         "sidebar-right": ["Object", false, "{ width: 260, elevation: 'none', iconOpen: 'menu-open', iconClose: 'menu-close', expanded: true, zIndex: 900, overflow: 'auto' }", "Right sidebar slot configuration"]
       },
       "slots": {

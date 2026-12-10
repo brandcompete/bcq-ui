@@ -10,7 +10,8 @@
     :footer="Object"
     :footer-height="Object"
     :floating-sidebars="Boolean"
-    :sidebars-collapsed-width="Number">
+    :sidebars-collapsed-width="Number"
+    :swipe-sidebars="Boolean">
       <!-- all slots are optional, yet you might definitely need header, sidebar-left and main -->
       <template v-slot:header>header</template>
       <template v-slot:sidebar-left>left sidebar</template>

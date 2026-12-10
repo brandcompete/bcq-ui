@@ -20,14 +20,22 @@
       .{{ baseCss }}-sidebar-left
       {
         z-index: {{ sidebarLeftInternal.zIndex }};
-        width: {{ sidebarLeftInternal.expanded ? sidebarLeftInternal.width : sidebarsCollapsedWidth }}px;
+        width: {{ sidebarLeftInternal.expanded ? sidebarLeftInternal.width : sidebarsCollapsedWidthInternal }}px;
       }
       </bc-reactive-style>
     </aside>
     <header v-if="ifSlotsHeader" :class="headerCssClasses">
-      <bc-container :class="['p-2']">
+      <!-- a fully collapsed sidebar (sidebars-collapsed-width 0) has no room for its toggle: it moves here.
+      plain spans, so .bc-layout-header > .bc-container stays the slot's container -->
+      <span v-if="sidebarLeftHidden" :class="[`${baseCss}-header-toggle`, 'p-2', 'flex-shrink-0']">
+        <bc-icon @click="toggleSidebar('sidebarLeft')" :provider="iconsProvider" :name="sidebarLeftToggleIcon" :class="['cursor-pointer']" />
+      </span>
+      <bc-container :class="['p-2', 'flex-grow-1', 'min-w-0']">
         <slot name="header" />
       </bc-container>
+      <span v-if="sidebarRightHidden" :class="[`${baseCss}-header-toggle`, 'p-2', 'flex-shrink-0']">
+        <bc-icon @click="toggleSidebar('sidebarRight')" :provider="iconsProvider" :name="sidebarRightToggleIcon" :class="['cursor-pointer']" />
+      </span>
       <bc-reactive-style>
       .{{ baseCss }}-header
       {
@@ -118,7 +126,7 @@
     <bc-reactive-style>
     .{{ baseCss }} .{{ baseCss }}-sidebar-toggle-icon-cell
     {
-      width: {{ sidebarsCollapsedWidthInternal }}px;
+      width: {{ sidebarsCollapsedWidthInternal || toggleCellWidth }}px;
     }
     .{{ baseCss }} .{{ baseCss }}-header
     {
@@ -135,6 +143,23 @@
 <script>
 import methods from '../../mixins/methods'
 
+// width of the toggle icon cell when the sidebars collapse to nothing
+const TOGGLE_CELL_WIDTH = 42
+
+// swipe gestures: the shortest swipe, how much more horizontal than vertical it must be, and the screen edges
+// left alone (iOS Safari and Android use edge swipes for going back)
+const SWIPE_DISTANCE = 50
+const SWIPE_RATIO = 1.5
+const SWIPE_EDGE = 20
+
+// swipes starting on these are meant for them, not for the sidebars
+const SWIPE_IGNORED = 'input, textarea, select, [contenteditable=""], [contenteditable="true"], [data-no-swipe]'
+
+const isHorizontallyScrollable = element => {
+  const overflowX = getComputedStyle(element).overflowX
+  return (overflowX === 'auto' || overflowX === 'scroll') && element.scrollWidth > element.clientWidth
+}
+
 export default {
   name: 'BcLayout',
   mixins: [
@@ -148,7 +173,9 @@ export default {
       mainInternal: null,
       headerInternal: null,
       footerInternal: null,
-      sidebarsCollapsedWidthInternal: null
+      sidebarsCollapsedWidthInternal: null,
+      toggleCellWidth: TOGGLE_CELL_WIDTH,
+      swipeStart: null
     }
   },
   props: {
@@ -158,7 +185,7 @@ export default {
     },
     sidebarsCollapsedWidth: {
       type: Number,
-      default: 42
+      default: 0
     },
     floatingSidebars: {
       type: Boolean,
@@ -203,6 +230,10 @@ export default {
           overflow: 'auto'
         }
       }
+    },
+    swipeSidebars: {
+      type: Boolean,
+      default: true
     },
     main: {
       type: Object,
@@ -275,8 +306,16 @@ export default {
     ifSlotsSidebarRight () {
       return this.$slots['sidebar-right'] && this.sidebarRightInternal
     },
+    // without a header slot the header still renders when it has to hold a sidebar toggle
     ifSlotsHeader () {
-      return this.$slots['header'] && this.headerInternal
+      return (this.$slots['header'] || this.sidebarLeftHidden || this.sidebarRightHidden) && this.headerInternal
+    },
+    // collapsed to nothing: the sidebar's toggle is shown in the header instead
+    sidebarLeftHidden () {
+      return Boolean(this.$slots['sidebar-left'] && this.sidebarLeftInternal && !this.sidebarLeftInternal.expanded && !this.sidebarsCollapsedWidthInternal)
+    },
+    sidebarRightHidden () {
+      return Boolean(this.$slots['sidebar-right'] && this.sidebarRightInternal && !this.sidebarRightInternal.expanded && !this.sidebarsCollapsedWidthInternal)
     },
     ifSlotsSidebarLeftControls () {
       return this.$slots['sidebar-left-controls'] && this.sidebarLeftInternal.expanded
@@ -298,7 +337,8 @@ export default {
         'right-0',
         'bottom-0',
         'h-dvh-full',
-        `shadow-${this.sidebarRightInternal.elevation}`
+        `shadow-${this.sidebarRightInternal.elevation}`,
+        this.sidebarRightHidden ? `${baseCss}-sidebar-hidden` : null
       ]
     },
     sidebarRightSlotCssClasses () {
@@ -335,7 +375,8 @@ export default {
         'left-0',
         'bottom-0',
         'h-dvh-full',
-        `shadow-${this.sidebarLeftInternal.elevation}`
+        `shadow-${this.sidebarLeftInternal.elevation}`,
+        this.sidebarLeftHidden ? `${baseCss}-sidebar-hidden` : null
       ]
     },
     sidebarLeftSlotCssClasses () {
@@ -352,6 +393,8 @@ export default {
         `${this.baseCss}-header`,
         'cursor-default',
         `shadow-${this.headerInternal.elevation}`,
+        'flex',
+        'align-items-center',
         'fixed',
         'top-0',
         'left-0',
@@ -372,6 +415,14 @@ export default {
   },
   mounted () {
     this.init()
+    this.$el.addEventListener('touchstart', this.onTouchStart, { passive: true })
+    this.$el.addEventListener('touchend', this.onTouchEnd, { passive: true })
+    this.$el.addEventListener('touchcancel', this.onTouchCancel, { passive: true })
+  },
+  beforeUnmount () {
+    this.$el.removeEventListener('touchstart', this.onTouchStart)
+    this.$el.removeEventListener('touchend', this.onTouchEnd)
+    this.$el.removeEventListener('touchcancel', this.onTouchCancel)
   },
   methods: {
     init () {
@@ -386,6 +437,57 @@ export default {
       }
       if (!this.$slots['sidebar-right']) {
         this.sidebarRightInternal.width = 0
+      }
+    },
+    // a one-finger touch that may become a swipe: not near the screen edges, not on form fields or content
+    // that scrolls sideways itself
+    onTouchStart ($event) {
+      this.swipeStart = null
+      if (!this.swipeSidebars || $event.touches.length !== 1) {
+        return
+      }
+      const touch = $event.touches[0]
+      if (touch.clientX < SWIPE_EDGE || touch.clientX > window.innerWidth - SWIPE_EDGE) {
+        return
+      }
+      let element = $event.target instanceof Element ? $event.target : null
+      if (element && element.closest(SWIPE_IGNORED)) {
+        return
+      }
+      while (element && element !== this.$el) {
+        if (isHorizontallyScrollable(element)) {
+          return
+        }
+        element = element.parentElement
+      }
+      this.swipeStart = { x: touch.clientX, y: touch.clientY }
+    },
+    onTouchEnd ($event) {
+      const start = this.swipeStart
+      this.swipeStart = null
+      if (!start || $event.touches.length || !$event.changedTouches.length) {
+        return
+      }
+      const touch = $event.changedTouches[0]
+      const deltaX = touch.clientX - start.x
+      const deltaY = touch.clientY - start.y
+      if (Math.abs(deltaX) < SWIPE_DISTANCE || Math.abs(deltaX) < Math.abs(deltaY) * SWIPE_RATIO) {
+        return
+      }
+      this.swipe(deltaX > 0 ? 'right' : 'left')
+    },
+    onTouchCancel () {
+      this.swipeStart = null
+    },
+    // a swipe first closes the open sidebar it pushes back, otherwise opens the one it pulls in
+    swipe (direction) {
+      const left = this.$slots['sidebar-left'] ? this.sidebarLeftInternal : null
+      const right = this.$slots['sidebar-right'] ? this.sidebarRightInternal : null
+      const [closing, opening] = direction === 'right' ? [right, left] : [left, right]
+      if (closing && closing.expanded) {
+        closing.expanded = false
+      } else if (opening && !opening.expanded) {
+        opening.expanded = true
       }
     },
     toggleSidebar (sidebar) {
@@ -407,7 +509,15 @@ export default {
 <style>
 .bc-layout .bc-layout-sidebar
 {
-  transition: width var(--sidebars-easing);
+  transition: width var(--sidebars-easing), visibility var(--sidebars-easing);
+}
+
+/* collapsed to 0: no border line, and hidden once the transition ends (visibility stays visible while it runs) */
+.bc-layout .bc-layout-sidebar.bc-layout-sidebar-hidden
+{
+  border-width: 0;
+  overflow: hidden;
+  visibility: hidden;
 }
 
 .bc-layout:not(.bc-layout-floating-sidebars) .bc-layout-main,

@@ -180,8 +180,8 @@ export default {
       sidebarLeft: {
         width: 280,
         elevation: 'none',
-        iconOpen: 'menu-close',
-        iconClose: 'menu-open',
+        iconOpen: 'menu',
+        iconClose: 'menu',
         expanded: true,
         zIndex: this.$config.defaultSidebarsZIndex,
         overflow: 'hidden'
@@ -189,8 +189,9 @@ export default {
       sidebarRight: {
         width: 280,
         elevation: 'none',
-        iconOpen: 'menu-open',
-        iconClose: 'menu-close',
+        // pulls the sidebar in from the right / pushes it back
+        iconOpen: 'chevron-double-left',
+        iconClose: 'chevron-double-right',
         expanded: false,
         zIndex: this.$config.defaultSidebarsZIndex,
         overflow: 'hidden'

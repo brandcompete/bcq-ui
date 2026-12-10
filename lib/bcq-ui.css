@@ -7651,7 +7651,15 @@ body
 
 .bc-layout .bc-layout-sidebar
 {
-  transition: width var(--sidebars-easing);
+  transition: width var(--sidebars-easing), visibility var(--sidebars-easing);
+}
+
+/* collapsed to 0: no border line, and hidden once the transition ends (visibility stays visible while it runs) */
+.bc-layout .bc-layout-sidebar.bc-layout-sidebar-hidden
+{
+  border-width: 0;
+  overflow: hidden;
+  visibility: hidden;
 }
 .bc-layout:not(.bc-layout-floating-sidebars) .bc-layout-main,
 .bc-layout .bc-layout-header,
@@ -8195,9 +8203,11 @@ body
 }
 
 /* the title stays centered, clear of the copy button on the right */
+/* width 0 + flex-grow: a long title is truncated instead of making the terminal (and its parents) as wide as the text */
 .bc-terminal .bc-terminal-title
 {
   padding: 0 32px;
+  width: 0;
 }
 .bc-terminal .bc-terminal-copy
 {
