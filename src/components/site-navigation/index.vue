@@ -15,8 +15,10 @@
               <bc-list-item-content>
                 <bc-list-item-content-title font-weight="normal" v-text="removeForVue(route.meta.pageTitle)" />
               </bc-list-item-content>
-              <bc-list-item-icon v-if="isCurrentRoute(route) && exampleCode">
-                <bc-icon :name="$icons.stackblitz" :class="['opacity-50', 'hover:opacity-100', 'transition-opacity', 'transition-duration-300']" :title="getLang.openInStackBlitz" @click.stop.prevent="openExample" />
+              <!-- in every row (invisible where there is no example), like the GitHub icon: the list is a table, and a cell only
+                   the current row had made the other rows (and their hover background) one cell shorter -->
+              <bc-list-item-icon>
+                <bc-icon :name="$icons.stackblitz" :class="[isCurrentRoute(route) && exampleCode ? ['opacity-50', 'hover:opacity-100'] : ['opacity-0', 'pointer-events-none'], 'transition-opacity', 'transition-duration-300']" :title="isCurrentRoute(route) && exampleCode ? getLang.openInStackBlitz : null" :aria-hidden="isCurrentRoute(route) && exampleCode ? null : 'true'" @click.stop.prevent="isCurrentRoute(route) && exampleCode && openExample()" />
               </bc-list-item-icon>
               <bc-list-item-icon>
                 <bc-icon :name="$icons.github" :class="[isCurrentRoute(route) ? ['opacity-50', 'hover:opacity-100'] : ['opacity-0', 'pointer-events-none'], 'transition-opacity', 'transition-duration-300']" :title="getLang.viewPageOnGitHub" @click.stop.prevent="toGitHubPage($route.path)" />
