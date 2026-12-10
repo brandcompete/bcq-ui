@@ -1,5 +1,7 @@
 ## [3.11.0] - 2026-12-10
 
+* New bc-bottom-navigation component: a bar of main destinations with icons, labels (always, selected or never), active icons and badges; items switch a v-model:value or are vue-router or plain links, and the bar can be fixed and hide on scroll
+
 * New bc-bottom-sheet component: a panel sliding up from the bottom, closed by dragging or flinging it down, with optional snap points (v-model:snap), modal or non-modal, persistent, and header/footer slots
 
 * bc-color-picker: a custom panel instead of the browser's color input: saturation/brightness area, hue and alpha sliders, per-format sliders for fine tuning, a text field, named colors, swatches and an eye dropper. The v-model accepts hex, rgb(a), hsl(a), lab and named colors, its format is detected and kept, and a dropdown converts it (allow-format-change); new change event and open()/close()/toggle() methods

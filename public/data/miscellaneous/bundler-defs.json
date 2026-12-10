@@ -48,6 +48,17 @@
       }
     },
     {
+      "name": "BottomNavigation",
+      "dependencies": {
+        "components": [
+          "Badge",
+          "Container",
+          "Icon"
+        ],
+        "directives": []
+      }
+    },
+    {
       "name": "BottomSheet",
       "dependencies": {
         "components": [

@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "pageTitle": "Bottom Navigation for Vue3",
+    "keywords": [
+      "bottom navigation",
+      "bottom nav",
+      "tab bar",
+      "navigation bar",
+      "mobile navigation",
+      "app bar"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/bottom-navigation.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/bottom-navigation.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "soft"
+    ],
+    "labelVisibility": [
+      "always"
+    ],
+    "labelVisibilities": [
+      "always",
+      "selected",
+      "never"
+    ],
+    "badges": true,
+    "activeIcons": true,
+    "border": true,
+    "hideOnScroll": false,
+    "items": [
+      { "value": "home", "label": "Home", "icon": "home-outline", "activeIcon": "home" },
+      { "value": "search", "label": "Search", "icon": "magnify" },
+      { "value": "inbox", "label": "Inbox", "icon": "email-outline", "activeIcon": "email", "badge": 3 },
+      { "value": "alerts", "label": "Alerts", "icon": "bell-outline", "activeIcon": "bell", "badge": true },
+      { "value": "profile", "label": "Profile", "icon": "account-outline", "activeIcon": "account" }
+    ],
+    "compactItems": [
+      { "value": "map", "label": "Map", "icon": "map-outline" },
+      { "value": "saved", "label": "Saved", "icon": "bookmark-outline" },
+      { "value": "settings", "label": "Settings", "icon": "cog-outline", "disabled": true }
+    ],
+    "linkItems": [
+      { "label": "Navigation", "icon": "page-layout-footer", "to": "/ui/bottom-navigation" },
+      { "label": "Sheet", "icon": "dock-bottom", "to": "/ui/bottom-sheet" },
+      { "label": "Tabs", "icon": "tab", "to": "/ui/tabs" },
+      { "label": "GitHub", "icon": "github", "href": "https://github.com/brandcompete/bcq-ui", "target": "_blank" }
+    ]
+  },
+  "documentation": {
+    "bc-bottom-navigation": {
+      "props": {
+        "<code>v-model:</code>value": ["String|Number", false, "undefined", "The <code>value</code> of the active item. Without it (or with a value no item has), the item whose <code>to</code> matches the current route is active, when vue-router is installed"],
+        "badge-color": ["String", false, "'danger'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the items' badges"],
+        "border": ["Boolean", false, true, "Shows a thin line at the top of the bar"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the active item's indicator"],
+        "elevation": ["String", false, "'none'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "fixed": ["Boolean", false, false, "Fixes the bar to the bottom of the viewport (with room for the phone's home indicator); give the page a bottom padding of the bar's <code>height</code>, so its end isn't covered. Otherwise it is in the page flow, e.g. at the bottom of a flex column"],
+        "height": ["String", false, "'64px'", "Height of the bar"],
+        "hide-on-scroll": ["Boolean", false, false, "Hides the bar while scrolling down and shows it again when scrolling up or when it gets the focus"],
+        "icon-provider": ["String", false, "'mdi'", "Items' <a href='/ui/icon' v-link>icon</a> <code>provider</code>"],
+        "icon-size": ["String", false, "'xl'", "Icon size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "items": ["Array", false, "[]", "The destinations, ideally three to five: <code>{ value, label, icon, activeIcon, badge, disabled, to, href, target }</code>. <code>activeIcon</code> replaces the icon while active (e.g. a filled icon), <code>badge</code> is a number or text, or <code>true</code> for a dot. <code>to</code> is a vue-router location (a plain link without the router), <code>href</code> a plain link; other items are buttons"],
+        "label-visibility": ["String", false, "'always'", "Item labels: <code>'always'</code>, <code>'selected'</code> (only the active item's) or <code>'never'</code>. Hidden labels become the items' accessible names and tooltips"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults: <code>{ navigation: 'Main navigation' }</code> (the <code>nav</code> element's <code>aria-label</code>)"],
+        "max-item-width": ["String", false, "'168px'", "Maximum width of an item; on wide screens the items stay centered"],
+        "roundness": ["String", false, "'none'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "scroll-target": ["String", false, "undefined", "CSS selector of the element whose scrolling <code>hide-on-scroll</code> follows; the window without it"],
+        "use-router": ["Boolean", false, true, "Items with <code>to</code> navigate with vue-router, when it is installed"],
+        "variant": ["String", false, "'soft'", "One of the <a href='/content/colors' v-link>UI color variants</a>, for the active item's indicator"],
+        "z-index": ["Number", false, 900, "CSS <code>z-index</code> of a <code>fixed</code> bar (below sheets and dialogs, 1000)"]
+      },
+      "slots": {},
+      "events": {
+        "update:value": ["String|Number", "Emitted on updating the <code>v-model:value</code>"],
+        "select": ["Object", "Emitted on every item click, also on the active item (e.g. to scroll its page to the top): <code>{ item, index, $event }</code>"]
+      },
+      "methods": {}
+    }
+  }
+}

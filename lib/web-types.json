@@ -686,6 +686,144 @@
           ]
         },
         {
+          "name": "BcBottomNavigation",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcBottomNavigation"
+          },
+          "description": "The <code>bottom-navigation</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is the bar of three to five main destinations at the bottom of mobile apps. Each item has an icon, a label, an optional filled icon while active and a badge (a number or a dot); labels can show always, only for the active item or never. Items are buttons switching a <code>v-model:value</code>, vue-router links or plain links, and without a value the item matching the current route is active. The bar can be <code>fixed</code> to the viewport and hide while scrolling down.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/bottom-navigation/",
+          "props": [
+            {
+              "name": "badge-color",
+              "type": "string",
+              "default": "'danger'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the items' badges"
+            },
+            {
+              "name": "border",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows a thin line at the top of the bar"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the active item's indicator"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'none'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+            },
+            {
+              "name": "fixed",
+              "type": "boolean",
+              "default": "false",
+              "description": "Fixes the bar to the bottom of the viewport (with room for the phone's home indicator); give the page a bottom padding of the bar's <code>height</code>, so its end isn't covered. Otherwise it is in the page flow, e.g. at the bottom of a flex column"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "default": "'64px'",
+              "description": "Height of the bar"
+            },
+            {
+              "name": "hide-on-scroll",
+              "type": "boolean",
+              "default": "false",
+              "description": "Hides the bar while scrolling down and shows it again when scrolling up or when it gets the focus"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Items' <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>"
+            },
+            {
+              "name": "icon-size",
+              "type": "string",
+              "default": "'xl'",
+              "description": "Icon size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "items",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The destinations, ideally three to five: <code>{ value, label, icon, activeIcon, badge, disabled, to, href, target }</code>. <code>activeIcon</code> replaces the icon while active (e.g. a filled icon), <code>badge</code> is a number or text, or <code>true</code> for a dot. <code>to</code> is a vue-router location (a plain link without the router), <code>href</code> a plain link; other items are buttons"
+            },
+            {
+              "name": "label-visibility",
+              "type": "string",
+              "default": "'always'",
+              "description": "Item labels: <code>'always'</code>, <code>'selected'</code> (only the active item's) or <code>'never'</code>. Hidden labels become the items' accessible names and tooltips"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults: <code>{ navigation: 'Main navigation' }</code> (the <code>nav</code> element's <code>aria-label</code>)"
+            },
+            {
+              "name": "max-item-width",
+              "type": "string",
+              "default": "'168px'",
+              "description": "Maximum width of an item; on wide screens the items stay centered"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'none'",
+              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "scroll-target",
+              "type": "string",
+              "description": "CSS selector of the element whose scrolling <code>hide-on-scroll</code> follows; the window without it"
+            },
+            {
+              "name": "use-router",
+              "type": "boolean",
+              "default": "true",
+              "description": "Items with <code>to</code> navigate with vue-router, when it is installed"
+            },
+            {
+              "name": "value",
+              "type": [
+                "string",
+                "number"
+              ],
+              "description": "The <code>value</code> of the active item. Without it (or with a value no item has), the item whose <code>to</code> matches the current route is active, when vue-router is installed"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'soft'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color variants</a>, for the active item's indicator"
+            },
+            {
+              "name": "z-index",
+              "type": "number",
+              "default": "900",
+              "description": "CSS <code>z-index</code> of a <code>fixed</code> bar (below sheets and dialogs, 1000)"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>"
+              },
+              {
+                "name": "select",
+                "description": "Emitted on every item click, also on the active item (e.g. to scroll its page to the top): <code>{ item, index, $event }</code>"
+              }
+            ]
+          }
+        },
+        {
           "name": "BcBottomSheet",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

@@ -171,6 +171,44 @@ declare module 'vue' {
       xAlign?: string
       'onUpdate:visible'?: (...args: any[]) => any
     }>
+    BcBottomNavigation: DefineComponent<{
+      /** @default 'danger' */
+      badgeColor?: string
+      /** @default true */
+      border?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default 'none' */
+      elevation?: string
+      /** @default false */
+      fixed?: boolean
+      /** @default '64px' */
+      height?: string
+      /** @default false */
+      hideOnScroll?: boolean
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default 'xl' */
+      iconSize?: string
+      items?: any[]
+      /** @default 'always' */
+      labelVisibility?: string
+      labels?: Record<string, any>
+      /** @default '168px' */
+      maxItemWidth?: string
+      /** @default 'none' */
+      roundness?: string
+      scrollTarget?: string
+      /** @default true */
+      useRouter?: boolean
+      value?: string | number
+      /** @default 'soft' */
+      variant?: string
+      /** @default 900 */
+      zIndex?: number
+      'onUpdate:value'?: (...args: any[]) => any
+      onSelect?: (...args: any[]) => any
+    }>
     BcBottomSheet: DefineComponent<{
       /** @default false */
       backdropBlur?: boolean
