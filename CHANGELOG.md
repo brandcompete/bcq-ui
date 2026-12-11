@@ -2,37 +2,12 @@
 
 ## [3.13.2] - 2026-12-11
 
-* bc-popover: new dialog-below prop, which shows the panel as a centered dialog (90% wide, at most 90% high, over a backdrop) on screens narrower than the given width; the dialog stays inside the visible part of the screen, also with the on-screen keyboard or address bar shown
-* bc-dropdown: on touch screens the list opens on a tap, so scrolling the page from a dropdown no longer opens it; on screens narrower than 576px the list opens as a centered dialog showing more items
-* bc-color-picker: on screens narrower than 576px the panel opens as a centered dialog (popover-props can change or turn this off with dialog-below)
+* accessibility: keyboard support and screen reader semantics following the WAI-ARIA patterns across the library (focusable controls and named buttons, dialogs and focus handling, announcements, form labels and hints); components with built-in screen reader texts get a labels prop for translations; icons are hidden from screen readers unless they are links or have a name, so give icon-only buttons an aria-label or title
+* bc-popover: new dialog-below prop, which shows the panel as a centered dialog (90% of the visible screen at most, over a backdrop) on narrow screens
+* bc-dropdown: on touch screens the list opens on a tap, so scrolling the page from a dropdown no longer opens it; on phones the list opens as a centered dialog
+* bc-color-picker: on phones the panel opens as a centered dialog
+* bc-layout: sidebars slide at their full width instead of shrinking, with a softer easing (--sidebars-easing, now .4s; update your copy of variables.css) and no animation under prefers-reduced-motion
 * v-scroll-lock: nested locks keep the page locked until the last one is removed
-* bc-tabs: keyboard support (arrow keys, Home, End) and tab/tabpanel semantics for screen readers
-* bc-collapsible-item: the header is a keyboard-focusable button announcing its expanded state; collapsed content is skipped by Tab and screen readers
-* bc-dialog-box: announced as a (modal) dialog named by its title; a modal one takes and returns the focus and keeps Tab inside; Escape closes it unless persistent without a dismiss button; new labels prop
-* bc-checkbox, bc-radio, bc-switcher: reachable with the keyboard (their native inputs are focusable, with a focus ring), bc-switcher announced as a switch
-* bc-rating: a radio group for screen readers and the keyboard (arrow keys, Home, End); new labels prop
-* bc-icon, bc-svg-icon: hidden from screen readers unless given a role or a name, or used as a link or a focusable element
-* bc-alert: announced to screen readers, at once for danger/caution colors, politely for the others; the dismiss icon is a keyboard-focusable button named by the new labels prop
-* bc-snackbar: messages are announced to screen readers (danger ones at once); the dismiss icon is a keyboard-focusable button named by the new labels prop, out of the Tab order while hidden
-* bc-progressbar: a progressbar for screen readers, named by its label, with its value; new labels prop
-* bc-meter-group: the items are meters named by their labels, in a group named by the label
-* bc-pager: a navigation landmark with named buttons and the current page marked; new labels prop
-* bc-breadcrumbs: a navigation landmark, dividers hidden from screen readers; new labels prop
-* bc-stepper: completed steps and steps with an error say so to screen readers; new labels prop
-* bc-loading-overlay: announces "Loading" while visible; new labels prop
-* bc-slider, bc-range-slider: the inputs are named by the label and described by the hint, the range slider's thumbs as minimum and maximum; new labels prop on bc-range-slider
-* bc-text-field: the input is named by its label alone, described by the hint and marked invalid on error; the clear icon is a keyboard-focusable button; new labels prop
-* bc-btn-group: a group for screen readers, the buttons announcing whether they are pressed, icon-only ones named by their hint
-* bc-btn: busy for screen readers while loading, keeping its label as its name
-* bc-speed-dial: the trigger is named and announces whether it is expanded, closed items are out of the Tab order; new labels prop
-* bc-chip: the dismiss icon is a keyboard-focusable "Remove" button (also in bc-chip-input); new labels prop
-* bc-upload: the clear and remove-file icons are named buttons; new labels prop
-* bc-list, bc-list-item: a list of links reads as links, no longer as a table
-* bc-layout: sidebars slide in and out at their full width instead of shrinking, so their content no longer reflows while they move, with a softer, decelerating easing (--sidebars-easing, now .4s; update your copy of variables.css to get it) and no animation under prefers-reduced-motion; the sidebar toggles are keyboard-focusable buttons announcing whether their sidebar is expanded, the focus following them between the sidebar and the header; the sidebars are named; new labels prop
-* bc-date-picker, bc-time-picker: the field is a combobox for screen readers
-* bc-treeview, bc-data-table: valid tree and table semantics (the expand column's header is named)
-* bc-dropdown: named even without a label or title; new labels prop
-* bc-vid: new title prop naming the video frame for screen readers
 * utility classes: new sr-only class, which hides an element visually but keeps it for screen readers
 
 ## [3.13.1] - 2026-12-11
