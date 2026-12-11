@@ -4,7 +4,9 @@
       <bc-table-layout-row>
         <bc-table-layout-cell v-text="message ? message.message : null" :class="[padding, 'text-left']" />
         <bc-table-layout-cell :class="[padding, `${baseCss}-icon-cell`, 'text-center']">
-          <bc-icon :name="dismissIcon" :provider="iconProvider" :class="['cursor-pointer']" @click="dismiss" />
+          <button type="button" :title="currentLabels.dismiss" :aria-label="currentLabels.dismiss" :class="[`${baseCss}-dismiss`, 'cursor-pointer']" @click="dismiss">
+            <bc-icon :name="dismissIcon" :provider="iconProvider" />
+          </button>
         </bc-table-layout-cell>
       </bc-table-layout-row>
     </bc-table-layout>
@@ -12,6 +14,10 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+
+const DEFAULT_LABELS = {
+  dismiss: 'Close'
+}
 
 export default {
   name: 'BcSnackbar',
@@ -26,6 +32,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     componentCssClasses () {
       const bottom = this.bottom
       const message = this.message
@@ -72,6 +84,12 @@ export default {
     iconProvider: {
       type: String,
       default: 'mdi'
+    },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
     },
     offset: {
       type: Number,
@@ -124,6 +142,23 @@ export default {
 }
 </script>
 <style>
+/* the dismiss button: only the icon shows */
+.bc-snackbar .bc-snackbar-dismiss
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+
+.bc-snackbar .bc-snackbar-dismiss:focus-visible
+{
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .bc-snackbar .bc-snackbar-icon-cell
 {
   width: var(--icon-cell-width);

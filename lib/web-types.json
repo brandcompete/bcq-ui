@@ -53,6 +53,12 @@
               "description": "Component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."
             },
             {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ dismiss: 'Close' }</code>, the name of the dismiss button"
+            },
+            {
               "name": "padding",
               "type": "any[]",
               "default": "['p-1']",
@@ -3759,6 +3765,12 @@
               "description": "<a href='https://bcq-ui.brandcompete.com/ui/icon/'>Icon</a> <code>provider</code> of the title bar icons. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."
             },
             {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ dismiss: 'Close' }</code>, the name of the dismiss button"
+            },
+            {
               "name": "max-width",
               "type": "string",
               "default": "'60%'",
@@ -3774,7 +3786,7 @@
               "name": "modal",
               "type": "boolean",
               "default": "true",
-              "description": "Show a backdrop that covers the page and blocks clicks on it. With <code>false</code> the page behind stays usable"
+              "description": "Show a backdrop that covers the page and blocks clicks on it. With <code>false</code> the page behind stays usable. A modal dialog box takes the focus on opening, keeps Tab inside and returns the focus on closing"
             },
             {
               "name": "modal-inert",
@@ -3786,7 +3798,7 @@
               "name": "persistent",
               "type": "boolean",
               "default": "true",
-              "description": "Keep the dialog box open when the backdrop is clicked. With <code>false</code> a click on the backdrop closes it"
+              "description": "Keep the dialog box open when the backdrop is clicked. With <code>false</code> a click on the backdrop and the Escape key close it (Escape also closes it when the title bar has a dismiss button)"
             },
             {
               "name": "roundness",
@@ -6396,6 +6408,12 @@
               "description": "Optional component label, rendered at the top"
             },
             {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ item: '{value} of {items} stars', noRating: 'No rating', rating: 'Rating' }</code>. <code>item</code> names each star, <code>rating</code> names the group when there is no <code>label</code>"
+            },
+            {
               "name": "labels-uppercase",
               "type": "boolean",
               "default": "false",
@@ -6666,6 +6684,12 @@
               "type": "string",
               "default": "'mdi'",
               "description": "Component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ dismiss: 'Close' }</code>, the name of the dismiss button"
             },
             {
               "name": "offset",

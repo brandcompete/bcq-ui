@@ -11,7 +11,9 @@
           </bc-container>
         </bc-table-layout-cell>
         <bc-table-layout-cell :class="[`${baseCss}-icon-cell`, padding]" v-if="dismissible" x-align="center">
-          <bc-icon :name="dismissIcon" :provider="iconProvider" @click="dismiss" :class="['cursor-pointer']" />
+          <button type="button" :title="currentLabels.dismiss" :aria-label="currentLabels.dismiss" :class="[`${baseCss}-dismiss`, 'cursor-pointer']" @click="dismiss">
+            <bc-icon :name="dismissIcon" :provider="iconProvider" />
+          </button>
         </bc-table-layout-cell>
       </bc-table-layout-row>
     </bc-table-layout>
@@ -19,6 +21,10 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+
+const DEFAULT_LABELS = {
+  dismiss: 'Close'
+}
 
 export default {
   name: 'BcAlert',
@@ -57,6 +63,12 @@ export default {
       type: String,
       default: 'mdi'
     },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
+    },
     padding: {
       type: Array,
       default: ['p-1']
@@ -83,6 +95,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     componentCssClasses () {
       return [
         this.baseCss,
@@ -102,6 +120,23 @@ export default {
 }
 </script>
 <style>
+/* the dismiss button: only the icon shows */
+.bc-alert .bc-alert-dismiss
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+
+.bc-alert .bc-alert-dismiss:focus-visible
+{
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .bc-alert .bc-alert-icon-cell
 {
   width: var(--icon-cell-width);

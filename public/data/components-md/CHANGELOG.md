@@ -4,6 +4,14 @@
 * bc-dropdown: on touch screens the list opens on a tap, so scrolling the page from a dropdown no longer opens it; on screens narrower than 576px the list opens as a centered dialog showing more items
 * bc-color-picker: on screens narrower than 576px the panel opens as a centered dialog (popover-props can change or turn this off with dialog-below)
 * v-scroll-lock: nested locks keep the page locked until the last one is removed
+* bc-tabs: keyboard support (arrow keys, Home, End) and tab/tabpanel semantics for screen readers
+* bc-collapsible-item: the header is a keyboard-focusable button announcing its expanded state; collapsed content is skipped by Tab and screen readers
+* bc-dialog-box: announced as a (modal) dialog named by its title; a modal one takes and returns the focus and keeps Tab inside; Escape closes it unless persistent without a dismiss button; new labels prop
+* bc-checkbox, bc-radio, bc-switcher: reachable with the keyboard (their native inputs are focusable, with a focus ring), bc-switcher announced as a switch
+* bc-rating: a radio group for screen readers and the keyboard (arrow keys, Home, End); new labels prop
+* bc-alert, bc-snackbar: the dismiss icon is a keyboard-focusable button named by the new labels prop
+* bc-icon, bc-svg-icon: hidden from screen readers unless given a role or an aria-label
+* utility classes: new sr-only class, which hides an element visually but keeps it for screen readers
 
 ## [3.13.1] - 2026-12-11
 

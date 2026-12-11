@@ -1,5 +1,6 @@
 <template>
-  <component :is="tag" :class="componentCssClasses" :style="style" />
+  <!-- decorative (screen readers would read the font glyph) unless it is given a role or a name of its own -->
+  <component :is="tag" :aria-hidden="$attrs.role || $attrs['aria-label'] ? null : 'true'" :class="componentCssClasses" :style="style" />
 </template>
 <script>
 import methods from '../../mixins/methods'

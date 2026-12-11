@@ -84,6 +84,7 @@
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "items": ["Number", false, 5, "Number of the rating items"],
         "label": ["String", false, "undefined", "Optional component label, rendered at the top"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ item: '{value} of {items} stars', noRating: 'No rating', rating: 'Rating' }</code>. <code>item</code> names each star, <code>rating</code> names the group when there is no <code>label</code>"],
         "labels-uppercase": ["Boolean", false, false, "Sets <code>label</code> and <code>hint</code> to uppercase"],
         "no-rating": ["Boolean", false, false, "Displays an additional icon to set the rating to <code>0</code>"]
       },

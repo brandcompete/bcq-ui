@@ -1,13 +1,14 @@
 <template>
-  <li :class="componentCssClasses" role="radio" :inert="inert">
+  <!-- the native radio (visually hidden, focusable; arrow keys move within its name) carries the semantics -->
+  <li :class="componentCssClasses" role="none" :inert="inert">
     <label :class="['block', 'cursor-pointer']">
-      <input hidden @change="onChange" :class="['hidden']" type="radio" tabindex="-1" :checked="value === parent.value" :name="parent.name" :value="value" />
-      <bc-table-layout y-align="middle">
-        <bc-table-layout-row>
-          <bc-table-layout-cell :class="[`${baseCss}-icon-cell`]" x-align="center">
+      <input @change="onChange" :class="['sr-only']" type="radio" :checked="value === parent.value" :disabled="disabled" :name="parent.name" :value="value" />
+      <bc-table-layout role="none" y-align="middle">
+        <bc-table-layout-row role="none">
+          <bc-table-layout-cell role="none" aria-hidden="true" :class="[`${baseCss}-icon-cell`]" x-align="center">
             <bc-icon :provider="parent.iconProvider" :name="icon" />
           </bc-table-layout-cell>
-          <bc-table-layout-cell :class="['p-1', 'pl-0', 'text-left', `${baseCss}-label`]">
+          <bc-table-layout-cell role="none" :class="['p-1', 'pl-0', 'text-left', `${baseCss}-label`]">
             <bc-container :class="labelCssClasses" v-text="label" />
           </bc-table-layout-cell>
         </bc-table-layout-row>
@@ -83,6 +84,20 @@ export default {
 }
 </script>
 <style>
+/* the visually hidden input is placed inside the label (focusing it mustn't scroll elsewhere) */
+.bc-radio label
+{
+  position: relative;
+}
+
+/* keyboard focus on the input shows on the circle (box-shadow, not outline: colors.css removes the outline of any element with
+   "outline" in a class name, such as the icons' outline-none) */
+.bc-radio label input:focus-visible + .bc-table-layout .bc-radio-icon-cell .bc-icon
+{
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px currentColor;
+}
+
 .bc-radio-icon-cell
 {
   width: var(--icon-cell-width);

@@ -1,8 +1,9 @@
 <template>
-  <label role="checkbox" :inert="inert" :class="componentCssClasses">
+  <!-- the native input (visually hidden, focusable) is announced as a switch -->
+  <label :inert="inert" :class="componentCssClasses">
     <div :class="['bc-container']">
-      <input type="checkbox" tabindex="-1" :aria-checked="checked" @change="onChange" :checked="checked" :class="['hidden']" :name="name" />
-      <div :class="switcherWrapperCssClasses">
+      <input type="checkbox" role="switch" @change="onChange" :checked="checked" :disabled="disabled" :class="['sr-only']" :name="name" />
+      <div aria-hidden="true" :class="switcherWrapperCssClasses">
         <div :class="switcherThumbCssClasses" />
       </div>
       <div :class="labelCssClasses" v-text="label || '&nbsp;'" />
@@ -118,6 +119,19 @@ export default {
 }
 </script>
 <style>
+/* the visually hidden input is placed inside the label (focusing it mustn't scroll elsewhere) */
+.bc-switcher
+{
+  position: relative;
+}
+
+/* keyboard focus on the input shows on the track */
+.bc-switcher input:focus-visible + .bc-container
+{
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .bc-switcher input + .bc-container
 {
   min-width: var(--icon-cell-width);

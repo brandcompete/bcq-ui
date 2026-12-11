@@ -1,26 +1,36 @@
 <template>
   <bc-container tag="li" :class="componentCssClasses" :inert="inert">
-    <bc-table-layout :class="headerCssClasses" y-align="middle" @click="toggle">
-      <bc-table-layout-row>
-        <bc-table-layout-cell v-if="icon" :class="[`${baseCss}-header-icon`, 'text-center', 'p-2']">
+    <!-- a layout table, not a data table: the label cell is the button (the left/right slots may hold their own controls) -->
+    <bc-table-layout role="none" :class="headerCssClasses" y-align="middle" @click="toggle">
+      <bc-table-layout-row role="none">
+        <bc-table-layout-cell role="none" v-if="icon" aria-hidden="true" :class="[`${baseCss}-header-icon`, 'text-center', 'p-2']">
           <bc-icon :name="icon" :provider="parent.iconProvider" :class="['align-bottom']" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell @click.stop :class="['p-2', 'text-left']" v-if="$slots['left']">
+        <bc-table-layout-cell role="none" @click.stop :class="['p-2', 'text-left']" v-if="$slots['left']">
           <slot name="left" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell :class="['py-2', icon ? null : ['pl-2'], 'pr-2', 'w-full', `font-${parent.headerFontWeight}`]">
+        <bc-table-layout-cell
+          role="button"
+          :id="`${id}-header`"
+          :tabindex="disabled || inert ? null : 0"
+          :aria-expanded="expanded ? 'true' : 'false'"
+          :aria-controls="`${id}-content`"
+          :aria-disabled="disabled ? 'true' : null"
+          :class="['py-2', icon ? null : ['pl-2'], 'pr-2', 'w-full', `font-${parent.headerFontWeight}`, `${baseCss}-header-button`, 'outline-none']"
+          @keydown="onHeaderKeyDown">
           <bc-container v-if="label" v-text="label" :class="['truncate']" />
           <bc-container v-if="subLabel" v-text="subLabel" :class="['truncate', 'text-xs', 'font-normal', 'opacity-75']" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell @click.stop :class="['p-2', 'text-right']" v-if="$slots['right']">
+        <bc-table-layout-cell role="none" @click.stop :class="['p-2', 'text-right']" v-if="$slots['right']">
           <slot name="right" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell :class="[`${baseCss}-header-icon`, 'p-2']">
+        <bc-table-layout-cell role="none" aria-hidden="true" :class="[`${baseCss}-header-icon`, 'p-2']">
           <bc-icon :name="parent[expanded ? 'iconCollapse' : 'iconExpand']" :provider="parent.iconProvider" :class="['align-bottom']" />
         </bc-table-layout-cell>
       </bc-table-layout-row>
     </bc-table-layout>
-    <bc-container :class="contentCssClasses" :style="contentStyle">
+    <!-- collapsed: inert, so Tab and screen readers skip the hidden content -->
+    <bc-container role="region" :id="`${id}-content`" :aria-labelledby="`${id}-header`" :inert="!expanded" :class="contentCssClasses" :style="contentStyle">
       <bc-container :class="[parent.contentPadding, `text-${parent.contentSize}`]">
         <bc-container v-if="$slots['top']">
           <slot name="top" />
@@ -139,6 +149,12 @@ export default {
     init () {
       this.multiple = this.parent.multiple
     },
+    onHeaderKeyDown ($event) {
+      if ($event.key === 'Enter' || $event.key === ' ') {
+        $event.preventDefault()
+        this.toggle()
+      }
+    },
     toggle () {
       const events = this.events
       this.$emit(events.update, !this.expanded)
@@ -189,6 +205,12 @@ export default {
 .bc-collapsible-item .bc-collapsible-item-header .bc-table-layout-cell.w-full
 {
   max-width: 0;
+}
+
+/* keyboard focus on the header */
+.bc-collapsible-item .bc-collapsible-item-header-button:focus-visible
+{
+  box-shadow: inset 0 0 0 2px currentColor;
 }
 
 .bc-collapsible-item .bc-collapsible-item-header

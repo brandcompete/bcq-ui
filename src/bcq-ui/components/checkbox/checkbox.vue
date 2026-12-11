@@ -1,16 +1,17 @@
 <template>
-  <label role="checkbox" :class="componentClasses" :inert="inert">
-    <bc-table-layout y-align="middle">
-      <bc-table-layout-row>
-        <bc-table-layout-cell :class="[`${baseCss}-icon-cell`, 'p-1']" x-align="center">
+  <!-- the native input (visually hidden, focusable) carries the semantics; the table is layout only -->
+  <label :class="componentClasses" :inert="inert">
+    <input type="checkbox" @change="onChange" :checked="checked" :disabled="disabled" :class="['sr-only']" :indeterminate="indeterminate" :name="name" :id="id" />
+    <bc-table-layout role="none" y-align="middle">
+      <bc-table-layout-row role="none">
+        <bc-table-layout-cell role="none" aria-hidden="true" :class="[`${baseCss}-icon-cell`, 'p-1']" x-align="center">
           <bc-icon :provider="iconProvider" :name="icons" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell :class="['p-1', 'pl-0', label ? null : ['pointer-events-none', 'invisible']]">
+        <bc-table-layout-cell role="none" :class="['p-1', 'pl-0', label ? null : ['pointer-events-none', 'invisible']]">
           <bc-container :class="labelCssClasses" v-text="label" />
         </bc-table-layout-cell>
       </bc-table-layout-row>
     </bc-table-layout>
-    <input type="checkbox" tabindex="-1" :aria-checked="checked" @change="onChange" :checked="checked" :class="['hidden']" :indeterminate="indeterminate" :name="name" :id="id" />
   </label>
 </template>
 <script>
@@ -122,5 +123,19 @@ export default {
 .bc-checkbox-icon-cell
 {
   width: var(--icon-cell-width);
+}
+
+/* the visually hidden input is placed inside the label (focusing it mustn't scroll elsewhere) */
+.bc-checkbox
+{
+  position: relative;
+}
+
+/* keyboard focus on the input shows on the box (box-shadow, not outline: colors.css removes the outline of any element with
+   "outline" in a class name, such as the icons' outline-none or mdi-*-outline) */
+.bc-checkbox input:focus-visible + .bc-table-layout .bc-checkbox-icon-cell .bc-icon
+{
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px currentColor;
 }
 </style>

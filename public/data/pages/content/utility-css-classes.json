@@ -7,6 +7,7 @@
       "width",
       "height",
       "position",
+      "visibility",
       "opacity",
       "transition",
       "transition-duration",
@@ -30,6 +31,7 @@
       "width",
       "height",
       "position",
+      "visibility",
       "opacity",
       "transition",
       "transition-duration",
@@ -237,6 +239,13 @@
           "fixed",
           "absolute",
           "sticky"
+        ]
+      },
+      "visibility": {
+        "items": [
+          "hidden",
+          "invisible",
+          "sr-only"
         ]
       },
       "opacity": {

@@ -2899,6 +2899,20 @@ body
   visibility: hidden;
 }
 
+/* hidden from sight, still read by screen readers and focusable (e.g. a native input under a custom look) */
+.sr-only
+{
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
 /* overflows */
 
 .overflow-auto
@@ -6246,6 +6260,21 @@ body
 }
 
 
+/* the dismiss button: only the icon shows */
+.bc-alert .bc-alert-dismiss
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+.bc-alert .bc-alert-dismiss:focus-visible
+{
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 .bc-alert .bc-alert-icon-cell
 {
   width: var(--icon-cell-width);
@@ -6869,6 +6898,20 @@ body
   width: var(--icon-cell-width);
 }
 
+/* the visually hidden input is placed inside the label (focusing it mustn't scroll elsewhere) */
+.bc-checkbox
+{
+  position: relative;
+}
+
+/* keyboard focus on the input shows on the box (box-shadow, not outline: colors.css removes the outline of any element with
+   "outline" in a class name, such as the icons' outline-none or mdi-*-outline) */
+.bc-checkbox input:focus-visible + .bc-table-layout .bc-checkbox-icon-cell .bc-icon
+{
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px currentColor;
+}
+
 .bc-chip .bc-chip-icon-cell
 {
   min-width: var(--icon-cell-width);
@@ -6898,6 +6941,12 @@ body
 .bc-collapsible-item .bc-collapsible-item-header .bc-table-layout-cell.w-full
 {
   max-width: 0;
+}
+
+/* keyboard focus on the header */
+.bc-collapsible-item .bc-collapsible-item-header-button:focus-visible
+{
+  box-shadow: inset 0 0 0 2px currentColor;
 }
 .bc-collapsible-item .bc-collapsible-item-header
 {
@@ -7497,6 +7546,25 @@ body
   overflow: visible;
 }
 
+/* the dismiss button: only the icon shows */
+.bc-dialog-box .bc-dialog-box-dismiss
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+.bc-dialog-box .bc-dialog-box-dismiss:focus-visible
+{
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.bc-dialog-box .bc-card[role="dialog"]:focus
+{
+  outline: none;
+}
 .bc-dialog-box
 {
   background: var(--semi-transparent-light);
@@ -8016,6 +8084,19 @@ body
 }
 }
 
+/* the visually hidden input is placed inside the label (focusing it mustn't scroll elsewhere) */
+.bc-radio label
+{
+  position: relative;
+}
+
+/* keyboard focus on the input shows on the circle (box-shadow, not outline: colors.css removes the outline of any element with
+   "outline" in a class name, such as the icons' outline-none) */
+.bc-radio label input:focus-visible + .bc-table-layout .bc-radio-icon-cell .bc-icon
+{
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px currentColor;
+}
 .bc-radio-icon-cell
 {
   width: var(--icon-cell-width);
@@ -8052,6 +8133,14 @@ body
 .bc-rating .bc-rating-no-rating
 {
   transform: scale(0.7);
+}
+
+/* keyboard focus on a star (box-shadow, not outline: colors.css removes the outline of any element with "outline" in a class name, such as
+   the icons' outline-none or mdi-*-outline) */
+.bc-rating [role="radio"]:focus-visible
+{
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px currentColor;
 }
 
 .bc-pager .bc-pager-btn-selected
@@ -8114,6 +8203,21 @@ body
   z-index: 5;
 }
 
+/* the dismiss button: only the icon shows */
+.bc-snackbar .bc-snackbar-dismiss
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+.bc-snackbar .bc-snackbar-dismiss:focus-visible
+{
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 .bc-snackbar .bc-snackbar-icon-cell
 {
   width: var(--icon-cell-width);
@@ -8225,6 +8329,18 @@ body
   padding-left: calc(1em + .5rem - .5px);
 }
 
+/* the visually hidden input is placed inside the label (focusing it mustn't scroll elsewhere) */
+.bc-switcher
+{
+  position: relative;
+}
+
+/* keyboard focus on the input shows on the track */
+.bc-switcher input:focus-visible + .bc-container
+{
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
 .bc-switcher input + .bc-container
 {
   min-width: var(--icon-cell-width);
@@ -8294,6 +8410,13 @@ body
 .bc-app-theme-dark .bc-tabs .bc-tabs-tabs-buttons-button-selected
 {
   background: var(--bg-tab-button-selected-dark);
+}
+
+/* keyboard focus on a tab */
+.bc-tabs .bc-tabs-tabs-buttons-button:focus-visible
+{
+  outline: none;
+  box-shadow: inset 0 0 0 2px currentColor;
 }
 
 /* fallbacks: projects whose own variables.css copy predates bc-terminal have no --terminal-* variables */

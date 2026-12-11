@@ -1,6 +1,6 @@
 <template>
   <div role="radiogroup" :class="componentCssClasses" :inert="inert">
-    <ul :class="[`text-${xAlign}`]">
+    <ul role="none" :class="[`text-${xAlign}`]">
       <slot />
     </ul>
   </div>

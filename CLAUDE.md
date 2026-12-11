@@ -40,6 +40,13 @@ Match the existing code; when in doubt, copy the nearest similar component or pa
 - Layout/spacing/typography via utility classes; a `<style>` block (never `scoped`) only for what utilities can't do, with selectors prefixed by the component class (`.bc-tabs .bc-tabs-...`), dark-theme overrides under `.bc-app-theme-dark`, and colors/sizes from CSS variables in `variables.css`.
 - CSS formatting: selector on its own line, opening `{` on the next line, one blank line between rules.
 
+**Accessibility**
+- Form controls with a custom look keep a native input carrying the semantics: visually hidden with the `sr-only` utility class (not `hidden`, which removes it from the keyboard and screen readers), inside a positioned label, with the focus ring drawn on the visible part (`input:focus-visible + ...` or `input:focus-visible + ...`, the input placed before the visible part; drawn with `box-shadow`, because `colors.css` has a global `[class*="outline"]` rule removing the outline (`!important`) of every element with "outline" in a class name, e.g. icons with `outline-none` or `mdi-*-outline`); see `<bc-checkbox>`, `<bc-radio>`, `<bc-switcher>`.
+- `<bc-table-layout>` (and its rows/cells) renders `role="table"`/`row`/`cell`; where it is only layout inside a control, pass `role="none"` (the attribute overrides it).
+- `<bc-icon>`/`<bc-svg-icon>` are `aria-hidden` unless given a `role` or `aria-label`, so icon-only controls need a name of their own; clickable icons are wrapped in a real `<button type="button">` with an `aria-label`/`title` (`-dismiss` buttons with reset styles in `<bc-alert>`, `<bc-snackbar>`, `<bc-dialog-box>`).
+- Built-in texts for screen readers come from a `labels` prop merged over a `DEFAULT_LABELS` constant (`currentLabels`), so partial objects work for translations.
+- Composite widgets follow the WAI-ARIA patterns with a roving tabindex (one Tab stop, arrow keys inside): `<bc-tabs>` (automatic activation: arrows select; the panels are the slot's elements, so `init()` sets their id/`aria-labelledby`), `<bc-rating>` (a radiogroup; the stars are in reverse DOM order for the hover rules, the keys follow the visual order). Modal overlays take the focus, trap Tab and return the focus on closing (`<bc-bottom-sheet>`, `<bc-dialog-box>`).
+
 **JavaScript**
 - 2-space indent, single quotes, no semicolons, space before function parentheses (`data () {`, `init () {`, `install (Vue, opts = {}) {`).
 - `const` by default, `let` only when reassigned, never `var`. `parseInt(x, 10)` with the radix.

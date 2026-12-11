@@ -1,7 +1,15 @@
 <template>
   <transition name="dialog-pop" :data-dialog-box-id="id">
     <bc-container v-scroll-lock @click="persistent ? null : dismiss()" v-if="visible" :style="style" display="initial" :class="componentCssClasses">
-      <bc-card @click.stop="onDialogBodyClick" :style="cardStyle" :class="cardCssClasses" :elevation="fullScreen ? 'none' : elevation" :roundness="fullScreen ? 'none' : roundness" :border-width="0">
+      <bc-card
+        ref="card"
+        role="dialog"
+        tabindex="-1"
+        :aria-modal="isModal ? 'true' : null"
+        :aria-labelledby="titleBar && title ? `${id}-title` : null"
+        :aria-label="titleBar && title ? null : title"
+        @keydown="onKeyDown"
+        @click.stop="onDialogBodyClick" :style="cardStyle" :class="cardCssClasses" :elevation="fullScreen ? 'none' : elevation" :roundness="fullScreen ? 'none' : roundness" :border-width="0">
         <template v-if="titleBar">
           <bc-card-title :id="`${id}-title-bar`" :font-size="titleFontSize" :font-weight="titleFontWeight" :class="titleBarCssClasses">
             <bc-table-layout y-align="middle">
@@ -10,10 +18,12 @@
                   <bc-icon :name="icon" :provider="iconProvider" @dblclick="dismiss" :class="['cursor-pointer']" />
                 </bc-table-layout-cell>
                 <bc-table-layout-cell :class="['px-1', 'w-full']">
-                  <bc-container v-text="title" :class="['truncate']" />
+                  <bc-container :id="`${id}-title`" v-text="title" :class="['truncate']" />
                 </bc-table-layout-cell>
                 <bc-table-layout-cell x-align="center" :class="[`${baseCss}-title-bar-icon-cell`]" v-if="dismissButton">
-                  <bc-icon name="close" :provider="iconProvider" @click="dismiss" :class="['cursor-pointer']" />
+                  <button type="button" :title="currentLabels.dismiss" :aria-label="currentLabels.dismiss" :class="[`${baseCss}-dismiss`, 'cursor-pointer']" @click="dismiss">
+                    <bc-icon name="close" :provider="iconProvider" />
+                  </button>
                 </bc-table-layout-cell>
               </bc-table-layout-row>
             </bc-table-layout>
@@ -38,12 +48,19 @@
 
 import methods from '../../mixins/methods'
 
+const DEFAULT_LABELS = {
+  dismiss: 'Close'
+}
+const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]'
+
 export default {
   name: 'BcDialogBox',
   data () {
     return {
       id: `bc-dialog-box-${this.uuid()}`,
       titleBarHeight: null,
+      // the element focused before the dialog opened, focused again when it closes
+      returnFocus: null,
       baseCss: this.componentBaseCss('dialog-box')
     }
   },
@@ -51,6 +68,16 @@ export default {
     methods
   ],
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
+    // a full-screen dialog covers the page, so it is modal too
+    isModal () {
+      return this.modal || this.fullScreen
+    },
     componentCssClasses () {
       const baseCss = this.baseCss
       return [
@@ -140,6 +167,12 @@ export default {
     iconProvider: {
       type: String
     },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
+    },
     maxWidth: {
       type: String,
       default: '60%'
@@ -198,7 +231,12 @@ export default {
     }
   },
   watch: {
-    visible () {
+    visible (value) {
+      if (value) {
+        this.onOpened()
+      } else {
+        this.onClosed()
+      }
       if (this.visible && this.fullScreen) {
         this.awaitForElement(`#${this.id}-title-bar`).then(element => {
           this.titleBarHeight = element.offsetHeight
@@ -209,7 +247,80 @@ export default {
       this.dismiss()
     }
   },
+  mounted () {
+    if (this.visible) {
+      this.onOpened()
+    }
+  },
+  beforeUnmount () {
+    if (this.visible) {
+      this.onClosed()
+    }
+  },
   methods: {
+    // a modal dialog takes the focus (the dialog itself, so screen readers start with its title)
+    onOpened () {
+      this.returnFocus = document.activeElement
+      if (!this.isModal) {
+        return
+      }
+      this.$nextTick(() => {
+        const card = this.getCardElement()
+        if (card && !card.contains(document.activeElement)) {
+          card.focus({ preventScroll: true })
+        }
+      })
+    },
+    // the focus goes back where it was, if the dialog had it
+    onClosed () {
+      const element = this.returnFocus
+      this.returnFocus = null
+      const card = this.getCardElement()
+      const focusInside = card && card.contains(document.activeElement)
+      if ((this.isModal || focusInside) && element && typeof element.focus === 'function' && document.contains(element)) {
+        element.focus({ preventScroll: true })
+      }
+    },
+    getCardElement () {
+      const card = this.$refs.card
+      return card ? card.$el : null
+    },
+    focusableElements () {
+      const card = this.getCardElement()
+      if (!card) {
+        return []
+      }
+      return [...card.querySelectorAll(FOCUSABLE)].filter(element => element.offsetParent !== null || element === document.activeElement)
+    },
+    onKeyDown ($event) {
+      // Escape closes it when the user can close it anyway (not persistent, or a dismiss button);
+      // defaultPrevented: the content used the key itself (e.g. a dropdown closing)
+      if ($event.key === 'Escape' && !$event.defaultPrevented) {
+        if (!this.persistent || (this.titleBar && this.dismissButton)) {
+          $event.preventDefault()
+          this.dismiss()
+        }
+        return
+      }
+      // a modal dialog keeps the focus inside
+      if ($event.key === 'Tab' && this.isModal) {
+        const elements = this.focusableElements()
+        if (!elements.length) {
+          $event.preventDefault()
+          return
+        }
+        const first = elements[0]
+        const last = elements[elements.length - 1]
+        const card = this.getCardElement()
+        if ($event.shiftKey && (document.activeElement === first || document.activeElement === card)) {
+          $event.preventDefault()
+          last.focus()
+        } else if (!$event.shiftKey && document.activeElement === last) {
+          $event.preventDefault()
+          first.focus()
+        }
+      }
+    },
     dismiss () {
       this.$emit('update:visible', false)
     },
@@ -220,6 +331,28 @@ export default {
 }
 </script>
 <style>
+/* the dismiss button: only the icon shows */
+.bc-dialog-box .bc-dialog-box-dismiss
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+
+.bc-dialog-box .bc-dialog-box-dismiss:focus-visible
+{
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.bc-dialog-box .bc-card[role="dialog"]:focus
+{
+  outline: none;
+}
+
 .bc-dialog-box
 {
   background: var(--semi-transparent-light);

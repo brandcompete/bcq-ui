@@ -1,5 +1,6 @@
 <template>
-  <svg :class="componentCssClasses" :width="size" :height="size">
+  <!-- decorative unless it is given a role or a name of its own -->
+  <svg :aria-hidden="$attrs.role || $attrs['aria-label'] ? null : 'true'" :class="componentCssClasses" :width="size" :height="size">
     <use :xlink:href="`#${name}`" :stroke="color" :fill="color" />
   </svg>
 </template>

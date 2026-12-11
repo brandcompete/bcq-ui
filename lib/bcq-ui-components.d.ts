@@ -24,6 +24,7 @@ declare module 'vue' {
       icon?: string
       /** @default 'mdi' */
       iconProvider?: string
+      labels?: Record<string, any>
       padding?: any[]
       /** @default 'sm' */
       roundness?: string
@@ -985,6 +986,7 @@ declare module 'vue' {
       fullScreen?: boolean
       icon?: string
       iconProvider?: string
+      labels?: Record<string, any>
       /** @default '60%' */
       maxWidth?: string
       /** @default '480px' */
@@ -1645,6 +1647,7 @@ declare module 'vue' {
       /** @default 5 */
       items?: number
       label?: string
+      labels?: Record<string, any>
       /** @default false */
       labelsUppercase?: boolean
       /** @default false */
@@ -1717,6 +1720,7 @@ declare module 'vue' {
       elevation?: string
       /** @default 'mdi' */
       iconProvider?: string
+      labels?: Record<string, any>
       /** @default 3 */
       offset?: number
       padding?: any[]
