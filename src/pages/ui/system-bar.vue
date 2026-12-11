@@ -246,19 +246,11 @@ export default {
 .system-bar-demo-showcase
 {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   align-items: center;
   border-radius: 8px;
   background: linear-gradient(160deg, #2b3a67, #1a6e5a);
-}
-
-@media (max-width: 1400px)
-{
-  .system-bar-demo-showcase
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 .system-bar-demo-desktop
@@ -323,6 +315,7 @@ export default {
 .system-bar-demo-phones
 {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 1.25rem;
 }

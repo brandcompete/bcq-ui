@@ -41,7 +41,7 @@
                     </span>
                   </template>
                   <ul :class="['pull-to-refresh-demo-list']">
-                    <li v-for="message in phone.messages" :key="message.id" :class="['pull-to-refresh-demo-message', message.fresh ? 'pull-to-refresh-demo-message-fresh' : null]">
+                    <li v-for="message in phone.messages" :key="message.id" :class="['pull-to-refresh-demo-message', 'select-none', message.fresh ? 'pull-to-refresh-demo-message-fresh' : null]">
                       <span :class="['pull-to-refresh-demo-avatar']" :style="{ background: message.color }" aria-hidden="true">{{ message.from[0] }}</span>
                       <span :class="['pull-to-refresh-demo-message-text']">
                         <strong :class="['truncate']">{{ message.from }}</strong>
@@ -81,7 +81,7 @@
                 </bc-alert>
                 <p v-else-if="!quakes.items.length" :class="['p-3', 'm-0', 'text-center', 'opacity-70']">Loading…</p>
                 <ul :class="['pull-to-refresh-demo-list']">
-                  <li v-for="quake in quakes.items" :key="quake.id" :class="['pull-to-refresh-demo-quake', quakes.newIds.includes(quake.id) ? 'pull-to-refresh-demo-message-fresh' : null]">
+                  <li v-for="quake in quakes.items" :key="quake.id" :class="['pull-to-refresh-demo-quake', 'select-none', quakes.newIds.includes(quake.id) ? 'pull-to-refresh-demo-message-fresh' : null]">
                     <span :class="['pull-to-refresh-demo-magnitude', magnitudeClass(quake.mag)]">{{ quake.mag.toFixed(1) }}</span>
                     <span :class="['pull-to-refresh-demo-message-text']">
                       <a :href="quake.url" target="_blank" rel="noopener" :class="['truncate']">{{ quake.place }}</a>
@@ -294,7 +294,7 @@ export default {
   background: #1c1c1e;
 }
 
-.bc-app-theme-dark /* the earthquake feed */
+/* the earthquake feed */
 .pull-to-refresh-demo-feed
 {
   display: flex;
@@ -375,11 +375,6 @@ export default {
   border-radius: 1rem;
   background: rgba(66, 211, 146, 0.25);
   font-size: 0.75rem;
-}
-
-.pull-to-refresh-demo-indicator
-{
-  color: rgba(255, 255, 255, 0.7);
 }
 
 .pull-to-refresh-demo-screen .bc-system-bar
@@ -498,6 +493,11 @@ export default {
   height: 2.5rem;
   color: rgba(0, 0, 0, 0.6);
   font-size: 0.8125rem;
+}
+
+.bc-app-theme-dark .pull-to-refresh-demo-indicator
+{
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .pull-to-refresh-demo-indicator-arrow
