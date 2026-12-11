@@ -88,7 +88,8 @@ export default {
     componentStyle () {
       const color = this.color
       return {
-        height: this.height,
+        // without a height it fills its parent (a pane, for nested splitters): stacked panes need a definite height
+        height: this.height || '100%',
         '--bc-splitter-gutter-size': `${this.gutterSize}px`,
         '--bc-splitter-accent-light': `var(--bg-${color}-solid)`,
         '--bc-splitter-accent-dark': `var(--bg-${color}-solid-dark)`

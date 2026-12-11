@@ -7111,7 +7111,7 @@
             {
               "name": "height",
               "type": "string",
-              "description": "CSS height of the splitter, e.g. <code>'400px'</code>. The splitter fills the space it is given, so without a height its parent needs one"
+              "description": "CSS height of the splitter, e.g. <code>'400px'</code>. Without it the splitter fills its parent's height (so a nested splitter fills its pane); its parent then needs a height"
             },
             {
               "name": "horizontal",

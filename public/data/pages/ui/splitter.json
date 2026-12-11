@@ -76,7 +76,7 @@
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the gutters' grip while hovered or dragged, their focus ring and the <code>lazy</code> guide line"],
         "disabled": ["Boolean", false, false, "The gutters can't be dragged or moved with the keyboard; the methods still work"],
         "gutter-size": ["Number", false, 8, "Width (or height, with <code>horizontal</code>) of the gutters between the panes, in pixels. On touch screens the grab area is wider than the gutter"],
-        "height": ["String", false, "undefined", "CSS height of the splitter, e.g. <code>'400px'</code>. The splitter fills the space it is given, so without a height its parent needs one"],
+        "height": ["String", false, "undefined", "CSS height of the splitter, e.g. <code>'400px'</code>. Without it the splitter fills its parent's height (so a nested splitter fills its pane); its parent then needs a height"],
         "horizontal": ["Boolean", false, false, "Stacks the panes vertically, with horizontal gutters between them"],
         "inert": ["Boolean", false, false, "Makes the splitter and its panes inert"],
         "keyboard-step": ["Number", false, 5, "How many percent an arrow key moves a focused gutter"],
