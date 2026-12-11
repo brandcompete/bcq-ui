@@ -17,13 +17,13 @@
               <bc-checkbox v-model:checked="config.disabled" label="disabled" :block="false" />
             </bc-grid-col>
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['p-1']">
-              <bc-btn :icon-left="$icons.replay" :block="true" @click="$refs.splitter.resetSizes()">resetSizes()</bc-btn>
+              <bc-btn :icon-left="$icons.replay" :color="config.color[0]" :block="true" @click="$refs.splitter.resetSizes()">resetSizes()</bc-btn>
             </bc-grid-col>
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['p-1']">
-              <bc-btn :block="true" @click="togglePane(0)">{{ isCollapsed(0) ? 'expand(0)' : 'collapse(0)' }}</bc-btn>
+              <bc-btn :color="config.color[0]" :block="true" @click="togglePane(0)">{{ isCollapsed(0) ? 'expand(0)' : 'collapse(0)' }}</bc-btn>
             </bc-grid-col>
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['p-1']">
-              <bc-btn :block="true" @click="togglePane(2)">{{ isCollapsed(2) ? 'expand(2)' : 'collapse(2)' }}</bc-btn>
+              <bc-btn :color="config.color[0]" :block="true" @click="togglePane(2)">{{ isCollapsed(2) ? 'expand(2)' : 'collapse(2)' }}</bc-btn>
             </bc-grid-col>
           </bc-grid>
         </toolbar>
