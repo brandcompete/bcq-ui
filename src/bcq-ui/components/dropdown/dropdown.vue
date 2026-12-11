@@ -4,8 +4,9 @@
       <slot name="top" />
     </bc-container>
     <bc-container :class="[expanded ? null : 'relative']">
-      <!-- pointerdown, not click: an open list's outside-click handling (also pointerdown) then sees the same press -->
-      <bc-container @pointerdown="onHeaderPointerDown" :class="[`${baseCss}-header`, 'overflow-hidden']" v-if="!expanded">
+      <!-- a mouse toggles on pointerdown, not click: an open list's outside-click handling (also pointerdown) then sees
+           the same press; touch waits for the click, which a scroll starting on the header never fires -->
+      <bc-container @pointerdown="onHeaderPointerDown" @click="onHeaderClick" :class="[`${baseCss}-header`, 'overflow-hidden']" v-if="!expanded">
         <bc-text-field-label v-if="label" :text="label" :class="[`${baseCss}-hint`, 'mb-1', 'text-left', labelsCssClasses]" />
         <!-- the keyboard focus stays here while the list is open (aria-activedescendant points at the active item) -->
         <bc-container
@@ -103,6 +104,8 @@ export default {
       hidden: true,
       // the header's width, measured when the list opens
       panelWidth: null,
+      // a touch/pen press on the header: whether the list was open when it started (null: no such press)
+      touchPressOpen: null,
       search: '',
       // the keyboard's active item (an index into filtered), -1 for none
       activeIndex: -1,
@@ -405,9 +408,24 @@ export default {
         emitter.emit('bc-tooltip:hide')
       }
     },
-    // primary button only (a right click shouldn't toggle the list)
+    // primary button only (a right click shouldn't toggle the list); touch and pen toggle on the click
     onHeaderPointerDown ($event) {
-      if ($event.button === 0) {
+      this.touchPressOpen = null
+      if ($event.button !== 0) {
+        return
+      }
+      if ($event.pointerType === 'mouse') {
+        this.toggleDropdown()
+        return
+      }
+      this.touchPressOpen = !this.hidden
+    },
+    // the click ending a touch press; the press may already have closed an open list (a press on the label is an
+    // outside click to the popover), which then stays closed
+    onHeaderClick () {
+      const wasOpen = this.touchPressOpen
+      this.touchPressOpen = null
+      if (wasOpen !== null && wasOpen === !this.hidden) {
         this.toggleDropdown()
       }
     },
