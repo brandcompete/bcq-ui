@@ -8317,6 +8317,149 @@ body
   transition: var(--bc-speed-dial-transition);
 }
 
+.bc-splitter
+{
+  --bc-splitter-accent: var(--bc-splitter-accent-light);
+  min-height: 0;
+  min-width: 0;
+}
+.bc-app-theme-dark .bc-splitter
+{
+  --bc-splitter-accent: var(--bc-splitter-accent-dark);
+}
+.bc-splitter .bc-splitter-gutter
+{
+  flex: 0 0 var(--bc-splitter-gutter-size);
+  cursor: col-resize;
+  outline: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bc-splitter.bc-splitter-horizontal > .bc-splitter-gutter
+{
+  cursor: row-resize;
+}
+
+/* the line along the gutter, and the grip in its middle */
+.bc-splitter .bc-splitter-gutter::before
+{
+  background: currentColor;
+  content: '';
+  height: 100%;
+  left: calc(50% - .5px);
+  opacity: .15;
+  position: absolute;
+  top: 0;
+  width: 1px;
+}
+.bc-splitter.bc-splitter-horizontal > .bc-splitter-gutter::before
+{
+  height: 1px;
+  left: 0;
+  top: calc(50% - .5px);
+  width: 100%;
+}
+.bc-splitter .bc-splitter-gutter-grip
+{
+  background: currentColor;
+  border-radius: 2px;
+  height: 24px;
+  opacity: .35;
+  transition: background .15s, opacity .15s;
+  width: 4px;
+}
+.bc-splitter.bc-splitter-horizontal > .bc-splitter-gutter .bc-splitter-gutter-grip
+{
+  height: 4px;
+  width: 24px;
+}
+.bc-splitter .bc-splitter-gutter:hover .bc-splitter-gutter-grip,
+.bc-splitter .bc-splitter-gutter.bc-splitter-gutter-active .bc-splitter-gutter-grip
+{
+  background: var(--bc-splitter-accent);
+  opacity: 1;
+}
+.bc-splitter .bc-splitter-gutter:focus-visible
+{
+  box-shadow: inset 0 0 0 2px var(--bc-splitter-accent);
+}
+.bc-splitter .bc-splitter-gutter:focus-visible .bc-splitter-gutter-grip
+{
+  background: var(--bc-splitter-accent);
+  opacity: 1;
+}
+
+/* a wider grab area on touch screens, without changing the layout */
+@media (any-pointer: coarse)
+{
+.bc-splitter .bc-splitter-gutter::after
+  {
+    content: '';
+    inset: 0 -8px;
+    position: absolute;
+}
+.bc-splitter.bc-splitter-horizontal > .bc-splitter-gutter::after
+  {
+    inset: -8px 0;
+}
+}
+.bc-splitter.bc-splitter-disabled > .bc-splitter-gutter
+{
+  cursor: default;
+}
+.bc-splitter.bc-splitter-disabled > .bc-splitter-gutter .bc-splitter-gutter-grip
+{
+  opacity: .15;
+}
+
+/* while dragging: the resize cursor everywhere in the splitter, no text selection */
+.bc-splitter.bc-splitter-dragging,
+.bc-splitter.bc-splitter-dragging *
+{
+  cursor: col-resize !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bc-splitter.bc-splitter-horizontal.bc-splitter-dragging,
+.bc-splitter.bc-splitter-horizontal.bc-splitter-dragging *
+{
+  cursor: row-resize !important;
+}
+.bc-splitter .bc-splitter-pane
+{
+  flex: 0 0 auto;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* collapsed: nothing of it shows (it is inert too), not even its padding */
+.bc-splitter .bc-splitter-pane.bc-splitter-pane-collapsed
+{
+  border-width: 0;
+  overflow: hidden;
+  padding: 0 !important;
+  visibility: hidden;
+}
+.bc-splitter .bc-splitter-guide
+{
+  background: var(--bc-splitter-accent);
+  height: 100%;
+  margin-left: -1px;
+  pointer-events: none;
+  top: 0;
+  width: 2px;
+  z-index: 1;
+}
+.bc-splitter.bc-splitter-horizontal > .bc-splitter-guide
+{
+  height: 2px;
+  left: 0;
+  margin-left: 0;
+  margin-top: -1px;
+  width: 100%;
+}
+
 .bc-stepper .bc-stepper-header
 {
   list-style: none;

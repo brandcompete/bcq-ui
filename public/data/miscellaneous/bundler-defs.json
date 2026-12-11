@@ -25,6 +25,7 @@
     "ListItemIcon",
     "MeterGroupItem",
     "Radio",
+    "SplitterPane",
     "StepperStep",
     "TableLayoutCell",
     "TableLayoutRow",
@@ -811,6 +812,23 @@
           "Btn",
           "Container"
         ],
+        "directives": []
+      }
+    },
+    {
+      "name": "Splitter",
+      "dependencies": {
+        "components": [
+          "Container",
+          "SplitterPane"
+        ],
+        "directives": []
+      }
+    },
+    {
+      "name": "SplitterPane",
+      "dependencies": {
+        "components": [],
         "directives": []
       }
     },

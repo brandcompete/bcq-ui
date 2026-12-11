@@ -1,0 +1,30 @@
+<bc-splitter
+  ref="splitter"
+  v-model:sizes="Array"
+  @resize-start="Function"
+  @resize="Function"
+  @resize-end="Function"
+  @pane-collapse="Function"
+  @pane-expand="Function"
+  color="String"
+  :disabled="Boolean"
+  :gutter-size="Number"
+  height="String"
+  :horizontal="Boolean"
+  :inert="Boolean"
+  :keyboard-step="Number"
+  :labels="Object"
+  :lazy="Boolean"
+  :push-other-panes="Boolean">
+  <bc-splitter-pane
+    :collapsible="Boolean"
+    label="String"
+    :max="Number"
+    :min="Number"
+    :size="Number">
+    pane content
+  </bc-splitter-pane>
+  <bc-splitter-pane>
+    pane content
+  </bc-splitter-pane>
+</bc-splitter>

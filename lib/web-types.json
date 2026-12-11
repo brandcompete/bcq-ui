@@ -7082,6 +7082,158 @@
           }
         },
         {
+          "name": "BcSplitter",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcSplitter"
+          },
+          "description": "The <code>splitter</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows panes side by side, or stacked with <code>horizontal</code>, with gutters between them that resize the panes by dragging or with the arrow keys. Each <code>&lt;bc-splitter-pane&gt;</code> can have an initial <code>size</code> and a <code>min</code> and <code>max</code> in percent; <code>collapsible</code> panes collapse and expand with a double click on the gutter. The sizes are a <code>v-model</code>, splitters can be nested, and the panes' content can be anything, from a navigation to a whole editor.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/splitter/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the gutters' grip while hovered or dragged, their focus ring and the <code>lazy</code> guide line"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "The gutters can't be dragged or moved with the keyboard; the methods still work"
+            },
+            {
+              "name": "gutter-size",
+              "type": "number",
+              "default": "8",
+              "description": "Width (or height, with <code>horizontal</code>) of the gutters between the panes, in pixels. On touch screens the grab area is wider than the gutter"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "description": "CSS height of the splitter, e.g. <code>'400px'</code>. The splitter fills the space it is given, so without a height its parent needs one"
+            },
+            {
+              "name": "horizontal",
+              "type": "boolean",
+              "default": "false",
+              "description": "Stacks the panes vertically, with horizontal gutters between them"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the splitter and its panes inert"
+            },
+            {
+              "name": "keyboard-step",
+              "type": "number",
+              "default": "5",
+              "description": "How many percent an arrow key moves a focused gutter"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ separator: 'Resize {pane}', pane: 'pane {index}' }</code>, the gutters' names, <code>{pane}</code> being the <code>label</code> of the pane before the gutter (else <code>pane</code>)"
+            },
+            {
+              "name": "lazy",
+              "type": "boolean",
+              "default": "false",
+              "description": "While dragging, only a line shows where the gutter will land; the panes are resized on release (for panes whose content is slow to re-render)"
+            },
+            {
+              "name": "push-other-panes",
+              "type": "boolean",
+              "default": "false",
+              "description": "A pane at its minimum size pushes the panes further away instead of stopping the gutter"
+            },
+            {
+              "name": "sizes",
+              "type": "any[]",
+              "description": "The panes' sizes in percent, one number per pane, adding up to 100. Without it, the panes' <code>size</code> props decide and the remaining space is shared equally; the v-model then gets the sizes in use once the panes are in"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "pane-collapse",
+                "description": "Emitted when a pane collapses, with <code>{ index }</code>"
+              },
+              {
+                "name": "pane-expand",
+                "description": "Emitted when a collapsed pane expands, with <code>{ index }</code>"
+              },
+              {
+                "name": "resize",
+                "description": "Emitted while the sizes change (at most once per frame while dragging; not while dragging with <code>lazy</code>)"
+              },
+              {
+                "name": "resize-end",
+                "description": "Emitted when a drag ends, with the new sizes"
+              },
+              {
+                "name": "resize-start",
+                "description": "Emitted when a gutter starts being dragged, with the sizes before"
+              },
+              {
+                "name": "update:sizes",
+                "description": "Emitted on updating the <code>v-model:sizes</code>: when the panes are in, after a drag, a key press, collapsing, expanding and <code>resetSizes()</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "The panes, <code>&lt;bc-splitter-pane&gt;</code> components, in any number"
+            }
+          ]
+        },
+        {
+          "name": "BcSplitterPane",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcSplitterPane"
+          },
+          "description": "The <code>splitter</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows panes side by side, or stacked with <code>horizontal</code>, with gutters between them that resize the panes by dragging or with the arrow keys. Each <code>&lt;bc-splitter-pane&gt;</code> can have an initial <code>size</code> and a <code>min</code> and <code>max</code> in percent; <code>collapsible</code> panes collapse and expand with a double click on the gutter. The sizes are a <code>v-model</code>, splitters can be nested, and the panes' content can be anything, from a navigation to a whole editor.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/splitter/",
+          "props": [
+            {
+              "name": "collapsible",
+              "type": "boolean",
+              "default": "false",
+              "description": "A double click or Enter on a gutter next to the pane collapses it (the pane after the gutter first), and expands it again; <code>collapse()</code> and <code>expand()</code> work on any pane"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The pane's name for screen readers, used in the name of the gutter after it"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "description": "Largest size in percent"
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "description": "Smallest size in percent (a collapsed pane goes below it, to 0)"
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "description": "Initial size in percent; panes without one share the remaining space"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "The pane's content; it scrolls when it doesn't fit"
+            }
+          ]
+        },
+        {
           "name": "BcStepper",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

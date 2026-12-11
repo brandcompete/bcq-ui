@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "pageTitle": "Splitter for Vue3",
+    "keywords": [
+      "splitter",
+      "split view",
+      "split pane",
+      "resizable panes",
+      "resizable panels",
+      "panes",
+      "divider",
+      "gutter",
+      "master detail"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/splitter.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/splitter.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "gutterSizes": [
+      "4",
+      "8",
+      "12",
+      "16"
+    ],
+    "gutterSize": [
+      "8"
+    ],
+    "color": [
+      "primary"
+    ],
+    "horizontal": false,
+    "lazy": false,
+    "pushOtherPanes": false,
+    "disabled": false,
+    "panes": [{
+      "label": "Navigation",
+      "size": 25,
+      "min": 10,
+      "collapsible": true,
+      "hint": "min 10%, collapsible",
+      "paragraphs": 2
+    }, {
+      "label": "Content",
+      "min": 20,
+      "hint": "min 20%",
+      "paragraphs": 4
+    }, {
+      "label": "Details",
+      "size": 25,
+      "max": 40,
+      "collapsible": true,
+      "hint": "max 40%, collapsible",
+      "paragraphs": 2
+    }]
+  },
+  "documentation": {
+    "bc-splitter": {
+      "props": {
+        "<code>v-model:</code>sizes": ["Array", false, "undefined", "The panes' sizes in percent, one number per pane, adding up to 100. Without it, the panes' <code>size</code> props decide and the remaining space is shared equally; the v-model then gets the sizes in use once the panes are in"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the gutters' grip while hovered or dragged, their focus ring and the <code>lazy</code> guide line"],
+        "disabled": ["Boolean", false, false, "The gutters can't be dragged or moved with the keyboard; the methods still work"],
+        "gutter-size": ["Number", false, 8, "Width (or height, with <code>horizontal</code>) of the gutters between the panes, in pixels. On touch screens the grab area is wider than the gutter"],
+        "height": ["String", false, "undefined", "CSS height of the splitter, e.g. <code>'400px'</code>. The splitter fills the space it is given, so without a height its parent needs one"],
+        "horizontal": ["Boolean", false, false, "Stacks the panes vertically, with horizontal gutters between them"],
+        "inert": ["Boolean", false, false, "Makes the splitter and its panes inert"],
+        "keyboard-step": ["Number", false, 5, "How many percent an arrow key moves a focused gutter"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ separator: 'Resize {pane}', pane: 'pane {index}' }</code>, the gutters' names, <code>{pane}</code> being the <code>label</code> of the pane before the gutter (else <code>pane</code>)"],
+        "lazy": ["Boolean", false, false, "While dragging, only a line shows where the gutter will land; the panes are resized on release (for panes whose content is slow to re-render)"],
+        "push-other-panes": ["Boolean", false, false, "A pane at its minimum size pushes the panes further away instead of stopping the gutter"]
+      },
+      "slots": {
+        "default": ["The panes, <code>&lt;bc-splitter-pane&gt;</code> components, in any number"]
+      },
+      "events": {
+        "update:sizes": ["Array", "Emitted on updating the <code>v-model:sizes</code>: when the panes are in, after a drag, a key press, collapsing, expanding and <code>resetSizes()</code>"],
+        "resize-start": ["Array", "Emitted when a gutter starts being dragged, with the sizes before"],
+        "resize": ["Array", "Emitted while the sizes change (at most once per frame while dragging; not while dragging with <code>lazy</code>)"],
+        "resize-end": ["Array", "Emitted when a drag ends, with the new sizes"],
+        "pane-collapse": ["Object", "Emitted when a pane collapses, with <code>{ index }</code>"],
+        "pane-expand": ["Object", "Emitted when a collapsed pane expands, with <code>{ index }</code>"]
+      },
+      "methods": {
+        "collapse(index)": ["undefined", "Collapses the pane at that index (zero-based), its space going to its neighbours"],
+        "expand(index)": ["undefined", "Expands a collapsed pane to the size it had before collapsing, taken from its neighbours"],
+        "resetSizes()": ["undefined", "Gives the panes their initial sizes again (their <code>size</code> props, the rest shared equally)"]
+      }
+    },
+    "bc-splitter-pane": {
+      "props": {
+        "collapsible": ["Boolean", false, false, "A double click or Enter on a gutter next to the pane collapses it (the pane after the gutter first), and expands it again; <code>collapse()</code> and <code>expand()</code> work on any pane"],
+        "label": ["String", false, "undefined", "The pane's name for screen readers, used in the name of the gutter after it"],
+        "max": ["Number", false, "undefined", "Largest size in percent"],
+        "min": ["Number", false, "undefined", "Smallest size in percent (a collapsed pane goes below it, to 0)"],
+        "size": ["Number", false, "undefined", "Initial size in percent; panes without one share the remaining space"]
+      },
+      "slots": {
+        "default": ["The pane's content; it scrolls when it doesn't fit"]
+      }
+    }
+  }
+}

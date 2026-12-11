@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.14.0] - 2026-12-11
+
+* bc-splitter, bc-splitter-pane: new components for resizable panes side by side or stacked (horizontal), with min/max sizes, collapsible panes, a v-model for the sizes, lazy resizing, push-other-panes, nesting, and keyboard and screen reader support
+
 ## [3.13.2] - 2026-12-11
 
 * accessibility: keyboard support and screen reader semantics following the WAI-ARIA patterns across the library (focusable controls and named buttons, dialogs and focus handling, announcements, form labels and hints); components with built-in screen reader texts get a labels prop for translations; icons are hidden from screen readers unless they are links or have a name, so give icon-only buttons an aria-label or title

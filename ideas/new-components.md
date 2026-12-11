@@ -1,7 +1,8 @@
 # Idea: new components for the next releases
 
 Status: **ideas** (notes from 2026-12-02, section 4 from 2026-12-11). Done and removed from this list: the calendar, date picker, time picker and
-command palette (2026-12-07), input masks (3.9.0), the terminal's display mode (3.10.0) and the checkbox group (3.11.0).
+command palette (2026-12-07), input masks (3.9.0), the terminal's display mode (3.10.0), the checkbox group (3.11.0) and the
+splitter (3.14.0).
 
 Picked to fill the gaps users notice first. Most of these can be assembled from existing components.
 
@@ -65,7 +66,7 @@ Considered while building `bc-calendar`, `bc-date-picker` and `bc-time-picker`, 
 Collected on 2026-12-11; names are suggestions. Each entry lists the planned API (props in alphabetical order besides
 the common ones, which every component takes where they make sense: `color`, `variant`, `size`, `roundness`,
 `elevation`, `disabled`, `inert`, `icon-provider`, `labels` for screen reader texts). Suggested order, by value and
-effort: inner loading overlay, circular progress, ajax bar, vertical tabs, floating action button, splitter, pricing
+effort: inner loading overlay, circular progress, ajax bar, vertical tabs, floating action button, pricing
 plans, chat message, knob, pull to refresh, system bar, editor.
 
 ### 4.1 Inner loading overlay (`contained` on `<bc-loading-overlay>`)
@@ -143,25 +144,7 @@ two should share the placement code, and the speed dial could use `<bc-fab>` as 
 - **Accessibility**: always named (`label` or `aria-label`); a hidden (scrolled-out) FAB stays focusable and comes back
   on focus.
 
-### 4.6 `<bc-splitter>` + `<bc-splitter-pane>`
-
-Resizable panes side by side or stacked, with drag handles between them (editors, master-detail views).
-
-- **`<bc-splitter>` props**: `gutter-size` (Number, px of the handle), `horizontal` (Boolean: panes stacked
-  vertically), `lazy` (Boolean: resize only on release, with a guide line while dragging), `push-other-panes` (Boolean:
-  a pane at its minimum pushes the next ones), `v-model:sizes` (Array of percentages, one per pane), `keyboard-step`
-  (Number, % per arrow key, default 5).
-- **`<bc-splitter-pane>` props**: `collapsible` (Boolean: a double click on the handle collapses it), `max` (Number,
-  %), `min` (Number, %), `size` (Number, %, initial).
-- **Events**: `resize-start`, `resize` (while dragging, throttled), `resize-end` (once, with the sizes), `update:sizes`,
-  `pane-collapse`.
-- **Methods**: `resetSizes()`, `collapse(index)`, `expand(index)`.
-- **Accessibility**: each handle is `role="separator"` with `aria-orientation`, `aria-valuenow` (the size before it),
-  `aria-valuemin/-max`, `aria-controls` the pane; arrow keys resize, Home/End to the minimum/maximum, Enter collapses
-  (the WAI-ARIA window splitter pattern). Pointer capture as in `<bc-data-table>`'s column resizing.
-- Like `<bc-stepper>`, the splitter reads its pane children from the default slot.
-
-### 4.7 Pricing plans (`<bc-pricing-table>` + `<bc-pricing-plan>`)
+### 4.6 Pricing plans (`<bc-pricing-table>` + `<bc-pricing-plan>`)
 
 The plan comparison of a pricing page: cards side by side, one of them stands out (raised, colored border, a
 "Most popular" ribbon). Built from `<bc-card>`, `<bc-btn>`, `<bc-chip>` and the grid.
@@ -180,7 +163,7 @@ The plan comparison of a pricing page: cards side by side, one of them stands ou
 - **Accessibility**: each plan an `article` named by its name; the featured badge in the name's description; included
   / not included features as text for screen readers, not only icons.
 
-### 4.8 `<bc-chat-message>` (+ `<bc-chat-typing>`)
+### 4.7 `<bc-chat-message>` (+ `<bc-chat-typing>`)
 
 One message bubble of a chat or comment thread, for support widgets and AI assistants.
 
@@ -197,7 +180,7 @@ One message bubble of a chat or comment thread, for support widgets and AI assis
 - **Accessibility**: messages as list items of a `role="log"` container (a future `<bc-chat>` list, which would also
   keep the scroll at the bottom while new messages come in); the status and time as text for screen readers.
 
-### 4.9 `<bc-knob>`
+### 4.8 `<bc-knob>`
 
 A rotary control (volume, gain, dials in audio or IoT dashboards). svg like `<bc-circular-progress>`, sharing its arc
 drawing.
@@ -212,7 +195,7 @@ drawing.
 - **Accessibility**: `role="slider"` with `aria-valuemin/-max/-now/-valuetext`; arrow keys by `step`, PageUp/PageDown by
   10 steps, Home/End to min/max (the time picker's dial is a slider too).
 
-### 4.10 `<bc-pull-to-refresh>`
+### 4.9 `<bc-pull-to-refresh>`
 
 Pulling the page (or a scroll container) down at its top reloads it, as in mobile apps.
 
@@ -227,7 +210,7 @@ Pulling the page (or a scroll container) down at its top reloads it, as in mobil
   is decided, `overscroll-behavior-y: contain` to stop the browser's own pull-to-refresh in Chrome on Android). Only
   touch; a mouse user gets nothing, so pages need a visible refresh button as well (the accessible path).
 
-### 4.11 `<bc-system-bar>`
+### 4.10 `<bc-system-bar>`
 
 A device or window chrome bar for mockups, screenshots and prototypes: the macOS window bar (traffic lights and title),
 a Windows title bar (minimize/maximize/close), an iOS or Android status bar (time, signal, Wi-Fi, battery).
@@ -241,7 +224,7 @@ a Windows title bar (minimize/maximize/close), an iOS or Android status bar (tim
 - **Notes**: drawn with CSS and MDI icons, no platform artwork. Combines with `<bc-card>` for a "window" or a phone
   frame (a `<bc-device-frame>` could follow). Decorative for screen readers unless the buttons are interactive.
 
-### 4.12 `<bc-editor>` without Quill
+### 4.11 `<bc-editor>` without Quill
 
 `bc-editor` is out only temporarily; it comes back without Quill as a dependency (Quill brings its own CSS, an old
 release cycle and about 200 kB). Keep its current API (`v-model:value` as HTML, `placeholder`, `height`, `toolbars`,

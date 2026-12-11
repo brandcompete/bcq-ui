@@ -79,6 +79,7 @@ const PageBcSnackbar = () => import('../pages/ui/snackbar.vue')
 const PageBcSparklines = () => import('../pages/ui/sparklines.vue')
 const PageBcSpeedDial = () => import('../pages/ui/speed-dial.vue')
 const PageBcSplitBtn = () => import('../pages/ui/split-btn.vue')
+const PageBcSplitter = () => import('../pages/ui/splitter.vue')
 const PageBcStepper = () => import('../pages/ui/stepper.vue')
 const PageBcSvgIcon = () => import('../pages/ui/svg-icon.vue')
 const PageBcTabs = () => import('../pages/ui/tabs.vue')
@@ -744,6 +745,14 @@ const routes = [{
   icon: 'arrow-down-bold-box',
   name: 'PageBcSplitBtn',
   meta: meta.splitBtn
+}, {
+  path: '/ui/splitter',
+  component: PageBcSplitter,
+  render: true,
+  category: 'ui',
+  icon: 'view-split-vertical',
+  name: 'PageBcSplitter',
+  meta: meta.splitter
 }, {
   path: '/ui/stepper',
   component: PageBcStepper,

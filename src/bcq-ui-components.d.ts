@@ -1818,6 +1818,41 @@ declare module 'vue' {
       width?: string
       'onUpdate:value'?: (...args: any[]) => any
     }>
+    BcSplitter: DefineComponent<{
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default 8 */
+      gutterSize?: number
+      height?: string
+      /** @default false */
+      horizontal?: boolean
+      /** @default false */
+      inert?: boolean
+      /** @default 5 */
+      keyboardStep?: number
+      labels?: Record<string, any>
+      /** @default false */
+      lazy?: boolean
+      /** @default false */
+      pushOtherPanes?: boolean
+      sizes?: any[]
+      onPaneCollapse?: (...args: any[]) => any
+      onPaneExpand?: (...args: any[]) => any
+      onResize?: (...args: any[]) => any
+      onResizeEnd?: (...args: any[]) => any
+      onResizeStart?: (...args: any[]) => any
+      'onUpdate:sizes'?: (...args: any[]) => any
+    }>
+    BcSplitterPane: DefineComponent<{
+      /** @default false */
+      collapsible?: boolean
+      label?: string
+      max?: number
+      min?: number
+      size?: number
+    }>
     BcStepper: DefineComponent<{
       /** @default true */
       actions?: boolean
