@@ -4,6 +4,14 @@
   </bc-container>
   <!-- rendered from the first opening on: the teleport target (inside .bc-app by default) surely exists by then -->
   <teleport v-if="rendered" :to="teleportTo || 'body'" :disabled="!teleportTo" defer>
+    <!-- dialog-below: on narrow screens the panel is a centered dialog over a backdrop; a press on it is an outside click -->
+    <transition :name="`${baseCss}-backdrop`">
+      <bc-container
+        v-if="isVisible && isDialog"
+        v-scroll-lock
+        :class="backdropCssClasses"
+        :style="{ zIndex }" />
+    </transition>
     <transition :name="baseCss">
       <bc-card
         v-if="isVisible"
@@ -50,6 +58,11 @@ const OPPOSITE_SIDES = {
 }
 // minimum distance between the panel and the viewport edges
 const VIEWPORT_MARGIN = 8
+// dialog-below: the panel's size as a dialog
+const DIALOG_SIZE = {
+  width: '90vw',
+  height: '90vh'
+}
 
 export default {
   name: 'BcPopover',
@@ -88,6 +101,8 @@ export default {
       top: 0,
       left: 0,
       currentPlacement: this.placement,
+      // dialog-below: the viewport is narrower, the panel is shown as a centered dialog
+      isDialog: false,
       children: [],
       openTimeout: null,
       closeTimeout: null,
@@ -137,9 +152,20 @@ export default {
       return [
         baseCss,
         `${baseCss}-${this.currentPlacement.split('-')[0]}`,
+        this.isDialog ? `${baseCss}-dialog` : null,
         'fixed',
         'overflow-auto',
         'outline-none'
+      ]
+    },
+    backdropCssClasses () {
+      return [
+        `${this.baseCss}-backdrop`,
+        'fixed',
+        'top-0',
+        'right-0',
+        'bottom-0',
+        'left-0'
       ]
     },
     activatorCssClasses () {
@@ -149,15 +175,16 @@ export default {
       ]
     },
     componentStyle () {
+      const isDialog = this.isDialog
       return {
         top: `${this.top}px`,
         left: `${this.left}px`,
-        width: this.width,
-        minWidth: this.anchorWidth,
+        width: isDialog ? DIALOG_SIZE.width : this.width,
+        minWidth: isDialog ? null : this.anchorWidth,
         '--bc-popover-anchor-x': `${this.anchorCenter.x}px`,
         '--bc-popover-anchor-y': `${this.anchorCenter.y}px`,
-        maxWidth: this.maxWidth,
-        maxHeight: this.maxHeight,
+        maxWidth: isDialog ? DIALOG_SIZE.width : this.maxWidth,
+        maxHeight: isDialog ? DIALOG_SIZE.height : this.maxHeight,
         zIndex: this.zIndex,
         // measured at its real size first, shown once it is in place
         visibility: this.positioned ? null : 'hidden'
@@ -191,6 +218,10 @@ export default {
     closeOnEscape: {
       type: Boolean,
       default: true
+    },
+    dialogBelow: {
+      type: Number,
+      default: 0
     },
     disabled: {
       type: Boolean,
@@ -306,6 +337,7 @@ export default {
     onOpened () {
       this.rendered = true
       this.positioned = false
+      this.isDialog = this.viewportIsNarrow()
       this.currentPlacement = this.placement
       // the panel is rendered in the next tick (and the deferred teleport one tick later)
       this.$nextTick(() => {
@@ -496,10 +528,27 @@ export default {
       cancelAnimationFrame(this.frame)
       this.frame = requestAnimationFrame(() => this.updatePosition())
     },
+    viewportIsNarrow () {
+      return window.innerWidth < this.dialogBelow
+    },
     updatePosition () {
       const panel = this.getPanelElement()
       const anchor = this.getAnchorElement()
       if (!this.isVisible || !panel || !anchor) {
+        return
+      }
+      // a resize across dialog-below: measured again once the other size is rendered
+      const isDialog = this.viewportIsNarrow()
+      if (isDialog !== this.isDialog) {
+        this.isDialog = isDialog
+        this.$nextTick(this.updatePosition)
+        return
+      }
+      if (isDialog) {
+        this.anchorWidth = null
+        panel.style.minWidth = ''
+        this.left = Math.round((window.innerWidth - panel.offsetWidth) / 2)
+        this.top = Math.round((window.innerHeight - panel.offsetHeight) / 2)
         return
       }
       const anchorRect = anchor.getBoundingClientRect()
@@ -622,6 +671,35 @@ export default {
 .bc-popover.bc-popover-left.bc-popover-leave-to
 {
   transform: translateX(var(--bc-popover-shift));
+}
+
+/* dialog-below: the dialog's backdrop, and the dialog opening without the anchored panel's shift */
+.bc-popover-backdrop
+{
+  background: var(--semi-transparent-light);
+}
+
+.bc-app-theme-dark .bc-popover-backdrop
+{
+  background: var(--semi-transparent-dark);
+}
+
+.bc-popover-backdrop-enter-active,
+.bc-popover-backdrop-leave-active
+{
+  transition: opacity .2s ease;
+}
+
+.bc-popover-backdrop-enter-from,
+.bc-popover-backdrop-leave-to
+{
+  opacity: 0;
+}
+
+.bc-popover.bc-popover-dialog.bc-popover-enter-from,
+.bc-popover.bc-popover-dialog.bc-popover-leave-to
+{
+  transform: scale(.96);
 }
 
 @media (prefers-reduced-motion: reduce)

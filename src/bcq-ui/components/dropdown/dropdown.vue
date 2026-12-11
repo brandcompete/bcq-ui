@@ -52,7 +52,7 @@
             <bc-alert v-if="searchable" :roundness="roundness" :visible="!filtered.length" :dismissible="false" :color="searchableColor" :variant="searchableVariant">
               <div :class="['text-center']">{{ searchableNoResultsText }}</div>
             </bc-alert>
-            <recycle-scroller ref="scroller" v-if="filtered.length" role="listbox" :id="listId" :aria-multiselectable="multiple ? 'true' : null" :key-field="valueKey" v-slot="{item, index}" :style="{height: itemHeight * visibleItems + 'px'}" :items="filtered" :item-size="itemHeight" :class="['bc-list']">
+            <recycle-scroller ref="scroller" v-if="filtered.length" role="listbox" :id="listId" :aria-multiselectable="multiple ? 'true' : null" :key-field="valueKey" v-slot="{item, index}" :style="{height: itemHeight * visibleItems + 'px', '--bc-dropdown-list-height': itemHeight * filtered.length + 'px'}" :items="filtered" :item-size="itemHeight" :class="['bc-list']">
               <bc-table-layout
                 role="option"
                 equal-cells
@@ -90,6 +90,9 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+
+// narrower screens (the xs breakpoint) show the list as a centered dialog, for larger touch targets
+const DIALOG_BELOW = 576
 
 /* @todo: automatic expand direction */
 /* @todo: initial and hover for dropdowns that do not have value selected */
@@ -368,6 +371,7 @@ export default {
         // as wide as the header: the list's content (search field, long labels) would widen the panel
         width: this.panelWidth,
         matchAnchorWidth: true,
+        dialogBelow: DIALOG_BELOW,
         roundness: this.roundness,
         zIndex: this.itemsZIndex,
         disabled: this.disabled || this.inert
@@ -691,6 +695,34 @@ export default {
 .bc-app-theme-dark .bc-dropdown-panel .bc-dropdown-dropdown-item:hover
 {
   background-color: var(--dropdown-item\:hover-dark);
+}
+
+/* as a dialog (narrow screens) the list shows all its items, as far as the dialog's max-height allows: the panel is
+   a column and the list shrinks into what the search field leaves */
+.bc-dropdown-panel.bc-popover-dialog
+{
+  display: flex;
+  flex-direction: column;
+}
+
+.bc-dropdown-panel.bc-popover-dialog > *
+{
+  flex: 0 0 auto;
+}
+
+.bc-dropdown-panel.bc-popover-dialog > :last-child
+{
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.bc-dropdown-panel.bc-popover-dialog .bc-list
+{
+  flex: 0 1 auto;
+  height: var(--bc-dropdown-list-height) !important;
+  min-height: 0;
 }
 
 .bc-dropdown .bc-dropdown-icon-cell,

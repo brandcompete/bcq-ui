@@ -196,6 +196,9 @@ import {
   parseColor
 } from './colors.js'
 
+// narrower screens (the xs breakpoint) show the panel as a centered dialog, for larger touch targets
+const DIALOG_BELOW = 576
+
 // texts for screen readers and tooltips, and the channel slider labels (the keys of CHANNELS' labels)
 const DEFAULT_LABELS = {
   alpha: 'Alpha',
@@ -374,6 +377,7 @@ export default {
       return {
         roundness: 'md',
         elevation: 'lg',
+        dialogBelow: DIALOG_BELOW,
         ...this.popoverProps
       }
     },
@@ -973,6 +977,12 @@ export default {
 .bc-color-picker-panel
 {
   --bc-color-picker-accent: var(--bc-color-picker-accent-light);
+}
+
+/* as a dialog (narrow screens) the content fills the dialog's width instead of panel-width */
+.bc-color-picker-panel.bc-popover-dialog .bc-color-picker-panel-content
+{
+  width: auto !important;
 }
 
 .bc-app-theme-dark .bc-color-picker,

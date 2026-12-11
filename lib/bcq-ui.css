@@ -6923,6 +6923,12 @@ body
 {
   --bc-color-picker-accent: var(--bc-color-picker-accent-light);
 }
+
+/* as a dialog (narrow screens) the content fills the dialog's width instead of panel-width */
+.bc-color-picker-panel.bc-popover-dialog .bc-color-picker-panel-content
+{
+  width: auto !important;
+}
 .bc-app-theme-dark .bc-color-picker,
 .bc-app-theme-dark .bc-color-picker-panel
 {
@@ -7611,6 +7617,31 @@ body
 {
   background-color: var(--dropdown-item\:hover-dark);
 }
+
+/* as a dialog (narrow screens) the list shows all its items, as far as the dialog's max-height allows: the panel is
+   a column and the list shrinks into what the search field leaves */
+.bc-dropdown-panel.bc-popover-dialog
+{
+  display: flex;
+  flex-direction: column;
+}
+.bc-dropdown-panel.bc-popover-dialog > *
+{
+  flex: 0 0 auto;
+}
+.bc-dropdown-panel.bc-popover-dialog > :last-child
+{
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+.bc-dropdown-panel.bc-popover-dialog .bc-list
+{
+  flex: 0 1 auto;
+  height: var(--bc-dropdown-list-height) !important;
+  min-height: 0;
+}
 .bc-dropdown .bc-dropdown-icon-cell,
 .bc-dropdown-panel .bc-dropdown-icon-cell
 {
@@ -7951,6 +7982,31 @@ body
 .bc-popover.bc-popover-left.bc-popover-leave-to
 {
   transform: translateX(var(--bc-popover-shift));
+}
+
+/* dialog-below: the dialog's backdrop, and the dialog opening without the anchored panel's shift */
+.bc-popover-backdrop
+{
+  background: var(--semi-transparent-light);
+}
+.bc-app-theme-dark .bc-popover-backdrop
+{
+  background: var(--semi-transparent-dark);
+}
+.bc-popover-backdrop-enter-active,
+.bc-popover-backdrop-leave-active
+{
+  transition: opacity .2s ease;
+}
+.bc-popover-backdrop-enter-from,
+.bc-popover-backdrop-leave-to
+{
+  opacity: 0;
+}
+.bc-popover.bc-popover-dialog.bc-popover-enter-from,
+.bc-popover.bc-popover-dialog.bc-popover-leave-to
+{
+  transform: scale(.96);
 }
 @media (prefers-reduced-motion: reduce)
 {

@@ -119,7 +119,7 @@
         "labels-uppercase": ["Boolean", false, true, "Shows the channel slider labels (<code>labels</code>) in upper case"],
         "panel-width": ["String", false, "'280px'", "Width of the panel's content"],
         "placement": ["String", false, "'bottom-start'", "Panel placement, as in <a href='/ui/popover' v-link>bc-popover</a>"],
-        "popover-props": ["Object", false, "{}", "More <a href='/ui/popover' v-link>bc-popover</a> props for the panel, e.g. <code>{ teleportTo: false }</code>"],
+        "popover-props": ["Object", false, "{}", "More <a href='/ui/popover' v-link>bc-popover</a> props for the panel, e.g. <code>{ teleportTo: false }</code>. The panel opens as a centered dialog below 576px of screen width; <code>{ dialogBelow: 0 }</code> turns that off"],
         "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "size": ["String", false, "'32px'", "Color preview <code>width</code> and <code>height</code>"],
         "swatches": ["Array", false, "[]", "Preset colors shown at the bottom of the panel, in any supported format; a picked swatch is converted to the current format"]

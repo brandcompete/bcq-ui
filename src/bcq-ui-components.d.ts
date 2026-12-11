@@ -1468,6 +1468,8 @@ declare module 'vue' {
       closeOnClickOutside?: boolean
       /** @default true */
       closeOnEscape?: boolean
+      /** @default 0 */
+      dialogBelow?: number
       /** @default false */
       disabled?: boolean
       /** @default 'xl' */

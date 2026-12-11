@@ -2630,7 +2630,7 @@
               "name": "popover-props",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "More <a href='https://bcq-ui.brandcompete.com/ui/popover/'>bc-popover</a> props for the panel, e.g. <code>{ teleportTo: false }</code>"
+              "description": "More <a href='https://bcq-ui.brandcompete.com/ui/popover/'>bc-popover</a> props for the panel, e.g. <code>{ teleportTo: false }</code>. The panel opens as a centered dialog below 576px of screen width; <code>{ dialogBelow: 0 }</code> turns that off"
             },
             {
               "name": "roundness",
@@ -5761,6 +5761,12 @@
               "type": "boolean",
               "default": "true",
               "description": "Closes the popover with the Escape key; with nested popovers, the innermost one first. If the focus was inside the panel, it returns to the activator"
+            },
+            {
+              "name": "dialog-below",
+              "type": "number",
+              "default": "0",
+              "description": "A viewport width in pixels below which the panel opens as a centered dialog, 90% of the screen wide and at most 90% high, over a backdrop that locks the page's scrolling and closes it when pressed. <code>0</code> never. <code>&lt;bc-dropdown&gt;</code> and <code>&lt;bc-color-picker&gt;</code> use <code>576</code>"
             },
             {
               "name": "disabled",
