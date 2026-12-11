@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "pageTitle": "Autocomplete for Vue3",
+    "keywords": [
+      "autocomplete",
+      "typeahead",
+      "type-ahead",
+      "suggestions",
+      "combobox",
+      "search field",
+      "async search",
+      "remote search",
+      "lookup"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/autocomplete.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/code/autocomplete-load-items.md",
+      "title": "autocomplete-load-items",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/code/autocomplete-search-event.md",
+      "title": "autocomplete-search-event",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/autocomplete.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "sizes": [
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "size": [
+      "sm"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert",
+      "readonly"
+    ],
+    "minCharsOptions": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "minChars": [
+      "1"
+    ],
+    "maxResultsOptions": [
+      "5",
+      "10",
+      "20",
+      "0"
+    ],
+    "maxResults": [
+      "10"
+    ],
+    "debounceOptions": [
+      "0",
+      "250",
+      "500",
+      "1000"
+    ],
+    "debounce": [
+      "250"
+    ],
+    "label": true,
+    "hint": true,
+    "clearable": true,
+    "highlight": true,
+    "autoSelectFirst": false,
+    "languages": [
+      "JavaScript",
+      "TypeScript",
+      "CoffeeScript",
+      "ActionScript",
+      "Python",
+      "Ruby",
+      "PHP",
+      "Java",
+      "Kotlin",
+      "Scala",
+      "Groovy",
+      "C",
+      "C++",
+      "C#",
+      "Objective-C",
+      "Swift",
+      "Go",
+      "Rust",
+      "Zig",
+      "Dart",
+      "Elixir",
+      "Erlang",
+      "Haskell",
+      "Clojure",
+      "F#",
+      "OCaml",
+      "Lua",
+      "Perl",
+      "R",
+      "Julia",
+      "MATLAB",
+      "Fortran",
+      "COBOL",
+      "Pascal",
+      "Delphi",
+      "Visual Basic",
+      "Assembly",
+      "Shell",
+      "PowerShell",
+      "SQL",
+      "Elm",
+      "Crystal",
+      "Nim",
+      "Solidity",
+      "Prolog",
+      "Lisp",
+      "Scheme",
+      "Smalltalk"
+    ],
+    "timeZones": [
+      "Africa/Cairo",
+      "America/Chicago",
+      "America/Los_Angeles",
+      "America/New_York",
+      "America/Sao_Paulo",
+      "Asia/Dubai",
+      "Asia/Kolkata",
+      "Asia/Shanghai",
+      "Asia/Singapore",
+      "Asia/Tokyo",
+      "Australia/Sydney",
+      "Europe/Berlin",
+      "Europe/London",
+      "Europe/Madrid",
+      "Europe/Paris",
+      "Europe/Sofia",
+      "Pacific/Auckland",
+      "UTC"
+    ]
+  },
+  "documentation": {
+    "bc-autocomplete": {
+      "props": {
+        "<code>v-model:</code>value": ["String", false, "undefined", "The field's text: what is typed, or the label of the picked suggestion"],
+        "auto-select-first": ["Boolean", false, false, "Makes the first suggestion active, so Enter picks it"],
+        "block": ["Boolean", false, true, "Takes the full width; otherwise inline, <code>width</code> wide"],
+        "clearable": ["Boolean", false, false, "Shows a clear button in the field"],
+        "color": ["String", false, "primary", "The UI color of the active suggestion"],
+        "debounce": ["Number", false, 250, "Milliseconds without typing before the <code>search</code> event and <code>load-items</code> run"],
+        "disabled": ["Boolean", false, false, "Disables the field"],
+        "error": ["Boolean", false, false, "Shows the field in the error state"],
+        "filter": ["Boolean|Function", false, true, "<code>true</code> filters <code>items</code> by the typed words (accents and case ignored, the best matches first), <code>false</code> shows them as they are (e.g. results filtered by a server), a function <code>(item, query) => Boolean</code> decides itself. Loaded items (<code>load-items</code>) are never filtered by the built-in filter"],
+        "free-text": ["Boolean", false, true, "Keeps any typed text. Without it, leaving the field or Enter keeps only a suggestion's label (typed in full, case and accents ignored, it is picked) and otherwise goes back to the last picked one"],
+        "highlight": ["Boolean", false, true, "Highlights the typed words in the suggestions"],
+        "hint": ["String", false, "undefined", "The text under the field, also its description for screen readers"],
+        "icon": ["String", false, "undefined", "An icon at the start of the field"],
+        "icon-provider": ["String", false, "mdi", "The icon font"],
+        "inert": ["Boolean", false, false, "Makes the field inert"],
+        "item-text": ["Function", false, "item => label", "Returns a suggestion's text; by default strings as they are, objects' <code>label</code>, <code>text</code> or <code>value</code>"],
+        "items": ["Array", false, "[]", "The suggestions: strings or objects (<code>disabled: true</code> makes one unselectable)"],
+        "label": ["String", false, "undefined", "The field's label, also its name for screen readers"],
+        "labels": ["Object", false, "{}", "Built-in texts, merged over the defaults: <code>{ suggestions: 'Suggestions', loading: 'Loading…', noResults: 'No results', result: '1 suggestion', results: '{count} suggestions' }</code> (<code>suggestions</code> names the list without a <code>label</code>; <code>result</code> and <code>results</code> are announced to screen readers)"],
+        "labels-uppercase": ["Boolean", false, false, "Uppercase label and hint"],
+        "load-items": ["Function", false, "undefined", "Loads the suggestions for the typed text: <code>query => items</code> or a Promise of them. Runs after <code>debounce</code>, shows the loading state meanwhile, and drops answers to older queries; a rejection emits <code>error</code>"],
+        "loading": ["Boolean", false, false, "Shows the loading state, for suggestions loaded by the app itself (e.g. on the <code>search</code> event)"],
+        "max-results": ["Number", false, 10, "The most suggestions shown; 0 for all"],
+        "min-chars": ["Number", false, 1, "The characters to type before suggestions show; with 0 they show when the field is pressed or ArrowDown is pressed"],
+        "name": ["String", false, "undefined", "The input's name, for forms"],
+        "placeholder": ["String", false, "undefined", "The field's placeholder"],
+        "placement": ["String", false, "bottom-start", "Where the suggestions open, as <a href=\"/ui/popover\" v-link>popover</a> placements"],
+        "popover-props": ["Object", false, "{}", "More props for the suggestions' <code>bc-popover</code>"],
+        "readonly": ["Boolean", false, false, "Makes the field read-only"],
+        "roundness": ["String", false, "sm", "The field's and the panel's corner radius"],
+        "size": ["String", false, "sm", "The font size of the field and the suggestions"],
+        "text-field-props": ["Object", false, "{}", "More props for the <code>bc-text-field</code>"],
+        "visible-items": ["Number", false, 6, "The suggestions visible before the list scrolls"],
+        "width": ["String", false, "undefined", "The width when not <code>block</code>"]
+      },
+      "slots": {
+        "item": ["A suggestion, given <code>{ item, label, segments, active, index }</code> (<code>segments</code>: the label split into <code>{ text, match }</code> parts for highlighting)"],
+        "loading": ["The text while suggestions load"],
+        "no-results": ["The text when nothing matches, given <code>{ query }</code>"]
+      },
+      "events": {
+        "update:value": ["String", "Emitted on typing and picking a suggestion"],
+        "select": ["Any", "Emitted with the picked item (the raw string or object)"],
+        "change": ["String", "Emitted with the text when it is final (a suggestion picked, Enter, leaving the field, cleared) and differs from the last one"],
+        "search": ["String", "Emitted with the trimmed text after <code>debounce</code> ms without typing, once <code>min-chars</code> are typed: load suggestions here and pass them as <code>items</code> (with <code>:filter=\"false\"</code> and <code>loading</code>)"],
+        "error": ["Any", "Emitted when the Promise of <code>load-items</code> rejects"]
+      },
+      "methods": {
+        "focus()": ["undefined", "Focuses the field"],
+        "open()": ["undefined", "Shows the suggestions, searching first if needed"],
+        "close()": ["undefined", "Hides the suggestions"],
+        "refresh()": ["undefined", "Searches again at once, without the debounce"],
+        "clear()": ["undefined", "Clears the text"]
+      }
+    }
+  }
+}

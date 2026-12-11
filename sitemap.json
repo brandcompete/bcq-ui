@@ -65,6 +65,7 @@
   "/ui/popover",
   "/ui/pricing-table",
   "/ui/progressbar",
+  "/ui/pull-to-refresh",
   "/ui/skeleton-loader",
   "/ui/snackbar",
   "/ui/sparklines",
@@ -73,6 +74,7 @@
   "/ui/splitter",
   "/ui/stepper",
   "/ui/svg-icon",
+  "/ui/system-bar",
   "/ui/tabs",
   "/ui/terminal",
   "/ui/timeline",
@@ -83,6 +85,7 @@
 
   "/forms",
   "/forms/async-form",
+  "/forms/autocomplete",
   "/forms/checkbox",
   "/forms/checkbox-group",
   "/forms/chip-input",

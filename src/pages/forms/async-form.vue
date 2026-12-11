@@ -24,6 +24,20 @@
                     :min-height="field.minHeight"
                     :icon-left="field.icon"
                     :type="field.type" />
+                  <bc-autocomplete
+                    v-if="field.input === 'autocomplete'"
+                    v-model:value="field['model:value']"
+                    clearable
+                    :name="name"
+                    :items="field.items"
+                    :load-items="field.source === 'cities' ? loadCities : null"
+                    :item-text="field.source === 'cities' ? cityText : undefined"
+                    :min-chars="field.minChars"
+                    :free-text="field.freeText !== false"
+                    :icon="field.icon"
+                    :label="getLang[name]"
+                    :hint="field.source === 'cities' ? 'Searched on the Open-Meteo geocoding API' : 'Only a suggestion is kept'"
+                    :placeholder="getLang[name]" />
                   <bc-dropdown
                     v-if="field.input === 'dropdown'"
                     v-model:value="field['model:value']"
@@ -213,6 +227,15 @@ export default {
     // the field's v-model key in the config, e.g. model:value or model:checked (the upload has none)
     modelKey (field) {
       return Object.keys(field).find(key => key.startsWith('model:')) || null
+    },
+    // the city field's suggestions: Open-Meteo's free geocoding API (no key needed)
+    loadCities (query) {
+      return fetch(`https://geocoding-api.open-meteo.com/v1/search?count=10&language=en&format=json&name=${encodeURIComponent(query)}`)
+        .then(response => response.json())
+        .then(data => data.results || [])
+    },
+    cityText (item) {
+      return typeof item === 'object' ? [item.name, item.admin1, item.country].filter(part => part).join(', ') : String(item)
     },
     onSubmit ($event) {
       this.log('@submit', 'bc-async-form', $event)

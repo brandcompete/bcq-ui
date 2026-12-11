@@ -2,7 +2,10 @@
 
 Status: **ideas** (notes from 2026-12-02, section 4 from 2026-12-11). Done and removed from this list: the calendar, date picker, time picker and
 command palette (2026-12-07), input masks (3.9.0), the terminal's display mode (3.10.0), the checkbox group (3.11.0), the
-splitter, the pricing table and vertical tabs (3.14.0), the carousel (3.15.0), the knob (3.16.0).
+splitter, the pricing table and vertical tabs (3.14.0), the carousel (3.15.0), the knob (3.16.0), the system bar
+(3.17.0: `theme` auto/light/dark instead of the planned `dark`, plus `charging`, `maximized` and `locale`), the
+autocomplete (3.17.0: `load-items` or the `search` event for server data, `free-text`), pull to refresh (3.17.0: no
+`scroll-target`, the scroll containers under the touch decide; plus `mouse-pull` and `v-model:refreshing`).
 
 Picked to fill the gaps users notice first. Most of these can be assembled from existing components.
 
@@ -35,15 +38,12 @@ the common props (`color: 'primary'`, `variant`, `size`, `roundness`, `elevation
 
 ## 2. Form components
 
-Noted on 2026-12-08, in suggested order: number field and autocomplete first, then shared validation (it matters more
+Noted on 2026-12-08, in suggested order: number field first (the autocomplete is done, 3.17.0), then shared validation (it matters more
 for real apps than any single new component).
 
 - **`<bc-number-field>`**: +/- buttons, `min`/`max`/`step`, arrow keys and PageUp/PageDown, locale formatting
   (`1,234.5` vs `1.234,5`, `Intl.NumberFormat`), optional prefix/suffix (`€`, `kg`). A text field with
   `type="number"` handles this poorly.
-- **`<bc-autocomplete>`**: free text with suggestions loaded while typing (e.g. from an API): debounce, a `loading`
-  state, a "no results" text. `<bc-dropdown searchable>` only filters a fixed list and doesn't accept free text. Can
-  reuse the dropdown's `bc-popover` panel and its keyboard/ARIA code (combobox, `aria-activedescendant`, type-ahead).
 - **Input mask follow-ups** (the `mask` prop of `<bc-text-field>`, see `CLAUDE.md`): case transforms (e.g. uppercase IBAN letters),
   the date picker passing a mask matching its `format` through `text-field-props`, a thin `v-mask` directive for plain
   `<input>`s over the same helpers if asked for.
@@ -76,7 +76,7 @@ Collected on 2026-12-11; names are suggestions. Each entry lists the planned API
 the common ones, which every component takes where they make sense: `color`, `variant`, `size`, `roundness`,
 `elevation`, `disabled`, `inert`, `icon-provider`, `labels` for screen reader texts). Suggested order, by value and
 effort: inner loading overlay, circular progress, ajax bar, floating action button, chat
-message, pull to refresh, system bar, editor.
+message, editor.
 
 ### 4.1 Inner loading overlay (`contained` on `<bc-loading-overlay>`)
 
@@ -158,35 +158,6 @@ One message bubble of a chat or comment thread, for support widgets and AI assis
 - **`<bc-chat-typing>`**: the "…" bubble with three animated dots (`name` for "Anna is typing").
 - **Accessibility**: messages as list items of a `role="log"` container (a future `<bc-chat>` list, which would also
   keep the scroll at the bottom while new messages come in); the status and time as text for screen readers.
-
-### 4.7 `<bc-pull-to-refresh>`
-
-Pulling the page (or a scroll container) down at its top reloads it, as in mobile apps.
-
-- **Props**: `color` (the spinner), `distance` (Number, px to pull before releasing refreshes, default 80), `disabled`,
-  `icon`, `max-distance` (Number, how far the content follows the finger), `scroll-target` (selector; default the
-  window).
-- **Slots**: `default` (the content), `indicator` (custom pull/refresh indicator, given `{ progress, refreshing }`).
-- **Events**: `refresh` with a `done` callback (or the handler returns a Promise): the indicator spins until it is
-  called/resolved.
-- **Methods**: `trigger()` (refresh programmatically, e.g. from a button).
-- **Notes**: touch events with the same lessons as `<bc-layout>`'s swipes (a non-passive `touchmove` only once the pull
-  is decided, `overscroll-behavior-y: contain` to stop the browser's own pull-to-refresh in Chrome on Android). Only
-  touch; a mouse user gets nothing, so pages need a visible refresh button as well (the accessible path).
-
-### 4.8 `<bc-system-bar>`
-
-A device or window chrome bar for mockups, screenshots and prototypes: the macOS window bar (traffic lights and title),
-a Windows title bar (minimize/maximize/close), an iOS or Android status bar (time, signal, Wi-Fi, battery).
-
-- **Props**: `battery` (Number, %), `buttons` (Boolean, window buttons; `buttons-interactive` to emit them),
-  `dark` (Boolean, light/dark style independent of the app theme), `height`, `platform` (`'macos'` | `'windows'` |
-  `'ios'` | `'android'`), `signal` (Number 0-4), `time` (String; default the current time, kept up to date), `title`,
-  `wifi` (Boolean).
-- **Slots**: `default` (the middle, replacing the title), `left`, `right`.
-- **Events**: `close`, `minimize`, `maximize` (window platforms, with `buttons-interactive`).
-- **Notes**: drawn with CSS and MDI icons, no platform artwork. Combines with `<bc-card>` for a "window" or a phone
-  frame (a `<bc-device-frame>` could follow). Decorative for screen readers unless the buttons are interactive.
 
 ### 4.9 `<bc-editor>` without Quill
 

@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.16.1
+ * Becquerel UI for Vue3 v3.17.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -92,6 +92,68 @@ declare module 'vue' {
       method?: string
       onSubmit?: (...args: any[]) => any
       onReset?: (...args: any[]) => any
+    }>
+    BcAutocomplete: DefineComponent<{
+      /** @default false */
+      autoSelectFirst?: boolean
+      /** @default true */
+      block?: boolean
+      /** @default false */
+      clearable?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default 250 */
+      debounce?: number
+      /** @default false */
+      disabled?: boolean
+      /** @default false */
+      error?: boolean
+      /** @default true */
+      filter?: boolean | ((...args: any[]) => any)
+      /** @default true */
+      freeText?: boolean
+      /** @default true */
+      highlight?: boolean
+      hint?: string
+      icon?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      itemText?: (...args: any[]) => any
+      items?: any[]
+      label?: string
+      labels?: Record<string, any>
+      /** @default false */
+      labelsUppercase?: boolean
+      loadItems?: (...args: any[]) => any
+      /** @default false */
+      loading?: boolean
+      /** @default 10 */
+      maxResults?: number
+      /** @default 1 */
+      minChars?: number
+      name?: string
+      placeholder?: string
+      /** @default 'bottom-start' */
+      placement?: string
+      popoverProps?: Record<string, any>
+      /** @default false */
+      readonly?: boolean
+      /** @default 'sm' */
+      roundness?: string
+      /** @default 'sm' */
+      size?: string
+      textFieldProps?: Record<string, any>
+      value?: string
+      /** @default 6 */
+      visibleItems?: number
+      width?: string
+      'onUpdate:value'?: (...args: any[]) => any
+      onChange?: (...args: any[]) => any
+      onSelect?: (...args: any[]) => any
+      onSearch?: (...args: any[]) => any
+      onError?: (...args: any[]) => any
     }>
     BcAvatar: DefineComponent<{
       /** @default false */
@@ -1722,6 +1784,29 @@ declare module 'vue' {
       onIconLeftClick?: (...args: any[]) => any
       onIconRightClick?: (...args: any[]) => any
     }>
+    BcPullToRefresh: DefineComponent<{
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default 80 */
+      distance?: number
+      /** @default 'md' */
+      elevation?: string
+      /** @default 'arrow-down' */
+      icon?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      labels?: Record<string, any>
+      /** @default 140 */
+      maxDistance?: number
+      /** @default false */
+      mousePull?: boolean
+      /** @default false */
+      refreshing?: boolean
+      onRefresh?: (...args: any[]) => any
+      'onUpdate:refreshing'?: (...args: any[]) => any
+    }>
     BcRadio: DefineComponent<{
       label?: string
       /** @default false */
@@ -2117,6 +2202,37 @@ declare module 'vue' {
       /** @default false */
       labelUppercase?: boolean
       'onUpdate:checked'?: (...args: any[]) => any
+    }>
+    BcSystemBar: DefineComponent<{
+      /** @default 100 */
+      battery?: number
+      /** @default true */
+      buttons?: boolean
+      /** @default false */
+      buttonsInteractive?: boolean
+      /** @default false */
+      charging?: boolean
+      color?: string
+      height?: number | string
+      labels?: Record<string, any>
+      locale?: string
+      /** @default false */
+      maximized?: boolean
+      /** @default 'macos' */
+      platform?: string
+      /** @default 4 */
+      signal?: number
+      /** @default 'auto' */
+      theme?: string
+      time?: string
+      title?: string
+      /** @default 'solid' */
+      variant?: string
+      /** @default true */
+      wifi?: boolean
+      onClose?: (...args: any[]) => any
+      onMinimize?: (...args: any[]) => any
+      onMaximize?: (...args: any[]) => any
     }>
     BcTableLayout: DefineComponent<{
       /** @default true */

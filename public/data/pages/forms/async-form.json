@@ -40,6 +40,39 @@
         "multiline": false,
         "icon": "account"
       },
+      "city": {
+        "input": "autocomplete",
+        "source": "cities",
+        "model:value": "",
+        "span": 6,
+        "minChars": 2,
+        "icon": "city-variant-outline"
+      },
+      "mainLanguage": {
+        "input": "autocomplete",
+        "model:value": "",
+        "span": 6,
+        "freeText": false,
+        "icon": "code-tags",
+        "items": [
+          "JavaScript",
+          "TypeScript",
+          "Python",
+          "Ruby",
+          "PHP",
+          "Java",
+          "Kotlin",
+          "C",
+          "C++",
+          "C#",
+          "Go",
+          "Rust",
+          "Swift",
+          "Dart",
+          "Elixir",
+          "Haskell"
+        ]
+      },
       "email": {
         "input": "text",
         "type": "text",

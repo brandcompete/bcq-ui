@@ -76,6 +76,7 @@ const PageBcPager = () => import('../pages/ui/pager.vue')
 const PageBcPopover = () => import('../pages/ui/popover.vue')
 const PageBcPricingTable = () => import('../pages/ui/pricing-table.vue')
 const PageBcProgressbar = () => import('../pages/ui/progressbar.vue')
+const PageBcPullToRefresh = () => import('../pages/ui/pull-to-refresh.vue')
 const PageBcSkeletonLoader = () => import('../pages/ui/skeleton-loader.vue')
 const PageBcSnackbar = () => import('../pages/ui/snackbar.vue')
 const PageBcSparklines = () => import('../pages/ui/sparklines.vue')
@@ -84,6 +85,7 @@ const PageBcSplitBtn = () => import('../pages/ui/split-btn.vue')
 const PageBcSplitter = () => import('../pages/ui/splitter.vue')
 const PageBcStepper = () => import('../pages/ui/stepper.vue')
 const PageBcSvgIcon = () => import('../pages/ui/svg-icon.vue')
+const PageBcSystemBar = () => import('../pages/ui/system-bar.vue')
 const PageBcTabs = () => import('../pages/ui/tabs.vue')
 const PageBcTerminal = () => import('../pages/ui/terminal.vue')
 const PageBcTimeline = () => import('../pages/ui/timeline.vue')
@@ -94,6 +96,7 @@ const PageBcVid = () => import('../pages/ui/vid.vue')
 
 // form components
 const PageBcAsyncForm = () => import('../pages/forms/async-form.vue')
+const PageBcAutocomplete = () => import('../pages/forms/autocomplete.vue')
 const PageBcCheckbox = () => import('../pages/forms/checkbox.vue')
 const PageBcCheckboxGroup = () => import('../pages/forms/checkbox-group.vue')
 const PageBcChipInput = () => import('../pages/forms/chip-input.vue')
@@ -725,6 +728,14 @@ const routes = [{
   name: 'PageBcProgressbar',
   meta: meta.progressbar
 }, {
+  path: '/ui/pull-to-refresh',
+  component: PageBcPullToRefresh,
+  render: true,
+  category: 'ui',
+  icon: 'gesture-swipe-down',
+  name: 'PageBcPullToRefresh',
+  meta: meta.pullToRefresh
+}, {
   path: '/ui/skeleton-loader',
   component: PageBcSkeletonLoader,
   render: true,
@@ -788,6 +799,14 @@ const routes = [{
   icon: 'svg',
   name: 'PageBcSvgIcon',
   meta: meta.svgIcon
+}, {
+  path: '/ui/system-bar',
+  component: PageBcSystemBar,
+  render: true,
+  category: 'ui',
+  icon: 'dock-window',
+  name: 'PageBcSystemBar',
+  meta: meta.systemBar
 }, {
   path: '/content/table-layout',
   component: PageBcTableLayout,
@@ -860,6 +879,14 @@ const routes = [{
   icon: 'cards-variant',
   name: 'PageBcAsyncForm',
   meta: meta.asyncForm
+}, {
+  path: '/forms/autocomplete',
+  component: PageBcAutocomplete,
+  render: true,
+  category: 'forms',
+  icon: 'form-textbox',
+  name: 'PageBcAutocomplete',
+  meta: meta.autocomplete
 }, {
   path: '/ui/btn',
   component: PageBcBtn,

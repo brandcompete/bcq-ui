@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "pageTitle": "Pull to Refresh for Vue3",
+    "keywords": [
+      "pull to refresh",
+      "pull-to-refresh",
+      "refresh",
+      "reload",
+      "swipe down",
+      "touch",
+      "mobile",
+      "pwa"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/pull-to-refresh.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/code/pull-to-refresh-fetch.md",
+      "title": "pull-to-refresh-fetch",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/pull-to-refresh.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "distances": [
+      "60",
+      "80",
+      "120"
+    ],
+    "distance": [
+      "80"
+    ],
+    "maxDistances": [
+      "100",
+      "140",
+      "200"
+    ],
+    "maxDistance": [
+      "140"
+    ],
+    "mousePull": true,
+    "disabled": false,
+    "phones": [{
+      "platform": "ios",
+      "time": "9:41",
+      "battery": 80,
+      "title": "Inbox",
+      "customIndicator": false
+    }, {
+      "platform": "android",
+      "time": "12:30",
+      "battery": 54,
+      "title": "Messages",
+      "customIndicator": true
+    }],
+    "messages": [{
+      "from": "Anna",
+      "subject": "Design review moved to Friday",
+      "time": "09:12",
+      "color": "#5f8bef"
+    }, {
+      "from": "Boris",
+      "subject": "Re: bundle size",
+      "time": "08:47",
+      "color": "#42d392"
+    }, {
+      "from": "Chiara",
+      "subject": "Lunch?",
+      "time": "08:30",
+      "color": "#f2711c"
+    }, {
+      "from": "Deyan",
+      "subject": "The knob demo is great",
+      "time": "Yesterday",
+      "color": "#a333c8"
+    }, {
+      "from": "Elena",
+      "subject": "Release notes for 3.17.0",
+      "time": "Yesterday",
+      "color": "#21ba45"
+    }, {
+      "from": "Felix",
+      "subject": "Your order has shipped",
+      "time": "Mon",
+      "color": "#db2828"
+    }, {
+      "from": "Greta",
+      "subject": "Photos from the trip",
+      "time": "Mon",
+      "color": "#00b5ad"
+    }, {
+      "from": "Hiro",
+      "subject": "Standup notes",
+      "time": "Sun",
+      "color": "#fbbd08"
+    }, {
+      "from": "Ivan",
+      "subject": "Invoice #2042",
+      "time": "Sat",
+      "color": "#e03997"
+    }, {
+      "from": "Julia",
+      "subject": "Weekend plans",
+      "time": "Fri",
+      "color": "#2185d0"
+    }],
+    "newMessages": [{
+      "from": "Kai",
+      "subject": "Did the refresh work?",
+      "color": "#42d392"
+    }, {
+      "from": "Lena",
+      "subject": "New comment on your pull request",
+      "color": "#5f8bef"
+    }, {
+      "from": "Mateo",
+      "subject": "Coffee at 3?",
+      "color": "#f2711c"
+    }, {
+      "from": "Nora",
+      "subject": "Build passed",
+      "color": "#21ba45"
+    }, {
+      "from": "Omar",
+      "subject": "Meeting notes attached",
+      "color": "#a333c8"
+    }]
+  },
+  "documentation": {
+    "bc-pull-to-refresh": {
+      "props": {
+        "<code>v-model:</code>refreshing": ["Boolean", false, false, "Whether it is refreshing: set to <code>true</code> by a pull, and the refresh ends when it is set back to <code>false</code> (or the <code>done</code> callback is called). Setting it to <code>true</code> from outside shows the refreshing state without a <code>refresh</code> event"],
+        "color": ["String", false, "primary", "The UI color of the indicator once releasing refreshes"],
+        "disabled": ["Boolean", false, false, "Turns pulling off"],
+        "distance": ["Number", false, 80, "How far, in px, the content must be pulled for releasing to refresh; the content stays this far down while refreshing"],
+        "elevation": ["String", false, "md", "The shadow of the default indicator"],
+        "icon": ["String", false, "arrow-down", "The default indicator's icon, turning while pulled"],
+        "icon-provider": ["String", false, "mdi", "The icon font"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults: <code>{ refreshing: 'Refreshing…' }</code>, announced when a refresh starts"],
+        "max-distance": ["Number", false, 140, "How far, in px, the content follows the pull"],
+        "mouse-pull": ["Boolean", false, false, "Lets a mouse pull too (dragging down); otherwise only touch"]
+      },
+      "slots": {
+        "default": ["The content"],
+        "indicator": ["The indicator above the content, given <code>{ progress, ready, refreshing, distance }</code> (<code>progress</code> from 0 to 1 on the way to <code>distance</code>, <code>ready</code> once releasing refreshes, <code>distance</code> the current pull in px)"]
+      },
+      "events": {
+        "refresh": ["Function", "Emitted when released past <code>distance</code> or on <code>trigger()</code>, with a <code>done</code> callback ending the refresh"],
+        "update:refreshing": ["Boolean", "Emitted on updating the <code>v-model:refreshing</code>"]
+      },
+      "methods": {
+        "trigger()": ["undefined", "Refreshes as if pulled, e.g. from a refresh button"],
+        "finish()": ["undefined", "Ends the refresh"]
+      }
+    }
+  }
+}

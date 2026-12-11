@@ -1,3 +1,9 @@
+## [3.17.0] - 2026-12-11
+
+* bc-autocomplete: new text field suggesting values while typing, from a list (filtered and highlighted) or loaded from a server (load-items or the search event, debounced, with a loading state), with free-text, min-chars, max-results and an item slot
+* bc-pull-to-refresh: new component reloading its content when pulled down at the top, for lists in scroll containers and installed web apps, with a refresh event and done callback, v-model:refreshing, trigger(), a custom indicator slot and optional mouse pulling
+* bc-system-bar: new component drawing a macOS or Windows window bar or an iOS or Android status bar (time, signal, Wi-Fi, battery) for mockups and prototypes, with a light/dark theme, UI colors, left/right/default slots, and window buttons that can emit close, minimize and maximize
+
 ## [3.16.1] - 2026-12-11
 
 * bc-knob: dragging a knob on a touch screen no longer opens or closes the sidebars of a bc-layout with swipe-sidebars

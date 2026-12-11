@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "pageTitle": "System Bar for Vue3",
+    "keywords": [
+      "system bar",
+      "status bar",
+      "title bar",
+      "window bar",
+      "traffic lights",
+      "macos",
+      "windows",
+      "ios",
+      "android",
+      "mockup",
+      "device frame"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/system-bar.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/system-bar.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "platforms": [
+      "macos",
+      "windows",
+      "ios",
+      "android"
+    ],
+    "platform": [
+      "macos"
+    ],
+    "themes": [
+      "auto",
+      "light",
+      "dark"
+    ],
+    "theme": [
+      "auto"
+    ],
+    "color": [
+      "none"
+    ],
+    "variant": [
+      "solid"
+    ],
+    "signals": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "signal": [
+      "4"
+    ],
+    "batteries": [
+      "100",
+      "80",
+      "50",
+      "20",
+      "5"
+    ],
+    "battery": [
+      "80"
+    ],
+    "title": true,
+    "buttons": true,
+    "buttonsInteractive": true,
+    "maximized": false,
+    "wifi": true,
+    "charging": false,
+    "phones": [{
+      "platform": "ios",
+      "time": "9:41",
+      "battery": 100,
+      "signal": 4,
+      "charging": false,
+      "title": "Today"
+    }, {
+      "platform": "android",
+      "time": "12:30",
+      "battery": 64,
+      "signal": 3,
+      "charging": true,
+      "title": "Inbox"
+    }]
+  },
+  "documentation": {
+    "bc-system-bar": {
+      "props": {
+        "battery": ["Number", false, 100, "The battery level in percent (<code>ios</code>, <code>android</code>); <code>null</code> hides the battery. Levels of 20 or less are red unless <code>charging</code>"],
+        "buttons": ["Boolean", false, true, "Shows the window buttons: the traffic lights on <code>macos</code>, minimize/maximize/close on <code>windows</code>"],
+        "buttons-interactive": ["Boolean", false, false, "Renders the window buttons as real buttons, named for screen readers through <code>labels</code>, which emit <code>close</code>, <code>minimize</code> and <code>maximize</code>; otherwise they are decorative"],
+        "charging": ["Boolean", false, false, "Shows the battery as charging"],
+        "color": ["String", false, "undefined", "A UI color for the bar's background, e.g. <code>primary</code>, with <code>variant</code>; without it the bar has the platform's own colors"],
+        "height": ["Number|String", false, "undefined", "The bar's height: a number in pixels or a CSS length; without it each platform has its own"],
+        "labels": ["Object", false, "{}", "Screen reader names of the interactive window buttons, merged over the defaults: <code>{ close: 'Close', minimize: 'Minimize', maximize: 'Maximize', restore: 'Restore' }</code>"],
+        "locale": ["String", false, "undefined", "The locale of the current time; defaults to the browser's"],
+        "maximized": ["Boolean", false, false, "The window is maximized: the <code>windows</code> maximize button shows the restore icon, and the maximize buttons are named with the <code>restore</code> label"],
+        "platform": ["String", false, "macos", "The bar's look: <code>macos</code> (window bar with traffic lights), <code>windows</code> (title bar), <code>ios</code> or <code>android</code> (status bars with the time, signal, Wi-Fi and battery)"],
+        "signal": ["Number", false, 4, "The mobile signal strength, 0 to 4 bars (<code>ios</code>, <code>android</code>); <code>null</code> hides it"],
+        "theme": ["String", false, "auto", "<code>auto</code> follows the app's light or dark theme, <code>light</code> and <code>dark</code> keep the bar in that style"],
+        "time": ["String", false, "undefined", "The time shown on <code>ios</code> and <code>android</code>, e.g. <code>9:41</code>; without it the current time, kept up to date"],
+        "title": ["String", false, "undefined", "The window title: centered on <code>macos</code>, on the left on <code>windows</code>"],
+        "variant": ["String", false, "solid", "The variant of <code>color</code>"],
+        "wifi": ["Boolean", false, true, "Shows the Wi-Fi indicator (<code>ios</code>, <code>android</code>)"]
+      },
+      "slots": {
+        "default": ["Replaces the title: the middle of the bar (on <code>windows</code> the title's place on the left), e.g. a camera cutout on the phones"],
+        "left": ["Content at the start of the bar, after the traffic lights or the time"],
+        "right": ["Content at the end of the bar, before the status indicators or the window buttons"]
+      },
+      "events": {
+        "close": ["MouseEvent", "Emitted when the close button is clicked (<code>buttons-interactive</code>)"],
+        "minimize": ["MouseEvent", "Emitted when the minimize button is clicked (<code>buttons-interactive</code>)"],
+        "maximize": ["MouseEvent", "Emitted when the maximize (or restore) button is clicked (<code>buttons-interactive</code>)"]
+      },
+      "methods": {}
+    }
+  }
+}
