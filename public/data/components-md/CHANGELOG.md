@@ -19,6 +19,9 @@
 * bc-breadcrumbs: a navigation landmark, dividers hidden from screen readers; new labels prop
 * bc-stepper: completed steps and steps with an error say so to screen readers; new labels prop
 * bc-loading-overlay: announces "Loading" while visible; new labels prop
+* bc-slider, bc-range-slider: the inputs are named by the label and described by the hint, the range slider's thumbs as minimum and maximum; new labels prop on bc-range-slider
+* bc-text-field: the input is named by its label alone, described by the hint and marked invalid on error; the clear icon is a keyboard-focusable button; new labels prop
+* bc-btn-group: a group for screen readers, the buttons announcing whether they are pressed, icon-only ones named by their hint
 * utility classes: new sr-only class, which hides an element visually but keeps it for screen readers
 
 ## [3.13.1] - 2026-12-11

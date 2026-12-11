@@ -6273,6 +6273,12 @@
               "description": "Optional component label, rendered at the top left"
             },
             {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ maximum: 'maximum', minimum: 'minimum' }</code>, the names of the two thumbs, after the <code>label</code>"
+            },
+            {
               "name": "labels-uppercase",
               "type": "boolean",
               "default": "false",
@@ -7879,6 +7885,12 @@
                 "number"
               ],
               "description": "Optional component label, rendered at the top"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ clear: 'Clear' }</code>, the name of the clear button"
             },
             {
               "name": "labels-uppercase",

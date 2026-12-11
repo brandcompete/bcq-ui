@@ -4,17 +4,18 @@
       <bc-container v-if="$slots['top']">
         <slot name="top" />
       </bc-container>
-      <bc-text-field-label v-if="label" :text="label" :class="[`${baseCss}-label`, 'mb-1', 'text-left', labelsCssClasses]" />
+      <!-- the input is named by the label alone (the surrounding <label> would add the hint and the slots) -->
+      <bc-text-field-label v-if="label" :id="`${id}-label`" :text="label" :class="[`${baseCss}-label`, 'mb-1', 'text-left', labelsCssClasses]" />
       <bc-container :class="wrapperCssClasses">
-        <bc-table-layout>
-          <bc-table-layout-row>
-            <bc-table-layout-cell v-if="iconLeft" :y-align="iconAlign" x-align="center" :class="['p-1']">
+        <bc-table-layout role="none">
+          <bc-table-layout-row role="none">
+            <bc-table-layout-cell role="none" v-if="iconLeft" :y-align="iconAlign" x-align="center" :class="['p-1']">
               <bc-icon :name="iconLeft" :provider="iconProvider" :class="[`cursor-${iconCursor}`, `${baseCss}-icon-left`]" @click="$emit('icon-left-click', $event.target)" />
             </bc-table-layout-cell>
-            <bc-table-layout-cell v-if="$slots.left" :y-align="iconAlign">
+            <bc-table-layout-cell role="none" v-if="$slots.left" :y-align="iconAlign">
               <slot name="left" />
             </bc-table-layout-cell>
-            <bc-table-layout-cell :class="['w-full', 'p-1']" y-align="middle">
+            <bc-table-layout-cell role="none" :class="['w-full', 'p-1']" y-align="middle">
               <component
                 @input="onInput"
                 @focusin="onFocusIn"
@@ -22,6 +23,9 @@
                 @keyup="$emit('keyup', $event)"
                 @keydown="$emit('keydown', $event)"
                 ref="input"
+                :aria-labelledby="label ? `${id}-label` : null"
+                :aria-describedby="hint ? `${id}-hint` : null"
+                :aria-invalid="error ? 'true' : null"
                 :minlength="minLength"
                 :maxlength="maxLength"
                 :spellcheck="spellcheck"
@@ -40,22 +44,24 @@
                 :readonly="readonly"
                 :style="textareaStyle" />
             </bc-table-layout-cell>
-            <bc-table-layout-cell v-if="$slots.right" :y-align="iconAlign">
+            <bc-table-layout-cell role="none" v-if="$slots.right" :y-align="iconAlign">
               <slot name="right" />
             </bc-table-layout-cell>
-            <bc-table-layout-cell v-if="type === 'password' && reveal && focus" :y-align="iconAlign" x-align="center" :class="['p-1']">
+            <bc-table-layout-cell role="none" v-if="type === 'password' && reveal && focus" :y-align="iconAlign" x-align="center" :class="['p-1']">
               <bc-icon :name="iconReveal" :provider="iconProvider" :class="['cursor-pointer']" @mousedown="toggleType('text')" @mouseup="toggleType('password')" />
             </bc-table-layout-cell>
-            <bc-table-layout-cell v-if="clearable" :y-align="iconAlign" x-align="center" :class="clearCellCssClasses">
-              <bc-icon :name="iconClear" :provider="iconProvider" :class="['cursor-pointer']" @click="clearInput" />
+            <bc-table-layout-cell role="none" v-if="clearable" :y-align="iconAlign" x-align="center" :class="clearCellCssClasses">
+              <button type="button" :tabindex="value == null || value === '' ? -1 : null" :title="currentLabels.clear" :aria-label="currentLabels.clear" :class="[`${baseCss}-clear`, 'cursor-pointer']" @click.prevent="clearInput">
+                <bc-icon :name="iconClear" :provider="iconProvider" />
+              </button>
             </bc-table-layout-cell>
-            <bc-table-layout-cell v-if="iconRight" :y-align="iconAlign" x-align="center" :class="['p-1']">
+            <bc-table-layout-cell role="none" v-if="iconRight" :y-align="iconAlign" x-align="center" :class="['p-1']">
               <bc-icon :name="iconRight" :provider="iconProvider" :class="[`cursor-${iconCursor}`, `${baseCss}-icon-right`]" @click="$emit('icon-right-click', $event.target)" />
             </bc-table-layout-cell>
           </bc-table-layout-row>
         </bc-table-layout>
       </bc-container>
-      <bc-text-field-label v-if="hint" :text="hint" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
+      <bc-text-field-label v-if="hint" :id="`${id}-hint`" :text="hint" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
       <bc-container v-if="$slots['bottom']">
         <slot name="bottom" />
       </bc-container>
@@ -65,6 +71,10 @@
 <script>
 import methods from '../../mixins/methods'
 import { applyMask, isMaskComplete, isNumericMask, maskCaretPosition, maskPlaceholder, unmask } from './mask'
+
+const DEFAULT_LABELS = {
+  clear: 'Clear'
+}
 
 // the input types whose caret can be set (setSelectionRange throws on the others)
 const MASKABLE_TYPES = [
@@ -85,6 +95,7 @@ export default {
   ],
   data () {
     return {
+      id: `bc-text-field-${this.uuid()}`,
       focus: false,
       touched: false,
       // with a mask: the formatted text shown in the input, and whether every token of the mask is filled
@@ -94,6 +105,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     // the clear icon: hidden while the field is empty and not focused (it would only clutter the view), dimmed while empty
     clearCellCssClasses () {
       const empty = this.value == null || this.value === ''
@@ -257,6 +274,12 @@ export default {
         String,
         Number
       ]
+    },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
     },
     labelsUppercase: {
       type: Boolean,
@@ -474,6 +497,23 @@ export default {
 {
   border-color: var(--text-field-color-dark);
   color: var(--text-field-color-dark);
+}
+
+/* the clear button: only the icon shows */
+.bc-text-field .bc-text-field-clear
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+
+.bc-text-field .bc-text-field-clear:focus-visible
+{
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px currentColor;
 }
 
 .bc-text-field .bc-text-field-wrapper.bc-text-field-error

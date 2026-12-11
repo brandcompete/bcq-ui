@@ -85,6 +85,7 @@
         "hint": ["String", false, "undefined", "Optional component hint, rendered at the bottom right"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "label": ["String", false, "undefined", "Optional component label, rendered at the top left"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ maximum: 'maximum', minimum: 'minimum' }</code>, the names of the two thumbs, after the <code>label</code>"],
         "labels-uppercase": ["Boolean", false, false, "Sets <code>label</code> and <code>hint</code> to uppercase"],
         "max": ["Number | String", false, 100, "Max possible value. Negative value is allowed"],
         "min": ["Number", false, 0, "Min possible value. Negative value is allowed"],

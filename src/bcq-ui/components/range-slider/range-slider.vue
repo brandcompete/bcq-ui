@@ -1,29 +1,29 @@
 <template>
   <bc-container :data-name="name" :data-range-slider-id="id" :class="componentCssClasses" :inert="inert" :style="componentStyle">
-    <bc-table-layout y-align="middle">
-      <bc-table-layout-row v-if="label">
-        <bc-table-layout-cell v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
-        <bc-table-layout-cell :class="['w-full', 'p-1']">
-          <bc-text-field-label :text="label" :class="[`${baseCss}-label`, 'text-left', labelsUppercase ? 'uppercase' : null]" />
+    <bc-table-layout role="none" y-align="middle">
+      <bc-table-layout-row role="none" v-if="label">
+        <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
+        <bc-table-layout-cell role="none" :class="['w-full', 'p-1']">
+          <bc-text-field-label :id="`${id}-label`" :text="label" :class="[`${baseCss}-label`, 'text-left', labelsUppercase ? 'uppercase' : null]" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
+        <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
       </bc-table-layout-row>
-      <bc-table-layout-row>
-        <bc-table-layout-cell x-align="right" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="min" />
+      <bc-table-layout-row role="none">
+        <bc-table-layout-cell role="none" aria-hidden="true" x-align="right" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="min" />
         <!-- the inputs only take presses on their thumbs (they overlap); a press on the track moves the nearer thumb there -->
-        <bc-table-layout-cell :class="['w-full', 'p-1', 'bcq-tooltip-top', `${baseCss}-track`]" :data-tooltip="makeTooltip" @pointerdown="onTrackPointerDown">
-          <input @input="onInput" :min="min" :max="max" :value="value[0]" :step="step" :name="makeName('top')" :class="[inputSliderCssClasses, `${baseCss}-top-slider`]" type="range" />
-          <input @input="onInput" :min="min" :max="max" :value="value[1]" :step="step" :name="makeName('bottom')" :class="[inputSliderCssClasses, `${baseCss}-bottom-slider`]" type="range" :style="bottomSliderStyles" />
+        <bc-table-layout-cell role="none" :class="['w-full', 'p-1', 'bcq-tooltip-top', `${baseCss}-track`]" :data-tooltip="makeTooltip" @pointerdown="onTrackPointerDown">
+          <input @input="onInput" :aria-label="thumbLabel('minimum')" :aria-describedby="hint ? `${id}-hint` : null" :min="min" :max="max" :value="value[0]" :step="step" :name="makeName('top')" :class="[inputSliderCssClasses, `${baseCss}-top-slider`]" type="range" />
+          <input @input="onInput" :aria-label="thumbLabel('maximum')" :aria-describedby="hint ? `${id}-hint` : null" :min="min" :max="max" :value="value[1]" :step="step" :name="makeName('bottom')" :class="[inputSliderCssClasses, `${baseCss}-bottom-slider`]" type="range" :style="bottomSliderStyles" />
           <bc-container :style="rangeStyle" :class="rangeCssClasses" v-if="showSelectedRange" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell x-align="left" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="max" />
+        <bc-table-layout-cell role="none" aria-hidden="true" x-align="left" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="max" />
       </bc-table-layout-row>
-      <bc-table-layout-row v-if="hint">
-        <bc-table-layout-cell v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
-        <bc-table-layout-cell :class="['w-full', 'p-1']">
-          <bc-text-field-label :text="hint" :class="[`${baseCss}-label`, 'text-right', labelsUppercase ? 'uppercase' : null]" />
+      <bc-table-layout-row role="none" v-if="hint">
+        <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
+        <bc-table-layout-cell role="none" :class="['w-full', 'p-1']">
+          <bc-text-field-label :id="`${id}-hint`" :text="hint" :class="[`${baseCss}-label`, 'text-right', labelsUppercase ? 'uppercase' : null]" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
+        <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
       </bc-table-layout-row>
     </bc-table-layout>
     <bc-reactive-style>
@@ -81,6 +81,12 @@
 import methods from '../../mixins/methods'
 import sliderProps from '../slider/mixins/sliderProps.js'
 
+// the names of the two thumbs, after the label
+const DEFAULT_LABELS = {
+  maximum: 'maximum',
+  minimum: 'minimum'
+}
+
 export default {
   name: 'BcRangeSlider',
   mixins: [
@@ -94,6 +100,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     minMaxLabelsCssClasses () {
       return [
         `${this.baseCss}-label-cell`,
@@ -169,6 +181,12 @@ export default {
     'update:value'
   ],
   props: {
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
+    },
     value: {
       type: Array,
       default () {
@@ -177,6 +195,10 @@ export default {
     }
   },
   methods: {
+    // "<label>, minimum", or the thumb's name alone without a label
+    thumbLabel (thumb) {
+      return [this.label, this.currentLabels[thumb]].filter(Boolean).join(', ')
+    },
     // a press on the track (not on a thumb, which the input handles itself): the nearer thumb jumps to the pointer and
     // follows it until the press ends, as a native slider's thumb does
     onTrackPointerDown ($event) {

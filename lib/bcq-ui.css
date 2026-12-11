@@ -8540,6 +8540,22 @@ body
   border-color: var(--text-field-color-dark);
   color: var(--text-field-color-dark);
 }
+
+/* the clear button: only the icon shows */
+.bc-text-field .bc-text-field-clear
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+.bc-text-field .bc-text-field-clear:focus-visible
+{
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px currentColor;
+}
 .bc-text-field .bc-text-field-wrapper.bc-text-field-error
 {
   border-color: var(--text-field-color-error);

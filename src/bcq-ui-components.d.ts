@@ -1620,6 +1620,7 @@ declare module 'vue' {
       /** @default 'solid' */
       variant?: string
       width?: string
+      labels?: Record<string, any>
       value?: any[]
       'onUpdate:value'?: (...args: any[]) => any
     }>
@@ -2027,6 +2028,7 @@ declare module 'vue' {
       /** @default false */
       inert?: boolean
       label?: string | number
+      labels?: Record<string, any>
       /** @default false */
       labelsUppercase?: boolean
       mask?: string | ((...args: any[]) => any)

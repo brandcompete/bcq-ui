@@ -163,6 +163,7 @@
         "icon-right": ["String", false, "undefined", "Optional right icon"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "label": ["String | Number", false, "undefined", "Optional component label, rendered at the top"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ clear: 'Clear' }</code>, the name of the clear button"],
         "labels-uppercase": ["Boolean", false, false, "Sets the <code>label</code> and <code>hint</code> prop values to uppercase"],
         "mask": ["String | Function", false, "undefined", "Input mask for the text-like types (<code>'text'</code>, <code>'tel'</code>, <code>'search'</code>, <code>'url'</code>, <code>'password'</code>), not <code>multiline</code>: <code>#</code> a digit, <code>A</code> a letter, <code>N</code> a letter or digit, <code>*</code> any character, <code>\\</code> makes the next character literal; every other character is inserted by the mask, e.g. <code>'##.##.####'</code>. Characters that don't fit are skipped, pasted formatted text is accepted. A function gets the current text and returns the pattern, for masks that depend on the input (e.g. card types)"],
         "mask-placeholder": ["String", false, "undefined", "With a <code>mask</code> and no <code>placeholder</code>: shows the pattern with every token replaced by this character, e.g. <code>'_'</code> gives <code>__.__.____</code>"],

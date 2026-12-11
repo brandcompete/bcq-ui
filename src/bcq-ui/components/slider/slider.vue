@@ -1,27 +1,27 @@
 <template>
   <bc-container :data-name="name" :data-slider-id="id" :inert="inert" :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="componentStyle">
-    <bc-table-layout y-align="middle">
-      <bc-table-layout-row v-if="label">
-        <bc-table-layout-cell v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
-        <bc-table-layout-cell :class="['w-full', 'p-1']">
-          <bc-text-field-label :text="label" :class="[`${baseCss}-label`, 'text-left', labelsUppercase ? 'uppercase' : null]" />
+    <bc-table-layout role="none" y-align="middle">
+      <bc-table-layout-row role="none" v-if="label">
+        <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
+        <bc-table-layout-cell role="none" :class="['w-full', 'p-1']">
+          <bc-text-field-label :id="`${id}-label`" :text="label" :class="[`${baseCss}-label`, 'text-left', labelsUppercase ? 'uppercase' : null]" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
+        <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
       </bc-table-layout-row>
-      <bc-table-layout-row>
-        <bc-table-layout-cell x-align="right" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="min" />
-        <bc-table-layout-cell :class="['w-full', 'p-1', 'bcq-tooltip-top']" :data-tooltip="value">
-          <input type="range" :name="name" :min="min" :max="max" :step="step" :value="value" @input="$emit('update:value', parseFloat($event.target.value))" :class="inputSliderCssClasses" />
+      <bc-table-layout-row role="none">
+        <bc-table-layout-cell role="none" aria-hidden="true" x-align="right" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="min" />
+        <bc-table-layout-cell role="none" :class="['w-full', 'p-1', 'bcq-tooltip-top']" :data-tooltip="value">
+          <input type="range" :aria-labelledby="label ? `${id}-label` : null" :aria-describedby="hint ? `${id}-hint` : null" :name="name" :min="min" :max="max" :step="step" :value="value" @input="$emit('update:value', parseFloat($event.target.value))" :class="inputSliderCssClasses" />
           <bc-container :style="rangeStyle" :class="rangeCssClasses" v-if="showSelectedRange" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell x-align="left" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="max" />
+        <bc-table-layout-cell role="none" aria-hidden="true" x-align="left" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="max" />
       </bc-table-layout-row>
-      <bc-table-layout-row v-if="hint">
-        <bc-table-layout-cell v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
-        <bc-table-layout-cell :class="['w-full', 'p-1']">
-          <bc-text-field-label :text="hint" :class="[`${baseCss}-label`, 'text-right', labelsUppercase ? 'uppercase' : null]" />
+      <bc-table-layout-row role="none" v-if="hint">
+        <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
+        <bc-table-layout-cell role="none" :class="['w-full', 'p-1']">
+          <bc-text-field-label :id="`${id}-hint`" :text="hint" :class="[`${baseCss}-label`, 'text-right', labelsUppercase ? 'uppercase' : null]" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
+        <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
       </bc-table-layout-row>
     </bc-table-layout>
     <bc-reactive-style>

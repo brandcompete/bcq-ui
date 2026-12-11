@@ -1,9 +1,9 @@
 <template>
-  <bc-container :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="componentStyle" :inert="inert">
+  <bc-container role="group" :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="componentStyle" :inert="inert">
     <bc-container>
-      <bc-table-layout equal-cells x-align="center" y-align="middle">
-        <bc-table-layout-row>
-          <bc-table-layout-cell v-for="button in buttons" :class="[selection.includes(button.name) ? [`${baseCss}-btn-selected`, 'relative'] : null]">
+      <bc-table-layout role="none" equal-cells x-align="center" y-align="middle">
+        <bc-table-layout-row role="none">
+          <bc-table-layout-cell role="none" v-for="button in buttons" :class="[selection.includes(button.name) ? [`${baseCss}-btn-selected`, 'relative'] : null]">
             <bc-btn
               @click="onBtnClick(button.name)"
               block
@@ -11,6 +11,8 @@
               roundness="null"
               :icon-provider="iconProvider"
               :title="button.hint"
+              :aria-pressed="selection.includes(button.name) ? 'true' : 'false'"
+              :aria-label="button.label ? null : button.hint || button.name"
               :disabled="button.disabled"
               :inert="button.inert"
               :font-weight="fontWeight"
