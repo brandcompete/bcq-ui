@@ -8730,6 +8730,12 @@ body
 {
   padding: 4px 8px 8px 12px;
 }
+
+/* the label above the icon (not compact): both centered, as on horizontal tabs */
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button-stacked
+{
+  text-align: center;
+}
 .bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button > .flex
 {
   justify-content: flex-end;

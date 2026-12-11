@@ -115,7 +115,7 @@ export default {
     tabButtonWrapperCssClasses () {
       return [
         'pt-1',
-        this.compact ? ['flex', 'flex-row-reverse', 'align-items-center', 'justify-content-center'] : 'block'
+        this.compact ? ['flex', 'flex-row-reverse', 'align-items-center', 'justify-content-center'] : [`${this.baseCss}-tabs-buttons-button-stacked`, 'block']
       ]
     },
     tabButtonLabelCssClasses () {
@@ -412,6 +412,12 @@ export default {
 .bc-tabs.bc-tabs-vertical-end .bc-tabs-tabs-buttons-button
 {
   padding: 4px 8px 8px 12px;
+}
+
+/* the label above the icon (not compact): both centered, as on horizontal tabs */
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button-stacked
+{
+  text-align: center;
 }
 
 .bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button > .flex
