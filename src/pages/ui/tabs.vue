@@ -29,7 +29,7 @@
           :vertical="config.vertical"
           :placement="config.placement[0]">
           <bc-tabs-panel v-for="tabsPanel in config.tabs" :class="['p-2']" :icon="tabsPanel.icon" :disabled="tabsPanel.disabled" :label="tabsPanel.label">
-            <bc-lorem-ipsum :repeats="3" />
+            <bc-lorem-ipsum :repeats="6" />
           </bc-tabs-panel>
         </bc-tabs>
       </flat-card>
@@ -49,7 +49,7 @@
           <bc-tabs-panel v-for="panel in config.settings" :key="panel.label" :label="panel.label" :icon="panel.icon" :class="['px-4', 'py-2']">
             <bc-container :class="['text-lg', 'font-semibold', 'mb-2']" v-text="panel.title" />
             <bc-container :class="['text-sm', 'opacity-70', 'mb-3']" v-text="panel.text" />
-            <bc-lorem-ipsum :repeats="1" font-size="sm" />
+            <bc-lorem-ipsum :repeats="3" font-size="sm" />
           </bc-tabs-panel>
         </bc-tabs>
       </flat-card>
