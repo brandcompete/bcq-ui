@@ -756,6 +756,19 @@ export default {
   }
 }
 
+/* no sliding for those who ask their system for less motion */
+@media (prefers-reduced-motion: reduce)
+{
+  .bc-layout .bc-layout-sidebar,
+  .bc-layout:not(.bc-layout-floating-sidebars) .bc-layout-main,
+  .bc-layout .bc-layout-header,
+  .bc-layout .bc-layout-footer,
+  .bc-layout .bc-layout-floating-sidebars-blocker
+  {
+    transition: none;
+  }
+}
+
 /* the dragged sidebar and what follows it move with the finger, not behind it */
 .bc-layout.bc-layout-dragging .bc-layout-sidebar,
 .bc-layout.bc-layout-dragging .bc-layout-main,

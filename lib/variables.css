@@ -14,7 +14,7 @@
   --font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   /* sidebars easing */
-  --sidebars-easing: .2s cubic-bezier(.4, 0, .2, 1);
+  --sidebars-easing: .4s cubic-bezier(.32, .72, 0, 1);
 
   /* backdrop blur */
   --backdrop-blur: blur(4px);
