@@ -86,6 +86,7 @@
         "icon": ["String", false, "undefined", "Optional component <a href='/ui/icon' v-link>icon</a>"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
+        "labels": ["Object", false, "{}", "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ dismiss: 'Remove' }</code>, the name of the dismiss button"],
         "padding": ["Array", false, "['p-1']", "An array of CSS padding classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "tag": ["String", false, "'div'", "HTML tag or Vue component. If you set <code>'a'</code> or <code>'router-link'</code>, you need to provide <code>'href'</code> or <code>'to'</code> attributes"],

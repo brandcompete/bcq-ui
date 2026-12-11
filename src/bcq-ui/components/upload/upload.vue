@@ -1,9 +1,9 @@
 <template>
   <bc-container :data-upload="name" :inert="inert || loading" :block="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="componentStyle">
     <bc-container :class="innerWrapperCssClasses">
-      <bc-table-layout y-align="middle">
-        <bc-table-layout-row>
-          <bc-table-layout-cell x-align="left">
+      <bc-table-layout role="none" y-align="middle">
+        <bc-table-layout-row role="none">
+          <bc-table-layout-cell role="none" x-align="left">
             <bc-container tag="label" :for="id" :class="['block', 'w-full']">
               <bc-async-form :form-data="{}">
                 <bc-btn block @click="clickUploadInput" :class="[clearable ? 'border-noround-right' : null]" :icon-provider="iconProvider" elevation="none" :roundness="roundness" :icon-left="iconLeft" :icon-right="iconRight" :loading="loading" :font-weight="labelsFontWeight" :uppercase="labelsUppercase" :size="size" :color="color" :variant="variant">{{ label }}</bc-btn>
@@ -11,8 +11,8 @@
               </bc-async-form>
             </bc-container>
           </bc-table-layout-cell>
-          <bc-table-layout-cell x-align="left" v-if="clearable" :class="[`${baseCss}-clearable-cell`]">
-            <bc-btn block @click="reset" :inert="!isReady || loading" :icon-provider="iconProvider" :icon="iconClearable" elevation="none" :roundness="roundness" :size="size" :color="color" :variant="variant" :class="['border-noround-left']" />
+          <bc-table-layout-cell role="none" x-align="left" v-if="clearable" :class="[`${baseCss}-clearable-cell`]">
+            <bc-btn block @click="reset" :aria-label="currentLabels.clear" :title="currentLabels.clear" :inert="!isReady || loading" :icon-provider="iconProvider" :icon="iconClearable" elevation="none" :roundness="roundness" :size="size" :color="color" :variant="variant" :class="['border-noround-left']" />
           </bc-table-layout-cell>
         </bc-table-layout-row>
       </bc-table-layout>
@@ -32,7 +32,9 @@
               <bc-list-item-content-sub-title v-if="file.fileTooBig" v-text="messageFileTooBig" />
             </bc-list-item-content>
             <bc-list-item-icon v-if="clearable">
-              <bc-icon :class="['cursor-pointer']" :name="iconClearable" @click="removeFile(index)" />
+              <button type="button" :title="currentLabels.remove.replace('{name}', file.name)" :aria-label="currentLabels.remove.replace('{name}', file.name)" :class="[`${baseCss}-remove`, 'cursor-pointer']" @click="removeFile(index)">
+                <bc-icon :name="iconClearable" />
+              </button>
             </bc-list-item-icon>
           </bc-list-item>
         </bc-list>
@@ -42,6 +44,11 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+
+const DEFAULT_LABELS = {
+  clear: 'Remove all files',
+  remove: 'Remove {name}'
+}
 
 export default {
   name: 'BcUpload',
@@ -61,6 +68,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     componentCssClasses () {
       return [
         this.baseCss,
@@ -149,6 +162,12 @@ export default {
     label: {
       type: String,
       default: 'Choose File...'
+    },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
     },
     labelsUppercase: {
       type: Boolean,
@@ -307,6 +326,23 @@ export default {
 }
 </script>
 <style>
+/* the remove button: only the icon shows */
+.bc-upload .bc-upload-remove
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+
+.bc-upload .bc-upload-remove:focus-visible
+{
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px currentColor;
+}
+
 .bc-upload .bc-upload-clearable-cell
 {
   width: var(--icon-cell-width);

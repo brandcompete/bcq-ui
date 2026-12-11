@@ -100,6 +100,7 @@
         "icon-right": ["String", false, "undefined", "Optional right icon"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "label": ["String", false, "'Choose File...'", "Component label"],
+        "labels": ["Object", false, "{}", "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ clear: 'Remove all files', remove: 'Remove {name}' }</code>, the names of the clear button and of each file's remove button"],
         "labels-font-weight": ["String", false, "'normal'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
         "labels-uppercase": ["Boolean", false, false, "Sets all of the component labels to uppercase"],
         "loading": ["Boolean", false, false, "Sets the component to <code>inert</code> and shows a loading indicator"],

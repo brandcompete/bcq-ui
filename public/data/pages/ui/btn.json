@@ -77,7 +77,7 @@
         "elevation": ["String", false, "'sm'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
         "font-weight": ["String", false, "'medium'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
         "href": ["String", false, "undefined", "HTML <code>href</code> attribute if the <code>tag</code> prop is <code>'a'</code>"],
-        "icon": ["String", false, "undefined", "Optional component <a href='/ui/icons' v-link>icon</a>. If <code>icon</code> is set, label is not shown. For buttons with icons, check the <code>icon-left</code> and <code>icon-right</code> props"],
+        "icon": ["String", false, "undefined", "Optional component <a href='/ui/icons' v-link>icon</a>. If <code>icon</code> is set, label is not shown. For buttons with icons, check the <code>icon-left</code> and <code>icon-right</code> props. Icons are hidden from screen readers, so give an icon-only button a name with an <code>aria-label</code> or <code>title</code> attribute"],
         "icon-left": ["String", false, "undefined", "Optional component <a href='/ui/icons' v-link>icon</a> that will render on the left side of the button label"],
         "icon-loading": ["String", false, "'loading'", "Loading <a href='/ui/icons' v-link>icon</a> for the <code>loading</code> prop"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],

@@ -1170,7 +1170,7 @@
             {
               "name": "icon",
               "type": "string",
-              "description": "Optional component <a href='https://bcq-ui.brandcompete.com/ui/icons/'>icon</a>. If <code>icon</code> is set, label is not shown. For buttons with icons, check the <code>icon-left</code> and <code>icon-right</code> props"
+              "description": "Optional component <a href='https://bcq-ui.brandcompete.com/ui/icons/'>icon</a>. If <code>icon</code> is set, label is not shown. For buttons with icons, check the <code>icon-left</code> and <code>icon-right</code> props. Icons are hidden from screen readers, so give an icon-only button a name with an <code>aria-label</code> or <code>title</code> attribute"
             },
             {
               "name": "icon-left",
@@ -2103,6 +2103,12 @@
               "type": "boolean",
               "default": "false",
               "description": "Disables the component without a visual clue"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ dismiss: 'Remove' }</code>, the name of the dismiss button"
             },
             {
               "name": "padding",
@@ -6851,6 +6857,12 @@
               "description": "Optional trigger icon hint"
             },
             {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ toggle: 'Actions' }</code>, the name of the trigger button when there is no <code>label</code>"
+            },
+            {
               "name": "position",
               "type": "string",
               "default": "'static'",
@@ -8973,6 +8985,12 @@
               "type": "string",
               "default": "'Choose File...'",
               "description": "Component label"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ clear: 'Remove all files', remove: 'Remove {name}' }</code>, the names of the clear button and of each file's remove button"
             },
             {
               "name": "labels-font-weight",

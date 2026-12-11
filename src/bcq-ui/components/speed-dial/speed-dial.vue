@@ -2,9 +2,10 @@
   <bc-container @click.stop.prevent :class="componentCssClasses" :style="componentStyle">
     <ul :class="listCssClasses">
       <li :class="triggerItemCssClasses">
-        <bc-btn @click="toggle" :title="label" :roundness="roundness" :color="color" :icon-provider="iconProvider" :variant="variant" :icon="icon" :elevation="elevation" :size="size" />
+        <bc-btn @click="toggle" :title="label" :aria-label="label || currentLabels.toggle" :aria-expanded="expanded ? 'true' : 'false'" :roundness="roundness" :color="color" :icon-provider="iconProvider" :variant="variant" :icon="icon" :elevation="elevation" :size="size" />
       </li>
-      <li v-for="(item, index) in items" :class="itemCssClasses" :style="itemStyle(index)">
+      <!-- closed: the items are out of the Tab order and hidden from screen readers -->
+      <li v-for="(item, index) in items" :inert="!expanded" :class="itemCssClasses" :style="itemStyle(index)">
         <bc-btn @click="onItemClick(item)" :title="item.label" :roundness="item.roundness || roundness" :color="item.color || color" :icon-provider="item.iconProvider || iconProvider" :variant="item.variant || variant" :icon="item.icon" :elevation="item.elevation || elevation" :size="item.size || size" />
       </li>
     </ul>
@@ -12,6 +13,11 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+
+// the trigger's name without a label
+const DEFAULT_LABELS = {
+  toggle: 'Actions'
+}
 
 export default {
   name: 'BcSpeedDial',
@@ -33,6 +39,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     triggerItemCssClasses () {
       return [
         this.itemsPadding,
@@ -125,6 +137,12 @@ export default {
     },
     label: {
       type: String
+    },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
     },
     position: {
       type: String,

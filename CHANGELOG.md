@@ -11,10 +11,9 @@
 * bc-dialog-box: announced as a (modal) dialog named by its title; a modal one takes and returns the focus and keeps Tab inside; Escape closes it unless persistent without a dismiss button; new labels prop
 * bc-checkbox, bc-radio, bc-switcher: reachable with the keyboard (their native inputs are focusable, with a focus ring), bc-switcher announced as a switch
 * bc-rating: a radio group for screen readers and the keyboard (arrow keys, Home, End); new labels prop
-* bc-alert, bc-snackbar: the dismiss icon is a keyboard-focusable button named by the new labels prop
 * bc-icon, bc-svg-icon: hidden from screen readers unless given a role or an aria-label
-* bc-alert: announced to screen readers, at once for danger/caution colors, politely for the others
-* bc-snackbar: messages are announced to screen readers (danger ones at once); the hidden snackbar's dismiss button is out of the Tab order
+* bc-alert: announced to screen readers, at once for danger/caution colors, politely for the others; the dismiss icon is a keyboard-focusable button named by the new labels prop
+* bc-snackbar: messages are announced to screen readers (danger ones at once); the dismiss icon is a keyboard-focusable button named by the new labels prop, out of the Tab order while hidden
 * bc-progressbar: a progressbar for screen readers, named by its label, with its value; new labels prop
 * bc-meter-group: the items are meters named by their labels, in a group named by the label
 * bc-pager: a navigation landmark with named buttons and the current page marked; new labels prop
@@ -24,6 +23,10 @@
 * bc-slider, bc-range-slider: the inputs are named by the label and described by the hint, the range slider's thumbs as minimum and maximum; new labels prop on bc-range-slider
 * bc-text-field: the input is named by its label alone, described by the hint and marked invalid on error; the clear icon is a keyboard-focusable button; new labels prop
 * bc-btn-group: a group for screen readers, the buttons announcing whether they are pressed, icon-only ones named by their hint
+* bc-btn: busy for screen readers while loading, keeping its label as its name
+* bc-speed-dial: the trigger is named and announces whether it is expanded, closed items are out of the Tab order; new labels prop
+* bc-chip: the dismiss icon is a keyboard-focusable "Remove" button (also in bc-chip-input); new labels prop
+* bc-upload: the clear and remove-file icons are named buttons; new labels prop
 * utility classes: new sr-only class, which hides an element visually but keeps it for screen readers
 
 ## [3.13.1] - 2026-12-11

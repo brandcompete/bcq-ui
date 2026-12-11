@@ -1,11 +1,11 @@
 <template>
-  <component :is="tag" :to="to" :href="href" :style="style" :disabled="tag === 'button' ? disabled : null" :type="tag === 'button' ? type : null" :class="componentCssClasses">
-    <bc-table-layout :class="[`text-${size}`, 'inline-table', 'w-auto']" y-align="middle">
-      <bc-table-layout-row>
-        <bc-table-layout-cell v-if="iconLeft" x-align="right" :class="[`${baseCss}-icon`, `${baseCss}-icon-left`]">
+  <component :is="tag" :to="to" :href="href" :style="style" :disabled="tag === 'button' ? disabled : null" :type="tag === 'button' ? type : null" :aria-busy="loading ? 'true' : null" :class="componentCssClasses">
+    <bc-table-layout role="none" :class="[`text-${size}`, 'inline-table', 'w-auto']" y-align="middle">
+      <bc-table-layout-row role="none">
+        <bc-table-layout-cell role="none" v-if="iconLeft" x-align="right" :class="[`${baseCss}-icon`, `${baseCss}-icon-left`]">
           <bc-icon v-if="iconLeft" :name="iconLeft" :provider="iconProvider" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell x-align="center" :class="[`${baseCss}-label-cell`]">
+        <bc-table-layout-cell role="none" x-align="center" :class="[`${baseCss}-label-cell`]">
           <template v-if="icon && (!iconLeft && !iconRight) && !loading">
             <div :class="labelCssClasses">{{ baseCss }}</div>
             <bc-icon :provider="iconProvider" :name="icon" :class="[`${baseCss}-icon-only`]" />
@@ -15,7 +15,7 @@
           </div>
           <bc-icon v-if="loading" :provider="iconProvider" :name="iconLoading" :class="['animate-spin']" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell v-if="iconRight" x-align="left" :class="[`${baseCss}-icon`, `${baseCss}-icon-right`]">
+        <bc-table-layout-cell role="none" v-if="iconRight" x-align="left" :class="[`${baseCss}-icon`, `${baseCss}-icon-right`]">
           <bc-icon v-if="iconRight" :name="iconRight" :provider="iconProvider" />
         </bc-table-layout-cell>
       </bc-table-layout-row>
@@ -328,5 +328,13 @@ export default {
   visibility: hidden;
   padding-left: 0;
   padding-right: 0;
+}
+
+/* while loading the label stays the button's name for screen readers (opacity, not visibility); the icon-only
+   button's hidden label is a placeholder text, kept from them */
+.bc-btn.bc-btn-loading .bc-btn-label
+{
+  opacity: 0;
+  visibility: visible;
 }
 </style>

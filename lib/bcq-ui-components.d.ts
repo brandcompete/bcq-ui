@@ -546,6 +546,7 @@ declare module 'vue' {
       iconProvider?: string
       /** @default false */
       inert?: boolean
+      labels?: Record<string, any>
       padding?: any[]
       /** @default 'full' */
       roundness?: string
@@ -1761,6 +1762,7 @@ declare module 'vue' {
       items?: any[]
       itemsPadding?: any[]
       label?: string
+      labels?: Record<string, any>
       /** @default 'static' */
       position?: string
       /** @default true */
@@ -2313,6 +2315,7 @@ declare module 'vue' {
       inert?: boolean
       /** @default 'Choose File...' */
       label?: string
+      labels?: Record<string, any>
       /** @default false */
       labelsUppercase?: boolean
       /** @default 'normal' */

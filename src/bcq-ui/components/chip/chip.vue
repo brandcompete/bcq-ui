@@ -1,17 +1,19 @@
 <template>
   <bc-container v-if="visible" :tag="tag" :inert="inert" :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="componentStyle">
-    <bc-table-layout y-align="middle">
-      <bc-table-layout-row>
-        <bc-table-layout-cell v-if="icon" :class="[`${baseCss}-icon-cell`, padding]" x-align="center">
+    <bc-table-layout role="none" y-align="middle">
+      <bc-table-layout-row role="none">
+        <bc-table-layout-cell role="none" v-if="icon" :class="[`${baseCss}-icon-cell`, padding]" x-align="center">
           <bc-icon :name="icon" :provider="iconProvider" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell x-align="center" :class="[icon ? null : 'pl-3', dismissible ? null : 'pr-3', 'w-full', !icon && !dismissible ? 'py-1' : null]">
+        <bc-table-layout-cell role="none" x-align="center" :class="[icon ? null : 'pl-3', dismissible ? null : 'pr-3', 'w-full', !icon && !dismissible ? 'py-1' : null]">
           <div :class="['truncate', width ? ['w-11', 'm-auto'] : null]">
             <slot />
           </div>
         </bc-table-layout-cell>
-        <bc-table-layout-cell v-if="dismissible" :class="[`${baseCss}-icon-cell`, padding]" x-align="center">
-          <bc-icon :name="dismissIcon" :provider="iconProvider" @click="$emit('update:visible', false)" :class="['cursor-pointer']" />
+        <bc-table-layout-cell role="none" v-if="dismissible" :class="[`${baseCss}-icon-cell`, padding]" x-align="center">
+          <button type="button" :title="currentLabels.dismiss" :aria-label="currentLabels.dismiss" :class="[`${baseCss}-dismiss`, 'cursor-pointer']" @click="$emit('update:visible', false)">
+            <bc-icon :name="dismissIcon" :provider="iconProvider" />
+          </button>
         </bc-table-layout-cell>
       </bc-table-layout-row>
     </bc-table-layout>
@@ -19,6 +21,10 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+
+const DEFAULT_LABELS = {
+  dismiss: 'Remove'
+}
 
 export default {
   name: 'BcChip',
@@ -34,6 +40,12 @@ export default {
     'update:visible'
   ],
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     componentStyle () {
       return {
         width: this.width
@@ -104,6 +116,12 @@ export default {
       type: Boolean,
       default: false,
     },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
+    },
     padding: {
       type: Array,
       default () {
@@ -137,6 +155,23 @@ export default {
 }
 </script>
 <style>
+/* the dismiss button: only the icon shows */
+.bc-chip .bc-chip-dismiss
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+
+.bc-chip .bc-chip-dismiss:focus-visible
+{
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px currentColor;
+}
+
 .bc-chip .bc-chip-icon-cell
 {
   min-width: var(--icon-cell-width);

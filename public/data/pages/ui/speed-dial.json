@@ -117,6 +117,7 @@
         "items": ["Array", false, "[]", "Items array (check the example above)"],
         "items-padding": ["Array", false, "['p-1']", "An array of CSS padding classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "label": ["String", false, "undefined", "Optional trigger icon hint"],
+        "labels": ["Object", false, "{}", "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ toggle: 'Actions' }</code>, the name of the trigger button when there is no <code>label</code>"],
         "position": ["String", false, "'static'", "One of <code>'static'</code>, <code>'relative'</code>, <code>'absolute'</code>, <code>'fixed'</code> or <code>'sticky'</code>"],
         "rotate-icon-on-expand": ["Boolean", false, true, "Rotate the trigger icon to 45 degrees when actions are expanded"],
         "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],

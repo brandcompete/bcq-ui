@@ -6704,6 +6704,14 @@ body
   padding-right: 0;
 }
 
+/* while loading the label stays the button's name for screen readers (opacity, not visibility); the icon-only
+   button's hidden label is a placeholder text, kept from them */
+.bc-btn.bc-btn-loading .bc-btn-label
+{
+  opacity: 0;
+  visibility: visible;
+}
+
 .bc-btn-group .bc-btn-group-btn-selected::after
 {
   content: '';
@@ -6912,6 +6920,21 @@ body
   box-shadow: 0 0 0 2px currentColor;
 }
 
+/* the dismiss button: only the icon shows */
+.bc-chip .bc-chip-dismiss
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+.bc-chip .bc-chip-dismiss:focus-visible
+{
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px currentColor;
+}
 .bc-chip .bc-chip-icon-cell
 {
   min-width: var(--icon-cell-width);
@@ -8867,6 +8890,21 @@ to
 }
 }
 
+/* the remove button: only the icon shows */
+.bc-upload .bc-upload-remove
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+.bc-upload .bc-upload-remove:focus-visible
+{
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px currentColor;
+}
 .bc-upload .bc-upload-clearable-cell
 {
   width: var(--icon-cell-width);
