@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.14.0
+ * Becquerel UI for Vue3 v3.15.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -458,6 +458,60 @@ declare module 'vue' {
       color?: string
       /** @default 'solid' */
       variant?: string
+    }>
+    BcCarousel: DefineComponent<{
+      /** @default true */
+      arrows?: boolean
+      /** @default false */
+      autoplay?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default true */
+      dots?: boolean
+      /** @default false */
+      dotsInside?: boolean
+      /** @default 400 */
+      duration?: number
+      /** @default 'none' */
+      elevation?: string
+      /** @default 0 */
+      gap?: number
+      height?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      /** @default 5000 */
+      interval?: number
+      labels?: Record<string, any>
+      /** @default false */
+      loop?: boolean
+      /** @default 'chevron-right' */
+      nextIcon?: string
+      /** @default 'pause' */
+      pauseIcon?: string
+      /** @default false */
+      pauseOnHover?: boolean
+      /** @default 'play' */
+      playIcon?: string
+      /** @default 'chevron-left' */
+      previousIcon?: string
+      /** @default 'md' */
+      roundness?: string
+      /** @default 0 */
+      slide?: number
+      /** @default 1 */
+      slidesPerView?: number
+      /** @default true */
+      swipe?: boolean
+      /** @default 'slide' */
+      transition?: string
+      'onUpdate:slide'?: (...args: any[]) => any
+    }>
+    BcCarouselSlide: DefineComponent<{
+      label?: string
     }>
     BcCheckbox: DefineComponent<{
       /** @default true */

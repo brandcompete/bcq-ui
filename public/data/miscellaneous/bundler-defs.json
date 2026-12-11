@@ -16,6 +16,7 @@
     "CardText",
     "CardTitle",
     "CardActions",
+    "CarouselSlide",
     "CollapsibleItem",
     "GridCol",
     "ListItem",
@@ -286,6 +287,23 @@
     },
     {
       "name": "CardTitle",
+      "dependencies": {
+        "components": [],
+        "directives": []
+      }
+    },
+    {
+      "name": "Carousel",
+      "dependencies": {
+        "components": [
+          "CarouselSlide",
+          "Icon"
+        ],
+        "directives": []
+      }
+    },
+    {
+      "name": "CarouselSlide",
       "dependencies": {
         "components": [],
         "directives": []

@@ -138,6 +138,22 @@ Plan, in order:
    `unplugin-vue-components` + the resolver in `vite.config` instead of `app.use(BcqUi)`; the StackBlitz projects
    follow the template automatically.
 
+**The Library Bundler page** (`/getting-started/bundler`, `render: false` in the router), decided 2026-12-11: it stays
+hidden and goes once steps 1-2 are done; don't invest in it, and new components no longer need a hand-written
+`bundler-defs.json` entry. Why it can't simply be shown again:
+
+- Its output imports `bcq-ui/src/bcq-ui/components/...`, which only resolves in a copy of the repo: `package.json`
+  `exports` blocks deep imports into the published `src/` (only `.`, `./style.css`, `./lib/*`, `./source`).
+- Its `lib.js` template (`public/code/lib.js`) lacks `elevation.css`, so the `shadow-*` classes would do nothing.
+- `bundler-defs.json` dependencies are hand-written and far behind the templates: e.g. `ContextMenu`, `Tooltip`,
+  `SplitBtn` render `<bc-popover>` and list items without listing them, `DataTable` misses about ten (popover, date
+  picker, dropdown, pager, checkbox, btn-group, ...), `DialogBox` its card parts; `Editor` has no entry.
+- Nothing builds its output, so it keeps drifting.
+
+If it were ever wanted before steps 1-2: generate the dependencies from the components' `<bc-*>` tags (all of them,
+including those pulled in through other components) in a `bcq-cli` step, generate the CSS list from
+`src/bcq-ui/index.js`, add a `"./src/*"` export, and build a scaffolded project with a generated bundle to prove it.
+
 Open questions and limits:
 
 - **App-wide singletons** opened through the event bus (`<bc-tooltip>`, `<bc-context-menu>`, `<bc-snackbar>`,

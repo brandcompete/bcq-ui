@@ -51,6 +51,7 @@ const PageBcBtn = () => import('../pages/ui/btn.vue')
 const PageBcBtnGroup = () => import('../pages/ui/btn-group.vue')
 const PageBcCalendar = () => import('../pages/ui/calendar.vue')
 const PageBcCard = () => import('../pages/ui/card.vue')
+const PageBcCarousel = () => import('../pages/ui/carousel.vue')
 const PageBcChip = () => import('../pages/ui/chip.vue')
 const PageBcCollapsible = () => import('../pages/ui/collapsible.vue')
 const PageBcColorPicker = () => import('../pages/ui/color-picker.vue')
@@ -490,6 +491,14 @@ const routes = [{
   icon: 'cards',
   name: 'PageBcCard',
   meta: meta.card
+}, {
+  path: '/ui/carousel',
+  component: PageBcCarousel,
+  render: true,
+  category: 'ui',
+  icon: 'view-carousel',
+  name: 'PageBcCarousel',
+  meta: meta.carousel
 }, {
   path: '/ui/chip',
   component: PageBcChip,

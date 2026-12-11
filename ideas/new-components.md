@@ -2,7 +2,7 @@
 
 Status: **ideas** (notes from 2026-12-02, section 4 from 2026-12-11). Done and removed from this list: the calendar, date picker, time picker and
 command palette (2026-12-07), input masks (3.9.0), the terminal's display mode (3.10.0), the checkbox group (3.11.0), the
-splitter, the pricing table and vertical tabs (3.14.0).
+splitter, the pricing table and vertical tabs (3.14.0), the carousel (3.15.0).
 
 Picked to fill the gaps users notice first. Most of these can be assembled from existing components.
 
@@ -13,8 +13,6 @@ the common props (`color: 'primary'`, `variant`, `size`, `roundness`, `elevation
 
 ## 1. Smaller additions
 
-- **`<bc-carousel>`**: slides (default slot, one child per slide), arrows, dots, swipe (pointer events), `autoplay`
-  with `interval`, `loop`, `v-model:slide`. Combines well with `bc-lazy-image` / `bc-ambient-image`.
 - **`<bc-copy-btn>`**: a `bc-btn` that copies its `text` prop and briefly shows a check icon
   (`copied-icon`, `copied-duration`), emitting `copy`. The docs site already has the clipboard logic
   (`copyToClipboard` in `src/mixins/methods.js`) to move into the library.
@@ -23,6 +21,17 @@ the common props (`color: 'primary'`, `variant`, `size`, `roundness`, `elevation
   name → handler (returning text, line objects or a Promise; unknown names print "command not found"), a `command`
   event for handling input in the app, built-ins `clear` and `help`, the output area as `role="log"`. The docs
   site's install commands (`install-bcq`) use the display mode; the development command list could too.
+
+- **`<bc-tabs>` `swipeable`** (noted 2026-12-11, on hold): the panels slide when the tab changes, and swiping the
+  content switches tabs, through an internal `<bc-carousel>` (no arrows or dots) synced with `v-model:default-tab`.
+  Today bc-tabs reads its panels once on mount and shows the selected one by removing `hidden`; the carousel needs all
+  panels rendered in its track as registered slides. So `<bc-tabs-panel>` would detect the carousel (inject
+  `bcCarousel`) and register as a slide while keeping `role="tabpanel"`, and the carousel needs two internal options:
+  leaving the slide ARIA (`role="group"`, "slide") to the panels, and turning off its own Left/Right keys (the tablist
+  uses them). Open question: the panels' height, either the tallest panel (simple, empty space under short tabs) or
+  the current panel's height, animated. Vertical tabs keep a horizontal swipe for the panels. Combining a plain
+  `bc-tabs` with empty panels and a separate carousel looks right but points the tabs at empty panels, so it isn't a
+  pattern to recommend.
 
 ## 2. Form components
 

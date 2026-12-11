@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "pageTitle": "Carousel for Vue3",
+    "keywords": [
+      "carousel",
+      "slider",
+      "slideshow",
+      "slide show",
+      "image slider",
+      "gallery",
+      "swipe",
+      "autoplay",
+      "slides",
+      "fade"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/carousel.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/carousel.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "transitions": [
+      "slide",
+      "fade"
+    ],
+    "transition": [
+      "slide"
+    ],
+    "intervals": [
+      "3000",
+      "5000",
+      "8000"
+    ],
+    "interval": [
+      "5000"
+    ],
+    "roundnesses": [
+      "none",
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "roundness": [
+      "md"
+    ],
+    "arrows": true,
+    "dots": true,
+    "dotsInside": true,
+    "loop": true,
+    "autoplay": true,
+    "pauseOnHover": false,
+    "swipe": true,
+    "slides": [{
+      "src": "/images/guitars/aurellia-egotalker-iv/image-01.jpg",
+      "title": "Aurellia Egotalker IV",
+      "text": "Swipe, drag with the mouse, or use the arrows and dots."
+    }, {
+      "src": "/images/guitars/jackson-raiders/image-01.jpg",
+      "title": "Jackson Raiders",
+      "text": "Focus the carousel and use the arrow keys, Home and End."
+    }, {
+      "src": "/images/guitars/strandberg-boden-prog-7/image-01.jpg",
+      "title": "Strandberg Boden Prog 7",
+      "text": "With autoplay, the slides move on every interval."
+    }, {
+      "src": "/images/guitars/aurellia-egotalker-iii/image-01.jpg",
+      "title": "Aurellia Egotalker III",
+      "text": "Autoplay waits while the keyboard focus is in the carousel."
+    }, {
+      "src": "/images/guitars/ibanez-s520wk/image-01.jpg",
+      "title": "Ibanez S520WK",
+      "text": "Switch the transition to fade to cross-fade the slides."
+    }, {
+      "src": "/images/guitars/jackson-scratches/image-01.jpg",
+      "title": "Jackson Scratches",
+      "text": "Slides can hold anything: images, cards, text or forms."
+    }, {
+      "src": "/images/guitars/jackson-chris-broderick-pro-7/image-01.jpg",
+      "title": "Jackson Chris Broderick Pro 7",
+      "text": "With loop, the last slide is followed by the first one."
+    }],
+    "cards": [{
+      "src": "/images/guitars/aurellia-egotalker-ii/image-01.jpg",
+      "title": "Egotalker II",
+      "price": "€ 1,890"
+    }, {
+      "src": "/images/guitars/bc-rich-stealth/image-01.jpg",
+      "title": "BC Rich Stealth",
+      "price": "€ 990"
+    }, {
+      "src": "/images/guitars/epiphone-les-paul-mkh/image-01.jpg",
+      "title": "Les Paul MKH",
+      "price": "€ 1,190"
+    }, {
+      "src": "/images/guitars/esp-mh-100-acid-martin/image-01.jpg",
+      "title": "ESP MH-100",
+      "price": "€ 690"
+    }, {
+      "src": "/images/guitars/esp-sv-acid-martin/image-01.jpg",
+      "title": "ESP SV",
+      "price": "€ 740"
+    }, {
+      "src": "/images/guitars/etherial-egotalker/image-01.jpg",
+      "title": "Etherial Egotalker",
+      "price": "€ 2,150"
+    }]
+  },
+  "documentation": {
+    "bc-carousel": {
+      "props": {
+        "<code>v-model:</code>slide": ["Number", false, 0, "The index of the current slide (zero-based); with <code>slides-per-view</code> the first visible one"],
+        "arrows": ["Boolean", false, true, "Shows the previous/next buttons over the slides; without <code>loop</code> they hide at the ends"],
+        "autoplay": ["Boolean", false, false, "Moves to the next slide every <code>interval</code> and shows a play/pause button. It waits while the keyboard focus is in the carousel, the mouse is over it (with <code>pause-on-hover</code>), a slide is dragged or the page is hidden, and starts paused when the user prefers reduced motion. Without <code>loop</code> it starts over after the last slide"],
+        "color": ["String", false, "primary", "The color of the current dot and the focus rings"],
+        "disabled": ["Boolean", false, false, "Disables the arrows, dots, swiping and autoplay"],
+        "dots": ["Boolean", false, true, "Shows one dot per position, the current one highlighted"],
+        "dots-inside": ["Boolean", false, false, "Shows the dots (and the play/pause button) over the bottom of the slides instead of below them"],
+        "duration": ["Number", false, 400, "The length of the slide/fade animation in milliseconds"],
+        "elevation": ["String", false, "none", "The shadow of the slides area"],
+        "gap": ["Number", false, 0, "The space between slides in px, with <code>slides-per-view</code>"],
+        "height": ["String", false, "undefined", "A fixed height for the slides area (e.g. <code>360px</code>); without it, the tallest slide decides"],
+        "icon-provider": ["String", false, "mdi", "The icon provider of the arrow and play/pause icons"],
+        "inert": ["Boolean", false, false, "Makes the whole carousel inert"],
+        "interval": ["Number", false, 5000, "Milliseconds between the slides with <code>autoplay</code>"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults: <code>carousel</code>, <code>dots</code>, <code>goTo</code> (<code>{index}</code>), <code>next</code>, <code>pause</code>, <code>play</code>, <code>previous</code>, <code>slide</code> (<code>{index} of {total}</code>)"],
+        "loop": ["Boolean", false, false, "The last slide is followed by the first one (and the other way round): the slides move on instead of rewinding"],
+        "next-icon": ["String", false, "chevron-right", "The icon of the next button"],
+        "pause-icon": ["String", false, "pause", "The icon of the pause button"],
+        "pause-on-hover": ["Boolean", false, false, "Autoplay waits while the mouse is over the carousel"],
+        "play-icon": ["String", false, "play", "The icon of the play button"],
+        "previous-icon": ["String", false, "chevron-left", "The icon of the previous button"],
+        "roundness": ["String", false, "md", "The roundness of the slides area"],
+        "slides-per-view": ["Number", false, 1, "How many slides are shown side by side; the carousel moves one slide at a time"],
+        "swipe": ["Boolean", false, true, "Lets touch, pen and mouse drag the slides; a short press still clicks what is in the slide"],
+        "transition": ["String", false, "slide", "<code>slide</code> or <code>fade</code> (fade shows one slide at a time)"]
+      },
+      "slots": {
+        "default": ["The slides: <code>&lt;bc-carousel-slide&gt;</code> components"]
+      },
+      "events": {
+        "update:slide": ["Number", "Emitted on updating the <code>v-model:slide</code>"]
+      },
+      "methods": {
+        "goTo(index)": ["undefined", "Moves to a slide"],
+        "next()": ["undefined", "Moves to the next slide"],
+        "pause()": ["undefined", "Stops autoplay"],
+        "play()": ["undefined", "Starts autoplay (needs the <code>autoplay</code> prop)"],
+        "previous()": ["undefined", "Moves to the previous slide"]
+      }
+    },
+    "bc-carousel-slide": {
+      "props": {
+        "label": ["String", false, "undefined", "The slide's name for screen readers, instead of \"1 of 5\""]
+      },
+      "slots": {
+        "default": ["The slide's content"]
+      },
+      "events": {},
+      "methods": {}
+    }
+  }
+}

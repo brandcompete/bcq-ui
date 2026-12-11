@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.14.0
+ * Becquerel UI for Vue3 v3.15.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -6899,6 +6899,185 @@ body
   border-radius: inherit;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
+}
+
+.bc-carousel
+{
+  --bc-carousel-accent: var(--bc-carousel-accent-light);
+  --bc-carousel-dot: rgba(0, 0, 0, .25);
+  --bc-carousel-arrow-background: rgba(255, 255, 255, .85);
+  --bc-carousel-arrow-color: #212121;
+  min-width: 0;
+}
+.bc-app-theme-dark .bc-carousel
+{
+  --bc-carousel-accent: var(--bc-carousel-accent-dark);
+  --bc-carousel-dot: rgba(255, 255, 255, .3);
+  --bc-carousel-arrow-background: rgba(33, 33, 33, .85);
+  --bc-carousel-arrow-color: #fff;
+}
+.bc-carousel .bc-carousel-viewport-swipe
+{
+  touch-action: pan-y pinch-zoom;
+}
+.bc-carousel.bc-carousel-dragging .bc-carousel-viewport
+{
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bc-carousel .bc-carousel-track
+{
+  --bc-carousel-step: calc((100% - (var(--bc-carousel-per-view) - 1) * var(--bc-carousel-gap)) / var(--bc-carousel-per-view) + var(--bc-carousel-gap));
+  column-gap: var(--bc-carousel-gap);
+  transition: transform var(--bc-carousel-duration) cubic-bezier(.25, .8, .25, 1);
+  will-change: transform;
+}
+.bc-carousel.bc-carousel-dragging .bc-carousel-track
+{
+  transition: none;
+}
+.bc-carousel.bc-carousel-transition-slide .bc-carousel-slide
+{
+  flex: 0 0 calc((100% - (var(--bc-carousel-per-view) - 1) * var(--bc-carousel-gap)) / var(--bc-carousel-per-view));
+  min-width: 0;
+}
+.bc-carousel.bc-carousel-transition-slide .bc-carousel-track
+{
+  display: flex;
+}
+
+/* fade: the slides share one grid cell, the track takes the tallest */
+.bc-carousel.bc-carousel-transition-fade .bc-carousel-track
+{
+  display: grid;
+  grid-template-columns: 100%;
+}
+.bc-carousel.bc-carousel-transition-fade .bc-carousel-slide
+{
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  transition: opacity var(--bc-carousel-duration) ease;
+}
+.bc-carousel.bc-carousel-transition-fade .bc-carousel-slide.bc-carousel-slide-current
+{
+  opacity: 1;
+  z-index: 1;
+}
+.bc-carousel .bc-carousel-arrow
+{
+  top: 50%;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  font-size: 24px;
+  background: var(--bc-carousel-arrow-background);
+  color: var(--bc-carousel-arrow-color);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+  transform: translateY(-50%);
+  transition: opacity .2s ease, background-color .2s ease;
+}
+.bc-carousel .bc-carousel-arrow-previous
+{
+  left: 8px;
+}
+.bc-carousel .bc-carousel-arrow-next
+{
+  right: 8px;
+}
+.bc-carousel .bc-carousel-arrow:disabled
+{
+  opacity: 0;
+  pointer-events: none;
+}
+.bc-carousel .bc-carousel-arrow:focus-visible,
+.bc-carousel .bc-carousel-rotation:focus-visible,
+.bc-carousel .bc-carousel-dot:focus-visible
+{
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bc-carousel-accent);
+}
+.bc-carousel .bc-carousel-controls
+{
+  column-gap: 4px;
+}
+.bc-carousel .bc-carousel-controls-inside
+{
+  left: 50%;
+  bottom: 8px;
+  z-index: 2;
+  max-width: calc(100% - 16px);
+  padding: 0 4px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, .35);
+  transform: translateX(-50%);
+  --bc-carousel-dot: rgba(255, 255, 255, .55);
+  --bc-carousel-accent: #fff;
+}
+.bc-carousel .bc-carousel-rotation
+{
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  font-size: 18px;
+  background: transparent;
+  color: inherit;
+}
+.bc-carousel .bc-carousel-controls-inside .bc-carousel-rotation
+{
+  color: #fff;
+}
+.bc-carousel .bc-carousel-dot
+{
+  width: 20px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  transition: width .2s ease;
+}
+.bc-carousel .bc-carousel-dot-mark
+{
+  width: 8px;
+  height: 8px;
+  background: var(--bc-carousel-dot);
+  transition: width .2s ease, background-color .2s ease;
+}
+.bc-carousel .bc-carousel-dot:hover .bc-carousel-dot-mark
+{
+  background: var(--bc-carousel-accent);
+  opacity: .6;
+}
+.bc-carousel .bc-carousel-dot.bc-carousel-dot-active
+{
+  width: 32px;
+}
+.bc-carousel .bc-carousel-dot.bc-carousel-dot-active .bc-carousel-dot-mark
+{
+  width: 22px;
+  background: var(--bc-carousel-accent);
+  opacity: 1;
+}
+.bc-carousel.bc-carousel-disabled
+{
+  opacity: .6;
+}
+.bc-carousel.bc-carousel-disabled button
+{
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-carousel .bc-carousel-track,
+  .bc-carousel.bc-carousel-transition-fade .bc-carousel-slide
+  {
+    transition: none;
+}
 }
 
 .bc-checkbox-icon-cell

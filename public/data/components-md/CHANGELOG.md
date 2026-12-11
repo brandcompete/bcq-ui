@@ -1,3 +1,7 @@
+## [3.15.0] - 2026-12-11
+
+* bc-carousel, bc-carousel-slide: new components showing slides one at a time or several side by side (slides-per-view, gap), sliding or fading, with arrows, dots, swiping, keyboard support, loop, autoplay with a play/pause button, and a v-model for the current slide
+
 ## [3.14.0] - 2026-12-11
 
 * bc-splitter, bc-splitter-pane: new components for resizable panes side by side or stacked (horizontal), with min/max sizes, collapsible panes, a v-model for the sizes, lazy resizing, push-other-panes, nesting, and keyboard and screen reader support

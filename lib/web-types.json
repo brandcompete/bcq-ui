@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.14.0",
+  "version": "3.15.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -1786,6 +1786,202 @@
             {
               "name": "default",
               "description": "The default Vue slot"
+            }
+          ]
+        },
+        {
+          "name": "BcCarousel",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcCarousel"
+          },
+          "description": "The <code>carousel</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows its <code>&lt;bc-carousel-slide&gt;</code>s one at a time, or several side by side with <code>slides-per-view</code>, moving or fading between them. Users switch slides with the arrows, the dots, the arrow keys or by swiping with touch, pen or mouse. The current slide is a <code>v-model</code>; <code>loop</code> follows the last slide with the first, and <code>autoplay</code> moves on every <code>interval</code>, with a play/pause button, waiting while the keyboard focus is in it. Slides can hold anything: images, cards or text.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/carousel/",
+          "props": [
+            {
+              "name": "arrows",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the previous/next buttons over the slides; without <code>loop</code> they hide at the ends"
+            },
+            {
+              "name": "autoplay",
+              "type": "boolean",
+              "default": "false",
+              "description": "Moves to the next slide every <code>interval</code> and shows a play/pause button. It waits while the keyboard focus is in the carousel, the mouse is over it (with <code>pause-on-hover</code>), a slide is dragged or the page is hidden, and starts paused when the user prefers reduced motion. Without <code>loop</code> it starts over after the last slide"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The color of the current dot and the focus rings"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the arrows, dots, swiping and autoplay"
+            },
+            {
+              "name": "dots",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows one dot per position, the current one highlighted"
+            },
+            {
+              "name": "dots-inside",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the dots (and the play/pause button) over the bottom of the slides instead of below them"
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "default": "400",
+              "description": "The length of the slide/fade animation in milliseconds"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'none'",
+              "description": "The shadow of the slides area"
+            },
+            {
+              "name": "gap",
+              "type": "number",
+              "default": "0",
+              "description": "The space between slides in px, with <code>slides-per-view</code>"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "description": "A fixed height for the slides area (e.g. <code>360px</code>); without it, the tallest slide decides"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon provider of the arrow and play/pause icons"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the whole carousel inert"
+            },
+            {
+              "name": "interval",
+              "type": "number",
+              "default": "5000",
+              "description": "Milliseconds between the slides with <code>autoplay</code>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults: <code>carousel</code>, <code>dots</code>, <code>goTo</code> (<code>{index}</code>), <code>next</code>, <code>pause</code>, <code>play</code>, <code>previous</code>, <code>slide</code> (<code>{index} of {total}</code>)"
+            },
+            {
+              "name": "loop",
+              "type": "boolean",
+              "default": "false",
+              "description": "The last slide is followed by the first one (and the other way round): the slides move on instead of rewinding"
+            },
+            {
+              "name": "next-icon",
+              "type": "string",
+              "default": "'chevron-right'",
+              "description": "The icon of the next button"
+            },
+            {
+              "name": "pause-icon",
+              "type": "string",
+              "default": "'pause'",
+              "description": "The icon of the pause button"
+            },
+            {
+              "name": "pause-on-hover",
+              "type": "boolean",
+              "default": "false",
+              "description": "Autoplay waits while the mouse is over the carousel"
+            },
+            {
+              "name": "play-icon",
+              "type": "string",
+              "default": "'play'",
+              "description": "The icon of the play button"
+            },
+            {
+              "name": "previous-icon",
+              "type": "string",
+              "default": "'chevron-left'",
+              "description": "The icon of the previous button"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "The roundness of the slides area"
+            },
+            {
+              "name": "slide",
+              "type": "number",
+              "default": "0",
+              "description": "The index of the current slide (zero-based); with <code>slides-per-view</code> the first visible one"
+            },
+            {
+              "name": "slides-per-view",
+              "type": "number",
+              "default": "1",
+              "description": "How many slides are shown side by side; the carousel moves one slide at a time"
+            },
+            {
+              "name": "swipe",
+              "type": "boolean",
+              "default": "true",
+              "description": "Lets touch, pen and mouse drag the slides; a short press still clicks what is in the slide"
+            },
+            {
+              "name": "transition",
+              "type": "string",
+              "default": "'slide'",
+              "description": "<code>slide</code> or <code>fade</code> (fade shows one slide at a time)"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:slide",
+                "description": "Emitted on updating the <code>v-model:slide</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "The slides: <code>&lt;bc-carousel-slide&gt;</code> components"
+            }
+          ]
+        },
+        {
+          "name": "BcCarouselSlide",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcCarouselSlide"
+          },
+          "description": "The <code>carousel</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows its <code>&lt;bc-carousel-slide&gt;</code>s one at a time, or several side by side with <code>slides-per-view</code>, moving or fading between them. Users switch slides with the arrows, the dots, the arrow keys or by swiping with touch, pen or mouse. The current slide is a <code>v-model</code>; <code>loop</code> follows the last slide with the first, and <code>autoplay</code> moves on every <code>interval</code>, with a play/pause button, waiting while the keyboard focus is in it. Slides can hold anything: images, cards or text.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/carousel/",
+          "props": [
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The slide's name for screen readers, instead of \"1 of 5\""
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "The slide's content"
             }
           ]
         },
