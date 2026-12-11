@@ -1057,6 +1057,12 @@
               "description": "One of the text size <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> CSS classes"
             },
             {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ breadcrumbs: 'Breadcrumbs' }</code>, the name of the navigation"
+            },
+            {
               "name": "last-item-disabled",
               "type": "boolean",
               "default": "true",
@@ -5201,6 +5207,12 @@
               "description": "Component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."
             },
             {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ loading: 'Loading' }</code>, announced while it is visible"
+            },
+            {
               "name": "size",
               "type": "string",
               "default": "'3xl'",
@@ -5686,6 +5698,12 @@
               "description": "Disables the component without a visual clue"
             },
             {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ first: 'First page', last: 'Last page', next: 'Next page', page: 'Page {page}', pager: 'Pagination', previous: 'Previous page' }</code>; <code>pager</code> names the navigation, the others the buttons"
+            },
+            {
               "name": "page",
               "type": "number",
               "required": true,
@@ -5972,6 +5990,12 @@
               "name": "label",
               "type": "string",
               "description": "Optional component label, rendered at the top left"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ progress: 'Progress' }</code>, the name of the progress bar when there is no <code>label</code>"
             },
             {
               "name": "labels-uppercase",
@@ -7113,6 +7137,12 @@
               "type": "boolean",
               "default": "false",
               "description": "Keeps the content of visited steps rendered (hidden) after leaving them, so components inside keep their internal state, e.g. a selected file or an expanded panel. Without it, a step's content is created again each time the step is shown; values bound with <code>v-model</code> to your own data are kept either way. Switching <code>vertical</code> recreates the content"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ complete: 'completed', error: 'error' }</code>, read after the label of a completed step or a step with an error (which only their icons show)"
             },
             {
               "name": "labels-uppercase",

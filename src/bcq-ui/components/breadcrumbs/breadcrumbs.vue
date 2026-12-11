@@ -1,5 +1,5 @@
 <template>
-  <div :class="componentCssClasses">
+  <div role="navigation" :aria-label="currentLabels.breadcrumbs" :class="componentCssClasses">
     <ul :class="listCssClasses">
       <slot />
     </ul>
@@ -7,6 +7,10 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+
+const DEFAULT_LABELS = {
+  breadcrumbs: 'Breadcrumbs'
+}
 
 export default {
   name: 'BcBreadcrumbs',
@@ -19,6 +23,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     componentCssClasses () {
       const baseCss = this.baseCss
       return [
@@ -54,6 +64,12 @@ export default {
     fontSize: {
       type: String,
       default: 'sm'
+    },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
     },
     lastItemDisabled: {
       type: Boolean,

@@ -276,6 +276,7 @@ declare module 'vue' {
       underline?: boolean
       /** @default 'sm' */
       fontSize?: string
+      labels?: Record<string, any>
       /** @default true */
       lastItemDisabled?: boolean
       /** @default '_self' */
@@ -1331,6 +1332,7 @@ declare module 'vue' {
       icon?: string
       /** @default 'mdi' */
       iconProvider?: string
+      labels?: Record<string, any>
       /** @default '3xl' */
       size?: string
       /** @default false */
@@ -1453,6 +1455,7 @@ declare module 'vue' {
       icons?: Record<string, any>
       /** @default false */
       inert?: boolean
+      labels?: Record<string, any>
       page: number
       pages: number
       /** @default true */
@@ -1531,6 +1534,7 @@ declare module 'vue' {
       /** @default false */
       inert?: boolean
       label?: string
+      labels?: Record<string, any>
       /** @default false */
       labelsUppercase?: boolean
       /** @default 0 */
@@ -1843,6 +1847,7 @@ declare module 'vue' {
       inert?: boolean
       /** @default false */
       keepAlive?: boolean
+      labels?: Record<string, any>
       /** @default false */
       labelsUppercase?: boolean
       /** @default 'chevron-right' */

@@ -1,10 +1,15 @@
 <template>
-  <bc-container :class="componentCssClasses" :style="style">
+  <bc-container role="status" :class="componentCssClasses" :style="style">
+    <span v-if="visible" :class="['sr-only']" v-text="currentLabels.loading" />
     <bc-icon :name="icon" :provider="iconProvider" :class="spinnerCssClasses" />
   </bc-container>
 </template>
 <script>
 import methods from '../../mixins/methods'
+
+const DEFAULT_LABELS = {
+  loading: 'Loading'
+}
 
 export default {
   name: 'BcLoadingOverlay',
@@ -17,6 +22,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     style () {
       return {
         zIndex: this.zIndex
@@ -54,6 +65,12 @@ export default {
     iconProvider: {
       type: String,
       default: 'mdi'
+    },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
     },
     size: {
       type: String,

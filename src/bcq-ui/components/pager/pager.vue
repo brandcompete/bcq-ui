@@ -1,23 +1,32 @@
 <template>
-  <bc-container :inert="inert" :class="componentCssClasses">
+  <bc-container role="navigation" :aria-label="currentLabels.pager" :inert="inert" :class="componentCssClasses">
     <ul :class="['inline-list']">
       <li v-if="firstLastButtons">
-        <bc-btn @click="goToPage(0)" :disabled="page === 0" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="buttonClasses" :icon="icons.first" :icon-provider="iconProvider" :elevation="elevation" :roundness="roundness" />
+        <bc-btn :aria-label="currentLabels.first" @click="goToPage(0)" :disabled="page === 0" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="buttonClasses" :icon="icons.first" :icon-provider="iconProvider" :elevation="elevation" :roundness="roundness" />
       </li><li v-if="prevNextButtons">
-        <bc-btn @click="goToPage(page - 1)" :disabled="page === 0" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="buttonClasses" :icon="icons.prev" :icon-provider="iconProvider" :elevation="elevation" :roundness="roundness" />
+        <bc-btn :aria-label="currentLabels.previous" @click="goToPage(page - 1)" :disabled="page === 0" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="buttonClasses" :icon="icons.prev" :icon-provider="iconProvider" :elevation="elevation" :roundness="roundness" />
       </li><li v-for="(index, position) in pageIndexes" :key="index === null ? `ellipsis-${position}` : index">
-        <span v-if="index === null" :class="ellipsisCssClasses">&hellip;</span>
-        <bc-btn v-else @click="goToPage(index)" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="[buttonClasses, index === page ? `${baseCss}-btn-selected` : null]" :elevation="elevation" :roundness="roundness">{{ index + 1 }}</bc-btn>
+        <span v-if="index === null" aria-hidden="true" :class="ellipsisCssClasses">&hellip;</span>
+        <bc-btn v-else :aria-label="currentLabels.page.replace('{page}', index + 1)" :aria-current="index === page ? 'page' : null" @click="goToPage(index)" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="[buttonClasses, index === page ? `${baseCss}-btn-selected` : null]" :elevation="elevation" :roundness="roundness">{{ index + 1 }}</bc-btn>
       </li><li v-if="prevNextButtons">
-        <bc-btn @click="goToPage(page + 1)" :disabled="page === pages - 1" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="buttonClasses" :icon="icons.next" :icon-provider="iconProvider" :elevation="elevation" :roundness="roundness" />
+        <bc-btn :aria-label="currentLabels.next" @click="goToPage(page + 1)" :disabled="page === pages - 1" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="buttonClasses" :icon="icons.next" :icon-provider="iconProvider" :elevation="elevation" :roundness="roundness" />
       </li><li v-if="firstLastButtons">
-        <bc-btn @click="goToPage(pages - 1)" :disabled="page === pages - 1" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="buttonClasses" :icon="icons.last" :icon-provider="iconProvider" :elevation="elevation" :roundness="roundness" />
+        <bc-btn :aria-label="currentLabels.last" @click="goToPage(pages - 1)" :disabled="page === pages - 1" :font-weight="fontWeight" :color="color" :variant="variant" :size="size" :class="buttonClasses" :icon="icons.last" :icon-provider="iconProvider" :elevation="elevation" :roundness="roundness" />
       </li>
     </ul>
   </bc-container>
 </template>
 <script>
 import methods from '../../mixins/methods'
+
+const DEFAULT_LABELS = {
+  first: 'First page',
+  last: 'Last page',
+  next: 'Next page',
+  page: 'Page {page}',
+  pager: 'Pagination',
+  previous: 'Previous page'
+}
 
 export default {
   name: 'BcPager',
@@ -30,6 +39,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     componentCssClasses () {
       return [
         this.baseCss,
@@ -141,6 +156,12 @@ export default {
     inert: {
       type: Boolean,
       default: false
+    },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
     },
     page: {
       type: Number,

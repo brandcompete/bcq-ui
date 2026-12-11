@@ -66,6 +66,7 @@
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "icons": ["Object", false, "{ prev: 'chevron-left', next: 'chevron-right', first: 'chevron-double-left', last: 'chevron-double-right' }", ""],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ first: 'First page', last: 'Last page', next: 'Next page', page: 'Page {page}', pager: 'Pagination', previous: 'Previous page' }</code>; <code>pager</code> names the navigation, the others the buttons"],
         "pages": ["Number", true, "undefined", "Number of pages"],
         "prev-next-buttons": ["Boolean", false, true, "Show previous and next buttons"],
         "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],

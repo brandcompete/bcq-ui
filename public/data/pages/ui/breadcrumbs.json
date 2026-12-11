@@ -31,6 +31,7 @@
       "props": {
         "divider": ["String", false, "'&raquo;'", "Optional breadcrumb items separator"],
         "font-size": ["String", false, "'sm'", "One of the text size <a href='/content/typography' v-link>typography</a> CSS classes"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ breadcrumbs: 'Breadcrumbs' }</code>, the name of the navigation"],
         "last-item-disabled": ["Boolean", false, true, "Disable the last breadcrumb item (current route)"],
         "target": ["String", false, "'_self'", "One of the HTML <code>target</code> attribute values"],
         "underline": ["Boolean", false, true, "Underline links by default"],

@@ -1,10 +1,15 @@
 <template>
   <bc-container :class="componentCssClasses" :style="componentStyles">
-    <bc-table-layout y-align="middle">
-      <bc-table-layout-row>
-        <bc-table-layout-cell v-text="message ? message.message : null" :class="[padding, 'text-left']" />
-        <bc-table-layout-cell :class="[padding, `${baseCss}-icon-cell`, 'text-center']">
-          <button type="button" :title="currentLabels.dismiss" :aria-label="currentLabels.dismiss" :class="[`${baseCss}-dismiss`, 'cursor-pointer']" @click="dismiss">
+    <bc-table-layout role="none" y-align="middle">
+      <bc-table-layout-row role="none">
+        <bc-table-layout-cell
+          role="status"
+          :aria-live="message && message.color === 'danger' ? 'assertive' : 'polite'"
+          aria-atomic="true"
+          v-text="message ? message.message : null"
+          :class="[padding, 'text-left']" />
+        <bc-table-layout-cell role="none" :class="[padding, `${baseCss}-icon-cell`, 'text-center']">
+          <button type="button" :tabindex="message ? null : -1" :title="currentLabels.dismiss" :aria-label="currentLabels.dismiss" :class="[`${baseCss}-dismiss`, 'cursor-pointer']" @click="dismiss">
             <bc-icon :name="dismissIcon" :provider="iconProvider" />
           </button>
         </bc-table-layout-cell>

@@ -12,6 +12,7 @@
               <span :class="labelCssClasses" v-text="stepProps.label" />
               <span :class="hintCssClasses" v-text="stepProps.hint" v-if="stepProps.hint" />
             </span>
+            <span v-if="currentLabels[stepStatus(stepProps, index)]" :class="['sr-only']" v-text="`, ${currentLabels[stepStatus(stepProps, index)]}`" />
           </component>
           <!-- vertical: the current step's content and actions sit under its header, next to a connector line; keep the content markup in sync with the horizontal one below (the actions are <bc-stepper-actions> in both) -->
           <bc-container :class="verticalBodyCssClasses" v-if="vertical">
@@ -73,6 +74,12 @@ import { Fragment, camelize } from 'vue'
 import methods from '../../mixins/methods'
 import BcStepperActions from './stepper-actions.vue'
 
+// read after a step's label (its icon only shows it)
+const DEFAULT_LABELS = {
+  complete: 'completed',
+  error: 'error'
+}
+
 const STEP_COMPONENT = 'BcStepperStep'
 
 const hyphenate = str => str.replace(/\B([A-Z])/g, '-$1').toLowerCase()
@@ -112,6 +119,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     componentCssClasses () {
       return [
         this.baseCss,
@@ -234,6 +247,12 @@ export default {
     keepAlive: {
       type: Boolean,
       default: false
+    },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
     },
     labelsUppercase: {
       type: Boolean,

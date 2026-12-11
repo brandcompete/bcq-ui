@@ -75,6 +75,7 @@
         "indeterminate": ["Boolean", false, false, "Sets progress to indeterminate"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "label": ["String", false, "undefined", "Optional component label, rendered at the top left"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ progress: 'Progress' }</code>, the name of the progress bar when there is no <code>label</code>"],
         "labels-uppercase": ["Boolean", false, false, "Sets <code>label</code> and <code>hint</code> to uppercase"],
         "percentage-to-fixed": ["Number", false, 0, "Formats the percentage number using fixed-point notation"],
         "progress-color": ["String", false, "'secondary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],

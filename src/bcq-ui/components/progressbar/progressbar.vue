@@ -1,38 +1,51 @@
 <template>
   <div :class="componentCssClasses" :inert="inert" :style="componentStyle">
-    <bc-table-layout y-align="middle">
-      <bc-table-layout-row v-if="label">
-        <bc-table-layout-cell v-if="iconLeft" />
-        <bc-table-layout-cell :class="['w-full']">
-          <bc-text-field-label :text="label"  :class="[`${baseCss}-label`, 'mb-1', 'text-left', labelsCssClasses]" />
+    <bc-table-layout role="none" y-align="middle">
+      <bc-table-layout-row role="none" v-if="label">
+        <bc-table-layout-cell role="none" v-if="iconLeft" />
+        <bc-table-layout-cell role="none" :class="['w-full']">
+          <bc-text-field-label :id="`${id}-label`" :text="label" :class="[`${baseCss}-label`, 'mb-1', 'text-left', labelsCssClasses]" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell v-if="iconRight" />
+        <bc-table-layout-cell role="none" v-if="iconRight" />
       </bc-table-layout-row>
-      <bc-table-layout-row>
-        <bc-table-layout-cell v-if="iconLeft" x-align="center" :class="iconCellCssClasses">
+      <bc-table-layout-row role="none">
+        <bc-table-layout-cell role="none" v-if="iconLeft" x-align="center" :class="iconCellCssClasses">
           <bc-icon :provider="iconProvider" :name="iconLeft" :class="[`cursor-${iconCursor}`, `${baseCss}-icon-left`]" @click="$emit('icon-left-click', $event.target)" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell :class="['w-full']">
-          <bc-container :style="trackStyle" :class="trackCssClasses">
+        <bc-table-layout-cell role="none" :class="['w-full']">
+          <bc-container
+            role="progressbar"
+            aria-valuemin="0"
+            :aria-valuemax="comparator"
+            :aria-valuenow="indeterminate ? null : value"
+            :aria-valuetext="indeterminate ? null : getPercentage"
+            :aria-labelledby="label ? `${id}-label` : null"
+            :aria-label="label ? null : currentLabels.progress"
+            :style="trackStyle"
+            :class="trackCssClasses">
             <bc-container :class="progressCssClasses" :style="progressStyle" />
           </bc-container>
         </bc-table-layout-cell>
-        <bc-table-layout-cell v-if="iconRight" x-align="center" :class="iconCellCssClasses">
+        <bc-table-layout-cell role="none" v-if="iconRight" x-align="center" :class="iconCellCssClasses">
           <bc-icon :provider="iconProvider" :name="iconRight" :class="[`cursor-${iconCursor}`, `${baseCss}-icon-right`]" @click="$emit('icon-right-click', $event.target)" />
         </bc-table-layout-cell>
       </bc-table-layout-row>
-      <bc-table-layout-row v-if="hint">
-        <bc-table-layout-cell v-if="iconLeft" />
-        <bc-table-layout-cell :class="['w-full']">
+      <bc-table-layout-row role="none" v-if="hint">
+        <bc-table-layout-cell role="none" v-if="iconLeft" />
+        <bc-table-layout-cell role="none" :class="['w-full']">
           <bc-text-field-label :text="hint" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell v-if="iconRight" />
+        <bc-table-layout-cell role="none" v-if="iconRight" />
       </bc-table-layout-row>
     </bc-table-layout>
   </div>
 </template>
 <script>
 import methods from '../../mixins/methods'
+
+const DEFAULT_LABELS = {
+  progress: 'Progress'
+}
 
 export default {
   name: 'BcProgressbar',
@@ -41,6 +54,7 @@ export default {
   ],
   data () {
     return {
+      id: `bc-progressbar-${this.uuid()}`,
       baseCss: this.componentBaseCss('progressbar')
     }
   },
@@ -98,6 +112,12 @@ export default {
     label: {
       type: String
     },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
+    },
     labelsUppercase: {
       type: Boolean,
       default: false
@@ -135,6 +155,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     getPercentage () {
       return `${(100 * this.value / this.comparator).toFixed(this.percentageToFixed)}%`
     },

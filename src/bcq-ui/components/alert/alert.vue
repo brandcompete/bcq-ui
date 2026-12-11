@@ -1,16 +1,18 @@
 <template>
-  <bc-container :class="componentCssClasses" v-if="visible">
-    <bc-table-layout y-align="middle">
-      <bc-table-layout-row>
-        <bc-table-layout-cell :class="[`${baseCss}-icon-cell`, padding]" v-if="icon" x-align="center">
+  <!-- danger/caution messages are alerts (read out at once), the others status messages (read out politely, not when
+       they are on the page from the start); a role attribute overrides it -->
+  <bc-container :role="liveRole" :class="componentCssClasses" v-if="visible">
+    <bc-table-layout role="none" y-align="middle">
+      <bc-table-layout-row role="none">
+        <bc-table-layout-cell role="none" :class="[`${baseCss}-icon-cell`, padding]" v-if="icon" x-align="center">
           <bc-icon :name="icon" :provider="iconProvider" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell :class="[padding]" x-align="left">
+        <bc-table-layout-cell role="none" :class="[padding]" x-align="left">
           <bc-container :class="[!icon || !dismissible ? 'px-1' : null]">
             <slot />
           </bc-container>
         </bc-table-layout-cell>
-        <bc-table-layout-cell :class="[`${baseCss}-icon-cell`, padding]" v-if="dismissible" x-align="center">
+        <bc-table-layout-cell role="none" :class="[`${baseCss}-icon-cell`, padding]" v-if="dismissible" x-align="center">
           <button type="button" :title="currentLabels.dismiss" :aria-label="currentLabels.dismiss" :class="[`${baseCss}-dismiss`, 'cursor-pointer']" @click="dismiss">
             <bc-icon :name="dismissIcon" :provider="iconProvider" />
           </button>
@@ -22,6 +24,11 @@
 <script>
 import methods from '../../mixins/methods'
 
+// the colors announced at once
+const ALERT_COLORS = [
+  'caution',
+  'danger'
+]
 const DEFAULT_LABELS = {
   dismiss: 'Close'
 }
@@ -95,6 +102,9 @@ export default {
     }
   },
   computed: {
+    liveRole () {
+      return ALERT_COLORS.includes(this.color) ? 'alert' : 'status'
+    },
     currentLabels () {
       return {
         ...DEFAULT_LABELS,

@@ -1,5 +1,13 @@
 <template>
-  <bc-container @click="onLabelClick" :title="value" display="inline-block" :class="componentCssClasses" :style="componentStyle" />
+  <!-- value is a CSS width (e.g. '25%'): a meter from 0 to 100 -->
+  <bc-container
+    role="meter"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    :aria-valuenow="parseFloat(value) || 0"
+    :aria-valuetext="value"
+    :aria-label="label"
+    @click="onLabelClick" :title="value" display="inline-block" :class="componentCssClasses" :style="componentStyle" />
 </template>
 <script>
 import methods from '../../mixins/methods'

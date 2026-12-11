@@ -13,6 +13,14 @@
 * bc-rating: a radio group for screen readers and the keyboard (arrow keys, Home, End); new labels prop
 * bc-alert, bc-snackbar: the dismiss icon is a keyboard-focusable button named by the new labels prop
 * bc-icon, bc-svg-icon: hidden from screen readers unless given a role or an aria-label
+* bc-alert: announced to screen readers, at once for danger/caution colors, politely for the others
+* bc-snackbar: messages are announced to screen readers (danger ones at once); the hidden snackbar's dismiss button is out of the Tab order
+* bc-progressbar: a progressbar for screen readers, named by its label, with its value; new labels prop
+* bc-meter-group: the items are meters named by their labels, in a group named by the label
+* bc-pager: a navigation landmark with named buttons and the current page marked; new labels prop
+* bc-breadcrumbs: a navigation landmark, dividers hidden from screen readers; new labels prop
+* bc-stepper: completed steps and steps with an error say so to screen readers; new labels prop
+* bc-loading-overlay: announces "Loading" while visible; new labels prop
 * utility classes: new sr-only class, which hides an element visually but keeps it for screen readers
 
 ## [3.13.1] - 2026-12-11

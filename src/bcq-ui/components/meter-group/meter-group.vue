@@ -1,7 +1,7 @@
 <template>
   <bc-container :class="componentCssClasses">
-    <bc-text-field-label v-if="label" :text="label" :class="labelsCssClasses('label')" />
-    <bc-container :style="componentStyle" :class="trackCssClasses" :wrap="false">
+    <bc-text-field-label v-if="label" :id="`${id}-label`" :text="label" :class="labelsCssClasses('label')" />
+    <bc-container role="group" :aria-labelledby="label ? `${id}-label` : null" :style="componentStyle" :class="trackCssClasses" :wrap="false">
       <slot />
     </bc-container>
     <ul v-if="ifLabels" :class="labelsListCssClasses">
@@ -23,6 +23,7 @@ export default {
   ],
   data () {
     return {
+      id: `bc-meter-group-${this.uuid()}`,
       items: [],
       baseCss: this.componentBaseCss('meter-group')
     }

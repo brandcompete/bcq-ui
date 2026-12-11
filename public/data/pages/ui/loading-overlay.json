@@ -34,6 +34,7 @@
       "props": {
         "icon": ["String", false, "'loading'", "Spinner <a href='/ui/icon' v-link>icon</a>"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ loading: 'Loading' }</code>, announced while it is visible"],
         "size": ["String", false, "'3xl'", "Icon font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "visible": ["Boolean", false, false, "Component visibility"],
         "z-index": ["Number", false, 1100, "Component CSS <code>z-index</code>"]

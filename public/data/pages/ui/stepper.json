@@ -73,6 +73,7 @@
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icons</a> <code>provider</code>, for the step icons, <code>complete-icon</code>, <code>error-icon</code> and the loading button. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "inert": ["Boolean", false, false, "Applies the HTML <code>inert</code> attribute"],
         "keep-alive": ["Boolean", false, false, "Keeps the content of visited steps rendered (hidden) after leaving them, so components inside keep their internal state, e.g. a selected file or an expanded panel. Without it, a step's content is created again each time the step is shown; values bound with <code>v-model</code> to your own data are kept either way. Switching <code>vertical</code> recreates the content"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ complete: 'completed', error: 'error' }</code>, read after the label of a completed step or a step with an error (which only their icons show)"],
         "labels-uppercase": ["Boolean", false, false, "Sets the step labels, hints and button labels to uppercase"],
         "next-icon": ["String", false, "'chevron-right'", "<a href='/ui/icon' v-link>Icon</a> on the right of the next button. Set it to an empty string to hide the icon. Change it together with <code>icon-provider</code>"],
         "next-label": ["String", false, "'Next'", "Label of the next button"],

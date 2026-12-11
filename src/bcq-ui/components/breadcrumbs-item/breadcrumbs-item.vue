@@ -3,7 +3,7 @@
     <component :is="usesRouter ? 'router-link' : 'a'" :to="to" :href="to" :target="parent.target" :class="['inline-block']">
       <slot />
     </component>
-    <span v-if="parent.divider" v-html="parent.divider" :class="dividerCssClasses" />
+    <span v-if="parent.divider" aria-hidden="true" v-html="parent.divider" :class="dividerCssClasses" />
   </li>
 </template>
 <script>
