@@ -14,6 +14,7 @@
       :aria-valuetext="valueText"
       :aria-readonly="readonly ? 'true' : null"
       :aria-disabled="disabled ? 'true' : null"
+      :data-no-swipe="isInteractive ? '' : null"
       :class="dialCssClasses"
       @pointerdown="onPointerDown"
       @pointermove="onPointerMove"
@@ -128,6 +129,7 @@ export default {
         ...this.labels
       }
     },
+    // also data-no-swipe: bc-layout's swipe-sidebars leaves touches on a knob that can turn alone
     isInteractive () {
       return !this.disabled && !this.inert && !this.readonly
     },

@@ -1,3 +1,7 @@
+## [3.16.1] - 2026-12-11
+
+* bc-knob: dragging a knob on a touch screen no longer opens or closes the sidebars of a bc-layout with swipe-sidebars
+
 ## [3.16.0] - 2026-12-11
 
 * bc-knob: new rotary control for values in a range (volume, gain, thermostats), turned by dragging around its center or up and down (drag-mode), the mouse wheel or the keyboard, with a v-model, steps, a formatted value in the middle (value-template or the default slot), tick marks, min/max labels and sizes
