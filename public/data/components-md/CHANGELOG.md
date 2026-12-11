@@ -1,6 +1,6 @@
 ## [3.13.2] - 2026-12-11
 
-* bc-popover: new dialog-below prop, which shows the panel as a centered dialog (90% wide, at most 90% high, over a backdrop) on screens narrower than the given width
+* bc-popover: new dialog-below prop, which shows the panel as a centered dialog (90% wide, at most 90% high, over a backdrop) on screens narrower than the given width; the dialog stays inside the visible part of the screen, also with the on-screen keyboard or address bar shown
 * bc-dropdown: on touch screens the list opens on a tap, so scrolling the page from a dropdown no longer opens it; on screens narrower than 576px the list opens as a centered dialog showing more items
 * bc-color-picker: on screens narrower than 576px the panel opens as a centered dialog (popover-props can change or turn this off with dialog-below)
 * v-scroll-lock: nested locks keep the page locked until the last one is removed

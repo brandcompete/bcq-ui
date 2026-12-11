@@ -58,11 +58,9 @@ const OPPOSITE_SIDES = {
 }
 // minimum distance between the panel and the viewport edges
 const VIEWPORT_MARGIN = 8
-// dialog-below: the panel's size as a dialog
-const DIALOG_SIZE = {
-  width: '90vw',
-  height: '90vh'
-}
+// dialog-below: the panel's largest size as a dialog, a share of the visible viewport (not vw/vh: on phones vh is the height
+// without the address bar and ignores the on-screen keyboard, so a 90vh panel could reach past the screen)
+const DIALOG_SIZE = 0.9
 
 export default {
   name: 'BcPopover',
@@ -103,6 +101,8 @@ export default {
       currentPlacement: this.placement,
       // dialog-below: the viewport is narrower, the panel is shown as a centered dialog
       isDialog: false,
+      // the dialog's largest size in px, from the visible viewport: { width, height }
+      dialogSize: null,
       children: [],
       openTimeout: null,
       closeTimeout: null,
@@ -174,17 +174,23 @@ export default {
         'max-w-full'
       ]
     },
+    dialogWidth () {
+      return this.dialogSize ? `${this.dialogSize.width}px` : `${DIALOG_SIZE * 100}vw`
+    },
+    dialogHeight () {
+      return this.dialogSize ? `${this.dialogSize.height}px` : `${DIALOG_SIZE * 100}dvh`
+    },
     componentStyle () {
       const isDialog = this.isDialog
       return {
         top: `${this.top}px`,
         left: `${this.left}px`,
-        width: isDialog ? DIALOG_SIZE.width : this.width,
+        width: isDialog ? this.dialogWidth : this.width,
         minWidth: isDialog ? null : this.anchorWidth,
         '--bc-popover-anchor-x': `${this.anchorCenter.x}px`,
         '--bc-popover-anchor-y': `${this.anchorCenter.y}px`,
-        maxWidth: isDialog ? DIALOG_SIZE.width : this.maxWidth,
-        maxHeight: isDialog ? DIALOG_SIZE.height : this.maxHeight,
+        maxWidth: isDialog ? this.dialogWidth : this.maxWidth,
+        maxHeight: isDialog ? this.dialogHeight : this.maxHeight,
         zIndex: this.zIndex,
         // measured at its real size first, shown once it is in place
         visibility: this.positioned ? null : 'hidden'
@@ -365,6 +371,11 @@ export default {
       // capture: scrolling any scroll container moves the anchor
       window.addEventListener('scroll', this.schedulePositionUpdate, { capture: true, passive: true })
       window.addEventListener('resize', this.schedulePositionUpdate, { passive: true })
+      // the on-screen keyboard and the address bar only change the visual viewport
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', this.schedulePositionUpdate, { passive: true })
+        window.visualViewport.addEventListener('scroll', this.schedulePositionUpdate, { passive: true })
+      }
       // bubble phase: an outside element that toggles the popover itself can opt out with @pointerdown.stop
       document.addEventListener('pointerdown', this.onDocumentPointerDown)
       document.addEventListener('keydown', this.onDocumentKeyDown)
@@ -372,6 +383,10 @@ export default {
     onClosed () {
       window.removeEventListener('scroll', this.schedulePositionUpdate, { capture: true })
       window.removeEventListener('resize', this.schedulePositionUpdate)
+      if (window.visualViewport) {
+        window.visualViewport.removeEventListener('resize', this.schedulePositionUpdate)
+        window.visualViewport.removeEventListener('scroll', this.schedulePositionUpdate)
+      }
       document.removeEventListener('pointerdown', this.onDocumentPointerDown)
       document.removeEventListener('keydown', this.onDocumentKeyDown)
       if (this.resizeObserver) {
@@ -547,8 +562,22 @@ export default {
       if (isDialog) {
         this.anchorWidth = null
         panel.style.minWidth = ''
-        this.left = Math.round((window.innerWidth - panel.offsetWidth) / 2)
-        this.top = Math.round((window.innerHeight - panel.offsetHeight) / 2)
+        // centered in what is visible, 5% from its edges at most (set on the element too, so it is measured at that size)
+        const viewport = window.visualViewport
+        const visible = {
+          width: viewport ? viewport.width : window.innerWidth,
+          height: viewport ? viewport.height : window.innerHeight,
+          left: viewport ? viewport.offsetLeft : 0,
+          top: viewport ? viewport.offsetTop : 0
+        }
+        this.dialogSize = {
+          width: Math.round(visible.width * DIALOG_SIZE),
+          height: Math.round(visible.height * DIALOG_SIZE)
+        }
+        panel.style.width = panel.style.maxWidth = this.dialogWidth
+        panel.style.maxHeight = this.dialogHeight
+        this.left = Math.round(visible.left + (visible.width - panel.offsetWidth) / 2)
+        this.top = Math.round(visible.top + (visible.height - panel.offsetHeight) / 2)
         return
       }
       const anchorRect = anchor.getBoundingClientRect()
