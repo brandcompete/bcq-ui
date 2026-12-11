@@ -1,5 +1,6 @@
 <template>
-  <component role="row" :inert="inert" :is="tag" :to="to" :href="href" :class="componentCssClasses">
+  <!-- a link stays a link (a role would hide that); other items are plain content of the layout table -->
+  <component :role="isLink ? null : 'none'" :inert="inert" :is="tag" :to="to" :href="href" :class="componentCssClasses">
     <slot />
   </component>
 </template>
@@ -17,6 +18,9 @@ export default {
     }
   },
   computed: {
+    isLink () {
+      return ['a', 'router-link'].includes(this.tag) || !!this.href || !!this.to
+    },
     componentCssClasses () {
       return [
         this.baseCss,

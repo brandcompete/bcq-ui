@@ -51,6 +51,7 @@
         "header": ["Object", false, "{ elevation: 'none', zIndex: 800 }", "Header slot configuration"],
         "header-height": ["Number", false, 42, "Height of the header slot in pixels"],
         "icons-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ sidebarLeft: 'Left sidebar', sidebarRight: 'Right sidebar' }</code>, the names of the sidebars and of their toggle buttons"],
         "main": ["Object", false, "{ maxWidth: '960px', minWidth: '200px' }", "Main slot configuration"],
         "footer": ["Object", false, "{ elevation: 'none', zIndex: 800 }", "Footer slot configuration"],
         "sidebars-collapsed-width": ["Number", false, 0, "Width of a collapsed sidebar in pixels. With <code>0</code> a collapsed sidebar disappears and its expand icon moves into the header, on its side (the header is then rendered even without a <code>header</code> slot)"],

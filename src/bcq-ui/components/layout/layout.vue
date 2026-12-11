@@ -1,14 +1,14 @@
  <template>
   <bc-container :class="componentCssClasses">
-    <aside v-if="ifSlotsSidebarLeft" :class="sidebarLeftCssClasses" :style="dragStyle('left')">
+    <aside v-if="ifSlotsSidebarLeft" :id="`${id}-left`" :aria-label="currentLabels.sidebarLeft" :class="sidebarLeftCssClasses" :style="dragStyle('left')">
       <bc-container>
-        <bc-table-layout y-align="middle" equal-cells>
-          <bc-table-layout-row>
-            <bc-table-layout-cell x-align="left" :class="['p-2']" v-if="ifSlotsSidebarLeftControls">
+        <bc-table-layout role="none" y-align="middle" equal-cells>
+          <bc-table-layout-row role="none">
+            <bc-table-layout-cell role="none" x-align="left" :class="['p-2']" v-if="ifSlotsSidebarLeftControls">
               <slot name="sidebar-left-controls" />
             </bc-table-layout-cell>
-            <bc-table-layout-cell x-align="right" :class="[`${baseCss}-sidebar-toggle-icon-cell`, 'p-2']">
-              <bc-icon @click="toggleSidebar('sidebarLeft')" :provider="iconsProvider" :name="sidebarLeftToggleIcon" :class="['cursor-pointer']" />
+            <bc-table-layout-cell role="none" x-align="right" :class="[`${baseCss}-sidebar-toggle-icon-cell`, 'p-2']">
+              <button type="button" :id="`${id}-left-toggle`" :aria-label="currentLabels.sidebarLeft" :aria-expanded="isOpenOrDragged('left') ? 'true' : 'false'" :aria-controls="`${id}-left`" :class="[`${baseCss}-toggle`, 'cursor-pointer']" @click="toggleSidebar('sidebarLeft')"><bc-icon :provider="iconsProvider" :name="sidebarLeftToggleIcon" /></button>
             </bc-table-layout-cell>
           </bc-table-layout-row>
         </bc-table-layout>
@@ -28,13 +28,13 @@
       <!-- a fully collapsed sidebar (sidebars-collapsed-width 0) has no room for its toggle: it moves here.
       plain spans, so .bc-layout-header > .bc-container stays the slot's container -->
       <span v-if="sidebarLeftHidden" :class="[`${baseCss}-header-toggle`, 'p-2', 'flex-shrink-0']">
-        <bc-icon @click="toggleSidebar('sidebarLeft')" :provider="iconsProvider" :name="sidebarLeftToggleIcon" :class="['cursor-pointer']" />
+        <button type="button" :id="`${id}-left-header-toggle`" :aria-label="currentLabels.sidebarLeft" :aria-expanded="isOpenOrDragged('left') ? 'true' : 'false'" :aria-controls="`${id}-left`" :class="[`${baseCss}-toggle`, 'cursor-pointer']" @click="toggleSidebar('sidebarLeft')"><bc-icon :provider="iconsProvider" :name="sidebarLeftToggleIcon" /></button>
       </span>
       <bc-container :class="['p-2', 'flex-grow-1', 'min-w-0']">
         <slot name="header" />
       </bc-container>
       <span v-if="sidebarRightHidden" :class="[`${baseCss}-header-toggle`, 'p-2', 'flex-shrink-0']">
-        <bc-icon @click="toggleSidebar('sidebarRight')" :provider="iconsProvider" :name="sidebarRightToggleIcon" :class="['cursor-pointer']" />
+        <button type="button" :id="`${id}-right-header-toggle`" :aria-label="currentLabels.sidebarRight" :aria-expanded="isOpenOrDragged('right') ? 'true' : 'false'" :aria-controls="`${id}-right`" :class="[`${baseCss}-toggle`, 'cursor-pointer']" @click="toggleSidebar('sidebarRight')"><bc-icon :provider="iconsProvider" :name="sidebarRightToggleIcon" /></button>
       </span>
       <bc-reactive-style>
       .{{ baseCss }}-header
@@ -88,14 +88,14 @@
       }
       </bc-reactive-style>
     </main>
-    <aside v-if="ifSlotsSidebarRight" :class="sidebarRightCssClasses" :style="dragStyle('right')">
+    <aside v-if="ifSlotsSidebarRight" :id="`${id}-right`" :aria-label="currentLabels.sidebarRight" :class="sidebarRightCssClasses" :style="dragStyle('right')">
       <bc-container>
-        <bc-table-layout y-align="middle" equal-cells>
-          <bc-table-layout-row>
-            <bc-table-layout-cell x-align="left" :class="[`${baseCss}-sidebar-toggle-icon-cell`, 'p-2']">
-              <bc-icon @click="toggleSidebar('sidebarRight')" :provider="iconsProvider" :name="sidebarRightToggleIcon" :class="['cursor-pointer']" />
+        <bc-table-layout role="none" y-align="middle" equal-cells>
+          <bc-table-layout-row role="none">
+            <bc-table-layout-cell role="none" x-align="left" :class="[`${baseCss}-sidebar-toggle-icon-cell`, 'p-2']">
+              <button type="button" :id="`${id}-right-toggle`" :aria-label="currentLabels.sidebarRight" :aria-expanded="isOpenOrDragged('right') ? 'true' : 'false'" :aria-controls="`${id}-right`" :class="[`${baseCss}-toggle`, 'cursor-pointer']" @click="toggleSidebar('sidebarRight')"><bc-icon :provider="iconsProvider" :name="sidebarRightToggleIcon" /></button>
             </bc-table-layout-cell>
-            <bc-table-layout-cell x-align="left" :class="['p-2']" v-if="ifSlotsSidebarRightControls">
+            <bc-table-layout-cell role="none" x-align="left" :class="['p-2']" v-if="ifSlotsSidebarRightControls">
               <slot name="sidebar-right-controls" />
             </bc-table-layout-cell>
           </bc-table-layout-row>
@@ -148,6 +148,11 @@
 import methods from '../../mixins/methods'
 
 // width of the toggle icon cell when the sidebars collapse to nothing
+// the sidebars' names (also of their toggle buttons, which announce whether they are expanded)
+const DEFAULT_LABELS = {
+  sidebarLeft: 'Left sidebar',
+  sidebarRight: 'Right sidebar'
+}
 const TOGGLE_CELL_WIDTH = 42
 
 // dragging the sidebars: the movement that decides between a drag and a scroll, how much more horizontal than
@@ -177,6 +182,7 @@ export default {
   ],
   data () {
     return {
+      id: `bc-layout-${this.uuid()}`,
       baseCss: this.componentBaseCss('layout'),
       sidebarLeftInternal: null,
       sidebarRightInternal: null,
@@ -247,6 +253,12 @@ export default {
       type: Boolean,
       default: true
     },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
+    },
     main: {
       type: Object,
       default () {
@@ -276,6 +288,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     floatingSidebarsBlockerZIndex () {
       const sidebarLeftInternal = this.sidebarLeftInternal
       const sidebarRightInternal = this.sidebarRightInternal
@@ -622,7 +640,18 @@ export default {
       return this.drag && this.drag.side === side ? { width: `${this.drag.width}px` } : null
     },
     toggleSidebar (sidebar) {
+      const side = sidebar === 'sidebarLeft' ? 'left' : 'right'
+      const hadFocus = [`${this.id}-${side}-toggle`, `${this.id}-${side}-header-toggle`].includes(document.activeElement && document.activeElement.id)
       this[`${sidebar}Internal`].expanded = !this[`${sidebar}Internal`].expanded
+      // a hidden sidebar's toggle is in the header: the focus follows the toggle that is shown
+      if (hadFocus) {
+        this.$nextTick(() => {
+          const toggle = document.getElementById(`${this.id}-${side}-${this[`${sidebar}Hidden`] ? 'header-toggle' : 'toggle'}`)
+          if (toggle) {
+            toggle.focus()
+          }
+        })
+      }
     },
     hideSidebars () {
       const sidebarLeftInternal = this.sidebarLeftInternal
@@ -638,6 +667,23 @@ export default {
 }
 </script>
 <style>
+/* the sidebar toggles: only the icon shows */
+.bc-layout .bc-layout-toggle
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+
+.bc-layout .bc-layout-toggle:focus-visible
+{
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px currentColor;
+}
+
 /* clipped: while narrow (dragged, animating) its content would spill over the header and main */
 .bc-layout .bc-layout-sidebar
 {

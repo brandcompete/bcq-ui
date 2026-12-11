@@ -6,7 +6,7 @@
     :class="componentCssClasses"
     :style="componentStyle"
     @keydown="onKeyDown">
-    <ul :class="[`${baseCss}-list`]">
+    <ul role="none" :class="[`${baseCss}-list`]">
       <li
         v-for="(row, index) in visibleRows"
         :key="row.key"

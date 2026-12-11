@@ -4021,6 +4021,12 @@
               "description": "Label key of an <code>items</code> array item"
             },
             {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ dropdown: 'Select an option' }</code>, the name of the dropdown when it has no <code>label</code> or <code>title</code>"
+            },
+            {
               "name": "labels-uppercase",
               "type": "boolean",
               "default": "false",
@@ -4807,6 +4813,12 @@
               "type": "string",
               "default": "'mdi'",
               "description": "Component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ sidebarLeft: 'Left sidebar', sidebarRight: 'Right sidebar' }</code>, the names of the sidebars and of their toggle buttons"
             },
             {
               "name": "main",
@@ -9101,6 +9113,12 @@
               "type": "string",
               "required": true,
               "description": "Video src"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "default": "'Video'",
+              "description": "The name of the video's frame for screen readers, e.g. the video's title"
             },
             {
               "name": "width",

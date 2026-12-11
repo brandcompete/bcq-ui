@@ -1047,6 +1047,7 @@ declare module 'vue' {
       label?: string
       /** @default 'label' */
       labelKey?: string | number
+      labels?: Record<string, any>
       /** @default false */
       labelsUppercase?: boolean
       /** @default false */
@@ -1248,6 +1249,7 @@ declare module 'vue' {
       sidebarRight?: Record<string, any>
       /** @default true */
       swipeSidebars?: boolean
+      labels?: Record<string, any>
       main?: Record<string, any>
       header?: Record<string, any>
       footer?: Record<string, any>
@@ -2333,6 +2335,8 @@ declare module 'vue' {
     }>
     BcVid: DefineComponent<{
       src: string
+      /** @default 'Video' */
+      title?: string
       /** @default 560 */
       width?: number
       /** @default 314 */

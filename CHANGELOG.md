@@ -11,7 +11,7 @@
 * bc-dialog-box: announced as a (modal) dialog named by its title; a modal one takes and returns the focus and keeps Tab inside; Escape closes it unless persistent without a dismiss button; new labels prop
 * bc-checkbox, bc-radio, bc-switcher: reachable with the keyboard (their native inputs are focusable, with a focus ring), bc-switcher announced as a switch
 * bc-rating: a radio group for screen readers and the keyboard (arrow keys, Home, End); new labels prop
-* bc-icon, bc-svg-icon: hidden from screen readers unless given a role or an aria-label
+* bc-icon, bc-svg-icon: hidden from screen readers unless given a role or a name, or used as a link or a focusable element
 * bc-alert: announced to screen readers, at once for danger/caution colors, politely for the others; the dismiss icon is a keyboard-focusable button named by the new labels prop
 * bc-snackbar: messages are announced to screen readers (danger ones at once); the dismiss icon is a keyboard-focusable button named by the new labels prop, out of the Tab order while hidden
 * bc-progressbar: a progressbar for screen readers, named by its label, with its value; new labels prop
@@ -27,6 +27,12 @@
 * bc-speed-dial: the trigger is named and announces whether it is expanded, closed items are out of the Tab order; new labels prop
 * bc-chip: the dismiss icon is a keyboard-focusable "Remove" button (also in bc-chip-input); new labels prop
 * bc-upload: the clear and remove-file icons are named buttons; new labels prop
+* bc-list, bc-list-item: a list of links reads as links, no longer as a table
+* bc-layout: the sidebar toggles are keyboard-focusable buttons announcing whether their sidebar is expanded, the focus following them between the sidebar and the header; the sidebars are named; new labels prop
+* bc-date-picker, bc-time-picker: the field is a combobox for screen readers
+* bc-treeview, bc-data-table: valid tree and table semantics (the expand column's header is named)
+* bc-dropdown: named even without a label or title; new labels prop
+* bc-vid: new title prop naming the video frame for screen readers
 * utility classes: new sr-only class, which hides an element visually but keeps it for screen readers
 
 ## [3.13.1] - 2026-12-11

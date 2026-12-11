@@ -1,6 +1,7 @@
 <template>
-  <!-- decorative (screen readers would read the font glyph) unless it is given a role or a name of its own -->
-  <component :is="tag" :aria-hidden="$attrs.role || $attrs['aria-label'] ? null : 'true'" :class="componentCssClasses" :style="style" />
+  <!-- decorative (screen readers would read the font glyph), unless it is a control: a role, a name, a link or a Tab stop
+       (a focusable element must never be aria-hidden) -->
+  <component :is="tag" :aria-hidden="isDecorative() ? 'true' : null" :class="componentCssClasses" :style="style" />
 </template>
 <script>
 import methods from '../../mixins/methods'
@@ -55,6 +56,13 @@ export default {
     tag: {
       type: String,
       default: 'i'
+    }
+  },
+  methods: {
+    // $attrs isn't reactive, so this is a method, called on every render
+    isDecorative () {
+      const attrs = this.$attrs
+      return !['role', 'aria-label', 'aria-labelledby', 'href', 'to', 'tabindex'].some(name => attrs[name] != null) && !['a', 'button'].includes(this.tag)
     }
   }
 }

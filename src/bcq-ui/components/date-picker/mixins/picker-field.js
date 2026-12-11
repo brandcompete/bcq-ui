@@ -193,6 +193,8 @@ export default {
         return
       }
       input.readOnly = !this.editable || this.readonly
+      // a combobox opening a dialog (the WAI-ARIA date picker pattern): aria-expanded is only allowed on such a role
+      input.setAttribute('role', 'combobox')
       input.setAttribute('aria-haspopup', 'dialog')
       input.setAttribute('aria-expanded', this.isVisible ? 'true' : 'false')
       input.setAttribute('aria-controls', this.$refs.popover.id)

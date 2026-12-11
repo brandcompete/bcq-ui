@@ -1,6 +1,7 @@
 <template>
   <div :class="componentCssClasses" :inert="inert" :style="{maxHeight}">
-    <bc-table-layout y-align="middle">
+    <!-- a layout table: links in it stay links, other items are plain content -->
+    <bc-table-layout role="none" y-align="middle">
       <slot />
     </bc-table-layout>
   </div>

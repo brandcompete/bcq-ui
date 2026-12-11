@@ -1,6 +1,6 @@
 <template>
   <bc-container :class="componentCssClasses" :style="componentStyle">
-    <iframe @load="$emit('load', {$event, src: this.src})" :class="['h-full', 'w-full']" :src="src" seamless frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen />
+    <iframe :title="title" @load="$emit('load', {$event, src: this.src})" :class="['h-full', 'w-full']" :src="src" seamless frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen />
   </bc-container>
 </template>
 <script>
@@ -32,6 +32,11 @@ export default {
     src: {
       type: String,
       required: true
+    },
+    // the frame's name for screen readers
+    title: {
+      type: String,
+      default: 'Video'
     },
     width: {
       type: Number,

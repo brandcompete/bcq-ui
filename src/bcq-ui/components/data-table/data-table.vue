@@ -12,7 +12,7 @@
       <div role="table" :aria-rowcount="rows.length + 1" :class="tableCssClasses" :style="tableStyle">
         <div ref="header" role="rowgroup" :class="theadCssClasses" @contextmenu.prevent="showVisibleColumnsContextMenu" @wheel.passive="onHeaderWheel">
           <div role="row" aria-rowindex="1" :class="theadTrCssClasses" :style="headerRowStyle">
-            <div v-if="expandableRows" role="columnheader" :aria-label="expandRowLabel" :class="[thCssClasses, `${baseCss}-expand-cell`, stickyCellCssClasses(0)]" :style="stickyCellStyle(0)" @click.stop @dblclick.stop />
+            <div v-if="expandableRows" role="columnheader" :class="[thCssClasses, `${baseCss}-expand-cell`, stickyCellCssClasses(0)]" :style="stickyCellStyle(0)" @click.stop @dblclick.stop><span :class="['sr-only']">{{ expandRowLabel }}</span></div>
             <div v-if="selectableRows" role="columnheader" :class="[thCssClasses, `${baseCss}-select-cell`, stickyCellCssClasses(selectTrack)]" :style="stickyCellStyle(selectTrack)" @click.stop @dblclick.stop>
               <bc-checkbox :block="false" :checked="allRowsSelected" :indeterminate="someRowsSelected && !allRowsSelected" :icon-provider="iconProvider" :aria-label="selectAllLabel" @update:checked="setAllRowsSelected" />
             </div>

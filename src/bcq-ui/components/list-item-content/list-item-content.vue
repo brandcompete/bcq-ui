@@ -1,5 +1,5 @@
 <template>
-  <bc-table-layout-cell :class="componentCssClasses">
+  <bc-table-layout-cell role="none" :class="componentCssClasses">
     <slot />
   </bc-table-layout-cell>
 </template>

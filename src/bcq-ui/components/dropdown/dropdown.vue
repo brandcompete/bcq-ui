@@ -14,7 +14,7 @@
           aria-haspopup="listbox"
           :tabindex="disabled || inert ? null : 0"
           :title="title"
-          :aria-label="label"
+          :aria-label="label || title || currentLabels.dropdown"
           :aria-expanded="hidden ? 'false' : 'true'"
           :aria-controls="listId"
           :aria-activedescendant="!hidden && activeIndex > -1 ? optionId(activeIndex) : null"
@@ -93,6 +93,10 @@ import methods from '../../mixins/methods'
 
 // narrower screens (the xs breakpoint) show the list as a centered dialog, for larger touch targets
 const DIALOG_BELOW = 576
+// the combobox's name without a label or title
+const DEFAULT_LABELS = {
+  dropdown: 'Select an option'
+}
 
 /* @todo: automatic expand direction */
 /* @todo: initial and hover for dropdowns that do not have value selected */
@@ -205,6 +209,12 @@ export default {
       ],
       default: 'label'
     },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
+    },
     labelsUppercase: {
       type: Boolean,
       default: false
@@ -310,6 +320,12 @@ export default {
     }
   },
   computed: {
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
     listId () {
       return `${this.id}-list`
     },
