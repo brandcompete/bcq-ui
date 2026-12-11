@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.11.0
+ * Becquerel UI for Vue3 v3.13.2
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -14,7 +14,7 @@
   --font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   /* sidebars easing */
-  --sidebars-easing: .2s cubic-bezier(.4, 0, .2, 1);
+  --sidebars-easing: .4s cubic-bezier(.32, .72, 0, 1);
 
   /* backdrop blur */
   --backdrop-blur: blur(4px);
