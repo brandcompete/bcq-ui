@@ -2047,9 +2047,17 @@ declare module 'vue' {
       uppercase?: boolean
       /** @default 'mdi' */
       iconsProvider?: string
+      /** @default 'start' */
+      placement?: string
       /** @default 3 */
       selectedTabMarkerHeight?: number
       tabPanelHeight?: string
+      /** @default 'max-content' */
+      tabsWidth?: string
+      /** @default false */
+      vertical?: boolean
+      /** @default 0 */
+      wrapBelow?: number
       'onUpdate:defaultTab'?: (...args: any[]) => any
     }>
     BcTabsPanel: DefineComponent<{

@@ -4,12 +4,16 @@
   :default-tab="Number"
   :disabled="Boolean"
   :inert="Boolean"
+  placement="String"
   :size="String"
   :font-weight="String"
   :uppercase="Boolean"
   :icons-provider="String"
   :selected-tab-marker-height="Number"
-  :tab-panel-height="String">
+  :tab-panel-height="String"
+  tabs-width="String"
+  :vertical="Boolean"
+  :wrap-below="Number">
   <bc-tabs-panel
     v-for="tab in tabs"
     :disabled="tab.disabled"

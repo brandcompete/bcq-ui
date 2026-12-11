@@ -12,6 +12,12 @@
         <p>{{ panel.text }}</p>
       </bc-tabs-panel>
     </bc-tabs>
+    <!-- vertical: the tabs as a column next to the panels, horizontal on phones -->
+    <bc-tabs vertical :wrap-below="576" tabs-width="180px" compact :uppercase="false" font-weight="normal" :class="['mt-4']">
+      <bc-tabs-panel v-for="panel in panels" :key="panel.label" :label="panel.label" :icon="panel.icon" :disabled="panel.disabled" :class="['px-4', 'py-2']">
+        <p>{{ panel.text }}</p>
+      </bc-tabs-panel>
+    </bc-tabs>
   </bc-container>
 </template>
 <script>

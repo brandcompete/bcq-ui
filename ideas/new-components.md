@@ -2,7 +2,7 @@
 
 Status: **ideas** (notes from 2026-12-02, section 4 from 2026-12-11). Done and removed from this list: the calendar, date picker, time picker and
 command palette (2026-12-07), input masks (3.9.0), the terminal's display mode (3.10.0), the checkbox group (3.11.0), the
-splitter and the pricing table (3.14.0).
+splitter, the pricing table and vertical tabs (3.14.0).
 
 Picked to fill the gaps users notice first. Most of these can be assembled from existing components.
 
@@ -66,7 +66,7 @@ Considered while building `bc-calendar`, `bc-date-picker` and `bc-time-picker`, 
 Collected on 2026-12-11; names are suggestions. Each entry lists the planned API (props in alphabetical order besides
 the common ones, which every component takes where they make sense: `color`, `variant`, `size`, `roundness`,
 `elevation`, `disabled`, `inert`, `icon-provider`, `labels` for screen reader texts). Suggested order, by value and
-effort: inner loading overlay, circular progress, ajax bar, vertical tabs, floating action button, chat
+effort: inner loading overlay, circular progress, ajax bar, floating action button, chat
 message, knob, pull to refresh, system bar, editor.
 
 ### 4.1 Inner loading overlay (`contained` on `<bc-loading-overlay>`)
@@ -116,19 +116,7 @@ on `<bc-progressbar>` (its track, colors and `height`), one instance in the app 
 - **Accessibility**: decorative (`aria-hidden`); announcing every request would be noise. Pages should keep their own
   loading states.
 
-### 4.4 Vertical `<bc-tabs>`
-
-A `vertical` prop: the tab list as a column on the left (`placement: 'start' | 'end'` for the right), the panels next to
-it. The selected-tab marker moves to the side edge (`selected-tab-marker-height` becomes its width).
-
-- **Props**: `vertical` (Boolean), `placement` (`'start'` | `'end'`), `tabs-width` (String, CSS width of the column,
-  default `max-content`), `wrap-below` (Number: a viewport width under which vertical tabs turn horizontal, for
-  phones).
-- **Accessibility**: `aria-orientation="vertical"` on the tablist; Up/Down move between tabs instead of Left/Right
-  (`onTabKeyDown` already handles the roving tabindex), Home/End unchanged.
-- While at it: the tabs' `v-model:default-tab` could get a `v-model:value` alias, the name every other component uses.
-
-### 4.5 `<bc-fab>` (floating action button)
+### 4.4 `<bc-fab>` (floating action button)
 
 The page's main action as a round button in a corner. `<bc-speed-dial>` is the same button opening more actions; the
 two should share the placement code, and the speed dial could use `<bc-fab>` as its trigger.
@@ -144,7 +132,7 @@ two should share the placement code, and the speed dial could use `<bc-fab>` as 
 - **Accessibility**: always named (`label` or `aria-label`); a hidden (scrolled-out) FAB stays focusable and comes back
   on focus.
 
-### 4.6 `<bc-chat-message>` (+ `<bc-chat-typing>`)
+### 4.5 `<bc-chat-message>` (+ `<bc-chat-typing>`)
 
 One message bubble of a chat or comment thread, for support widgets and AI assistants.
 
@@ -161,7 +149,7 @@ One message bubble of a chat or comment thread, for support widgets and AI assis
 - **Accessibility**: messages as list items of a `role="log"` container (a future `<bc-chat>` list, which would also
   keep the scroll at the bottom while new messages come in); the status and time as text for screen readers.
 
-### 4.7 `<bc-knob>`
+### 4.6 `<bc-knob>`
 
 A rotary control (volume, gain, dials in audio or IoT dashboards). svg like `<bc-circular-progress>`, sharing its arc
 drawing.
@@ -176,7 +164,7 @@ drawing.
 - **Accessibility**: `role="slider"` with `aria-valuemin/-max/-now/-valuetext`; arrow keys by `step`, PageUp/PageDown by
   10 steps, Home/End to min/max (the time picker's dial is a slider too).
 
-### 4.8 `<bc-pull-to-refresh>`
+### 4.7 `<bc-pull-to-refresh>`
 
 Pulling the page (or a scroll container) down at its top reloads it, as in mobile apps.
 
@@ -191,7 +179,7 @@ Pulling the page (or a scroll container) down at its top reloads it, as in mobil
   is decided, `overscroll-behavior-y: contain` to stop the browser's own pull-to-refresh in Chrome on Android). Only
   touch; a mouse user gets nothing, so pages need a visible refresh button as well (the accessible path).
 
-### 4.9 `<bc-system-bar>`
+### 4.8 `<bc-system-bar>`
 
 A device or window chrome bar for mockups, screenshots and prototypes: the macOS window bar (traffic lights and title),
 a Windows title bar (minimize/maximize/close), an iOS or Android status bar (time, signal, Wi-Fi, battery).
@@ -205,7 +193,7 @@ a Windows title bar (minimize/maximize/close), an iOS or Android status bar (tim
 - **Notes**: drawn with CSS and MDI icons, no platform artwork. Combines with `<bc-card>` for a "window" or a phone
   frame (a `<bc-device-frame>` could follow). Decorative for screen readers unless the buttons are interactive.
 
-### 4.10 `<bc-editor>` without Quill
+### 4.9 `<bc-editor>` without Quill
 
 `bc-editor` is out only temporarily; it comes back without Quill as a dependency (Quill brings its own CSS, an old
 release cycle and about 200 kB). Keep its current API (`v-model:value` as HTML, `placeholder`, `height`, `toolbars`,

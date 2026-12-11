@@ -8693,6 +8693,68 @@ body
   box-shadow: inset 0 0 0 2px currentColor;
 }
 
+/* vertical: the tab list as a column next to the panels (placement end: on the right) */
+.bc-tabs.bc-tabs-vertical
+{
+  align-items: stretch;
+  display: flex;
+}
+.bc-tabs.bc-tabs-vertical-end
+{
+  flex-direction: row-reverse;
+}
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons
+{
+  flex-shrink: 0;
+  max-width: 50%;
+}
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-panels
+{
+  flex-grow: 1;
+  min-width: 0;
+}
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons .table-layout,
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons .table-layout-row
+{
+  display: flex;
+  flex-direction: column;
+}
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button
+{
+  display: block;
+  padding: 4px 12px 8px 8px;
+  position: relative;
+  text-align: start;
+}
+.bc-tabs.bc-tabs-vertical-end .bc-tabs-tabs-buttons-button
+{
+  padding: 4px 8px 8px 12px;
+}
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button > .flex
+{
+  justify-content: flex-end;
+}
+
+/* the marker: a line on the edge facing the panels, growing from the middle */
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button-selected-tab-marker
+{
+  height: 0;
+  margin: 0;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.bc-tabs.bc-tabs-vertical-end .bc-tabs-tabs-buttons-button-selected-tab-marker
+{
+  left: 0;
+  right: auto;
+}
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button-selected .bc-tabs-tabs-buttons-button-selected-tab-marker
+{
+  height: 100%;
+}
+
 /* fallbacks: projects whose own variables.css copy predates bc-terminal have no --terminal-* variables */
 .bc-terminal
 {

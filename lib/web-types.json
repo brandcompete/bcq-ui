@@ -8022,6 +8022,12 @@
               "description": "Applies the HTML <code>inert</code> attribute"
             },
             {
+              "name": "placement",
+              "type": "string",
+              "default": "'start'",
+              "description": "Side of vertical tabs: <code>'start'</code> (left of the panels) or <code>'end'</code> (right)"
+            },
+            {
               "name": "selected-tab-marker-height",
               "type": "number",
               "default": "3",
@@ -8038,10 +8044,28 @@
               "type": "string"
             },
             {
+              "name": "tabs-width",
+              "type": "string",
+              "default": "'max-content'",
+              "description": "CSS width of the vertical tab column, e.g. <code>'200px'</code> (long labels are truncated); at most half of the tabs' width"
+            },
+            {
               "name": "uppercase",
               "type": "boolean",
               "default": "true",
               "description": "Sets the tab button labels to uppercase"
+            },
+            {
+              "name": "vertical",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the tabs as a column next to the panels, with the selected tab marker on the edge facing them (<code>selected-tab-marker-height</code> is its width) and Up/Down arrow keys moving between the tabs"
+            },
+            {
+              "name": "wrap-below",
+              "type": "number",
+              "default": "0",
+              "description": "A viewport width in pixels under which vertical tabs show horizontally, e.g. <code>576</code> for phones; 0 never"
             }
           ],
           "js": {
