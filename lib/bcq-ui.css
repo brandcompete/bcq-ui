@@ -7793,12 +7793,10 @@ body
   border-radius: 2px;
   box-shadow: 0 0 0 2px currentColor;
 }
-
-/* clipped: while narrow (dragged, animating) its content would spill over the header and main */
 .bc-layout .bc-layout-sidebar
 {
   overflow: hidden;
-  transition: width var(--sidebars-easing), visibility var(--sidebars-easing);
+  transition: transform var(--sidebars-easing), visibility var(--sidebars-easing);
 }
 
 /* horizontal touch moves belong to the sidebar drag, not the browser (which would take the touch over and stop
@@ -7809,7 +7807,8 @@ body
   touch-action: pan-y pinch-zoom;
 }
 
-/* collapsed to 0: no border line, and hidden once the transition ends (visibility stays visible while it runs) */
+/* slid out completely (collapsed to 0): no border line or shadow at the edge, and hidden once the transition ends
+   (visibility stays visible while it runs) */
 .bc-layout .bc-layout-sidebar.bc-layout-sidebar-hidden
 {
   border-width: 0;

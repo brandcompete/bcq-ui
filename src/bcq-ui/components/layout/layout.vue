@@ -20,7 +20,8 @@
       .{{ baseCss }}-sidebar-left
       {
         z-index: {{ sidebarLeftInternal.zIndex }};
-        width: {{ sidebarLeftInternal.expanded ? sidebarLeftInternal.width : sidebarsCollapsedWidthInternal }}px;
+        width: {{ sidebarLeftInternal.width }}px;
+        transform: {{ sidebarTransform('left') }};
       }
       </bc-reactive-style>
     </aside>
@@ -108,7 +109,8 @@
       .{{ baseCss }}-sidebar-right
       {
         z-index: {{ sidebarRightInternal.zIndex }};
-        width: {{ sidebarRightInternal.expanded ? sidebarRightInternal.width : sidebarsCollapsedWidthInternal }}px;
+        width: {{ sidebarRightInternal.width }}px;
+        transform: {{ sidebarTransform('right') }};
       }
       </bc-reactive-style>
     </aside>
@@ -635,9 +637,17 @@ export default {
       const sidebar = side === 'left' ? this.sidebarLeftInternal : this.sidebarRightInternal
       return sidebar.expanded ? sidebar.width : this.sidebarsCollapsedWidthInternal
     },
-    // inline, beating the reactive style's width, so a drag doesn't rewrite the style sheet on every move
+    // a sidebar keeps its full width and slides out (its content doesn't reflow while it moves, and a transform is
+    // animated without layout): shifted outwards by the part that isn't shown; dragged: by the dragged width
+    sidebarTransform (side, dragged = false) {
+      const sidebar = side === 'left' ? this.sidebarLeftInternal : this.sidebarRightInternal
+      const shown = dragged ? this.drag.width : (sidebar.expanded ? sidebar.width : this.sidebarsCollapsedWidthInternal)
+      const shift = Math.max(0, sidebar.width - shown)
+      return shift ? `translateX(${side === 'left' ? -shift : shift}px)` : 'none'
+    },
+    // inline, beating the reactive style's transform, so a drag doesn't rewrite the style sheet on every move
     dragStyle (side) {
-      return this.drag && this.drag.side === side ? { width: `${this.drag.width}px` } : null
+      return this.drag && this.drag.side === side ? { transform: this.sidebarTransform(side, true) } : null
     },
     toggleSidebar (sidebar) {
       const side = sidebar === 'sidebarLeft' ? 'left' : 'right'
@@ -684,11 +694,10 @@ export default {
   box-shadow: 0 0 0 2px currentColor;
 }
 
-/* clipped: while narrow (dragged, animating) its content would spill over the header and main */
 .bc-layout .bc-layout-sidebar
 {
   overflow: hidden;
-  transition: width var(--sidebars-easing), visibility var(--sidebars-easing);
+  transition: transform var(--sidebars-easing), visibility var(--sidebars-easing);
 }
 
 /* horizontal touch moves belong to the sidebar drag, not the browser (which would take the touch over and stop
@@ -699,7 +708,8 @@ export default {
   touch-action: pan-y pinch-zoom;
 }
 
-/* collapsed to 0: no border line, and hidden once the transition ends (visibility stays visible while it runs) */
+/* slid out completely (collapsed to 0): no border line or shadow at the edge, and hidden once the transition ends
+   (visibility stays visible while it runs) */
 .bc-layout .bc-layout-sidebar.bc-layout-sidebar-hidden
 {
   border-width: 0;

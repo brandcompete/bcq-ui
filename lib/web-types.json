@@ -4842,7 +4842,7 @@
               "name": "sidebars-collapsed-width",
               "type": "number",
               "default": "0",
-              "description": "Width of a collapsed sidebar in pixels. With <code>0</code> a collapsed sidebar disappears and its expand icon moves into the header, on its side (the header is then rendered even without a <code>header</code> slot)"
+              "description": "Width of a collapsed sidebar in pixels: a sidebar keeps its width and slides out until this much of it, the edge with its expand icon, is left. With <code>0</code> a collapsed sidebar disappears and its expand icon moves into the header, on its side (the header is then rendered even without a <code>header</code> slot)"
             },
             {
               "name": "swipe-sidebars",

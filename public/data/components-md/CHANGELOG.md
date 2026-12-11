@@ -26,7 +26,7 @@
 * bc-chip: the dismiss icon is a keyboard-focusable "Remove" button (also in bc-chip-input); new labels prop
 * bc-upload: the clear and remove-file icons are named buttons; new labels prop
 * bc-list, bc-list-item: a list of links reads as links, no longer as a table
-* bc-layout: the sidebar toggles are keyboard-focusable buttons announcing whether their sidebar is expanded, the focus following them between the sidebar and the header; the sidebars are named; new labels prop
+* bc-layout: sidebars slide in and out at their full width instead of shrinking, so their content no longer reflows while they move (smoother, also when swiped); the sidebar toggles are keyboard-focusable buttons announcing whether their sidebar is expanded, the focus following them between the sidebar and the header; the sidebars are named; new labels prop
 * bc-date-picker, bc-time-picker: the field is a combobox for screen readers
 * bc-treeview, bc-data-table: valid tree and table semantics (the expand column's header is named)
 * bc-dropdown: named even without a label or title; new labels prop
