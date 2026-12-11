@@ -67,7 +67,9 @@ export default {
       config: null,
       // { key, style }: the overlay over the highlighted region
       highlighted: null,
-      highlightTimeout: null
+      highlightTimeout: null,
+      // 'left' | 'right': a collapsed sidebar this page opened to highlight it, collapsed again afterwards
+      openedSidebar: null
     }
   },
   mounted () {
@@ -75,6 +77,7 @@ export default {
   },
   beforeUnmount () {
     clearTimeout(this.highlightTimeout)
+    this.collapseOpenedSidebar()
   },
   methods: {
     slotTrigger (slot) {
@@ -86,8 +89,47 @@ export default {
         'aria-label': label
       }
     },
-    // covers the site's own region of that slot with the color of the clicked demo cell
+    // whether the site's sidebar on that side is expanded, read from its toggle button
+    isSidebarExpanded (side) {
+      const sidebar = document.querySelector(`.bc-layout-sidebar-${side}`)
+      const toggle = sidebar ? document.querySelector(`[aria-controls="${sidebar.id}"]`) : null
+      return !toggle || toggle.getAttribute('aria-expanded') === 'true'
+    },
+    setSidebar (side, expanded) {
+      this.$emitter.emit('layout:sidebar', { side, expanded })
+    },
+    collapseOpenedSidebar () {
+      if (this.openedSidebar) {
+        this.setSidebar(this.openedSidebar, false)
+        this.openedSidebar = null
+      }
+    },
+    // a collapsed sidebar is opened first (only then); the highlight is shown once the sidebars have stopped moving
     highlight (slot, $event) {
+      const side = slot.startsWith('sidebar-') ? slot.replace('sidebar-', '') : null
+      const color = getComputedStyle($event.currentTarget).backgroundColor
+      let moving = false
+      clearTimeout(this.highlightTimeout)
+      this.highlighted = null
+      if (this.openedSidebar && this.openedSidebar !== side) {
+        this.collapseOpenedSidebar()
+        moving = true
+      }
+      if (side && !this.isSidebarExpanded(side)) {
+        this.openedSidebar = side
+        this.setSidebar(side, true)
+        moving = true
+      }
+      if (!moving) {
+        this.showHighlight(slot, color)
+        return
+      }
+      const sidebar = document.querySelector('.bc-layout-sidebar')
+      const duration = sidebar ? parseFloat(getComputedStyle(sidebar).transitionDuration) * 1000 || 0 : 0
+      this.highlightTimeout = setTimeout(() => this.showHighlight(slot, color), duration + 50)
+    },
+    // covers the site's own region of that slot with the color of the clicked demo cell
+    showHighlight (slot, color) {
       const element = document.querySelector(`.bc-layout-${slot}`)
       if (!element) {
         return
@@ -105,9 +147,9 @@ export default {
       const left = Math.max(rect.left, 0)
       const right = Math.min(rect.right, window.innerWidth)
       if (right <= left || bottom <= top) {
+        this.collapseOpenedSidebar()
         return
       }
-      clearTimeout(this.highlightTimeout)
       this.highlighted = {
         key: Date.now(),
         style: {
@@ -115,11 +157,12 @@ export default {
           left: `${left}px`,
           width: `${right - left}px`,
           height: `${bottom - top}px`,
-          '--layout-demo-highlight-color': getComputedStyle($event.currentTarget).backgroundColor
+          '--layout-demo-highlight-color': color
         }
       }
       this.highlightTimeout = setTimeout(() => {
         this.highlighted = null
+        this.collapseOpenedSidebar()
       }, 1600)
     },
     init () {

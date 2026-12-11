@@ -306,6 +306,10 @@ export default {
           case 'theme:toggle':
             this.toggleTheme()
             break
+          // { side: 'left' | 'right', expanded } (the bc-layout demo page opens a collapsed sidebar to highlight it)
+          case 'layout:sidebar':
+            this[data.side === 'left' ? 'sidebarLeft' : 'sidebarRight'].expanded = data.expanded
+            break
           // default:
             // console.log(`@${type}`, data)
         }
