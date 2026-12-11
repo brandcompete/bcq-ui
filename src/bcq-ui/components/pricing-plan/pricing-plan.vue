@@ -21,8 +21,8 @@
     </bc-container>
     <bc-container :class="[`${baseCss}-price`, 'mb-4']">
       <slot name="price" :price="currentPrice" :formatted="formattedPrice" :period="currentPeriod">
-        <span :class="[`${baseCss}-amount`, 'text-4xl', 'font-bold', 'line-height-1']">{{ formattedPrice }}</span>
-        <span v-if="currentPeriodLabel" :class="['text-sm', 'opacity-70', 'ml-1']">{{ currentPeriodLabel }}</span>
+        <span :class="[`${baseCss}-amount`, 'text-2xl', 'font-bold', 'line-height-1']">{{ formattedPrice }}</span>
+        <span v-if="currentPeriodLabel" :class="[`${baseCss}-period`, 'text-sm', 'opacity-70', 'ml-1', 'white-space-nowrap', 'inline-block']">{{ currentPeriodLabel }}</span>
         <bc-container v-if="currentPriceNote" :class="['text-xs', 'opacity-60', 'mt-1']">{{ currentPriceNote }}</bc-container>
       </slot>
     </bc-container>
@@ -300,6 +300,12 @@ export default {
   padding: 3px 12px;
   top: 0;
   transform: translate(-50%, -50%);
+}
+
+/* a long price (a text such as 'On request', a large amount) wraps instead of overflowing the plan */
+.bc-pricing-plan .bc-pricing-plan-price
+{
+  overflow-wrap: anywhere;
 }
 
 .bc-pricing-plan .bc-pricing-plan-feature-list

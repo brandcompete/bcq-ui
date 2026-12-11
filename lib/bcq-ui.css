@@ -8163,6 +8163,12 @@ body
   top: 0;
   transform: translate(-50%, -50%);
 }
+
+/* a long price (a text such as 'On request', a large amount) wraps instead of overflowing the plan */
+.bc-pricing-plan .bc-pricing-plan-price
+{
+  overflow-wrap: anywhere;
+}
 .bc-pricing-plan .bc-pricing-plan-feature-list
 {
   list-style: none;
