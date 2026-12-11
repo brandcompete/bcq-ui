@@ -67,6 +67,87 @@
       "collapsible": true,
       "hint": "max 40%, collapsible",
       "paragraphs": 2
+    }],
+    "explorerOpened": [
+      "my-app",
+      "src"
+    ],
+    "explorerActive": "components",
+    "explorer": [{
+      "value": "my-app",
+      "label": "my-app",
+      "files": [
+        { "name": "index.html", "size": "0.4 KB", "modified": "Dec 2, 2026" },
+        { "name": "package.json", "size": "0.7 KB", "modified": "Dec 11, 2026" },
+        { "name": "README.md", "size": "1.9 KB", "modified": "Dec 9, 2026" },
+        { "name": "vite.config.js", "size": "0.3 KB", "modified": "Dec 2, 2026" }
+      ],
+      "children": [{
+        "value": "public",
+        "label": "public",
+        "files": [
+          { "name": "favicon.svg", "size": "1.1 KB", "modified": "Dec 2, 2026" },
+          { "name": "robots.txt", "size": "0.1 KB", "modified": "Dec 2, 2026" }
+        ],
+        "children": [{
+          "value": "images",
+          "label": "images",
+          "icon": "folder-outline",
+          "files": [
+            { "name": "hero.png", "size": "248 KB", "modified": "Dec 4, 2026" },
+            { "name": "logo.svg", "size": "2.3 KB", "modified": "Dec 2, 2026" },
+            { "name": "team.jpg", "size": "412 KB", "modified": "Dec 6, 2026" }
+          ]
+        }]
+      }, {
+        "value": "src",
+        "label": "src",
+        "files": [
+          { "name": "App.vue", "size": "1.2 KB", "modified": "Dec 10, 2026" },
+          { "name": "main.js", "size": "0.5 KB", "modified": "Dec 2, 2026" }
+        ],
+        "children": [{
+          "value": "components",
+          "label": "components",
+          "icon": "folder-outline",
+          "files": [
+            { "name": "app-header.vue", "size": "2.1 KB", "modified": "Dec 10, 2026" },
+            { "name": "file-list.vue", "size": "3.4 KB", "modified": "Dec 11, 2026" },
+            { "name": "folder-tree.vue", "size": "2.8 KB", "modified": "Dec 11, 2026" },
+            { "name": "user-menu.vue", "size": "1.6 KB", "modified": "Dec 8, 2026" }
+          ]
+        }, {
+          "value": "pages",
+          "label": "pages",
+          "icon": "folder-outline",
+          "files": [
+            { "name": "dashboard.vue", "size": "4.2 KB", "modified": "Dec 9, 2026" },
+            { "name": "hello-world.vue", "size": "1.0 KB", "modified": "Dec 2, 2026" },
+            { "name": "settings.vue", "size": "3.1 KB", "modified": "Dec 7, 2026" }
+          ]
+        }, {
+          "value": "stores",
+          "label": "stores",
+          "icon": "folder-outline",
+          "files": [
+            { "name": "counter.js", "size": "0.4 KB", "modified": "Dec 2, 2026" },
+            { "name": "files.js", "size": "1.3 KB", "modified": "Dec 11, 2026" }
+          ]
+        }, {
+          "value": "styles",
+          "label": "styles",
+          "icon": "folder-outline",
+          "files": [
+            { "name": "app.css", "size": "0.9 KB", "modified": "Dec 5, 2026" },
+            { "name": "variables.css", "size": "6.8 KB", "modified": "Dec 11, 2026" }
+          ]
+        }]
+      }, {
+        "value": "tests",
+        "label": "tests",
+        "icon": "folder-outline",
+        "files": []
+      }]
     }]
   },
   "documentation": {

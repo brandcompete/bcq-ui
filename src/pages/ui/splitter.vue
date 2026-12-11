@@ -85,6 +85,45 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <bc-grid-col :span="12" :class="['mb-4']">
+      <flat-card :margin="[]">
+        <bc-container :class="['text-center', 'small-caps', 'font-semibold', 'lowercase', 'opacity-50', 'pb-1', 'px-1']">File explorer</bc-container>
+        <bc-grid>
+          <bc-grid-col :span="12" :class="['p-2']">
+            <bc-splitter height="380px" :color="config.color[0]" :class="['border-1', 'border-solid', 'border-round-md', 'splitter-demo']">
+              <bc-splitter-pane label="Folders" :size="32" :min="20" :max="60" collapsible :class="['p-2']">
+                <bc-treeview
+                  aria-label="Folders"
+                  v-model:active="explorerActive"
+                  v-model:opened="explorerOpened"
+                  :items="config.explorer"
+                  :open-on-click="false"
+                  :color="config.color[0]"
+                  size="sm" />
+              </bc-splitter-pane>
+              <bc-splitter-pane label="Files" :min="30">
+                <bc-container :class="['px-3', 'py-2', 'text-sm', 'font-semibold', 'truncate', 'explorer-path']">
+                  {{ folderPath.join(' / ') }}
+                  <span :class="['font-normal', 'opacity-60', 'ml-1']">· {{ activeFiles.length }} {{ activeFiles.length === 1 ? 'file' : 'files' }}</span>
+                </bc-container>
+                <bc-list v-if="activeFiles.length" :class="['px-1']">
+                  <bc-list-item v-for="file in activeFiles" :key="file.name">
+                    <bc-list-item-icon>
+                      <bc-icon :name="fileIcon(file.name)" :class="['opacity-80']" />
+                    </bc-list-item-icon>
+                    <bc-list-item-content>
+                      <bc-list-item-content-title font-weight="normal" v-text="file.name" />
+                      <bc-list-item-content-sub-title v-text="`${file.size} · ${file.modified}`" />
+                    </bc-list-item-content>
+                  </bc-list-item>
+                </bc-list>
+                <bc-container v-else :class="['p-3', 'text-sm', 'opacity-60']">This folder is empty.</bc-container>
+              </bc-splitter-pane>
+            </bc-splitter>
+          </bc-grid-col>
+        </bc-grid>
+      </flat-card>
+    </bc-grid-col>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -103,13 +142,52 @@ export default {
   data () {
     return {
       config: null,
-      sizes: null
+      sizes: null,
+      // the file explorer demo: the active folder (treeview value) and the open folders
+      explorerActive: null,
+      explorerOpened: []
+    }
+  },
+  computed: {
+    // the folders from the root to the active one
+    folderTrail () {
+      const find = (folders, trail) => {
+        let found = null
+        folders.some(folder => {
+          const path = [...trail, folder]
+          found = folder.value === this.explorerActive ? path : find(folder.children || [], path)
+          return found
+        })
+        return found
+      }
+      return this.config ? find(this.config.explorer, []) || [] : []
+    },
+    folderPath () {
+      return this.folderTrail.map(folder => folder.label)
+    },
+    activeFiles () {
+      const folder = this.folderTrail[this.folderTrail.length - 1]
+      return folder ? folder.files : []
     }
   },
   mounted () {
     this.init()
   },
   methods: {
+    fileIcon (name) {
+      const icons = {
+        css: 'language-css3',
+        html: 'language-html5',
+        jpg: 'file-image-outline',
+        js: 'language-javascript',
+        json: 'code-json',
+        md: 'language-markdown-outline',
+        png: 'file-image-outline',
+        svg: 'svg',
+        vue: 'vuejs'
+      }
+      return icons[name.split('.').pop()] || 'file-outline'
+    },
     sizeLabel (index) {
       const size = this.sizes ? this.sizes[index] : null
       return size == null ? '' : `${size.toFixed(1)}%`
@@ -128,6 +206,8 @@ export default {
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config
+        this.explorerActive = data.config.explorerActive
+        this.explorerOpened = data.config.explorerOpened.slice()
       })
     }
   }
@@ -142,5 +222,15 @@ export default {
 .bc-app-theme-dark .splitter-demo
 {
   border-color: rgba(255, 255, 255, .12);
+}
+
+.splitter-demo .explorer-path
+{
+  border-bottom: 1px solid rgba(0, 0, 0, .12);
+}
+
+.bc-app-theme-dark .splitter-demo .explorer-path
+{
+  border-bottom-color: rgba(255, 255, 255, .12);
 }
 </style>
