@@ -1230,6 +1230,52 @@ declare module 'vue' {
       /** @default 'outline' */
       variant?: string
     }>
+    BcKnob: DefineComponent<{
+      /** @default 270 */
+      angleRange?: number
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default 'circular' */
+      dragMode?: string
+      hint?: string
+      /** @default false */
+      inert?: boolean
+      /** @default true */
+      innerLabel?: boolean
+      label?: string
+      labels?: Record<string, any>
+      /** @default false */
+      labelsUppercase?: boolean
+      /** @default 100 */
+      max?: number
+      /** @default 0 */
+      min?: number
+      /** @default false */
+      minMaxLabels?: boolean
+      name?: string
+      /** @default false */
+      readonly?: boolean
+      /** @default false */
+      showTicks?: boolean
+      /** @default 'md' */
+      size?: string
+      /** @default 1 */
+      step?: number
+      /** @default 8 */
+      thickness?: number
+      /** @default 10 */
+      ticks?: number
+      value?: number
+      valueTemplate?: (...args: any[]) => any
+      /** @default 'solid' */
+      variant?: string
+      /** @default true */
+      wheel?: boolean
+      'onUpdate:value'?: (...args: any[]) => any
+      onChange?: (...args: any[]) => any
+    }>
     BcKpi: DefineComponent<{
       /** @default 2 */
       borderWidth?: string | number

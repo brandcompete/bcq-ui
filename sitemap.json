@@ -88,6 +88,7 @@
   "/forms/chip-input",
   "/forms/date-picker",
   "/forms/dropdown",
+  "/forms/knob",
   "/forms/otp-input",
   "/forms/radio-group",
   "/forms/range-slider",

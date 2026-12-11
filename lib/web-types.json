@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.15.0",
+  "version": "3.16.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -4740,6 +4740,174 @@
               "type": "string",
               "default": "'outline'",
               "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants"
+            }
+          ]
+        },
+        {
+          "name": "BcKnob",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcKnob"
+          },
+          "description": "The <code>knob</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">component</a> is a rotary control for values in a range, such as volume, gain or a thermostat. Users turn it by dragging around its center (or up and down with <code>drag-mode=\"vertical\"</code>), with the mouse wheel, or with the arrow, Page Up/Down, Home and End keys. The value is a <code>v-model</code> between <code>min</code> and <code>max</code> in <code>step</code>s, shown in the middle and formatted by <code>value-template</code>; the default slot can replace it. <code>angle-range</code>, tick marks, sizes and the UI colors shape its look, and screen readers announce it as a slider.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/knob/",
+          "props": [
+            {
+              "name": "angle-range",
+              "type": "number",
+              "default": "270",
+              "description": "Degrees of travel from <code>min</code> to <code>max</code>, centered at the top (up to 360)"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "Color of the value arc, thumb and active ticks. One of the UI <a href='https://bcq-ui.brandcompete.com/content/colors/'>colors</a>"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "drag-mode",
+              "type": "string",
+              "default": "'circular'",
+              "description": "<code>'circular'</code>: the value follows the pointer's angle around the center; <code>'vertical'</code>: dragging up or down turns the knob (Shift for ten times finer steps)"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "Optional hint under the knob, read by screen readers as its description"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the component without a visual clue"
+            },
+            {
+              "name": "inner-label",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the value (formatted by <code>value-template</code>) in the middle"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "Optional label above the knob, which also names it for screen readers"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ knob: 'Knob' }</code>, the name when there is no <code>label</code>"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets <code>label</code> and <code>hint</code> to uppercase"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "default": "100",
+              "description": "The highest value"
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "default": "0",
+              "description": "The lowest value"
+            },
+            {
+              "name": "min-max-labels",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows <code>min</code> and <code>max</code> under the ends of the arc"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Renders a hidden input with this name and the value, for form submissions"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "The value can't be changed, but the knob stays focusable and readable"
+            },
+            {
+              "name": "show-ticks",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows tick marks around the arc; those up to the value take the <code>color</code>"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'md'",
+              "description": "The knob's diameter: <code>'xs'</code>, <code>'sm'</code>, <code>'md'</code>, <code>'lg'</code> or <code>'xl'</code> (4, 5.5, 7.5, 10 and 12.5rem); the <code>--bc-knob-diameter</code> CSS variable sets any size"
+            },
+            {
+              "name": "step",
+              "type": "number",
+              "default": "1",
+              "description": "The value's increment; arrow keys and the wheel move by one step, PageUp/PageDown by ten"
+            },
+            {
+              "name": "thickness",
+              "type": "number",
+              "default": "8",
+              "description": "Width of the arc, in hundredths of the diameter"
+            },
+            {
+              "name": "ticks",
+              "type": "number",
+              "default": "10",
+              "description": "Number of intervals between the tick marks (<code>show-ticks</code>)"
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "description": "The value, clamped between <code>min</code> and <code>max</code> and snapped to <code>step</code>; without one the knob starts at <code>min</code>"
+            },
+            {
+              "name": "value-template",
+              "type": "(...args: any[]) => any",
+              "description": "Formats the shown value and the screen reader text, e.g. <code>value => value + '%'</code>"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "One of the UI color variants: <code>'solid'</code>, <code>'soft'</code>, <code>'outline'</code> or <code>'ghost'</code>"
+            },
+            {
+              "name": "wheel",
+              "type": "boolean",
+              "default": "true",
+              "description": "The mouse wheel turns the knob by one <code>step</code> while the pointer is on it; the page doesn't scroll meanwhile, also at <code>min</code> and <code>max</code>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>, also while dragging"
+              },
+              {
+                "name": "change",
+                "description": "Emitted with the new value when a change is done: on releasing the pointer, and on every key press or wheel step"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "The middle of the knob instead of the value; gets <code>{ value, text }</code>, <code>text</code> formatted by <code>value-template</code>"
             }
           ]
         },

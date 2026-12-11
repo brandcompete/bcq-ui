@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.15.0
+ * Becquerel UI for Vue3 v3.16.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -7955,6 +7955,123 @@ body
 .bc-kbd
 {
   /*min-width: 29px;*/
+}
+
+.bc-knob
+{
+  --bc-knob-fill: var(--bc-knob-fill-light);
+  --bc-knob-line: var(--bc-knob-line-light);
+  --bc-knob-diameter: 7.5rem;
+  max-width: 100%;
+}
+.bc-app-theme-dark .bc-knob
+{
+  --bc-knob-fill: var(--bc-knob-fill-dark);
+  --bc-knob-line: var(--bc-knob-line-dark);
+}
+.bc-knob.bc-knob-xs
+{
+  --bc-knob-diameter: 4rem;
+}
+.bc-knob.bc-knob-sm
+{
+  --bc-knob-diameter: 5.5rem;
+}
+.bc-knob.bc-knob-lg
+{
+  --bc-knob-diameter: 10rem;
+}
+.bc-knob.bc-knob-xl
+{
+  --bc-knob-diameter: 12.5rem;
+}
+
+/* touch-action: dragging the knob doesn't scroll the page */
+.bc-knob .bc-knob-dial
+{
+  width: var(--bc-knob-diameter);
+  height: var(--bc-knob-diameter);
+  max-width: 100%;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+}
+
+/* room for the min/max labels, which hang below the ends of the arc */
+.bc-knob .bc-knob-dial.bc-knob-dial-min-max
+{
+  margin-bottom: 1.25rem;
+}
+.bc-knob .bc-knob-dial.bc-knob-dial-vertical
+{
+  cursor: ns-resize;
+}
+.bc-knob .bc-knob-dial.bc-knob-dragging
+{
+  cursor: grabbing;
+}
+.bc-knob.bc-knob-readonly .bc-knob-dial,
+.bc-knob.disabled .bc-knob-dial
+{
+  cursor: default;
+}
+.bc-knob .bc-knob-dial:focus-visible
+{
+  box-shadow: 0 0 0 2px currentColor;
+}
+.bc-knob .bc-knob-svg
+{
+  overflow: visible;
+}
+.bc-knob .bc-knob-track,
+.bc-knob .bc-knob-value
+{
+  fill: none;
+  stroke-linecap: round;
+}
+.bc-knob .bc-knob-track
+{
+  stroke: rgba(127, 127, 127, 0.2);
+}
+.bc-knob .bc-knob-value
+{
+  stroke: var(--bc-knob-line);
+}
+.bc-knob .bc-knob-thumb
+{
+  fill: var(--bc-knob-fill);
+  stroke: var(--bc-knob-line);
+  stroke-width: 1.5;
+}
+.bc-knob .bc-knob-tick
+{
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  opacity: 0.25;
+}
+.bc-knob .bc-knob-tick.bc-knob-tick-active
+{
+  stroke: var(--bc-knob-line);
+  opacity: 1;
+}
+.bc-knob .bc-knob-center
+{
+  line-height: 1.1;
+}
+
+/* the value scales with the knob */
+.bc-knob .bc-knob-value-text
+{
+  font-size: calc(var(--bc-knob-diameter) * var(--bc-knob-inner, 0.6) * 0.27);
+  white-space: nowrap;
+}
+.bc-knob .bc-knob-min-max
+{
+  font-size: 0.75rem;
+  opacity: 0.6;
+  transform: translate(-50%, 0.4rem);
+  white-space: nowrap;
 }
 
 /* the sidebar toggles: only the icon shows */

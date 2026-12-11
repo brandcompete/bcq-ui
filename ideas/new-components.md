@@ -2,7 +2,7 @@
 
 Status: **ideas** (notes from 2026-12-02, section 4 from 2026-12-11). Done and removed from this list: the calendar, date picker, time picker and
 command palette (2026-12-07), input masks (3.9.0), the terminal's display mode (3.10.0), the checkbox group (3.11.0), the
-splitter, the pricing table and vertical tabs (3.14.0), the carousel (3.15.0).
+splitter, the pricing table and vertical tabs (3.14.0), the carousel (3.15.0), the knob (3.16.0).
 
 Picked to fill the gaps users notice first. Most of these can be assembled from existing components.
 
@@ -76,7 +76,7 @@ Collected on 2026-12-11; names are suggestions. Each entry lists the planned API
 the common ones, which every component takes where they make sense: `color`, `variant`, `size`, `roundness`,
 `elevation`, `disabled`, `inert`, `icon-provider`, `labels` for screen reader texts). Suggested order, by value and
 effort: inner loading overlay, circular progress, ajax bar, floating action button, chat
-message, knob, pull to refresh, system bar, editor.
+message, pull to refresh, system bar, editor.
 
 ### 4.1 Inner loading overlay (`contained` on `<bc-loading-overlay>`)
 
@@ -98,7 +98,8 @@ form while that part loads. Rather than a second component, a prop on the existi
 
 A ring version of `<bc-progressbar>`, for buttons, cards and the loading overlay. svg (a background circle and an arc
 drawn with `stroke-dasharray`), so it scales with `size` and needs fill/stroke colors from CSS variables (as the time
-picker's clock does).
+picker's clock does). `<bc-knob>` (3.16.0) already draws such arcs (`polar()`, `arcPath()` in `knob.vue`, colors
+through `--bc-knob-fill/-line-light/-dark`): move those helpers into a shared file when building it.
 
 - **Props**: `comparator` (Number, default 100, the maximum, as in the progressbar), `indeterminate` (Boolean, a
   spinning arc), `label` (String), `rotate` (Number, start angle, default 0 = top), `show-value` (Boolean, the
@@ -157,21 +158,6 @@ One message bubble of a chat or comment thread, for support widgets and AI assis
 - **`<bc-chat-typing>`**: the "…" bubble with three animated dots (`name` for "Anna is typing").
 - **Accessibility**: messages as list items of a `role="log"` container (a future `<bc-chat>` list, which would also
   keep the scroll at the bottom while new messages come in); the status and time as text for screen readers.
-
-### 4.6 `<bc-knob>`
-
-A rotary control (volume, gain, dials in audio or IoT dashboards). svg like `<bc-circular-progress>`, sharing its arc
-drawing.
-
-- **Props**: `angle-range` (Number, degrees of travel, default 270), `inner-label` (Boolean: the value in the middle),
-  `label`, `max`, `min`, `readonly`, `show-ticks` (Boolean) with `ticks` (Number), `step`, `thickness`,
-  `v-model:value`, `value-template` (a function formatting the shown value, e.g. `v => v + '%'`).
-- **Slots**: `default` (the middle).
-- **Events**: `update:value` (while turning), `change` (on release).
-- **Interaction**: drag around the center (the pointer's angle, as the time picker's clock does) or straight up/down
-  (finer on touch); the wheel while hovered or focused.
-- **Accessibility**: `role="slider"` with `aria-valuemin/-max/-now/-valuetext`; arrow keys by `step`, PageUp/PageDown by
-  10 steps, Home/End to min/max (the time picker's dial is a slider too).
 
 ### 4.7 `<bc-pull-to-refresh>`
 

@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "pageTitle": "Knob for Vue3",
+    "keywords": [
+      "knob",
+      "dial",
+      "rotary",
+      "rotary control",
+      "volume",
+      "gain",
+      "potentiometer",
+      "slider"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/knob.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/knob.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "solid"
+    ],
+    "sizes": [
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "size": [
+      "md"
+    ],
+    "thicknesses": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "thickness": [
+      "8"
+    ],
+    "dragModes": [
+      "circular",
+      "vertical"
+    ],
+    "dragMode": [
+      "circular"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert",
+      "readonly"
+    ],
+    "label": true,
+    "hint": false,
+    "innerLabel": true,
+    "showTicks": true,
+    "minMaxLabels": true,
+    "wheel": true,
+    "items": [{
+      "label": "Volume",
+      "hint": "0 to 100, step 1",
+      "value": 65,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "angleRange": 270,
+      "ticks": 10,
+      "template": "percent"
+    }, {
+      "label": "Gain",
+      "hint": "-24 to 12 dB, step 0.5",
+      "value": 0,
+      "min": -24,
+      "max": 12,
+      "step": 0.5,
+      "angleRange": 270,
+      "ticks": 12,
+      "template": "decibel"
+    }, {
+      "label": "Temperature",
+      "hint": "16 to 30 °C, step 0.5, 300° of travel",
+      "value": 21.5,
+      "min": 16,
+      "max": 30,
+      "step": 0.5,
+      "angleRange": 300,
+      "ticks": 14,
+      "template": "celsius"
+    }, {
+      "label": "Channel",
+      "hint": "1 to 8, 180° of travel",
+      "value": 3,
+      "min": 1,
+      "max": 8,
+      "step": 1,
+      "angleRange": 180,
+      "ticks": 7
+    }],
+    "amp": [{
+      "label": "Gain",
+      "value": 7.5
+    }, {
+      "label": "Low",
+      "value": 6
+    }, {
+      "label": "Mid",
+      "value": 4.5
+    }, {
+      "label": "High",
+      "value": 7
+    }, {
+      "label": "Presence",
+      "value": 5.5
+    }, {
+      "label": "Reverb",
+      "value": 2.5
+    }, {
+      "label": "Master",
+      "value": 3
+    }],
+    "pedals": [{
+      "name": "Drive",
+      "model": "BQ-D1",
+      "color": "#f6c700",
+      "text": "#1b1405",
+      "on": true,
+      "knobs": [{
+        "label": "Level",
+        "value": 6
+      }, {
+        "label": "Tone",
+        "value": 5
+      }, {
+        "label": "Drive",
+        "value": 7
+      }]
+    }, {
+      "name": "Distortion",
+      "model": "BQ-D2",
+      "color": "#f2711c",
+      "text": "#1f0c02",
+      "on": false,
+      "knobs": [{
+        "label": "Level",
+        "value": 5
+      }, {
+        "label": "Tone",
+        "value": 6.5
+      }, {
+        "label": "Dist",
+        "value": 8
+      }]
+    }, {
+      "name": "Chorus",
+      "model": "BQ-C1",
+      "color": "#4ea6dc",
+      "text": "#06192b",
+      "on": true,
+      "knobs": [{
+        "label": "Level",
+        "value": 5
+      }, {
+        "label": "Rate",
+        "value": 3
+      }, {
+        "label": "Depth",
+        "value": 6
+      }]
+    }]
+  },
+  "documentation": {
+    "bc-knob": {
+      "props": {
+        "<code>v-model:</code>value": ["Number", false, "undefined", "The value, clamped between <code>min</code> and <code>max</code> and snapped to <code>step</code>; without one the knob starts at <code>min</code>"],
+        "angle-range": ["Number", false, 270, "Degrees of travel from <code>min</code> to <code>max</code>, centered at the top (up to 360)"],
+        "color": ["String", false, "'primary'", "Color of the value arc, thumb and active ticks. One of the UI <a href='/content/colors' v-link>colors</a>"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "drag-mode": ["String", false, "'circular'", "<code>'circular'</code>: the value follows the pointer's angle around the center; <code>'vertical'</code>: dragging up or down turns the knob (Shift for ten times finer steps)"],
+        "hint": ["String", false, "undefined", "Optional hint under the knob, read by screen readers as its description"],
+        "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
+        "inner-label": ["Boolean", false, true, "Shows the value (formatted by <code>value-template</code>) in the middle"],
+        "label": ["String", false, "undefined", "Optional label above the knob, which also names it for screen readers"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ knob: 'Knob' }</code>, the name when there is no <code>label</code>"],
+        "labels-uppercase": ["Boolean", false, false, "Sets <code>label</code> and <code>hint</code> to uppercase"],
+        "max": ["Number", false, 100, "The highest value"],
+        "min": ["Number", false, 0, "The lowest value"],
+        "min-max-labels": ["Boolean", false, false, "Shows <code>min</code> and <code>max</code> under the ends of the arc"],
+        "name": ["String", false, "undefined", "Renders a hidden input with this name and the value, for form submissions"],
+        "readonly": ["Boolean", false, false, "The value can't be changed, but the knob stays focusable and readable"],
+        "show-ticks": ["Boolean", false, false, "Shows tick marks around the arc; those up to the value take the <code>color</code>"],
+        "size": ["String", false, "'md'", "The knob's diameter: <code>'xs'</code>, <code>'sm'</code>, <code>'md'</code>, <code>'lg'</code> or <code>'xl'</code> (4, 5.5, 7.5, 10 and 12.5rem); the <code>--bc-knob-diameter</code> CSS variable sets any size"],
+        "step": ["Number", false, 1, "The value's increment; arrow keys and the wheel move by one step, PageUp/PageDown by ten"],
+        "thickness": ["Number", false, 8, "Width of the arc, in hundredths of the diameter"],
+        "ticks": ["Number", false, 10, "Number of intervals between the tick marks (<code>show-ticks</code>)"],
+        "value-template": ["Function", false, "undefined", "Formats the shown value and the screen reader text, e.g. <code>value => value + '%'</code>"],
+        "variant": ["String", false, "'solid'", "One of the UI color variants: <code>'solid'</code>, <code>'soft'</code>, <code>'outline'</code> or <code>'ghost'</code>"],
+        "wheel": ["Boolean", false, true, "The mouse wheel turns the knob by one <code>step</code> while the pointer is on it; the page doesn't scroll meanwhile, also at <code>min</code> and <code>max</code>"]
+      },
+      "slots": {
+        "default": ["The middle of the knob instead of the value; gets <code>{ value, text }</code>, <code>text</code> formatted by <code>value-template</code>"]
+      },
+      "events": {
+        "update:value": ["Number", "Emitted on updating the <code>v-model:value</code>, also while dragging"],
+        "change": ["Number", "Emitted with the new value when a change is done: on releasing the pointer, and on every key press or wheel step"]
+      },
+      "methods": {
+        "focus()": ["undefined", "Moves the keyboard focus to the knob"]
+      }
+    }
+  }
+}

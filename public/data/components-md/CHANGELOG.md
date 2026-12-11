@@ -1,3 +1,7 @@
+## [3.16.0] - 2026-12-11
+
+* bc-knob: new rotary control for values in a range (volume, gain, thermostats), turned by dragging around its center or up and down (drag-mode), the mouse wheel or the keyboard, with a v-model, steps, a formatted value in the middle (value-template or the default slot), tick marks, min/max labels and sizes
+
 ## [3.15.0] - 2026-12-11
 
 * bc-carousel, bc-carousel-slide: new components showing slides one at a time or several side by side (slides-per-view, gap), sliding or fading, with arrows, dots, swiping, keyboard support, loop, autoplay with a play/pause button, and a v-model for the current slide

@@ -27,6 +27,7 @@ const icons = {
   chevronDown: 'chevron-down',
   chevronLeft: 'chevron-left',
   size: 'arrow-split-horizontal',
+  thickness: 'format-line-weight',
   icon: 'emoticon',
   disabled: 'square-opacity',
   color: 'palette',

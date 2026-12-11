@@ -1,0 +1,31 @@
+<bc-knob
+  v-model:value="Number"
+  :angle-range="Number"
+  :color="String"
+  :disabled="Boolean"
+  :drag-mode="String"
+  :hint="String"
+  :inert="Boolean"
+  :inner-label="Boolean"
+  :label="String"
+  :labels="Object"
+  :labels-uppercase="Boolean"
+  :max="Number"
+  :min="Number"
+  :min-max-labels="Boolean"
+  :name="String"
+  :readonly="Boolean"
+  :show-ticks="Boolean"
+  :size="String"
+  :step="Number"
+  :thickness="Number"
+  :ticks="Number"
+  :value-template="Function"
+  :variant="String"
+  :wheel="Boolean"
+  @update:value="Function"
+  @change="Function">
+  <template v-slot="{ value, text }">
+    <!-- the middle, instead of the value -->
+  </template>
+</bc-knob>
