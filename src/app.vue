@@ -1,5 +1,7 @@
 <template>
   <bc-app :dark="dark" v-resize="onResize">
+    <!-- the first Tab stop: past the site navigation to the page -->
+    <a href="#page-heading" :class="['skip-link', 'sr-only']" @click.prevent="focusPageHeading">{{ getLang.skipToContent }}</a>
     <bc-layout :sidebar-right="sidebarRight" :sidebar-left="sidebarLeft" :floating-sidebars="floatingSidebars" :floating-sidebars-blocker-blur="getConfig.floatingSidebarsBlockerBlur">
       <template v-slot:header>
         <bc-table-layout y-align="middle">
@@ -10,8 +12,8 @@
             <bc-table-layout-cell x-align="right">
               <bc-icon :name="$icons.npm" :class="['cursor-pointer', 'mr-2']" tag="a" aria-label="npm" :href="`https://www.npmjs.com/package/${getConfig.name}`" target="_blank" />
               <bc-icon :name="$icons.github" :class="['cursor-pointer', 'mr-2']" tag="a" aria-label="GitHub" :href="getConfig.repository.url.replace('.git', '')" target="_blank" />
-              <bc-icon :name="$icons.search" :class="['cursor-pointer', 'mr-2']" role="button" tabindex="0" :aria-label="getLang.siteSearch.open" :title="siteSearchTitle" @click="siteSearchVisible = true" @keydown.enter="siteSearchVisible = true" />
-              <bc-icon :name="$icons[dark ? 'light' : 'dark']" :class="['cursor-pointer']" :title="getLang.setTheme(dark)" @click="toggleTheme" />
+              <bc-icon :name="$icons.search" :class="['cursor-pointer', 'mr-2']" role="button" tabindex="0" :aria-label="getLang.siteSearch.open" :title="siteSearchTitle" @click="siteSearchVisible = true" @keydown.enter="siteSearchVisible = true" @keydown.space.prevent="siteSearchVisible = true" />
+              <bc-icon :name="$icons[dark ? 'light' : 'dark']" :class="['cursor-pointer']" role="button" tabindex="0" :aria-label="getLang.setTheme(dark)" :title="getLang.setTheme(dark)" @click="toggleTheme" @keydown.enter="toggleTheme" @keydown.space.prevent="toggleTheme" />
             </bc-table-layout-cell>
           </bc-table-layout-row>
         </bc-table-layout>
@@ -113,6 +115,7 @@ import Logo from '@/components/logo/index.vue'
 import PageAnchors from '@/components/page-anchors/index.vue'
 
 import mitt from 'mitt'
+import { START_LOCATION } from 'vue-router'
 const emitter = mitt()
 
 import {
@@ -199,8 +202,16 @@ export default {
     }
   },
   watch: {
-    '$route.path' () {
+    '$route' (route, previousRoute) {
+      if (route.path === previousRoute.path) {
+        return
+      }
       this.scrollToTop()
+      // a new page is silent for screen readers: once its heading is there, the focus moves to it (which reads it);
+      // not on the first page, where the skip link is the first Tab stop
+      if (previousRoute !== START_LOCATION) {
+        this.focusPageHeading({ waitForNew: true })
+      }
       this.$nextTick(() => {
         this.onResize()
       })
@@ -222,6 +233,25 @@ export default {
     this.init()
   },
   methods: {
+    // the page's h1, focusable by script only; waitForNew: wait (up to 5s) for the next page's heading (page-title keeps the same element,
+    // so its text tells)
+    focusPageHeading ({ waitForNew = false } = {}) {
+      const previous = document.querySelector('main h1')
+      const previousText = waitForNew && previous ? previous.textContent : null
+      const started = Date.now()
+      clearTimeout(this.pageHeadingTimer)
+      const attempt = () => {
+        const heading = document.querySelector('main h1')
+        if (heading && heading.textContent !== previousText) {
+          heading.id = heading.id || 'page-heading'
+          heading.setAttribute('tabindex', '-1')
+          heading.focus({ preventScroll: true })
+        } else if (Date.now() - started < 5000) {
+          this.pageHeadingTimer = setTimeout(attempt, 100)
+        }
+      }
+      attempt()
+    },
     init () {
       this.siteSearchTitle = `${this.getLang.siteSearch.open} (${this.$refs.siteSearch.shortcutKeys('mod+k').join('+')})`
       this.toggleHighlightJsCssTheme()
@@ -330,3 +360,31 @@ export default {
   }
 }
 </script>
+
+<style>
+.skip-link:focus
+{
+  background: var(--bg-primary-solid);
+  border-radius: 4px;
+  clip: auto;
+  color: var(--text-primary-solid);
+  height: auto;
+  left: 8px;
+  margin: 0;
+  padding: 8px 16px;
+  top: 8px;
+  width: auto;
+  z-index: 2000;
+}
+
+.bc-app-theme-dark .skip-link:focus
+{
+  background: var(--bg-primary-solid-dark);
+  color: var(--text-primary-solid-dark);
+}
+
+main h1[tabindex="-1"]:focus
+{
+  outline: none;
+}
+</style>
