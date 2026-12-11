@@ -150,7 +150,8 @@
       "events": {
         "update:period": ["String", "Emitted on updating the <code>v-model:period</code>"],
         "select": ["Object", "Emitted when a plan's button is clicked, with <code>{ value, period }</code> (also emitted by the plan itself)"]
-      }
+      },
+      "methods": {}
     },
     "bc-pricing-plan": {
       "props": {
@@ -188,7 +189,8 @@
       },
       "events": {
         "select": ["Object", "Emitted when the plan's button is clicked, with <code>{ value, period }</code>"]
-      }
+      },
+      "methods": {}
     }
   }
 }

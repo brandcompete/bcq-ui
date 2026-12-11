@@ -8,6 +8,8 @@
  *   - events: `emits` plus every $emit('...') in the script and template
  *   - slots: the <slot> elements of the template, plus $slots.<name> used in the script or template (slots read in code, e.g. the steps of <bc-stepper>)
  *   - methods: only checks that documented methods exist (public and internal methods can't be told apart)
+ *   - every block has all four sections (props, slots, events, methods; empty ones as {}), so the docs pages always show
+ *     the same tabs; a missing one is added at the end of the block
  * Not checked: descriptions, and the demo pages.
  *
  * Run: npm run bcq:docs-check (report, then asks to fix) / npm run bcq:docs-fix (fixes without asking)
@@ -243,6 +245,10 @@ function compare (component, block) {
       issue(`extra method    ${method}()   documented, but the component has no such method`)
     })
 
+  SECTIONS.filter(section => !(section in block)).forEach(section => {
+    issue(`missing section ${section}`, { section, op: 'section' })
+  })
+
   return issues
 }
 
@@ -302,6 +308,29 @@ function findSection (text, tag, section) {
   const documentation = scanObject(text, text.indexOf('{')).entries.find(entry => entry.key === 'documentation')
   const block = documentation && scanObject(text, documentation.valueStart).entries.find(entry => entry.key === tag)
   return block && scanObject(text, block.valueStart).entries.find(entry => entry.key === section)
+}
+
+// the sections every docs block has, in this order
+const SECTIONS = ['props', 'slots', 'events', 'methods']
+
+// adds an empty section after the block's last entry; returns the new text, or null when the block can't be edited
+function addSection (text, tag, section) {
+  const documentation = scanObject(text, text.indexOf('{')).entries.find(entry => entry.key === 'documentation')
+  const block = documentation && scanObject(text, documentation.valueStart).entries.find(entry => entry.key === tag)
+  if (!block || text[block.valueStart] !== '{') {
+    return null
+  }
+  const entries = scanObject(text, block.valueStart).entries
+  if (entries.some(entry => entry.key === section)) {
+    return text
+  }
+  const last = entries[entries.length - 1]
+  if (!last) {
+    return null
+  }
+  const lineStart = text.lastIndexOf('\n', last.keyStart) + 1
+  const indent = text.slice(lineStart, last.keyStart).match(/^\s*/)[0]
+  return text.slice(0, last.valueEnd) + `,\n${indent}${JSON.stringify(section)}: {}` + text.slice(last.valueEnd)
 }
 
 const serializeRow = values => `[${values.map(value => JSON.stringify(value)).join(', ')}]`
@@ -369,8 +398,20 @@ function applyFixes (results) {
     const absolute = path.join(root, file)
     let text = fs.readFileSync(absolute, 'utf8')
     byFile[file].forEach(({ tag, fixes }) => {
-      ['props', 'events', 'slots'].forEach(section => {
-        const sectionFixes = fixes.filter(fix => fix.section === section)
+      // missing sections first, so the row fixes of those sections find them
+      fixes.filter(fix => fix.op === 'section').forEach(fix => {
+        const updated = addSection(text, tag, fix.section)
+        if (updated === null) {
+          console.log(chalk.yellow(`! ${file} <${tag}>: the block can't be edited, the "${fix.section}" section was not added`))
+          skipped++
+          return
+        }
+        text = updated
+        applied++
+      })
+      // methods have no row fixes
+      SECTIONS.filter(section => section !== 'methods').forEach(section => {
+        const sectionFixes = fixes.filter(fix => fix.section === section && fix.op !== 'section')
         if (!sectionFixes.length) {
           return
         }

@@ -192,7 +192,9 @@
       },
       "slots": {
         "default": ["The pane's content; it scrolls when it doesn't fit"]
-      }
+      },
+      "events": {},
+      "methods": {}
     }
   }
 }
