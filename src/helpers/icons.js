@@ -44,6 +44,8 @@ const icons = {
   collapse: 'arrow-collapse-vertical',
   badge: 'square-rounded-badge-outline',
   locale: 'translate',
+  star: 'star-outline',
+  currency: 'cash-multiple',
   clamp: 'scissors-cutting',
   notification: 'message-badge-outline',
   components: 'application-brackets',

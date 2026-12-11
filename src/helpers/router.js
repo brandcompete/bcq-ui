@@ -73,6 +73,7 @@ const PageBcMultilineEllipsis = () => import('../pages/ui/multiline-ellipsis.vue
 const PageBcNotification = () => import('../pages/ui/notification.vue')
 const PageBcPager = () => import('../pages/ui/pager.vue')
 const PageBcPopover = () => import('../pages/ui/popover.vue')
+const PageBcPricingTable = () => import('../pages/ui/pricing-table.vue')
 const PageBcProgressbar = () => import('../pages/ui/progressbar.vue')
 const PageBcSkeletonLoader = () => import('../pages/ui/skeleton-loader.vue')
 const PageBcSnackbar = () => import('../pages/ui/snackbar.vue')
@@ -697,6 +698,14 @@ const routes = [{
   icon: 'message-processing-outline',
   name: 'PageBcPopover',
   meta: meta.popover
+}, {
+  path: '/ui/pricing-table',
+  component: PageBcPricingTable,
+  render: true,
+  category: 'ui',
+  icon: 'tag-multiple-outline',
+  name: 'PageBcPricingTable',
+  meta: meta.pricingTable
 }, {
   path: '/ui/progressbar',
   component: PageBcProgressbar,

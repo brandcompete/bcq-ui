@@ -1507,6 +1507,69 @@ declare module 'vue' {
       zIndex?: number
       'onUpdate:visible'?: (...args: any[]) => any
     }>
+    BcPricingPlan: DefineComponent<{
+      /** @default 'Get started' */
+      buttonLabel?: string
+      buttonProps?: Record<string, any>
+      color?: string
+      /** @default 'EUR' */
+      currency?: string
+      description?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default 'none' */
+      elevation?: string
+      /** @default 'check' */
+      featureIcon?: string
+      /** @default 'close' */
+      featureIconExcluded?: string
+      /** @default false */
+      featured?: boolean
+      /** @default 'lg' */
+      featuredElevation?: string
+      /** @default 'Most popular' */
+      featuredLabel?: string
+      features?: any[]
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      labels?: Record<string, any>
+      locale?: string
+      name?: string
+      period?: string
+      periodLabel?: string | Record<string, any>
+      price?: number | string | Record<string, any>
+      priceNote?: string | Record<string, any>
+      roundness?: string
+      value?: string | number
+      onSelect?: (...args: any[]) => any
+    }>
+    BcPricingTable: DefineComponent<{
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default true */
+      equalHeight?: boolean
+      /** @default 16 */
+      gap?: number
+      /** @default false */
+      inert?: boolean
+      labels?: Record<string, any>
+      /** @default 200 */
+      minPlanWidth?: number
+      period?: string
+      periods?: any[]
+      /** @default 'outline' */
+      periodsVariant?: string
+      /** @default 'md' */
+      roundness?: string
+      /** @default 'sm' */
+      size?: string
+      onSelect?: (...args: any[]) => any
+      'onUpdate:period'?: (...args: any[]) => any
+    }>
     BcProgressbar: DefineComponent<{
       /** @default true */
       block?: boolean

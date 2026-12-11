@@ -62,6 +62,7 @@
   "/ui/notification",
   "/ui/pager",
   "/ui/popover",
+  "/ui/pricing-table",
   "/ui/progressbar",
   "/ui/skeleton-loader",
   "/ui/snackbar",

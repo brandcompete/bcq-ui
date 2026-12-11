@@ -63,6 +63,7 @@ export { meta as multilineEllipsis } from '../../public/data/pages/ui/multiline-
 export { meta as notification } from '../../public/data/pages/ui/notification.json'
 export { meta as pager } from '../../public/data/pages/ui/pager.json'
 export { meta as popover } from '../../public/data/pages/ui/popover.json'
+export { meta as pricingTable } from '../../public/data/pages/ui/pricing-table.json'
 export { meta as progressbar } from '../../public/data/pages/ui/progressbar.json'
 export { meta as skeletonLoader } from '../../public/data/pages/ui/skeleton-loader.json'
 export { meta as snackbar } from '../../public/data/pages/ui/snackbar.json'

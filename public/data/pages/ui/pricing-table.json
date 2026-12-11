@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "pageTitle": "Pricing Table for Vue3",
+    "keywords": [
+      "pricing table",
+      "pricing plans",
+      "price plans",
+      "plans",
+      "subscription",
+      "billing",
+      "monthly yearly",
+      "most popular",
+      "featured plan",
+      "comparison"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/pricing-table.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/pricing-table.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "featuredPlans": [
+      "starter",
+      "pro",
+      "business",
+      "none"
+    ],
+    "featuredPlan": [
+      "pro"
+    ],
+    "currencies": [
+      "EUR",
+      "USD",
+      "GBP",
+      "JPY"
+    ],
+    "currency": [
+      "EUR"
+    ],
+    "locales": [
+      "en-US",
+      "de-DE",
+      "fr-FR",
+      "ja-JP"
+    ],
+    "locale": [
+      "en-US"
+    ],
+    "equalHeight": true,
+    "showPeriods": true,
+    "currentPlan": false,
+    "periods": [{
+      "value": "monthly",
+      "label": "Monthly"
+    }, {
+      "value": "yearly",
+      "label": "Yearly",
+      "badge": "-20%"
+    }],
+    "periodLabel": {
+      "monthly": "/ month",
+      "yearly": "/ year"
+    },
+    "plans": [{
+      "value": "free",
+      "name": "Free",
+      "description": "For trying things out",
+      "price": 0,
+      "buttonLabel": "Start for free",
+      "features": [
+        "1 project",
+        "Community support",
+        { "text": "Custom domains", "included": false },
+        { "text": "Team members", "included": false }
+      ]
+    }, {
+      "value": "starter",
+      "name": "Starter",
+      "description": "For individuals and small sites",
+      "price": { "monthly": 9, "yearly": 86 },
+      "priceNote": { "monthly": "billed monthly", "yearly": "billed yearly" },
+      "features": [
+        "5 projects",
+        "Email support",
+        "Custom domains",
+        { "text": "Team members", "included": false }
+      ]
+    }, {
+      "value": "pro",
+      "name": "Pro",
+      "description": "For growing teams",
+      "price": { "monthly": 29, "yearly": 278.4 },
+      "priceNote": { "monthly": "billed monthly", "yearly": "billed yearly" },
+      "features": [
+        "Unlimited projects",
+        "Priority support",
+        "Custom domains",
+        { "text": "Up to 10 team members", "hint": "More members on request" }
+      ]
+    }, {
+      "value": "business",
+      "name": "Business",
+      "description": "For large organizations",
+      "price": "Custom",
+      "buttonLabel": "Contact sales",
+      "features": [
+        "Everything in Pro",
+        "Single sign-on (SSO)",
+        "Dedicated account manager",
+        "Unlimited team members"
+      ]
+    }]
+  },
+  "documentation": {
+    "bc-pricing-table": {
+      "props": {
+        "<code>v-model:</code>period": ["String", false, "undefined", "The <code>value</code> of the selected period; without it the first of <code>periods</code>"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the period switch and the plans (each plan's own <code>color</code> wins)"],
+        "disabled": ["Boolean", false, false, "Disables the period switch"],
+        "equal-height": ["Boolean", false, true, "Plans in a row get the same height, so their buttons line up; otherwise each is as tall as its content"],
+        "gap": ["Number", false, 16, "Space between the plans, in pixels"],
+        "inert": ["Boolean", false, false, "Makes the table inert"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ periods: 'Billing period' }</code>, the period switch's name"],
+        "min-plan-width": ["Number", false, 200, "Smallest width of a plan in pixels: the plans sit side by side as long as they fit, then wrap (one per row on phones)"],
+        "periods": ["Array", false, "[]", "The billing periods, <code>[{ value, label, badge }]</code>, e.g. monthly and yearly with a <code>'-20%'</code> badge; two or more show a switch above the plans. Plans take prices per period as objects keyed by <code>value</code>"],
+        "periods-variant": ["String", false, "'outline'", "The <a href='/ui/btn-group' v-link>button group</a> variant of the period switch"],
+        "roundness": ["String", false, "'md'", "Roundness of the period switch and the plans (each plan's own <code>roundness</code> wins)"],
+        "size": ["String", false, "'sm'", "Size of the period switch"]
+      },
+      "slots": {
+        "default": ["The plans, <code>&lt;bc-pricing-plan&gt;</code> components"]
+      },
+      "events": {
+        "update:period": ["String", "Emitted on updating the <code>v-model:period</code>"],
+        "select": ["Object", "Emitted when a plan's button is clicked, with <code>{ value, period }</code> (also emitted by the plan itself)"]
+      }
+    },
+    "bc-pricing-plan": {
+      "props": {
+        "button-label": ["String", false, "'Get started'", "Text of the plan's button"],
+        "button-props": ["Object", false, "{}", "Props for the plan's <a href='/ui/btn' v-link>button</a>, e.g. <code>{ iconRight: 'arrow-right' }</code> or <code>{ href }</code>"],
+        "color": ["String", false, "undefined", "One of the <a href='/content/colors' v-link>UI colors</a>, for the button, the feature icons and, when featured, the border and badge; defaults to the table's"],
+        "currency": ["String", false, "'EUR'", "ISO currency code for numeric prices, e.g. <code>'USD'</code>"],
+        "description": ["String", false, "undefined", "Short text under the name"],
+        "disabled": ["Boolean", false, false, "Disables the plan's button, e.g. for the current plan or a sold-out one"],
+        "elevation": ["String", false, "'none'", "Shadow of the plan"],
+        "feature-icon": ["String", false, "'check'", "Icon of included features"],
+        "feature-icon-excluded": ["String", false, "'close'", "Icon of features that aren't included"],
+        "featured": ["Boolean", false, false, "Makes the plan stand out: a border and a badge in its color, a larger shadow and a solid button"],
+        "featured-elevation": ["String", false, "'lg'", "Shadow of a featured plan"],
+        "featured-label": ["String", false, "'Most popular'", "Text of a featured plan's badge"],
+        "features": ["Array", false, "[]", "The features, strings or <code>{ text, included, hint }</code>: <code>included: false</code> shows it crossed out with <code>feature-icon-excluded</code>, <code>hint</code> as small text under it"],
+        "icon-provider": ["String", false, "'mdi'", "Icon provider of the feature icons"],
+        "inert": ["Boolean", false, false, "Makes the plan inert"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ notIncluded: 'Not included' }</code>, read before excluded features"],
+        "locale": ["String", false, "undefined", "Locale for formatting numeric prices (<code>Intl.NumberFormat</code>), e.g. <code>'de-DE'</code>; defaults to the browser's"],
+        "name": ["String", false, "undefined", "The plan's name, shown at the top and naming it for screen readers"],
+        "period": ["String", false, "undefined", "The period to show prices for, for a plan outside a pricing table (inside one it follows the table's <code>period</code>)"],
+        "period-label": ["String|Object", false, "undefined", "Text after the price, e.g. <code>'/ month'</code>, or one per period: <code>{ monthly: '/ month', yearly: '/ year' }</code>"],
+        "price": ["Number|String|Object", false, "undefined", "A number (formatted in <code>currency</code> and <code>locale</code>), a text such as <code>'Custom'</code>, or one per period: <code>{ monthly: 9, yearly: 86 }</code>"],
+        "price-note": ["String|Object", false, "undefined", "Small text under the price, e.g. <code>'billed yearly'</code>, or one per period"],
+        "roundness": ["String", false, "undefined", "Roundness of the plan and its button; defaults to the table's"],
+        "value": ["String|Number", false, "undefined", "Identifies the plan in the <code>select</code> event (without it the <code>name</code>)"]
+      },
+      "slots": {
+        "header": ["The name and description"],
+        "badge": ["Content of a featured plan's badge"],
+        "price": ["The price; slot props <code>{ price, formatted, period }</code>"],
+        "features": ["The feature list; slot props <code>{ features }</code> (normalized to <code>{ text, included, hint }</code>)"],
+        "footer": ["The button; slot props <code>{ select }</code>, a function emitting <code>select</code>"]
+      },
+      "events": {
+        "select": ["Object", "Emitted when the plan's button is clicked, with <code>{ value, period }</code>"]
+      }
+    }
+  }
+}

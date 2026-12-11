@@ -8135,6 +8135,80 @@ body
 }
 }
 
+.bc-pricing-plan
+{
+  --bc-pricing-plan-accent: var(--bc-pricing-plan-accent-light);
+  --bc-pricing-plan-accent-text: var(--bc-pricing-plan-accent-text-light);
+}
+.bc-app-theme-dark .bc-pricing-plan
+{
+  --bc-pricing-plan-accent: var(--bc-pricing-plan-accent-dark);
+  --bc-pricing-plan-accent-text: var(--bc-pricing-plan-accent-text-dark);
+}
+
+/* the plan that stands out: a border and a badge in the accent color */
+.bc-pricing-plan.bc-pricing-plan-featured,
+.bc-app-theme-dark .bc-pricing-plan.bc-pricing-plan-featured
+{
+  border-color: var(--bc-pricing-plan-accent);
+}
+.bc-pricing-plan .bc-pricing-plan-badge
+{
+  background: var(--bc-pricing-plan-accent);
+  border-radius: 999px;
+  color: var(--bc-pricing-plan-accent-text);
+  left: 50%;
+  letter-spacing: .04em;
+  padding: 3px 12px;
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+.bc-pricing-plan .bc-pricing-plan-feature-list
+{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bc-pricing-plan .bc-pricing-plan-feature-icon
+{
+  color: var(--bc-pricing-plan-accent);
+  flex-shrink: 0;
+  margin-top: .1em;
+}
+.bc-pricing-plan .bc-pricing-plan-feature-excluded
+{
+  opacity: .5;
+}
+.bc-pricing-plan .bc-pricing-plan-feature-excluded .bc-pricing-plan-feature-icon
+{
+  color: inherit;
+}
+.bc-pricing-plan.bc-pricing-plan-disabled
+{
+  opacity: .7;
+}
+
+/* the button group darkens the selected button, which on the dark theme's dark buttons reads as the unselected one */
+.bc-app-theme-dark .bc-pricing-table .bc-pricing-table-periods
+{
+  --bc-btn-group-btn-selected: rgba(255, 255, 255, .16);
+}
+
+/* the plans side by side as long as they are at least min-plan-width wide, then wrapping; the top padding leaves room for
+   the featured plan's badge */
+.bc-pricing-table .bc-pricing-table-plans
+{
+  align-items: stretch;
+  display: grid;
+  gap: var(--bc-pricing-table-gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--bc-pricing-table-plan-min-width)), 1fr));
+  padding-top: 14px;
+}
+.bc-pricing-table .bc-pricing-table-plans.bc-pricing-table-plans-start
+{
+  align-items: start;
+}
+
 /* the visually hidden input is placed inside the label (focusing it mustn't scroll elsewhere) */
 .bc-radio label
 {

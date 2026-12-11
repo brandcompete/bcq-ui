@@ -24,6 +24,7 @@
     "ListItemContentTitle",
     "ListItemIcon",
     "MeterGroupItem",
+    "PricingPlan",
     "Radio",
     "SplitterPane",
     "StepperStep",
@@ -693,6 +694,29 @@
         "components": [
           "Card",
           "Container"
+        ],
+        "directives": []
+      }
+    },
+    {
+      "name": "PricingPlan",
+      "dependencies": {
+        "components": [
+          "Btn",
+          "Card",
+          "Container",
+          "Icon"
+        ],
+        "directives": []
+      }
+    },
+    {
+      "name": "PricingTable",
+      "dependencies": {
+        "components": [
+          "BtnGroup",
+          "Container",
+          "PricingPlan"
         ],
         "directives": []
       }

@@ -1,6 +1,7 @@
 ## [3.14.0] - 2026-12-11
 
 * bc-splitter, bc-splitter-pane: new components for resizable panes side by side or stacked (horizontal), with min/max sizes, collapsible panes, a v-model for the sizes, lazy resizing, push-other-panes, nesting, and keyboard and screen reader support
+* bc-pricing-table, bc-pricing-plan: new components comparing plans side by side, with a featured plan, a monthly/yearly period switch, prices formatted in a currency and locale, and included/excluded features
 
 ## [3.13.2] - 2026-12-11
 

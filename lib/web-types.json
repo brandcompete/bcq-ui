@@ -5927,6 +5927,294 @@
           ]
         },
         {
+          "name": "BcPricingPlan",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcPricingPlan"
+          },
+          "description": "The <code>pricing-table</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> compares plans side by side, as on a pricing page, and lets one of them stand out as the most popular. Each <code>&lt;bc-pricing-plan&gt;</code> has a name, a price formatted in its currency and locale, a feature list with included and excluded features, and a button. With <code>periods</code> a switch above the plans changes between e.g. monthly and yearly prices. The plans sit side by side as long as they fit and wrap on narrow screens, with their buttons lined up.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/pricing-table/",
+          "props": [
+            {
+              "name": "button-label",
+              "type": "string",
+              "default": "'Get started'",
+              "description": "Text of the plan's button"
+            },
+            {
+              "name": "button-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Props for the plan's <a href='https://bcq-ui.brandcompete.com/ui/btn/'>button</a>, e.g. <code>{ iconRight: 'arrow-right' }</code> or <code>{ href }</code>"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the button, the feature icons and, when featured, the border and badge; defaults to the table's"
+            },
+            {
+              "name": "currency",
+              "type": "string",
+              "default": "'EUR'",
+              "description": "ISO currency code for numeric prices, e.g. <code>'USD'</code>"
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "description": "Short text under the name"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the plan's button, e.g. for the current plan or a sold-out one"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'none'",
+              "description": "Shadow of the plan"
+            },
+            {
+              "name": "feature-icon",
+              "type": "string",
+              "default": "'check'",
+              "description": "Icon of included features"
+            },
+            {
+              "name": "feature-icon-excluded",
+              "type": "string",
+              "default": "'close'",
+              "description": "Icon of features that aren't included"
+            },
+            {
+              "name": "featured",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the plan stand out: a border and a badge in its color, a larger shadow and a solid button"
+            },
+            {
+              "name": "featured-elevation",
+              "type": "string",
+              "default": "'lg'",
+              "description": "Shadow of a featured plan"
+            },
+            {
+              "name": "featured-label",
+              "type": "string",
+              "default": "'Most popular'",
+              "description": "Text of a featured plan's badge"
+            },
+            {
+              "name": "features",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The features, strings or <code>{ text, included, hint }</code>: <code>included: false</code> shows it crossed out with <code>feature-icon-excluded</code>, <code>hint</code> as small text under it"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Icon provider of the feature icons"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the plan inert"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ notIncluded: 'Not included' }</code>, read before excluded features"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "Locale for formatting numeric prices (<code>Intl.NumberFormat</code>), e.g. <code>'de-DE'</code>; defaults to the browser's"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The plan's name, shown at the top and naming it for screen readers"
+            },
+            {
+              "name": "period",
+              "type": "string",
+              "description": "The period to show prices for, for a plan outside a pricing table (inside one it follows the table's <code>period</code>)"
+            },
+            {
+              "name": "period-label",
+              "type": [
+                "string",
+                "Record<string, any>"
+              ],
+              "description": "Text after the price, e.g. <code>'/ month'</code>, or one per period: <code>{ monthly: '/ month', yearly: '/ year' }</code>"
+            },
+            {
+              "name": "price",
+              "type": [
+                "number",
+                "string",
+                "Record<string, any>"
+              ],
+              "description": "A number (formatted in <code>currency</code> and <code>locale</code>), a text such as <code>'Custom'</code>, or one per period: <code>{ monthly: 9, yearly: 86 }</code>"
+            },
+            {
+              "name": "price-note",
+              "type": [
+                "string",
+                "Record<string, any>"
+              ],
+              "description": "Small text under the price, e.g. <code>'billed yearly'</code>, or one per period"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "description": "Roundness of the plan and its button; defaults to the table's"
+            },
+            {
+              "name": "value",
+              "type": [
+                "string",
+                "number"
+              ],
+              "description": "Identifies the plan in the <code>select</code> event (without it the <code>name</code>)"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "select",
+                "description": "Emitted when the plan's button is clicked, with <code>{ value, period }</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "badge",
+              "description": "Content of a featured plan's badge"
+            },
+            {
+              "name": "header",
+              "description": "The name and description"
+            },
+            {
+              "name": "price",
+              "description": "The price; slot props <code>{ price, formatted, period }</code>"
+            },
+            {
+              "name": "features",
+              "description": "The feature list; slot props <code>{ features }</code> (normalized to <code>{ text, included, hint }</code>)"
+            },
+            {
+              "name": "footer",
+              "description": "The button; slot props <code>{ select }</code>, a function emitting <code>select</code>"
+            }
+          ]
+        },
+        {
+          "name": "BcPricingTable",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcPricingTable"
+          },
+          "description": "The <code>pricing-table</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> compares plans side by side, as on a pricing page, and lets one of them stand out as the most popular. Each <code>&lt;bc-pricing-plan&gt;</code> has a name, a price formatted in its currency and locale, a feature list with included and excluded features, and a button. With <code>periods</code> a switch above the plans changes between e.g. monthly and yearly prices. The plans sit side by side as long as they fit and wrap on narrow screens, with their buttons lined up.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/pricing-table/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the period switch and the plans (each plan's own <code>color</code> wins)"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the period switch"
+            },
+            {
+              "name": "equal-height",
+              "type": "boolean",
+              "default": "true",
+              "description": "Plans in a row get the same height, so their buttons line up; otherwise each is as tall as its content"
+            },
+            {
+              "name": "gap",
+              "type": "number",
+              "default": "16",
+              "description": "Space between the plans, in pixels"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the table inert"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ periods: 'Billing period' }</code>, the period switch's name"
+            },
+            {
+              "name": "min-plan-width",
+              "type": "number",
+              "default": "200",
+              "description": "Smallest width of a plan in pixels: the plans sit side by side as long as they fit, then wrap (one per row on phones)"
+            },
+            {
+              "name": "period",
+              "type": "string",
+              "description": "The <code>value</code> of the selected period; without it the first of <code>periods</code>"
+            },
+            {
+              "name": "periods",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The billing periods, <code>[{ value, label, badge }]</code>, e.g. monthly and yearly with a <code>'-20%'</code> badge; two or more show a switch above the plans. Plans take prices per period as objects keyed by <code>value</code>"
+            },
+            {
+              "name": "periods-variant",
+              "type": "string",
+              "default": "'outline'",
+              "description": "The <a href='https://bcq-ui.brandcompete.com/ui/btn-group/'>button group</a> variant of the period switch"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "Roundness of the period switch and the plans (each plan's own <code>roundness</code> wins)"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Size of the period switch"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "select",
+                "description": "Emitted when a plan's button is clicked, with <code>{ value, period }</code> (also emitted by the plan itself)"
+              },
+              {
+                "name": "update:period",
+                "description": "Emitted on updating the <code>v-model:period</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "The plans, <code>&lt;bc-pricing-plan&gt;</code> components"
+            }
+          ]
+        },
+        {
           "name": "BcProgressbar",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
