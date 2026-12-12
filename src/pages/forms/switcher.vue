@@ -41,6 +41,13 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <validation-demo v-if="config" :class="['mt-4']" :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['p-1']">
+          <bc-switcher v-model:checked="validation.adult" name="adult" label="I am over 18" :rules="adultRules" />
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" v-if="config" />
   </bc-grid>
 </template>
@@ -58,13 +65,25 @@ export default {
   ],
   data () {
     return {
-      config: null
+      config: null,
+      // the validation demo's values
+      validation: {
+        adult: false
+      },
+      adultRules: [
+        { required: true, message: 'You must be over 18' }
+      ]
     }
   },
   mounted () {
     this.init()
   },
   methods: {
+    resetValidationDemo () {
+      this.validation = {
+        adult: false
+      }
+    },
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config

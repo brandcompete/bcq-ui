@@ -1,6 +1,6 @@
 <template>
-  <bc-container :class="componentCssClasses" :inert="inert || disabled">
-    <bc-text-field-label v-if="label" :text="label" :class="[`${baseCss}-label`, 'mb-1', 'text-left', labelsCssClasses]" />
+  <bc-container :class="componentCssClasses" :inert="inert || disabled" @focusout="onFocusOut">
+    <bc-text-field-label v-if="label" :id="`${id}-label`" :text="label" :class="[`${baseCss}-label`, 'mb-1', 'text-left', labelsCssClasses]" />
     <bc-grid :class="['gap-1', 'align-items-center']">
       <bc-grid-col v-for="(chip, index) in currentChips" :key="index" fixed>
         <bc-chip @update:visible="removeChip(index)" @dblclick="editChip(index)" visible :font-size="fontSize" :color="color" :variant="variant" :dismissible="dismissible && !readonly" :class="[index === editingIndex ? 'opacity-50' : null]">{{ chip }}</bc-chip>
@@ -9,19 +9,22 @@
         <bc-text-field ref="field" :value="value" :icon-left="icon" :icon-provider="iconProvider" :placeholder="placeholder" :error="hasError" @update:value="onInput" @keydown="onKeyDown" @paste="onPaste" />
       </bc-grid-col>
     </bc-grid>
-    <bc-text-field-label v-if="hintText" :text="hintText" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
+    <bc-text-field-label v-if="hintText" :id="`${id}-hint`" :text="hintText" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
   </bc-container>
 </template>
 <script>
 import methods from '../../mixins/methods'
+import validation from '../../mixins/validation'
 
 export default {
   name: 'BcChipInput',
   mixins: [
-    methods
+    methods,
+    validation
   ],
   data () {
     return {
+      id: `bc-chip-input-${this.uuid()}`,
       value: null,
       // the message of the last value refused by validate, shown instead of the hint until the user types again
       validationMessage: null,
@@ -41,11 +44,15 @@ export default {
       const escaped = characters.map(character => character.replace(/[.*+?^${}()|[\]\\/-]/g, '\\$&'))
       return new RegExp([...escaped, '\\r?\\n', '\\t'].join('|'))
     },
+    // what the rules of the validation mixin check: the chips (the value is the text being typed)
+    validationValue () {
+      return this.currentChips
+    },
     hasError () {
-      return this.error || !!this.validationMessage
+      return this.isInvalid || !!this.validationMessage
     },
     hintText () {
-      return this.validationMessage || this.hint
+      return this.validationMessage || this.shownHint
     },
     labelsCssClasses () {
       return [
@@ -68,6 +75,15 @@ export default {
     'remove'
   ],
   watch: {
+    hasError () {
+      this.$nextTick(this.syncInputAttributes)
+    },
+    hintText () {
+      this.$nextTick(this.syncInputAttributes)
+    },
+    isRequired () {
+      this.syncInputAttributes()
+    },
     chips (chips) {
       this.currentChips = [...chips]
       this.cancelEditing()
@@ -162,7 +178,41 @@ export default {
       default: 'solid'
     }
   },
+  mounted () {
+    this.syncInputAttributes()
+  },
   methods: {
+    // the text field doesn't forward attributes to its input: named by the label, described by the hint or message
+    syncInputAttributes () {
+      const input = this.$refs.field?.$refs.input
+      if (!input) {
+        return
+      }
+      const attributes = {
+        'aria-labelledby': this.label ? `${this.id}-label` : null,
+        'aria-describedby': this.hintText ? `${this.id}-hint` : null,
+        'aria-invalid': this.hasError ? 'true' : null,
+        'aria-required': this.isRequired ? 'true' : null
+      }
+      Object.keys(attributes).forEach(name => {
+        if (attributes[name] === null) {
+          input.removeAttribute(name)
+        } else {
+          input.setAttribute(name, attributes[name])
+        }
+      })
+    },
+    // the focus left the chip input (not only moved between the field and the chips)
+    onFocusOut ($event) {
+      if ($event.relatedTarget && this.$el.contains($event.relatedTarget)) {
+        return
+      }
+      this.onValidationBlur()
+    },
+    // the field for new chips
+    focus () {
+      this.$refs.field?.$refs.input?.focus()
+    },
     onInput (value) {
       this.value = value
       this.validationMessage = null

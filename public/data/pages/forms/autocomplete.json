@@ -18,6 +18,8 @@
     ]
   },
   "config": {
+    "validationDescription": "Every field checks its <code>rules</code> on focus out, and the form checks them all on submitting. The language allows only suggestions (<code>free-text</code> off); the framework takes any text, and a rule function accepts only the listed ones.",
+    "validationCode": "/code/autocomplete-validation.md",
     "codeFiles": [{
       "uri": "/code/autocomplete.md",
       "title": "component-tags",
@@ -204,8 +206,10 @@
         "popover-props": ["Object", false, "{}", "More props for the suggestions' <code>bc-popover</code>"],
         "readonly": ["Boolean", false, false, "Makes the field read-only"],
         "roundness": ["String", false, "sm", "The field's and the panel's corner radius"],
+        "rules": ["Array", false, "[]", "Validation rules for the text, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "size": ["String", false, "sm", "The font size of the field and the suggestions"],
         "text-field-props": ["Object", false, "{}", "More props for the <code>bc-text-field</code>"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
         "visible-items": ["Number", false, 6, "The suggestions visible before the list scrolls"],
         "width": ["String", false, "undefined", "The width when not <code>block</code>"]
       },
@@ -226,7 +230,9 @@
         "open()": ["undefined", "Shows the suggestions, searching first if needed"],
         "close()": ["undefined", "Hides the suggestions"],
         "refresh()": ["undefined", "Searches again at once, without the debounce"],
-        "clear()": ["undefined", "Clears the text"]
+        "clear()": ["undefined", "Clears the text"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
       }
     }
   }

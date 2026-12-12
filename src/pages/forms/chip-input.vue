@@ -53,6 +53,13 @@
         </bc-container>
       </flat-card>
     </bc-grid-col>
+    <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['p-1']">
+          <bc-chip-input v-model:chips="validation.tags" name="tags" label="Tags" placeholder="Type a tag and press Enter" :rules="tagsRules" />
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -71,6 +78,15 @@ export default {
   data () {
     return {
       config: null,
+      // the validation demo's values
+      validation: {
+        tags: []
+      },
+      tagsRules: [
+        { required: true, message: 'Add at least one tag' },
+        { minItems: 2 },
+        { maxItems: 5 }
+      ],
       chips: []
     }
   },
@@ -84,6 +100,11 @@ export default {
     this.init()
   },
   methods: {
+    resetValidationDemo () {
+      this.validation = {
+        tags: []
+      }
+    },
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config

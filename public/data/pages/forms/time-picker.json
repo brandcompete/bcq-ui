@@ -14,6 +14,8 @@
     ]
   },
   "config": {
+    "validationDescription": "The meeting time is required and must be within office hours, a rule function comparing the <code>'HH:mm'</code> strings.",
+    "validationCode": "/code/time-picker-validation.md",
     "codeFiles": [{
       "uri": "/code/time-picker.md",
       "title": "component-tags",
@@ -132,10 +134,12 @@
         "popover-props": ["Object", false, "{}", "Further <a href='/ui/popover' v-link>popover</a> props, e.g. <code>{ elevation: 'md', teleportTo: false }</code>. The panel is at least as wide as the field (<code>{ matchAnchorWidth: false }</code> turns that off)"],
         "readonly": ["Boolean", false, false, "Shows the value without letting it change"],
         "roundness": ["String", false, "'sm'", "Text field roundness. One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "rules": ["Array", false, "[]", "Validation rules for the <code>'HH:mm'</code> string, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "second-step": ["Number", false, 1, "With <code>seconds</code>: the seconds offered, e.g. <code>5</code>"],
         "seconds": ["Boolean", false, false, "Adds a seconds column; the value is then <code>'HH:mm:ss'</code>"],
         "size": ["String", false, "'sm'", "Font size of the field and the panel. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "text-field-props": ["Object", false, "{}", "Further <a href='/forms/text-field' v-link>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, for the selected options"],
         "view": ["String", false, "'clock'", "The panel: <code>clock</code> (a clock face: pick or drag the hand, the hours first, then the minutes and seconds; a 24-hour clock has the hours 13-23 and 00 on an inner ring; arrow keys move the hand, PageUp/PageDown by five) or <code>columns</code> (scrollable lists of hours, minutes and seconds)"],
         "width": ["String", false, "undefined", "Width of the field without <code>block</code>. Defaults to a width that fits the time (wider with seconds, AM/PM or <code>clearable</code>)"]
@@ -155,7 +159,9 @@
         "toggle()": ["-", "Opens or closes the panel"],
         "focus()": ["-", "Focuses the text field"],
         "clear()": ["-", "Clears the value"],
-        "select(value)": ["-", "Sets the time (<code>'HH:mm'</code> or <code>'HH:mm:ss'</code>)"]
+        "select(value)": ["-", "Sets the time (<code>'HH:mm'</code> or <code>'HH:mm:ss'</code>)"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
       }
     }
   }

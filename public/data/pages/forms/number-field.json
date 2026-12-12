@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "pageTitle": "Number Field for Vue3",
+    "keywords": [
+      "number field",
+      "number input",
+      "numeric input",
+      "spinbutton",
+      "stepper",
+      "quantity",
+      "currency input",
+      "price input",
+      "percent input"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "validationDescription": "Every field checks its <code>rules</code> on focus out, and the form checks them all on submitting. The age must be at least 18 (<code>min</code> as a rule, while the <code>min</code> prop only stops the buttons and keys at 0); the seats come in fours, checked by a rule function.",
+    "validationCode": "/code/number-field-validation.md",
+    "codeFiles": [{
+      "uri": "/code/number-field.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/number-field.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "locale": [
+      "browser"
+    ],
+    "locales": [
+      "browser",
+      "en-US",
+      "de-DE",
+      "fr-FR",
+      "bg-BG",
+      "hi-IN",
+      "ja-JP"
+    ],
+    "size": [
+      "sm"
+    ],
+    "sizes": [
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert",
+      "readonly"
+    ],
+    "controls": [
+      "stacked"
+    ],
+    "controlsOptions": [
+      "stacked",
+      "end",
+      "split",
+      "none"
+    ],
+    "xAlign": [
+      "left"
+    ],
+    "xAlignOptions": [
+      "left",
+      "center",
+      "right"
+    ],
+    "label": true,
+    "hint": true,
+    "clearable": false,
+    "fields": [{
+      "key": "quantity",
+      "label": "Quantity",
+      "hint": "1 to 99",
+      "icon": "cart-outline",
+      "value": 1,
+      "min": 1,
+      "max": 99
+    }, {
+      "key": "price",
+      "label": "Price",
+      "hint": "Euros, steps of 0.50",
+      "icon": "cash",
+      "value": 1234.5,
+      "min": 0,
+      "step": 0.5,
+      "formatOptions": { "style": "currency", "currency": "EUR" }
+    }, {
+      "key": "discount",
+      "label": "Discount",
+      "hint": "Percent style: the value is 0 to 1",
+      "icon": "sale-outline",
+      "value": 0.15,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "formatOptions": { "style": "percent" }
+    }, {
+      "key": "weight",
+      "label": "Weight",
+      "hint": "A suffix, steps of 0.1",
+      "icon": "weight-kilogram",
+      "value": 72.5,
+      "min": 0,
+      "max": 500,
+      "step": 0.1,
+      "suffix": "kg"
+    }, {
+      "key": "temperature",
+      "label": "Temperature",
+      "hint": "Negative values, steps of 0.5",
+      "icon": "thermometer",
+      "value": -4.5,
+      "min": -50,
+      "max": 60,
+      "step": 0.5,
+      "suffix": "°C"
+    }, {
+      "key": "population",
+      "label": "Population",
+      "hint": "Steps of 1,000, Page keys 100,000",
+      "icon": "account-group-outline",
+      "value": 1306000,
+      "min": 0,
+      "step": 1000,
+      "largeStep": 100000
+    }]
+  },
+  "documentation": {
+    "bc-number-field": {
+      "props": {
+        "<code>v-model:</code>value": ["Number", false, "undefined", "The number, or <code>null</code> while empty. Typed text is emitted as soon as it reads as a number (not yet clamped); Enter or focus out clamps it into <code>min</code>/<code>max</code> and formats the text, text that isn't a number goes back to the last value"],
+        "block": ["Boolean", false, true, "Full width; otherwise inline, <code>width</code> wide"],
+        "clearable": ["Boolean", false, false, "Shows the text field's clear icon"],
+        "controls": ["String", false, "'stacked'", "The up and down buttons: <code>'stacked'</code> (up above down, after the text), <code>'end'</code> (side by side after the text), <code>'split'</code> (down before, up after) or <code>'none'</code>. Holding a button repeats; the buttons aren't Tab stops (the keys do the same)"],
+        "disabled": ["Boolean", false, false, "Disables the component"],
+        "error": ["Boolean", false, false, "Shows the error state"],
+        "format-options": ["Object", false, "{}", "<a href='https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options' target='_blank' rel='noopener'>Intl.NumberFormat options</a>, e.g. <code>{ style: 'currency', currency: 'EUR' }</code>, <code>{ style: 'percent' }</code> (the value is a fraction, 0.15 for 15 %), <code>{ maximumFractionDigits: 0 }</code>, <code>{ useGrouping: false }</code>. Values are rounded to the decimals the format shows"],
+        "hint": ["String", false, "undefined", "Text under the field; a failed rule's message replaces it"],
+        "icon": ["String", false, "undefined", "Icon at the start of the field"],
+        "icon-decrement": ["String", false, "'menu-down'", "Icon of the decrement (down) button"],
+        "icon-increment": ["String", false, "'menu-up'", "Icon of the increment (up) button"],
+        "icon-provider": ["String", false, "'mdi'", "Icon provider of the icons"],
+        "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
+        "label": ["String", false, "undefined", "Label above the field, naming it"],
+        "labels": ["Object", false, "{}", "The buttons' names for screen readers, merged over <code>{ decrement: 'Decrease', increment: 'Increase' }</code>"],
+        "labels-uppercase": ["Boolean", false, false, "Uppercase label and hint"],
+        "large-step": ["Number", false, "undefined", "The step of PageUp/PageDown; default ten steps"],
+        "locale": ["String", false, "undefined", "BCP 47 locale of the format and of typed text (decimal and group separators), e.g. <code>'de-DE'</code>; the browser's by default"],
+        "max": ["Number", false, "undefined", "The largest value: the buttons and keys stop there, typed values are clamped to it on Enter or focus out"],
+        "min": ["Number", false, "undefined", "The smallest value, as <code>max</code>; also the start of the step grid (stepping from 3 with <code>min</code> 1 and <code>step</code> 2 goes to 5)"],
+        "name": ["String", false, "undefined", "Name of the input"],
+        "placeholder": ["String", false, "undefined", "Placeholder while empty"],
+        "prefix": ["String", false, "undefined", "Text before the number, e.g. a unit (<code>'≈'</code>, <code>'$'</code>); not part of the value, read with it by screen readers"],
+        "readonly": ["Boolean", false, false, "Shows the value without changing it"],
+        "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "rules": ["Array", false, "[]", "Validation rules for the number (<code>min</code>/<code>max</code> as rules show a message, the props only stop the buttons and clamp), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>), objects (<code>{ min: 18, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
+        "size": ["String", false, "'sm'", "Component size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "step": ["Number", false, 1, "The step of the buttons and arrow keys; values off the step grid go to the next step in the direction. Its decimals are always shown"],
+        "suffix": ["String", false, "undefined", "Text after the number, e.g. a unit (<code>'kg'</code>, <code>'°C'</code>); not part of the value, read with it by screen readers"],
+        "text-field-props": ["Object", false, "{}", "More props for the <a href='/forms/text-field' v-link>text field</a>, e.g. <code>{ borderWidth: 2 }</code>"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change"],
+        "width": ["String", false, "undefined", "CSS width when not <code>block</code>"],
+        "x-align": ["String", false, "'left'", "Alignment of the number: <code>'left'</code>, <code>'center'</code> or <code>'right'</code>"]
+      },
+      "slots": {},
+      "events": {
+        "update:value": ["Number", "Emitted on updating the <code>v-model:value</code>"],
+        "change": ["Number | null", "Emitted when the value is final and differs from the last one: on Enter or focus out after typing, on every key step, after a button press (once a held button is released), on clearing"]
+      },
+      "methods": {
+        "increment(large)": ["undefined", "One step up, a large step with <code>true</code>"],
+        "decrement(large)": ["undefined", "One step down, a large step with <code>true</code>"],
+        "clear()": ["undefined", "Empties the field (<code>null</code>)"],
+        "focus()": ["undefined", "Focuses the field"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
+      }
+    }
+  }
+}

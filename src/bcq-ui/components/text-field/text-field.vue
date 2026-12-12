@@ -24,8 +24,9 @@
                 @keydown="$emit('keydown', $event)"
                 ref="input"
                 :aria-labelledby="label ? `${id}-label` : null"
-                :aria-describedby="hint ? `${id}-hint` : null"
-                :aria-invalid="error ? 'true' : null"
+                :aria-describedby="shownHint ? `${id}-hint` : null"
+                :aria-invalid="isInvalid ? 'true' : null"
+                :aria-required="isRequired ? 'true' : null"
                 :minlength="minLength"
                 :maxlength="maxLength"
                 :spellcheck="spellcheck"
@@ -61,7 +62,7 @@
           </bc-table-layout-row>
         </bc-table-layout>
       </bc-container>
-      <bc-text-field-label v-if="hint" :id="`${id}-hint`" :text="hint" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
+      <bc-text-field-label v-if="shownHint" :id="`${id}-hint`" :text="shownHint" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
       <bc-container v-if="$slots['bottom']">
         <slot name="bottom" />
       </bc-container>
@@ -70,6 +71,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import validation from '../../mixins/validation'
 import { applyMask, isMaskComplete, isNumericMask, maskCaretPosition, maskPlaceholder, unmask } from './mask'
 
 const DEFAULT_LABELS = {
@@ -91,7 +93,8 @@ const MASKABLE_TYPES = [
 export default {
   name: 'BcTextField',
   mixins: [
-    methods
+    methods,
+    validation
   ],
   data () {
     return {
@@ -147,12 +150,12 @@ export default {
       }
     },
     labelsCssClasses () {
-      return ['px-1', 'select-none', this.labelsUppercase ? 'uppercase' : null, this.error ? this.errorCssClass : null]
+      return ['px-1', 'select-none', this.labelsUppercase ? 'uppercase' : null, this.isInvalid ? this.errorCssClass : null]
     },
     wrapperCssClasses () {
       return [
         `border-${this.borderWidth}`,
-        this.error ? this.errorCssClass : null,
+        this.isInvalid ? this.errorCssClass : null,
         `${this.baseCss}-wrapper`, `border-round-${this.roundness}`,
       ]
     },
@@ -161,7 +164,8 @@ export default {
         this.baseCss,
         this.disabled && !this.inert ? 'disabled' : null,
         this.block ? 'block' : ['align-middle', 'inline-block'],
-        this.focus ? `opacity-100` : 'opacity-50', 'transition-all',
+        // dimmed while unfocused, but never while showing an error
+        this.focus || this.isInvalid ? 'opacity-100' : 'opacity-50', 'transition-all',
         this.touched ? this.touchedCssClass : null,
         `text-${this.size}`,
         'transition-duration-300',
@@ -472,7 +476,12 @@ export default {
       if (!this.isValue()) {
         this.focus = false
       }
+      this.onValidationBlur()
       this.$emit('focusout', this.$el)
+    },
+    // checks the rules and shows the message of the first failed one; resolves to whether the value is valid
+    validate () {
+      return this.validateRules()
     },
     isValue () {
       if (this.value) {

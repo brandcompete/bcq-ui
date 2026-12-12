@@ -51,6 +51,9 @@ export default {
     },
     editable () {
       this.syncInputAttributes()
+    },
+    isRequired () {
+      this.syncInputAttributes()
     }
   },
   computed: {
@@ -75,6 +78,10 @@ export default {
         matchAnchorWidth: true,
         ...this.popoverProps
       }
+    },
+    // what the rules of the validation mixin check
+    validationValue () {
+      return this.currentValue
     },
     formattedValue () {
       return this.formatValue(this.currentValue)
@@ -198,6 +205,18 @@ export default {
       input.setAttribute('aria-haspopup', 'dialog')
       input.setAttribute('aria-expanded', this.isVisible ? 'true' : 'false')
       input.setAttribute('aria-controls', this.$refs.popover.id)
+      this.setInputAttribute(input, 'aria-required', this.isRequired ? 'true' : null)
+    },
+    setInputAttribute (input, name, value) {
+      if (value === null) {
+        input.removeAttribute(name)
+      } else {
+        input.setAttribute(name, value)
+      }
+    },
+    // checks the rules and shows the message of the first failed one; resolves to whether the value is valid
+    validate () {
+      return this.validateRules()
     },
     isSameValue (value) {
       return JSON.stringify(value) === JSON.stringify(this.currentValue)
@@ -274,6 +293,7 @@ export default {
         return
       }
       this.commitText()
+      this.onValidationBlur()
       if (target) {
         this.close()
       }

@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.17.0
+ * Becquerel UI for Vue3 v3.18.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -7122,6 +7122,18 @@ body
 {
   width: var(--icon-cell-width);
 }
+.bc-checkbox.bc-checkbox-invalid .bc-checkbox-icon-cell,
+.bc-checkbox .bc-checkbox-message
+{
+  color: var(--text-field-color-error);
+}
+
+/* the message lines up with the label text */
+.bc-checkbox .bc-checkbox-message
+{
+  margin-left: var(--icon-cell-width);
+  cursor: default;
+}
 
 /* the visually hidden input is placed inside the label (focusing it mustn't scroll elsewhere) */
 .bc-checkbox
@@ -7135,6 +7147,12 @@ body
 {
   border-radius: 2px;
   box-shadow: 0 0 0 2px currentColor;
+}
+
+.bc-checkbox-group.bc-checkbox-group-invalid .bc-checkbox-icon-cell,
+.bc-checkbox-group .bc-checkbox-group-message
+{
+  color: var(--text-field-color-error);
 }
 
 /* the dismiss button: only the icon shows */
@@ -8392,6 +8410,77 @@ body
 }
 }
 
+.bc-number-field .bc-text-field-input
+{
+  font-variant-numeric: tabular-nums;
+}
+.bc-number-field.bc-number-field-x-center .bc-text-field-input
+{
+  text-align: center;
+}
+.bc-number-field.bc-number-field-x-right .bc-text-field-input
+{
+  text-align: right;
+}
+.bc-number-field .bc-number-field-side
+{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125em;
+  padding: 0 0.25em;
+}
+.bc-number-field .bc-number-field-affix
+{
+  opacity: 0.7;
+  white-space: nowrap;
+  padding: 0 0.125em;
+}
+.bc-number-field .bc-number-field-control
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75em;
+  height: 1.75em;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25em;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bc-number-field .bc-number-field-stack
+{
+  display: inline-flex;
+  flex-direction: column;
+}
+.bc-number-field .bc-number-field-stack .bc-number-field-control
+{
+  height: 0.95em;
+  font-size: 0.9em;
+}
+
+/* the glyph box exactly 1em tall (MDI's glyphs inherit the text's line height, and where the glyph then lands in its
+   box depends on the font's metrics, a little lower in some browsers): the flex button centers it */
+.bc-number-field .bc-number-field-control .bc-icon,
+.bc-number-field .bc-number-field-control .bc-icon::before
+{
+  display: block;
+  line-height: 1;
+}
+.bc-number-field .bc-number-field-control:hover:not(:disabled)
+{
+  background-color: rgba(127, 127, 127, 0.15);
+}
+.bc-number-field .bc-number-field-control:disabled
+{
+  opacity: 0.35;
+  cursor: default;
+}
+
 .bc-otp-input .bc-text-field input
 {
   text-align: center;
@@ -8649,6 +8738,12 @@ body
 .bc-radio-group .bc-radio label .bc-radio-label
 {
   text-align: inherit !important;
+}
+
+.bc-radio-group.bc-radio-group-invalid .bc-radio-icon-cell,
+.bc-radio-group .bc-radio-group-message
+{
+  color: var(--text-field-color-error);
 }
 
 .bc-range-slider input[type="range"]
@@ -9021,6 +9116,16 @@ body
 .bc-switcher
 {
   position: relative;
+}
+.bc-switcher .bc-switcher-message
+{
+  margin-left: calc(var(--icon-cell-width) + 0.5rem);
+  color: var(--text-field-color-error);
+  cursor: default;
+}
+.bc-switcher.bc-switcher-invalid .bc-switcher-switcher
+{
+  box-shadow: 0 0 0 1px var(--text-field-color-error);
 }
 
 /* keyboard focus on the input shows on the track */

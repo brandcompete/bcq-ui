@@ -121,6 +121,13 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1']">
+          <bc-time-picker v-model:value="validation.meeting" name="meeting" label="Meeting" clearable :rules="meetingRules" />
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -139,6 +146,14 @@ export default {
   data () {
     return {
       config: null,
+      // the validation demo's values
+      validation: {
+        meeting: null
+      },
+      meetingRules: [
+        'required',
+        value => (value >= '09:00' && value <= '17:00') || 'Pick a time between 09:00 and 17:00'
+      ],
       // methods are set up before data, so now() is available here
       value: this.now(false, 1),
       visible: false,
@@ -163,6 +178,11 @@ export default {
     this.init()
   },
   methods: {
+    resetValidationDemo () {
+      this.validation = {
+        meeting: null
+      }
+    },
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config

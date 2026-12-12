@@ -12,6 +12,8 @@
     ]
   },
   "config": {
+    "validationDescription": "A <code>required</code> radio group needs a choice; it is checked on every change and on focus out of the group.",
+    "validationCode": "/code/radio-group-validation.md",
     "codeFiles": [{
       "uri": "/code/radio-group.md",
       "title": "component-tags",
@@ -65,7 +67,9 @@
         "icon-unchecked": ["String", false, "'radiobox-blank'", "Unchecked radio <a href='/ui/icon' v-link>icon</a>"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "name": ["String", true, "undefined", "Required radio group <code>name</code> attribute"],
+        "rules": ["Array", false, "[]", "Validation rules for the value of the checked radio, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "size": ["String", false, "'sm'", "Component size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
         "vertical": ["Boolean", false, true, "Renders the radio buttons in a vertical or horizontal list"],
         "x-align": ["String", false, "'left'", "Horizontal alignment, one of <code>left</code>, <code>center</code> or <code>right</code>"]
       },
@@ -76,7 +80,10 @@
         "update:value": ["Number | String", "Emitted on <code>v-model:value</code> change"],
         "default": ["Default" ,"Default JavaScript events"]
       },
-      "methods": {}
+      "methods": {
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
+      }
     },
     "bc-radio": {
       "props": {

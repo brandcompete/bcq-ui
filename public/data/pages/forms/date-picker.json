@@ -14,6 +14,8 @@
     ]
   },
   "config": {
+    "validationDescription": "The check-in date is required and can't be in the past (a rule function comparing ISO strings); the range is required and may last at most 14 nights.",
+    "validationCode": "/code/date-picker-validation.md",
     "codeFiles": [{
       "uri": "/code/date-picker.md",
       "title": "component-tags",
@@ -162,11 +164,13 @@
         "range": ["Boolean", false, false, "Picks a date range: two clicks in the calendar, or two dates typed with the <code>separator</code> between them. <code>value</code> is then an array of two dates"],
         "readonly": ["Boolean", false, false, "Shows the value without letting it change"],
         "roundness": ["String", false, "'sm'", "Text field roundness. One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "rules": ["Array", false, "[]", "Validation rules for the ISO date, or with <code>range</code> the array of both dates, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "separator": ["String", false, "' – '", "Between the two dates of a range in the field. Typing also accepts a spaced hyphen (<code>' - '</code>)"],
         "show-outside-days": ["Boolean", false, true, "Shows the days of the neighbouring months in the calendar"],
         "show-week-numbers": ["Boolean", false, false, "Adds the ISO 8601 week numbers to the calendar"],
         "size": ["String", false, "'sm'", "Font size of the field and the calendar. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "text-field-props": ["Object", false, "{}", "Further <a href='/forms/text-field' v-link>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, used for the selected dates"],
         "weekday-format": ["String", false, "'short'", "Length of the calendar's weekday names, one of <code>'narrow'</code>, <code>'short'</code> or <code>'long'</code>"],
         "width": ["String", false, "'16em'", "Width of the field without <code>block</code>"]
@@ -188,7 +192,9 @@
         "toggle()": ["-", "Opens or closes the calendar"],
         "focus()": ["-", "Focuses the text field"],
         "clear()": ["-", "Clears the value"],
-        "select(value)": ["-", "Picks a date (an ISO string) or with <code>range</code> a range (an array of two)"]
+        "select(value)": ["-", "Picks a date (an ISO string) or with <code>range</code> a range (an array of two)"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
       }
     }
   }

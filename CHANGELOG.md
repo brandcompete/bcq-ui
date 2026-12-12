@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.18.0] - 2026-12-12
+
+* Form validation: bc-text-field, bc-number-field, bc-autocomplete, bc-date-picker, bc-time-picker, bc-dropdown, bc-chip-input, bc-otp-input, bc-checkbox, bc-checkbox-group, bc-radio-group and bc-switcher take a rules prop (required, min/max, minLength/maxLength, minItems/maxItems, pattern, email, functions and async functions) and validate-on (blur, input or submit), show the failed rule's message in the hint area and have validate() and resetValidation()
+* bc-number-field: new field for numbers, formatted for the locale with Intl.NumberFormat (format-options for currency, percent, decimals; prefix and suffix) and read back when typed, with up and down buttons (stacked, side by side, split or none, repeating while held), arrow and Page keys, min, max, step and large-step, announced as a spin button
+* bc-async-form: checks its fields' rules before submitting, focuses the first invalid field and emits invalid instead of submit; novalidate, rule-messages (e.g. translations), validate() and resetValidation()
+* bc-text-field: a field showing an error is no longer dimmed while unfocused
+
 ## [3.17.0] - 2026-12-11
 
 * bc-autocomplete: new text field suggesting values while typing, from a list (filtered and highlighted) or loaded from a server (load-items or the search event, debounced, with a loading state), with free-text, min-chars, max-results and an item slot

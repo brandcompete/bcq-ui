@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.17.0
+ * Becquerel UI for Vue3 v3.18.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -87,13 +87,20 @@ declare module 'vue' {
       /** @default false */
       inert?: boolean
       name?: string
+      /** @default false */
+      novalidate?: boolean
+      ruleMessages?: Record<string, any>
       formData: Record<string, any>
       /** @default 'GET' */
       method?: string
+      onInvalid?: (...args: any[]) => any
       onSubmit?: (...args: any[]) => any
       onReset?: (...args: any[]) => any
     }>
     BcAutocomplete: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
       /** @default false */
       autoSelectFirst?: boolean
       /** @default true */
@@ -576,6 +583,9 @@ declare module 'vue' {
       label?: string
     }>
     BcCheckbox: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
       /** @default true */
       block?: boolean
       /** @default false */
@@ -605,6 +615,9 @@ declare module 'vue' {
       'onUpdate:indeterminate'?: (...args: any[]) => any
     }>
     BcCheckboxGroup: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
       /** @default true */
       block?: boolean
       /** @default false */
@@ -678,6 +691,9 @@ declare module 'vue' {
       'onUpdate:visible'?: (...args: any[]) => any
     }>
     BcChipInput: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
       /** @default false */
       allowDuplicates?: boolean
       /** @default true */
@@ -1011,6 +1027,9 @@ declare module 'vue' {
       onRowDblclick?: (...args: any[]) => any
     }>
     BcDatePicker: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
       /** @default true */
       block?: boolean
       /** @default false */
@@ -1134,6 +1153,9 @@ declare module 'vue' {
     }>
     BcDivider: DefineComponent<{}>
     BcDropdown: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
       /** @default true */
       block?: boolean
       /** @default false */
@@ -1558,7 +1580,63 @@ declare module 'vue' {
       /** @default 1000 */
       zIndex?: number
     }>
+    BcNumberField: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
+      /** @default true */
+      block?: boolean
+      /** @default false */
+      clearable?: boolean
+      /** @default 'stacked' */
+      controls?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default false */
+      error?: boolean
+      formatOptions?: Record<string, any>
+      hint?: string
+      icon?: string
+      /** @default 'menu-down' */
+      iconDecrement?: string
+      /** @default 'menu-up' */
+      iconIncrement?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      label?: string
+      labels?: Record<string, any>
+      /** @default false */
+      labelsUppercase?: boolean
+      largeStep?: number
+      locale?: string
+      max?: number
+      min?: number
+      name?: string
+      placeholder?: string
+      prefix?: string
+      /** @default false */
+      readonly?: boolean
+      /** @default 'sm' */
+      roundness?: string
+      /** @default 'sm' */
+      size?: string
+      /** @default 1 */
+      step?: number
+      suffix?: string
+      textFieldProps?: Record<string, any>
+      value?: number
+      width?: string
+      /** @default 'left' */
+      xAlign?: string
+      'onUpdate:value'?: (...args: any[]) => any
+      onChange?: (...args: any[]) => any
+    }>
     BcOtpInput: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
       /** @default false */
       autofocus?: boolean
       /** @default 1 */
@@ -1817,6 +1895,9 @@ declare module 'vue' {
       'onUpdate:value'?: (...args: any[]) => any
     }>
     BcRadioGroup: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
       /** @default true */
       block?: boolean
       /** @default false */
@@ -2183,6 +2264,9 @@ declare module 'vue' {
       size?: string
     }>
     BcSwitcher: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
       /** @default false */
       disabled?: boolean
       /** @default false */
@@ -2326,6 +2410,9 @@ declare module 'vue' {
       onTypingEnd?: (...args: any[]) => any
     }>
     BcTextField: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
       /** @default 'on' */
       autocomplete?: string
       /** @default false */
@@ -2427,6 +2514,9 @@ declare module 'vue' {
       variant?: string
     }>
     BcTimePicker: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
       /** @default true */
       block?: boolean
       /** @default false */

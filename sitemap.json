@@ -92,6 +92,7 @@
   "/forms/date-picker",
   "/forms/dropdown",
   "/forms/knob",
+  "/forms/number-field",
   "/forms/otp-input",
   "/forms/radio-group",
   "/forms/range-slider",

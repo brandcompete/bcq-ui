@@ -1,5 +1,10 @@
 <template>
-  <div role="group" :class="componentCssClasses" :inert="inert">
+  <div
+    role="group"
+    :class="componentCssClasses"
+    :inert="inert"
+    :aria-describedby="ruleError !== null ? `${id}-message` : null"
+    @focusout="onFocusOut">
     <bc-checkbox
       v-if="selectAll"
       :label="currentLabels.selectAll"
@@ -22,10 +27,12 @@
     <template v-else>
       <bc-checkbox v-for="item in normalizedItems" v-bind="checkboxBindings(item)" :key="item.value" @update:checked="toggle(item)" />
     </template>
+    <bc-text-field-label v-if="ruleError !== null" :id="`${id}-message`" :text="ruleError" :class="[`${baseCss}-message`, 'px-1', 'text-left']" />
   </div>
 </template>
 <script>
 import methods from '../../mixins/methods'
+import validation from '../../mixins/validation'
 
 const DEFAULT_LABELS = {
   selectAll: 'Select all'
@@ -34,10 +41,14 @@ const DEFAULT_LABELS = {
 export default {
   name: 'BcCheckboxGroup',
   mixins: [
-    methods
+    methods,
+    validation
   ],
+  // the validation mixin checks every change (a complete choice), not only on leaving the group
+  validatesOnChange: true,
   data () {
     return {
+      id: `bc-checkbox-group-${this.uuid()}`,
       baseCss: this.componentBaseCss('checkbox-group')
     }
   },
@@ -48,6 +59,7 @@ export default {
     componentCssClasses () {
       return [
         this.baseCss,
+        this.ruleError !== null ? `${this.baseCss}-invalid` : null,
         this.block ? 'block' : ['inline-block', 'align-middle'],
         this.disabled && !this.inert ? 'disabled' : null,
         `text-${this.xAlign}`,
@@ -185,6 +197,17 @@ export default {
     }
   },
   methods: {
+    // checks the rules and shows the message of the first failed one; resolves to whether the value is valid
+    validate () {
+      return this.validateRules()
+    },
+    // the focus left the group (not only moved between its checkboxes)
+    onFocusOut ($event) {
+      if ($event.relatedTarget && this.$el.contains($event.relatedTarget)) {
+        return
+      }
+      this.onValidationBlur()
+    },
     isChecked (item) {
       return this.selected.includes(item.value)
     },
@@ -238,3 +261,10 @@ export default {
   }
 }
 </script>
+<style>
+.bc-checkbox-group.bc-checkbox-group-invalid .bc-checkbox-icon-cell,
+.bc-checkbox-group .bc-checkbox-group-message
+{
+  color: var(--text-field-color-error);
+}
+</style>

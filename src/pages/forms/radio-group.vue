@@ -44,6 +44,17 @@
         <code-chunk :class="['text-center']">v-model:value: {{ config['model:value'] }}</code-chunk>
       </flat-card>
     </bc-grid-col>
+    <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['p-1']">
+          <bc-radio-group v-model:value="validation.plan" name="validation-plan" aria-label="Plan" :rules="planRules">
+            <bc-radio value="free" label="Free" />
+            <bc-radio value="pro" label="Pro" />
+            <bc-radio value="team" label="Team" />
+          </bc-radio-group>
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -62,7 +73,14 @@ export default {
   data () {
     return {
       guitar: 'fender',
-      config: null
+      config: null,
+      // the validation demo's values
+      validation: {
+        plan: null
+      },
+      planRules: [
+        { required: true, message: 'Choose a plan' }
+      ]
     }
   },
   computed: {
@@ -79,6 +97,11 @@ export default {
     this.init()
   },
   methods: {
+    resetValidationDemo () {
+      this.validation = {
+        plan: null
+      }
+    },
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config

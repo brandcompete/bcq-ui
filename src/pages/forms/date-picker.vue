@@ -130,6 +130,16 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1']">
+          <bc-date-picker v-model:value="validation.checkIn" name="checkIn" label="Check-in" clearable :rules="checkInRules" />
+        </bc-grid-col>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1']">
+          <bc-date-picker v-model:value="validation.trip" name="trip" label="Trip" range clearable :rules="tripRules" />
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -150,6 +160,19 @@ export default {
   data () {
     return {
       config: null,
+      // the validation demo's values
+      validation: {
+        checkIn: null,
+        trip: []
+      },
+      checkInRules: [
+        'required',
+        value => value >= new Date().toISOString().slice(0, 10) || 'Pick today or a later date'
+      ],
+      tripRules: [
+        { required: true, message: 'Pick the first and the last day' },
+        value => (new Date(value[1]) - new Date(value[0])) / 86400000 <= 14 || 'At most 14 nights'
+      ],
       // methods are set up before data, so isoDate() is available here: the demos start at today
       value: this.isoDate(),
       visible: false,
@@ -204,6 +227,12 @@ export default {
     this.init()
   },
   methods: {
+    resetValidationDemo () {
+      this.validation = {
+        checkIn: null,
+        trip: []
+      }
+    },
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config

@@ -5,10 +5,10 @@
       v-bind="textFieldProps"
       :value="inputText"
       :label="label"
-      :hint="hint"
+      :hint="shownHint"
       :placeholder="currentPlaceholder"
       :clearable="clearable"
-      :error="error"
+      :error="isInvalid"
       :name="name"
       :icon-right="icon"
       :icon-provider="iconProvider"
@@ -119,6 +119,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import validation from '../../mixins/validation'
 import pickerField from '../date-picker/mixins/picker-field.js'
 import { TIME, pad, toParts, fromParts, localeTime, formatTime, parseTime } from './times.js'
 
@@ -134,6 +135,7 @@ export default {
   name: 'BcTimePicker',
   mixins: [
     methods,
+    validation,
     pickerField
   ],
   data () {

@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.17.0",
+  "version": "3.18.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -270,7 +270,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcAsyncForm"
           },
-          "description": "Async-form is an HTML form on steroids and works perfectly with the rest of the <a href=\"https://bcq-ui.brandcompete.com/forms/\">form components</a> included in BCQ. The demo below uses the <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/otp-input/\">otp-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/chip-input/\">chip-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/rating/\">rating</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/slider/\">slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/range-slider/\">range-slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">upload</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/switcher/\">switcher</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio-group</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">btn-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a> and <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkbox</a>.",
+          "description": "Async-form is an HTML form on steroids and works perfectly with the rest of the <a href=\"https://bcq-ui.brandcompete.com/forms/\">form components</a> included in BCQ. Its fields can have validation <code>rules</code>: each field checks them on focus out and shows the first failed rule's message in its hint area, and on submitting the form checks them all, focuses the first invalid field and emits <code>invalid</code> instead of <code>submit</code>. The demo below uses the <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/number-field/\">number-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/otp-input/\">otp-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/chip-input/\">chip-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/rating/\">rating</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/slider/\">slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/range-slider/\">range-slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">upload</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/switcher/\">switcher</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio-group</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">btn-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a> and <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkbox</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/forms/async-form/",
           "props": [
             {
@@ -324,17 +324,33 @@
               "name": "name",
               "type": "string",
               "description": "Optional form <code>name</code> attribute"
+            },
+            {
+              "name": "novalidate",
+              "type": "boolean",
+              "default": "false",
+              "description": "Submits without checking the fields' <code>rules</code> (and without the browser's own checks, as the HTML attribute)"
+            },
+            {
+              "name": "rule-messages",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "The built-in rules' messages for every field in the form, merged over the defaults, e.g. for translations: <code>invalid</code>, <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>minItems</code>, <code>maxItems</code>, <code>pattern</code>, <code>email</code>; <code>{min}</code> etc. are replaced with the rule's value. A rule's own <code>message</code> wins"
             }
           ],
           "js": {
             "events": [
               {
+                "name": "invalid",
+                "description": "Emitted instead of <code>submit</code> when a field's <code>rules</code> failed, the fields in the form's order; the first one gets the focus"
+              },
+              {
                 "name": "submit",
-                "description": "Triggered on model update"
+                "description": "Emitted on submitting, once every field's <code>rules</code> passed (async rules included)"
               },
               {
                 "name": "reset",
-                "description": "Triggered on model update"
+                "description": "Emitted on resetting; set the values back in the handler, the form then hides the fields' messages"
               }
             ]
           },
@@ -533,6 +549,12 @@
               "description": "The field's and the panel's corner radius"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the text, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "size",
               "type": "string",
               "default": "'sm'",
@@ -543,6 +565,12 @@
               "type": "Record<string, any>",
               "default": "{}",
               "description": "More props for the <code>bc-text-field</code>"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
             },
             {
               "name": "value",
@@ -2323,10 +2351,22 @@
               "description": "Optional input <code>name</code> attribute"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the <code>checked</code> state (<code>required</code>: must be checked), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "size",
               "type": "string",
               "default": "'sm'",
               "description": "Component font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
             }
           ],
           "js": {
@@ -2428,6 +2468,12 @@
               "description": "The <code>name</code> of the checkboxes' inputs"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the array of checked values, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "select-all",
               "type": "boolean",
               "default": "false",
@@ -2438,6 +2484,12 @@
               "type": "string",
               "default": "'sm'",
               "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
             },
             {
               "name": "value",
@@ -2725,6 +2777,12 @@
               "description": "Shows only the chips, without the text field and the dismiss icons, e.g. to display the values of a saved form. Label and hint are still shown"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the array of chips (<code>minItems</code>, <code>maxItems</code>; the <code>validate</code> prop checks each chip before adding it), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "separators",
               "type": "any[]",
               "default": "[ 'Enter', ',' ]",
@@ -2734,6 +2792,12 @@
               "name": "validate",
               "type": "(...args: any[]) => any",
               "description": "Called with the value and the current chips before a chip is added: return <code>true</code> to add it, <code>false</code> or an error message to refuse it, e.g. <code>value => value.includes('@') || 'Not an email address'</code>. A refused typed value stays in the field and its message is shown in place of the hint, in the error state, until the user types again; refused pasted values are dropped"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
             },
             {
               "name": "variant",
@@ -4061,6 +4125,12 @@
               "description": "Text field roundness. One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the ISO date, or with <code>range</code> the array of both dates, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "separator",
               "type": "string",
               "default": "' – '",
@@ -4089,6 +4159,12 @@
               "type": "Record<string, any>",
               "default": "{}",
               "description": "Further <a href='https://bcq-ui.brandcompete.com/forms/text-field/'>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
             },
             {
               "name": "value",
@@ -4488,6 +4564,12 @@
               "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the <code>v-model:value</code> array (<code>minItems</code>, <code>maxItems</code> with <code>multiple</code>), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "search-label",
               "type": "string",
               "default": "'Filter Items...'",
@@ -4532,6 +4614,12 @@
               "name": "title",
               "type": "string",
               "description": "Optional dropdown header hint"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
             },
             {
               "name": "value",
@@ -6103,6 +6191,214 @@
           ]
         },
         {
+          "name": "BcNumberField",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcNumberField"
+          },
+          "description": "<code>Number Field</code> is a <a href=\"https://bcq-ui.brandcompete.com/forms/\">form component</a> for numbers: quantities, prices, percentages and measurements. It formats the value for the locale with <code>Intl.NumberFormat</code> (currency, percent, units through a prefix or suffix) and reads typed text in the same format. Up and down buttons, the arrow keys and PageUp/PageDown step within <code>min</code> and <code>max</code>. Screen readers announce it as a spin button. Like the other fields, it takes validation <code>rules</code> and works in an <a href=\"https://bcq-ui.brandcompete.com/forms/async-form/\">async form</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/number-field/",
+          "props": [
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "true",
+              "description": "Full width; otherwise inline, <code>width</code> wide"
+            },
+            {
+              "name": "clearable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the text field's clear icon"
+            },
+            {
+              "name": "controls",
+              "type": "string",
+              "default": "'stacked'",
+              "description": "The up and down buttons: <code>'stacked'</code> (up above down, after the text), <code>'end'</code> (side by side after the text), <code>'split'</code> (down before, up after) or <code>'none'</code>. Holding a button repeats; the buttons aren't Tab stops (the keys do the same)"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the component"
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the error state"
+            },
+            {
+              "name": "format-options",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "<a href='https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat#options' target='_blank' rel='noopener'>Intl.NumberFormat options</a>, e.g. <code>{ style: 'currency', currency: 'EUR' }</code>, <code>{ style: 'percent' }</code> (the value is a fraction, 0.15 for 15 %), <code>{ maximumFractionDigits: 0 }</code>, <code>{ useGrouping: false }</code>. Values are rounded to the decimals the format shows"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "Text under the field; a failed rule's message replaces it"
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "description": "Icon at the start of the field"
+            },
+            {
+              "name": "icon-decrement",
+              "type": "string",
+              "default": "'menu-down'",
+              "description": "Icon of the decrement (down) button"
+            },
+            {
+              "name": "icon-increment",
+              "type": "string",
+              "default": "'menu-up'",
+              "description": "Icon of the increment (up) button"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Icon provider of the icons"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the component without a visual clue"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "Label above the field, naming it"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "The buttons' names for screen readers, merged over <code>{ decrement: 'Decrease', increment: 'Increase' }</code>"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Uppercase label and hint"
+            },
+            {
+              "name": "large-step",
+              "type": "number",
+              "description": "The step of PageUp/PageDown; default ten steps"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "BCP 47 locale of the format and of typed text (decimal and group separators), e.g. <code>'de-DE'</code>; the browser's by default"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "description": "The largest value: the buttons and keys stop there, typed values are clamped to it on Enter or focus out"
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "description": "The smallest value, as <code>max</code>; also the start of the step grid (stepping from 3 with <code>min</code> 1 and <code>step</code> 2 goes to 5)"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Name of the input"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "description": "Placeholder while empty"
+            },
+            {
+              "name": "prefix",
+              "type": "string",
+              "description": "Text before the number, e.g. a unit (<code>'≈'</code>, <code>'$'</code>); not part of the value, read with it by screen readers"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the value without changing it"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'sm'",
+              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the number (<code>min</code>/<code>max</code> as rules show a message, the props only stop the buttons and clamp), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>), objects (<code>{ min: 18, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Component size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "step",
+              "type": "number",
+              "default": "1",
+              "description": "The step of the buttons and arrow keys; values off the step grid go to the next step in the direction. Its decimals are always shown"
+            },
+            {
+              "name": "suffix",
+              "type": "string",
+              "description": "Text after the number, e.g. a unit (<code>'kg'</code>, <code>'°C'</code>); not part of the value, read with it by screen readers"
+            },
+            {
+              "name": "text-field-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "More props for the <a href='https://bcq-ui.brandcompete.com/forms/text-field/'>text field</a>, e.g. <code>{ borderWidth: 2 }</code>"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change"
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "description": "The number, or <code>null</code> while empty. Typed text is emitted as soon as it reads as a number (not yet clamped); Enter or focus out clamps it into <code>min</code>/<code>max</code> and formats the text, text that isn't a number goes back to the last value"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "description": "CSS width when not <code>block</code>"
+            },
+            {
+              "name": "x-align",
+              "type": "string",
+              "default": "'left'",
+              "description": "Alignment of the number: <code>'left'</code>, <code>'center'</code> or <code>'right'</code>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>"
+              },
+              {
+                "name": "change",
+                "description": "Emitted when the value is final and differs from the last one: on Enter or focus out after typing, on every key step, after a button press (once a held button is released), on clearing"
+              }
+            ]
+          }
+        },
+        {
           "name": "BcOtpInput",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -6209,6 +6505,12 @@
               "description": "Corner roundness of the fields, one of the <code>border-radius</code> CSS classes in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>, e.g. <code>'none'</code>, <code>'lg'</code> or <code>'circle'</code>"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the code as one string (<code>minLength</code> tells whether every field is filled), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "separator",
               "type": "string",
               "default": "'–'",
@@ -6231,6 +6533,12 @@
               "type": "boolean",
               "default": "false",
               "description": "Turns typed and pasted letters into uppercase before they are checked and entered, for codes that aren't case-sensitive: <code>ab12</code> and <code>AB12</code> give the same value"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
             },
             {
               "name": "value",
@@ -7186,10 +7494,22 @@
               "description": "Required radio group <code>name</code> attribute"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the value of the checked radio, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "size",
               "type": "string",
               "default": "'sm'",
               "description": "Component size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
             },
             {
               "name": "value",
@@ -8561,6 +8881,18 @@
               "name": "name",
               "type": "string",
               "description": "Optional input <code>name</code> attribute"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the <code>checked</code> state (<code>required</code>: must be on), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
             }
           ],
           "js": {
@@ -9090,7 +9422,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcTextField"
           },
-          "description": "Our <code>bc-text-field component</code> is an HTML input/textarea on steroids, designed to handle almost any text-entry scenario with a single, consistent API. It supports all common input types, including text, password, number, email, tel, date, datetime-local, month, etc., as well as multi-line textarea mode (with optional auto-resize). The date and time types use the browser's native pickers; for a consistent, styleable alternative, use the <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date picker</a> (with ranges) or the <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time picker</a>. Built-in left and right icons make it easy to add visual cues, actions, or status indicators without extra markup. The component provides a flexible, polished foundation for <a href=\"https://bcq-ui.brandcompete.com/forms/\">forms</a> and data-entry interfaces across your Vue applications.",
+          "description": "Our <code>bc-text-field component</code> is an HTML input/textarea on steroids, designed to handle almost any text-entry scenario with a single, consistent API. It supports all common input types, including text, password, number, email, tel, date, datetime-local, month, etc., as well as multi-line textarea mode (with optional auto-resize). The date and time types use the browser's native pickers; for a consistent, styleable alternative, use the <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date picker</a> (with ranges) or the <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time picker</a>; for numbers formatted for the locale (currency, percent, units), use the <a href=\"https://bcq-ui.brandcompete.com/forms/number-field/\">number field</a> instead of <code>type=\"number\"</code>. Built-in left and right icons make it easy to add visual cues, actions, or status indicators without extra markup. The component provides a flexible, polished foundation for <a href=\"https://bcq-ui.brandcompete.com/forms/\">forms</a> and data-entry interfaces across your Vue applications.",
           "doc-url": "https://bcq-ui.brandcompete.com/forms/text-field/",
           "props": [
             {
@@ -9303,6 +9635,12 @@
               "description": "HTML <code>rows</code> attribute when <code>multiline</code> prop is set to <code>true</code>"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the <code>v-model:value</code> text, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "size",
               "type": "string",
               "default": "'sm'",
@@ -9331,6 +9669,12 @@
               "type": "boolean",
               "default": "false",
               "description": "With a <code>mask</code>: <code>v-model:value</code> holds only the typed characters, without the characters the mask inserts (<code>'4917012345'</code> instead of <code>'+49 170 12345'</code>); the value from outside may be either"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
             },
             {
               "name": "value",
@@ -9654,6 +9998,12 @@
               "description": "Text field roundness. One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the <code>'HH:mm'</code> string, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "second-step",
               "type": "number",
               "default": "1",
@@ -9676,6 +10026,12 @@
               "type": "Record<string, any>",
               "default": "{}",
               "description": "Further <a href='https://bcq-ui.brandcompete.com/forms/text-field/'>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
             },
             {
               "name": "value",

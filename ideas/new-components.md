@@ -1,11 +1,7 @@
 # Idea: new components for the next releases
 
-Status: **ideas** (notes from 2026-12-02, section 4 from 2026-12-11). Done and removed from this list: the calendar, date picker, time picker and
-command palette (2026-12-07), input masks (3.9.0), the terminal's display mode (3.10.0), the checkbox group (3.11.0), the
-splitter, the pricing table and vertical tabs (3.14.0), the carousel (3.15.0), the knob (3.16.0), the system bar
-(3.17.0: `theme` auto/light/dark instead of the planned `dark`, plus `charging`, `maximized` and `locale`), the
-autocomplete (3.17.0: `load-items` or the `search` event for server data, `free-text`), pull to refresh (3.17.0: no
-`scroll-target`, the scroll containers under the touch decide; plus `mouse-pull` and `v-model:refreshing`).
+Status: **ideas** (notes from 2026-12-02, section 4 from 2026-12-11). Only open items: done ones are removed (the
+release notes list them).
 
 Picked to fill the gaps users notice first. Most of these can be assembled from existing components.
 
@@ -20,11 +16,11 @@ the common props (`color: 'primary'`, `variant`, `size`, `roundness`, `elevation
   (`copied-icon`, `copied-duration`), emitting `copy`. The docs site already has the clipboard logic
   (`copyToClipboard` in `src/mixins/methods.js`) to move into the library.
 - **`<bc-terminal>` interactive mode**: on top of the display mode's API (not an emulator: real terminals, with
-  ANSI codes, cursor control and process output, are xterm.js's job): an `interactive` prop adding an input line after the lines (focus on click, ↑/↓ history), a `commands` object of
+  ANSI codes, cursor control and process output, are xterm.js's job): an `interactive` prop adding an input line
+  after the lines (focus on click, ↑/↓ history), a `commands` object of
   name → handler (returning text, line objects or a Promise; unknown names print "command not found"), a `command`
   event for handling input in the app, built-ins `clear` and `help`, the output area as `role="log"`. The docs
   site's install commands (`install-bcq`) use the display mode; the development command list could too.
-
 - **`<bc-tabs>` `swipeable`** (noted 2026-12-11, on hold): the panels slide when the tab changes, and swiping the
   content switches tabs, through an internal `<bc-carousel>` (no arrows or dots) synced with `v-model:default-tab`.
   Today bc-tabs reads its panels once on mount and shows the selected one by removing `hidden`; the carousel needs all
@@ -38,12 +34,8 @@ the common props (`color: 'primary'`, `variant`, `size`, `roundness`, `elevation
 
 ## 2. Form components
 
-Noted on 2026-12-08, in suggested order: number field first (the autocomplete is done, 3.17.0), then shared validation (it matters more
-for real apps than any single new component).
+Noted on 2026-12-08.
 
-- **`<bc-number-field>`**: +/- buttons, `min`/`max`/`step`, arrow keys and PageUp/PageDown, locale formatting
-  (`1,234.5` vs `1.234,5`, `Intl.NumberFormat`), optional prefix/suffix (`€`, `kg`). A text field with
-  `type="number"` handles this poorly.
 - **Input mask follow-ups** (the `mask` prop of `<bc-text-field>`, see `CLAUDE.md`): case transforms (e.g. uppercase IBAN letters),
   the date picker passing a mask matching its `format` through `text-field-props`, a thin `v-mask` directive for plain
   `<input>`s over the same helpers if asked for.
@@ -52,21 +44,23 @@ for real apps than any single new component).
   readers.
 - **Tree select**: a dropdown whose items are a `<bc-treeview>`, for nested categories.
 - **Password field extras**: a strength meter under the field (`<bc-text-field>` already has `reveal`).
-- **Shared validation**: a `rules` prop understood by every field (required, min/max, pattern, custom and async
-  functions), the error shown in the field's hint area; `<bc-async-form>` could then validate all fields before
-  submitting.
+- **Shared validation follow-ups** (`src/bcq-ui/mixins/validation.js`): rules for
+  the fields not covered yet (`<bc-rating>`, `<bc-slider>`, `<bc-range-slider>`, `<bc-knob>`, `<bc-upload>`,
+  `<bc-color-picker>`); a visible "checking…" state for async rules (`ruleChecking` exists, nothing shows it); a
+  debounce for async rules with `validate-on="input"`; global default messages (with the global defaults idea in
+  `ideas/beyond-components.md`; today `rule-messages` on the form); `<bc-chip-input>` has no `validate()` method
+  (its `validate` prop, which checks single chips, takes the name), only `resetValidation()` and the form's.
 
 A combined date-time picker is listed under the date and time follow-ups below; `bc-editor` (out only temporarily)
 would come back as a form component too.
 
 ## 3. Follow-ups for the date and time components
 
-Considered while building `bc-calendar`, `bc-date-picker` and `bc-time-picker`, not done yet:
+Considered while building `bc-calendar`, `bc-date-picker` and `bc-time-picker`:
 
 - Date and time pickers: time ranges (from–to), a combined date-time picker, `disabled-times`, month/year-only pickers,
   text formats with month names (`MMM`).
-- Calendar: public `goTo()`/`goToToday()`/`clear()` (`cancelRange()` is public and documented since 2026-12-07), a `day-class` function, a `readonly` mode,
-  `multiple` dates.
+- Calendar: public `goTo()`/`goToToday()`/`clear()`, a `day-class` function, a `readonly` mode, `multiple` dates.
 - Date picker: `focusCalendar()`, a `presets` prop (presets work through the `footer` slot today), an `invalid`
   event for rejected typed text.
 
@@ -98,7 +92,7 @@ form while that part loads. Rather than a second component, a prop on the existi
 
 A ring version of `<bc-progressbar>`, for buttons, cards and the loading overlay. svg (a background circle and an arc
 drawn with `stroke-dasharray`), so it scales with `size` and needs fill/stroke colors from CSS variables (as the time
-picker's clock does). `<bc-knob>` (3.16.0) already draws such arcs (`polar()`, `arcPath()` in `knob.vue`, colors
+picker's clock does). `<bc-knob>` already draws such arcs (`polar()`, `arcPath()` in `knob.vue`, colors
 through `--bc-knob-fill/-line-light/-dark`): move those helpers into a shared file when building it.
 
 - **Props**: `comparator` (Number, default 100, the maximum, as in the progressbar), `indeterminate` (Boolean, a
@@ -159,7 +153,7 @@ One message bubble of a chat or comment thread, for support widgets and AI assis
 - **Accessibility**: messages as list items of a `role="log"` container (a future `<bc-chat>` list, which would also
   keep the scroll at the bottom while new messages come in); the status and time as text for screen readers.
 
-### 4.9 `<bc-editor>` without Quill
+### 4.6 `<bc-editor>` without Quill
 
 `bc-editor` is out only temporarily; it comes back without Quill as a dependency (Quill brings its own CSS, an old
 release cycle and about 200 kB). Keep its current API (`v-model:value` as HTML, `placeholder`, `height`, `toolbars`,

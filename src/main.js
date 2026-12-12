@@ -35,6 +35,7 @@ import SyntaxHighlight from '@/components/syntax-highlight/index.vue'
 import InstallBcq from '@/components/install-bcq/index.vue'
 import ComponentWorkInProgress from '@/components/component-work-in-progress/index.vue'
 import CodeFiles from '@/components/code-files/index.vue'
+import ValidationDemo from '@/components/validation-demo/index.vue'
 
 import methods from '@/mixins/methods.js'
 import computed from '@/mixins/computed.js'
@@ -96,6 +97,7 @@ app.component('syntax-highlight', SyntaxHighlight)
 app.component('install-bcq', InstallBcq)
 app.component('component-work-in-progress', ComponentWorkInProgress)
 app.component('code-files', CodeFiles)
+app.component('validation-demo', ValidationDemo)
 
 app.config.globalProperties.$lang = en
 app.config.globalProperties.$icons = icons

@@ -1,5 +1,5 @@
 <template>
-  <div ref="dropdown" :data-dropdown="id" :class="componentCssClasses" :inert="inert" :style="{width}">
+  <div ref="dropdown" :data-dropdown="id" :class="componentCssClasses" :inert="inert" :style="{width}" @focusout="onFocusOut">
     <bc-container v-if="$slots['top']">
       <slot name="top" />
     </bc-container>
@@ -17,6 +17,9 @@
           :aria-label="label || title || currentLabels.dropdown"
           :aria-expanded="hidden ? 'false' : 'true'"
           :aria-controls="listId"
+          :aria-describedby="shownHint ? `${id}-hint` : null"
+          :aria-invalid="isInvalid ? 'true' : null"
+          :aria-required="isRequired ? 'true' : null"
           :aria-activedescendant="!hidden && activeIndex > -1 ? optionId(activeIndex) : null"
           :class="[`${baseCss}-header-controls`, `border-round-${this.roundness}`, 'outline-none']"
           @keydown="onKeyDown($event, 'header')">
@@ -34,7 +37,7 @@
             </bc-table-layout-row>
           </bc-table-layout>
         </bc-container>
-        <bc-text-field-label v-if="hint" :text="hint" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
+        <bc-text-field-label v-if="shownHint" :id="`${id}-hint`" :text="shownHint" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
       </bc-container>
       <!-- the items: in a bc-popover under the header (teleported, so no container clips them), or inline when expanded -->
       <component ref="panel" :is="expanded ? 'bc-card' : 'bc-popover'" v-bind="panelBindings" :class="panelCssClasses" @update:visible="hidden = !$event">
@@ -46,6 +49,8 @@
             :font-size="size"
             :tabindex="expanded && !disabled && !inert ? 0 : null"
             :aria-activedescendant="expanded && activeIndex > -1 ? optionId(activeIndex) : null"
+            :aria-describedby="expanded && ruleError !== null ? `${id}-hint` : null"
+            :aria-invalid="expanded && isInvalid ? 'true' : null"
             :class="[expanded ? [`${baseCss}-list-focus`, 'outline-none'] : null]"
             @keydown="expanded && onKeyDown($event, 'list')"
             @focus="expanded && activeIndex < 0 && activateInitial()">
@@ -75,6 +80,7 @@
             </recycle-scroller>
           </bc-card-text>
       </component>
+      <bc-text-field-label v-if="expanded && ruleError !== null" :id="`${id}-hint`" :text="ruleError" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
       <bc-reactive-style>
       .bc-dropdown .bc-dropdown-dropdown-item,
       .bc-dropdown-panel .bc-dropdown-dropdown-item
@@ -90,6 +96,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import validation from '../../mixins/validation'
 
 // narrower screens (the xs breakpoint) show the list as a centered dialog, for larger touch targets
 const DIALOG_BELOW = 576
@@ -103,8 +110,11 @@ const DEFAULT_LABELS = {
 export default {
   name: 'BcDropdown',
   mixins: [
-    methods
+    methods,
+    validation
   ],
+  // the validation mixin checks every selection (a complete choice), not only on leaving the dropdown
+  validatesOnChange: true,
   data () {
     return {
       id: `bc-dropdown-${this.uuid()}`,
@@ -330,7 +340,7 @@ export default {
       return `${this.id}-list`
     },
     labelsCssClasses () {
-      return ['px-1', 'select-none', this.labelsUppercase ? 'uppercase' : null, this.error ? this.errorCssClass : null]
+      return ['px-1', 'select-none', this.labelsUppercase ? 'uppercase' : null, this.isInvalid ? this.errorCssClass : null]
     },
     header () {
       const header = this.items.filter(item => this.value.includes(item[this.valueKey])).map(item => {
@@ -363,7 +373,7 @@ export default {
         this.baseCss,
         this.block ? 'block' : ['align-middle', 'inline-block'],
         this.disabled && !this.inert ? 'disabled' : null,
-        this.error ? this.errorCssClass :  null,
+        this.isInvalid ? this.errorCssClass :  null,
         `text-${this.size}`,
         'select-none',
         'cursor-pointer',
@@ -398,7 +408,7 @@ export default {
         `${this.baseCss}-dropdown`,
         // the popover is teleported out of .bc-dropdown: its styles hang on this class
         `${this.baseCss}-panel`,
-        this.error ? this.errorCssClass : null,
+        this.isInvalid ? this.errorCssClass : null,
         `text-${this.size}`,
         // the popover gets its width from the header (match-anchor-width)
         this.expanded ? 'w-full' : null
@@ -519,6 +529,27 @@ export default {
         scroller.scrollTop = top
       } else if (bottom > scroller.scrollTop + scroller.clientHeight) {
         scroller.scrollTop = bottom - scroller.clientHeight
+      }
+    },
+    // the focus left the dropdown and its (teleported) list
+    onFocusOut ($event) {
+      const target = $event.relatedTarget
+      const panel = this.$refs.panel
+      if (target && (this.$el.contains(target) || (panel?.containsElement && panel.containsElement(target)))) {
+        return
+      }
+      this.onValidationBlur()
+    },
+    // checks the rules and shows the message of the first failed one; resolves to whether the value is valid
+    validate () {
+      return this.validateRules()
+    },
+    // the header, or the list when expanded
+    focus () {
+      if (this.expanded) {
+        this.$refs.dropdown?.querySelector(`.${this.baseCss}-list-focus`)?.focus()
+      } else {
+        this.$refs.dropdown?.querySelector(`.${this.baseCss}-header-controls`)?.focus()
       }
     },
     focusHeader () {

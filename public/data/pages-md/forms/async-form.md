@@ -1,5 +1,7 @@
 Async-form is an HTML form on steroids and works perfectly with the rest of the <a href="/forms" v-link>form components</a> included in BCQ.
-The demo below uses the <a href="/forms/text-field" v-link>text-field</a>, <a href="/forms/dropdown" v-link>dropdown</a>,
+Its fields can have validation <code>rules</code>: each field checks them on focus out and shows the first failed rule's message in its hint area,
+and on submitting the form checks them all, focuses the first invalid field and emits <code>invalid</code> instead of <code>submit</code>.
+The demo below uses the <a href="/forms/text-field" v-link>text-field</a>, <a href="/forms/number-field" v-link>number-field</a>, <a href="/forms/dropdown" v-link>dropdown</a>,
 <a href="/forms/date-picker" v-link>date-picker</a>, <a href="/forms/time-picker" v-link>time-picker</a>,
 <a href="/forms/otp-input" v-link>otp-input</a>, <a href="/forms/chip-input" v-link>chip-input</a>,
 <a href="/forms/rating" v-link>rating</a>, <a href="/forms/slider" v-link>slider</a>,

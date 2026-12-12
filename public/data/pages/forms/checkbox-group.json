@@ -14,6 +14,8 @@
     ]
   },
   "config": {
+    "validationDescription": "The rules check the array of checked values, here at least two (<code>required</code>, then <code>minItems</code>: like the other built-in rules, <code>minItems</code> lets an empty value through); select all checks the enabled items.",
+    "validationCode": "/code/checkbox-group-validation.md",
     "codeFiles": [{
       "uri": "/code/checkbox-group.md",
       "title": "component-tags",
@@ -81,8 +83,10 @@
         "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>{ selectAll: 'Select all' }</code>"],
         "max": ["Number", false, "undefined", "Maximum number of checked items: once reached, the unchecked items are disabled"],
         "name": ["String", false, "undefined", "The <code>name</code> of the checkboxes' inputs"],
+        "rules": ["Array", false, "[]", "Validation rules for the array of checked values, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "select-all": ["Boolean", false, false, "Adds a select all checkbox on top (vertical groups indent the items under it), indeterminate while only some items are checked. It checks or clears the enabled items; with <code>max</code>, it only checks them all when that stays within it"],
         "size": ["String", false, "'sm'", "Font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
         "vertical": ["Boolean", false, true, "Stacks the checkboxes; otherwise they are in a row"],
         "x-align": ["String", false, "'left'", "Horizontal alignment: <code>left</code>, <code>center</code> or <code>right</code>"]
       },
@@ -90,7 +94,10 @@
       "events": {
         "update:value": ["Array", "Emitted on updating the <code>v-model:value</code>"]
       },
-      "methods": {}
+      "methods": {
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
+      }
     }
   }
 }

@@ -7,7 +7,12 @@
   :inert="Boolean"
   :name="String"
   :form-data="Object"
-  :method="String">
+  :method="String"
+  :novalidate="Boolean"
+  :rule-messages="Object"
+  @submit="Function"
+  @invalid="Function"
+  @reset="Function">
   <!-- form content -->
   <template v-slot:top>top slot content</template>
   <template v-slot:bottom>bottom slot content</template>

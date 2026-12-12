@@ -102,6 +102,19 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['p-1']">
+          <bc-text-field v-model:value="validation.username" name="username" label="Username" hint="Try admin or root" icon-left="account" :rules="usernameRules" />
+        </bc-grid-col>
+        <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['p-1']">
+          <bc-text-field v-model:value="validation.email" name="email" type="email" label="Email" icon-left="email-outline" :rules="emailRules" />
+        </bc-grid-col>
+        <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['p-1']">
+          <bc-text-field v-model:value="validation.password" name="password" type="password" label="Password" icon-left="lock-outline" validate-on="input" reveal :rules="passwordRules" />
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -121,7 +134,32 @@ export default {
     return {
       config: null,
       maskValues: {},
-      maskComplete: {}
+      maskComplete: {},
+      validation: {
+        username: '',
+        email: '',
+        password: ''
+      },
+      usernameRules: [
+        'required',
+        { minLength: 3 },
+        { pattern: '[a-z0-9_]+', message: 'Only lowercase letters, digits and _' },
+        // an async rule: a server would answer whether the name is free, here a timeout pretends to
+        value => new Promise(resolve => {
+          setTimeout(() => {
+            resolve(['admin', 'root'].includes(value) ? `${value} is taken` : true)
+          }, 500)
+        })
+      ],
+      emailRules: [
+        'required',
+        'email'
+      ],
+      passwordRules: [
+        'required',
+        { minLength: 8 },
+        value => /\d/.test(value) || 'Add at least one digit'
+      ]
     }
   },
   computed: {
@@ -140,6 +178,13 @@ export default {
       this.getPageMeta().then(data => {
         this.config = data.config
       })
+    },
+    resetValidationDemo () {
+      this.validation = {
+        username: '',
+        email: '',
+        password: ''
+      }
     },
     // card numbers starting with 34 or 37 have 15 digits, grouped 4-6-5
     cardMask (text) {

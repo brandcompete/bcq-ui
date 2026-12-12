@@ -1,7 +1,7 @@
 <template>
   <bc-grid v-if="config">
     <bc-grid-col v-if="config">
-      <bc-async-form :form-data="config.formData" autocomplete="off" @submit="onSubmit" @reset="onReset">
+      <bc-async-form :form-data="config.formData" autocomplete="off" @submit="onSubmit" @invalid="onInvalid" @reset="onReset">
 <!--        <template v-slot:top>top</template>-->
 <!--        <template v-slot:bottom>bottom</template>-->
         <flat-card>
@@ -23,7 +23,8 @@
                     :mask-placeholder="field.maskPlaceholder"
                     :min-height="field.minHeight"
                     :icon-left="field.icon"
-                    :type="field.type" />
+                    :type="field.type"
+                    :rules="field.rules" />
                   <bc-autocomplete
                     v-if="field.input === 'autocomplete'"
                     v-model:value="field['model:value']"
@@ -37,7 +38,8 @@
                     :icon="field.icon"
                     :label="getLang[name]"
                     :hint="field.source === 'cities' ? 'Searched on the Open-Meteo geocoding API' : 'Only a suggestion is kept'"
-                    :placeholder="getLang[name]" />
+                    :placeholder="getLang[name]"
+                    :rules="field.rules" />
                   <bc-dropdown
                     v-if="field.input === 'dropdown'"
                     v-model:value="field['model:value']"
@@ -45,27 +47,42 @@
                     :icon="field.icon"
                     :label="field.label"
                     :visible-items="field.items.length"
-                    :items="field.items" />
+                    :items="field.items"
+                    :rules="field.rules" />
+                  <bc-number-field
+                    v-if="field.input === 'number-field'"
+                    v-model:value="field['model:value']"
+                    clearable
+                    :min="field.min"
+                    :step="field.step"
+                    :format-options="field.formatOptions"
+                    :icon="field.icon"
+                    :label="getLang[name]"
+                    :rules="field.rules" />
                   <bc-date-picker
                     v-if="field.input === 'date-picker'"
                     v-model:value="field['model:value']"
                     clearable
-                    :label="getLang[name]" />
+                    :label="getLang[name]"
+                    :rules="field.rules" />
                   <bc-time-picker
                     v-if="field.input === 'time-picker'"
                     v-model:value="field['model:value']"
                     clearable
-                    :label="getLang[name]" />
+                    :label="getLang[name]"
+                    :rules="field.rules" />
                   <bc-otp-input
                     v-if="field.input === 'otp-input'"
                     v-model:value="field['model:value']"
                     :length="field.length"
-                    :label="getLang[name]" />
+                    :label="getLang[name]"
+                    :rules="field.rules" />
                   <bc-chip-input
                     v-if="field.input === 'chip-input'"
                     v-model:chips="field['model:chips']"
                     :max="field.max"
-                    :label="getLang[name]" />
+                    :label="getLang[name]"
+                    :rules="field.rules" />
                   <bc-rating
                     v-if="field.input === 'rating'"
                     v-model:value="field['model:value']"
@@ -79,11 +96,13 @@
                   <bc-switcher
                     v-if="field.input === 'switcher'"
                     v-model:checked="field['model:checked']"
-                    :label="getLang[name]" />
+                    :label="getLang[name]"
+                    :rules="field.rules" />
                   <bc-checkbox
                     v-if="field.input === 'checkbox'"
                     v-model:checked="field['model:checked']"
-                    :label="getLang[name]" />
+                    :label="getLang[name]"
+                    :rules="field.rules" />
                   <bc-slider
                     v-if="field.input === 'slider'"
                     v-model:value="field['model:value']"
@@ -104,7 +123,9 @@
                     <bc-text-field-label :text="getLang[name]" :class="['mb-1', 'text-left']" />
                     <bc-radio-group
                       v-model:value="field['model:value']"
-                      :name="field.name">
+                      :name="field.name"
+                      :aria-label="getLang[name]"
+                      :rules="field.rules">
                       <bc-radio v-for="item in field.radios" :key="item" :value="item" :label="item" />
                     </bc-radio-group>
                   </template>
@@ -115,7 +136,8 @@
                       :name="field.name"
                       :aria-label="getLang[name]"
                       :select-all="field.selectAll"
-                      :items="field.items" />
+                      :items="field.items"
+                      :rules="field.rules" />
                   </template>
                   <template v-if="field.input === 'btn-group'">
                     <bc-text-field-label :text="getLang[name]" :class="['mb-1', 'text-left']" />
@@ -179,7 +201,9 @@ export default {
   ],
   data () {
     return {
-      config: null
+      config: null,
+      // the form data as loaded, for the reset button
+      initialFormData: null
     }
   },
   mounted () {
@@ -189,6 +213,7 @@ export default {
     init () {
       this.getPageMeta().then(data => {
         this.applyPhoneFormat(data.config)
+        this.initialFormData = JSON.stringify(data.config.formData)
         this.config = data.config
       })
     },
@@ -240,8 +265,13 @@ export default {
     onSubmit ($event) {
       this.log('@submit', 'bc-async-form', $event)
     },
+    onInvalid ($event) {
+      this.log('@invalid', 'bc-async-form', $event)
+    },
+    // the values go back to the loaded ones; the form then hides the messages
     onReset ($event) {
       this.log('@reset', 'bc-async-form', $event)
+      this.config.formData = JSON.parse(this.initialFormData)
     }
   }
 }

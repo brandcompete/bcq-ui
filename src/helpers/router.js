@@ -103,6 +103,7 @@ const PageBcChipInput = () => import('../pages/forms/chip-input.vue')
 const PageBcDatePicker = () => import('../pages/forms/date-picker.vue')
 const PageBcDropdown = () => import('../pages/forms/dropdown.vue')
 const PageBcKnob = () => import('../pages/forms/knob.vue')
+const PageBcNumberField = () => import('../pages/forms/number-field.vue')
 const PageBcOtpInput = () => import('../pages/forms/otp-input.vue')
 const PageBcRadioGroup = () => import('../pages/forms/radio-group.vue')
 const PageBcRangeSlider = () => import('../pages/forms/range-slider.vue')
@@ -951,6 +952,14 @@ const routes = [{
   icon: 'rotate-right',
   name: 'PageBcKnob',
   meta: meta.knob
+}, {
+  path: '/forms/number-field',
+  component: PageBcNumberField,
+  render: true,
+  category: 'forms',
+  icon: 'numeric',
+  name: 'PageBcNumberField',
+  meta: meta.numberField
 }, {
   path: '/forms/otp-input',
   component: PageBcOtpInput,

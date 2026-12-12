@@ -15,6 +15,8 @@
     ]
   },
   "config": {
+    "validationDescription": "The rules get the code as one string, so <code>minLength</code> tells whether every field is filled (after <code>required</code>: built-in rules other than <code>required</code> let an empty value through). An async rule then asks a pretend server, which accepts only <code>123456</code>.",
+    "validationCode": "/code/otp-input-validation.md",
     "codeFiles": [{
       "uri": "/code/otp-input.md",
       "title": "component-tags",
@@ -113,10 +115,12 @@
         "placeholder": ["String", false, "'○'", "Placeholder of every empty field"],
         "readonly": ["Boolean", false, false, "Shows the code without letting it be changed, e.g. a recovery code to copy: the fields can still be focused, selected and copied, but typing, pasting, Backspace and Delete do nothing"],
         "roundness": ["String", false, "'sm'", "Corner roundness of the fields, one of the <code>border-radius</code> CSS classes in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>, e.g. <code>'none'</code>, <code>'lg'</code> or <code>'circle'</code>"],
+        "rules": ["Array", false, "[]", "Validation rules for the code as one string (<code>minLength</code> tells whether every field is filled), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "separator": ["String", false, "'–'", "The character shown at the <code>separators</code> positions. Use the <code>separator</code> slot for anything else, e.g. an icon"],
         "separators": ["Array", false, "[]", "Positions after which a separator is shown, e.g. <code>[3]</code> between the 3rd and the 4th field of a six-digit code. Purely visual: separators aren't part of the value and can't be focused. Positions outside <code>1</code> to <code>length - 1</code> are ignored"],
         "size": ["String", false, "'48px'", "Width of every field, any CSS length; the fields are square"],
-        "uppercase": ["Boolean", false, false, "Turns typed and pasted letters into uppercase before they are checked and entered, for codes that aren't case-sensitive: <code>ab12</code> and <code>AB12</code> give the same value"]
+        "uppercase": ["Boolean", false, false, "Turns typed and pasted letters into uppercase before they are checked and entered, for codes that aren't case-sensitive: <code>ab12</code> and <code>AB12</code> give the same value"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"]
       },
       "slots": {
         "separator": ["Content of every separator instead of the <code>separator</code> character, with <code>{ index }</code>, the position after which it is shown"]
@@ -128,7 +132,9 @@
       },
       "methods": {
         "clear()": ["-", "Empties every field (emitting <code>update:value</code>), removes the error state of refused characters and focuses the first field, e.g. after a wrong code. Call it through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank' rel='noopener'>template ref</a>, e.g. <code>this.$refs.otp.clear()</code>"],
-        "focus(index)": ["-", "Focuses the field with the zero-based <code>index</code>, the first one by default"]
+        "focus(index)": ["-", "Focuses the field with the zero-based <code>index</code>, the first one by default"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
       }
     }
   }

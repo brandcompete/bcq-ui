@@ -92,6 +92,7 @@ export { meta as chipInput } from '../../public/data/pages/forms/chip-input.json
 export { meta as datePicker } from '../../public/data/pages/forms/date-picker.json'
 export { meta as dropdown } from '../../public/data/pages/forms/dropdown.json'
 export { meta as knob } from '../../public/data/pages/forms/knob.json'
+export { meta as numberField } from '../../public/data/pages/forms/number-field.json'
 export { meta as otpInput } from '../../public/data/pages/forms/otp-input.json'
 export { meta as radioGroup } from '../../public/data/pages/forms/radio-group.json'
 export { meta as rangeSlider } from '../../public/data/pages/forms/range-slider.json'

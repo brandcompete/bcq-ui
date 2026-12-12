@@ -58,6 +58,16 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1']">
+          <bc-dropdown v-model:value="validation.size" name="size" label="Size" :items="validationSizes" :visible-items="3" :rules="sizeRules" />
+        </bc-grid-col>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1']">
+          <bc-dropdown v-model:value="validation.toppings" name="toppings" label="Toppings" multiple :items="validationToppings" :visible-items="5" :rules="toppingsRules" />
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -75,13 +85,44 @@ export default {
   ],
   data () {
     return {
-      config: null
+      config: null,
+      // the validation demo's values
+      validation: {
+        size: [],
+        toppings: []
+      },
+      validationSizes: [
+        { label: 'Small', value: 'small' },
+        { label: 'Medium', value: 'medium' },
+        { label: 'Large', value: 'large' }
+      ],
+      validationToppings: [
+        { label: 'Basil', value: 'basil' },
+        { label: 'Mushrooms', value: 'mushrooms' },
+        { label: 'Olives', value: 'olives' },
+        { label: 'Peppers', value: 'peppers' },
+        { label: 'Pineapple', value: 'pineapple' }
+      ],
+      sizeRules: [
+        { required: true, message: 'Choose a size' }
+      ],
+      toppingsRules: [
+        { required: true, message: 'Choose two or three toppings' },
+        { minItems: 2 },
+        { maxItems: 3 }
+      ]
     }
   },
   mounted () {
     this.init()
   },
   methods: {
+    resetValidationDemo () {
+      this.validation = {
+        size: [],
+        toppings: []
+      }
+    },
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config

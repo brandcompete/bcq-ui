@@ -1,5 +1,5 @@
 <template>
-  <bc-container :class="componentCssClasses" :inert="inert || disabled">
+  <bc-container :class="componentCssClasses" :inert="inert || disabled" @focusout="onFocusOut">
     <bc-text-field-label v-if="label" :id="`${id}-label`" :text="label" :class="[`${baseCss}-label`, 'text-left', labelsCssClasses]" />
     <template v-for="(item, index) in length" :key="index">
       <bc-text-field
@@ -14,7 +14,7 @@
         :placeholder="placeholder"
         :roundness="roundness"
         :border-width="borderWidth"
-        :error="error || invalidFields.includes(index)"
+        :error="isInvalid || invalidFields.includes(index)"
         @update:value="onInput(index, $event)"
         @keydown="onKeyDown(index, $event)"
         @paste="onPaste(index, $event)"
@@ -25,11 +25,12 @@
         <slot name="separator" :index="index + 1">{{ separator }}</slot>
       </span>
     </template>
-    <bc-text-field-label v-if="hint" :id="`${id}-hint`" :text="hint" :class="[`${baseCss}-hint`, 'text-right', labelsCssClasses]" />
+    <bc-text-field-label v-if="shownHint" :id="`${id}-hint`" :text="shownHint" :class="[`${baseCss}-hint`, 'text-right', labelsCssClasses]" />
   </bc-container>
 </template>
 <script>
 import methods from '../../mixins/methods'
+import validation from '../../mixins/validation'
 
 // the characters each "characters" value accepts, one at a time
 const CHARACTER_PATTERNS = {
@@ -42,7 +43,8 @@ const CHARACTER_PATTERNS = {
 export default {
   name: 'BcOtpInput',
   mixins: [
-    methods
+    methods,
+    validation
   ],
   data () {
     return {
@@ -56,6 +58,10 @@ export default {
     }
   },
   computed: {
+    // what the rules of the validation mixin check: the code as one string, so minLength tells whether it is complete
+    validationValue () {
+      return this.digits.join('')
+    },
     // a RegExp is used as it is, a name picks one of CHARACTER_PATTERNS (unknown names accept anything)
     characterPattern () {
       if (this.characters instanceof RegExp) {
@@ -68,7 +74,7 @@ export default {
       return [
         'px-1',
         this.labelsUppercase ? 'uppercase' : null,
-        this.error || this.invalidFields.length ? `${this.baseCss}-error` : null
+        this.isInvalid || this.invalidFields.length ? `${this.baseCss}-error` : null
       ]
     },
     // positions after which a separator is drawn, only between two fields
@@ -99,6 +105,10 @@ export default {
   watch: {
     value (value) {
       this.digits = this.makeDigits(value)
+    },
+    // the hint is rendered in bc-container's slot, so a new message doesn't run this component's updated hook
+    shownHint () {
+      this.$nextTick(this.setInputAttributes)
     },
     length () {
       this.digits = this.makeDigits(this.digits)
@@ -214,6 +224,17 @@ export default {
     focus (index = 0) {
       this.focusField(index)
     },
+    // checks the rules and shows the message of the first failed one; resolves to whether the code is valid
+    validate () {
+      return this.validateRules()
+    },
+    // the focus left the whole code (not only moved to the next field)
+    onFocusOut ($event) {
+      if ($event.relatedTarget && this.$el.contains($event.relatedTarget)) {
+        return
+      }
+      this.onValidationBlur()
+    },
     // public: empties every field, e.g. after a wrong code, and focuses the first one
     clear () {
       this.invalidFields = []
@@ -225,7 +246,7 @@ export default {
     setInputAttributes () {
       const describedBy = [
         this.label ? `${this.id}-label` : null,
-        this.hint ? `${this.id}-hint` : null
+        this.shownHint ? `${this.id}-hint` : null
       ].filter(Boolean).join(' ')
       Array.from({ length: this.length }).forEach((item, index) => {
         const input = this.getInput(index)
@@ -235,6 +256,11 @@ export default {
           // native readonly instead of bc-text-field's, which makes the field inert: the code can still be focused,
           // selected and copied
           input.readOnly = this.readonly
+          if (this.isRequired) {
+            input.setAttribute('aria-required', 'true')
+          } else {
+            input.removeAttribute('aria-required')
+          }
           input.setAttribute('aria-label', this.fieldLabel.replace('{index}', index + 1).replace('{length}', this.length))
           if (describedBy) {
             input.setAttribute('aria-describedby', describedBy)

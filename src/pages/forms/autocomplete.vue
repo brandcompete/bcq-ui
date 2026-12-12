@@ -81,6 +81,16 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1']">
+          <bc-autocomplete v-model:value="validation.language" name="language" label="Language" icon="code-tags" :items="config.languages" :free-text="false" :min-chars="0" :rules="requiredRules" />
+        </bc-grid-col>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1']">
+          <bc-autocomplete v-model:value="validation.framework" name="framework" label="Framework" icon="layers-outline" :items="validationFrameworks" :min-chars="0" :rules="frameworkRules" />
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -103,6 +113,19 @@ export default {
   data () {
     return {
       config: null,
+      // the validation demo's values
+      validation: {
+        language: '',
+        framework: ''
+      },
+      validationFrameworks: ['Angular', 'Astro', 'Nuxt', 'React', 'Svelte', 'Vue'],
+      requiredRules: [
+        'required'
+      ],
+      frameworkRules: [
+        'required',
+        value => this.validationFrameworks.includes(value) || 'Pick a framework from the list'
+      ],
       fields: [],
       // the product searches started, so a slow older answer doesn't replace a newer one
       productRequests: 0
@@ -112,6 +135,12 @@ export default {
     this.init()
   },
   methods: {
+    resetValidationDemo () {
+      this.validation = {
+        language: '',
+        framework: ''
+      }
+    },
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config

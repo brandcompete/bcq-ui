@@ -31,6 +31,7 @@ const icons = {
   platform: 'monitor-cellphone',
   signal: 'signal-cellular-3',
   battery: 'battery-60',
+  controls: 'plus-minus-variant',
   icon: 'emoticon',
   disabled: 'square-opacity',
   color: 'palette',

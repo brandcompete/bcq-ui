@@ -5,10 +5,10 @@
       v-bind="textFieldProps"
       :value="currentValue"
       :label="label"
-      :hint="hint"
+      :hint="shownHint"
       :placeholder="placeholder"
       :clearable="clearable"
-      :error="error"
+      :error="isInvalid"
       :name="name"
       :icon-left="icon"
       :icon-provider="iconProvider"
@@ -73,6 +73,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import validation from '../../mixins/validation'
 import { fold, matchItem, toSegments, toTerms } from '../command-palette/search.js'
 
 const DEFAULT_LABELS = {
@@ -87,7 +88,8 @@ const DEFAULT_LABELS = {
 export default {
   name: 'BcAutocomplete',
   mixins: [
-    methods
+    methods,
+    validation
   ],
   data () {
     return {
@@ -119,6 +121,9 @@ export default {
     'error'
   ],
   watch: {
+    isRequired () {
+      this.syncInputAttributes()
+    },
     // a value set from outside is taken as it is, without searching or a change event
     value (value) {
       const text = value || ''
@@ -140,6 +145,10 @@ export default {
     }
   },
   computed: {
+    // what the rules of the validation mixin check
+    validationValue () {
+      return this.currentValue
+    },
     componentCssClasses () {
       return [
         this.baseCss,
@@ -415,6 +424,11 @@ export default {
       input.setAttribute('aria-autocomplete', 'list')
       input.setAttribute('aria-expanded', this.isPanelVisible ? 'true' : 'false')
       input.setAttribute('aria-controls', this.listId)
+      if (this.isRequired) {
+        input.setAttribute('aria-required', 'true')
+      } else {
+        input.removeAttribute('aria-required')
+      }
       if (this.isPanelVisible && this.activeIndex > -1) {
         input.setAttribute('aria-activedescendant', this.optionId(this.activeIndex))
       } else {
@@ -567,6 +581,11 @@ export default {
       }
       this.commit()
       this.close()
+      this.onValidationBlur()
+    },
+    // checks the rules and shows the message of the first failed one; resolves to whether the value is valid
+    validate () {
+      return this.validateRules()
     },
     onPopoverVisible (visible) {
       if (!visible) {

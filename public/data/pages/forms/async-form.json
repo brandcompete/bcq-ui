@@ -3,7 +3,9 @@
     "pageTitle": "Async Form for Vue3",
     "keywords": [
       "async form submission",
-      "form validation"
+      "form validation",
+      "validation rules",
+      "required fields"
     ],
     "links": [
       "documentation",
@@ -17,6 +19,16 @@
       "language": "xml",
       "margin": ["mb-4"]
     }, {
+      "uri": "/code/validation-rules.md",
+      "title": "validation-rules",
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/code/validation-async-rule.md",
+      "title": "validation-async-rule",
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
       "uri": "/examples/forms/async-form.vue",
       "title": "runnable-example",
       "language": "xml",
@@ -25,6 +37,7 @@
     }],
     "formData": {
       "firstName": {
+        "rules": ["required", { "minLength": 2 }],
         "input": "text",
         "type": "text",
         "model:value": "",
@@ -33,6 +46,7 @@
         "icon": "account"
       },
       "lastName": {
+        "rules": ["required"],
         "input": "text",
         "type": "text",
         "model:value": "",
@@ -74,6 +88,7 @@
         ]
       },
       "email": {
+        "rules": ["required", "email"],
         "input": "text",
         "type": "text",
         "model:value": "",
@@ -137,6 +152,7 @@
         "icon": "calendar"
       },
       "birthday": {
+        "rules": ["required"],
         "input": "date-picker",
         "model:value": "",
         "span": 4
@@ -147,12 +163,32 @@
         "span": 4
       },
       "verificationCode": {
+        "rules": [{ "minLength": 4, "message": "Enter all 4 characters" }],
         "input": "otp-input",
         "model:value": [],
         "span": 4,
         "length": 4
       },
+      "yearsOfExperience": {
+        "rules": ["required", { "max": 50, "message": "At most 50 years" }],
+        "input": "number-field",
+        "model:value": null,
+        "span": 6,
+        "min": 0,
+        "icon": "briefcase-outline"
+      },
+      "hourlyRate": {
+        "rules": [{ "min": 20, "message": "At least {min}" }],
+        "input": "number-field",
+        "model:value": 45,
+        "span": 6,
+        "min": 0,
+        "step": 5,
+        "formatOptions": { "style": "currency", "currency": "EUR" },
+        "icon": "cash"
+      },
       "skills": {
+        "rules": [{ "minItems": 2 }],
         "input": "chip-input",
         "model:chips": ["Vue", "JavaScript"],
         "span": 6,
@@ -200,6 +236,7 @@
         "maxFileSize": 300000
       },
       "languages": {
+        "rules": [{ "required": true, "message": "Choose at least one language" }],
         "input": "dropdown",
         "multiple": true,
         "label": "Languages",
@@ -218,6 +255,7 @@
         "icon": "semantic-web"
       },
       "message": {
+        "rules": [{ "maxLength": 500 }],
         "input": "text",
         "type": "text",
         "model:value": "",
@@ -237,6 +275,7 @@
         "span": 6
       },
       "frameworks": {
+        "rules": [{ "required": true, "message": "Choose a framework" }],
         "input": "radio-group",
         "name": "frameworks",
         "model:value": "",
@@ -280,6 +319,7 @@
         ]
       },
       "agreeToTos": {
+        "rules": [{ "required": true, "message": "Accept the terms to continue" }],
         "input": "checkbox",
         "model:checked": false,
         "span": 6
@@ -391,7 +431,9 @@
         "form-data": ["Object", true, "{}", "Input field models"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "name": ["String", false, "undefined", "Optional form <code>name</code> attribute"],
-        "method": ["String", false, "GET", "Form method, one of <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, etc."]
+        "method": ["String", false, "GET", "Form method, one of <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, etc."],
+        "novalidate": ["Boolean", false, false, "Submits without checking the fields' <code>rules</code> (and without the browser's own checks, as the HTML attribute)"],
+        "rule-messages": ["Object", false, "{}", "The built-in rules' messages for every field in the form, merged over the defaults, e.g. for translations: <code>invalid</code>, <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>minItems</code>, <code>maxItems</code>, <code>pattern</code>, <code>email</code>; <code>{min}</code> etc. are replaced with the rule's value. A rule's own <code>message</code> wins"]
       },
       "slots": {
         "default": ["The default Vue slot"],
@@ -399,11 +441,15 @@
         "bottom": ["Bottom slot"]
       },
       "events": {
-        "submit": ["Object - the form-data prop" ,"Triggered on model update"],
-        "reset": ["Object - the form-data prop" ,"Triggered on model update"],
-        "default": ["Default" ,"Default JavaScript events"]
+        "submit": ["Object - the form-data prop" ,"Emitted on submitting, once every field's <code>rules</code> passed (async rules included)"],
+        "reset": ["Object - the form-data prop" ,"Emitted on resetting; set the values back in the handler, the form then hides the fields' messages"],
+        "default": ["Default" ,"Default JavaScript events"],
+        "invalid": ["Array - <code>[{ name, label, message }]</code>", "Emitted instead of <code>submit</code> when a field's <code>rules</code> failed, the fields in the form's order; the first one gets the focus"]
       },
-      "methods": {}
+      "methods": {
+        "validate()": ["Promise<Boolean>", "Checks every field's <code>rules</code> (showing all messages); resolves to whether all passed"],
+        "resetValidation()": ["undefined", "Hides every field's message"]
+      }
     }
   }
 }

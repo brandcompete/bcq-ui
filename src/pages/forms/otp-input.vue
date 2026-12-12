@@ -55,6 +55,13 @@
         </bc-container>
       </flat-card>
     </bc-grid-col>
+    <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['p-1']">
+          <bc-otp-input v-model:value="validation.code" name="code" label="Verification code" :length="6" :separators="[3]" :rules="codeRules" />
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -73,6 +80,19 @@ export default {
   data () {
     return {
       config: null,
+      // the validation demo's values
+      validation: {
+        code: []
+      },
+      codeRules: [
+        { required: true, message: 'Enter the code' },
+        { minLength: 6, message: 'Enter all 6 digits' },
+        value => new Promise(resolve => {
+          setTimeout(() => {
+            resolve(value === '123456' || 'This code is not valid')
+          }, 500)
+        })
+      ],
       value: []
     }
   },
@@ -89,6 +109,11 @@ export default {
     this.init()
   },
   methods: {
+    resetValidationDemo () {
+      this.validation = {
+        code: []
+      }
+    },
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config

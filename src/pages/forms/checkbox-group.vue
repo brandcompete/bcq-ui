@@ -42,6 +42,13 @@
         <code-chunk :class="['text-center']">v-model:value: {{ JSON.stringify(config['model:value']) }}</code-chunk>
       </flat-card>
     </bc-grid-col>
+    <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['p-1']">
+          <bc-checkbox-group v-model:value="validation.interests" name="interests" aria-label="Interests" select-all :items="['Design', 'Development', 'Marketing', 'Sales']" :rules="interestsRules" />
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -59,7 +66,15 @@ export default {
   ],
   data () {
     return {
-      config: null
+      config: null,
+      // the validation demo's values
+      validation: {
+        interests: []
+      },
+      interestsRules: [
+        { required: true, message: 'Choose your interests' },
+        { minItems: 2, message: 'Choose at least two interests' }
+      ]
     }
   },
   computed: {
@@ -72,6 +87,11 @@ export default {
     this.init()
   },
   methods: {
+    resetValidationDemo () {
+      this.validation = {
+        interests: []
+      }
+    },
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config

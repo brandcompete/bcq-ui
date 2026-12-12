@@ -19,6 +19,8 @@
     ]
   },
   "config": {
+    "validationDescription": "Every field checks its <code>rules</code> on focus out, and the form checks them all on submitting. The username also has an async rule (half a second; <code>admin</code> and <code>root</code> are taken), the password is checked while typing (<code>validate-on=\"input\"</code>).",
+    "validationCode": "/code/text-field-validation.md",
     "codeFiles": [{
       "uri": "/code/text-field.md",
       "title": "component-tags",
@@ -179,11 +181,13 @@
         "reveal": ["Boolean", false, false, "Show a configurable \"eye\" icon for <code>type='password'</code> that unmasks the current value when pressed (check the <code>icon-reveal</code>) prop"],
         "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "rows": ["Number", false, "undefined", "HTML <code>rows</code> attribute when <code>multiline</code> prop is set to <code>true</code>"],
+        "rules": ["Array", false, "[]", "Validation rules for the <code>v-model:value</code> text, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "size": ["String", false, "'sm'", "Component size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "spellcheck": ["Boolean", false, false, "Enable or disable browser's inbuilt spellcheck for HTML inputs. One of <code>'on'</code>, <code>'off'</code> or custom value"],
         "touched-css-class": ["String", false, "'bc-text-field-touched'", "Default or user-defined touched CSS class"],
         "unmasked-value": ["Boolean", false, false, "With a <code>mask</code>: <code>v-model:value</code> holds only the typed characters, without the characters the mask inserts (<code>'4917012345'</code> instead of <code>'+49 170 12345'</code>); the value from outside may be either"],
         "type": ["String", false, "'text'", "Input type, one of <code>'text'</code>, <code>'date'</code>, <code>'datetime-local'</code>, <code>'email'</code>, <code>'month'</code>, <code>'number'</code>, <code>'password'</code>, <code>'search'</code>, <code>'tel'</code>, <code>'time'</code>, <code>'url'</code> or <code>'week'</code>"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
         "width": ["String", false, "undefined", "Component CSS <code>width</code> in any supported value"]
       },
       "slots": {
@@ -204,7 +208,9 @@
         "mask-complete": ["Boolean", "With a <code>mask</code>: emitted when every character of the mask gets filled (<code>true</code>) or no longer is (<code>false</code>)"]
       },
       "methods": {
-        "isMaskComplete()": ["Boolean", "Whether a <code>mask</code> is set and every character of it is filled"]
+        "isMaskComplete()": ["Boolean", "Whether a <code>mask</code> is set and every character of it is filled"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
       }
     }
   }
