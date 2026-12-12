@@ -1,3 +1,7 @@
+## [3.18.1] - 2026-12-12
+
+* bc-color-picker: channel sliders with striped (out-of-sRGB) ranges explain them in a tooltip (new outOfGamut text in labels)
+
 ## [3.18.0] - 2026-12-12
 
 * Form validation: bc-text-field, bc-number-field, bc-autocomplete, bc-date-picker, bc-time-picker, bc-dropdown, bc-chip-input, bc-otp-input, bc-checkbox, bc-checkbox-group, bc-radio-group and bc-switcher take a rules prop (required, min/max, minLength/maxLength, minItems/maxItems, pattern, email, functions and async functions) and validate-on (blur, input or submit), show the failed rule's message in the hint area and have validate() and resetValidation()

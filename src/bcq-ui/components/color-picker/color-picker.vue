@@ -137,7 +137,8 @@
             :data-label="currentLabels[channel.label]"
             font-size="xs"
             :class="[`${baseCss}-track`]"
-            :style="{ '--bc-color-picker-track': channelTrack(channel) }"
+            :title="channelTracks[channel.key].outOfGamut ? currentLabels.outOfGamut : null"
+            :style="{ '--bc-color-picker-track': channelTracks[channel.key].background }"
             @update:value="setChannel(channel.key, $event)" />
         </bc-container>
         <!-- the named colors, sorted by hue: one tab stop, arrow keys move within the grid -->
@@ -215,6 +216,7 @@ const DEFAULT_LABELS = {
   lightness: 'Lightness',
   named: 'Named colors',
   open: 'Choose a color',
+  outOfGamut: 'Striped: colors most screens can\'t show; the nearest color they can show is used instead',
   red: 'Red',
   saturation: 'Saturation',
   swatches: 'Swatches',
@@ -411,6 +413,13 @@ export default {
     },
     editFormat () {
       return this.currentFormat === 'hex' ? 'rgb' : this.currentFormat
+    },
+    // each channel slider's track, and whether it has hatched (out-of-sRGB) ranges, for the tooltip
+    channelTracks () {
+      return this.channelDefinitions.reduce((tracks, channel) => {
+        tracks[channel.key] = this.channelTrack(channel)
+        return tracks
+      }, {})
     },
     channelDefinitions () {
       return CHANNELS[this.editFormat] || []
@@ -755,7 +764,10 @@ export default {
       const at = ratio => ({ ...this.currentChannels, [channel.key]: channel.min + (channel.max - channel.min) * ratio })
       const stops = Array.from({ length: count + 1 }, (item, index) => colorToHex(channelsToColor(at(index / count), this.editFormat, 1), false))
       const layers = wide ? this.outOfGamutLayers(ratio => isInGamut(at(ratio), this.editFormat)) : []
-      return [...layers, `linear-gradient(to right, ${stops.join(', ')})`].join(', ')
+      return {
+        background: [...layers, `linear-gradient(to right, ${stops.join(', ')})`].join(', '),
+        outOfGamut: layers.length > 0
+      }
     },
     // background layers hatching the ranges (0-1) where inGamut is false: sampled, the edges found by bisection
     outOfGamutLayers (inGamut) {

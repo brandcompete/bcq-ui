@@ -8,4 +8,5 @@ optional swatches and, where the browser supports it, an eye dropper.
 Supported color spaces: sRGB as hex, <code>rgb()</code>/<code>rgba()</code>, <code>hsl()</code>/<code>hsla()</code>
 and the CSS named colors; CIE Lab as <code>lab()</code> and its polar form <code>lch()</code>; OKLab as
 <code>oklch()</code>. Lab, LCH and OKLCH reach beyond sRGB: such values are kept as written, the preview shows them
-clipped into sRGB, and the out-of-sRGB parts of their sliders are hatched.
+clipped into sRGB, and the out-of-sRGB parts of their sliders are hatched (striped): colors most screens can't show,
+replaced by the nearest one they can. Hovering such a slider says so.

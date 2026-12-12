@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.18.0",
+  "version": "3.18.1",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -3131,7 +3131,7 @@
               "name": "labels",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "Texts for screen readers and tooltips, and the labels of the channel sliders, merged over the defaults (so a partial object works, e.g. for translations): <code>{ alpha: 'Alpha', area: 'Saturation and brightness', blue: 'Blue', blueYellow: 'Blue-yellow', chroma: 'Chroma', dialog: 'Color picker', eyeDropper: 'Pick a color from the screen', format: 'Color format', green: 'Green', greenRed: 'Green-red', hue: 'Hue', lightness: 'Lightness', named: 'Named colors', open: 'Choose a color', red: 'Red', saturation: 'Saturation', swatches: 'Swatches', text: 'Color value' }</code>"
+              "description": "Texts for screen readers and tooltips, and the labels of the channel sliders, merged over the defaults (so a partial object works, e.g. for translations): <code>{ alpha: 'Alpha', area: 'Saturation and brightness', blue: 'Blue', blueYellow: 'Blue-yellow', chroma: 'Chroma', dialog: 'Color picker', eyeDropper: 'Pick a color from the screen', format: 'Color format', green: 'Green', greenRed: 'Green-red', hue: 'Hue', lightness: 'Lightness', named: 'Named colors', open: 'Choose a color', outOfGamut: 'Striped: colors most screens can\\'t show; the nearest color they can show is used instead', red: 'Red', saturation: 'Saturation', swatches: 'Swatches', text: 'Color value' }</code>"
             },
             {
               "name": "labels-uppercase",
