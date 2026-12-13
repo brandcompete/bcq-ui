@@ -17,7 +17,7 @@
         :aria-setsize="row.loading ? null : row.setSize"
         :aria-posinset="row.loading ? null : row.position"
         :aria-expanded="row.loading || !row.isFolder ? null : (isOpen(row) ? 'true' : 'false')"
-        :aria-selected="row.loading || !activatable ? null : (row.key === currentActive ? 'true' : 'false')"
+        :aria-selected="row.loading || !isActivatable(row) ? null : (row.key === currentActive ? 'true' : 'false')"
         :aria-checked="row.loading || !checkboxes ? null : ariaChecked(row)"
         :aria-disabled="row.loading || !row.disabled ? null : 'true'"
         :aria-busy="row.loading ? null : (loading[row.key] ? 'true' : null)"
@@ -254,6 +254,10 @@ export default {
   },
   props: {
     activatable: {
+      type: Boolean,
+      default: true
+    },
+    activatableFolders: {
       type: Boolean,
       default: true
     },
@@ -593,8 +597,12 @@ export default {
           this.loading = loading
         })
     },
+    // with activatable-folders off, only leaves become active (folders just open and close)
+    isActivatable (row) {
+      return this.activatable && (this.activatableFolders || !row.isFolder)
+    },
     activate (row) {
-      if (!this.activatable || row.disabled || row.key === this.currentActive) {
+      if (!this.isActivatable(row) || row.disabled || row.key === this.currentActive) {
         return
       }
       this.currentActive = row.key

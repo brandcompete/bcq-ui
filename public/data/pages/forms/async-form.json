@@ -173,7 +173,7 @@
         "rules": ["required", { "max": 50, "message": "At most 50 years" }],
         "input": "number-field",
         "model:value": null,
-        "span": 6,
+        "span": 4,
         "min": 0,
         "icon": "briefcase-outline"
       },
@@ -181,11 +181,45 @@
         "rules": [{ "min": 20, "message": "At least {min}" }],
         "input": "number-field",
         "model:value": 45,
-        "span": 6,
+        "span": 4,
         "min": 0,
         "step": 5,
         "formatOptions": { "style": "currency", "currency": "EUR" },
         "icon": "cash"
+      },
+      "team": {
+        "rules": ["required"],
+        "input": "tree-select",
+        "model:value": null,
+        "span": 4,
+        "icon": "account-group-outline",
+        "items": [{
+          "label": "Engineering",
+          "value": "engineering",
+          "children": [
+            { "label": "Frontend", "value": "frontend" },
+            { "label": "Backend", "value": "backend" },
+            { "label": "Platform", "value": "platform" }
+          ]
+        }, {
+          "label": "Design",
+          "value": "design",
+          "children": [
+            { "label": "Product design", "value": "product-design" },
+            { "label": "Research", "value": "research" }
+          ]
+        }]
+      },
+      "workMode": {
+        "rules": ["required"],
+        "input": "segmented-control",
+        "model:value": null,
+        "span": 12,
+        "items": [
+          { "value": "remote", "label": "Remote", "icon": "home-outline" },
+          { "value": "hybrid", "label": "Hybrid", "icon": "home-city-outline" },
+          { "value": "office", "label": "Office", "icon": "office-building-outline" }
+        ]
       },
       "skills": {
         "rules": [{ "minItems": 2 }],

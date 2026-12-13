@@ -1,5 +1,6 @@
 <bc-btn-group
   v-model:selection="Array"
+  aria-label="String"
   :buttons="Array"
   :color="String"
   :disabled="Boolean"

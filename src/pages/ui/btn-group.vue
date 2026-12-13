@@ -25,12 +25,13 @@
           </bc-grid>
         </toolbar>
         <bc-grid>
-          <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" v-for="(group, index) in config.groups" :class="['p-1']">
-            <bc-card>
+          <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" v-for="(group, index) in config.groups" :key="index" :class="['p-1']">
+            <bc-card :class="['h-full']">
               <bc-card-text>
                 <bc-btn-group
                   @update:selection="onUpdateSelection"
                   v-model:selection="group.selection"
+                  :aria-label="group.label"
                   :class="['m-1', 'mb-0']"
                   :font-weight="config.fontWeight[0]"
                   :size="config.size[0]"

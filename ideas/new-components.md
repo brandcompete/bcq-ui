@@ -39,10 +39,6 @@ Noted on 2026-12-08.
 - **Input mask follow-ups** (the `mask` prop of `<bc-text-field>`, see `CLAUDE.md`): case transforms (e.g. uppercase IBAN letters),
   the date picker passing a mask matching its `format` through `text-field-props`, a thin `v-mask` directive for plain
   `<input>`s over the same helpers if asked for.
-- **Segmented control**: a few options as joined buttons instead of radios. `<bc-btn-group>` nearly does it (the data
-  table's Any/Yes/No filter uses it); it would need its own `v-model:value` and radio-group semantics for screen
-  readers.
-- **Tree select**: a dropdown whose items are a `<bc-treeview>`, for nested categories.
 - **Password field extras**: a strength meter under the field (`<bc-text-field>` already has `reveal`).
 - **Shared validation follow-ups** (`src/bcq-ui/mixins/validation.js`): rules for
   the fields not covered yet (`<bc-rating>`, `<bc-slider>`, `<bc-range-slider>`, `<bc-knob>`, `<bc-upload>`,

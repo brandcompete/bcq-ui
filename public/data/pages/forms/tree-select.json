@@ -1,0 +1,269 @@
+{
+  "meta": {
+    "pageTitle": "Tree Select for Vue3",
+    "keywords": [
+      "tree select",
+      "treeselect",
+      "hierarchical select",
+      "nested select",
+      "nested dropdown",
+      "cascader",
+      "category picker",
+      "folder picker",
+      "location picker",
+      "dropdown tree"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "validationDescription": "Every field checks its <code>rules</code> on focus out and again on every change, and the form checks them all on submitting. The owner is <code>required</code>; the reviewers take at least two people (<code>minItems</code>, with <code>required</code> for the empty field, which <code>minItems</code> lets through).",
+    "validationCode": "/code/tree-select-validation.md",
+    "codeFiles": [{
+      "uri": "/code/tree-select.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/tree-select.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "size": [
+      "sm"
+    ],
+    "sizes": [
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "variant": [
+      "soft"
+    ],
+    "variants": [
+      "solid",
+      "soft",
+      "outline",
+      "ghost"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert",
+      "readonly"
+    ],
+    "label": true,
+    "hint": true,
+    "clearable": true,
+    "showIcons": true,
+    "locations": [{
+      "label": "Europe",
+      "value": "europe",
+      "icon": "earth",
+      "children": [{
+        "label": "Germany",
+        "value": "germany",
+        "children": [
+          { "label": "Berlin", "value": "berlin" },
+          { "label": "Hamburg", "value": "hamburg" },
+          { "label": "Munich", "value": "munich" }
+        ]
+      }, {
+        "label": "France",
+        "value": "france",
+        "children": [
+          { "label": "Lyon", "value": "lyon" },
+          { "label": "Paris", "value": "paris" }
+        ]
+      }, {
+        "label": "Bulgaria",
+        "value": "bulgaria",
+        "children": [
+          { "label": "Plovdiv", "value": "plovdiv" },
+          { "label": "Sofia", "value": "sofia" },
+          { "label": "Varna", "value": "varna" }
+        ]
+      }]
+    }, {
+      "label": "Americas",
+      "value": "americas",
+      "icon": "earth",
+      "children": [{
+        "label": "Brazil",
+        "value": "brazil",
+        "children": [
+          { "label": "São Paulo", "value": "sao-paulo" },
+          { "label": "Rio de Janeiro", "value": "rio" }
+        ]
+      }, {
+        "label": "United States",
+        "value": "usa",
+        "children": [
+          { "label": "New York", "value": "new-york" },
+          { "label": "San Francisco", "value": "san-francisco" },
+          { "label": "Springfield, Illinois", "value": "springfield-il" },
+          { "label": "Springfield, Massachusetts", "value": "springfield-ma" }
+        ]
+      }]
+    }, {
+      "label": "Asia",
+      "value": "asia",
+      "icon": "earth",
+      "children": [{
+        "label": "India",
+        "value": "india",
+        "children": [
+          { "label": "Bengaluru", "value": "bengaluru" },
+          { "label": "Mumbai", "value": "mumbai" }
+        ]
+      }, {
+        "label": "Japan",
+        "value": "japan",
+        "children": [
+          { "label": "Osaka", "value": "osaka" },
+          { "label": "Tokyo", "value": "tokyo" }
+        ]
+      }]
+    }],
+    "permissions": [{
+      "label": "Users",
+      "value": "users",
+      "icon": "account-multiple-outline",
+      "children": [
+        { "label": "View users", "value": "users.view", "icon": "eye-outline" },
+        { "label": "Invite users", "value": "users.invite", "icon": "account-plus-outline" },
+        { "label": "Edit roles", "value": "users.roles", "icon": "account-key-outline" },
+        { "label": "Delete users", "value": "users.delete", "icon": "account-remove-outline" }
+      ]
+    }, {
+      "label": "Billing",
+      "value": "billing",
+      "icon": "credit-card-outline",
+      "children": [
+        { "label": "View invoices", "value": "billing.invoices", "icon": "receipt-text-outline" },
+        { "label": "Export invoices", "value": "billing.export", "icon": "file-export-outline" },
+        { "label": "Payment methods", "value": "billing.payment", "icon": "wallet-outline" }
+      ]
+    }, {
+      "label": "Settings",
+      "value": "settings",
+      "icon": "cog-outline",
+      "children": [
+        { "label": "General", "value": "settings.general", "icon": "tune" },
+        { "label": "Security", "value": "settings.security", "icon": "lock-outline" },
+        { "label": "Danger zone (owners only)", "value": "settings.danger", "icon": "alert-outline", "disabled": true }
+      ]
+    }],
+    "folders": [
+      { "label": "Documents", "value": "documents", "lazy": true },
+      { "label": "Pictures", "value": "pictures", "lazy": true },
+      { "label": "Projects", "value": "projects", "lazy": true }
+    ],
+    "teams": [{
+      "label": "Engineering",
+      "value": "engineering",
+      "children": [{
+        "label": "Frontend",
+        "value": "frontend",
+        "children": [
+          { "label": "Ana Petrova", "value": "ana" },
+          { "label": "Jonas Weber", "value": "jonas" }
+        ]
+      }, {
+        "label": "Backend",
+        "value": "backend",
+        "children": [
+          { "label": "Priya Nair", "value": "priya" },
+          { "label": "Tomás García", "value": "tomas" }
+        ]
+      }]
+    }, {
+      "label": "Design",
+      "value": "design",
+      "children": [
+        { "label": "Mei Tanaka", "value": "mei" },
+        { "label": "Lucas Martin", "value": "lucas" }
+      ]
+    }]
+  },
+  "documentation": {
+    "bc-tree-select": {
+      "props": {
+        "<code>v-model:</code>value": ["String | Number | Array", false, "undefined", "The chosen item's <code>value</code> (or its index path such as <code>'0.2.1'</code> without one), <code>null</code> while empty; with <code>multiple</code> an array of the checked items' values in tree order"],
+        "<code>v-model:</code>visible": ["Boolean", false, false, "Whether the panel is open"],
+        "block": ["Boolean", false, true, "Full width; otherwise inline, <code>width</code> wide"],
+        "clearable": ["Boolean", false, false, "Shows the text field's clear icon; Delete and Backspace on the field clear it too"],
+        "close-on-select": ["Boolean", false, true, "Without <code>multiple</code>, choosing an item closes the panel and returns the focus to the field"],
+        "color": ["String", false, "'primary'", "Color of the chosen item and the checkboxes, one of the <a href='/content/colors' v-link>UI colors</a>"],
+        "disabled": ["Boolean", false, false, "Disables the component"],
+        "error": ["Boolean", false, false, "Shows the error state"],
+        "folders-selectable": ["Boolean", false, false, "Without <code>multiple</code>, folders can be chosen too (clicking a folder's name chooses it, its arrow opens it); otherwise only leaves can, and folders just open and close"],
+        "hint": ["String", false, "undefined", "Text under the field; a failed rule's message replaces it"],
+        "icon": ["String", false, "'chevron-down'", "Icon at the end of the field"],
+        "icon-left": ["String", false, "undefined", "Icon at the start of the field"],
+        "icon-provider": ["String", false, "'mdi'", "Icon provider of the icons"],
+        "icon-search": ["String", false, "'magnify'", "Icon of the search field"],
+        "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
+        "items": ["Array", false, "[]", "The tree, as in the <a href='/ui/treeview' v-link>treeview</a>: <code>{ label, value, icon, children, disabled, expanded, lazy }</code> objects or strings"],
+        "label": ["String", false, "undefined", "Label above the field, naming it (and the tree)"],
+        "labels": ["Object", false, "{}", "Built-in texts, merged over <code>{ loading: 'Loading…', more: '+{count} more', noResults: 'No matches', search: 'Search', tree: 'Options' }</code> (<code>tree</code> names the tree when there is no <code>label</code>)"],
+        "labels-uppercase": ["Boolean", false, false, "Uppercase label and hint"],
+        "load-children": ["Function", false, "undefined", "Loads the children of <code>lazy: true</code> items on their first opening: <code>(item) =&gt; Promise&lt;items&gt;</code>, as in the <a href='/ui/treeview' v-link>treeview</a>"],
+        "max-labels": ["Number", false, 3, "With <code>multiple</code>, how many labels the field shows before a <code>labels.more</code> count (<code>0</code>: all)"],
+        "multiple": ["Boolean", false, false, "Several items are checked (checkboxes) and the panel stays open; the value is an array"],
+        "name": ["String", false, "undefined", "Name of the input"],
+        "open-all": ["Boolean", false, false, "Opens every folder on the first opening; otherwise only the items' <code>expanded</code> ones. The chosen items' folders are always opened"],
+        "panel-height": ["String", false, "'320px'", "Maximum height of the tree in the panel (CSS), which scrolls beyond it"],
+        "path-separator": ["String", false, "' › '", "Separator of the path with <code>show-path</code>"],
+        "placeholder": ["String", false, "undefined", "Placeholder while empty"],
+        "placement": ["String", false, "'bottom-start'", "Panel placement, as in the <a href='/ui/popover' v-link>popover</a>"],
+        "popover-props": ["Object", false, "{}", "More props for the <a href='/ui/popover' v-link>popover</a> panel; on screens narrower than 576px it is a centered dialog (<code>dialog-below</code>)"],
+        "readonly": ["Boolean", false, false, "Shows the value without opening"],
+        "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "rules": ["Array", false, "[]", "Validation rules for the value (an array with <code>multiple</code>, e.g. <code>{ minItems: 2 }</code>), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>), objects or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
+        "searchable": ["Boolean", false, false, "A search field above the tree (accents and case ignored): it shows the matches with their folders. Typing on the closed field starts a search"],
+        "selection-mode": ["String", false, "'leaf'", "With <code>multiple</code>: <code>'leaf'</code> (the value holds leaves; checking a folder checks its leaves, and a fully checked folder shows as one label in the field) or <code>'independent'</code> (every item on its own)"],
+        "show-icons": ["Boolean", false, true, "Shows the items' icons in the tree"],
+        "show-path": ["Boolean", false, false, "The field shows the chosen items' paths (<code>Europe › Germany › Munich</code>), telling items with the same name apart"],
+        "size": ["String", false, "'sm'", "Component size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "text-field-props": ["Object", false, "{}", "More props for the <a href='/forms/text-field' v-link>text field</a>, e.g. <code>{ borderWidth: 2 }</code>"],
+        "treeview-props": ["Object", false, "{}", "More props for the <a href='/ui/treeview' v-link>treeview</a>, e.g. <code>{ indent: '12px', showIconFile: false }</code>"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out (and on every change), <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>"],
+        "variant": ["String", false, "'soft'", "Variant of the chosen item's highlight, one of <code>solid</code>, <code>soft</code>, <code>outline</code> or <code>ghost</code>"],
+        "width": ["String", false, "'300px'", "CSS width when not <code>block</code>"]
+      },
+      "slots": {
+        "label": ["An item's label in the tree, as the treeview's <code>label</code> slot (<code>{ item, value, level, open, active, checked, folder, disabled }</code>)"],
+        "prepend": ["Before an item's label, replacing its icon (the same props)"],
+        "append": ["After an item's label (the same props), e.g. a count"],
+        "footer": ["Under the tree, with <code>{ clear, close }</code>, e.g. for Clear and Done buttons"]
+      },
+      "events": {
+        "change": ["String | Number | Array | null", "Emitted when the value is final and differs from the last one: on choosing, clearing, and with <code>multiple</code> on closing the panel or focusing out"],
+        "update:value": ["String | Number | Array", "Emitted on updating the <code>v-model:value</code>"],
+        "update:visible": ["Boolean", "Emitted on updating the <code>v-model:visible</code>"]
+      },
+      "methods": {
+        "open()": ["undefined", "Opens the panel"],
+        "close()": ["undefined", "Closes the panel"],
+        "toggle()": ["undefined", "Opens or closes the panel"],
+        "select(value)": ["undefined", "Chooses an item's value (with <code>multiple</code>: sets the checked values)"],
+        "clear()": ["undefined", "Empties the field"],
+        "focus()": ["undefined", "Focuses the field"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
+      }
+    }
+  }
+}

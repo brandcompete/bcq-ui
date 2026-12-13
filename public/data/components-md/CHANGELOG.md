@@ -1,3 +1,12 @@
+## [3.19.0] - 2026-12-13
+
+* bc-tree-select: new field for choosing from a hierarchy in a treeview panel: one item (leaves only, or folders-selectable; show-path) or several (multiple, with fully checked folders shown as one label), searchable, lazy folders (load-children), validation rules
+* bc-segmented-control: new field for choosing one of a few options side by side (labels, icons or both), built on an exclusive bc-btn-group, with a label, a hint and validation rules
+* bc-treeview: new activatable-folders prop (off: only leaves become active)
+* bc-btn: a visible focus ring for keyboard focus
+* bc-btn-group: new selected-variant prop; exclusive groups are radio groups (one Tab stop, arrow keys choose) and don't emit the same selection again; disabled disables every button for the keyboard too; unselecting no longer changes the bound selection array in place
+* bc-data-table: the boolean column filter is named by its column for screen readers
+
 ## [3.18.1] - 2026-12-12
 
 * bc-color-picker: channel sliders with striped (out-of-sRGB) ranges explain them in a tooltip (new outOfGamut text in labels)

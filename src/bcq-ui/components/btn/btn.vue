@@ -283,6 +283,18 @@ export default {
   padding-right: var(--bc-btn-padding-y, 4px);
 }
 
+/* keyboard focus: a ring in the theme's text color with a gap in its background, as box-shadow (colors.css removes
+   the outline of every element with "outline" in a class name, such as outline-none) */
+.bc-btn:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-light), 0 0 0 4px var(--text-theme-light);
+}
+
+.bc-app-theme-dark .bc-btn:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-dark), 0 0 0 4px var(--text-theme-dark);
+}
+
 .bc-btn:active
 {
   outline: solid 1px var(--text-theme-dark);

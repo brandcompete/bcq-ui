@@ -49,6 +49,8 @@ const en = {
   mainLanguage: 'Main Programming Language',
   yearsOfExperience: 'Years of Experience',
   hourlyRate: 'Hourly Rate',
+  team: 'Team',
+  workMode: 'Work Mode',
   email: 'Email',
   phoneNumber: 'Phone Number',
   birthday: 'Birthday',
@@ -177,6 +179,12 @@ const en = {
   },
   componentDocumentation (component) {
     return `documentation for <code class="opacity-50">&lt;${component} /&gt;</code>`
+  },
+  searchDocumentationTab (tab) {
+    return `Filter ${tab.toLowerCase()} by name`
+  },
+  noDocumentationMatches (search) {
+    return `No names match "${search}"`
   },
   noDocumentationForComponentTab (tab) {
     return `No component ${tab.toLowerCase()}`

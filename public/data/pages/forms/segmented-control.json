@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "pageTitle": "Segmented Control for Vue3",
+    "keywords": [
+      "segmented control",
+      "segmented button",
+      "segmented picker",
+      "toggle group",
+      "button toggle",
+      "view switcher",
+      "tabs switch",
+      "radio buttons"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "validationDescription": "Every control checks its <code>rules</code> on focus out and again on every change, and the form checks them all on submitting. The plan is <code>required</code>; the delivery is required too, and a rule function refuses the pickup.",
+    "validationCode": "/code/segmented-control-validation.md",
+    "codeFiles": [{
+      "uri": "/code/segmented-control.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/segmented-control.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "soft"
+    ],
+    "selectedVariant": [
+      "solid"
+    ],
+    "size": [
+      "sm"
+    ],
+    "sizes": [
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "label": true,
+    "hint": true,
+    "block": false,
+    "uppercase": false,
+    "controls": [{
+      "key": "range",
+      "label": "Range",
+      "hint": "Strings as items",
+      "value": "Week",
+      "items": ["Day", "Week", "Month", "Year"]
+    }, {
+      "key": "layout",
+      "label": "Layout",
+      "hint": "Icons and labels",
+      "value": "list",
+      "items": [
+        { "value": "map", "label": "Map", "icon": "map-outline" },
+        { "value": "list", "label": "List", "icon": "format-list-bulleted" },
+        { "value": "grid", "label": "Grid", "icon": "view-grid-outline" }
+      ]
+    }, {
+      "key": "align",
+      "label": "Alignment",
+      "hint": "Icons only, named by their hint",
+      "value": "left",
+      "items": [
+        { "value": "left", "icon": "format-align-left", "hint": "Align left" },
+        { "value": "center", "icon": "format-align-center", "hint": "Align center" },
+        { "value": "right", "icon": "format-align-right", "hint": "Align right" },
+        { "value": "justify", "icon": "format-align-justify", "hint": "Justify" }
+      ]
+    }, {
+      "key": "font-size",
+      "label": "Font size",
+      "hint": "Numbers as values, one disabled",
+      "value": 16,
+      "items": [
+        { "value": 12, "label": "12" },
+        { "value": 14, "label": "14" },
+        { "value": 16, "label": "16" },
+        { "value": 20, "label": "20" },
+        { "value": 32, "label": "32", "disabled": true }
+      ]
+    }]
+  },
+  "documentation": {
+    "bc-segmented-control": {
+      "props": {
+        "<code>v-model:</code>value": ["String | Number", false, "undefined", "The chosen item's <code>value</code>, <code>null</code> while nothing is chosen"],
+        "block": ["Boolean", false, false, "Full width, the segments sharing it equally; otherwise inline, as wide as its segments (or <code>width</code>)"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
+        "disabled": ["Boolean", false, false, "Disables the component"],
+        "elevation": ["String", false, "'none'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "error": ["Boolean", false, false, "Shows the error state"],
+        "font-weight": ["String", false, "'medium'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
+        "hint": ["String", false, "undefined", "Text under the control; a failed rule's message replaces it"],
+        "icon-provider": ["String", false, "'mdi'", "Icon provider of the items' icons"],
+        "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
+        "items": ["Array", false, "[]", "The segments: strings or numbers (value and label), or <code>{ value, label, icon, hint, disabled }</code>. A segment with only an icon is named for screen readers by its <code>hint</code>, which is also its tooltip"],
+        "label": ["String", false, "undefined", "Label above the control, naming it"],
+        "labels-uppercase": ["Boolean", false, false, "Uppercase label and hint"],
+        "name": ["String", false, "undefined", "Name of a hidden input carrying the value in a native form submit"],
+        "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "rules": ["Array", false, "[]", "Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the control invalid. Strings (<code>'required'</code>), objects or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
+        "selected-variant": ["String", false, "'solid'", "Variant of the chosen segment, over the others' <code>variant</code>"],
+        "size": ["String", false, "'sm'", "Component size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "uppercase": ["Boolean", false, false, "Uppercase segment labels"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out (and on every change), <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>"],
+        "variant": ["String", false, "'soft'", "Variant of the segments that aren't chosen (the track), one of the <a href='/content/colors' v-link>UI color</a> variants"],
+        "width": ["String", false, "undefined", "CSS width when not <code>block</code>"]
+      },
+      "slots": {},
+      "events": {
+        "change": ["String | Number", "Emitted when another segment is chosen (by click or the arrow keys)"],
+        "update:value": ["String | Number", "Emitted on updating the <code>v-model:value</code>"]
+      },
+      "methods": {
+        "select(value)": ["undefined", "Chooses a value"],
+        "focus()": ["undefined", "Focuses the chosen segment, else the first enabled one"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
+      }
+    }
+  }
+}

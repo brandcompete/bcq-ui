@@ -59,6 +59,22 @@
                     :icon="field.icon"
                     :label="getLang[name]"
                     :rules="field.rules" />
+                  <bc-segmented-control
+                    v-if="field.input === 'segmented-control'"
+                    v-model:value="field['model:value']"
+                    block
+                    :items="field.items"
+                    :label="getLang[name]"
+                    :rules="field.rules" />
+                  <bc-tree-select
+                    v-if="field.input === 'tree-select'"
+                    v-model:value="field['model:value']"
+                    clearable
+                    show-path
+                    :items="field.items"
+                    :icon-left="field.icon"
+                    :label="getLang[name]"
+                    :rules="field.rules" />
                   <bc-date-picker
                     v-if="field.input === 'date-picker'"
                     v-model:value="field['model:value']"

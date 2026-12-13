@@ -408,6 +408,7 @@ declare module 'vue' {
       /** @default 'full' */
       roundness?: string
       selection?: any[]
+      selectedVariant?: string
       /** @default 'sm' */
       size?: string
       /** @default false */
@@ -1986,6 +1987,47 @@ declare module 'vue' {
       'onUpdate:value'?: (...args: any[]) => any
     }>
     BcReactiveStyle: DefineComponent<{}>
+    BcSegmentedControl: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
+      /** @default false */
+      block?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default 'none' */
+      elevation?: string
+      /** @default false */
+      error?: boolean
+      /** @default 'medium' */
+      fontWeight?: string
+      hint?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      items?: any[]
+      label?: string
+      /** @default false */
+      labelsUppercase?: boolean
+      name?: string
+      /** @default 'full' */
+      roundness?: string
+      /** @default 'solid' */
+      selectedVariant?: string
+      /** @default 'sm' */
+      size?: string
+      /** @default false */
+      uppercase?: boolean
+      value?: string | number
+      /** @default 'soft' */
+      variant?: string
+      width?: string
+      onChange?: (...args: any[]) => any
+      'onUpdate:value'?: (...args: any[]) => any
+    }>
     BcSkeletonLoader: DefineComponent<{
       /** @default 'pulse' */
       animation?: string
@@ -2631,9 +2673,87 @@ declare module 'vue' {
       /** @default 1300 */
       zIndex?: number
     }>
+    BcTreeSelect: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
+      /** @default true */
+      block?: boolean
+      /** @default false */
+      clearable?: boolean
+      /** @default true */
+      closeOnSelect?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default false */
+      error?: boolean
+      /** @default false */
+      foldersSelectable?: boolean
+      hint?: string
+      /** @default 'chevron-down' */
+      icon?: string
+      iconLeft?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default 'magnify' */
+      iconSearch?: string
+      /** @default false */
+      inert?: boolean
+      items?: any[]
+      label?: string
+      labels?: Record<string, any>
+      /** @default false */
+      labelsUppercase?: boolean
+      loadChildren?: (...args: any[]) => any
+      /** @default 3 */
+      maxLabels?: number
+      /** @default false */
+      multiple?: boolean
+      name?: string
+      /** @default false */
+      openAll?: boolean
+      /** @default '320px' */
+      panelHeight?: string
+      /** @default ' › ' */
+      pathSeparator?: string
+      placeholder?: string
+      /** @default 'bottom-start' */
+      placement?: string
+      popoverProps?: Record<string, any>
+      /** @default false */
+      readonly?: boolean
+      /** @default 'sm' */
+      roundness?: string
+      /** @default false */
+      searchable?: boolean
+      /** @default 'leaf' */
+      selectionMode?: string
+      /** @default true */
+      showIcons?: boolean
+      /** @default false */
+      showPath?: boolean
+      /** @default 'sm' */
+      size?: string
+      textFieldProps?: Record<string, any>
+      treeviewProps?: Record<string, any>
+      value?: string | number | any[]
+      /** @default 'soft' */
+      variant?: string
+      /** @default false */
+      visible?: boolean
+      /** @default '300px' */
+      width?: string
+      onChange?: (...args: any[]) => any
+      'onUpdate:value'?: (...args: any[]) => any
+      'onUpdate:visible'?: (...args: any[]) => any
+    }>
     BcTreeview: DefineComponent<{
       /** @default true */
       activatable?: boolean
+      /** @default true */
+      activatableFolders?: boolean
       active?: string | number
       /** @default false */
       checkboxes?: boolean

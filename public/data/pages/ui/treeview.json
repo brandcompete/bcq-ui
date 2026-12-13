@@ -120,6 +120,7 @@
         "<code>v-model:</code>opened": ["Array", false, "undefined", "The <code>value</code>s of the open folders. Without it, the items' own <code>expanded: true</code> (or <code>open-all</code>) decides what starts open"],
         "<code>v-model:</code>selected": ["Array", false, "[]", "The <code>value</code>s of the checked nodes (with <code>checkboxes</code>), in tree order. In the <code>leaf</code> selection mode these are only the leaves; folders show whether all or some of their leaves are checked"],
         "activatable": ["Boolean", false, true, "Clicking a node makes it the active one (<code>v-model:active</code>), highlighted in <code>color</code>/<code>variant</code>"],
+        "activatable-folders": ["Boolean", false, true, "Folders can become active too; when off, only leaves do and folders just open and close (as in the <a href='/forms/tree-select' v-link>tree select</a>)"],
         "checkboxes": ["Boolean", false, false, "Shows a checkbox per node, for <code>v-model:selected</code>"],
         "checkboxes-icon-checked": ["String", false, "'checkbox-marked-outline'", "Icon of a checked node"],
         "checkboxes-icon-indeterminate": ["String", false, "'checkbox-intermediate'", "Icon of a folder whose leaves are only partly checked"],

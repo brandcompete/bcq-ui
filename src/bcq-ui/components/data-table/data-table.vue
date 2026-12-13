@@ -39,7 +39,7 @@
                   </bc-popover>
                 </template>
                 <bc-date-picker v-else-if="columnFilterType(header) === 'date'" block clearable range :size="headersFontSize" :color="color" :value="currentFilters[header.value] || []" :placeholder="currentFilterLabels.date" :icon-provider="iconProvider" v-bind="filterDatePickerProps" @update:value="setFilter(header.value, $event)" />
-                <bc-btn-group v-else-if="columnFilterType(header) === 'boolean'" block exclusive :size="headersFontSize" :color="color" :variant="variant" :buttons="booleanFilterButtons" :selection="[booleanFilterSelection(header.value)]" :icon-provider="iconProvider" @update:selection="setBooleanFilter(header.value, $event[0])" />
+                <bc-btn-group v-else-if="columnFilterType(header) === 'boolean'" block exclusive :aria-label="header.label" :size="headersFontSize" :color="color" :variant="variant" :buttons="booleanFilterButtons" :selection="[booleanFilterSelection(header.value)]" :icon-provider="iconProvider" @update:selection="setBooleanFilter(header.value, $event[0])" />
                 <bc-text-field v-else block clearable :size="headersFontSize" :value="currentFilters[header.value] || ''" :placeholder="currentFilterLabels.text" :icon-provider="iconProvider" @update:value="setFilter(header.value, $event)" />
               </div>
               <!-- column resizing: drag the right edge, arrow keys when focused, double click for the measured width again -->

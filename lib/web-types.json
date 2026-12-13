@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.18.1",
+  "version": "3.19.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -270,7 +270,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcAsyncForm"
           },
-          "description": "Async-form is an HTML form on steroids and works perfectly with the rest of the <a href=\"https://bcq-ui.brandcompete.com/forms/\">form components</a> included in BCQ. Its fields can have validation <code>rules</code>: each field checks them on focus out and shows the first failed rule's message in its hint area, and on submitting the form checks them all, focuses the first invalid field and emits <code>invalid</code> instead of <code>submit</code>. The demo below uses the <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/number-field/\">number-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/otp-input/\">otp-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/chip-input/\">chip-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/rating/\">rating</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/slider/\">slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/range-slider/\">range-slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">upload</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/switcher/\">switcher</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio-group</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">btn-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a> and <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkbox</a>.",
+          "description": "Async-form is an HTML form on steroids and works perfectly with the rest of the <a href=\"https://bcq-ui.brandcompete.com/forms/\">form components</a> included in BCQ. Its fields can have validation <code>rules</code>: each field checks them on focus out and shows the first failed rule's message in its hint area, and on submitting the form checks them all, focuses the first invalid field and emits <code>invalid</code> instead of <code>submit</code>. The demo below uses the <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/number-field/\">number-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/tree-select/\">tree-select</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/segmented-control/\">segmented-control</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/otp-input/\">otp-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/chip-input/\">chip-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/rating/\">rating</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/slider/\">slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/range-slider/\">range-slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">upload</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/switcher/\">switcher</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio-group</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">btn-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a> and <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkbox</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/forms/async-form/",
           "props": [
             {
@@ -1541,7 +1541,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcBtnGroup"
           },
-          "description": "A versatile component that supports both mutually exclusive and multi-select interaction patterns. It enables grouping related actions into a cohesive control, with clear visual feedback for active and inactive states. The behavior can be configured to enforce single selection or allow multiple simultaneous selections, depending on context. Designed for flexibility, it integrates seamlessly into toolbars and control panels where grouped actions are required. Built on top of the <a href=\"https://bcq-ui.brandcompete.com/ui/btn/\">btn</a> component.",
+          "description": "A versatile component that supports both mutually exclusive and multi-select interaction patterns. It enables grouping related actions into a cohesive control, with clear visual feedback for active and inactive states. The behavior can be configured to enforce single selection or allow multiple simultaneous selections, depending on context. Designed for flexibility, it integrates seamlessly into toolbars and control panels where grouped actions are required. An exclusive group works as a radio group: one Tab stop, the arrow keys move the choice. Built on top of the <a href=\"https://bcq-ui.brandcompete.com/ui/btn/\">btn</a> component.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/btn-group/",
           "props": [
             {
@@ -1554,7 +1554,7 @@
               "name": "buttons",
               "type": "any[]",
               "default": "[]",
-              "description": "<code>[{ name: String (required), label: String, hint: String, icon: String, disabled: Boolean, inert: Boolean }</code>"
+              "description": "<code>[{ name: String (required), label: String, hint: String, icon: String, disabled: Boolean, inert: Boolean }</code>. A button without a <code>label</code> is named for screen readers by its <code>hint</code>, else its <code>name</code>"
             },
             {
               "name": "color",
@@ -1566,7 +1566,7 @@
               "name": "disabled",
               "type": "boolean",
               "default": "false",
-              "description": "Sets the component to disabled"
+              "description": "Disables every button (also for the keyboard and screen readers)"
             },
             {
               "name": "elevation",
@@ -1578,7 +1578,7 @@
               "name": "exclusive",
               "type": "boolean",
               "default": "false",
-              "description": "Single or multiple button selection"
+              "description": "One selected button at a time: the group is a radio group for screen readers, with one Tab stop and the arrow keys (and Home/End) moving the choice. Otherwise every button toggles on its own and is a Tab stop. Name the group with an <code>aria-label</code> (e.g. <code>aria-label=\"Text alignment\"</code>)"
             },
             {
               "name": "font-weight",
@@ -1605,10 +1605,15 @@
               "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
             },
             {
+              "name": "selected-variant",
+              "type": "string",
+              "description": "Variant of the selected buttons, e.g. <code>'solid'</code> with <code>variant=\"soft\"</code>; without it, the selected buttons get a light overlay. The <a href='https://bcq-ui.brandcompete.com/forms/segmented-control/'>segmented control</a> uses it"
+            },
+            {
               "name": "selection",
               "type": "any[]",
               "default": "[]",
-              "description": "Selection(s) by button <code>name</code> name. Check the <code>buttons</code> and <code>exclusive</code> props"
+              "description": "The selected buttons' <code>name</code>s (one with <code>exclusive</code>). A new array is emitted on every change; the bound one is never changed in place"
             },
             {
               "name": "size",
@@ -7816,6 +7821,159 @@
           ]
         },
         {
+          "name": "BcSegmentedControl",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcSegmentedControl"
+          },
+          "description": "<code>Segmented Control</code> is a <a href=\"https://bcq-ui.brandcompete.com/forms/\">form component</a> for choosing one of a few options shown side by side: a time range, a view, an alignment or a plan. The segments take labels, icons or both, and the chosen one stands out in its own variant. It is an exclusive <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">button group</a>, a radio group for screen readers with one Tab stop and the arrow keys moving the choice, plus a label, a hint and validation <code>rules</code> for use in an <a href=\"https://bcq-ui.brandcompete.com/forms/async-form/\">async form</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/segmented-control/",
+          "props": [
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "false",
+              "description": "Full width, the segments sharing it equally; otherwise inline, as wide as its segments (or <code>width</code>)"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the component"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'none'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the error state"
+            },
+            {
+              "name": "font-weight",
+              "type": "string",
+              "default": "'medium'",
+              "description": "One of the CSS <code>font-weight</code> <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> classes"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "Text under the control; a failed rule's message replaces it"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Icon provider of the items' icons"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the component without a visual clue"
+            },
+            {
+              "name": "items",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The segments: strings or numbers (value and label), or <code>{ value, label, icon, hint, disabled }</code>. A segment with only an icon is named for screen readers by its <code>hint</code>, which is also its tooltip"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "Label above the control, naming it"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Uppercase label and hint"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Name of a hidden input carrying the value in a native form submit"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'full'",
+              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the control invalid. Strings (<code>'required'</code>), objects or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
+              "name": "selected-variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "Variant of the chosen segment, over the others' <code>variant</code>"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Component size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Uppercase segment labels"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out (and on every change), <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>"
+            },
+            {
+              "name": "value",
+              "type": [
+                "string",
+                "number"
+              ],
+              "description": "The chosen item's <code>value</code>, <code>null</code> while nothing is chosen"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'soft'",
+              "description": "Variant of the segments that aren't chosen (the track), one of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "description": "CSS width when not <code>block</code>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "change",
+                "description": "Emitted when another segment is chosen (by click or the arrow keys)"
+              },
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>"
+              }
+            ]
+          }
+        },
+        {
           "name": "BcSkeletonLoader",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -10323,6 +10481,300 @@
           ]
         },
         {
+          "name": "BcTreeSelect",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcTreeSelect"
+          },
+          "description": "<code>Tree Select</code> is a <a href=\"https://bcq-ui.brandcompete.com/forms/\">form component</a> for choosing from a hierarchy: a category, a location, a team member or a folder. The field stays one line tall and opens a <a href=\"https://bcq-ui.brandcompete.com/ui/treeview/\">treeview</a> with an optional search. It chooses one item, or checks several, where a fully checked folder shows as one label. Lazy folders load their children on opening. It works with the keyboard and screen readers, takes validation <code>rules</code> and works in an <a href=\"https://bcq-ui.brandcompete.com/forms/async-form/\">async form</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/tree-select/",
+          "props": [
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "true",
+              "description": "Full width; otherwise inline, <code>width</code> wide"
+            },
+            {
+              "name": "clearable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the text field's clear icon; Delete and Backspace on the field clear it too"
+            },
+            {
+              "name": "close-on-select",
+              "type": "boolean",
+              "default": "true",
+              "description": "Without <code>multiple</code>, choosing an item closes the panel and returns the focus to the field"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "Color of the chosen item and the checkboxes, one of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the component"
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the error state"
+            },
+            {
+              "name": "folders-selectable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Without <code>multiple</code>, folders can be chosen too (clicking a folder's name chooses it, its arrow opens it); otherwise only leaves can, and folders just open and close"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "Text under the field; a failed rule's message replaces it"
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "default": "'chevron-down'",
+              "description": "Icon at the end of the field"
+            },
+            {
+              "name": "icon-left",
+              "type": "string",
+              "description": "Icon at the start of the field"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Icon provider of the icons"
+            },
+            {
+              "name": "icon-search",
+              "type": "string",
+              "default": "'magnify'",
+              "description": "Icon of the search field"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the component without a visual clue"
+            },
+            {
+              "name": "items",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The tree, as in the <a href='https://bcq-ui.brandcompete.com/ui/treeview/'>treeview</a>: <code>{ label, value, icon, children, disabled, expanded, lazy }</code> objects or strings"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "Label above the field, naming it (and the tree)"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Built-in texts, merged over <code>{ loading: 'Loading…', more: '+{count} more', noResults: 'No matches', search: 'Search', tree: 'Options' }</code> (<code>tree</code> names the tree when there is no <code>label</code>)"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Uppercase label and hint"
+            },
+            {
+              "name": "load-children",
+              "type": "(...args: any[]) => any",
+              "description": "Loads the children of <code>lazy: true</code> items on their first opening: <code>(item) =&gt; Promise&lt;items&gt;</code>, as in the <a href='https://bcq-ui.brandcompete.com/ui/treeview/'>treeview</a>"
+            },
+            {
+              "name": "max-labels",
+              "type": "number",
+              "default": "3",
+              "description": "With <code>multiple</code>, how many labels the field shows before a <code>labels.more</code> count (<code>0</code>: all)"
+            },
+            {
+              "name": "multiple",
+              "type": "boolean",
+              "default": "false",
+              "description": "Several items are checked (checkboxes) and the panel stays open; the value is an array"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Name of the input"
+            },
+            {
+              "name": "open-all",
+              "type": "boolean",
+              "default": "false",
+              "description": "Opens every folder on the first opening; otherwise only the items' <code>expanded</code> ones. The chosen items' folders are always opened"
+            },
+            {
+              "name": "panel-height",
+              "type": "string",
+              "default": "'320px'",
+              "description": "Maximum height of the tree in the panel (CSS), which scrolls beyond it"
+            },
+            {
+              "name": "path-separator",
+              "type": "string",
+              "default": "' › '",
+              "description": "Separator of the path with <code>show-path</code>"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "description": "Placeholder while empty"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "'bottom-start'",
+              "description": "Panel placement, as in the <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a>"
+            },
+            {
+              "name": "popover-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "More props for the <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> panel; on screens narrower than 576px it is a centered dialog (<code>dialog-below</code>)"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the value without opening"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'sm'",
+              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the value (an array with <code>multiple</code>, e.g. <code>{ minItems: 2 }</code>), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>), objects or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
+              "name": "searchable",
+              "type": "boolean",
+              "default": "false",
+              "description": "A search field above the tree (accents and case ignored): it shows the matches with their folders. Typing on the closed field starts a search"
+            },
+            {
+              "name": "selection-mode",
+              "type": "string",
+              "default": "'leaf'",
+              "description": "With <code>multiple</code>: <code>'leaf'</code> (the value holds leaves; checking a folder checks its leaves, and a fully checked folder shows as one label in the field) or <code>'independent'</code> (every item on its own)"
+            },
+            {
+              "name": "show-icons",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the items' icons in the tree"
+            },
+            {
+              "name": "show-path",
+              "type": "boolean",
+              "default": "false",
+              "description": "The field shows the chosen items' paths (<code>Europe › Germany › Munich</code>), telling items with the same name apart"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Component size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "text-field-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "More props for the <a href='https://bcq-ui.brandcompete.com/forms/text-field/'>text field</a>, e.g. <code>{ borderWidth: 2 }</code>"
+            },
+            {
+              "name": "treeview-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "More props for the <a href='https://bcq-ui.brandcompete.com/ui/treeview/'>treeview</a>, e.g. <code>{ indent: '12px', showIconFile: false }</code>"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out (and on every change), <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>"
+            },
+            {
+              "name": "value",
+              "type": [
+                "string",
+                "number",
+                "any[]"
+              ],
+              "description": "The chosen item's <code>value</code> (or its index path such as <code>'0.2.1'</code> without one), <code>null</code> while empty; with <code>multiple</code> an array of the checked items' values in tree order"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'soft'",
+              "description": "Variant of the chosen item's highlight, one of <code>solid</code>, <code>soft</code>, <code>outline</code> or <code>ghost</code>"
+            },
+            {
+              "name": "visible",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the panel is open"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "default": "'300px'",
+              "description": "CSS width when not <code>block</code>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "change",
+                "description": "Emitted when the value is final and differs from the last one: on choosing, clearing, and with <code>multiple</code> on closing the panel or focusing out"
+              },
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>"
+              },
+              {
+                "name": "update:visible",
+                "description": "Emitted on updating the <code>v-model:visible</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "label",
+              "description": "An item's label in the tree, as the treeview's <code>label</code> slot (<code>{ item, value, level, open, active, checked, folder, disabled }</code>)"
+            },
+            {
+              "name": "prepend",
+              "description": "Before an item's label, replacing its icon (the same props)"
+            },
+            {
+              "name": "append",
+              "description": "After an item's label (the same props), e.g. a count"
+            },
+            {
+              "name": "footer",
+              "description": "Under the tree, with <code>{ clear, close }</code>, e.g. for Clear and Done buttons"
+            }
+          ]
+        },
+        {
           "name": "BcTreeview",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -10336,6 +10788,12 @@
               "type": "boolean",
               "default": "true",
               "description": "Clicking a node makes it the active one (<code>v-model:active</code>), highlighted in <code>color</code>/<code>variant</code>"
+            },
+            {
+              "name": "activatable-folders",
+              "type": "boolean",
+              "default": "true",
+              "description": "Folders can become active too; when off, only leaves do and folders just open and close (as in the <a href='https://bcq-ui.brandcompete.com/forms/tree-select/'>tree select</a>)"
             },
             {
               "name": "active",

@@ -108,10 +108,12 @@ const PageBcOtpInput = () => import('../pages/forms/otp-input.vue')
 const PageBcRadioGroup = () => import('../pages/forms/radio-group.vue')
 const PageBcRangeSlider = () => import('../pages/forms/range-slider.vue')
 const PageBcRating = () => import('../pages/forms/rating.vue')
+const PageBcSegmentedControl = () => import('../pages/forms/segmented-control.vue')
 const PageBcSlider = () => import('../pages/forms/slider.vue')
 const PageBcSwitcher = () => import('../pages/forms/switcher.vue')
 const PageBcTextField = () => import('../pages/forms/text-field.vue')
 const PageBcTimePicker = () => import('../pages/forms/time-picker.vue')
+const PageBcTreeSelect = () => import('../pages/forms/tree-select.vue')
 const PageBcUpload = () => import('../pages/forms/upload.vue')
 
 // directives
@@ -993,6 +995,14 @@ const routes = [{
   name: 'PageBcRating',
   meta: meta.rating
 }, {
+  path: '/forms/segmented-control',
+  component: PageBcSegmentedControl,
+  render: true,
+  category: 'forms',
+  icon: 'toggle-switch-variant-off',
+  name: 'PageBcSegmentedControl',
+  meta: meta.segmentedControl
+}, {
   path: '/forms/slider',
   component: PageBcSlider,
   render: true,
@@ -1024,6 +1034,14 @@ const routes = [{
   icon: 'clock-outline',
   name: 'PageBcTimePicker',
   meta: meta.timePicker
+}, {
+  path: '/forms/tree-select',
+  component: PageBcTreeSelect,
+  render: true,
+  category: 'forms',
+  icon: 'file-tree',
+  name: 'PageBcTreeSelect',
+  meta: meta.treeSelect
 }, {
   path: '/forms/upload',
   component: PageBcUpload,

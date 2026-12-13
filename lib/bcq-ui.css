@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.18.1
+ * Becquerel UI for Vue3 v3.19.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -6700,6 +6700,17 @@ body
   padding-left: var(--bc-btn-padding-y, 4px);
   padding-right: var(--bc-btn-padding-y, 4px);
 }
+
+/* keyboard focus: a ring in the theme's text color with a gap in its background, as box-shadow (colors.css removes
+   the outline of every element with "outline" in a class name, such as outline-none) */
+.bc-btn:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-light), 0 0 0 4px var(--text-theme-light);
+}
+.bc-app-theme-dark .bc-btn:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-dark), 0 0 0 4px var(--text-theme-dark);
+}
 .bc-btn:active
 {
   outline: solid 1px var(--text-theme-dark);
@@ -6764,6 +6775,16 @@ body
 .bc-btn-group .bc-btn-group-btn-selected .bc-btn::before
 {
   content: unset;
+}
+
+/* the group clips its rounded ends, so the buttons' focus ring is drawn inside */
+.bc-btn-group .bc-btn:focus-visible
+{
+  box-shadow: inset 0 0 0 2px var(--text-theme-light), inset 0 0 0 4px var(--bg-theme-light);
+}
+.bc-app-theme-dark .bc-btn-group .bc-btn:focus-visible
+{
+  box-shadow: inset 0 0 0 2px var(--text-theme-dark), inset 0 0 0 4px var(--bg-theme-dark);
 }
 
 .bc-calendar .bc-calendar-months
@@ -8822,6 +8843,30 @@ body
 }
 }
 
+.bc-segmented-control .bc-segmented-control-group-invalid
+{
+  outline: 2px solid var(--text-field-color-error);
+  outline-offset: 1px;
+}
+
+/* inline (and no width): as wide as the segments, whose table is otherwise full width */
+.bc-segmented-control.bc-segmented-control-inline:not([style*="width"]) .bc-btn-group .bc-table-layout
+{
+  width: auto;
+  table-layout: auto;
+}
+
+/* the segments' sides: one em more than a button's own padding (in em, so it scales with the size) */
+.bc-segmented-control.bc-segmented-control-inline:not([style*="width"]) .bc-btn-group .bc-btn
+{
+  padding-left: calc(var(--bc-btn-padding-x, 8px) + 0.5em);
+  padding-right: calc(var(--bc-btn-padding-x, 8px) + 0.5em);
+}
+.bc-segmented-control .bc-segmented-control-invalid-text
+{
+  color: var(--text-field-color-error);
+}
+
 .bc-slider input[type="range"]
 {
   /*pointer-events: none;*/
@@ -9974,6 +10019,19 @@ body
 {
   left: 100%;
   clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+/* read-only, the choice is made in the panel: no text caret */
+.bc-tree-select .bc-text-field-input
+{
+  cursor: pointer;
+  caret-color: transparent;
+  text-overflow: ellipsis;
+}
+.bc-tree-select-panel .bc-tree-select-tree
+{
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .bc-treeview .bc-treeview-row

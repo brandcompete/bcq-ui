@@ -40,6 +40,7 @@
       "inert"
     ],
     "groups": [{
+      "label": "Text formatting",
       "exclusive": false,
       "selection": [
         "bold",
@@ -75,6 +76,7 @@
         "inert": false
       }]
     }, {
+      "label": "Text alignment",
       "exclusive": true,
       "selection": [
         "align-center"
@@ -130,17 +132,18 @@
   "documentation": {
     "bc-btn-group": {
       "props": {
-        "<code>v-model:</code>selection": ["Array", false, "[]", "Selection(s) by button <code>name</code> name. Check the <code>buttons</code> and <code>exclusive</code> props"],
+        "<code>v-model:</code>selection": ["Array", false, "[]", "The selected buttons' <code>name</code>s (one with <code>exclusive</code>). A new array is emitted on every change; the bound one is never changed in place"],
         "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
-        "buttons": ["Array", false, "[]", "<code>[{ name: String (required), label: String, hint: String, icon: String, disabled: Boolean, inert: Boolean }</code>"],
+        "buttons": ["Array", false, "[]", "<code>[{ name: String (required), label: String, hint: String, icon: String, disabled: Boolean, inert: Boolean }</code>. A button without a <code>label</code> is named for screen readers by its <code>hint</code>, else its <code>name</code>"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
-        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "disabled": ["Boolean", false, false, "Disables every button (also for the keyboard and screen readers)"],
         "elevation": ["String", false, "'sm'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
-        "exclusive": ["Boolean", false, false, "Single or multiple button selection"],
+        "exclusive": ["Boolean", false, false, "One selected button at a time: the group is a radio group for screen readers, with one Tab stop and the arrow keys (and Home/End) moving the choice. Otherwise every button toggles on its own and is a Tab stop. Name the group with an <code>aria-label</code> (e.g. <code>aria-label=\"Text alignment\"</code>)"],
         "font-weight": ["String", false, "'medium'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "selected-variant": ["String", false, "undefined", "Variant of the selected buttons, e.g. <code>'solid'</code> with <code>variant=\"soft\"</code>; without it, the selected buttons get a light overlay. The <a href='/forms/segmented-control' v-link>segmented control</a> uses it"],
         "size": ["String", false, "'sm'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "uppercase": ["Boolean", false, false, "Sets button labels to uppercase"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"],

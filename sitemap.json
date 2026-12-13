@@ -97,10 +97,12 @@
   "/forms/radio-group",
   "/forms/range-slider",
   "/forms/rating",
+  "/forms/segmented-control",
   "/forms/slider",
   "/forms/switcher",
   "/forms/text-field",
   "/forms/time-picker",
+  "/forms/tree-select",
   "/forms/upload",
 
   "/directives",
