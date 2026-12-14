@@ -112,8 +112,8 @@
                       <bc-icon :name="fileIcon(file.name)" :class="['opacity-80']" />
                     </bc-list-item-icon>
                     <bc-list-item-content>
-                      <bc-list-item-content-title font-weight="normal" v-text="file.name" />
-                      <bc-list-item-content-sub-title v-text="`${file.size} · ${file.modified}`" />
+                      <bc-list-item-content-title font-weight="normal">{{ file.name }}</bc-list-item-content-title>
+                      <bc-list-item-content-sub-title>{{ `${file.size} · ${file.modified}` }}</bc-list-item-content-sub-title>
                     </bc-list-item-content>
                   </bc-list-item>
                 </bc-list>

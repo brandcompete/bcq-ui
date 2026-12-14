@@ -1292,6 +1292,52 @@ declare module 'vue' {
       /** @default 'xl' */
       titleFontSize?: string
     }>
+    BcFab: DefineComponent<{
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default 'lg' */
+      elevation?: string
+      /** @default false */
+      extended?: boolean
+      /** @default false */
+      hideOnScroll?: boolean
+      href?: string
+      /** @default 'plus' */
+      icon?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      label?: string
+      labels?: Record<string, any>
+      offset?: any[]
+      /** @default 'fixed' */
+      position?: string
+      /** @default 'full' */
+      roundness?: string
+      scrollTarget?: string
+      /** @default false */
+      shrinkOnScroll?: boolean
+      /** @default 'md' */
+      size?: string
+      target?: string
+      to?: string | Record<string, any>
+      /** @default 'button' */
+      type?: string
+      /** @default 'solid' */
+      variant?: string
+      /** @default true */
+      visible?: boolean
+      /** @default 'right' */
+      xAlign?: string
+      /** @default 'bottom' */
+      yAlign?: string
+      /** @default 900 */
+      zIndex?: number
+      onClick?: (...args: any[]) => any
+    }>
     BcFlag: DefineComponent<{
       /** @default false */
       block?: boolean
@@ -2979,6 +3025,7 @@ export declare const BcDialogBox: GlobalComponents['BcDialogBox']
 export declare const BcDivider: GlobalComponents['BcDivider']
 export declare const BcDropdown: GlobalComponents['BcDropdown']
 export declare const BcEmpty: GlobalComponents['BcEmpty']
+export declare const BcFab: GlobalComponents['BcFab']
 export declare const BcFlag: GlobalComponents['BcFlag']
 export declare const BcGrid: GlobalComponents['BcGrid']
 export declare const BcGridCol: GlobalComponents['BcGridCol']

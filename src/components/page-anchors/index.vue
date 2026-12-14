@@ -7,7 +7,7 @@
           <bc-icon :name="$icons.chevronUp" />
         </bc-list-item-icon>
         <bc-list-item-content>
-          <bc-list-item-content-title font-weight="normal" v-text="label('topOfThePage')" />
+          <bc-list-item-content-title font-weight="normal">{{ label('topOfThePage') }}</bc-list-item-content-title>
         </bc-list-item-content>
       </bc-list-item>
       <bc-list-item @click.prevent="scroll(link)" v-for="(link, index) in links" :key="index" :title="label(link)">
@@ -15,7 +15,7 @@
           <bc-icon :name="$icons.chevronLeft" />
         </bc-list-item-icon>
         <bc-list-item-content>
-          <bc-list-item-content-title :class="['capitalize']" font-weight="normal" v-text="label(link)" />
+          <bc-list-item-content-title :class="['capitalize']" font-weight="normal">{{ label(link) }}</bc-list-item-content-title>
         </bc-list-item-content>
       </bc-list-item>
       <bc-list-item v-if="getConfig.showPageData" @click.prevent="scroll('page-data')" :title="label('pageData')" :class="['opacity-50']">
@@ -23,7 +23,7 @@
           <bc-icon :name="$icons.chevronDown" />
         </bc-list-item-icon>
         <bc-list-item-content>
-          <bc-list-item-content-title font-weight="normal" v-text="label('pageData')" />
+          <bc-list-item-content-title font-weight="normal">{{ label('pageData') }}</bc-list-item-content-title>
         </bc-list-item-content>
       </bc-list-item>
     </bc-list>

@@ -36,6 +36,8 @@ const icons = {
   capColor: 'format-color-fill',
   capPointerColor: 'navigation-variant',
   done: 'check-bold',
+  roundness: 'rounded-corner',
+  elevation: 'box-shadow',
   icon: 'emoticon',
   disabled: 'square-opacity',
   color: 'palette',

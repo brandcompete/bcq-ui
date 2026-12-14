@@ -27,9 +27,9 @@
               <bc-icon v-else :name="file.fileTooBig ? iconFileTooBig : iconFile" />
             </bc-list-item-icon>
             <bc-list-item-content>
-              <bc-list-item-content-title v-text="file.name" />
-              <bc-list-item-content-sub-title v-text="file.sizeFormatted" :class="['opacity-75']" />
-              <bc-list-item-content-sub-title v-if="file.fileTooBig" v-text="messageFileTooBig" />
+              <bc-list-item-content-title>{{ file.name }}</bc-list-item-content-title>
+              <bc-list-item-content-sub-title :class="['opacity-75']">{{ file.sizeFormatted }}</bc-list-item-content-sub-title>
+              <bc-list-item-content-sub-title v-if="file.fileTooBig">{{ messageFileTooBig }}</bc-list-item-content-sub-title>
             </bc-list-item-content>
             <bc-list-item-icon v-if="clearable">
               <button type="button" :title="currentLabels.remove.replace('{name}', file.name)" :aria-label="currentLabels.remove.replace('{name}', file.name)" :class="[`${baseCss}-remove`, 'cursor-pointer']" @click="removeFile(index)">

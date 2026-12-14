@@ -28,8 +28,8 @@
             <bc-icon :name="item.icon" />
           </bc-list-item-icon>
           <bc-list-item-content>
-            <bc-list-item-content-title v-if="config.showListItemTitle" v-text="itemMeta(item)" />
-            <bc-list-item-content-sub-title :class="['uppercase', 'opacity-50']" font-size="xs" font-weight="semibold" v-if="config.showListItemSubTitle" v-text="getLang[item.category] || getConfig.appName" />
+            <bc-list-item-content-title v-if="config.showListItemTitle">{{ itemMeta(item) }}</bc-list-item-content-title>
+            <bc-list-item-content-sub-title :class="['uppercase', 'opacity-50']" font-size="xs" font-weight="semibold" v-if="config.showListItemSubTitle">{{ getLang[item.category] || getConfig.appName }}</bc-list-item-content-sub-title>
           </bc-list-item-content>
           <bc-list-item-icon v-if="config.showIconRight">
             <bc-icon name="chevron-double-right" />

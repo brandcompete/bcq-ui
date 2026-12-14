@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.21.0
+ * Becquerel UI for Vue3 v3.22.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -5993,7 +5993,7 @@ body
   color: var(--text-caution-ghost-dark);
 }
 
-[class*="outline"]:not(.bc-kbd):not(.bc-btn):not(.bc-banner):not(.bc-alert):not(.bc-chip):not(.bc-snackbar):not(.bc-skeleton-loader):not(.bc-avatar):not(.bc-badge-value):not(.bc-snackbar):not(.bc-toolbar)
+[class*="outline"]:not(.bc-kbd):not(.bc-btn):not(.bc-banner):not(.bc-alert):not(.bc-chip):not(.bc-snackbar):not(.bc-skeleton-loader):not(.bc-avatar):not(.bc-badge-value):not(.bc-snackbar):not(.bc-toolbar):not(.bc-fab-button)
 {
   outline: none !important;
 }
@@ -7942,6 +7942,32 @@ body
   border: 0;
 }
 
+/* the list is a layout table, which never gets narrower than its content's minimum width: a nowrap text would be its
+   own minimum and stretch the list instead of being cut. as a grid with a minmax(0, max-content) column the title's
+   minimum is 0 and its preferred width the whole text, so lists sized by their items (menus) keep the full text,
+   and narrower ones (a sidebar) cut it with an ellipsis */
+.bc-list-item-content-sub-title.bc-list-item-content-sub-title-truncate
+{
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
+  /* text set with v-text replaces the inner element: then it stays on one line, cut without an ellipsis */
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* the list is a layout table, which never gets narrower than its content's minimum width: a nowrap text would be its
+   own minimum and stretch the list instead of being cut. as a grid with a minmax(0, max-content) column the title's
+   minimum is 0 and its preferred width the whole text, so lists sized by their items (menus) keep the full text,
+   and narrower ones (a sidebar) cut it with an ellipsis */
+.bc-list-item-content-title.bc-list-item-content-title-truncate
+{
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
+  /* text set with v-text replaces the inner element: then it stays on one line, cut without an ellipsis */
+  white-space: nowrap;
+  overflow: hidden;
+}
+
 .bc-list-item-icon
 {
   min-width: var(--icon-cell-width);
@@ -8419,6 +8445,160 @@ body
 .dialog-pop-leave-to
 {
   opacity: 0;
+}
+
+/* the placement: offset from the edges, plus the safe area (notches, home indicator) of the side it sits on;
+   --bc-fab-shift-x/-y center it and slide it out (hide-on-scroll), in one transform */
+.bc-fab
+{
+  --bc-fab-shift-x: 0px;
+  --bc-fab-shift-y: 0px;
+  transform: translate(var(--bc-fab-shift-x), var(--bc-fab-shift-y));
+  transition: transform 0.25s ease-out;
+}
+.bc-fab.bc-fab-fixed
+{
+  position: fixed;
+}
+.bc-fab.bc-fab-absolute
+{
+  position: absolute;
+}
+.bc-fab.bc-fab-static
+{
+  vertical-align: middle;
+}
+.bc-fab.bc-fab-x-left
+{
+  left: calc(var(--bc-fab-offset-x) + env(safe-area-inset-left, 0px));
+}
+.bc-fab.bc-fab-x-right
+{
+  right: calc(var(--bc-fab-offset-x) + env(safe-area-inset-right, 0px));
+}
+.bc-fab.bc-fab-x-center
+{
+  left: 50%;
+  --bc-fab-shift-x: -50%;
+}
+.bc-fab.bc-fab-y-top
+{
+  top: calc(var(--bc-fab-offset-y) + env(safe-area-inset-top, 0px));
+}
+.bc-fab.bc-fab-y-bottom
+{
+  bottom: calc(var(--bc-fab-offset-y) + env(safe-area-inset-bottom, 0px));
+}
+
+/* slid out past its edge: its own height plus the offset (and the safe area) */
+.bc-fab.bc-fab-hidden.bc-fab-y-bottom
+{
+  --bc-fab-shift-y: calc(100% + var(--bc-fab-offset-y) + env(safe-area-inset-bottom, 0px) + 16px);
+}
+.bc-fab.bc-fab-hidden.bc-fab-y-top
+{
+  --bc-fab-shift-y: calc(-100% - var(--bc-fab-offset-y) - env(safe-area-inset-top, 0px) - 16px);
+}
+
+/* sizes: the round button's diameter, the extended one's height */
+.bc-fab .bc-fab-button
+{
+  --bc-fab-size: 56px;
+  --bc-fab-icon-size: 24px;
+  height: var(--bc-fab-size);
+  min-width: var(--bc-fab-size);
+  padding: 0;
+  border: 0;
+  font: inherit;
+  text-decoration: none;
+  transition: filter 0.15s, transform 0.15s, padding 0.25s ease-out, box-shadow 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.bc-fab .bc-fab-button.bc-fab-sm
+{
+  --bc-fab-size: 40px;
+  --bc-fab-icon-size: 20px;
+}
+.bc-fab .bc-fab-button.bc-fab-lg
+{
+  --bc-fab-size: 72px;
+  --bc-fab-icon-size: 32px;
+}
+.bc-fab .bc-fab-button:hover
+{
+  filter: brightness(1.08);
+}
+.bc-fab .bc-fab-button:active
+{
+  transform: scale(0.96);
+}
+
+/* the focus ring is a box-shadow; the browser's outline only goes where the outline variant doesn't draw its own */
+.bc-fab .bc-fab-button:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-light), 0 0 0 4px var(--text-theme-light);
+}
+.bc-fab .bc-fab-button:focus:not([class*="-outline"])
+{
+  outline: none;
+}
+.bc-app-theme-dark .bc-fab .bc-fab-button:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-dark), 0 0 0 4px var(--text-theme-dark);
+}
+.bc-fab .bc-fab-button.disabled
+{
+  cursor: default;
+  filter: none;
+  transform: none;
+}
+.bc-fab .bc-fab-icon
+{
+  width: var(--bc-fab-size);
+  height: var(--bc-fab-size);
+  flex-shrink: 0;
+  font-size: var(--bc-fab-icon-size);
+}
+
+/* extended: the icon, then the label up to the right padding; shrunk, the label folds away to the round button */
+.bc-fab .bc-fab-button.bc-fab-extended
+{
+  padding-right: calc(var(--bc-fab-size) * 0.36);
+}
+.bc-fab .bc-fab-button.bc-fab-extended .bc-fab-icon
+{
+  width: calc(var(--bc-fab-size) * 0.78);
+  margin-left: calc(var(--bc-fab-size) * 0.14);
+}
+.bc-fab .bc-fab-label
+{
+  display: inline-block;
+  max-width: 20em;
+  font-size: calc(var(--bc-fab-size) * 0.27);
+  transition: max-width 0.25s ease-out, opacity 0.2s;
+}
+.bc-fab .bc-fab-button.bc-fab-shrunk
+{
+  padding-right: 0;
+}
+.bc-fab .bc-fab-button.bc-fab-shrunk .bc-fab-icon
+{
+  width: var(--bc-fab-size);
+  margin-left: 0;
+}
+.bc-fab .bc-fab-button.bc-fab-shrunk .bc-fab-label
+{
+  max-width: 0;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-fab,
+  .bc-fab .bc-fab-button,
+  .bc-fab .bc-fab-label
+  {
+    transition: none;
+}
 }
 
 .bc-flag

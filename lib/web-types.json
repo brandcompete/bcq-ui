@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.21.0",
+  "version": "3.22.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -4948,6 +4948,183 @@
             {
               "name": "default",
               "description": "The default Vue slot"
+            }
+          ]
+        },
+        {
+          "name": "BcFab",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcFab"
+          },
+          "description": "The <code>fab</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a>, a floating action button, is the page's main action as a round button in a corner of the screen, such as \"New message\" or \"Add\". <code>extended</code> shows its label next to the icon. It can slide away while the page scrolls down (<code>hide-on-scroll</code>) or fold to the icon (<code>shrink-on-scroll</code>), and keeps clear of notches and home indicators. It works as a button, a link or a router link, and is always named for screen readers. For several actions, use the <a href=\"https://bcq-ui.brandcompete.com/ui/speed-dial/\">speed dial</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/fab/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the UI colors"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'lg'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+            },
+            {
+              "name": "extended",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows <code>label</code> next to the icon"
+            },
+            {
+              "name": "hide-on-scroll",
+              "type": "boolean",
+              "default": "false",
+              "description": "Slides out while scrolling down and comes back on scrolling up; it stays focusable, and focusing it brings it back"
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "description": "Renders a link to this URL"
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "default": "'plus'",
+              "description": "The icon's name (the default slot can replace it)"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon font"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to inert"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The action, e.g. <code>'New message'</code>: the text when <code>extended</code>, otherwise the button's name for screen readers and its tooltip"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over <code>{ action: 'Main action' }</code>: <code>action</code> names the button when it has no <code>label</code>"
+            },
+            {
+              "name": "offset",
+              "type": "any[]",
+              "default": "[16, 16]",
+              "description": "Distance in px from the side and from the top or bottom edge, <code>[x, y]</code>; the screen's safe area (notches, home indicator) is added"
+            },
+            {
+              "name": "position",
+              "type": "string",
+              "default": "'fixed'",
+              "description": "<code>'fixed'</code> (in the viewport's corner), <code>'absolute'</code> (in the nearest positioned ancestor) or <code>'static'</code> (in the flow, like a button)"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'full'",
+              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "scroll-target",
+              "type": "string",
+              "description": "Selector of the element whose scrolling <code>hide-on-scroll</code> and <code>shrink-on-scroll</code> follow; the window by default"
+            },
+            {
+              "name": "shrink-on-scroll",
+              "type": "boolean",
+              "default": "false",
+              "description": "An <code>extended</code> FAB folds to the icon while scrolling down and opens again on scrolling up"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'md'",
+              "description": "<code>sm</code> (40px), <code>md</code> (56px) or <code>lg</code> (72px)"
+            },
+            {
+              "name": "target",
+              "type": "string",
+              "description": "The link's target, e.g. <code>'_blank'</code>"
+            },
+            {
+              "name": "to",
+              "type": [
+                "string",
+                "Record<string, any>"
+              ],
+              "description": "A vue-router location: renders a link and navigates with the router (modified clicks open a new tab as usual)"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "default": "'button'",
+              "description": "The button's <code>type</code>, e.g. <code>'submit'</code>"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "One of the UI color variants"
+            },
+            {
+              "name": "visible",
+              "type": "boolean",
+              "default": "true",
+              "description": "<code>false</code> slides it out like <code>hide-on-scroll</code> and takes it out of the Tab order, e.g. a back to top button until the page is scrolled down; it stays mounted, so its scroll tracking goes on"
+            },
+            {
+              "name": "x-align",
+              "type": "string",
+              "default": "'right'",
+              "description": "<code>'left'</code>, <code>'center'</code> or <code>'right'</code>"
+            },
+            {
+              "name": "y-align",
+              "type": "string",
+              "default": "'bottom'",
+              "description": "<code>'top'</code> or <code>'bottom'</code>"
+            },
+            {
+              "name": "z-index",
+              "type": "number",
+              "default": "900",
+              "description": "The <code>z-index</code> when fixed or absolute: below dialogs, popovers and the layout's floating sidebars"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "click",
+                "description": "Emitted on clicking (not while disabled or inert)"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "Content instead of the icon"
+            },
+            {
+              "name": "label",
+              "description": "Content instead of the <code>label</code> text, when <code>extended</code>"
             }
           ]
         },

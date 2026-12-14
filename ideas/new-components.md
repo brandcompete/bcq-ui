@@ -84,22 +84,6 @@ form while that part loads. Rather than a second component, a prop on the existi
   overlay's own status region, see CLAUDE.md), the "Loading" status as today.
 - Several contained overlays can be visible at once; the app-wide one keeps working through `loading-overlay:show`.
 
-### 4.2 `<bc-fab>` (floating action button)
-
-The page's main action as a round button in a corner. `<bc-speed-dial>` is the same button opening more actions; the
-two should share the placement code, and the speed dial could use `<bc-fab>` as its trigger.
-
-- **Props**: `extended` (Boolean, shows `label` next to the icon), `hide-on-scroll` (Boolean, slides out while scrolling
-  down, back on scrolling up, as `<bc-bottom-navigation>` does), `icon` (String), `label` (String: the text when
-  extended, otherwise the `aria-label`/`title`), `offset` (Array of x/y px from the edges), `position` (`'fixed'` |
-  `'absolute'` | `'static'`), `scroll-target` (selector for `hide-on-scroll`), `shrink-on-scroll` (Boolean: an
-  extended FAB collapses to the icon while scrolling), `to`/`href` (as a link), `x-align` (`'left'` | `'center'` |
-  `'right'`), `y-align` (`'top'` | `'bottom'`), `z-index`.
-- **Slots**: `default` (instead of the icon), `label`.
-- **Events**: `click`.
-- **Accessibility**: always named (`label` or `aria-label`); a hidden (scrolled-out) FAB stays focusable and comes back
-  on focus.
-
 ### 4.3 `<bc-chat-message>` (+ `<bc-chat-typing>`)
 
 One message bubble of a chat or comment thread, for support widgets and AI assistants.

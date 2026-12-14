@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "pageTitle": "Floating Action Button (FAB) for Vue3",
+    "keywords": [
+      "fab",
+      "floating action button",
+      "action button",
+      "floating button",
+      "extended fab"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/fab.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/fab.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "solid"
+    ],
+    "sizes": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "size": [
+      "md"
+    ],
+    "roundnesses": [
+      "full",
+      "xl",
+      "lg",
+      "md",
+      "none"
+    ],
+    "roundness": [
+      "full"
+    ],
+    "xAligns": [
+      "left",
+      "center",
+      "right"
+    ],
+    "xAlign": [
+      "right"
+    ],
+    "yAligns": [
+      "top",
+      "bottom"
+    ],
+    "yAlign": [
+      "bottom"
+    ],
+    "elevations": [
+      "none",
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "elevation": [
+      "lg"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "extended": true,
+    "hideOnScroll": false,
+    "shrinkOnScroll": true,
+    "messages": [
+      { "from": "Ada Lovelace", "text": "The notes on the analytical engine are ready", "color": "discovery" },
+      { "from": "Alan Turing", "text": "Can machines think? Let's discuss on Friday", "color": "info" },
+      { "from": "Grace Hopper", "text": "Found the bug: a moth in relay 70", "color": "success" },
+      { "from": "Linus Torvalds", "text": "Just a hobby, won't be big and professional", "color": "caution" },
+      { "from": "Margaret Hamilton", "text": "The lunar module software passed the tests", "color": "danger" },
+      { "from": "Dennis Ritchie", "text": "Hello, world", "color": "primary" },
+      { "from": "Barbara Liskov", "text": "Subtypes must be substitutable", "color": "secondary" },
+      { "from": "Tim Berners-Lee", "text": "A proposal for information management", "color": "info" },
+      { "from": "Katherine Johnson", "text": "Checked the trajectory numbers by hand", "color": "success" },
+      { "from": "Ken Thompson", "text": "You can't trust code you did not totally create yourself", "color": "discovery" },
+      { "from": "Radia Perlman", "text": "Spanning trees, now as a poem", "color": "caution" },
+      { "from": "Donald Knuth", "text": "Premature optimization is the root of all evil", "color": "primary" }
+    ]
+  },
+  "documentation": {
+    "bc-fab": {
+      "props": {
+        "color": ["String", false, "'primary'", "One of the UI colors"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "elevation": ["String", false, "'lg'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "extended": ["Boolean", false, false, "Shows <code>label</code> next to the icon"],
+        "hide-on-scroll": ["Boolean", false, false, "Slides out while scrolling down and comes back on scrolling up; it stays focusable, and focusing it brings it back"],
+        "href": ["String", false, "undefined", "Renders a link to this URL"],
+        "icon": ["String", false, "'plus'", "The icon's name (the default slot can replace it)"],
+        "icon-provider": ["String", false, "'mdi'", "The icon font"],
+        "inert": ["Boolean", false, false, "Sets the component to inert"],
+        "label": ["String", false, "undefined", "The action, e.g. <code>'New message'</code>: the text when <code>extended</code>, otherwise the button's name for screen readers and its tooltip"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over <code>{ action: 'Main action' }</code>: <code>action</code> names the button when it has no <code>label</code>"],
+        "offset": ["Array", false, "[16, 16]", "Distance in px from the side and from the top or bottom edge, <code>[x, y]</code>; the screen's safe area (notches, home indicator) is added"],
+        "position": ["String", false, "'fixed'", "<code>'fixed'</code> (in the viewport's corner), <code>'absolute'</code> (in the nearest positioned ancestor) or <code>'static'</code> (in the flow, like a button)"],
+        "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "scroll-target": ["String", false, "undefined", "Selector of the element whose scrolling <code>hide-on-scroll</code> and <code>shrink-on-scroll</code> follow; the window by default"],
+        "shrink-on-scroll": ["Boolean", false, false, "An <code>extended</code> FAB folds to the icon while scrolling down and opens again on scrolling up"],
+        "size": ["String", false, "'md'", "<code>sm</code> (40px), <code>md</code> (56px) or <code>lg</code> (72px)"],
+        "target": ["String", false, "undefined", "The link's target, e.g. <code>'_blank'</code>"],
+        "to": ["String|Object", false, "undefined", "A vue-router location: renders a link and navigates with the router (modified clicks open a new tab as usual)"],
+        "type": ["String", false, "'button'", "The button's <code>type</code>, e.g. <code>'submit'</code>"],
+        "variant": ["String", false, "'solid'", "One of the UI color variants"],
+        "visible": ["Boolean", false, true, "<code>false</code> slides it out like <code>hide-on-scroll</code> and takes it out of the Tab order, e.g. a back to top button until the page is scrolled down; it stays mounted, so its scroll tracking goes on"],
+        "x-align": ["String", false, "'right'", "<code>'left'</code>, <code>'center'</code> or <code>'right'</code>"],
+        "y-align": ["String", false, "'bottom'", "<code>'top'</code> or <code>'bottom'</code>"],
+        "z-index": ["Number", false, 900, "The <code>z-index</code> when fixed or absolute: below dialogs, popovers and the layout's floating sidebars"]
+      },
+      "slots": {
+        "default": ["Content instead of the icon"],
+        "label": ["Content instead of the <code>label</code> text, when <code>extended</code>"]
+      },
+      "events": {
+        "click": ["MouseEvent", "Emitted on clicking (not while disabled or inert)"]
+      },
+      "methods": {
+        "focus()": ["undefined", "Focuses the button"]
+      }
+    }
+  }
+}

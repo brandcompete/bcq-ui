@@ -324,7 +324,7 @@
   color: var(--text-caution-ghost-dark);
 }
 
-[class*="outline"]:not(.bc-kbd):not(.bc-btn):not(.bc-banner):not(.bc-alert):not(.bc-chip):not(.bc-snackbar):not(.bc-skeleton-loader):not(.bc-avatar):not(.bc-badge-value):not(.bc-snackbar):not(.bc-toolbar)
+[class*="outline"]:not(.bc-kbd):not(.bc-btn):not(.bc-banner):not(.bc-alert):not(.bc-chip):not(.bc-snackbar):not(.bc-skeleton-loader):not(.bc-avatar):not(.bc-badge-value):not(.bc-snackbar):not(.bc-toolbar):not(.bc-fab-button)
 {
   outline: none !important;
 }

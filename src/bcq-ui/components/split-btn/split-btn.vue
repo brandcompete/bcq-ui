@@ -47,8 +47,8 @@
                 <bc-icon :provider="iconsProvider" :name="item.iconLeft || 'home'" :class="[!item.iconLeft ? 'invisible' : null]" />
               </bc-list-item-icon>
               <bc-list-item-content>
-                <bc-list-item-content-title v-if="item.title" v-text="item.title" />
-                <bc-list-item-content-sub-title v-if="item.subTitle" v-text="item.subTitle" />
+                <bc-list-item-content-title v-if="item.title">{{ item.title }}</bc-list-item-content-title>
+                <bc-list-item-content-sub-title v-if="item.subTitle">{{ item.subTitle }}</bc-list-item-content-sub-title>
               </bc-list-item-content>
               <bc-list-item-icon v-if="ifItemIcons('iconRight')">
                 <bc-icon :provider="iconsProvider" :name="item.iconRight || 'home'" :class="[!item.iconRight ? 'invisible' : null]" />

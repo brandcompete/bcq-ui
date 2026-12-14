@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.22.0] - 2026-12-14
+
+* bc-fab: new component, a floating action button for the page's main action, in a corner of the window or of its container; it can be extended with a label, slide away or fold to its icon while scrolling, and work as a link or router link
+* bc-list-item-content-title, bc-list-item-content-sub-title: truncated texts now get their ellipsis in narrow lists (they used to widen the list instead); set the text through the slot, as `v-text` replaces the element that carries the ellipsis
+
 ## [3.21.0] - 2026-12-14
 
 * Smaller bundles: every component and directive can be imported by name (`import { BcBtn, vTooltip } from '@martin.ivanov.brandcompete/bcq-ui'`), and the new resolver (`@martin.ivanov.brandcompete/bcq-ui/resolver`) lets unplugin-vue-components import only what the templates use; `app.use(BcqUi)` works as before

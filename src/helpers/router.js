@@ -63,6 +63,7 @@ const PageBcDialogBox = () => import('../pages/ui/dialog-box.vue')
 const PageBcDivider = () => import('../pages/ui/divider.vue')
 // import PageBcEditor from '../pages/ui/editor.vue'
 const PageBcEmpty = () => import('../pages/ui/empty.vue')
+const PageBcFab = () => import('../pages/ui/fab.vue')
 const PageBcFlag = () => import('../pages/ui/flag.vue')
 const PageBcIcon = () => import('../pages/ui/icon.vue')
 const PageBcKbd = () => import('../pages/ui/kbd.vue')
@@ -595,6 +596,14 @@ const routes = [{
   icon: 'minus-circle',
   name: 'PageBcEmpty',
   meta: meta.empty
+}, {
+  path: '/ui/fab',
+  component: PageBcFab,
+  render: true,
+  category: 'ui',
+  icon: 'plus-circle',
+  name: 'PageBcFab',
+  meta: meta.fab
 }, {
   path: '/ui/flag',
   component: PageBcFlag,

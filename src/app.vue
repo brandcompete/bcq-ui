@@ -88,6 +88,19 @@
     <bc-snackbar />
     <bc-notification />
     <bc-ajax-bar />
+    <!-- back to top, once the page is scrolled down; hide-on-scroll: shown while scrolling back up; above the layout's footer
+         (the page console, bc-layout's default footer-height of 42px). always mounted (visible, not v-if): a fab mounted
+         while scrolling down would show until its first scroll event -->
+    <bc-fab
+      :visible="backToTopVisible"
+      :offset="[16, 58]"
+      :icon="$icons.chevronUp"
+      :label="getLang.backToTop"
+      size="sm"
+      variant="soft"
+      elevation="md"
+      hide-on-scroll
+      @click="onBackToTop" />
     <bc-tooltip />
     <bc-loading-overlay :visible="loadingOverlay" />
     <bc-context-menu />
@@ -118,6 +131,9 @@ import PageAnchors from '@/components/page-anchors/index.vue'
 import mitt from 'mitt'
 import { START_LOCATION } from 'vue-router'
 const emitter = mitt()
+
+// scrolled further than this (px), the back to top button shows
+const BACK_TO_TOP_SCROLL = 600
 
 import {
   PageStore
@@ -154,6 +170,8 @@ export default {
       dark: this.$config.dark,
       page: null,
       siteSearchVisible: false,
+      // scrolled further than BACK_TO_TOP_SCROLL px
+      backToTopVisible: false,
       // the search icon's title with the shortcut (⌘+K on macOS, Ctrl+K elsewhere), from the palette once it is mounted
       siteSearchTitle: null,
       sidebarLeftControls: [{
@@ -232,6 +250,10 @@ export default {
   },
   mounted () {
     this.init()
+    window.addEventListener('scroll', this.onWindowScroll, { passive: true })
+  },
+  unmounted () {
+    window.removeEventListener('scroll', this.onWindowScroll)
   },
   methods: {
     // the page's h1, focusable by script only; waitForNew: wait (up to 5s) for the next page's heading (page-title keeps the same element,
@@ -318,6 +340,14 @@ export default {
           this.log(`@${type}`, 'bc-loading-overlay', data || null)
         }
       })
+    },
+    onWindowScroll () {
+      this.backToTopVisible = window.scrollY > BACK_TO_TOP_SCROLL
+    },
+    // the page's heading takes the focus, which would otherwise stay on the button as it disappears
+    onBackToTop () {
+      this.scrollToTop()
+      this.focusPageHeading()
     },
     onResize () {
       const width = this.viewport().width

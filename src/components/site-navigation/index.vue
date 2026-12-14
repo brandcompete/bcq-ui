@@ -13,7 +13,7 @@
                 <bc-icon :name="route.icon" :class="['opacity-80']" />
               </bc-list-item-icon>
               <bc-list-item-content>
-                <bc-list-item-content-title font-weight="normal" v-text="removeForVue(route.meta.pageTitle)" />
+                <bc-list-item-content-title font-weight="normal">{{ removeForVue(route.meta.pageTitle) }}</bc-list-item-content-title>
               </bc-list-item-content>
               <!-- in every row (invisible where there is no example), like the GitHub icon: the list is a table, and a cell only
                    the current row had made the other rows (and their hover background) one cell shorter -->
@@ -35,8 +35,8 @@
               <bc-icon :name="route.icon" :class="['opacity-80']" />
             </bc-list-item-icon>
             <bc-list-item-content>
-              <bc-list-item-content-title v-text="removeForVue(route.meta.pageTitle)" />
-              <bc-list-item-content-sub-title v-text="route.category ? getLang[route.category] : route.meta.description" font-weight="bold" :class="['uppercase', 'opacity-50']" />
+              <bc-list-item-content-title>{{ removeForVue(route.meta.pageTitle) }}</bc-list-item-content-title>
+              <bc-list-item-content-sub-title font-weight="bold" :class="['uppercase', 'opacity-50']">{{ route.category ? getLang[route.category] : route.meta.description }}</bc-list-item-content-sub-title>
             </bc-list-item-content>
           </bc-list-item>
         </bc-list>
