@@ -64,6 +64,36 @@
     "dragMode": [
       "circular"
     ],
+    "appearances": [
+      "arc",
+      "cap"
+    ],
+    "appearance": [
+      "arc"
+    ],
+    "capColors": {
+      "default": null,
+      "red": "#8b1a1a",
+      "blue": "#1f4e9c",
+      "green": "#2e7d32",
+      "gold": "#c9a227",
+      "silver": "#b0b0b0",
+      "white": "#f2f2f2"
+    },
+    "capColor": [
+      "default"
+    ],
+    "capPointerColors": {
+      "default": null,
+      "white": "#ffffff",
+      "black": "#111111",
+      "red": "#e53935",
+      "orange": "#ff9800",
+      "yellow": "#ffd600"
+    },
+    "capPointerColor": [
+      "default"
+    ],
     "disabledOptionsDropdownSelection": [
       "not disabled"
     ],
@@ -196,6 +226,9 @@
       "props": {
         "<code>v-model:</code>value": ["Number", false, "undefined", "The value, clamped between <code>min</code> and <code>max</code> and snapped to <code>step</code>; without one the knob starts at <code>min</code>"],
         "angle-range": ["Number", false, 270, "Degrees of travel from <code>min</code> to <code>max</code>, centered at the top (up to 360)"],
+        "appearance": ["String", false, "'arc'", "<code>'arc'</code>: a track with the value arc and a thumb, in <code>color</code>/<code>variant</code>. <code>'cap'</code>: a physical knob (a knurled cap with a pointer) turning with the value, the active <code>ticks</code> still in the color, the value text hidden (the default slot still shows). The colors are <code>cap-color</code> and <code>cap-pointer-color</code>"],
+        "cap-color": ["String", false, "undefined", "With <code>appearance=\"cap\"</code>, the cap's color, any CSS color (e.g. <code>'#8b1a1a'</code>); its shading, ridges and highlight follow it. A dark cap by default"],
+        "cap-pointer-color": ["String", false, "undefined", "With <code>appearance=\"cap\"</code>, the color of the cap's pointer line, any CSS color. Cream by default; a thin dark edge keeps it visible on light caps"],
         "color": ["String", false, "'primary'", "Color of the value arc, thumb and active ticks. One of the UI <a href='/content/colors' v-link>colors</a>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "drag-mode": ["String", false, "'circular'", "<code>'circular'</code>: the value follows the pointer's angle around the center; <code>'vertical'</code>: dragging up or down turns the knob (Shift for ten times finer steps)"],

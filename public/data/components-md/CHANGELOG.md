@@ -1,3 +1,9 @@
+## [3.20.0] - 2026-12-14
+
+* bc-ajax-bar: new component, a thin bar at the top or bottom of the page while requests run, driven by event-bus events (e.g. from axios interceptors) or its methods; it counts parallel requests and stays hidden for quick ones
+* bc-circular-progress: new component, a ring version of bc-progressbar for buttons, cards and loading states, with the percentage or any content in the middle and an indeterminate spinner
+* bc-knob: new appearance prop: cap draws a physical knob (a knurled cap with a pointer) turning with the value, its colors set by the new cap-color and cap-pointer-color props
+
 ## [3.19.0] - 2026-12-13
 
 * bc-tree-select: new field for choosing from a hierarchy in a treeview panel: one item (leaves only, or folders-selectable; show-path) or several (multiple, with fully checked folders shown as one label), searchable, lazy folders (load-children), validation rules

@@ -9,6 +9,9 @@
             <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
             <bc-dropdown :icon="$icons.thickness" v-model:value="config.thickness" label="thickness" :items="mapToDropdownArray(config.thicknesses)" :visible-items="config.thicknesses.length" />
             <bc-dropdown :icon="$icons.animation" v-model:value="config.dragMode" label="drag-mode" :items="mapToDropdownArray(config.dragModes)" :visible-items="config.dragModes.length" />
+            <bc-dropdown :icon="$icons.knob" v-model:value="config.appearance" label="appearance" :items="mapToDropdownArray(config.appearances)" :visible-items="config.appearances.length" />
+            <bc-dropdown :icon="$icons.capColor" v-model:value="config.capColor" label="cap-color" :items="mapToDropdownArray(Object.keys(config.capColors))" :visible-items="Object.keys(config.capColors).length" :disabled="config.appearance[0] !== 'cap'" />
+            <bc-dropdown :icon="$icons.capPointerColor" v-model:value="config.capPointerColor" label="cap-pointer-color" :items="mapToDropdownArray(Object.keys(config.capPointerColors))" :visible-items="Object.keys(config.capPointerColors).length" :disabled="config.appearance[0] !== 'cap'" />
             <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled, inert or readonly" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
           </bc-container>
           <bc-container :class="['px-1', 'pb-1', 'text-center']">
@@ -37,6 +40,9 @@
                   :variant="config.variant[0]"
                   :size="config.size[0]"
                   :drag-mode="config.dragMode[0]"
+                  :appearance="config.appearance[0]"
+                  :cap-color="config.capColors[config.capColor[0]]"
+                  :cap-pointer-color="config.capPointerColors[config.capPointerColor[0]]"
                   :label="config.label ? item.label : null"
                   :hint="config.hint ? item.hint : null"
                   :labels="{ knob: item.label }"
@@ -86,13 +92,8 @@
                   show-ticks
                   min-max-labels
                   labels-uppercase
-                  @change="onChange">
-                  <template v-slot="{ value }">
-                    <span :class="['knob-demo-cap']" :style="{ transform: `rotate(${capAngle(value)}deg)` }" aria-hidden="true">
-                      <span :class="['knob-demo-cap-pointer']" />
-                    </span>
-                  </template>
-                </bc-knob>
+                  appearance="cap"
+                  @change="onChange" />
               </div>
               <div :class="['knob-demo-amp-power-cell']">
                 <span :class="['knob-demo-amp-lamp']" aria-hidden="true" />
@@ -136,13 +137,8 @@
                   :thickness="2"
                   :label="control.label"
                   labels-uppercase
-                  @change="onChange">
-                  <template v-slot="{ value }">
-                    <span :class="['knob-demo-cap']" :style="{ transform: `rotate(${capAngle(value)}deg)` }" aria-hidden="true">
-                      <span :class="['knob-demo-cap-pointer']" />
-                    </span>
-                  </template>
-                </bc-knob>
+                  appearance="cap"
+                  @change="onChange" />
               </div>
               <div :class="['knob-demo-pedal-led-row']" aria-hidden="true">
                 <span :class="['knob-demo-pedal-led']" />
@@ -209,10 +205,6 @@ export default {
     },
     onChange ($event) {
       this.log('@change', 'bc-knob', $event)
-    },
-    // the amp knob caps turn with the value: 0 at -135 degrees, 10 at 135 (the default angle-range of 270)
-    capAngle (value) {
-      return -135 + value / 10 * 270
     }
   }
 }
@@ -273,13 +265,6 @@ export default {
 }
 
 /* amp and pedal knobs: no arc, track or thumb (the caps from the default slot show the value), engraved labels */
-.knob-demo-styled .bc-knob .bc-knob-track,
-.knob-demo-styled .bc-knob .bc-knob-value,
-.knob-demo-styled .bc-knob .bc-knob-thumb
-{
-  display: none;
-}
-
 .knob-demo-amp .bc-knob .bc-knob-tick,
 .knob-demo-amp .bc-knob .bc-knob-tick.bc-knob-tick-active
 {
@@ -312,34 +297,6 @@ export default {
 .knob-demo-amp .bc-knob.bc-knob
 {
   --bc-knob-diameter: 4.75rem;
-}
-
-/* the cap: wider than the slot's area, a black knurled skirt with a shiny top and a white pointer line */
-.knob-demo-cap
-{
-  position: relative;
-  flex-shrink: 0;
-  width: 150%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.4) 59%, transparent 61%),
-    radial-gradient(circle at 38% 30%, #5c5c5c 0%, #262626 34%, #0d0d0d 70%),
-    repeating-conic-gradient(#1a1a1a 0 5deg, #050505 5deg 10deg);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.55), 0 1px 1px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.25);
-}
-
-.knob-demo-cap-pointer
-{
-  position: absolute;
-  left: 50%;
-  top: 6%;
-  width: 3px;
-  height: 34%;
-  border-radius: 2px;
-  transform: translateX(-50%);
-  background: #f4efe2;
-  box-shadow: 0 0 2px rgba(0, 0, 0, 0.6);
 }
 
 .knob-demo-caption

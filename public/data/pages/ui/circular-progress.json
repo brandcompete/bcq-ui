@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "pageTitle": "Circular Progress for Vue3",
+    "keywords": [
+      "progress",
+      "circular progress",
+      "progress ring",
+      "spinner",
+      "loading"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/circular-progress.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/circular-progress.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "progressColor": [
+      "discovery"
+    ],
+    "trackColor": [
+      "default"
+    ],
+    "sizes": [
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "size": [
+      "xl"
+    ],
+    "thicknesses": [
+      "4",
+      "6",
+      "8",
+      "10",
+      "14",
+      "20"
+    ],
+    "thickness": [
+      "8"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "value": 65,
+    "rotate": 0,
+    "steps": 5,
+    "indeterminate": false,
+    "showValue": true,
+    "rounded": true,
+    "reversed": false,
+    "label": true,
+    "labelsUppercase": false
+  },
+  "documentation": {
+    "bc-circular-progress": {
+      "props": {
+        "comparator": ["Number", false, 100, "The maximum: the ring is full at <code>value</code> = <code>comparator</code>, as in the <a href=\"/ui/progressbar\" v-link>progressbar</a>"],
+        "diameter": ["String", false, "undefined", "Any CSS length, e.g. <code>'1em'</code> to match the text around it; overrides <code>size</code>"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "indeterminate": ["Boolean", false, false, "A spinning arc for work of unknown length; under reduced motion a still arc with a slow pulse"],
+        "inert": ["Boolean", false, false, "Sets the component to inert"],
+        "label": ["String", false, "undefined", "A text below the ring, which also names it for screen readers"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over <code>{ progress: 'Progress' }</code>: <code>progress</code> names the ring when it has no <code>label</code>"],
+        "labels-uppercase": ["Boolean", false, false, "Uppercase <code>label</code>"],
+        "percentage-to-fixed": ["Number", false, 0, "Decimals of the percentage shown by <code>show-value</code> and read by screen readers"],
+        "progress-color": ["String", false, "'primary'", "One of the UI colors, or <code>'current'</code> for the text color (with a faint track in it), e.g. inside a button"],
+        "reversed": ["Boolean", false, false, "Fills counter-clockwise"],
+        "rotate": ["Number", false, 0, "Start angle in degrees, clockwise from the top"],
+        "rounded": ["Boolean", false, true, "Rounded ends of the arc"],
+        "show-value": ["Boolean", false, false, "Shows the percentage in the middle (not while <code>indeterminate</code>)"],
+        "size": ["String", false, "'md'", "<code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code> or <code>xl</code>: the ring's diameter, from 1.25rem to 6rem"],
+        "thickness": ["Number", false, 10, "The ring's width as a percentage of the diameter, so it keeps its proportions at every size"],
+        "track-color": ["String", false, "undefined", "One of the UI colors for the track (its soft shade); by default the progressbar's track color"],
+        "value": ["Number", false, 0, "The progress, from 0 to <code>comparator</code>"]
+      },
+      "slots": {
+        "default": ["Content in the middle instead of the percentage, e.g. an icon or a count; gets <code>{ value, percentage }</code>. The CSS variable <code>--bc-circular-progress-diameter</code> lets it scale with the ring"]
+      },
+      "events": {},
+      "methods": {}
+    }
+  }
+}

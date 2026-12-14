@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "pageTitle": "Ajax Bar for Vue3",
+    "keywords": [
+      "ajax bar",
+      "loading bar",
+      "top loading bar",
+      "progress",
+      "axios",
+      "requests"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/ajax-bar.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/code/ajax-bar-axios.md",
+      "title": "axios-interceptors",
+      "language": "javascript",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/ajax-bar.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "discovery"
+    ],
+    "heights": [
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "height": [
+      "4"
+    ],
+    "positions": [
+      "top",
+      "bottom"
+    ],
+    "position": [
+      "top"
+    ],
+    "skipDelays": [
+      "0",
+      "250",
+      "500",
+      "1000"
+    ],
+    "skipDelay": [
+      "250"
+    ],
+    "speeds": [
+      "150",
+      "300",
+      "600"
+    ],
+    "speed": [
+      "300"
+    ],
+    "reversed": false
+  },
+  "documentation": {
+    "bc-ajax-bar": {
+      "props": {
+        "color": ["String", false, "'primary'", "One of the UI colors"],
+        "event-bus": ["Boolean", false, true, "Listens to <code>bc-ajax-bar:start</code> and <code>bc-ajax-bar:stop</code> on <code>this.$emitter</code>; off for a bar driven through its methods only"],
+        "fixed": ["Boolean", false, true, "Fixed to the viewport's edge; off: <code>position: absolute</code>, at the edge of the nearest positioned ancestor (e.g. a card)"],
+        "height": ["Number", false, 3, "Height in px"],
+        "position": ["String", false, "'top'", "<code>'top'</code> or <code>'bottom'</code>"],
+        "reversed": ["Boolean", false, false, "Grows from right to left"],
+        "skip-delay": ["Number", false, 250, "ms before the bar shows: requests finishing sooner never show it"],
+        "speed": ["Number", false, 300, "ms between the fake steps forward while requests run; the steps get smaller towards the end, which the bar only reaches once they are done"],
+        "z-index": ["Number", false, 1400, "The bar's <code>z-index</code>, above popovers and tooltips"]
+      },
+      "slots": {},
+      "events": {
+        "start": ["-", "Emitted when the first request starts (also within <code>skip-delay</code>)"],
+        "stop": ["-", "Emitted when the last request stops, or on <code>done()</code>"]
+      },
+      "methods": {
+        "start()": ["undefined", "One more running request; the first one starts the bar. Every <code>start()</code> needs a <code>stop()</code>"],
+        "stop()": ["undefined", "One request less; the last one finishes the bar"],
+        "increment(amount)": ["undefined", "Moves the bar forward by <code>amount</code> (default 10), showing it at once"],
+        "set(value)": ["undefined", "Sets the bar to <code>value</code> (0 to 100), showing it at once; 100 finishes it"],
+        "done()": ["undefined", "Finishes the bar at once, however many requests are still running"]
+      }
+    }
+  }
+}

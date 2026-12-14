@@ -129,6 +129,7 @@ const en = {
     'autocomplete-load-items': 'Loading suggestions from a server with load-items',
     'autocomplete-search-event': 'Loading suggestions yourself with the search event',
     'pull-to-refresh-fetch': 'Refreshing data from a server',
+    'axios-interceptors': 'Running the bar from axios interceptors and router navigations',
     'validation-rules': 'Validation rules',
     'validation-demo': 'The code of this demo',
     'validation-async-rule': 'Checking a value on a server (async rule)',

@@ -27,6 +27,7 @@
   "/content/navigator-online",
 
   "/ui",
+  "/ui/ajax-bar",
   "/ui/alert",
   "/ui/ambient-image",
   "/ui/avatar",
@@ -42,6 +43,7 @@
   "/ui/card",
   "/ui/carousel",
   "/ui/chip",
+  "/ui/circular-progress",
   "/ui/color-picker",
   "/ui/collapsible",
   "/ui/command-palette",

@@ -87,6 +87,7 @@
     </bc-layout>
     <bc-snackbar />
     <bc-notification />
+    <bc-ajax-bar />
     <bc-tooltip />
     <bc-loading-overlay :visible="loadingOverlay" />
     <bc-context-menu />

@@ -2,12 +2,89 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.19.0",
+  "version": "3.20.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
     "html": {
       "vue-components": [
+        {
+          "name": "BcAjaxBar",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcAjaxBar"
+          },
+          "description": "The <code>ajax-bar</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is a thin line at the top or bottom of the page that shows activity while requests run, as on YouTube or GitHub. Place one in the app and drive it through the <code>bc-ajax-bar:start</code> and <code>bc-ajax-bar:stop</code> event-bus events, for example from axios interceptors, or through its methods. It counts parallel requests, stays hidden for quick ones (<code>skip-delay</code>) and creeps forward until the last one is done. It is decorative, so keep your own <a href=\"https://bcq-ui.brandcompete.com/ui/circular-progress/\">loading states</a> for screen readers. This site runs one for its page loads.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/ajax-bar/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the UI colors"
+            },
+            {
+              "name": "event-bus",
+              "type": "boolean",
+              "default": "true",
+              "description": "Listens to <code>bc-ajax-bar:start</code> and <code>bc-ajax-bar:stop</code> on <code>this.$emitter</code>; off for a bar driven through its methods only"
+            },
+            {
+              "name": "fixed",
+              "type": "boolean",
+              "default": "true",
+              "description": "Fixed to the viewport's edge; off: <code>position: absolute</code>, at the edge of the nearest positioned ancestor (e.g. a card)"
+            },
+            {
+              "name": "height",
+              "type": "number",
+              "default": "3",
+              "description": "Height in px"
+            },
+            {
+              "name": "position",
+              "type": "string",
+              "default": "'top'",
+              "description": "<code>'top'</code> or <code>'bottom'</code>"
+            },
+            {
+              "name": "reversed",
+              "type": "boolean",
+              "default": "false",
+              "description": "Grows from right to left"
+            },
+            {
+              "name": "skip-delay",
+              "type": "number",
+              "default": "250",
+              "description": "ms before the bar shows: requests finishing sooner never show it"
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "default": "300",
+              "description": "ms between the fake steps forward while requests run; the steps get smaller towards the end, which the bar only reaches once they are done"
+            },
+            {
+              "name": "z-index",
+              "type": "number",
+              "default": "1400",
+              "description": "The bar's <code>z-index</code>, above popovers and tooltips"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "start",
+                "description": "Emitted when the first request starts (also within <code>skip-delay</code>)"
+              },
+              {
+                "name": "stop",
+                "description": "Emitted when the last request stops, or on <code>done()</code>"
+              }
+            ]
+          }
+        },
         {
           "name": "BcAlert",
           "source": {
@@ -2833,6 +2910,128 @@
           }
         },
         {
+          "name": "BcCircularProgress",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcCircularProgress"
+          },
+          "description": "The <code>circular-progress</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is a ring version of the <a href=\"https://bcq-ui.brandcompete.com/ui/progressbar/\">progressbar</a>, for places too small for a bar: buttons, cards, list items or a <a href=\"https://bcq-ui.brandcompete.com/ui/loading-overlay/\">loading overlay</a>. It fills up to <code>value</code> out of <code>comparator</code>, optionally showing the percentage in the middle, which the default slot can replace with an icon or a count. <code>indeterminate</code> turns it into a spinner. Sizes, thickness, start angle, direction and the UI colors shape its look, and screen readers announce it as a progress bar.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/circular-progress/",
+          "props": [
+            {
+              "name": "comparator",
+              "type": "number",
+              "default": "100",
+              "description": "The maximum: the ring is full at <code>value</code> = <code>comparator</code>, as in the <a href=\"https://bcq-ui.brandcompete.com/ui/progressbar/\">progressbar</a>"
+            },
+            {
+              "name": "diameter",
+              "type": "string",
+              "description": "Any CSS length, e.g. <code>'1em'</code> to match the text around it; overrides <code>size</code>"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "indeterminate",
+              "type": "boolean",
+              "default": "false",
+              "description": "A spinning arc for work of unknown length; under reduced motion a still arc with a slow pulse"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to inert"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "A text below the ring, which also names it for screen readers"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over <code>{ progress: 'Progress' }</code>: <code>progress</code> names the ring when it has no <code>label</code>"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Uppercase <code>label</code>"
+            },
+            {
+              "name": "percentage-to-fixed",
+              "type": "number",
+              "default": "0",
+              "description": "Decimals of the percentage shown by <code>show-value</code> and read by screen readers"
+            },
+            {
+              "name": "progress-color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the UI colors, or <code>'current'</code> for the text color (with a faint track in it), e.g. inside a button"
+            },
+            {
+              "name": "reversed",
+              "type": "boolean",
+              "default": "false",
+              "description": "Fills counter-clockwise"
+            },
+            {
+              "name": "rotate",
+              "type": "number",
+              "default": "0",
+              "description": "Start angle in degrees, clockwise from the top"
+            },
+            {
+              "name": "rounded",
+              "type": "boolean",
+              "default": "true",
+              "description": "Rounded ends of the arc"
+            },
+            {
+              "name": "show-value",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the percentage in the middle (not while <code>indeterminate</code>)"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'md'",
+              "description": "<code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code> or <code>xl</code>: the ring's diameter, from 1.25rem to 6rem"
+            },
+            {
+              "name": "thickness",
+              "type": "number",
+              "default": "10",
+              "description": "The ring's width as a percentage of the diameter, so it keeps its proportions at every size"
+            },
+            {
+              "name": "track-color",
+              "type": "string",
+              "description": "One of the UI colors for the track (its soft shade); by default the progressbar's track color"
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "default": "0",
+              "description": "The progress, from 0 to <code>comparator</code>"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "Content in the middle instead of the percentage, e.g. an icon or a count; gets <code>{ value, percentage }</code>. The CSS variable <code>--bc-circular-progress-diameter</code> lets it scale with the ring"
+            }
+          ]
+        },
+        {
           "name": "BcCollapsible",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -5089,7 +5288,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcKnob"
           },
-          "description": "The <code>knob</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">component</a> is a rotary control for values in a range, such as volume, gain or a thermostat. Users turn it by dragging around its center (or up and down with <code>drag-mode=\"vertical\"</code>), with the mouse wheel, or with the arrow, Page Up/Down, Home and End keys. The value is a <code>v-model</code> between <code>min</code> and <code>max</code> in <code>step</code>s, shown in the middle and formatted by <code>value-template</code>; the default slot can replace it. <code>angle-range</code>, tick marks, sizes and the UI colors shape its look, and screen readers announce it as a slider.",
+          "description": "The <code>knob</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">component</a> is a rotary control for values in a range, such as volume, gain or a thermostat. Users turn it by dragging around its center (or up and down with <code>drag-mode=\"vertical\"</code>), with the mouse wheel, or with the arrow, Page Up/Down, Home and End keys. The value is a <code>v-model</code> between <code>min</code> and <code>max</code> in <code>step</code>s, shown in the middle and formatted by <code>value-template</code>; the default slot can replace it. <code>angle-range</code>, tick marks, sizes and the UI colors shape its look; <code>appearance=\"cap\"</code> draws a physical knob instead, as on the amp and pedals below. Screen readers announce it as a slider.",
           "doc-url": "https://bcq-ui.brandcompete.com/forms/knob/",
           "props": [
             {
@@ -5097,6 +5296,22 @@
               "type": "number",
               "default": "270",
               "description": "Degrees of travel from <code>min</code> to <code>max</code>, centered at the top (up to 360)"
+            },
+            {
+              "name": "appearance",
+              "type": "string",
+              "default": "'arc'",
+              "description": "<code>'arc'</code>: a track with the value arc and a thumb, in <code>color</code>/<code>variant</code>. <code>'cap'</code>: a physical knob (a knurled cap with a pointer) turning with the value, the active <code>ticks</code> still in the color, the value text hidden (the default slot still shows). The colors are <code>cap-color</code> and <code>cap-pointer-color</code>"
+            },
+            {
+              "name": "cap-color",
+              "type": "string",
+              "description": "With <code>appearance=\"cap\"</code>, the cap's color, any CSS color (e.g. <code>'#8b1a1a'</code>); its shading, ridges and highlight follow it. A dark cap by default"
+            },
+            {
+              "name": "cap-pointer-color",
+              "type": "string",
+              "description": "With <code>appearance=\"cap\"</code>, the color of the cap's pointer line, any CSS color. Cream by default; a thin dark edge keeps it visible on light caps"
             },
             {
               "name": "color",

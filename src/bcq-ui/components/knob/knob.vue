@@ -27,11 +27,17 @@
         <template v-if="showTicks">
           <line v-for="tick in tickMarks" :key="tick.key" :x1="tick.x1" :y1="tick.y1" :x2="tick.x2" :y2="tick.y2" :class="[`${baseCss}-tick`, tick.active ? `${baseCss}-tick-active` : null]" />
         </template>
-        <path :d="trackPath" :stroke-width="thickness" :class="[`${baseCss}-track`]" />
-        <path v-if="valuePath" :d="valuePath" :stroke-width="thickness" :class="[`${baseCss}-value`]" />
-        <circle :cx="thumb.x" :cy="thumb.y" :r="thumbRadius" :class="[`${baseCss}-thumb`]" />
+        <template v-if="!isCap">
+          <path :d="trackPath" :stroke-width="thickness" :class="[`${baseCss}-track`]" />
+          <path v-if="valuePath" :d="valuePath" :stroke-width="thickness" :class="[`${baseCss}-value`]" />
+          <circle :cx="thumb.x" :cy="thumb.y" :r="thumbRadius" :class="[`${baseCss}-thumb`]" />
+        </template>
       </svg>
-      <div v-if="innerLabel || $slots.default" :style="centerStyle" :class="[`${baseCss}-center`, 'absolute', 'flex', 'align-items-center', 'justify-content-center', 'text-center', 'pointer-events-none', 'select-none']">
+      <!-- appearance cap: a physical knob turning with the value, its pointer at the value's angle -->
+      <span v-if="isCap" :class="[`${baseCss}-cap`, 'absolute', 'pointer-events-none']" :style="capStyle" aria-hidden="true">
+        <span :class="[`${baseCss}-cap-pointer`, 'absolute']" />
+      </span>
+      <div v-if="(innerLabel && !isCap) || $slots.default" :style="centerStyle" :class="[`${baseCss}-center`, 'absolute', 'flex', 'align-items-center', 'justify-content-center', 'text-center', 'pointer-events-none', 'select-none']">
         <slot :value="currentValue" :text="valueText">
           <span :class="[`${baseCss}-value-text`, 'font-semibold']" aria-hidden="true" v-text="valueText" />
         </slot>
@@ -141,6 +147,20 @@ export default {
     startAngle () {
       return -this.sweep / 2
     },
+    isCap () {
+      return this.appearance === 'cap'
+    },
+    // the cap fills the dial up to where the arc's outer edge would be (inside the ticks)
+    capStyle () {
+      const size = (this.radius + this.reach) / CENTER
+      return {
+        inset: `${round((1 - size) * 50)}%`,
+        transform: `rotate(${round(this.valueAngle)}deg)`,
+        // only the base color is set: the shading, ridges and highlight are mixed from it in the CSS
+        '--bc-knob-cap-color': this.capColor || null,
+        '--bc-knob-cap-pointer': this.capPointerColor || null
+      }
+    },
     ratio () {
       const range = this.max - this.min
       return range > 0 ? (this.currentValue - this.min) / range : 0
@@ -237,6 +257,22 @@ export default {
     angleRange: {
       type: Number,
       default: 270
+    },
+    appearance: {
+      type: String,
+      default: 'arc',
+      validator: value => {
+        return [
+          'arc',
+          'cap'
+        ].includes(value)
+      }
+    },
+    capColor: {
+      type: String
+    },
+    capPointerColor: {
+      type: String
     },
     color: {
       type: String,
@@ -581,6 +617,32 @@ export default {
 {
   stroke: var(--bc-knob-line);
   opacity: 1;
+}
+
+/* the cap: a knurled skirt, a shiny top and a pointer line, all shaded from one base color (the cap-color prop, set as
+   --bc-knob-cap-color on the cap; dark by default); the pointer's color is cap-pointer-color (--bc-knob-cap-pointer) */
+.bc-knob .bc-knob-cap
+{
+  --bc-knob-cap-base: var(--bc-knob-cap-color, #1a1a1a);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.4) 59%, transparent 61%),
+    radial-gradient(circle at 38% 30%, color-mix(in srgb, var(--bc-knob-cap-base), white 30%) 0%, var(--bc-knob-cap-base) 34%, color-mix(in srgb, var(--bc-knob-cap-base), black 50%) 70%),
+    repeating-conic-gradient(var(--bc-knob-cap-base) 0 5deg, color-mix(in srgb, var(--bc-knob-cap-base), black 70%) 5deg 10deg);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45), 0 1px 1px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.bc-knob .bc-knob-cap-pointer
+{
+  left: 50%;
+  top: 6%;
+  width: max(2px, 4%);
+  height: 34%;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  background: var(--bc-knob-cap-pointer, #f4efe2);
+  /* the thin dark edge keeps it visible on light caps too */
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 2px rgba(0, 0, 0, 0.6);
 }
 
 .bc-knob .bc-knob-center

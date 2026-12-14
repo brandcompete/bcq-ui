@@ -30,6 +30,7 @@ const config = {
   showPageData: true, // process.env.NODE_ENV === 'development',
   siteWorkInProgress: false,
   showLoadingOverlayInHttpRequests: false,
+  showAjaxBarInHttpRequests: true,
   appAbbreviation: 'BCQ',
   mobileThreshold: 880,
   defaultSidebarsZIndex: 900,

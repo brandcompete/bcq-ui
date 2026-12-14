@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.19.0
+ * Becquerel UI for Vue3 v3.20.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -6260,6 +6260,43 @@ body
 }
 
 
+.bc-ajax-bar
+{
+  left: 0;
+  right: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+.bc-ajax-bar.bc-ajax-bar-top
+{
+  top: 0;
+}
+.bc-ajax-bar.bc-ajax-bar-bottom
+{
+  bottom: 0;
+}
+.bc-ajax-bar.bc-ajax-bar-shown
+{
+  opacity: 1;
+  transition: none;
+}
+.bc-ajax-bar .bc-ajax-bar-progress
+{
+  transition: transform 0.3s ease-out;
+  will-change: transform;
+}
+.bc-ajax-bar .bc-ajax-bar-progress.bc-ajax-bar-instant
+{
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-ajax-bar .bc-ajax-bar-progress
+  {
+    transition: none;
+}
+}
+
 /* the dismiss button: only the icon shows */
 .bc-alert .bc-alert-dismiss
 {
@@ -7210,6 +7247,148 @@ body
   color: var(--text-field-color-error);
 }
 
+.bc-circular-progress
+{
+  --bc-circular-progress-line: var(--bc-circular-progress-line-light);
+  --bc-circular-progress-diameter: 3rem;
+  max-width: 100%;
+}
+.bc-app-theme-dark .bc-circular-progress
+{
+  --bc-circular-progress-line: var(--bc-circular-progress-line-dark);
+}
+.bc-circular-progress.bc-circular-progress-xs
+{
+  --bc-circular-progress-diameter: 1.25rem;
+}
+.bc-circular-progress.bc-circular-progress-sm
+{
+  --bc-circular-progress-diameter: 2rem;
+}
+.bc-circular-progress.bc-circular-progress-lg
+{
+  --bc-circular-progress-diameter: 4.5rem;
+}
+.bc-circular-progress.bc-circular-progress-xl
+{
+  --bc-circular-progress-diameter: 6rem;
+}
+.bc-circular-progress .bc-circular-progress-ring
+{
+  width: var(--bc-circular-progress-diameter);
+  height: var(--bc-circular-progress-diameter);
+  max-width: 100%;
+}
+.bc-circular-progress .bc-circular-progress-svg
+{
+  overflow: visible;
+}
+
+/* the track: the progressbar's track colors, unless track-color sets them */
+.bc-circular-progress .bc-circular-progress-track
+{
+  fill: none;
+  stroke: var(--bc-circular-progress-track-light, var(--progressbar-track-light));
+}
+.bc-app-theme-dark .bc-circular-progress .bc-circular-progress-track
+{
+  stroke: var(--bc-circular-progress-track-dark, var(--progressbar-track-dark));
+}
+
+/* progress-color current: a faint track in the text color */
+.bc-circular-progress.bc-circular-progress-current .bc-circular-progress-track,
+.bc-app-theme-dark .bc-circular-progress.bc-circular-progress-current .bc-circular-progress-track
+{
+  stroke: var(--bc-circular-progress-track-light, color-mix(in srgb, currentColor 25%, transparent));
+}
+.bc-app-theme-dark .bc-circular-progress.bc-circular-progress-current .bc-circular-progress-track
+{
+  stroke: var(--bc-circular-progress-track-dark, color-mix(in srgb, currentColor 25%, transparent));
+}
+.bc-circular-progress .bc-circular-progress-progress
+{
+  fill: none;
+  stroke: var(--bc-circular-progress-line);
+  transition: stroke-dasharray 0.3s ease-out;
+}
+.bc-circular-progress .bc-circular-progress-center
+{
+  inset: 0;
+  line-height: 1.1;
+}
+
+/* the value scales with the ring */
+.bc-circular-progress .bc-circular-progress-value-text
+{
+  font-size: calc(var(--bc-circular-progress-diameter) * 0.24);
+  white-space: nowrap;
+}
+
+/* indeterminate: an arc growing and shrinking while the ring turns */
+.bc-circular-progress.bc-circular-progress-indeterminate .bc-circular-progress-ring
+{
+  animation: bc-circular-progress-rotate 1.4s linear infinite;
+}
+.bc-circular-progress.bc-circular-progress-indeterminate .bc-circular-progress-center
+{
+  animation: bc-circular-progress-rotate 1.4s linear infinite reverse;
+}
+.bc-circular-progress.bc-circular-progress-indeterminate .bc-circular-progress-progress
+{
+  animation: bc-circular-progress-dash 1.4s ease-in-out infinite;
+}
+@keyframes bc-circular-progress-rotate
+{
+100%
+  {
+    transform: rotate(360deg);
+}
+}
+@keyframes bc-circular-progress-dash
+{
+0%
+  {
+    stroke-dasharray: 1 100;
+    stroke-dashoffset: 0;
+}
+50%
+  {
+    stroke-dasharray: 65 100;
+    stroke-dashoffset: -15;
+}
+100%
+  {
+    stroke-dasharray: 1 100;
+    stroke-dashoffset: -99;
+}
+}
+@keyframes bc-circular-progress-pulse
+{
+50%
+  {
+    opacity: 0.35;
+}
+}
+
+/* reduced motion: values jump, and indeterminate is a still quarter arc with a slow pulse */
+@media (prefers-reduced-motion: reduce)
+{
+.bc-circular-progress .bc-circular-progress-progress
+  {
+    transition: none;
+}
+.bc-circular-progress.bc-circular-progress-indeterminate .bc-circular-progress-ring,
+  .bc-circular-progress.bc-circular-progress-indeterminate .bc-circular-progress-center
+  {
+    animation: none;
+}
+.bc-circular-progress.bc-circular-progress-indeterminate .bc-circular-progress-progress
+  {
+    stroke-dasharray: 25 100;
+    animation: bc-circular-progress-pulse 2s ease-in-out infinite;
+}
+}
+
 .bc-collapsible-item .bc-collapsible-item-header .bc-collapsible-item-header-icon
 {
   width: var(--icon-cell-width);
@@ -8131,6 +8310,31 @@ body
 {
   stroke: var(--bc-knob-line);
   opacity: 1;
+}
+
+/* the cap: a knurled skirt, a shiny top and a pointer line, all shaded from one base color (the cap-color prop, set as
+   --bc-knob-cap-color on the cap; dark by default); the pointer's color is cap-pointer-color (--bc-knob-cap-pointer) */
+.bc-knob .bc-knob-cap
+{
+  --bc-knob-cap-base: var(--bc-knob-cap-color, #1a1a1a);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(0, 0, 0, 0.4) 59%, transparent 61%),
+    radial-gradient(circle at 38% 30%, color-mix(in srgb, var(--bc-knob-cap-base), white 30%) 0%, var(--bc-knob-cap-base) 34%, color-mix(in srgb, var(--bc-knob-cap-base), black 50%) 70%),
+    repeating-conic-gradient(var(--bc-knob-cap-base) 0 5deg, color-mix(in srgb, var(--bc-knob-cap-base), black 70%) 5deg 10deg);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45), 0 1px 1px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+.bc-knob .bc-knob-cap-pointer
+{
+  left: 50%;
+  top: 6%;
+  width: max(2px, 4%);
+  height: 34%;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  background: var(--bc-knob-cap-pointer, #f4efe2);
+  /* the thin dark edge keeps it visible on light caps too */
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 0 2px rgba(0, 0, 0, 0.6);
 }
 .bc-knob .bc-knob-center
 {

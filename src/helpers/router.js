@@ -38,6 +38,7 @@ const PageBcUtilityCssClasses = () => import('../pages/content/utility-css-class
 const PageBcTheme = () => import('../pages/content/theme.vue')
 
 // ui
+const PageBcAjaxBar = () => import('../pages/ui/ajax-bar.vue')
 const PageBcAlert = () => import('../pages/ui/alert.vue')
 const PageBcAmbientImage = () => import('../pages/ui/ambient-image.vue')
 const PageBcAvatar = () => import('../pages/ui/avatar.vue')
@@ -53,6 +54,7 @@ const PageBcCalendar = () => import('../pages/ui/calendar.vue')
 const PageBcCard = () => import('../pages/ui/card.vue')
 const PageBcCarousel = () => import('../pages/ui/carousel.vue')
 const PageBcChip = () => import('../pages/ui/chip.vue')
+const PageBcCircularProgress = () => import('../pages/ui/circular-progress.vue')
 const PageBcCollapsible = () => import('../pages/ui/collapsible.vue')
 const PageBcColorPicker = () => import('../pages/ui/color-picker.vue')
 const PageBcCommandPalette = () => import('../pages/ui/command-palette.vue')
@@ -379,6 +381,14 @@ const routes = [{
   name: 'PageBcMultilineEllipsis',
   meta: meta.multilineEllipsis
 }, {
+  path: '/ui/ajax-bar',
+  component: PageBcAjaxBar,
+  render: true,
+  category: 'ui',
+  icon: 'progress-download',
+  name: 'PageBcAjaxBar',
+  meta: meta.ajaxBar
+}, {
   path: '/ui/alert',
   component: PageBcAlert,
   render: true,
@@ -514,6 +524,14 @@ const routes = [{
   icon: 'tag',
   name: 'PageBcChip',
   meta: meta.chip
+}, {
+  path: '/ui/circular-progress',
+  component: PageBcCircularProgress,
+  render: true,
+  category: 'ui',
+  icon: 'circle-slice-5',
+  name: 'PageBcCircularProgress',
+  meta: meta.circularProgress
 }, {
   path: '/ui/collapsible',
   component: PageBcCollapsible,

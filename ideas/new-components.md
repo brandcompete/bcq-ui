@@ -65,7 +65,7 @@ Considered while building `bc-calendar`, `bc-date-picker` and `bc-time-picker`:
 Collected on 2026-12-11; names are suggestions. Each entry lists the planned API (props in alphabetical order besides
 the common ones, which every component takes where they make sense: `color`, `variant`, `size`, `roundness`,
 `elevation`, `disabled`, `inert`, `icon-provider`, `labels` for screen reader texts). Suggested order, by value and
-effort: inner loading overlay, circular progress, ajax bar, floating action button, chat
+effort: inner loading overlay, floating action button, chat
 message, editor.
 
 ### 4.1 Inner loading overlay (`contained` on `<bc-loading-overlay>`)
@@ -84,39 +84,7 @@ form while that part loads. Rather than a second component, a prop on the existi
   overlay's own status region, see CLAUDE.md), the "Loading" status as today.
 - Several contained overlays can be visible at once; the app-wide one keeps working through `loading-overlay:show`.
 
-### 4.2 `<bc-circular-progress>`
-
-A ring version of `<bc-progressbar>`, for buttons, cards and the loading overlay. svg (a background circle and an arc
-drawn with `stroke-dasharray`), so it scales with `size` and needs fill/stroke colors from CSS variables (as the time
-picker's clock does). `<bc-knob>` already draws such arcs (`polar()`, `arcPath()` in `knob.vue`, colors
-through `--bc-knob-fill/-line-light/-dark`): move those helpers into a shared file when building it.
-
-- **Props**: `comparator` (Number, default 100, the maximum, as in the progressbar), `indeterminate` (Boolean, a
-  spinning arc), `label` (String), `rotate` (Number, start angle, default 0 = top), `show-value` (Boolean, the
-  percentage in the middle), `percentage-to-fixed` (Number), `thickness` (Number, stroke width in px), `value`
-  (Number), `progress-color` (String, as in the progressbar), `track-color` (String).
-- **Slots**: `default` (content in the middle instead of the value, e.g. an icon).
-- **Accessibility**: `role="progressbar"` with `aria-valuemin/-max/-now` (no `aria-valuenow` while indeterminate), named
-  by `label` or `labels.progress`, like `<bc-progressbar>`. No animation under `prefers-reduced-motion` except a slow
-  indeterminate pulse.
-
-### 4.3 `<bc-ajax-bar>`
-
-A thin bar at the top (or bottom) of the page that shows activity while requests run, like YouTube's or GitHub's. Built
-on `<bc-progressbar>` (its track, colors and `height`), one instance in the app like `<bc-tooltip>`.
-
-- **Props**: `color`, `height` (Number, px, default 3), `position` (`'top'` | `'bottom'`), `reversed` (Boolean),
-  `skip-delay` (Number, ms: requests finishing faster never show the bar), `speed` (Number, ms between the fake
-  increments while running), `z-index`.
-- **Methods**: `start()` (counts: every `start()` needs a `stop()`, so parallel requests keep it running), `stop()`,
-  `increment(amount)`, `set(value)`, `done()` (finishes at once, resetting the count).
-- **Event bus**: `bc-ajax-bar:start` / `bc-ajax-bar:stop` on `this.$emitter`, so axios interceptors (the docs site,
-  create-becquerel's axios option) can drive it without a ref. The docs page would show the interceptor snippet.
-- **Events**: `start`, `stop`.
-- **Accessibility**: decorative (`aria-hidden`); announcing every request would be noise. Pages should keep their own
-  loading states.
-
-### 4.4 `<bc-fab>` (floating action button)
+### 4.2 `<bc-fab>` (floating action button)
 
 The page's main action as a round button in a corner. `<bc-speed-dial>` is the same button opening more actions; the
 two should share the placement code, and the speed dial could use `<bc-fab>` as its trigger.
@@ -132,7 +100,7 @@ two should share the placement code, and the speed dial could use `<bc-fab>` as 
 - **Accessibility**: always named (`label` or `aria-label`); a hidden (scrolled-out) FAB stays focusable and comes back
   on focus.
 
-### 4.5 `<bc-chat-message>` (+ `<bc-chat-typing>`)
+### 4.3 `<bc-chat-message>` (+ `<bc-chat-typing>`)
 
 One message bubble of a chat or comment thread, for support widgets and AI assistants.
 
@@ -149,7 +117,7 @@ One message bubble of a chat or comment thread, for support widgets and AI assis
 - **Accessibility**: messages as list items of a `role="log"` container (a future `<bc-chat>` list, which would also
   keep the scroll at the bottom while new messages come in); the status and time as text for screen readers.
 
-### 4.6 `<bc-editor>` without Quill
+### 4.4 `<bc-editor>` without Quill
 
 `bc-editor` is out only temporarily; it comes back without Quill as a dependency (Quill brings its own CSS, an old
 release cycle and about 200 kB). Keep its current API (`v-model:value` as HTML, `placeholder`, `height`, `toolbars`,

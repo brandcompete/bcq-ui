@@ -15,6 +15,11 @@
           </template>
         </bc-knob>
       </bc-grid-col>
+      <bc-grid-col :span="12" :class="['p-2', 'text-center']">
+        <!-- appearance cap: physical knobs, cap-color and cap-pointer-color set their colors -->
+        <bc-knob v-model:value="tone" label="Tone" appearance="cap" size="sm" :min="0" :max="10" :step="0.5" show-ticks :ticks="10" min-max-labels />
+        <bc-knob v-model:value="drive" label="Drive" appearance="cap" size="sm" :min="0" :max="10" :step="0.5" color="danger" show-ticks :ticks="10" min-max-labels cap-color="#8b1a1a" cap-pointer-color="#ffffff" :class="['ml-4']" />
+      </bc-grid-col>
     </bc-grid>
   </bc-container>
 </template>
@@ -26,7 +31,9 @@ export default {
       volume: 65,
       changed: 65,
       gain: 0,
-      pan: 0
+      pan: 0,
+      tone: 5,
+      drive: 7
     }
   }
 }

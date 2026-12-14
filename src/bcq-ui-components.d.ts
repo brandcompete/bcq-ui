@@ -5,6 +5,28 @@ import type { DefineComponent } from 'vue'
 
 declare module 'vue' {
   export interface GlobalComponents {
+    BcAjaxBar: DefineComponent<{
+      /** @default 'primary' */
+      color?: string
+      /** @default true */
+      eventBus?: boolean
+      /** @default true */
+      fixed?: boolean
+      /** @default 3 */
+      height?: number
+      /** @default 'top' */
+      position?: string
+      /** @default false */
+      reversed?: boolean
+      /** @default 250 */
+      skipDelay?: number
+      /** @default 300 */
+      speed?: number
+      /** @default 1400 */
+      zIndex?: number
+      onStart?: (...args: any[]) => any
+      onStop?: (...args: any[]) => any
+    }>
     BcAlert: DefineComponent<{
       /** @default 'primary' */
       color?: string
@@ -729,6 +751,40 @@ declare module 'vue' {
       onEdit?: (...args: any[]) => any
       onRemove?: (...args: any[]) => any
     }>
+    BcCircularProgress: DefineComponent<{
+      /** @default 100 */
+      comparator?: number
+      diameter?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default false */
+      indeterminate?: boolean
+      /** @default false */
+      inert?: boolean
+      label?: string
+      labels?: Record<string, any>
+      /** @default false */
+      labelsUppercase?: boolean
+      /** @default 0 */
+      percentageToFixed?: number
+      /** @default 'primary' */
+      progressColor?: string
+      /** @default false */
+      reversed?: boolean
+      /** @default 0 */
+      rotate?: number
+      /** @default true */
+      rounded?: boolean
+      /** @default false */
+      showValue?: boolean
+      /** @default 'md' */
+      size?: string
+      /** @default 10 */
+      thickness?: number
+      trackColor?: string
+      /** @default 0 */
+      value?: number
+    }>
     BcCollapsible: DefineComponent<{
       /** @default 200 */
       animationSpeed?: number
@@ -1318,6 +1374,10 @@ declare module 'vue' {
     BcKnob: DefineComponent<{
       /** @default 270 */
       angleRange?: number
+      /** @default 'arc' */
+      appearance?: string
+      capColor?: string
+      capPointerColor?: string
       /** @default 'primary' */
       color?: string
       /** @default false */

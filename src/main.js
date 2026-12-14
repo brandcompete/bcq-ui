@@ -50,6 +50,9 @@ const app = createApp({
     if (this.getConfig.showLoadingOverlayInHttpRequests) {
       this.addAxiosInterceptors()
     }
+    if (this.getConfig.showAjaxBarInHttpRequests) {
+      this.addAjaxBar()
+    }
   },
   watch: {
     '$route.path' (path) {
@@ -63,6 +66,32 @@ const app = createApp({
     }
   },
   methods: {
+    // bc-ajax-bar (in App.vue) runs while requests and page navigations (lazy page chunks) are under way;
+    // only the response handlers stop it: a rejected request goes through them too
+    addAjaxBar () {
+      const emitter = this.$emitter
+      const interceptors = this.$http.interceptors
+      interceptors.request.use(config => {
+        emitter.emit('bc-ajax-bar:start')
+        return config
+      })
+      interceptors.response.use(response => {
+        emitter.emit('bc-ajax-bar:stop')
+        return response
+      }, error => {
+        emitter.emit('bc-ajax-bar:stop')
+        return Promise.reject(error)
+      })
+      this.$router.beforeEach(() => {
+        emitter.emit('bc-ajax-bar:start')
+      })
+      this.$router.afterEach(() => {
+        emitter.emit('bc-ajax-bar:stop')
+      })
+      this.$router.onError(() => {
+        emitter.emit('bc-ajax-bar:stop')
+      })
+    },
     addAxiosInterceptors () {
       const interceptors = this.$http.interceptors
       interceptors.request.use(config => {

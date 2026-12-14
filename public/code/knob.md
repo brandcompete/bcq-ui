@@ -1,6 +1,9 @@
 <bc-knob
   v-model:value="Number"
   :angle-range="Number"
+  :appearance="String"
+  :cap-color="String"
+  :cap-pointer-color="String"
   :color="String"
   :disabled="Boolean"
   :drag-mode="String"
