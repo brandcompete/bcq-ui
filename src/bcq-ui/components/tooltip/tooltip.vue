@@ -31,9 +31,23 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
+import BcPopover from '../popover/popover.vue'
+import BcTableLayout from '../table-layout/table-layout.vue'
+import BcTableLayoutCell from '../table-layout-cell/table-layout-cell.vue'
+import BcTableLayoutRow from '../table-layout-row/table-layout-row.vue'
 
 export default {
   name: 'BcTooltip',
+  components: {
+    BcContainer,
+    BcIcon,
+    BcPopover,
+    BcTableLayout,
+    BcTableLayoutCell,
+    BcTableLayoutRow
+  },
   mixins: [
     methods
   ],

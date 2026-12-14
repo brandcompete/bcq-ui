@@ -7,7 +7,6 @@ export { meta as deployment } from '../../public/data/pages/getting-started/depl
 export { meta as publishing } from '../../public/data/pages/getting-started/publishing.json'
 export { meta as releaseNotes } from '../../public/data/pages/getting-started/release-notes.json'
 export { meta as roadmap } from '../../public/data/pages/getting-started/roadmap.json'
-export { meta as bundler } from '../../public/data/pages/getting-started/bundler.json'
 export { meta as sitemap } from '../../public/data/pages/sitemap.json'
 
 export { meta as app } from '../../public/data/pages/content/app.json'

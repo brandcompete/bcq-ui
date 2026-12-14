@@ -111,65 +111,47 @@ Suggested start, if picked up: 1 and 2 (cheapest, reach the actual users), then 
 
 ## 7. Smaller bundles: importable components and auto-import
 
-Status: **for later** (discussed 2026-12-09). Question behind it: should a second `create` package scaffold apps
-with a custom bundle (e.g. without `<bc-terminal>`)? No: the size comes from how the library is packaged, so the fix
-belongs in the library, and `create-becquerel` then only gets one more option.
+Status: **built** on the branch `dev/importable_components` (2026-12-14), for the next minor version; not released yet.
+Question behind it (2026-12-09): should a second `create` package scaffold apps with a custom bundle? No: the size
+came from how the library was packaged, so the fix is in the library, and `create-becquerel` got one more option.
 
-Today every app gets everything: `lib/bcq-ui.min.js` is ~80 KB gzipped (+ ~30 KB CSS) and its only export is the
-`BcqUi` plugin, whose `install()` registers all components and directives globally, so bundlers can't drop unused
-ones. Components also use each other through global registration (`<bc-date-picker>` renders `<bc-text-field>`,
-`<bc-popover>`, `<bc-calendar>`), which is why `public/data/miscellaneous/bundler-defs.json` lists their dependencies
-by hand for the Library Bundler page.
+Why: the bundle grew from 53 KB gzipped JS (3.6.0, 2026-12-04) to 136 KB (3.20.0, 2026-12-14), plus ~37 KB CSS, and
+`app.use(BcqUi)`, the only way in, put all of it into every app.
 
-Plan, in order:
+What was done:
 
-1. **Importable components.** Each component imports and registers the `bc-*` components it renders in its own
-   `components` option (as the stepper already does with `BcStepperActions`), so it works without global registration.
-   `src/lib.js` exports every component (and directive) by name next to the default plugin:
-   `import { BcBtn, BcTerminal } from '@martin.ivanov.brandcompete/bcq-ui'`. `app.use(BcqUi)` keeps working unchanged,
-   so nothing breaks. The bundle must stay tree-shakeable: no side effects at module level, `sideEffects` in
-   `package.json` limited to the CSS. `bundler-defs.json` dependencies could then be generated from the imports (or the
-   Library Bundler page dropped).
-2. **Auto-import resolver** for `unplugin-vue-components` (as Vuetify and Element Plus ship): `<bc-terminal>` in a
-   template imports only that component at build time; nobody picks components up front (a "which components?"
-   prompt goes stale as the app grows). Shipped from the package, e.g. `@martin.ivanov.brandcompete/bcq-ui/resolver`.
-   Directives (`v-tooltip`, `v-ripple`, ...) need the resolver's directive support or explicit imports.
-3. **create-becquerel option** `--auto-import` (maybe the default later): a `FEATURES` entry adding
-   `unplugin-vue-components` + the resolver in `vite.config` instead of `app.use(BcqUi)`; the StackBlitz projects
-   follow the template automatically.
+1. **Importable components.** Every component registers the `bc-*` components and directives its template uses in
+   its own `components`/`directives` options (95 components, 322 links, no cycles; found by a script, not by
+   hand). The folder `index.js` files no longer set `install` on the component (a side effect that kept every
+   component in every bundle); the installer registers by name. `src/lib.js` exports every component and directive
+   by name next to the default plugin. `app.use(BcqUi)` works unchanged. `npm run bcq:registrations` (first step of
+   `build:bundle`) fails on a missing registration.
+2. **Resolver** for `unplugin-vue-components`: `lib/resolver.js` (`@martin.ivanov.brandcompete/bcq-ui/resolver`,
+   generated from the component and directive names, so an app's own `Bc*` components are never claimed),
+   directives included.
+3. **create-becquerel `--auto-import`** (default no for now; maybe the default later).
+4. **Types**: the generated `bcq-ui-components.d.ts` declares the named exports; `src/lib.d.ts` re-exports it.
+5. **The Library Bundler page is gone** (page, component, `bundler-defs.json`, `public/code/lib.js`, thumbnail):
+   decided 2026-12-11 to drop it once 1-2 were done.
 
-**The Library Bundler page** (`/getting-started/bundler`, `render: false` in the router), decided 2026-12-11: it stays
-hidden and goes once steps 1-2 are done; don't invest in it, and new components no longer need a hand-written
-`bundler-defs.json` entry. Why it can't simply be shown again:
+Measured (2026-12-14, a page with 14 everyday components: layout, card, text field, dropdown, checkbox, switcher,
+chip, button, icon, tabs, list, alert, dialog box): 168 KB gzipped JS with `app.use(BcqUi)`, 60 KB with auto-import
+(both including Vue). The CSS (91 KB there, most of it the MDI font CSS) is the same either way.
 
-- Its output imports `bcq-ui/src/bcq-ui/components/...`, which only resolves in a copy of the repo: `package.json`
-  `exports` blocks deep imports into the published `src/` (only `.`, `./style.css`, `./lib/*`, `./source`).
-- Its `lib.js` template (`public/code/lib.js`) lacks `elevation.css`, so the `shadow-*` classes would do nothing.
-- `bundler-defs.json` dependencies are hand-written and far behind the templates: e.g. `ContextMenu`, `Tooltip`,
-  `SplitBtn` render `<bc-popover>` and list items without listing them, `DataTable` misses about ten (popover, date
-  picker, dropdown, pager, checkbox, btn-group, ...), `DialogBox` its card parts; `Editor` has no entry.
-- Nothing builds its output, so it keeps drifting.
+Verified: all 116 docs pages (plugin path); all 96 runnable examples in an app with only the resolver, in dev mode
+(no warnings; the layout example teleports into a `<bc-layout>` the test page didn't render); scaffolded JS and TS
+projects with every option (build, `vue-tsc`, dev mode).
 
-If it were ever wanted before steps 1-2: generate the dependencies from the components' `<bc-*>` tags (all of them,
-including those pulled in through other components) in a `bcq-cli` step, generate the CSS list from
-`src/bcq-ui/index.js`, add a `"./src/*"` export, and build a scaffolded project with a generated bundle to prove it.
-
-Open questions and limits:
+Decisions and limits:
 
 - **App-wide singletons** opened through the event bus (`<bc-tooltip>`, `<bc-context-menu>`, `<bc-snackbar>`,
-  `<bc-command-palette>`'s global shortcut) are invisible to the resolver when only `$emitter.emit()` uses them: they
-  stay explicit imports/registrations in `App.vue`.
-- **CSS** stays one file: most of it is the shared utility classes, which apps use directly in their templates;
-  per-component CSS would save little and risk missing styles. `variables.css` is unaffected.
-- **Types**: `src/bcq-ui-components.d.ts` keeps augmenting `GlobalComponents`; `src/lib.d.ts` needs the named
-  exports; `web-types.json` already points each component at its named export in `components/index.js`.
-- `RecycleScroller` is still resolved globally by `<bc-dropdown>`/`<bc-data-table>` (registered by the app); decide
-  whether they import it themselves (then `vue-virtual-scroller` becomes a dependency or peer dependency).
-- Verifying: `npm run dev:bundle` for the plugin path, plus a scaffolded project importing a few components by name
-  and checking the built size and that every example in `public/examples` still runs.
-
-Effort: step 1 is the work (~90 components to give local registrations, then test with the examples); 2 and 3 are
-small afterwards.
+  `<bc-ajax-bar>`) are written in `App.vue`'s template, so the resolver finds them; one used only through
+  `$emitter.emit()` would need an explicit import.
+- **CSS** stays one file: most of it is the shared utility classes, which apps use directly in their templates.
+- `RecycleScroller` stays a global component the app registers (`<bc-dropdown>`, `<bc-data-table>`), so
+  `vue-virtual-scroller` stays out of the library's dependencies.
+- The create-becquerel template's bcq-ui range must reach the version with `./resolver` before `--auto-import` is
+  published (`npm run sync` there).
 
 ## 8. Smaller ones
 

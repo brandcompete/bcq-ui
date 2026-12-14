@@ -15,9 +15,19 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcAlert from '../alert/alert.vue'
+import BcContainer from '../container/container.vue'
+import BcHeading from '../heading/heading.vue'
+import BcReactiveStyle from '../reactive-style/reactive-style.vue'
 
 export default {
   name: 'BcNotification',
+  components: {
+    BcAlert,
+    BcContainer,
+    BcHeading,
+    BcReactiveStyle
+  },
   mixins: [
     methods
   ],

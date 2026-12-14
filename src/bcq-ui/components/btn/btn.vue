@@ -24,9 +24,19 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcIcon from '../icon/icon.vue'
+import BcTableLayout from '../table-layout/table-layout.vue'
+import BcTableLayoutCell from '../table-layout-cell/table-layout-cell.vue'
+import BcTableLayoutRow from '../table-layout-row/table-layout-row.vue'
 
 export default {
   name: 'BcBtn',
+  components: {
+    BcIcon,
+    BcTableLayout,
+    BcTableLayoutCell,
+    BcTableLayoutRow
+  },
   mixins: [
     methods
   ],

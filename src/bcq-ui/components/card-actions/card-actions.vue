@@ -7,9 +7,13 @@
 import methods from '../../mixins/methods'
 import cardProps from '../card/mixins/props.js'
 import cardComputed from '../card/mixins/computed.js'
+import BcContainer from '../container/container.vue'
 
 export default {
   name: 'BcCardActions',
+  components: {
+    BcContainer
+  },
   mixins: [
     cardProps,
     methods,

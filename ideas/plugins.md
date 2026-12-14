@@ -154,7 +154,7 @@ export default {
 - New page `getting-started/plugins` (prose in `public/data/pages-md/getting-started/plugins.md`, meta, route,
   sitemap): writing a plugin, the public API, conventions, CSS rules, types.
 - Optional "Plugins" gallery page listing known plugins (a JSON file in `public/data/`, maintained by hand / PRs).
-- The "library bundler" page (`public/data/miscellaneous/bundler-defs.json`) is unaffected.
+- The "library bundler" page is gone (replaced by importable components and the resolver, `ideas/beyond-components.md` section 7).
 
 ## Public API surface: the real cost
 

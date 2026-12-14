@@ -196,6 +196,14 @@ import {
   nearestNamedColor,
   parseColor
 } from './colors.js'
+import BcBtn from '../btn/btn.vue'
+import BcContainer from '../container/container.vue'
+import BcDropdown from '../dropdown/dropdown.vue'
+import BcIcon from '../icon/icon.vue'
+import BcPopover from '../popover/popover.vue'
+import BcSlider from '../slider/slider.vue'
+import BcTextField from '../text-field/text-field.vue'
+import AspectRatio from '../../directives/aspect-ratio.js'
 
 // narrower screens (the xs breakpoint) show the panel as a centered dialog, for larger touch targets
 const DIALOG_BELOW = 576
@@ -255,6 +263,18 @@ const CHECKERBOARD = 'repeating-conic-gradient(#c8c8c8 0% 25%, #ffffff 0% 50%) 5
 
 export default {
   name: 'BcColorPicker',
+  components: {
+    BcBtn,
+    BcContainer,
+    BcDropdown,
+    BcIcon,
+    BcPopover,
+    BcSlider,
+    BcTextField
+  },
+  directives: {
+    aspectRatio: AspectRatio
+  },
   mixins: [
     methods
   ],

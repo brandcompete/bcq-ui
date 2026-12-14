@@ -18,6 +18,8 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcBtn from '../btn/btn.vue'
+import BcContainer from '../container/container.vue'
 
 const DEFAULT_LABELS = {
   first: 'First page',
@@ -30,6 +32,10 @@ const DEFAULT_LABELS = {
 
 export default {
   name: 'BcPager',
+  components: {
+    BcBtn,
+    BcContainer
+  },
   mixins: [
     methods
   ],

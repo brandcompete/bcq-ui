@@ -122,6 +122,9 @@ import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
 import pickerField from '../date-picker/mixins/picker-field.js'
 import { TIME, pad, toParts, fromParts, localeTime, formatTime, parseTime } from './times.js'
+import BcContainer from '../container/container.vue'
+import BcPopover from '../popover/popover.vue'
+import BcTextField from '../text-field/text-field.vue'
 
 // options moved by PageUp/PageDown
 const PAGE_STEP = 5
@@ -133,6 +136,11 @@ const DIAL_INNER = 52
 // the field, popover, typing and change event come from the picker-field mixin, shared with bc-date-picker
 export default {
   name: 'BcTimePicker',
+  components: {
+    BcContainer,
+    BcPopover,
+    BcTextField
+  },
   mixins: [
     methods,
     validation,

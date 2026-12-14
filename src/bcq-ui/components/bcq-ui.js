@@ -28,9 +28,9 @@ const BcUi = {
     if (opts.components) {
       Object.keys(opts.components).forEach(key => {
         const c = opts.components[key]
-        // opts.components also contains this plugin (BcqUi): installing it again makes Vue warn "Plugin has already been applied"
+        // opts.components also contains this plugin (BcqUi)
         if (c !== BcUi) {
-          Vue.use(c)
+          Vue.component(c.name, c)
         }
       })
     }

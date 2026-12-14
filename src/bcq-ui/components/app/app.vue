@@ -55,9 +55,17 @@
 </template>
 <script>
 import methods from '../../mixins/methods.js'
+import BcBrandColor from '../brand-color/brand-color.vue'
+import BcContainer from '../container/container.vue'
+import BcReactiveStyle from '../reactive-style/reactive-style.vue'
 
 export default {
   name: 'BcApp',
+  components: {
+    BcBrandColor,
+    BcContainer,
+    BcReactiveStyle
+  },
   mixins: [
     methods
   ],

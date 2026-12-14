@@ -1,7 +1,3 @@
-import  BcSnackbar from './snackbar.vue'
+import BcSnackbar from './snackbar.vue'
 
- BcSnackbar.install = (Vue) => {
-  Vue.component( BcSnackbar.name,  BcSnackbar)
-}
-
-export default  BcSnackbar
+export default BcSnackbar

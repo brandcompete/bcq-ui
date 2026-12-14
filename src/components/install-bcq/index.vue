@@ -4,7 +4,8 @@
     <p :class="['mb-4', 'text-sm', 'page-description']">The quickest way to start is by using our
       <a :class="['underline']" href="https://www.npmjs.com/package/create-becquerel" target="_blank">interactive cli</a>,
       which scaffolds a Vue 3 + Vite project with Becquerel UI already installed and configured. It asks for the project name, theme (dark/light),
-      language (js/ts), and whether to add <code>vue-router</code>, <code>axios</code> + <code>vue-axios</code> and <code>pinia</code>.</p>
+      language (js/ts), and whether to add <code>vue-router</code>, <code>axios</code> + <code>vue-axios</code> and <code>pinia</code>,
+      and whether to import only the components you use (a smaller bundle, see below).</p>
     <bc-terminal title="Create a project" :lines="terminals.cli" typing :class="['mb-4']" />
     <bc-terminal title="Options" :lines="terminals.cliOptions" :class="['mb-4']" />
     <bc-heading font-size="xl" font-weight="normal" :margin="['mb-4']">Manual Installation</bc-heading>
@@ -15,6 +16,13 @@
     <syntax-highlight title="TypeScript: create src/bcq-ui-env.d.ts (types this.$emitter)" url="/code/bcq-ui-env-d-ts.md" language="typescript" />
     <syntax-highlight title="TypeScript: create src/vue-virtual-scroller.d.ts (the package ships without types)" url="/code/vue-virtual-scroller-d-ts.md" language="typescript" />
     <syntax-highlight title="Add to your App.vue" url="/code/layout.md" language="xml" />
+    <bc-heading font-size="xl" font-weight="normal" :margin="['mb-4', 'mt-4']">Smaller Bundles: Import Only What You Use</bc-heading>
+    <p :class="['mb-4', 'text-sm']"><code>app.use(BcqUi)</code> registers every component, so all of them end up in your
+      bundle. To ship only the ones your templates use, let <code>unplugin-vue-components</code> import them with the
+      resolver that comes with Becquerel UI (the cli does this with <code>--auto-import</code>), or import them by name
+      yourself. Nothing else changes: the components, the styles and <code>variables.css</code> work the same.</p>
+    <syntax-highlight title="Auto-import: vite.config.js" url="/code/bcq-ui-auto-import.md" language="javascript" />
+    <syntax-highlight title="Or import by name, in each component" url="/code/bcq-ui-named-imports.md" language="xml" />
   </bc-container>
 </template>
 <script>

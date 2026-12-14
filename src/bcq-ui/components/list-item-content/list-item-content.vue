@@ -5,9 +5,13 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcTableLayoutCell from '../table-layout-cell/table-layout-cell.vue'
 
 export default {
   name: 'BcListItemContent',
+  components: {
+    BcTableLayoutCell
+  },
   mixins: [
     methods
   ],

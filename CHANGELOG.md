@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.21.0] - 2026-12-14
+
+* Smaller bundles: every component and directive can be imported by name (`import { BcBtn, vTooltip } from '@martin.ivanov.brandcompete/bcq-ui'`), and the new resolver (`@martin.ivanov.brandcompete/bcq-ui/resolver`) lets unplugin-vue-components import only what the templates use; `app.use(BcqUi)` works as before
+* create-becquerel 1.3.0: new --auto-import option, for apps that bundle only the components they use
+
 ## [3.20.0] - 2026-12-14
 
 * bc-ajax-bar: new component, a thin bar at the top or bottom of the page while requests run, driven by event-bus events (e.g. from axios interceptors) or its methods; it counts parallel requests and stays hidden for quick ones

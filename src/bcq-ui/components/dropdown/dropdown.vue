@@ -97,6 +97,19 @@
 <script>
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
+import BcAlert from '../alert/alert.vue'
+import BcCard from '../card/card.vue'
+import BcCardText from '../card-text/card-text.vue'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
+import BcList from '../list/list.vue'
+import BcPopover from '../popover/popover.vue'
+import BcReactiveStyle from '../reactive-style/reactive-style.vue'
+import BcTableLayout from '../table-layout/table-layout.vue'
+import BcTableLayoutCell from '../table-layout-cell/table-layout-cell.vue'
+import BcTableLayoutRow from '../table-layout-row/table-layout-row.vue'
+import BcTextField from '../text-field/text-field.vue'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 // narrower screens (the xs breakpoint) show the list as a centered dialog, for larger touch targets
 const DIALOG_BELOW = 576
@@ -109,6 +122,21 @@ const DEFAULT_LABELS = {
 /* @todo: initial and hover for dropdowns that do not have value selected */
 export default {
   name: 'BcDropdown',
+  components: {
+    BcAlert,
+    BcCard,
+    BcCardText,
+    BcContainer,
+    BcIcon,
+    BcList,
+    BcPopover,
+    BcReactiveStyle,
+    BcTableLayout,
+    BcTableLayoutCell,
+    BcTableLayoutRow,
+    BcTextField,
+    BcTextFieldLabel
+  },
   mixins: [
     methods,
     validation

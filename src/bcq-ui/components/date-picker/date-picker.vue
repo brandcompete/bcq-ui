@@ -77,12 +77,22 @@ import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
 import pickerField from './mixins/picker-field.js'
 import { ISO_DATE, localeFormat, formatDate, parseDate, isRangeAllowed } from '../calendar/dates.js'
+import BcCalendar from '../calendar/calendar.vue'
+import BcContainer from '../container/container.vue'
+import BcPopover from '../popover/popover.vue'
+import BcTextField from '../text-field/text-field.vue'
 
 const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 // the field, popover, typing and change event come from the picker-field mixin, shared with bc-time-picker
 export default {
   name: 'BcDatePicker',
+  components: {
+    BcCalendar,
+    BcContainer,
+    BcPopover,
+    BcTextField
+  },
   mixins: [
     methods,
     validation,

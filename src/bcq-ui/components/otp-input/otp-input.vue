@@ -31,6 +31,9 @@
 <script>
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
+import BcContainer from '../container/container.vue'
+import BcTextField from '../text-field/text-field.vue'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 // the characters each "characters" value accepts, one at a time
 const CHARACTER_PATTERNS = {
@@ -42,6 +45,11 @@ const CHARACTER_PATTERNS = {
 
 export default {
   name: 'BcOtpInput',
+  components: {
+    BcContainer,
+    BcTextField,
+    BcTextFieldLabel
+  },
   mixins: [
     methods,
     validation

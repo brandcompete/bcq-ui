@@ -1,4 +1,3 @@
-export { default as BcqUi } from './bcq-ui.js'
 export { default as BcApp } from './app'
 export { default as BcAjaxBar } from './ajax-bar'
 export { default as BcAlert } from './alert'

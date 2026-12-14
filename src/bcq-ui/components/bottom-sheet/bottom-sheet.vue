@@ -74,6 +74,10 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcBtn from '../btn/btn.vue'
+import BcCard from '../card/card.vue'
+import BcContainer from '../container/container.vue'
+import ScrollLock from '../../directives/scroll-lock.js'
 
 const DEFAULT_LABELS = {
   dialog: 'Bottom sheet',
@@ -91,6 +95,14 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 
 export default {
   name: 'BcBottomSheet',
+  components: {
+    BcBtn,
+    BcCard,
+    BcContainer
+  },
+  directives: {
+    scrollLock: ScrollLock
+  },
   inheritAttrs: false,
   mixins: [
     methods

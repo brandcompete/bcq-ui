@@ -11,9 +11,13 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
 
 export default {
   name: 'BcMeterGroupItem',
+  components: {
+    BcContainer
+  },
   mixins: [
     methods
   ],

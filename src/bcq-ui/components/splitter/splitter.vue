@@ -7,6 +7,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
 
 // the gutters' names for screen readers ({pane}: the label of the pane before the gutter, else labels.pane)
 const DEFAULT_LABELS = {
@@ -19,6 +20,9 @@ const COLLAPSED_SIZE = 0.01
 
 export default {
   name: 'BcSplitter',
+  components: {
+    BcContainer
+  },
   mixins: [
     methods
   ],

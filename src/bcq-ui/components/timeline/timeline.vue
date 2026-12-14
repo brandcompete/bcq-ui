@@ -17,11 +17,21 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcGrid from '../grid/grid.vue'
+import BcGridCol from '../grid-col/grid-col.vue'
+import BcIcon from '../icon/icon.vue'
 
 const defaultRoundness = 'sm'
 
 export default {
   name: 'BcTimeline',
+  components: {
+    BcContainer,
+    BcGrid,
+    BcGridCol,
+    BcIcon
+  },
   mixins: [
     methods
   ],

@@ -28,9 +28,15 @@
 <script>
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
+import BcContainer from '../container/container.vue'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 export default {
   name: 'BcSwitcher',
+  components: {
+    BcContainer,
+    BcTextFieldLabel
+  },
   mixins: [
     methods,
     validation

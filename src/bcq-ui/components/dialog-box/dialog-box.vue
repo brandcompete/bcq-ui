@@ -44,6 +44,17 @@
   </transition>
 </template>
 <script>
+import BcCard from '../card/card.vue'
+import BcCardText from '../card-text/card-text.vue'
+import BcCardTitle from '../card-title/card-title.vue'
+import BcContainer from '../container/container.vue'
+import BcDivider from '../divider/divider.vue'
+import BcIcon from '../icon/icon.vue'
+import BcReactiveStyle from '../reactive-style/reactive-style.vue'
+import BcTableLayout from '../table-layout/table-layout.vue'
+import BcTableLayoutCell from '../table-layout-cell/table-layout-cell.vue'
+import BcTableLayoutRow from '../table-layout-row/table-layout-row.vue'
+import ScrollLock from '../../directives/scroll-lock.js'
 // @todo modal-inert should dispatch dismiss if not set to persistent
 
 import methods from '../../mixins/methods'
@@ -55,6 +66,21 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 
 export default {
   name: 'BcDialogBox',
+  components: {
+    BcCard,
+    BcCardText,
+    BcCardTitle,
+    BcContainer,
+    BcDivider,
+    BcIcon,
+    BcReactiveStyle,
+    BcTableLayout,
+    BcTableLayoutCell,
+    BcTableLayoutRow
+  },
+  directives: {
+    scrollLock: ScrollLock
+  },
   data () {
     return {
       id: `bc-dialog-box-${this.uuid()}`,

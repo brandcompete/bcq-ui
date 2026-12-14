@@ -132,6 +132,8 @@
 <script>
 import methods from '../../mixins/methods'
 import { ISO_DATE, ISO_MONTH, pad, toDate, toIso, addDays, addMonths, isoWeek, daysInMonth, daysBetween } from './dates.js'
+import BcBtn from '../btn/btn.vue'
+import BcContainer from '../container/container.vue'
 
 // a known sunday (2026-01-04), for the weekday names
 const SUNDAY = new Date(2026, 0, 4)
@@ -152,6 +154,10 @@ const DEFAULT_LABELS = {
 
 export default {
   name: 'BcCalendar',
+  components: {
+    BcBtn,
+    BcContainer
+  },
   mixins: [
     methods
   ],

@@ -96,6 +96,10 @@
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
 import { buildNodes, nodePath, leafKeys } from './tree.js'
+import BcContainer from '../container/container.vue'
+import BcPopover from '../popover/popover.vue'
+import BcTextField from '../text-field/text-field.vue'
+import BcTreeview from '../treeview/treeview.vue'
 
 const DEFAULT_LABELS = {
   loading: 'Loading…',
@@ -110,6 +114,12 @@ const DIALOG_BELOW = 576
 
 export default {
   name: 'BcTreeSelect',
+  components: {
+    BcContainer,
+    BcPopover,
+    BcTextField,
+    BcTreeview
+  },
   // a choice: the rules are checked again on every change, not only on focus out
   validatesOnChange: true,
   mixins: [

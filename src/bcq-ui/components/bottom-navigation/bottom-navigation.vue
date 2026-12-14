@@ -29,6 +29,9 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcBadge from '../badge/badge.vue'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
 
 const DEFAULT_LABELS = {
   navigation: 'Main navigation'
@@ -39,6 +42,11 @@ const SCROLL_THRESHOLD = 8
 
 export default {
   name: 'BcBottomNavigation',
+  components: {
+    BcBadge,
+    BcContainer,
+    BcIcon
+  },
   mixins: [
     methods
   ],

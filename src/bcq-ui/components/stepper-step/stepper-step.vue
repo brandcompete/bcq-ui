@@ -5,10 +5,14 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
 
 // rendered by <bc-stepper>, which reads these props for its header and shows only the current step
 export default {
   name: 'BcStepperStep',
+  components: {
+    BcContainer
+  },
   mixins: [
     methods
   ],

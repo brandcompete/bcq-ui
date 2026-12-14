@@ -73,6 +73,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcIcon from '../icon/icon.vue'
 
 // texts for screen readers; {index} and {total} are replaced
 const DEFAULT_LABELS = {
@@ -100,6 +101,9 @@ const EDITABLE = 'input, textarea, select, [contenteditable]:not([contenteditabl
 
 export default {
   name: 'BcCarousel',
+  components: {
+    BcIcon
+  },
   mixins: [
     methods
   ],

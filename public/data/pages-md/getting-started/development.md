@@ -7,10 +7,11 @@ The repository holds three things: the component library in <code>src/bcq-ui/</c
 1. Start the website with <code>npm run dev</code>. It uses the unbundled library sources, so changes in <code>src/bcq-ui/</code> show up immediately.
 2. For a new component, run <code>npm run bcq:create</code>. It creates the component, its demo page, documentation files and thumbnail, and registers them everywhere they need to be (see below).
 3. Do the manual steps the scaffolder prints: pick an icon for the page in <code>src/helpers/router.js</code>, document the props, slots, events and methods in <code>public/data/pages/&lt;category&gt;/&lt;name&gt;.json</code>, describe the component in <code>public/data/pages-md/&lt;category&gt;/&lt;name&gt;.md</code>, build a demo in <code>src/pages/&lt;category&gt;/&lt;name&gt;.vue</code> and extend the generated runnable example <code>public/examples/&lt;category&gt;/&lt;name&gt;.vue</code> with the component's main props, slots and events: visitors open it in StackBlitz from the icon next to the page in the sidebar.
-4. Run <code>npm run bcq:docs-check</code> to compare the documentation tables with the component, and let it fix what it can.
-5. Run <code>npm run dev:bundle</code> and check the demo again, this time running on the built npm bundle instead of the sources.
-6. Add an entry to the changelog in <code>public/data/components-md/CHANGELOG.md</code> (the root <code>CHANGELOG.md</code> is a copy, overwritten by the build).
-7. Run <code>npm run build</code> before committing: the bundle in <code>lib/</code> is committed to git and must always match the sources.
+4. Register every Becquerel UI component and directive the component's template uses in its own <code>components</code> and <code>directives</code> options (import the <code>.vue</code> file, e.g. <code>import BcIcon from '../icon/icon.vue'</code>, and directives from <code>src/bcq-ui/directives/</code>). Apps that import components by name or through the resolver have nothing registered globally, so a component relying on <code>app.use(BcqUi)</code> would break there; <code>npm run build:bundle</code> fails until every registration is in place (see <code>npm run bcq:registrations</code> below).
+5. Run <code>npm run bcq:docs-check</code> to compare the documentation tables with the component, and let it fix what it can.
+6. Run <code>npm run dev:bundle</code> and check the demo again, this time running on the built npm bundle instead of the sources.
+7. Add an entry to the changelog in <code>public/data/components-md/CHANGELOG.md</code> (the root <code>CHANGELOG.md</code> is a copy, overwritten by the build).
+8. Run <code>npm run build</code> before committing: the bundle in <code>lib/</code> is committed to git and must always match the sources.
 
 ## Running the website
 
@@ -31,6 +32,9 @@ The repository holds three things: the component library in <code>src/bcq-ui/</c
 - <code>variables.css</code>: the CSS variables (colors, fonts, etc.), which users copy, customize and import before the library styles; they are deliberately not part of the bundled CSS
 - <code>bcq-ui.d.ts</code>, <code>bcq-ui.min.d.ts</code> and <code>bcq-ui-components.d.ts</code>: the TypeScript types (<code>npm run bcq:types</code>)
 - <code>web-types.json</code>: component and directive descriptions for JetBrains IDEs (<code>npm run bcq:web-types</code>)
+- <code>resolver.js</code> and <code>resolver.d.ts</code>: the resolver for <code>unplugin-vue-components</code>, so apps import only the components and directives their templates use (<code>npm run bcq:resolver</code>)
+
+Before building, it checks the components' local registrations (<code>npm run bcq:registrations</code>) and stops if one is missing.
 
 Every file in <code>lib/</code> starts with a header holding the library name, version and license, taken from <code>package.json</code>, so rebuild after changing the version.
 ## Tools
@@ -45,9 +49,17 @@ Compares the props, events, slots and methods tables in <code>public/data/pages/
 
 <code>npm run bcq:docs-fix</code> runs the same check and fixes without asking: it renames misspelled prop rows (keeping their descriptions), corrects types, <code>required</code> flags and defaults, adds rows for undocumented props, events and slots, with an empty description to fill in, and adds missing sections as <code>{}</code>. Findings marked "manual", such as documented events or slots that don't exist, are never changed automatically. The JSON is edited as text, so its formatting is kept; review the changes with <code>git diff</code> before committing.
 
+### Local registrations: <code>npm run bcq:registrations</code>
+
+Reads the template of every component and lists each <code>&lt;bc-*&gt;</code> component and <code>v-*</code> directive it uses without registering it in its own <code>components</code> or <code>directives</code> options. The bundle can be tree-shaken, and apps that import components by name or through the resolver register nothing globally, so such a component would fail there while working everywhere on this website (which uses <code>app.use(BcqUi)</code>). Runs first in <code>npm run build:bundle</code>, which it stops on a missing registration.
+
+### The resolver: <code>npm run bcq:resolver</code>
+
+Writes <code>lib/resolver.js</code> (and its types), exported as <code>@martin.ivanov.brandcompete/bcq-ui/resolver</code>: a resolver for <code>unplugin-vue-components</code> that turns <code>&lt;bc-*&gt;</code> tags and <code>v-*</code> directives into named imports from the package. Its lists of component and directive names come from <code>src/bcq-ui/components/index.js</code> and <code>src/bcq-ui/directives/index.js</code>, so it never claims an app's own components. Runs at the end of <code>npm run build:bundle</code>.
+
 ### TypeScript types: <code>npm run bcq:types</code>
 
-Generates <code>src/bcq-ui-components.d.ts</code> from the <code>name</code>, <code>props</code> and <code>emits</code> of every component (including those of their mixins). It adds the components to Vue's <code>GlobalComponents</code>, so editors autocomplete and type-check <code>&lt;bc-*&gt;</code> tags and their props and events in templates. New components need nothing extra as long as they use the usual Options API shape. Runs as part of <code>npm run build:bundle</code>; never edit the generated file by hand.
+Generates <code>src/bcq-ui-components.d.ts</code> from the <code>name</code>, <code>props</code> and <code>emits</code> of every component (including those of their mixins). It adds the components to Vue's <code>GlobalComponents</code> and declares the named exports of every component and directive, so editors autocomplete and type-check <code>&lt;bc-*&gt;</code> tags and their props and events in templates. New components need nothing extra as long as they use the usual Options API shape. Runs as part of <code>npm run build:bundle</code>; never edit the generated file by hand.
 
 ### JetBrains IDE support: <code>npm run bcq:web-types</code>
 

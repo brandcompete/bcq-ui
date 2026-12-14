@@ -66,6 +66,8 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
 
 const DEFAULT_LABELS = {
   close: 'Close',
@@ -80,6 +82,10 @@ const LOW_BATTERY = 20
 
 export default {
   name: 'BcSystemBar',
+  components: {
+    BcContainer,
+    BcIcon
+  },
   mixins: [
     methods
   ],

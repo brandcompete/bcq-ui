@@ -9,9 +9,19 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcDivider from '../divider/divider.vue'
+import BcHeading from '../heading/heading.vue'
+import BcIcon from '../icon/icon.vue'
 
 export default {
   name: 'BcEmpty',
+  components: {
+    BcContainer,
+    BcDivider,
+    BcHeading,
+    BcIcon
+  },
   mixins: [
     methods
   ],

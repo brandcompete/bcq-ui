@@ -32,9 +32,13 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcReactiveStyle from '../reactive-style/reactive-style.vue'
 
 export default {
   name: 'BcBrandColor',
+  components: {
+    BcReactiveStyle
+  },
   mixins: [
     methods
   ],

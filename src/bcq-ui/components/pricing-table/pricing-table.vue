@@ -20,6 +20,8 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcBtnGroup from '../btn-group/btn-group.vue'
+import BcContainer from '../container/container.vue'
 
 // the period switch's name for screen readers
 const DEFAULT_LABELS = {
@@ -28,6 +30,10 @@ const DEFAULT_LABELS = {
 
 export default {
   name: 'BcPricingTable',
+  components: {
+    BcBtnGroup,
+    BcContainer
+  },
   mixins: [
     methods
   ],

@@ -8,9 +8,15 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcDivider from '../divider/divider.vue'
 
 export default {
   name: 'BcHeading',
+  components: {
+    BcContainer,
+    BcDivider
+  },
   mixins: [
     methods
   ],

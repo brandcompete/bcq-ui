@@ -20,9 +20,19 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcLazyImage from '../lazy-image/lazy-image.vue'
+import AspectRatio from '../../directives/aspect-ratio.js'
 
 export default {
   name: 'BcAmbientImage',
+  components: {
+    BcContainer,
+    BcLazyImage
+  },
+  directives: {
+    aspectRatio: AspectRatio
+  },
   mixins: [
     methods
   ],

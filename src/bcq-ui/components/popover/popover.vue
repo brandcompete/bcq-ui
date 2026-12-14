@@ -35,6 +35,9 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcCard from '../card/card.vue'
+import BcContainer from '../container/container.vue'
+import ScrollLock from '../../directives/scroll-lock.js'
 
 const PLACEMENTS = [
   'top',
@@ -64,6 +67,13 @@ const DIALOG_SIZE = 0.9
 
 export default {
   name: 'BcPopover',
+  components: {
+    BcCard,
+    BcContainer
+  },
+  directives: {
+    scrollLock: ScrollLock
+  },
   // attributes (e.g. class) go to the panel, not to the activator
   inheritAttrs: false,
   mixins: [

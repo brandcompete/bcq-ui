@@ -15,9 +15,15 @@
 <script>
 import { Fragment } from 'vue'
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 export default {
   name: 'BcMeterGroup',
+  components: {
+    BcContainer,
+    BcTextFieldLabel
+  },
   mixins: [
     methods
   ],

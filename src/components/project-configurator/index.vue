@@ -24,9 +24,12 @@
           <bc-checkbox v-model:checked="formData.pinia" label="Add Pinia" />
         </bc-grid-col>
         <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-checkbox v-model:checked="formData.autoImport" label="Import only the components you use (smaller bundle)" />
+        </bc-grid-col>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
           <bc-checkbox v-model:checked="formData.install" label="Install dependencies automatically" />
         </bc-grid-col>
-        <bc-grid-col :span="12" :class="['p-1']">
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
           <bc-checkbox v-model:checked="formData.force" label="Force create project in a non-empty folder" />
         </bc-grid-col>
       </bc-grid>
@@ -66,6 +69,7 @@ export default {
         router: true,
         axios: true,
         pinia: true,
+        autoImport: false,
         install: true,
         force: false
       }
@@ -84,6 +88,7 @@ export default {
         formData.router ? '--router' : '--no-router',
         formData.axios ? '--axios' : '--no-axios',
         formData.pinia ? '--pinia' : '--no-pinia',
+        formData.autoImport ? '--auto-import' : '--no-auto-import',
         formData.install ? '--install' : '--no-install',
         ...(formData.force ? ['--force'] : [])
       ].join(' ')

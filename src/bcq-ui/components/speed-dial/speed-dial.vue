@@ -13,6 +13,8 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcBtn from '../btn/btn.vue'
+import BcContainer from '../container/container.vue'
 
 // the trigger's name without a label
 const DEFAULT_LABELS = {
@@ -21,6 +23,10 @@ const DEFAULT_LABELS = {
 
 export default {
   name: 'BcSpeedDial',
+  components: {
+    BcBtn,
+    BcContainer
+  },
   mixins: [
     methods
   ],

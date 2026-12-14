@@ -7,9 +7,15 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
 
 export default {
   name: 'BcLazyImage',
+  components: {
+    BcContainer,
+    BcIcon
+  },
   mixins: [
     methods
   ],

@@ -33,9 +33,23 @@
 <script>
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
+import BcTableLayout from '../table-layout/table-layout.vue'
+import BcTableLayoutCell from '../table-layout-cell/table-layout-cell.vue'
+import BcTableLayoutRow from '../table-layout-row/table-layout-row.vue'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 export default {
   name: 'BcCheckbox',
+  components: {
+    BcContainer,
+    BcIcon,
+    BcTableLayout,
+    BcTableLayoutCell,
+    BcTableLayoutRow,
+    BcTextFieldLabel
+  },
   mixins: [
     methods,
     validation

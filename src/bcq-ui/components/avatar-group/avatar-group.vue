@@ -11,9 +11,17 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcAvatar from '../avatar/avatar.vue'
+import BcContainer from '../container/container.vue'
+import BcReactiveStyle from '../reactive-style/reactive-style.vue'
 
 export default {
   name: 'BcAvatarGroup',
+  components: {
+    BcAvatar,
+    BcContainer,
+    BcReactiveStyle
+  },
   mixins: [
     methods
   ],

@@ -53,6 +53,8 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 const DEFAULT_LABELS = {
   knob: 'Knob'
@@ -97,6 +99,10 @@ function decimals (number) {
 
 export default {
   name: 'BcKnob',
+  components: {
+    BcContainer,
+    BcTextFieldLabel
+  },
   mixins: [
     methods
   ],

@@ -16,9 +16,13 @@
 <script>
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 export default {
   name: 'BcRadioGroup',
+  components: {
+    BcTextFieldLabel
+  },
   mixins: [
     methods,
     validation

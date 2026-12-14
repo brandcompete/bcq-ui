@@ -55,6 +55,10 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcBtn from '../btn/btn.vue'
+import BcCard from '../card/card.vue'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
 
 // texts for screen readers
 const DEFAULT_LABELS = {
@@ -63,6 +67,12 @@ const DEFAULT_LABELS = {
 
 export default {
   name: 'BcPricingPlan',
+  components: {
+    BcBtn,
+    BcCard,
+    BcContainer,
+    BcIcon
+  },
   mixins: [
     methods
   ],

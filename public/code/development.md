@@ -17,8 +17,10 @@ $ npm run build:bundle
 $ npm run preview
 
 # Single steps (already part of the builds)
+$ npm run bcq:registrations
 $ npm run bcq:types
 $ npm run bcq:web-types
+$ npm run bcq:resolver
 $ npm run bcq:changelog
 $ npm run bcq:variables
 $ npm run bcq:llms

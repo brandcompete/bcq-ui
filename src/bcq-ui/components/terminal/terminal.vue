@@ -11,11 +11,17 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
 
 const LINE_TYPES = ['command', 'output', 'comment', 'success', 'warning', 'error']
 
 export default {
   name: 'BcTerminal',
+  components: {
+    BcContainer,
+    BcIcon
+  },
   mixins: [
     methods
   ],

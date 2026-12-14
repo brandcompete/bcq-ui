@@ -8,9 +8,13 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcTableLayout from '../table-layout/table-layout.vue'
 
 export default {
   name: 'BcList',
+  components: {
+    BcTableLayout
+  },
   mixins: [
     methods
   ],

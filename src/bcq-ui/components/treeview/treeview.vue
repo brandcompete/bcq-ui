@@ -58,6 +58,8 @@
 <script>
 import methods from '../../mixins/methods'
 import { fold } from '../command-palette/search.js'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
 
 const DEFAULT_LABELS = {
   loading: 'Loading…',
@@ -69,6 +71,10 @@ const TYPE_AHEAD_DELAY = 500
 
 export default {
   name: 'BcTreeview',
+  components: {
+    BcContainer,
+    BcIcon
+  },
   mixins: [
     methods
   ],

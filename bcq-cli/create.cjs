@@ -173,7 +173,7 @@ async function steps() {
     const exportRegex = /^(?:\/\/\s*)?export \{ default as (Bc\w+) \} from '\.\/[\w-]+'/
     const isComponentExport = line => {
       const match = line.match(exportRegex)
-      // BcqUi (installer) and BcApp are pinned at the top of the file
+      // BcApp is pinned at the top of the file (BcqUi, the installer, is no longer exported here)
       return match && !['BcqUi', 'BcApp'].includes(match[1]) ? match[1] : null
     }
     if (indexLines.some(line => line.match(exportRegex)?.[1] === exportName)) {

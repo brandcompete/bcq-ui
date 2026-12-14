@@ -6,6 +6,8 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
 
 const DEFAULT_LABELS = {
   loading: 'Loading'
@@ -13,6 +15,10 @@ const DEFAULT_LABELS = {
 
 export default {
   name: 'BcLoadingOverlay',
+  components: {
+    BcContainer,
+    BcIcon
+  },
   mixins: [
     methods
   ],

@@ -17,12 +17,18 @@ import './styles/colors.css'
 import './styles/tooltip.css'
 import './styles/css-slider.css'
 import './styles/liquid-glass.css'
+import Installer from './components/bcq-ui.js'
 import * as components from './components'
 
 function BcqUi (Vue) {
-  Vue.use(components.BcqUi, {
+  Vue.use(Installer, {
     components
   })
 }
 
 export default BcqUi
+
+// every component and directive by name, for apps that import (or auto-import) only what they use:
+// import { BcBtn, vTooltip } from '@martin.ivanov.brandcompete/bcq-ui'
+export * from './components'
+export * from './directives'

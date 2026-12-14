@@ -33,6 +33,9 @@
 <script>
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
+import BcCheckbox from '../checkbox/checkbox.vue'
+import BcContainer from '../container/container.vue'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 const DEFAULT_LABELS = {
   selectAll: 'Select all'
@@ -40,6 +43,11 @@ const DEFAULT_LABELS = {
 
 export default {
   name: 'BcCheckboxGroup',
+  components: {
+    BcCheckbox,
+    BcContainer,
+    BcTextFieldLabel
+  },
   mixins: [
     methods,
     validation

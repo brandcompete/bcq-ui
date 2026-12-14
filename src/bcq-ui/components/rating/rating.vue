@@ -49,6 +49,10 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
+import BcReactiveStyle from '../reactive-style/reactive-style.vue'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 const DEFAULT_LABELS = {
   item: '{value} of {items} stars',
@@ -58,6 +62,12 @@ const DEFAULT_LABELS = {
 
 export default {
   name: 'BcRating',
+  components: {
+    BcContainer,
+    BcIcon,
+    BcReactiveStyle,
+    BcTextFieldLabel
+  },
   mixins: [
     methods
   ],

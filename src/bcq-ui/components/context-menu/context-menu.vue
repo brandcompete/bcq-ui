@@ -34,6 +34,15 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
+import BcList from '../list/list.vue'
+import BcListItem from '../list-item/list-item.vue'
+import BcListItemContent from '../list-item-content/list-item-content.vue'
+import BcListItemContentSubTitle from '../list-item-content-sub-title/list-item-content-sub-title.vue'
+import BcListItemContentTitle from '../list-item-content-title/list-item-content-title.vue'
+import BcListItemIcon from '../list-item-icon/list-item-icon.vue'
+import BcPopover from '../popover/popover.vue'
 
 /**
  * config: {
@@ -56,6 +65,17 @@ import methods from '../../mixins/methods'
 
 export default {
   name: 'BcContextMenu',
+  components: {
+    BcContainer,
+    BcIcon,
+    BcList,
+    BcListItem,
+    BcListItemContent,
+    BcListItemContentSubTitle,
+    BcListItemContentTitle,
+    BcListItemIcon,
+    BcPopover
+  },
   mixins: [
     methods
   ],

@@ -1,7 +1,3 @@
-import  BcDropdown from './dropdown.vue'
-
-BcDropdown.install = (Vue) => {
-  Vue.component(BcDropdown.name, BcDropdown)
-}
+import BcDropdown from './dropdown.vue'
 
 export default BcDropdown

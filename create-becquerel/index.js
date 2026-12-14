@@ -106,6 +106,27 @@ const FEATURES = [
         ["  name: 'PageHelloWorld'\n", "  name: 'PageHelloWorld',\n  components: {\n    PiniaCounter\n  }\n"]
       ]
     }
+  },
+  // last: the other features insert their lines before app.use(BcqUi), which this one removes
+  {
+    name: 'auto-import',
+    message: 'Import only the Becquerel UI components you use (smaller bundle)?',
+    initialValue: false,
+    devDependencies: { 'unplugin-vue-components': '^32.1.0' },
+    edits: {
+      'src/main.js': [
+        ["import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'\n", ''],
+        ['app.use(BcqUi)\n\n', '// Becquerel UI: no app.use(BcqUi), the components and directives your templates use are imported\n// at build time (unplugin-vue-components in vite.config.js), so the bundle only contains those\n\n']
+      ],
+      'vite.config.js': [
+        ["import vue from '@vitejs/plugin-vue'\n", "import vue from '@vitejs/plugin-vue'\nimport Components from 'unplugin-vue-components/vite'\nimport { BcqUiResolver } from '@martin.ivanov.brandcompete/bcq-ui/resolver'\n"],
+        // dirs: [] leaves the app's own components to explicit imports
+        ['  plugins: [vue()', '  plugins: [\n    vue(),\n    // <bc-*> components and v-* directives in templates import themselves from Becquerel UI\n    Components({ dirs: [], resolvers: [BcqUiResolver()] })\n  ']
+      ],
+      'src/pages/hello-world.vue': [
+        installedLine('<span :class="[\'font-semibold\']">auto-import</span>: the Becquerel UI components and directives your templates use are imported at build time, nothing else ends up in the bundle')
+      ]
+    }
   }
 ]
 
@@ -124,6 +145,8 @@ Options:
   --no-axios       don't add axios + vue-axios
   --pinia          add Pinia without asking
   --no-pinia       don't add Pinia
+  --auto-import    import only the Becquerel UI components the templates use, without asking
+  --no-auto-import register all Becquerel UI components with app.use(BcqUi) (default)
   --install        install dependencies without asking
   --no-install     skip installing dependencies
   -f, --force      empty the target folder if it is not empty (keeps .git)
@@ -247,6 +270,9 @@ function applyFeature (root, feature, pkg) {
     copyDir(overlay, root)
   }
   Object.assign(pkg.dependencies, feature.dependencies)
+  if (feature.devDependencies) {
+    pkg.devDependencies = { ...pkg.devDependencies, ...feature.devDependencies }
+  }
   applyEdits(root, feature.edits || {}, `Feature "${feature.name}"`)
 }
 
@@ -490,6 +516,7 @@ async function main () {
   }
   removeAnchorLines(root)
   pkg.dependencies = sortKeys(pkg.dependencies)
+  pkg.devDependencies = sortKeys(pkg.devDependencies)
   writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`)
   const extras = [typescript ? 'TypeScript' : null, ...features.map(({ name }) => name)].filter(Boolean)
   p.log.success(`Project created in ${root}${extras.length ? ` (with ${extras.join(', ')})` : ''}`)

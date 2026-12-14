@@ -6,9 +6,13 @@
 <script>
 import methods from '../../mixins/methods'
 import quill from 'quill'
+import BcContainer from '../container/container.vue'
 
 export default {
   name: 'BcEditor',
+  components: {
+    BcContainer
+  },
   mixins: [
     methods
   ],

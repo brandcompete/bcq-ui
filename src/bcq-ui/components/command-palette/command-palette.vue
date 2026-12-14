@@ -125,6 +125,13 @@
 <script>
 import methods from '../../mixins/methods'
 import { matchItem, toTerms, toSegments, parseShortcut, matchesShortcut, shortcutKeys } from './search.js'
+import BcCard from '../card/card.vue'
+import BcContainer from '../container/container.vue'
+import BcDivider from '../divider/divider.vue'
+import BcIcon from '../icon/icon.vue'
+import BcKbd from '../kbd/kbd.vue'
+import BcTextField from '../text-field/text-field.vue'
+import ScrollLock from '../../directives/scroll-lock.js'
 
 const DEFAULT_LABELS = {
   dialog: 'Command palette',
@@ -138,6 +145,17 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 
 export default {
   name: 'BcCommandPalette',
+  components: {
+    BcCard,
+    BcContainer,
+    BcDivider,
+    BcIcon,
+    BcKbd,
+    BcTextField
+  },
+  directives: {
+    scrollLock: ScrollLock
+  },
   mixins: [
     methods
   ],

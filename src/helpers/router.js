@@ -15,7 +15,6 @@ const PageBcDeployment = () => import('../pages/getting-started/deployment.vue')
 const PageBcPublishing = () => import('../pages/getting-started/publishing.vue')
 const PageBcReleaseNotes = () => import('../pages/getting-started/release-notes.vue')
 const PageBcRoadmap = () => import('../pages/getting-started/roadmap.vue')
-const PageBcBundler = () => import('../pages/getting-started/bundler.vue')
 const PageBcProjectConfigurator = () => import('../pages/getting-started/project-configurator.vue')
 
 // content
@@ -212,14 +211,6 @@ const routes = [{
   icon: 'message-text',
   name: 'PageBcReleaseNotes',
   meta: meta.releaseNotes
-}, {
-  path: '/getting-started/bundler',
-  component: PageBcBundler,
-  render: false,
-  category: 'getting-started',
-  icon: 'package-variant',
-  name: 'PageBcBundler',
-  meta: meta.bundler
 }, {
   path: '/content/app',
   component: PageBcApp,

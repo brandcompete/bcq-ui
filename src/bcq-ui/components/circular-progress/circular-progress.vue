@@ -33,6 +33,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 const DEFAULT_LABELS = {
   progress: 'Progress'
@@ -44,6 +45,9 @@ const CENTER = VIEW_SIZE / 2
 
 export default {
   name: 'BcCircularProgress',
+  components: {
+    BcTextFieldLabel
+  },
   mixins: [
     methods
   ],

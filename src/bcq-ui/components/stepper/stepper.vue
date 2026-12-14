@@ -73,6 +73,8 @@
 import { Fragment, camelize } from 'vue'
 import methods from '../../mixins/methods'
 import BcStepperActions from './stepper-actions.vue'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
 
 // read after a step's label (its icon only shows it)
 const DEFAULT_LABELS = {
@@ -87,7 +89,9 @@ const hyphenate = str => str.replace(/\B([A-Z])/g, '-$1').toLowerCase()
 export default {
   name: 'BcStepper',
   components: {
-    BcStepperActions
+    BcStepperActions,
+    BcContainer,
+    BcIcon
   },
   mixins: [
     methods

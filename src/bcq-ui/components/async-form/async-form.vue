@@ -25,12 +25,16 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
 
 // what can take the focus in a field without a focus() method of its own
 const FOCUSABLE = 'input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), [tabindex="0"], button:not([disabled])'
 
 export default {
   name: 'BcAsyncForm',
+  components: {
+    BcContainer
+  },
   mixins: [
     methods
   ],

@@ -44,6 +44,23 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcAsyncForm from '../async-form/async-form.vue'
+import BcAvatar from '../avatar/avatar.vue'
+import BcBtn from '../btn/btn.vue'
+import BcCard from '../card/card.vue'
+import BcCardText from '../card-text/card-text.vue'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
+import BcList from '../list/list.vue'
+import BcListItem from '../list-item/list-item.vue'
+import BcListItemContent from '../list-item-content/list-item-content.vue'
+import BcListItemContentSubTitle from '../list-item-content-sub-title/list-item-content-sub-title.vue'
+import BcListItemContentTitle from '../list-item-content-title/list-item-content-title.vue'
+import BcListItemIcon from '../list-item-icon/list-item-icon.vue'
+import BcTableLayout from '../table-layout/table-layout.vue'
+import BcTableLayoutCell from '../table-layout-cell/table-layout-cell.vue'
+import BcTableLayoutRow from '../table-layout-row/table-layout-row.vue'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 const DEFAULT_LABELS = {
   clear: 'Remove all files',
@@ -52,6 +69,25 @@ const DEFAULT_LABELS = {
 
 export default {
   name: 'BcUpload',
+  components: {
+    BcAsyncForm,
+    BcAvatar,
+    BcBtn,
+    BcCard,
+    BcCardText,
+    BcContainer,
+    BcIcon,
+    BcList,
+    BcListItem,
+    BcListItemContent,
+    BcListItemContentSubTitle,
+    BcListItemContentTitle,
+    BcListItemIcon,
+    BcTableLayout,
+    BcTableLayoutCell,
+    BcTableLayoutRow,
+    BcTextFieldLabel
+  },
   mixins: [
     methods
   ],

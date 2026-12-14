@@ -14,7 +14,6 @@ const icons = {
   slots: 'application',
   events: 'lightning-bolt',
   methods: 'function-variant',
-  bundler: 'package-variant',
   search: 'magnify',
   filter: 'filter',
   link: 'web',

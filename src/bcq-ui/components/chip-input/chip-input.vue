@@ -15,9 +15,23 @@
 <script>
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
+import BcChip from '../chip/chip.vue'
+import BcContainer from '../container/container.vue'
+import BcGrid from '../grid/grid.vue'
+import BcGridCol from '../grid-col/grid-col.vue'
+import BcTextField from '../text-field/text-field.vue'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 export default {
   name: 'BcChipInput',
+  components: {
+    BcChip,
+    BcContainer,
+    BcGrid,
+    BcGridCol,
+    BcTextField,
+    BcTextFieldLabel
+  },
   mixins: [
     methods,
     validation

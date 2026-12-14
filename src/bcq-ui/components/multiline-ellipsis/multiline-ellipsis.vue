@@ -5,9 +5,13 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
 
 export default {
   name: 'BcMultilineEllipsis',
+  components: {
+    BcContainer
+  },
   mixins: [
     methods
   ],

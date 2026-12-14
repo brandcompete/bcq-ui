@@ -9,9 +9,15 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcTableLayout from '../table-layout/table-layout.vue'
+import BcTableLayoutRow from '../table-layout-row/table-layout-row.vue'
 
 export default {
   name: 'BcToolbar',
+  components: {
+    BcTableLayout,
+    BcTableLayoutRow
+  },
   mixins: [
     methods
   ],

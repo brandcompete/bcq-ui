@@ -36,9 +36,29 @@
 <script>
 import methods from '../../mixins/methods'
 import cardProps from '../card/mixins/card-props.js'
+import BcCard from '../card/card.vue'
+import BcCardText from '../card-text/card-text.vue'
+import BcContainer from '../container/container.vue'
+import BcDivider from '../divider/divider.vue'
+import BcHeading from '../heading/heading.vue'
+import BcIcon from '../icon/icon.vue'
+import BcTableLayout from '../table-layout/table-layout.vue'
+import BcTableLayoutCell from '../table-layout-cell/table-layout-cell.vue'
+import BcTableLayoutRow from '../table-layout-row/table-layout-row.vue'
 
 export default {
   name: 'BcKpi',
+  components: {
+    BcCard,
+    BcCardText,
+    BcContainer,
+    BcDivider,
+    BcHeading,
+    BcIcon,
+    BcTableLayout,
+    BcTableLayoutCell,
+    BcTableLayoutRow
+  },
   mixins: [
     methods,
     cardProps

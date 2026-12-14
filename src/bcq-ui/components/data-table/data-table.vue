@@ -183,6 +183,20 @@ import {
 } from 'vue'
 import methods from '../../mixins/methods'
 import { ISO_DATE, toIso } from '../calendar/dates.js'
+import BcBtnGroup from '../btn-group/btn-group.vue'
+import BcCheckbox from '../checkbox/checkbox.vue'
+import BcContainer from '../container/container.vue'
+import BcDatePicker from '../date-picker/date-picker.vue'
+import BcDropdown from '../dropdown/dropdown.vue'
+import BcGrid from '../grid/grid.vue'
+import BcGridCol from '../grid-col/grid-col.vue'
+import BcIcon from '../icon/icon.vue'
+import BcList from '../list/list.vue'
+import BcListItem from '../list-item/list-item.vue'
+import BcListItemContent from '../list-item-content/list-item-content.vue'
+import BcPager from '../pager/pager.vue'
+import BcPopover from '../popover/popover.vue'
+import BcTextField from '../text-field/text-field.vue'
 
 /**
  * headers:
@@ -256,6 +270,22 @@ const NUMBER_PATTERN = /^[^\d\s-]{0,3}\s?-?(\d+|\d{1,3}(,\d{3})+)(\.\d+)?\s?[^\d
 
 export default {
   name: 'BcDataTable',
+  components: {
+    BcBtnGroup,
+    BcCheckbox,
+    BcContainer,
+    BcDatePicker,
+    BcDropdown,
+    BcGrid,
+    BcGridCol,
+    BcIcon,
+    BcList,
+    BcListItem,
+    BcListItemContent,
+    BcPager,
+    BcPopover,
+    BcTextField
+  },
   mixins: [
     methods
   ],

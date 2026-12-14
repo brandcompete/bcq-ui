@@ -57,6 +57,9 @@
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
 import { clamp, decimalsOf, makeFormatter, parseNumber, roundTo, stepValue } from './numbers.js'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
+import BcTextField from '../text-field/text-field.vue'
 
 const DEFAULT_LABELS = {
   decrement: 'Decrease',
@@ -69,6 +72,11 @@ const HOLD_INTERVAL = 60
 
 export default {
   name: 'BcNumberField',
+  components: {
+    BcContainer,
+    BcIcon,
+    BcTextField
+  },
   mixins: [
     methods,
     validation

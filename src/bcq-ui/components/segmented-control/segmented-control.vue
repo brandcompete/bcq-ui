@@ -33,9 +33,15 @@
 <script>
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
+import BcBtnGroup from '../btn-group/btn-group.vue'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 export default {
   name: 'BcSegmentedControl',
+  components: {
+    BcBtnGroup,
+    BcTextFieldLabel
+  },
   mixins: [
     methods,
     validation

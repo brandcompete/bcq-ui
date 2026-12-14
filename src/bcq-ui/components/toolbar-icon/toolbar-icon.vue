@@ -6,9 +6,13 @@
 <script>
 import methods from '../../mixins/methods'
 import toolbarComputed from '../toolbar/mixins/computed.js'
+import BcTableLayoutCell from '../table-layout-cell/table-layout-cell.vue'
 
 export default {
   name: 'BcToolbarIcon',
+  components: {
+    BcTableLayoutCell
+  },
   mixins: [
     methods,
     toolbarComputed

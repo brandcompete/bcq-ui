@@ -75,6 +75,10 @@
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
 import { fold, matchItem, toSegments, toTerms } from '../command-palette/search.js'
+import BcContainer from '../container/container.vue'
+import BcIcon from '../icon/icon.vue'
+import BcPopover from '../popover/popover.vue'
+import BcTextField from '../text-field/text-field.vue'
 
 const DEFAULT_LABELS = {
   suggestions: 'Suggestions',
@@ -87,6 +91,12 @@ const DEFAULT_LABELS = {
 
 export default {
   name: 'BcAutocomplete',
+  components: {
+    BcContainer,
+    BcIcon,
+    BcPopover,
+    BcTextField
+  },
   mixins: [
     methods,
     validation

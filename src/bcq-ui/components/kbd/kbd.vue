@@ -3,9 +3,17 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcContainer from '../container/container.vue'
+import AspectRatio from '../../directives/aspect-ratio.js'
 
 export default {
   name: 'BcKbd',
+  components: {
+    BcContainer
+  },
+  directives: {
+    aspectRatio: AspectRatio
+  },
   mixins: [
     methods
   ],

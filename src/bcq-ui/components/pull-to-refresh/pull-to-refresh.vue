@@ -16,6 +16,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcIcon from '../icon/icon.vue'
 
 const DEFAULT_LABELS = {
   refreshing: 'Refreshing…'
@@ -49,6 +50,9 @@ const canScrollUp = element => {
 
 export default {
   name: 'BcPullToRefresh',
+  components: {
+    BcIcon
+  },
   mixins: [
     methods
   ],
