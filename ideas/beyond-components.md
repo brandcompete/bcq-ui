@@ -109,15 +109,6 @@ requests from users' apps. A mailing list needs a sign-up form and a provider, a
 
 Suggested start, if picked up: 1 and 2 (cheapest, reach the actual users), then 3 and 4.
 
-## 7. Smaller bundles: importable components and auto-import
-
-Status: **built** on the branch `dev/importable_components` (2026-12-14), for the next minor version; not released yet.
-Question behind it (2026-12-09): should a second `create` package scaffold apps with a custom bundle? No: the size
-came from how the library was packaged, so the fix is in the library, and `create-becquerel` got one more option.
-
-Why: the bundle grew from 53 KB gzipped JS (3.6.0, 2026-12-04) to 136 KB (3.20.0, 2026-12-14), plus ~37 KB CSS, and
-`app.use(BcqUi)`, the only way in, put all of it into every app.
-
 What was done:
 
 1. **Importable components.** Every component registers the `bc-*` components and directives its template uses in
