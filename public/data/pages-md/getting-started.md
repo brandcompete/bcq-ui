@@ -1,6 +1,7 @@
 Below are a few simple steps to help you get started quickly with BCQ. Once you’ve completed them, make sure
 to review the following components and guides:
 
+- <a href="/getting-started/ai-assistants" v-link>AI Coding Assistants</a>
 - <a href="/getting-started/project-configurator" v-link>Project Configurator</a>
 - <a href="/content/app" v-link>App Component</a>
 - <a href="/content/layout" v-link>Layout Component</a>
