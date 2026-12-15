@@ -47,8 +47,8 @@ Noted on 2026-12-08.
   `ideas/beyond-components.md`; today `rule-messages` on the form); `<bc-chip-input>` has no `validate()` method
   (its `validate` prop, which checks single chips, takes the name), only `resetValidation()` and the form's.
 
-A combined date-time picker is listed under the date and time follow-ups below; `bc-editor` (out only temporarily)
-would come back as a form component too.
+A combined date-time picker is listed under the date and time follow-ups below; `bc-editor`'s validation is under its
+follow-ups (4.4).
 
 ## 3. Follow-ups for the date and time components
 
@@ -65,8 +65,7 @@ Considered while building `bc-calendar`, `bc-date-picker` and `bc-time-picker`:
 Collected on 2026-12-11; names are suggestions. Each entry lists the planned API (props in alphabetical order besides
 the common ones, which every component takes where they make sense: `color`, `variant`, `size`, `roundness`,
 `elevation`, `disabled`, `inert`, `icon-provider`, `labels` for screen reader texts). Suggested order, by value and
-effort: inner loading overlay, floating action button, chat
-message, editor.
+effort: inner loading overlay, chat message (the floating action button and the editor are built).
 
 ### 4.1 Inner loading overlay (`contained` on `<bc-loading-overlay>`)
 
@@ -101,27 +100,23 @@ One message bubble of a chat or comment thread, for support widgets and AI assis
 - **Accessibility**: messages as list items of a `role="log"` container (a future `<bc-chat>` list, which would also
   keep the scroll at the bottom while new messages come in); the status and time as text for screen readers.
 
-### 4.4 `<bc-editor>` without Quill
+### 4.4 `<bc-editor>` follow-ups
 
-`bc-editor` is out only temporarily; it comes back without Quill as a dependency (Quill brings its own CSS, an old
-release cycle and about 200 kB). Keep its current API (`v-model:value` as HTML, `placeholder`, `height`, `toolbars`,
-`tools-color`, `tools-color-active`, `disabled`, `inert`) so existing code keeps working.
+Built on 2026-12-15 (`contenteditable` + `execCommand`, no dependencies). Decided with the user: `execCommand` for
+inline formats, lists, alignment, indentation and undo/redo (deprecated, but in every browser, and it keeps the native
+undo stack), own code for links, images, styles, pasting and sanitizing; only the new `{ items: [...] }` toolbar
+format (Quill's arrays not accepted); images from the computer only as the `upload-image` event (the app uploads and
+calls `insert(url)`); the styles are Normal, Heading 1-6, Quote and Code (no Title).
 
-- **Approach**: a `contenteditable` element with the Selection/Range APIs and a small own command layer for the
-  formats (bold, italic, underline, strike, headings, lists, quote, code, links, alignment, clear formatting);
-  `document.execCommand` is deprecated and inconsistent, so it is used only where no alternative exists (undo history
-  needs a small own stack then). Pasted and emitted HTML goes through an allowlist sanitizer (tags and attributes the
-  toolbar can produce, `href`s without `javascript:`).
-- **More props**: `formats` (Array: the allowed formats, which also limits pasting), `max-length` (Number, characters,
-  with a counter), `output` (`'html'` | `'text'` | `'markdown'`), `readonly`, `spellcheck`.
-- **Slots**: `toolbar` (custom toolbar, given the commands and their active states), `toolbar-start`, `toolbar-end`,
-  `footer`.
-- **Events**: `update:value`, `change` (on blur), `focus`, `blur`, `selection-change` (active formats), `paste`
-  (cancelable).
-- **Methods**: `focus()`, `blur()`, `exec(command, value)`, `getText()`, `getHTML()`, `insertHTML(html)` (sanitized),
-  `undo()`, `redo()`, `clear()`.
-- **Accessibility**: the area `role="textbox"` with `aria-multiline`, named by the label; the toolbar `role="toolbar"`
-  with a roving tabindex and `aria-pressed` buttons; keyboard shortcuts (Ctrl/⌘+B, I, U, K, Z, Shift+Z) shown in the
-  button titles.
-- **Alternative**: if a full rich-text model (tables, collaborative editing, mentions) is ever needed, a headless
-  editor such as Tiptap/ProseMirror as an optional peer dependency; for the formats above the own layer is smaller.
+- **Validation**: the shared validation mixin (`rules`, `validate-on`, inside `<bc-async-form>`), and `max-length`
+  with a counter (the `footer` slot can hold one meanwhile).
+- **Output formats**: `output` `'text'` / `'markdown'`; a `formats` prop limiting the tools and pasted content.
+- **Toolbar keyboard**: a single Tab stop (WAI-ARIA toolbar roving tabindex); now every control keeps its Tab stop
+  and Left/Right move between them (the alignment radio group keeps its arrows).
+- **Tables**, mentions, collaborative editing: only with a headless editor (Tiptap/ProseMirror) as an optional peer
+  dependency.
+- **Images**: resizing and alignment of inserted images (handles, selection logic); drag and drop / pasting of
+  image files (as `upload-image`; a pasted screenshot is lost today).
+- **Markdown-style typing**: `# ` becomes a heading, `- ` a list, `**bold**` bold; must not fire when unwanted
+  (undoable, off in code blocks).
+- **Find and replace**: rarely needed in form-sized editors.

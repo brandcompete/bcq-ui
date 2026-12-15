@@ -73,7 +73,7 @@
                     <bc-icon :name="value.includes(item[valueKey]) ? iconMultipleChecked : iconMultipleUnchecked" :provider="iconProvider" />
                   </bc-table-layout-cell>
                   <bc-table-layout-cell :class="[cellPadding]" x-align="left">
-                    <bc-container :class="['truncate']" v-text="item[labelKey]" />
+                    <bc-container :class="['truncate']" :style="item.style" v-text="item[labelKey]" />
                   </bc-table-layout-cell>
                 </bc-table-layout-row>
               </bc-table-layout>

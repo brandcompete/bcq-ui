@@ -61,7 +61,6 @@ const PageBcContextMenu = () => import('../pages/ui/context-menu.vue')
 const PageBcDataTable = () => import('../pages/ui/data-table.vue')
 const PageBcDialogBox = () => import('../pages/ui/dialog-box.vue')
 const PageBcDivider = () => import('../pages/ui/divider.vue')
-// import PageBcEditor from '../pages/ui/editor.vue'
 const PageBcEmpty = () => import('../pages/ui/empty.vue')
 const PageBcFab = () => import('../pages/ui/fab.vue')
 const PageBcFlag = () => import('../pages/ui/flag.vue')
@@ -104,6 +103,7 @@ const PageBcCheckboxGroup = () => import('../pages/forms/checkbox-group.vue')
 const PageBcChipInput = () => import('../pages/forms/chip-input.vue')
 const PageBcDatePicker = () => import('../pages/forms/date-picker.vue')
 const PageBcDropdown = () => import('../pages/forms/dropdown.vue')
+const PageBcEditor = () => import('../pages/forms/editor.vue')
 const PageBcKnob = () => import('../pages/forms/knob.vue')
 const PageBcNumberField = () => import('../pages/forms/number-field.vue')
 const PageBcOtpInput = () => import('../pages/forms/otp-input.vue')
@@ -1013,6 +1013,14 @@ const routes = [{
   name: 'PageBcRating',
   meta: meta.rating
 }, {
+  path: '/forms/editor',
+  component: PageBcEditor,
+  render: true,
+  category: 'forms',
+  icon: 'text-box-edit-outline',
+  name: 'PageBcEditor',
+  meta: meta.editor
+}, {
   path: '/forms/segmented-control',
   component: PageBcSegmentedControl,
   render: true,
@@ -1148,6 +1156,11 @@ const routes = [{
   icon: 'tooltip',
   name: 'PageBcTooltipDirective',
   meta: meta.tooltipDirective
+}, {
+  // moved from the ui category (3.23.0)
+  path: '/ui/editor',
+  redirect: '/forms/editor',
+  render: false
 }, {
   // moved from the ui category (3.8.0)
   path: '/ui/rating',

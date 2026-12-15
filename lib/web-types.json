@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.22.0",
+  "version": "3.23.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -4457,7 +4457,7 @@
             {
               "name": "content-overflow",
               "type": "string",
-              "description": "CSS <code>overflow</code> of the content area, e.g. <code>'auto'</code> together with <code>content-height</code>. Always <code>'auto'</code> in <code>full-screen</code> mode"
+              "description": "CSS <code>overflow</code> of the content area; scrolling (<code>'auto'</code>) when not set, so content taller than the screen scrolls below the title bar (the dialog box is at most the screen's height minus 32px). Always <code>'auto'</code> in <code>full-screen</code> mode"
             },
             {
               "name": "content-padding",
@@ -4515,7 +4515,7 @@
               "name": "min-width",
               "type": "string",
               "default": "'480px'",
-              "description": "CSS <code>min-width</code> of the dialog box. Ignored in <code>full-screen</code> mode"
+              "description": "CSS <code>min-width</code> of the dialog box, at most the screen's width minus 32px. Ignored in <code>full-screen</code> mode"
             },
             {
               "name": "modal",
@@ -4721,7 +4721,7 @@
               "name": "items",
               "type": "any[]",
               "default": "[]",
-              "description": "Items array, <code>[{ label: String | Number, value: String | Number }]</code>. Check also the <code>labelKey</code> and <code>valueKey</code> props and the <code>v-model:value</code>"
+              "description": "Items array, <code>[{ label: String | Number, value: String | Number }]</code>; an item's optional <code>style</code> object styles its label in the list (e.g. a font shown in its own font). Check also the <code>labelKey</code> and <code>valueKey</code> props and the <code>v-model:value</code>"
             },
             {
               "name": "items-zindex",
@@ -4868,6 +4868,271 @@
             {
               "name": "bottom",
               "description": "Bottom slot"
+            }
+          ]
+        },
+        {
+          "name": "BcEditor",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcEditor"
+          },
+          "description": "The <code>editor</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">form component</a> is a rich text (WYSIWYG) editor without dependencies. Its toolbar, built from <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">button groups</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdowns</a> and <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color pickers</a>, covers text styles, fonts and sizes, colors, alignments, lists, links and images, with keyboard shortcuts, and takes your own tools. The value is sanitized HTML, pasted content included. Images come from the computer (your app uploads them), a library on your server or an address, and an optional code view edits the HTML directly. Every text, tool names included, can be translated through <code>labels</code>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/editor/",
+          "props": [
+            {
+              "name": "characters",
+              "type": "any[]",
+              "description": "The special characters dialog's groups, <code>[{ label: 'Currency', items: ['€', '£'] }]</code>. By default punctuation, currency, math, arrows, Greek and symbols"
+            },
+            {
+              "name": "code-view",
+              "type": "boolean",
+              "default": "false",
+              "description": "Small tabs under the text switch between the visual editor and its HTML, indented by its block structure (lists, quotes) for reading; the value itself stays compact"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'secondary'",
+              "description": "One of the UI colors, for the toolbar buttons"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'none'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+            },
+            {
+              "name": "fonts",
+              "type": "any[]",
+              "description": "The font dropdown's fonts, <code>[{ value: 'Georgia, serif', label: 'Georgia' }]</code>, each shown in its own font; <code>value: ''</code> is the editor's own font. By default fonts found on every system"
+            },
+            {
+              "name": "fullscreen",
+              "type": "boolean",
+              "default": "false",
+              "description": "Fills the window with the editor (also the <code>fullscreen</code> tool, ⌘⇧F / Ctrl+Shift+F); Escape leaves it, the page under it doesn't scroll"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "description": "A fixed height of the text area, e.g. <code>'400px'</code>; otherwise it grows from <code>min-height</code> to <code>max-height</code>"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "Text under the editor, also its description for screen readers"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon font"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to inert"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The editor's label, also the text area's name for screen readers"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Every text of the editor, merged over the English defaults, so a partial object works: <code>tools</code> names the tools by tool name (buttons, their hints with the shortcut added, dropdowns; <code>{ bold: 'Fett', 'line-height': 'Zeilenabstand' }</code>), <code>cases</code> the letter case items (<code>upper</code>, <code>lower</code>, <code>title</code>, <code>sentence</code>), the other keys the dialogs, code view and screen reader texts (<code>toolbar</code>, <code>area</code>, <code>alignment</code>, <code>modes</code>, <code>visual</code>, <code>code</code>, <code>cancel</code>, <code>link*</code>, <code>image*</code>, <code>charactersTitle</code>, <code>noBreakSpace</code>, <code>more</code>). A <code>label</code> on a toolbar item wins over <code>tools</code>; dropdown items (styles, fonts, sizes, line heights) and the special character groups are translated through their own props"
+            },
+            {
+              "name": "line-heights",
+              "type": "any[]",
+              "description": "The line height dropdown's values, <code>[{ value: '1.5', label: '1.5' }]</code>, set on the selected paragraphs; <code>value: ''</code> removes it. By default Default, 1, 1.15, 1.5, 2 and 2.5"
+            },
+            {
+              "name": "load-images",
+              "type": "(...args: any[]) => any",
+              "description": "Shows a library tab in the image dialog: a function returning (a Promise of) <code>[{ src, thumbnail, name }]</code>, called each time the dialog opens"
+            },
+            {
+              "name": "max-height",
+              "type": "string",
+              "default": "'600px'",
+              "description": "The text area's maximum height; it scrolls beyond"
+            },
+            {
+              "name": "max-image-size",
+              "type": "number",
+              "description": "The largest image file (bytes) the image dialog accepts from the computer"
+            },
+            {
+              "name": "min-height",
+              "type": "string",
+              "default": "'200px'",
+              "description": "The text area's minimum height"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "default": "'visual'",
+              "description": "<code>'visual'</code> or <code>'code'</code> (the HTML as text, with <code>code-view</code>)"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Adds a hidden input with the HTML, for forms"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "description": "Shown while the text is empty"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "The text can be read and selected, but not changed"
+            },
+            {
+              "name": "resizable",
+              "type": "boolean",
+              "default": "true",
+              "description": "The text area's height can be dragged at its bottom right corner, between <code>min-height</code> and <code>max-height</code>; the visual and HTML views keep the same height"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "selected-variant",
+              "type": "string",
+              "default": "'soft'",
+              "description": "The variant of pressed toolbar buttons (bold on, the current alignment, ...)"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "The toolbar buttons' size"
+            },
+            {
+              "name": "sizes",
+              "type": "any[]",
+              "description": "The font size dropdown's sizes, <code>[{ value: '18px', label: '18' }]</code>, written as <code>font-size</code> styles; <code>value: ''</code> removes the size (the text style's own). By default Default and 12 to 48 pixels"
+            },
+            {
+              "name": "spellcheck",
+              "type": "boolean",
+              "default": "true",
+              "description": "The browser's spell checking"
+            },
+            {
+              "name": "styles",
+              "type": "any[]",
+              "description": "The text style dropdown's styles, <code>[{ value: 'h2', label: 'Heading' }]</code> (block tags); by default Normal, Heading 1-6, Quote and Code"
+            },
+            {
+              "name": "swatches",
+              "type": "any[]",
+              "default": "['#000000', '#5f6368', '#d32f2f', '#f57c00', '#fbc02d', '#388e3c', '#1976d2', '#7b1fa2', '#ffffff', '#ffcdd2', '#ffe0b2', '#fff176', '#c8e6c9', '#bbdefb', '#e1bee7']",
+              "description": "The colors offered by the text and highlight color pickers"
+            },
+            {
+              "name": "toolbar-overflow",
+              "type": "string",
+              "default": "'more'",
+              "description": "<code>'more'</code>: tool groups that don't fit in <code>toolbar-rows</code> rows go behind a more button, opening a row of their own; <code>'wrap'</code>: the toolbar wraps onto as many rows as needed"
+            },
+            {
+              "name": "toolbar-rows",
+              "type": "number",
+              "default": "2",
+              "description": "Rows the toolbar fills before the more button (<code>toolbar-overflow=\"more\"</code>)"
+            },
+            {
+              "name": "toolbars",
+              "type": "any[]",
+              "default": "[ { items: ['undo', 'redo', 'print', 'zoom', 'fullscreen'] }, { items: ['cut', 'copy', 'paste', 'paste-text'] }, { items: ['bold', 'italic', 'underline', 'strike', 'superscript', 'subscript', 'code'] }, { items: ['color', 'highlight'] }, { items: ['align-left', 'align-center', 'align-right', 'align-justify'] }, { items: ['style', 'font', 'size'] }, { items: ['line-height', 'case'] }, { items: ['bullet-list', 'ordered-list', 'outdent', 'indent'] }, { items: ['link', 'image', 'characters', 'horizontal-line', 'clear'] } ]",
+              "description": "The toolbar groups, <code>[{ items: ['bold', 'italic'] }]</code>. An item is a built-in tool's name (<code>undo</code>, <code>redo</code>, <code>print</code>, <code>zoom</code>, <code>fullscreen</code>, <code>cut</code>, <code>copy</code>, <code>paste</code>, <code>paste-text</code> (without formatting), <code>style</code>, <code>font</code>, <code>size</code>, <code>line-height</code>, <code>case</code> (letter case), <code>bold</code>, <code>italic</code>, <code>underline</code>, <code>strike</code>, <code>superscript</code>, <code>subscript</code>, <code>code</code> (inline), <code>color</code>, <code>highlight</code>, <code>align-left</code>, <code>align-center</code>, <code>align-right</code>, <code>align-justify</code>, <code>bullet-list</code>, <code>ordered-list</code>, <code>outdent</code>, <code>indent</code>, <code>link</code>, <code>image</code>, <code>characters</code> (special characters), <code>horizontal-line</code>, <code>clear</code>) or an object overriding its <code>label</code>, <code>icon</code> or <code>shortcut</code> (<code>'mod+b'</code>: ⌘ on macOS, Ctrl elsewhere). A user-defined tool is <code>{ name, icon, label, shortcut, action: editor => ... }</code>; without <code>action</code> it only emits <code>tool</code>. By default every built-in tool"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "default": "''",
+              "description": "The text as HTML, sanitized: only the tags, attributes and inline styles the tools make are kept (no scripts, event handlers or <code>javascript:</code> links); an empty text is <code>''</code>"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'ghost'",
+              "description": "One of the UI color variants, for the toolbar buttons"
+            },
+            {
+              "name": "zoom-levels",
+              "type": "any[]",
+              "default": "[50, 75, 90, 100, 125, 150, 200]",
+              "description": "The zoom dropdown's levels in percent; zoom only changes the view"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>, on every change"
+              },
+              {
+                "name": "update:mode",
+                "description": "Emitted on updating the <code>v-model:mode</code>"
+              },
+              {
+                "name": "update:fullscreen",
+                "description": "Emitted on updating the <code>v-model:fullscreen</code>"
+              },
+              {
+                "name": "change",
+                "description": "Emitted when the focus leaves the editor with a changed text"
+              },
+              {
+                "name": "focus",
+                "description": "Emitted when the text area gets the focus"
+              },
+              {
+                "name": "blur",
+                "description": "Emitted when the text area loses the focus"
+              },
+              {
+                "name": "selection-change",
+                "description": "Emitted when the formats at the selection change: <code>{ bold, italic, underline, strike, 'bullet-list', 'ordered-list', link, align, style, font, size, 'line-height', superscript, subscript, code }</code>"
+              },
+              {
+                "name": "paste",
+                "description": "Emitted on pasting (keys, menu or the paste button; <code>$event</code> is <code>null</code> for the button), with <code>{ html, text, $event, preventDefault }</code>: calling <code>preventDefault()</code> keeps the editor from inserting it (e.g. to insert it differently); otherwise it is sanitized and inserted"
+              },
+              {
+                "name": "upload-image",
+                "description": "Emitted when an image file is chosen from the computer in the image dialog, with <code>{ file, alt, insert }</code>: upload the file and call <code>insert(url)</code> to put it where the selection was"
+              },
+              {
+                "name": "tool",
+                "description": "Emitted when a user-defined tool runs, with <code>{ name, tool }</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "footer",
+              "description": "Content at the start of the editor's footer (e.g. a character count), next to the code view tabs"
             }
           ]
         },

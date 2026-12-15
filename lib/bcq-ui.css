@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.22.0
+ * Becquerel UI for Vue3 v3.23.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -8401,6 +8401,19 @@ body
 {
   transform: translate(-50%, -50%) scale(1);
 }
+
+/* never taller than the screen: the title bar stays in view and the content scrolls below it */
+.bc-dialog-box:not(.bc-dialog-box-full-screen) > .bc-card
+{
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+}
+.bc-dialog-box:not(.bc-dialog-box-full-screen) > .bc-card > .bc-card-text
+{
+  flex: 1 1 auto;
+  min-height: 0;
+}
 .bc-dialog-box.bc-dialog-box-full-screen > .bc-card
 {
   min-width: unset !important;
@@ -8445,6 +8458,551 @@ body
 .dialog-pop-leave-to
 {
   opacity: 0;
+}
+
+.bc-editor-characters-dialog-grid
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 4px;
+}
+.bc-editor-characters-dialog-character
+{
+  height: 36px;
+  border: 1px solid var(--border-color-light);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.15em;
+  cursor: pointer;
+}
+.bc-app-theme-dark .bc-editor-characters-dialog-character
+{
+  border-color: var(--border-color-dark);
+}
+.bc-editor-characters-dialog-character:hover
+{
+  background: rgba(127, 127, 127, 0.16);
+}
+.bc-editor-characters-dialog-character:focus-visible
+{
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+.bc-tabs .bc-tabs-tabs-buttons-button-selected-tab-marker:not(.w-full)
+{
+  width: 0;
+}
+.bc-tabs .bc-tabs-tabs-buttons-button-selected .bc-tabs-tabs-buttons-button-selected-tab-marker
+{
+  width: 100%;
+}
+.bc-tabs .bc-tabs-tabs-buttons-button
+{
+  background: var(--bg-tab-button);
+}
+.bc-app-theme-dark .bc-tabs .bc-tabs-tabs-buttons-button
+{
+  background: var(--bg-tab-button-dark);
+}
+.bc-app-theme-dark .bc-tabs .bc-tabs-tabs-buttons-button-selected
+{
+  background: var(--bg-tab-button-selected-dark);
+}
+
+/* keyboard focus on a tab */
+.bc-tabs .bc-tabs-tabs-buttons-button:focus-visible
+{
+  outline: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* vertical: the tab list as a column next to the panels (placement end: on the right) */
+.bc-tabs.bc-tabs-vertical
+{
+  align-items: stretch;
+  display: flex;
+}
+.bc-tabs.bc-tabs-vertical-end
+{
+  flex-direction: row-reverse;
+}
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons
+{
+  flex-shrink: 0;
+  max-width: 50%;
+}
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-panels
+{
+  flex-grow: 1;
+  min-width: 0;
+}
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons .table-layout,
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons .table-layout-row
+{
+  display: flex;
+  flex-direction: column;
+}
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button
+{
+  display: block;
+  padding: 4px 12px 8px 8px;
+  position: relative;
+  text-align: start;
+}
+.bc-tabs.bc-tabs-vertical-end .bc-tabs-tabs-buttons-button
+{
+  padding: 4px 8px 8px 12px;
+}
+
+/* the label above the icon (not compact): both centered, as on horizontal tabs */
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button-stacked
+{
+  text-align: center;
+}
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button > .flex
+{
+  justify-content: flex-end;
+}
+
+/* the marker: a line on the edge facing the panels, growing from the middle */
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button-selected-tab-marker
+{
+  height: 0;
+  margin: 0;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.bc-tabs.bc-tabs-vertical-end .bc-tabs-tabs-buttons-button-selected-tab-marker
+{
+  left: 0;
+  right: auto;
+}
+.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button-selected .bc-tabs-tabs-buttons-button-selected-tab-marker
+{
+  height: 100%;
+}
+
+/* the remove button: only the icon shows */
+.bc-upload .bc-upload-remove
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
+}
+.bc-upload .bc-upload-remove:focus-visible
+{
+  border-radius: 2px;
+  box-shadow: 0 0 0 2px currentColor;
+}
+.bc-upload .bc-upload-clearable-cell
+{
+  width: var(--icon-cell-width);
+}
+
+.bc-editor-image-dialog-grid
+{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 8px;
+  max-height: 280px;
+  overflow: auto;
+  padding: 4px;
+}
+.bc-editor-image-dialog-grid .bc-editor-image-dialog-option
+{
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 2px solid transparent;
+  background: none;
+}
+.bc-editor-image-dialog-grid .bc-editor-image-dialog-option img
+{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bc-editor-image-dialog-grid .bc-editor-image-dialog-option.bc-editor-image-dialog-option-chosen
+{
+  border-color: var(--text-primary-outline);
+}
+.bc-app-theme-dark .bc-editor-image-dialog-grid .bc-editor-image-dialog-option.bc-editor-image-dialog-option-chosen
+{
+  border-color: var(--text-primary-outline-dark);
+}
+.bc-editor-image-dialog-grid .bc-editor-image-dialog-option:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-light), 0 0 0 4px var(--text-theme-light);
+}
+.bc-app-theme-dark .bc-editor-image-dialog-grid .bc-editor-image-dialog-option:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-dark), 0 0 0 4px var(--text-theme-dark);
+}
+
+.bc-editor .bc-editor-frame
+{
+  border: 1px solid var(--border-color-light);
+  background: var(--bg-theme-light);
+}
+.bc-app-theme-dark .bc-editor .bc-editor-frame
+{
+  border-color: var(--border-color-dark);
+  background: var(--bg-theme-dark);
+}
+.bc-editor .bc-editor-frame:focus-within
+{
+  box-shadow: 0 0 0 2px var(--outline-primary-outline);
+}
+.bc-app-theme-dark .bc-editor .bc-editor-frame:focus-within
+{
+  box-shadow: 0 0 0 2px var(--outline-primary-outline-dark);
+}
+
+/* the toolbar stands out from the text: a tint over the theme background (darker in the light theme, lighter in the dark one) */
+.bc-editor .bc-editor-toolbar
+{
+  gap: 4px 2px;
+  padding: 6px;
+  border-bottom: 1px solid var(--border-color-light);
+  background: linear-gradient(rgba(0, 0, 0, 0.045), rgba(0, 0, 0, 0.045)), var(--bg-theme-light);
+}
+.bc-app-theme-dark .bc-editor .bc-editor-toolbar
+{
+  border-bottom-color: var(--border-color-dark);
+  background: linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)), var(--bg-theme-dark);
+}
+
+/* groups divided by a line */
+.bc-editor .bc-editor-group
+{
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 6px;
+  margin-right: 4px;
+  border-right: 1px solid var(--border-color-light);
+}
+.bc-app-theme-dark .bc-editor .bc-editor-group
+{
+  border-right-color: var(--border-color-dark);
+}
+.bc-editor .bc-editor-group,
+.bc-editor .bc-editor-more
+{
+  flex-shrink: 0;
+}
+
+/* a group wider than the toolbar (phones) wraps inside itself */
+.bc-editor .bc-editor-group
+{
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+/* the more button ends the first row; the groups behind it start a row of their own */
+.bc-editor .bc-editor-more
+{
+  min-width: 34px;
+  min-height: 32px;
+}
+.bc-editor .bc-editor-more-break
+{
+  flex-basis: 100%;
+  height: 0;
+}
+.bc-editor .bc-editor-group:last-child
+{
+  border-right: 0;
+  margin-right: 0;
+  padding-right: 0;
+}
+
+/* the button groups as compact as their buttons (a btn-group is a full-width table of equal cells by default) */
+.bc-editor .bc-editor-toolbar .bc-editor-btn-group,
+.bc-editor .bc-editor-toolbar .bc-editor-btn-group .bc-table-layout
+{
+  width: auto;
+  table-layout: auto;
+}
+.bc-editor .bc-editor-toolbar .bc-editor-btn-group .bc-btn
+{
+  min-width: 34px;
+  min-height: 32px;
+}
+
+/* the color picker's box: square, as the toolbar buttons, its icon readable on the color */
+.bc-editor .bc-editor-color-picker
+{
+  margin: 0 4px;
+}
+.bc-editor .bc-editor-color-picker .bc-color-picker-preview
+{
+  width: 24px;
+}
+.bc-editor .bc-editor-color-picker .bc-color-picker-preview .bc-icon
+{
+  color: var(--bc-editor-color-icon);
+  /* over the icon's inline 1.5em */
+  font-size: 14px !important;
+}
+.bc-editor .bc-editor-viewport
+{
+  overflow: auto;
+}
+
+/* the browser's grip at the bottom right drags the height (between min-height and max-height) */
+.bc-editor .bc-editor-viewport.bc-editor-resizable,
+.bc-editor .bc-editor-code.bc-editor-resizable
+{
+  resize: vertical;
+}
+
+/* the text: its own typography, independent of the page's resets */
+.bc-editor .bc-editor-area
+{
+  position: relative;
+  min-height: 100%;
+  padding: 12px 16px;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  cursor: text;
+}
+.bc-editor .bc-editor-area.bc-editor-empty::before
+{
+  content: attr(data-placeholder);
+  position: absolute;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.bc-editor .bc-editor-area > :first-child
+{
+  margin-top: 0;
+}
+.bc-editor .bc-editor-area p,
+.bc-editor .bc-editor-area ul,
+.bc-editor .bc-editor-area ol,
+.bc-editor .bc-editor-area blockquote,
+.bc-editor .bc-editor-area pre
+{
+  margin: 0 0 0.75em;
+}
+.bc-editor .bc-editor-area h1,
+.bc-editor .bc-editor-area h2,
+.bc-editor .bc-editor-area h3,
+.bc-editor .bc-editor-area h4,
+.bc-editor .bc-editor-area h5,
+.bc-editor .bc-editor-area h6
+{
+  margin: 1em 0 0.5em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.bc-editor .bc-editor-area h1
+{
+  font-size: 2em;
+}
+.bc-editor .bc-editor-area h2
+{
+  font-size: 1.6em;
+}
+.bc-editor .bc-editor-area h3
+{
+  font-size: 1.35em;
+}
+.bc-editor .bc-editor-area h4
+{
+  font-size: 1.15em;
+}
+.bc-editor .bc-editor-area h5
+{
+  font-size: 1em;
+}
+.bc-editor .bc-editor-area h6
+{
+  font-size: 0.875em;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.bc-editor .bc-editor-area ul,
+.bc-editor .bc-editor-area ol
+{
+  padding-left: 1.75em;
+}
+.bc-editor .bc-editor-area ul
+{
+  list-style: disc;
+}
+.bc-editor .bc-editor-area ol
+{
+  list-style: decimal;
+}
+.bc-editor .bc-editor-area blockquote
+{
+  padding-left: 1em;
+  border-left: 3px solid rgba(127, 127, 127, 0.4);
+  opacity: 0.85;
+}
+.bc-editor .bc-editor-area pre
+{
+  padding: 0.75em 1em;
+  border-radius: 6px;
+  background: rgba(127, 127, 127, 0.12);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  white-space: pre-wrap;
+}
+.bc-editor .bc-editor-area a
+{
+  color: var(--text-primary-outline);
+  text-decoration: underline;
+}
+.bc-app-theme-dark .bc-editor .bc-editor-area a
+{
+  color: var(--text-primary-outline-dark);
+}
+.bc-editor .bc-editor-area img
+{
+  max-width: 100%;
+  height: auto;
+}
+.bc-editor .bc-editor-area code
+{
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: rgba(127, 127, 127, 0.16);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+.bc-editor .bc-editor-area pre code
+{
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+.bc-editor .bc-editor-area hr
+{
+  height: 0;
+  margin: 1em 0;
+  border: 0;
+  border-top: 1px solid rgba(127, 127, 127, 0.4);
+}
+.bc-editor .bc-editor-area sub,
+.bc-editor .bc-editor-area sup
+{
+  font-size: 0.75em;
+}
+.bc-editor .bc-editor-area b,
+.bc-editor .bc-editor-area strong
+{
+  font-weight: 700;
+}
+.bc-editor .bc-editor-area i,
+.bc-editor .bc-editor-area em
+{
+  font-style: italic;
+}
+.bc-editor .bc-editor-code
+{
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: inherit;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  outline: none;
+}
+.bc-editor .bc-editor-footer
+{
+  gap: 8px;
+  padding: 0 4px;
+  border-top: 1px solid var(--border-color-light);
+  font-size: 12px;
+}
+.bc-app-theme-dark .bc-editor .bc-editor-footer
+{
+  border-top-color: var(--border-color-dark);
+}
+
+/* small tabs hanging from the footer's top border */
+.bc-editor .bc-editor-mode
+{
+  padding: 4px 12px;
+  border: 0;
+  border-top: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.bc-editor .bc-editor-mode.bc-editor-mode-selected
+{
+  border-top-color: var(--text-primary-outline);
+  opacity: 1;
+  font-weight: 600;
+}
+.bc-app-theme-dark .bc-editor .bc-editor-mode.bc-editor-mode-selected
+{
+  border-top-color: var(--text-primary-outline-dark);
+}
+.bc-editor .bc-editor-mode:focus-visible
+{
+  box-shadow: inset 0 0 0 2px var(--text-theme-light);
+}
+.bc-app-theme-dark .bc-editor .bc-editor-mode:focus-visible
+{
+  box-shadow: inset 0 0 0 2px var(--text-theme-dark);
+}
+
+/* the dialogs' buttons: one row of equal columns, stacked below 480px (the dialogs are outside .bc-editor) */
+.bc-editor-dialog-actions
+{
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+@media (max-width: 480px)
+{
+.bc-editor-dialog-actions
+  {
+    grid-auto-flow: row;
+}
+}
+
+/* full screen: the frame fills the window (below dialogs and popovers), the text takes the height left */
+.bc-editor.bc-editor-fullscreen .bc-editor-frame
+{
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0;
+  box-shadow: none;
+}
+.bc-editor.bc-editor-fullscreen .bc-editor-viewport,
+.bc-editor.bc-editor-fullscreen .bc-editor-code
+{
+  flex: 1 1 auto;
+  height: auto !important;
+  max-height: none !important;
+  resize: none;
+}
+.bc-editor.bc-editor-readonly .bc-editor-area
+{
+  cursor: default;
 }
 
 /* the placement: offset from the edges, plus the safe area (notches, home indicator) of the side it sits on;
@@ -9971,102 +10529,6 @@ body
   filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.6));
 }
 
-.bc-tabs .bc-tabs-tabs-buttons-button-selected-tab-marker:not(.w-full)
-{
-  width: 0;
-}
-.bc-tabs .bc-tabs-tabs-buttons-button-selected .bc-tabs-tabs-buttons-button-selected-tab-marker
-{
-  width: 100%;
-}
-.bc-tabs .bc-tabs-tabs-buttons-button
-{
-  background: var(--bg-tab-button);
-}
-.bc-app-theme-dark .bc-tabs .bc-tabs-tabs-buttons-button
-{
-  background: var(--bg-tab-button-dark);
-}
-.bc-app-theme-dark .bc-tabs .bc-tabs-tabs-buttons-button-selected
-{
-  background: var(--bg-tab-button-selected-dark);
-}
-
-/* keyboard focus on a tab */
-.bc-tabs .bc-tabs-tabs-buttons-button:focus-visible
-{
-  outline: none;
-  box-shadow: inset 0 0 0 2px currentColor;
-}
-
-/* vertical: the tab list as a column next to the panels (placement end: on the right) */
-.bc-tabs.bc-tabs-vertical
-{
-  align-items: stretch;
-  display: flex;
-}
-.bc-tabs.bc-tabs-vertical-end
-{
-  flex-direction: row-reverse;
-}
-.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons
-{
-  flex-shrink: 0;
-  max-width: 50%;
-}
-.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-panels
-{
-  flex-grow: 1;
-  min-width: 0;
-}
-.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons .table-layout,
-.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons .table-layout-row
-{
-  display: flex;
-  flex-direction: column;
-}
-.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button
-{
-  display: block;
-  padding: 4px 12px 8px 8px;
-  position: relative;
-  text-align: start;
-}
-.bc-tabs.bc-tabs-vertical-end .bc-tabs-tabs-buttons-button
-{
-  padding: 4px 8px 8px 12px;
-}
-
-/* the label above the icon (not compact): both centered, as on horizontal tabs */
-.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button-stacked
-{
-  text-align: center;
-}
-.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button > .flex
-{
-  justify-content: flex-end;
-}
-
-/* the marker: a line on the edge facing the panels, growing from the middle */
-.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button-selected-tab-marker
-{
-  height: 0;
-  margin: 0;
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.bc-tabs.bc-tabs-vertical-end .bc-tabs-tabs-buttons-button-selected-tab-marker
-{
-  left: 0;
-  right: auto;
-}
-.bc-tabs.bc-tabs-vertical .bc-tabs-tabs-buttons-button-selected .bc-tabs-tabs-buttons-button-selected-tab-marker
-{
-  height: 100%;
-}
-
 /* fallbacks: projects whose own variables.css copy predates bc-terminal have no --terminal-* variables */
 .bc-terminal
 {
@@ -10484,24 +10946,4 @@ to
 {
   overflow-y: auto;
   overscroll-behavior: contain;
-}
-
-/* the remove button: only the icon shows */
-.bc-upload .bc-upload-remove
-{
-  background: none;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  line-height: 1;
-  padding: 0;
-}
-.bc-upload .bc-upload-remove:focus-visible
-{
-  border-radius: 2px;
-  box-shadow: 0 0 0 2px currentColor;
-}
-.bc-upload .bc-upload-clearable-cell
-{
-  width: var(--icon-cell-width);
 }

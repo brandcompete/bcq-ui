@@ -1,0 +1,145 @@
+{
+  "meta": {
+    "pageTitle": "Rich Text Editor (WYSIWYG) for Vue3",
+    "keywords": [
+      "editor",
+      "rich text editor",
+      "wysiwyg editor",
+      "html editor",
+      "text editor",
+      "contenteditable",
+      "quill"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/editor.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/editor.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "secondary"
+    ],
+    "variant": [
+      "ghost"
+    ],
+    "selectedVariant": [
+      "soft"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "readonly",
+      "inert"
+    ],
+    "codeView": true,
+    "translated": "<p>Wählen Sie Text aus und probieren Sie die <b>Werkzeugleiste</b>: die Namen und Hinweise kommen aus <code>labels</code>.</p>",
+    "resizable": true,
+    "value": "<h2>Becquerel UI's editor</h2><p>A <b>rich text editor</b> without dependencies: <i>select some text</i> and try the toolbar. Fonts, <span style=\"color: #d32f2f\">text colors</span> and <span style=\"background-color: #fff176\">highlights</span>, alignments, lists, <a href=\"https://github.com/brandcompete/becquerel-ui\" target=\"_blank\" rel=\"noopener noreferrer\">links</a> and images.</p><ul><li>The value is sanitized HTML</li><li>Pasted text keeps only what the toolbar can make</li></ul><blockquote>Switch to the HTML tab below to see and edit the code.</blockquote>",
+    "short": "",
+    "images": [
+      "editor",
+      "fab",
+      "card",
+      "carousel",
+      "knob",
+      "calendar",
+      "color-picker",
+      "terminal"
+    ]
+  },
+  "documentation": {
+    "bc-editor": {
+      "props": {
+        "<code>v-model:</code>value": ["String", false, "''", "The text as HTML, sanitized: only the tags, attributes and inline styles the tools make are kept (no scripts, event handlers or <code>javascript:</code> links); an empty text is <code>''</code>"],
+        "<code>v-model:</code>mode": ["String", false, "'visual'", "<code>'visual'</code> or <code>'code'</code> (the HTML as text, with <code>code-view</code>)"],
+        "code-view": ["Boolean", false, false, "Small tabs under the text switch between the visual editor and its HTML, indented by its block structure (lists, quotes) for reading; the value itself stays compact"],
+        "color": ["String", false, "'secondary'", "One of the UI colors, for the toolbar buttons"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "elevation": ["String", false, "'none'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "v-model:fullscreen": ["Boolean", false, false, "Fills the window with the editor (also the <code>fullscreen</code> tool, ⌘⇧F / Ctrl+Shift+F); Escape leaves it, the page under it doesn't scroll"],
+        "characters": ["Array", false, "undefined", "The special characters dialog's groups, <code>[{ label: 'Currency', items: ['€', '£'] }]</code>. By default punctuation, currency, math, arrows, Greek and symbols"],
+        "fonts": ["Array", false, "undefined", "The font dropdown's fonts, <code>[{ value: 'Georgia, serif', label: 'Georgia' }]</code>, each shown in its own font; <code>value: ''</code> is the editor's own font. By default fonts found on every system"],
+        "height": ["String", false, "undefined", "A fixed height of the text area, e.g. <code>'400px'</code>; otherwise it grows from <code>min-height</code> to <code>max-height</code>"],
+        "hint": ["String", false, "undefined", "Text under the editor, also its description for screen readers"],
+        "icon-provider": ["String", false, "'mdi'", "The icon font"],
+        "inert": ["Boolean", false, false, "Sets the component to inert"],
+        "label": ["String", false, "undefined", "The editor's label, also the text area's name for screen readers"],
+        "labels": ["Object", false, "{}", "Every text of the editor, merged over the English defaults, so a partial object works: <code>tools</code> names the tools by tool name (buttons, their hints with the shortcut added, dropdowns; <code>{ bold: 'Fett', 'line-height': 'Zeilenabstand' }</code>), <code>cases</code> the letter case items (<code>upper</code>, <code>lower</code>, <code>title</code>, <code>sentence</code>), the other keys the dialogs, code view and screen reader texts (<code>toolbar</code>, <code>area</code>, <code>alignment</code>, <code>modes</code>, <code>visual</code>, <code>code</code>, <code>cancel</code>, <code>link*</code>, <code>image*</code>, <code>charactersTitle</code>, <code>noBreakSpace</code>, <code>more</code>). A <code>label</code> on a toolbar item wins over <code>tools</code>; dropdown items (styles, fonts, sizes, line heights) and the special character groups are translated through their own props"],
+        "load-images": ["Function", false, "undefined", "Shows a library tab in the image dialog: a function returning (a Promise of) <code>[{ src, thumbnail, name }]</code>, called each time the dialog opens"],
+        "max-height": ["String", false, "'600px'", "The text area's maximum height; it scrolls beyond"],
+        "max-image-size": ["Number", false, "undefined", "The largest image file (bytes) the image dialog accepts from the computer"],
+        "min-height": ["String", false, "'200px'", "The text area's minimum height"],
+        "name": ["String", false, "undefined", "Adds a hidden input with the HTML, for forms"],
+        "placeholder": ["String", false, "undefined", "Shown while the text is empty"],
+        "readonly": ["Boolean", false, false, "The text can be read and selected, but not changed"],
+        "resizable": ["Boolean", false, true, "The text area's height can be dragged at its bottom right corner, between <code>min-height</code> and <code>max-height</code>; the visual and HTML views keep the same height"],
+        "roundness": ["String", false, "'md'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "selected-variant": ["String", false, "'soft'", "The variant of pressed toolbar buttons (bold on, the current alignment, ...)"],
+        "size": ["String", false, "'sm'", "The toolbar buttons' size"],
+        "sizes": ["Array", false, "undefined", "The font size dropdown's sizes, <code>[{ value: '18px', label: '18' }]</code>, written as <code>font-size</code> styles; <code>value: ''</code> removes the size (the text style's own). By default Default and 12 to 48 pixels"],
+        "spellcheck": ["Boolean", false, true, "The browser's spell checking"],
+        "styles": ["Array", false, "undefined", "The text style dropdown's styles, <code>[{ value: 'h2', label: 'Heading' }]</code> (block tags); by default Normal, Heading 1-6, Quote and Code"],
+        "swatches": ["Array", false, "['#000000', '#5f6368', '#d32f2f', '#f57c00', '#fbc02d', '#388e3c', '#1976d2', '#7b1fa2', '#ffffff', '#ffcdd2', '#ffe0b2', '#fff176', '#c8e6c9', '#bbdefb', '#e1bee7']", "The colors offered by the text and highlight color pickers"],
+        "line-heights": ["Array", false, "undefined", "The line height dropdown's values, <code>[{ value: '1.5', label: '1.5' }]</code>, set on the selected paragraphs; <code>value: ''</code> removes it. By default Default, 1, 1.15, 1.5, 2 and 2.5"],
+        "toolbar-overflow": ["String", false, "'more'", "<code>'more'</code>: tool groups that don't fit in <code>toolbar-rows</code> rows go behind a more button, opening a row of their own; <code>'wrap'</code>: the toolbar wraps onto as many rows as needed"],
+        "toolbar-rows": ["Number", false, "2", "Rows the toolbar fills before the more button (<code>toolbar-overflow=\"more\"</code>)"],
+        "toolbars": ["Array", false, "[ { items: ['undo', 'redo', 'print', 'zoom', 'fullscreen'] }, { items: ['cut', 'copy', 'paste', 'paste-text'] }, { items: ['bold', 'italic', 'underline', 'strike', 'superscript', 'subscript', 'code'] }, { items: ['color', 'highlight'] }, { items: ['align-left', 'align-center', 'align-right', 'align-justify'] }, { items: ['style', 'font', 'size'] }, { items: ['line-height', 'case'] }, { items: ['bullet-list', 'ordered-list', 'outdent', 'indent'] }, { items: ['link', 'image', 'characters', 'horizontal-line', 'clear'] } ]", "The toolbar groups, <code>[{ items: ['bold', 'italic'] }]</code>. An item is a built-in tool's name (<code>undo</code>, <code>redo</code>, <code>print</code>, <code>zoom</code>, <code>fullscreen</code>, <code>cut</code>, <code>copy</code>, <code>paste</code>, <code>paste-text</code> (without formatting), <code>style</code>, <code>font</code>, <code>size</code>, <code>line-height</code>, <code>case</code> (letter case), <code>bold</code>, <code>italic</code>, <code>underline</code>, <code>strike</code>, <code>superscript</code>, <code>subscript</code>, <code>code</code> (inline), <code>color</code>, <code>highlight</code>, <code>align-left</code>, <code>align-center</code>, <code>align-right</code>, <code>align-justify</code>, <code>bullet-list</code>, <code>ordered-list</code>, <code>outdent</code>, <code>indent</code>, <code>link</code>, <code>image</code>, <code>characters</code> (special characters), <code>horizontal-line</code>, <code>clear</code>) or an object overriding its <code>label</code>, <code>icon</code> or <code>shortcut</code> (<code>'mod+b'</code>: ⌘ on macOS, Ctrl elsewhere). A user-defined tool is <code>{ name, icon, label, shortcut, action: editor => ... }</code>; without <code>action</code> it only emits <code>tool</code>. By default every built-in tool"],
+        "variant": ["String", false, "'ghost'", "One of the UI color variants, for the toolbar buttons"],
+        "zoom-levels": ["Array", false, "[50, 75, 90, 100, 125, 150, 200]", "The zoom dropdown's levels in percent; zoom only changes the view"]
+      },
+      "slots": {
+        "footer": ["Content at the start of the editor's footer (e.g. a character count), next to the code view tabs"]
+      },
+      "events": {
+        "update:value": ["String", "Emitted on updating the <code>v-model:value</code>, on every change"],
+        "update:fullscreen": ["Boolean", "Emitted on updating the <code>v-model:fullscreen</code>"],
+        "update:mode": ["String", "Emitted on updating the <code>v-model:mode</code>"],
+        "change": ["String", "Emitted when the focus leaves the editor with a changed text"],
+        "focus": ["FocusEvent", "Emitted when the text area gets the focus"],
+        "blur": ["FocusEvent", "Emitted when the text area loses the focus"],
+        "selection-change": ["Object", "Emitted when the formats at the selection change: <code>{ bold, italic, underline, strike, 'bullet-list', 'ordered-list', link, align, style, font, size, 'line-height', superscript, subscript, code }</code>"],
+        "paste": ["Object", "Emitted on pasting (keys, menu or the paste button; <code>$event</code> is <code>null</code> for the button), with <code>{ html, text, $event, preventDefault }</code>: calling <code>preventDefault()</code> keeps the editor from inserting it (e.g. to insert it differently); otherwise it is sanitized and inserted"],
+        "upload-image": ["Object", "Emitted when an image file is chosen from the computer in the image dialog, with <code>{ file, alt, insert }</code>: upload the file and call <code>insert(url)</code> to put it where the selection was"],
+        "tool": ["Object", "Emitted when a user-defined tool runs, with <code>{ name, tool }</code>"]
+      },
+      "methods": {
+        "focus()": ["-", "Focuses the text, at the last selection. Call the methods through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank' rel='noopener'>template ref</a>, e.g. <code>this.$refs.editor.focus()</code>"],
+        "blur()": ["-", "Takes the focus out of the editor"],
+        "exec(command, value)": ["Boolean", "Runs an <code>execCommand</code> on the last selection, e.g. <code>exec('bold')</code>, <code>exec('foreColor', '#d32f2f')</code>"],
+        "runTool(name)": ["-", "Runs a tool of the toolbar by name, as clicking it does"],
+        "insertHTML(html)": ["Boolean", "Inserts HTML at the selection, sanitized"],
+        "insertText(text)": ["Boolean", "Inserts plain text at the selection"],
+        "applyLineHeight(value)": ["-", "Sets the line height of the selected paragraphs (<code>''</code> removes it)"],
+        "changeLetterCase(kind)": ["-", "Changes the selected text to <code>'upper'</code>, <code>'lower'</code>, <code>'title'</code> or <code>'sentence'</code> case (the text itself, undoable)"],
+        "insertImage(src, alt)": ["-", "Inserts an image at the selection"],
+        "getHTML()": ["String", "The text as sanitized HTML"],
+        "getText()": ["String", "The text without formatting"],
+        "undo()": ["Boolean", "Undoes the last change"],
+        "redo()": ["Boolean", "Redoes the last undone change"],
+        "clear()": ["-", "Empties the text"],
+        "print()": ["-", "Prints the text alone"],
+        "pasteFromClipboard(plain)": ["Promise", "Pastes the clipboard at the selection, as the paste buttons do (<code>plain: true</code> pastes the text alone, without formatting): read through the Clipboard API (the browser may ask for permission), resolving to <code>false</code> when it can't"],
+        "setFullscreen(value)": ["-", "Enters or leaves full screen"],
+        "toggleInlineCode()": ["-", "Wraps the selected text in <code>&lt;code&gt;</code>, or unwraps the inline code at the selection"],
+        "setMode(mode)": ["-", "Switches between <code>'visual'</code> and <code>'code'</code>"]
+      }
+    }
+  }
+}

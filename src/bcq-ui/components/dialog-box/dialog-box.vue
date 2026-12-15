@@ -30,7 +30,7 @@
           </bc-card-title>
           <bc-divider v-if="titleDivider" />
         </template>
-        <bc-card-text :height="contentHeight" :padding="contentPadding" :overflow="fullScreen ? 'auto' : contentOverflow">
+        <bc-card-text :height="contentHeight" :padding="contentPadding" :overflow="fullScreen ? 'auto' : (contentOverflow || 'auto')">
           <slot />
         </bc-card-text>
       </bc-card>
@@ -146,7 +146,8 @@ export default {
     },
     cardStyle () {
       return {
-        minWidth: this.minWidth,
+        // never wider than the screen (minus a margin): a 480px minimum would overflow phones
+        minWidth: this.minWidth ? `min(${this.minWidth}, calc(100vw - 32px))` : null,
         maxWidth: this.maxWidth
       }
     }
@@ -403,6 +404,20 @@ export default {
 .bc-dialog-box:active:not(.bc-dialog-box-full-screen) > .bc-card:active
 {
   transform: translate(-50%, -50%) scale(1);
+}
+
+/* never taller than the screen: the title bar stays in view and the content scrolls below it */
+.bc-dialog-box:not(.bc-dialog-box-full-screen) > .bc-card
+{
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+}
+
+.bc-dialog-box:not(.bc-dialog-box-full-screen) > .bc-card > .bc-card-text
+{
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .bc-dialog-box.bc-dialog-box-full-screen > .bc-card

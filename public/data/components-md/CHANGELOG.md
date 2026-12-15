@@ -1,3 +1,9 @@
+## [3.23.0] - 2026-12-15
+
+* bc-editor: back, rewritten without Quill and dependencies: a configurable toolbar with shortcuts, own tools and a more button on narrow widths, sanitized HTML as its value, an optional HTML view, translatable through labels
+* bc-dropdown: items take a style object for their label in the list
+* bc-dialog-box: never larger than the screen: min-width is capped at its width, and taller content scrolls below the title bar
+
 ## [3.22.0] - 2026-12-14
 
 * bc-fab: new component, a floating action button for the page's main action, in a corner of the window or of its container; it can be extended with a label, slide away or fold to its icon while scrolling, be shown or hidden with visible, and work as a link or router link

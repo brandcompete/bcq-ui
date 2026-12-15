@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.22.0
+ * Becquerel UI for Vue3 v3.23.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -1277,6 +1277,74 @@ declare module 'vue' {
       visibleItems?: number
       width?: string
       'onUpdate:value'?: (...args: any[]) => any
+    }>
+    BcEditor: DefineComponent<{
+      characters?: any[]
+      /** @default false */
+      codeView?: boolean
+      /** @default 'secondary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default 'none' */
+      elevation?: string
+      fonts?: any[]
+      /** @default false */
+      fullscreen?: boolean
+      height?: string
+      hint?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      label?: string
+      labels?: Record<string, any>
+      lineHeights?: any[]
+      loadImages?: (...args: any[]) => any
+      /** @default '600px' */
+      maxHeight?: string
+      maxImageSize?: number
+      /** @default '200px' */
+      minHeight?: string
+      /** @default 'visual' */
+      mode?: string
+      name?: string
+      placeholder?: string
+      /** @default false */
+      readonly?: boolean
+      /** @default true */
+      resizable?: boolean
+      /** @default 'md' */
+      roundness?: string
+      /** @default 'soft' */
+      selectedVariant?: string
+      /** @default 'sm' */
+      size?: string
+      sizes?: any[]
+      /** @default true */
+      spellcheck?: boolean
+      styles?: any[]
+      swatches?: any[]
+      toolbars?: any[]
+      /** @default 'more' */
+      toolbarOverflow?: string
+      /** @default 2 */
+      toolbarRows?: number
+      /** @default '' */
+      value?: string
+      /** @default 'ghost' */
+      variant?: string
+      zoomLevels?: any[]
+      'onUpdate:value'?: (...args: any[]) => any
+      'onUpdate:mode'?: (...args: any[]) => any
+      'onUpdate:fullscreen'?: (...args: any[]) => any
+      onChange?: (...args: any[]) => any
+      onFocus?: (...args: any[]) => any
+      onBlur?: (...args: any[]) => any
+      onSelectionChange?: (...args: any[]) => any
+      onPaste?: (...args: any[]) => any
+      onUploadImage?: (...args: any[]) => any
+      onTool?: (...args: any[]) => any
     }>
     BcEmpty: DefineComponent<{
       /** @default true */
@@ -3031,6 +3099,7 @@ export declare const BcDatePicker: GlobalComponents['BcDatePicker']
 export declare const BcDialogBox: GlobalComponents['BcDialogBox']
 export declare const BcDivider: GlobalComponents['BcDivider']
 export declare const BcDropdown: GlobalComponents['BcDropdown']
+export declare const BcEditor: GlobalComponents['BcEditor']
 export declare const BcEmpty: GlobalComponents['BcEmpty']
 export declare const BcFab: GlobalComponents['BcFab']
 export declare const BcFlag: GlobalComponents['BcFlag']
