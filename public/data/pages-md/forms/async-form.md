@@ -4,7 +4,7 @@ and on submitting the form checks them all, focuses the first invalid field and 
 The demo below uses the <a href="/forms/text-field" v-link>text-field</a>, <a href="/forms/number-field" v-link>number-field</a>, <a href="/forms/dropdown" v-link>dropdown</a>,
 <a href="/forms/tree-select" v-link>tree-select</a>, <a href="/forms/segmented-control" v-link>segmented-control</a>,
 <a href="/forms/date-picker" v-link>date-picker</a>, <a href="/forms/time-picker" v-link>time-picker</a>,
-<a href="/forms/otp-input" v-link>otp-input</a>, <a href="/forms/chip-input" v-link>chip-input</a>,
+<a href="/forms/otp-input" v-link>otp-input</a>, <a href="/forms/chip-input" v-link>chip-input</a>, <a href="/forms/editor" v-link>editor</a>,
 <a href="/forms/rating" v-link>rating</a>, <a href="/forms/slider" v-link>slider</a>,
 <a href="/forms/range-slider" v-link>range-slider</a>, <a href="/forms/upload" v-link>upload</a>,
 <a href="/forms/switcher" v-link>switcher</a>, <a href="/ui/color-picker" v-link>color-picker</a>,

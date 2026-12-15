@@ -298,6 +298,19 @@
         "minHeight": "64px",
         "icon": "message"
       },
+      "coverLetter": {
+        "input": "editor",
+        "name": "coverLetter",
+        "model:value": "",
+        "span": 12,
+        "minHeight": "160px",
+        "toolbars": [
+          { "items": ["undo", "redo"] },
+          { "items": ["bold", "italic", "underline", "strike"] },
+          { "items": ["bullet-list", "ordered-list"] },
+          { "items": ["link", "clear"] }
+        ]
+      },
       "subscribeToMailingList": {
         "input": "switcher",
         "model:checked": false,

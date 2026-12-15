@@ -59,6 +59,7 @@ const en = {
   skills: 'Skills',
   rating: 'Rate your experience',
   message: 'Message',
+  coverLetter: 'Cover Letter',
   agreeToTos: 'Agree to terms of service',
   subscribeToMailingList: 'Subscribe to mailing list',
   favoriteColor: 'Favorite Color',

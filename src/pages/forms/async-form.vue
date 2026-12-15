@@ -87,6 +87,14 @@
                     clearable
                     :label="getLang[name]"
                     :rules="field.rules" />
+                  <bc-editor
+                    v-if="field.input === 'editor'"
+                    v-model:value="field['model:value']"
+                    :name="field.name"
+                    :label="getLang[name]"
+                    :placeholder="getLang[name]"
+                    :min-height="field.minHeight"
+                    :toolbars="field.toolbars" />
                   <bc-otp-input
                     v-if="field.input === 'otp-input'"
                     v-model:value="field['model:value']"
