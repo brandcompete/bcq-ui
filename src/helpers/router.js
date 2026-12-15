@@ -16,6 +16,7 @@ const PageBcPublishing = () => import('../pages/getting-started/publishing.vue')
 const PageBcReleaseNotes = () => import('../pages/getting-started/release-notes.vue')
 const PageBcRoadmap = () => import('../pages/getting-started/roadmap.vue')
 const PageBcProjectConfigurator = () => import('../pages/getting-started/project-configurator.vue')
+const PageBcAiAssistants = () => import('../pages/getting-started/ai-assistants.vue')
 
 // content
 const PageBcApp = () => import('../pages/content/app.vue')
@@ -164,6 +165,14 @@ const routes = [{
   icon: 'tune',
   name: 'PageBcProjectConfigurator',
   meta: meta.projectConfigurator
+}, {
+  path: '/getting-started/ai-assistants',
+  component: PageBcAiAssistants,
+  render: true,
+  category: 'getting-started',
+  icon: 'robot-outline',
+  name: 'PageBcAiAssistants',
+  meta: meta.aiAssistants
 }, {
   path: '/content/app',
   component: PageBcApp,

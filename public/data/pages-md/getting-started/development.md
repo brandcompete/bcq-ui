@@ -33,6 +33,7 @@ The repository holds three things: the component library in <code>src/bcq-ui/</c
 - <code>bcq-ui.d.ts</code>, <code>bcq-ui.min.d.ts</code> and <code>bcq-ui-components.d.ts</code>: the TypeScript types (<code>npm run bcq:types</code>)
 - <code>web-types.json</code>: component and directive descriptions for JetBrains IDEs (<code>npm run bcq:web-types</code>)
 - <code>resolver.js</code> and <code>resolver.d.ts</code>: the resolver for <code>unplugin-vue-components</code>, so apps import only the components and directives their templates use (<code>npm run bcq:resolver</code>)
+- <code>ai/</code>: the reference for AI coding assistants (<code>npm run bcq:ai-docs</code>)
 
 Before building, it checks the components' local registrations (<code>npm run bcq:registrations</code>) and stops if one is missing.
 
@@ -56,6 +57,10 @@ Reads the template of every component and lists each <code>&lt;bc-*&gt;</code> c
 ### The resolver: <code>npm run bcq:resolver</code>
 
 Writes <code>lib/resolver.js</code> (and its types), exported as <code>@martin.ivanov.brandcompete/bcq-ui/resolver</code>: a resolver for <code>unplugin-vue-components</code> that turns <code>&lt;bc-*&gt;</code> tags and <code>v-*</code> directives into named imports from the package. Its lists of component and directive names come from <code>src/bcq-ui/components/index.js</code> and <code>src/bcq-ui/directives/index.js</code>, so it never claims an app's own components. Runs at the end of <code>npm run build:bundle</code>.
+
+### The AI reference: <code>npm run bcq:ai-docs</code>
+
+Writes <code>lib/ai/</code>, a reference for AI coding assistants in the apps using the library: <code>README.md</code> (the setup from <code>public/code/bcq-ui-main-js.md</code>, the conventions from <code>bcq-cli/templates/ai-readme.md</code>, the common colors, variants and sizes from <code>src/helpers/config.js</code>, and an index of every page), one markdown file per component, layout and directive page (its description, the props, events, slots and methods tables of each component on it, and its runnable example; directives as <code>v-&lt;name&gt;.md</code>), and <code>utility-css-classes.md</code>, every utility class read from <code>src/bcq-ui/styles/</code>. Everything comes from the documentation of this website, so keep the tables complete (<code>npm run bcq:docs-check</code>). Projects created with <code>create becquerel</code> point their assistant at it through <code>AGENTS.md</code> (see <a href="/getting-started/ai-assistants" v-link>AI Coding Assistants</a>). Runs at the end of <code>npm run build:bundle</code>.
 
 ### TypeScript types: <code>npm run bcq:types</code>
 

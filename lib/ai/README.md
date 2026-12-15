@@ -1,0 +1,196 @@
+# Becquerel UI 3.23.0: reference for AI coding assistants
+
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 111 components
+(`<bc-*>`), 10 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
+(https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
+each component you use: it lists the props, events, slots and methods and ends with a runnable example.
+
+## Setup
+
+Done once, in `src/main.js` (projects created with `npm create becquerel` already have it):
+
+```js
+// Import BCQ UI
+// Copy variables.css from 'node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/variables.css' to your 'src' folder, modify colors, etc. if needed,
+// and import it BEFORE the BCQ UI styles
+import '/your/path/to/variables.css'
+import '@martin.ivanov.brandcompete/bcq-ui/style.css'
+import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'
+// Import RecycleScroller, required by <bc-dropdown /> and <bc-data-table />
+import { RecycleScroller } from 'vue-virtual-scroller'
+import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
+// Import mitt
+import mitt from 'mitt'
+// Import Material Design Icon font, required by <bc-icon />
+import '@mdi/font/css/materialdesignicons.css'
+
+// Add mitt event emitter to the global properties
+app.config.globalProperties.$emitter = mitt() // Use as this.$emitter.on(event, data), this.$emitter.emit(event, data), etc.
+
+// Register RecycleScroller globally, <bc-dropdown /> and <bc-data-table /> use it as <recycle-scroller />
+app.component('RecycleScroller', RecycleScroller)
+
+// use BCQ UI
+app.use(BcqUi)
+```
+
+- `variables.css` (theme colors, fonts) is copied from `node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/variables.css`
+  into the project, customized there, and imported **before** `style.css`.
+- The library needs `app.config.globalProperties.$emitter = mitt()` (its components talk over this event bus) and the
+  global `RecycleScroller` component (used by `<bc-dropdown>` and `<bc-data-table>`).
+- Smaller bundles: instead of `app.use(BcqUi)`, import components by name (`import { BcBtn, vTooltip } from
+  '@martin.ivanov.brandcompete/bcq-ui'`) or let `unplugin-vue-components` import them with
+  `BcqUiResolver()` from `@martin.ivanov.brandcompete/bcq-ui/resolver`.
+
+## The app
+
+- Everything renders inside one `<bc-app :dark="true">` (the theme; light with `:dark="false"`). Page structure:
+  `<bc-layout>` with the slots `header`, `sidebar-left`, `main`, `sidebar-right`, `footer` (see `layout.md`).
+- App-wide singletons, rendered **once** in the root component and driven through `this.$emitter`:
+  - `<bc-tooltip />`, needed by the `v-tooltip` directive (`bc-tooltip:show` / `bc-tooltip:hide`)
+  - `<bc-snackbar />`: `this.$emitter.emit('bc-snackbar:message', { message, color, variant, autoCloseDelay })`
+  - `<bc-context-menu />`: `this.$emitter.emit('bc-context-menu:show', { $event, items })`
+  - `<bc-ajax-bar />`: `bc-ajax-bar:start` / `bc-ajax-bar:stop`, e.g. from axios interceptors
+
+## Conventions
+
+- Tags are kebab-case: `<bc-btn>`, `<bc-text-field>`, `<bc-data-table>`.
+- Two-way bindings are named: `v-model:value`, `v-model:visible`, `v-model:checked`, `v-model:selected`, ...
+  (the `v-model` rows of each component's props table). **Plain `v-model` does not work** with these components.
+- Common props, with the same names and values everywhere:
+  - `color`: `primary`, `secondary`, `danger`, `info`, `discovery`, `success`, `caution`
+  - `variant`: `solid`, `soft`, `outline`, `ghost`
+  - `size` / `font-size`: `3xs`, `2xs`, `xs`, `sm`, `base`, `md`, `lg`, `xl`, `2xl`, `3xl`, `4xl`, `5xl`, `6xl`, `7xl`, `8xl`
+  - `roundness`: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl`, `3xl`, `full`, `circle`
+  - `elevation`: `none`, `xs`, `sm`, `md`, `lg`, `xl`, `2xl` ... `7xl`
+  - `disabled`, `readonly`, `inert` (disabled without the disabled look)
+- Icons are Material Design Icons by name, **without** the `mdi-` prefix: `icon="home"`, `icon-left="content-save"`
+  (`icon-provider` switches to Font Awesome or Google icons).
+- Texts for screen readers and built-in texts are translated through the `labels` prop: a partial object is merged
+  over the English defaults (`:labels="{ dismiss: 'Schließen' }"`).
+- Form fields take `rules` (`['required', { minLength: 3 }, value => value !== 'x' || 'Message']`) and `validate-on`;
+  inside a `<bc-async-form>` they are checked on submit (see `async-form.md`).
+- Layout, spacing and typography come from the library's own utility classes (`p-2`, `mb-4`, `flex`,
+  `align-items-center`, `text-sm`, `font-semibold`, `col-6`, ...). It is **not Tailwind**: use only the classes listed
+  in `utility-css-classes.md`. Colors come from the `bg-<color>-<variant>` classes and the CSS variables in
+  `variables.css`.
+- Class lists can be arrays: `:class="['p-2', 'text-center']"`.
+
+## Components and directives
+
+### Layout and content
+
+- [App Component](app.md) `bc-app`: The `app` component is required for all applications built with BCQ.
+- [Brand Color](brand-color.md) `bc-brand-color`: A special renderless component that generates color schemes of 10 (or more) colors with lightness modifiers from a provided `hex` and `swatches` props, that can be used to brand…
+- [Colors](colors.md): Colors play a crucial role in an application's usability and overall user experience.
+- [Container](container.md) `bc-container`: The `container` is similar to the Vue special element component with a few handy props.
+- [CSS Animations](css-animations.md): Animations are part of BCQ's utility css classes and you can check our skeleton-loader and loading-overlay components to see them in action.
+- [CSS Variables](css-variables.md): The `variables.css` file (download here) centralizes most configurable style values used throughout the library.
+- [Elevation and Shadows](elevation.md): Elevation and shadows play a key role in communicating hierarchy and depth in modern user interfaces.
+- [Grid Layout](grid.md) `bc-grid`, `bc-grid-col`: Our grid system is based on 12-column layout by 4 breakpoints, each one with another 12 columns.
+- [Heading](heading.md) `bc-heading`: The `heading` component provides a consistent way to render titles using the predefined typography treatments of our design system.
+- [Layout Component](layout.md) `bc-layout`: The `layout` component provides a flexible foundation for building application page structures.
+- [Lorem Ipsum](lorem-ipsum.md) `bc-lorem-ipsum`: Quick and easy to use lorem ipsum generator that can be used for component testing and wire-framing.
+- [Navigator Online](navigator-online.md) `bc-navigator-online`: A renderless component that leverages the navigator.onLine property and browser `online`/`offline` events to track network connectivity status.
+- [Reactive Style](reactive-style.md) `bc-reactive-style`: Our `reactive-style` component is an enhanced `style` tag that can be used directly in Vue templates allowing any rule, property or value to be reactive and respond to `data`,…
+- [Table Layout](table-layout.md) `bc-table-layout`, `bc-table-layout-row`, `bc-table-layout-cell`: Our `table-layout` component, along with its `row` and `cell` sub-components renders tables with a few handy props, making use of the utility classes and several table-only…
+- [Application Theme](theme.md): BCQ supports both light and dark themes, configured at the root application component - the app.
+- [Typography](typography.md): Typography is essential for clear communication and visual hierarchy in applications.
+- [Utility CSS Classes](utility-css-classes.md): Utility CSS classes provide a fast and consistent way to apply common styles across applications built with the library.
+
+### UI components
+
+- [Ajax Bar](ajax-bar.md) `bc-ajax-bar`: The `ajax-bar` component is a thin line at the top or bottom of the page that shows activity while requests run, as on YouTube or GitHub.
+- [Alert](alert.md) `bc-alert`: The `alert` component is used to convey important information to the user through the use contextual color and variant, similar to our empty and banner components, but more…
+- [Ambient Image](ambient-image.md) `bc-ambient-image`: Our `ambient-image` is a component that can be used to add colored shadows to images.
+- [Avatar Group](avatar-group.md) `bc-avatar-group`: Avatar groups stack avatars together with overlapping edges and different configuration props.
+- [Avatar](avatar.md) `bc-avatar`: The `avatar` component renders either text or image within a circular or tiled container.
+- [Badge](badge.md) `bc-badge`: The `badge` component is a simple onscreen notification that can be added to virtually any suitable BCQ component as shown on the demo below.
+- [Banner](banner.md) `bc-banner`: A banner component is a prominent UI element, similar to alert and empty used to display important messages, announcements, or status updates at the top or within a section of an…
+- [Bottom Navigation](bottom-navigation.md) `bc-bottom-navigation`: The `bottom-navigation` component is the bar of three to five main destinations at the bottom of mobile apps.
+- [Bottom Sheet](bottom-sheet.md) `bc-bottom-sheet`: The `bottom-sheet` component slides a panel up from the bottom of the screen, for actions, sharing, filters or details on mobile layouts.
+- [Breadcrumbs](breadcrumbs.md) `bc-breadcrumbs`, `bc-breadcrumbs-item`: The `breadcrumbs` component (or "breadcrumb trail") is a type of secondary navigation scheme that reveals the user's location in a website or application.
+- [Button Group](btn-group.md) `bc-btn-group`: A versatile component that supports both mutually exclusive and multi-select interaction patterns.
+- [Button](btn.md) `bc-btn`: The `btn` component is just a normal HTML button on steroids, which is also used internally by our btn-group component.
+- [Calendar](calendar.md) `bc-calendar`: The `calendar` component is an inline month view for picking a date, or with `range` a date range, bound with `v-model:value` as timezone-safe ISO strings (`'2026-12-02'`).
+- [Card](card.md) `bc-card`, `bc-card-title`, `bc-card-text`, `bc-card-actions`: The `card` component is a versatile component that can be used for anything from a panel to a static image.
+- [Carousel](carousel.md) `bc-carousel`, `bc-carousel-slide`: The `carousel` component shows its `<bc-carousel-slide>`s one at a time, or several side by side with `slides-per-view`, moving or fading between them.
+- [Chip](chip.md) `bc-chip`: Chips are compact elements that represent an input, attribute, or action.
+- [Circular Progress](circular-progress.md) `bc-circular-progress`: The `circular-progress` component is a ring version of the progressbar, for places too small for a bar: buttons, cards, list items or a loading overlay.
+- [Collapsible](collapsible.md) `bc-collapsible`, `bc-collapsible-item`: The `collapsible` is a lightweight container that may either stand alone or be connected to a larger surface, such as card that replaces the standard HTML5 `details` and…
+- [Color Picker](color-picker.md) `bc-color-picker`: The `color-picker` component opens a panel for choosing a color.
+- [Command Palette](command-palette.md) `bc-command-palette`: The `command-palette` component is a ⌘ K / Ctrl K search dialog for jumping to pages or running actions from the keyboard.
+- [Context Menu](context-menu.md) `bc-context-menu`: Built on top of three other components - card, list and container, our context menu can be seamlessly integrated with any other component or HTMLElement and called via…
+- [Data Table](data-table.md) `bc-data-table`: Becquerel's `bc-data-table` is a flexible component for displaying large datasets in a responsive grid/table layout.
+- [Dialog Box](dialog-box.md) `bc-dialog-box`: The `dialog-box` component informs users about a specific task and may contain critical information, require decisions, or involve multiple tasks.
+- [Divider](divider.md) `bc-divider`: A thin horizontal line, with padding on either side.
+- [Empty](empty.md) `bc-empty`: Complementary component for displaying notifications about missing data, 404 pages, etc.
+- [Floating Action Button (FAB)](fab.md) `bc-fab`: The `fab` component, a floating action button, is the page's main action as a round button in a corner of the screen, such as "New message" or "Add".
+- [Flag](flag.md) `bc-flag`: The `flag` component is a quick and easy way to add beautiful flags to your projects.
+- [Icon](icon.md) `bc-icon`: The `icon` component renders a glyph from an icon font.
+- [Kbd](kbd.md) `bc-kbd`: You can use the `kbd` component to display a keyboard key.
+- [KPI](kpi.md) `bc-kpi`: Our KPI component is a flexible UI element designed to display key performance indicators with rich visual context.
+- [Lazy Image](lazy-image.md) `bc-lazy-image`: Extended HTML image tag with lazy loading and plenty of configuration options, used internally by our ambient-image component.
+- [List](list.md) `bc-list`, `bc-list-item`, `bc-list-item-content`, `bc-list-item-content-sub-title`, `bc-list-item-content-title`, `bc-list-item-icon`: Lists present content in a way that makes it easy to identify a specific item in a collection.
+- [Loading Overlay](loading-overlay.md) `bc-loading-overlay`: Fully customizable page loading indicator.
+- [Meter Group](meter-group.md) `bc-meter-group`, `bc-meter-group-item`: Our `meter-group` component displays scalar measurements within a known range.
+- [Multiline Ellipsis](multiline-ellipsis.md) `bc-multiline-ellipsis`: A useful component for achieving multiline ellipsis (...) for long text with an option to set root element `tag` and `line-clamp` number.
+- [Notification](notification.md) `bc-notification`: Notifications provide short, timely, and relevant information about your app.
+- [Pager](pager.md) `bc-pager`: The `pager` component is used to separate long sets of data so that it is easier for a user to consume information.
+- [Popover](popover.md) `bc-popover`: The `popover` component is a floating panel anchored to another element, for real content: text, forms, lists or pickers.
+- [Pricing Table](pricing-table.md) `bc-pricing-table`, `bc-pricing-plan`: The `pricing-table` component compares plans side by side, as on a pricing page, and lets one of them stand out as the most popular.
+- [Progressbar](progressbar.md) `bc-progressbar`: The `progressbar` component is used to convey data visually to users.
+- [Pull to Refresh](pull-to-refresh.md) `bc-pull-to-refresh`: The `pull-to-refresh` component reloads its content when the user pulls it down at the top, as in mobile apps.
+- [Skeleton Loader](skeleton-loader.md) `bc-skeleton-loader`: Loader showing skeleton view while data is being loaded to improve UX.
+- [Snackbar](snackbar.md) `bc-snackbar`: A lightweight message with an action button which briefly displays at the bottom or top of the screen.
+- [Sparklines](sparklines.md) `bc-sparklines`: The sparklines component can be used to create simple graphs, such as GitHub's contribution chart.
+- [Speed Dial](speed-dial.md) `bc-speed-dial`: `Speed Dial` is a compact UI component that reveals a set of related actions when triggered, typically by a floating button.
+- [Split Button](split-btn.md) `bc-split-btn`: Our `split-button` is a Vue component that combines a primary action button with a secondary dropdown trigger.
+- [Splitter](splitter.md) `bc-splitter`, `bc-splitter-pane`: The `splitter` component shows panes side by side, or stacked with `horizontal`, with gutters between them that resize the panes by dragging or with the arrow keys.
+- [Stepper](stepper.md) `bc-stepper`, `bc-stepper-step`: The `stepper` component guides users through a process one step at a time: sign-ups, checkouts, setup wizards or long forms split into parts.
+- [SVG Icon](svg-icon.md) `bc-svg-icon`: Our `svg-icon` is a lightweight component designed to render icons from SVG sprites efficiently.
+- [System Bar](system-bar.md) `bc-system-bar`: The `system-bar` component draws the chrome of a window or a phone for mockups, screenshots and prototypes: the macOS window bar with its traffic lights, a Windows title bar with…
+- [Tabs](tabs.md) `bc-tabs`, `bc-tabs-panel`: A `tabs` component is a user interface element that organizes content into multiple sections, allowing users to switch between them without leaving the page.
+- [Terminal](terminal.md) `bc-terminal`: The `terminal` component shows shell commands and their output in a terminal window, for install instructions, tutorials and landing pages.
+- [Timeline](timeline.md) `bc-timeline`: The `timeline` component visually organizes events in chronological order, helping users quickly understand progression over time.
+- [Toolbar](toolbar.md) `bc-toolbar`, `bc-toolbar-actions`, `bc-toolbar-icon`, `bc-toolbar-title`: The `toolbar` component is pivotal to any user interface, as it generally is the primary source of site navigation.
+- [Tooltip](tooltip.md) `bc-tooltip`: Rich text tooltip, with support for color and variant, size, placement, manual dismissal and more.
+- [Treeview](treeview.md) `bc-treeview`: The `treeview` component shows nested data such as folders and files as a tree that opens and closes.
+- [Video](vid.md) `bc-vid`: A component that makes easy the seamless embedding of videos from multiple sources such as YouTube, Vimeo, Facebook or self-hosted files.
+
+### Form components
+
+- [Async Form](async-form.md) `bc-async-form`: Async-form is an HTML form on steroids and works perfectly with the rest of the form components included in BCQ.
+- [Autocomplete](autocomplete.md) `bc-autocomplete`: The `autocomplete` component is a text field that suggests values while the user types.
+- [Checkbox Group](checkbox-group.md) `bc-checkbox-group`: The `checkbox-group` component is the multiple choice counterpart of the radio group: a list of checkboxes built from `items`, whose checked values are one array in…
+- [Checkbox](checkbox.md) `bc-checkbox`: The `checkbox` is a selection control component, similar to the switcher, allowing users to select a single option.
+- [Chip Input](chip-input.md) `bc-chip-input`: The `chip-input` component collects a list of short values, such as tags, keywords or email addresses, and shows each one as a chip in front of a text field.
+- [Date Picker](date-picker.md) `bc-date-picker`: The `date-picker` component is a text field that opens a calendar in a popover, for a single date or with `range` a date range, bound with `v-model:value` as ISO strings.
+- [Dropdown](dropdown.md) `bc-dropdown`: The `dropdown` component is used for collecting user provided information from a list of options, allowing single or multiple selection, filtering and much more.
+- [Rich Text Editor (WYSIWYG)](editor.md) `bc-editor`: The `editor` form component is a rich text (WYSIWYG) editor without dependencies.
+- [Knob](knob.md) `bc-knob`: The `knob` component is a rotary control for values in a range, such as volume, gain or a thermostat.
+- [Number Field](number-field.md) `bc-number-field`: `Number Field` is a form component for numbers: quantities, prices, percentages and measurements.
+- [OTP Input](otp-input.md) `bc-otp-input`: The `otp-input` component is for one-time passwords and verification codes, such as the codes sent by SMS or email: one square text field per character, bound with `v-model:value`.
+- [Radio Group](radio-group.md) `bc-radio-group`, `bc-radio`: A radio button is a graphical control element that allows the user to choose only one of a predefined set of mutually exclusive options.
+- [Range Slider](range-slider.md) `bc-range-slider`: A customizable range slider component built on top of the native `input[type="range"]`, extended to support two thumbs for selecting value intervals.
+- [Rating](rating.md) `bc-rating`: The rating component is a specialized but crucial piece in building user widgets.
+- [Segmented Control](segmented-control.md) `bc-segmented-control`: `Segmented Control` is a form component for choosing one of a few options shown side by side: a time range, a view, an alignment or a plan.
+- [Slider](slider.md) `bc-slider`: The `slider` component is regarded as a better visualization of the number input.
+- [Switcher](switcher.md) `bc-switcher`: The `switcher` is an on/off selection control component, similar to the checkbox, allowing users to toggle a single option.
+- [Text Field](text-field.md) `bc-text-field`: Our `bc-text-field component` is an HTML input/textarea on steroids, designed to handle almost any text-entry scenario with a single, consistent API.
+- [Time Picker](time-picker.md) `bc-time-picker`: The `time-picker` component is a text field that opens a clock face, or scrollable columns for hours, minutes and optionally seconds with `view="columns"`, in a popover, bound…
+- [Tree Select](tree-select.md) `bc-tree-select`: `Tree Select` is a form component for choosing from a hierarchy: a category, a location, a team member or a folder.
+- [Upload](upload.md) `bc-upload`: Our async file uploader is using the HTML5 Blobs and FileReader API.
+
+### Directives
+
+- [Aspect Ratio](v-aspect-ratio.md) `v-aspect-ratio`: The `v-aspect-ratio` directive can be used to fix any section to a specific aspect ratio regardless of the screen size.
+- [Blur](v-blur.md) `v-blur`: A lightweight directive that partially hides UI elements by applying a configurable blur effect and adjustable opacity.
+- [Default Button](v-default-btn.md) `v-default-btn`: A useful directive for focusing a button, so the "Enter" and "Space" keystrokes are handled automatically.
+- [Gradient Text](v-gradient-text.md) `v-gradient-text`: A directive for creating gradient texts by `tilt` (`0-360` degrees) and array of colors.
+- [Intersect](v-intersect.md) `v-intersect`: The `v-intersect` directive utilizes the Intersection Observer API.
+- [Liquid Glass](v-liquid-glass.md) `v-liquid-glass`: A Vue directive that applies Apple-style liquid glass to any element by rendering a translucent, frosted surface with dynamic blur and subtle light refraction.
+- [Resize](v-resize.md) `v-resize`: Our `v-resize` directive can be used to execute specific code on `window.resize` and can be applied to any element.
+- [Ripple](v-ripple.md) `v-ripple`: Ripples are visual representations used to communicate the status of a component or interactive element.
+- [Scroll Lock](v-scroll-lock.md) `v-scroll-lock`: This directive will help you prevent the `<body />` from scrolling when you have a modal opened.
+- [Tooltip](v-tooltip.md) `v-tooltip`: The "tooltip", "infotip" or "hint" is a common graphical user interface element.

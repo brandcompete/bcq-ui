@@ -5,6 +5,8 @@
 * bc-editor: back, rewritten without Quill and dependencies: a configurable toolbar with shortcuts, own tools and a more button on narrow widths, sanitized HTML as its value, an optional HTML view, translatable through labels
 * bc-dropdown: items take a style object for their label in the list
 * bc-dialog-box: never larger than the screen: min-width is capped at its width, and taller content scrolls below the title bar
+* AI coding assistants: the package ships a reference for them in lib/ai/ (setup, conventions, one file per component with its API and an example, the utility classes), generated from the docs for each version
+* create-becquerel 1.4.0: new projects get an AGENTS.md pointing AI coding assistants at that reference, and a CLAUDE.md that loads it into every Claude Code session
 
 ## [3.22.0] - 2026-12-14
 

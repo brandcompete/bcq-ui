@@ -12,6 +12,8 @@ const templateFiles = import.meta.glob([
   '!**/package-lock.json',
   '!**/_gitignore',
   '!**/README.md',
+  '!**/AGENTS.md',
+  '!**/CLAUDE.md',
   '!**/src/pages/hello-world.vue'
 ], {
   query: '?raw',

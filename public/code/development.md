@@ -21,6 +21,7 @@ $ npm run bcq:registrations
 $ npm run bcq:types
 $ npm run bcq:web-types
 $ npm run bcq:resolver
+$ npm run bcq:ai-docs
 $ npm run bcq:changelog
 $ npm run bcq:variables
 $ npm run bcq:llms

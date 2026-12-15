@@ -41,6 +41,9 @@ The dependencies are installed with the package manager you ran the command with
 - `src/styles/variables.css`: the theme variables (colors, fonts, etc.), ready to customize.
 - `src/App.vue`: a `<bc-layout>` with the project name in the header and `src/pages/hello-world.vue` in the main area,
   which lists what was installed (Vue, Vite, Becquerel UI and the chosen options) and shows the Pinia example if chosen.
+- `AGENTS.md` for AI coding assistants, pointing them at the reference shipped in the library
+  (`node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/ai/`), and a `CLAUDE.md` for Claude Code importing
+  `AGENTS.md` and the reference's `README.md`, so both are loaded at the start of every session.
 
 ## Development (in the bcq-ui repository)
 

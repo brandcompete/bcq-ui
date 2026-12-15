@@ -13,3 +13,7 @@ to review the following components and guides:
 Optionally, you could use the <a :class="['underline']" href="/getting-started/project-configurator/" v-link>project configurator</a> 
 to select only the options you need and the <code>create becquerel@latest</code> command will be generated for you to paste 
 in your terminal and create the project silently by skipping the questions.
+
+
+Using an AI coding assistant such as Claude Code, Cursor or Copilot? See <a href="/getting-started/ai-assistants" v-link>AI Coding Assistants</a>:
+the package ships a reference written for them.
