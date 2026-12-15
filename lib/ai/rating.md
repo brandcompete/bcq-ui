@@ -10,10 +10,11 @@ The rating component is a specialized but crucial piece in building user widgets
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `v-model:value` | Number |  | undefined | Checked state |
+| `v-model:value` | Number |  | undefined | The rating: `0` (none) up to `items`, in steps of `1` or, with `half-increments`, `0.5` |
 | `block` | Boolean |  | false | Render as `block` or `inline-block` level element |
 | `color-selected` | String |  | '#f59e0b' | Selected color (hex, rgb(a), hsl(a), named, etc. |
 | `disabled` | Boolean |  | false | Sets the component to disabled |
+| `half-increments` | Boolean |  | false | Splits every star into two halves, so values go in steps of `0.5` (clicks on the left or right half, arrow keys by half a star). Values between the steps (e.g. an average of `3.7`) are always drawn exactly |
 | `hint` | String |  | undefined | Optional component hint, rendered at the bottom |
 | `icon` | String |  | 'star' | Rating [icon](https://bcq-ui.brandcompete.com/ui/icons/) |
 | `icon-no-rating` | String |  | 'cancel' | [Icon](https://bcq-ui.brandcompete.com/ui/icons/) for the `no-rating` option |
@@ -42,7 +43,7 @@ A complete single-file component (`app.use(BcqUi)` registered globally):
   <bc-container :class="['p-4']">
     <bc-grid>
       <bc-grid-col :span="12" :md="6" :class="['p-2']">
-        <bc-rating v-model:value="product" label="Rate this product" hint="Click a star" />
+        <bc-rating v-model:value="product" label="Rate this product" hint="Click a half star" half-increments />
         <p :class="['mt-2', 'opacity-70']">Rating: {{ product }} of 5</p>
       </bc-grid-col>
       <bc-grid-col :span="12" :md="6" :class="['p-2']">
@@ -54,7 +55,8 @@ A complete single-file component (`app.use(BcqUi)` registered globally):
         <p :class="['mt-2', 'opacity-70']">Difficulty: {{ difficulty }} of 3</p>
       </bc-grid-col>
       <bc-grid-col :span="12" :md="6" :class="['p-2']">
-        <bc-rating :value="4" label="Average (read only)" disabled />
+        <bc-rating :value="3.7" label="Average (read only)" disabled />
+        <p :class="['mt-2', 'opacity-70']">3.7 of 5 from 128 reviews</p>
       </bc-grid-col>
     </bc-grid>
   </bc-container>
@@ -64,7 +66,7 @@ export default {
   name: 'PageExample',
   data () {
     return {
-      product: 4,
+      product: 3.5,
       support: 0,
       difficulty: 2
     }

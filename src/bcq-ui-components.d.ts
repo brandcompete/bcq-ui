@@ -548,7 +548,11 @@ declare module 'vue' {
       /** @default true */
       arrows?: boolean
       /** @default false */
+      autoHeight?: boolean
+      /** @default false */
       autoplay?: boolean
+      /** @default true */
+      carouselRole?: boolean
       /** @default 'primary' */
       color?: string
       /** @default false */
@@ -570,9 +574,13 @@ declare module 'vue' {
       inert?: boolean
       /** @default 5000 */
       interval?: number
+      /** @default true */
+      keyboard?: boolean
       labels?: Record<string, any>
       /** @default false */
       loop?: boolean
+      /** @default true */
+      mouseDrag?: boolean
       /** @default 'chevron-right' */
       nextIcon?: string
       /** @default 'pause' */
@@ -955,6 +963,48 @@ declare module 'vue' {
       roundness?: string
       /** @default 2000 */
       zIndex?: number
+    }>
+    BcCopyBtn: DefineComponent<{
+      /** @default false */
+      block?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default 'success' */
+      copiedColor?: string
+      /** @default 2000 */
+      copiedDuration?: number
+      /** @default 'check' */
+      copiedIcon?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default 'none' */
+      elevation?: string
+      /** @default 'danger' */
+      failedColor?: string
+      /** @default 'close' */
+      failedIcon?: string
+      /** @default 'medium' */
+      fontWeight?: string
+      /** @default 'content-copy' */
+      icon?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      label?: string
+      labels?: Record<string, any>
+      /** @default 'full' */
+      roundness?: string
+      /** @default 'sm' */
+      size?: string
+      target?: string
+      text?: string | ((...args: any[]) => any)
+      /** @default false */
+      uppercase?: boolean
+      /** @default 'soft' */
+      variant?: string
+      onCopy?: (...args: any[]) => any
+      onError?: (...args: any[]) => any
     }>
     BcDataTable: DefineComponent<{
       clickableRows?: boolean
@@ -2138,6 +2188,8 @@ declare module 'vue' {
       colorSelected?: string
       /** @default false */
       disabled?: boolean
+      /** @default false */
+      halfIncrements?: boolean
       hint?: string
       /** @default 'star' */
       icon?: string
@@ -2557,6 +2609,8 @@ declare module 'vue' {
       inert?: boolean
       /** @default 'sm' */
       size?: string
+      /** @default false */
+      swipeable?: boolean
       /** @default 'semibold' */
       fontWeight?: string
       /** @default true */
@@ -2582,6 +2636,7 @@ declare module 'vue' {
       label?: string
     }>
     BcTerminal: DefineComponent<{
+      commands?: Record<string, any>
       /** @default 'check' */
       copiedIcon?: string
       /** @default 'Copied' */
@@ -2599,6 +2654,9 @@ declare module 'vue' {
       iconProvider?: string
       /** @default false */
       idlePrompt?: boolean
+      /** @default false */
+      interactive?: boolean
+      labels?: Record<string, any>
       /** @default 400 */
       lineDelay?: number
       lines?: any[]
@@ -2615,6 +2673,7 @@ declare module 'vue' {
       typing?: boolean
       /** @default 40 */
       typingSpeed?: number
+      onCommand?: (...args: any[]) => any
       onCopy?: (...args: any[]) => any
       onTypingEnd?: (...args: any[]) => any
     }>
@@ -3087,6 +3146,7 @@ export declare const BcColorPicker: GlobalComponents['BcColorPicker']
 export declare const BcCommandPalette: GlobalComponents['BcCommandPalette']
 export declare const BcContainer: GlobalComponents['BcContainer']
 export declare const BcContextMenu: GlobalComponents['BcContextMenu']
+export declare const BcCopyBtn: GlobalComponents['BcCopyBtn']
 export declare const BcDataTable: GlobalComponents['BcDataTable']
 export declare const BcDatePicker: GlobalComponents['BcDatePicker']
 export declare const BcDialogBox: GlobalComponents['BcDialogBox']

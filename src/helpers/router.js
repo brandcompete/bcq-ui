@@ -59,6 +59,7 @@ const PageBcCollapsible = () => import('../pages/ui/collapsible.vue')
 const PageBcColorPicker = () => import('../pages/ui/color-picker.vue')
 const PageBcCommandPalette = () => import('../pages/ui/command-palette.vue')
 const PageBcContextMenu = () => import('../pages/ui/context-menu.vue')
+const PageBcCopyBtn = () => import('../pages/ui/copy-btn.vue')
 const PageBcDataTable = () => import('../pages/ui/data-table.vue')
 const PageBcDialogBox = () => import('../pages/ui/dialog-box.vue')
 const PageBcDivider = () => import('../pages/ui/divider.vue')
@@ -573,6 +574,14 @@ const routes = [{
   icon: 'chevron-down',
   name: 'PageBcContextMenu',
   meta: meta.contextMenu
+}, {
+  path: '/ui/copy-btn',
+  component: PageBcCopyBtn,
+  render: true,
+  category: 'ui',
+  icon: 'content-copy',
+  name: 'PageBcCopyBtn',
+  meta: meta.copyBtn
 }, {
   path: '/ui/data-table',
   component: PageBcDataTable,

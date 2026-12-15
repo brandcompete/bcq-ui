@@ -1,6 +1,6 @@
-# Becquerel UI 3.23.0: reference for AI coding assistants
+# Becquerel UI 3.24.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 111 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 112 components
 (`<bc-*>`), 10 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -121,6 +121,7 @@ app.use(BcqUi)
 - [Color Picker](color-picker.md) `bc-color-picker`: The `color-picker` component opens a panel for choosing a color.
 - [Command Palette](command-palette.md) `bc-command-palette`: The `command-palette` component is a ⌘ K / Ctrl K search dialog for jumping to pages or running actions from the keyboard.
 - [Context Menu](context-menu.md) `bc-context-menu`: Built on top of three other components - card, list and container, our context menu can be seamlessly integrated with any other component or HTMLElement and called via…
+- [Copy Button](copy-btn.md) `bc-copy-btn`: The `copy-btn` component is a button that copies a text to the clipboard: a fixed string, the result of a function, or the value or text of another element on the page.
 - [Data Table](data-table.md) `bc-data-table`: Becquerel's `bc-data-table` is a flexible component for displaying large datasets in a responsive grid/table layout.
 - [Dialog Box](dialog-box.md) `bc-dialog-box`: The `dialog-box` component informs users about a specific task and may contain critical information, require decisions, or involve multiple tasks.
 - [Divider](divider.md) `bc-divider`: A thin horizontal line, with padding on either side.

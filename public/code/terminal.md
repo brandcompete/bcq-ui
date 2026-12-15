@@ -1,7 +1,9 @@
 <bc-terminal
   ref="terminal"
+  @command="Function"
   @copy="Function"
   @typing-end="Function"
+  :commands="Object"
   :copyable="Boolean"
   copied-icon="String"
   copied-label="String"
@@ -11,6 +13,8 @@
   height="String"
   icon-provider="String"
   :idle-prompt="Boolean"
+  :interactive="Boolean"
+  :labels="Object"
   :line-delay="Number"
   :lines="Array"
   prompt="String"

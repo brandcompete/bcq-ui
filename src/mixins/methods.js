@@ -1,7 +1,7 @@
 import {
   PageStore
 } from '@/stores/page.js'
-import copy from 'clipboard-copy'
+import { copyText } from '../bcq-ui/components/copy-btn/clipboard.js'
 
 const methods = {
   methods: {
@@ -159,10 +159,9 @@ const methods = {
     },
     copyToClipboard (value) {
       if (value) {
+        // resolves only once copied (the callers then show "copied"); a refused copy stays silent
         return new Promise(resolve => {
-          copy(value).then(() => {
-            resolve()
-          })
+          copyText(value).then(resolve, () => {})
         })
       }
     },

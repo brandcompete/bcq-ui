@@ -29,8 +29,24 @@
         </bc-table-layout-row>
       </bc-table-layout>
     </bc-container>
-    <bc-container :class="[`${baseCss}-tabs-panels`, 'overflow-auto']">
-      <slot />
+    <bc-container :class="[`${baseCss}-tabs-panels`, swipeable ? null : 'overflow-auto']">
+      <!-- swipeable: the panels are the slides of a carousel following the selected tab (see bc-tabs-panel) -->
+      <bc-carousel
+        v-if="swipeable"
+        ref="carousel"
+        :slide="defaultTab"
+        :arrows="false"
+        :dots="false"
+        :keyboard="false"
+        :mouse-drag="false"
+        :carousel-role="false"
+        :disabled="disabled"
+        auto-height
+        roundness="none"
+        @update:slide="onSwipe">
+        <slot />
+      </bc-carousel>
+      <slot v-else />
     </bc-container>
     <bc-reactive-style>
     .{{ baseCss }}[data-tabs-id="{{ id }}"] .bc-tabs-tabs-buttons-button-selected
@@ -47,6 +63,7 @@
 <script>
 import { Fragment } from 'vue'
 import methods from '../../mixins/methods'
+import BcCarousel from '../carousel/carousel.vue'
 import BcContainer from '../container/container.vue'
 import BcIcon from '../icon/icon.vue'
 import BcReactiveStyle from '../reactive-style/reactive-style.vue'
@@ -57,6 +74,7 @@ import BcTableLayoutRow from '../table-layout-row/table-layout-row.vue'
 export default {
   name: 'BcTabs',
   components: {
+    BcCarousel,
     BcContainer,
     BcIcon,
     BcReactiveStyle,
@@ -67,6 +85,12 @@ export default {
   mixins: [
     methods
   ],
+  // the panels read swipeable and register with its carousel
+  provide () {
+    return {
+      bcTabs: this
+    }
+  },
   data () {
     return {
       id: `bc-tabs-${this.uuid()}`,
@@ -84,7 +108,17 @@ export default {
     wrapBelow () {
       this.watchViewport()
     },
+    // the panels are rendered again, inside or outside the carousel
+    swipeable () {
+      this.$nextTick(() => {
+        this.init()
+      })
+    },
     defaultTab () {
+      // swipeable: the carousel follows the slide prop
+      if (this.swipeable) {
+        return
+      }
       this.getTabsPanels().forEach(tabPanel => {
         const tabToSelect = parseInt(tabPanel.getAttribute('data-tabs-panel'), 10)
         tabPanel.classList[tabToSelect === this.defaultTab ? 'remove' : 'add']('hidden')
@@ -185,6 +219,10 @@ export default {
     size: {
       type: String,
       default: 'sm'
+    },
+    swipeable: {
+      type: Boolean,
+      default: false
     },
     fontWeight: {
       type: String,
@@ -336,6 +374,23 @@ export default {
       if (index !== this.defaultTab) {
         this.$emit('update:default-tab', index)
       }
+    },
+    // a swipe to a disabled tab goes on to the next enabled one in that direction; the carousel then follows the
+    // selected tab, so it snaps back when there is none (or without v-model nothing changes)
+    onSwipe (index) {
+      const direction = index > this.defaultTab ? 1 : -1
+      const count = this.tabsPanels.length
+      const steps = Array.from({ length: count }, (item, step) => index + direction * step).filter(candidate => candidate >= 0 && candidate < count)
+      const target = steps.find(candidate => this.tabsPanels[candidate] && !this.tabsPanels[candidate].disabled)
+      if (target !== undefined && target !== this.defaultTab) {
+        this.$emit('update:default-tab', target)
+      }
+      this.$nextTick(() => {
+        const carousel = this.$refs.carousel
+        if (carousel && carousel.currentIndex !== this.defaultTab) {
+          carousel.goTo(this.defaultTab)
+        }
+      })
     },
     isTabSelected (index) {
       return this.defaultTab === index

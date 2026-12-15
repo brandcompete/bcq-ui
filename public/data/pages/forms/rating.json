@@ -17,6 +17,7 @@
     "labelsUppercase": false,
     "block": false,
     "noRating": true,
+    "halfIncrements": false,
     "disabledOptionsDropdownSelection": [
       "not disabled"
     ],
@@ -72,10 +73,11 @@
   "documentation": {
     "bc-rating": {
       "props": {
-        "<code>v-model:</code>value": ["Number", false, "undefined", "Checked state"],
+        "<code>v-model:</code>value": ["Number", false, "undefined", "The rating: <code>0</code> (none) up to <code>items</code>, in steps of <code>1</code> or, with <code>half-increments</code>, <code>0.5</code>"],
         "block": ["Boolean", false, false, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "color-selected": ["String", false, "'#f59e0b'", "Selected color (hex, rgb(a), hsl(a), named, etc."],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "half-increments": ["Boolean", false, false, "Splits every star into two halves, so values go in steps of <code>0.5</code> (clicks on the left or right half, arrow keys by half a star). Values between the steps (e.g. an average of <code>3.7</code>) are always drawn exactly"],
         "hint": ["String", false, "undefined", "Optional component hint, rendered at the bottom"],
         "icon": ["String", false, "'star'", "Rating <a href='/ui/icons' v-link>icon</a>"],
         "icon-no-rating": ["String", false, "'cancel'", "<a href='/ui/icons' v-link>Icon</a> for the <code>no-rating</code> option"],

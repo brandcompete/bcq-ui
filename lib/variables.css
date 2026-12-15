@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.23.0
+ * Becquerel UI for Vue3 v3.24.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/

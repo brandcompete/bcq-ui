@@ -65,6 +65,11 @@
       "npm run dev",
       { "text": "  VITE v8.3.8  ready in 312 ms\n\n  ➜  Local:   http://localhost:5173/" }
     ],
+    "interactiveCode": "/code/terminal-interactive.md",
+    "interactiveLines": [
+      { "type": "comment", "text": "# an interactive terminal: try help, echo hi, sum 1 2 3, install, deploy, ask anything" },
+      { "type": "comment", "text": "# ↑/↓ history, Tab completes names, Ctrl+L clears, Ctrl+C drops the line" }
+    ],
     "windowsLines": [
       "npm run build",
       { "text": "vite v8.3.8 building for production..." },
@@ -87,6 +92,7 @@
   "documentation": {
     "bc-terminal": {
       "props": {
+        "commands": ["Object", false, "{}", "Interactive mode: the commands, by name. A command is a function <code>(args, context)</code> or <code>{ handler, description, hidden }</code>; <code>args</code> are the typed words after the name (quotes keep spaces), <code>context</code> is <code>{ name, args, input, print, clear }</code>. It returns what to print (a string, a line object or an array of them; strings are output here) or a Promise of it, during which a cursor replaces the input; a thrown error or rejection prints its message as an error line. Commands replace the built-in <code>help</code> and <code>clear</code> of the same name; <code>hidden</code> ones are left out of <code>help</code> and Tab completion"],
         "copied-icon": ["String", false, "'check'", "Copy button <a href='/ui/icon' v-link>icon</a> for two seconds after copying"],
         "copied-label": ["String", false, "'Copied'", "Copy button <code>title</code> and <code>aria-label</code> after copying"],
         "copy-icon": ["String", false, "'content-copy'", "Copy button <a href='/ui/icon' v-link>icon</a>"],
@@ -96,6 +102,8 @@
         "height": ["String", false, "undefined", "Screen <code>height</code>, e.g. <code>'200px'</code>; longer content scrolls, following the typed lines. Without it, the terminal is as tall as its lines"],
         "icon-provider": ["String", false, "'mdi'", "Copy button <a href='/ui/icon' v-link>icon</a> <code>provider</code>"],
         "idle-prompt": ["Boolean", false, false, "Shows an empty prompt with a blinking cursor after the lines (after the typing animation, with <code>typing</code>)"],
+        "interactive": ["Boolean", false, false, "Adds an input line after the lines: Enter runs the command, the up and down arrows go through the history, Tab completes a command's name, Ctrl+L clears the screen and Ctrl+C drops the line. A click on the screen focuses the input. The output is a <code>role=\"log\"</code> live region, so screen readers read new lines. Not a terminal emulator: no ANSI codes or cursor control"],
+        "labels": ["Object", false, "{}", "Texts of the interactive mode, merged over <code>{ input: 'Command', output: 'Terminal output', notFound: 'command not found: {name}', help: 'Available commands:', helpDescription: 'lists the commands', clearDescription: 'clears the screen' }</code>: <code>input</code> and <code>output</code> name the input and the output for screen readers, <code>notFound</code> is printed for unknown commands (<code>{name}</code> is replaced), the others are the <code>help</code> output"],
         "line-delay": ["Number", false, 400, "Typing animation: pause before each line, in milliseconds"],
         "lines": ["Array", false, "[]", "The lines: a string is a command, an object <code>{ type, text, prompt }</code> sets the line type (<code>'command'</code>, <code>'output'</code>, the default for objects, <code>'comment'</code>, <code>'success'</code>, <code>'warning'</code> or <code>'error'</code>), its text (may contain line breaks) and a command's own prompt (check the code samples)"],
         "prompt": ["String", false, "'$'", "Prompt shown before commands, e.g. <code>'&gt;'</code>, <code>'PS C:\\app&gt;'</code> or <code>'user@host:~$'</code>. Prompts can't be selected, so selected text contains the commands only"],
@@ -108,13 +116,18 @@
       },
       "slots": {},
       "events": {
+        "command": ["Object", "Interactive mode: emitted for every command entered, before it runs, with <code>{ name, args, input, print, clear, preventDefault }</code>. Calling <code>preventDefault()</code> takes the command over: the terminal then neither runs it nor prints \"command not found\", and the app prints the answer with <code>print()</code>, e.g. after asking a server"],
         "copy": ["String", "Emitted after the copy button copied the commands, with the copied text"],
         "typing-end": ["null", "Emitted when the typing animation has shown every line"],
         "default": ["Default" ,"Default JavaScript events"]
       },
       "methods": {
         "restart()": ["-", "Plays the typing animation again from the first line (only with <code>typing</code>). Call the methods through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank' rel='noopener'>template ref</a>, e.g. <code>this.$refs.terminal.restart()</code>"],
-        "copy()": ["Promise", "Copies the commands to the clipboard, like the copy button; resolves to <code>true</code>, or <code>false</code> when the browser refuses (e.g. no clipboard access outside https)"]
+        "copy()": ["Promise", "Copies the commands to the clipboard, like the copy button; resolves to <code>true</code>, or <code>false</code> when the browser refuses"],
+        "run(input)": ["Promise", "Interactive mode: runs a command as if it was typed (shown after the prompt, added to the history); resolves when it is done"],
+        "print(lines)": ["-", "Interactive mode: adds lines after the others: a string (output), a line object or an array of them"],
+        "clear()": ["-", "Empties the screen, like the <code>clear</code> command; the <code>lines</code> come back when they change"],
+        "focus()": ["-", "Interactive mode: focuses the input"]
       }
     }
   }

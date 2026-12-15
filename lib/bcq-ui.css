@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.23.0
+ * Becquerel UI for Vue3 v3.24.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -7164,6 +7164,16 @@ body
 {
   transition: none;
 }
+
+/* auto-height: every slide keeps its own height (not the tallest one's), the viewport follows the current one */
+.bc-carousel.bc-carousel-auto-height .bc-carousel-track
+{
+  align-items: start;
+}
+.bc-carousel.bc-carousel-auto-height .bc-carousel-viewport
+{
+  transition: height var(--bc-carousel-duration) cubic-bezier(.25, .8, .25, 1);
+}
 .bc-carousel.bc-carousel-transition-slide .bc-carousel-slide
 {
   flex: 0 0 calc((100% - (var(--bc-carousel-per-view) - 1) * var(--bc-carousel-gap)) / var(--bc-carousel-per-view));
@@ -7301,6 +7311,7 @@ body
 @media (prefers-reduced-motion: reduce)
 {
 .bc-carousel .bc-carousel-track,
+  .bc-carousel.bc-carousel-auto-height .bc-carousel-viewport,
   .bc-carousel.bc-carousel-transition-fade .bc-carousel-slide
   {
     transition: none;
@@ -9810,17 +9821,54 @@ body
   z-index: 5;
 }
 
+.bc-rating .bc-rating-item-icon
+{
+  display: block;
+}
+
+/* the colored copy over the icon, clipped from the end to the filled part */
+.bc-rating .bc-rating-item-fill
+{
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  color: var(--bc-rating-color-selected);
+  transition: clip-path 0.15s ease-out;
+}
+.bc-rating .bc-rating-item-half
+{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+}
+.bc-rating .bc-rating-item-half-start
+{
+  left: 0;
+}
+.bc-rating .bc-rating-item-half-end
+{
+  right: 0;
+}
 .bc-rating .bc-rating-no-rating
 {
   transform: scale(0.7);
 }
 
-/* keyboard focus on a star (box-shadow, not outline: colors.css removes the outline of any element with "outline" in a class name, such as
-   the icons' outline-none or mdi-*-outline) */
+/* keyboard focus on a star or half star (box-shadow, not outline: colors.css removes the outline of any element with "outline" in a class
+   name, such as the icons' outline-none or mdi-*-outline) */
 .bc-rating [role="radio"]:focus-visible
 {
   border-radius: 4px;
   box-shadow: 0 0 0 2px currentColor;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-rating .bc-rating-item-fill
+  {
+    transition: none;
+}
 }
 
 .bc-progressbar .bc-progressbar-icon-cell
@@ -10613,6 +10661,38 @@ body
 .bc-terminal .bc-terminal-line-error
 {
   color: var(--terminal-error, rgb(248, 113, 113));
+}
+
+/* interactive mode: the input is plain text after the prompt, the native caret in the prompt color */
+.bc-terminal.bc-terminal-interactive .bc-terminal-screen
+{
+  cursor: text;
+}
+.bc-terminal .bc-terminal-input-line .bc-terminal-prompt
+{
+  flex-shrink: 0;
+  white-space: pre;
+}
+.bc-terminal .bc-terminal-input
+{
+  appearance: none;
+  background: transparent;
+  border: none;
+  caret-color: var(--terminal-prompt, rgb(66, 211, 146));
+  color: var(--terminal-command, rgb(250, 250, 250));
+  flex: 1 1 auto;
+  font: inherit;
+  line-height: inherit;
+  margin: 0;
+  min-width: 0;
+  outline: none;
+  padding: 0;
+}
+
+/* keyboard focus in the input: a ring around the whole terminal (box-shadow, like other focus rings) */
+.bc-terminal.bc-terminal-interactive:has(.bc-terminal-input:focus-visible)
+{
+  box-shadow: 0 0 0 2px var(--terminal-prompt, rgb(66, 211, 146));
 }
 .bc-terminal .bc-terminal-cursor
 {

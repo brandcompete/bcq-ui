@@ -12,7 +12,9 @@ The `carousel` [component](https://bcq-ui.brandcompete.com/ui/) shows its `<bc-c
 | --- | --- | --- | --- | --- |
 | `v-model:slide` | Number |  | 0 | The index of the current slide (zero-based); with `slides-per-view` the first visible one |
 | `arrows` | Boolean |  | true | Shows the previous/next buttons over the slides; without `loop` they hide at the ends |
+| `auto-height` | Boolean |  | false | The carousel takes the current slide's height and animates it to the next one's, instead of the tallest slide's height; it follows the slide's content as it changes |
 | `autoplay` | Boolean |  | false | Moves to the next slide every `interval` and shows a play/pause button. It waits while the keyboard focus is in the carousel, the mouse is over it (with `pause-on-hover`), a slide is dragged or the page is hidden, and starts paused when the user prefers reduced motion. Without `loop` it starts over after the last slide |
+| `carousel-role` | Boolean |  | true | The WAI-ARIA carousel semantics: the named carousel region and the slides announced as they change. `false` leaves them to the content, e.g. [swipeable tabs](https://bcq-ui.brandcompete.com/ui/tabs/), whose panels are the slides |
 | `color` | String |  | primary | The color of the current dot and the focus rings |
 | `disabled` | Boolean |  | false | Disables the arrows, dots, swiping and autoplay |
 | `dots` | Boolean |  | true | Shows one dot per position, the current one highlighted |
@@ -24,8 +26,10 @@ The `carousel` [component](https://bcq-ui.brandcompete.com/ui/) shows its `<bc-c
 | `icon-provider` | String |  | mdi | The icon provider of the arrow and play/pause icons |
 | `inert` | Boolean |  | false | Makes the whole carousel inert |
 | `interval` | Number |  | 5000 | Milliseconds between the slides with `autoplay` |
+| `keyboard` | Boolean |  | true | The arrow keys (previous/next) and Home/End (first/last slide) while the focus is in the carousel |
 | `labels` | Object |  | {} | Texts for screen readers, merged over the defaults: `carousel`, `dots`, `goTo` (`{index}`), `next`, `pause`, `play`, `previous`, `slide` (`{index} of {total}`) |
 | `loop` | Boolean |  | false | The last slide is followed by the first one (and the other way round): the slides move on instead of rewinding |
+| `mouse-drag` | Boolean |  | true | Swiping with the mouse; `false` leaves swiping to touch and pens, so the slides' text can be selected with the mouse |
 | `next-icon` | String |  | chevron-right | The icon of the next button |
 | `pause-icon` | String |  | pause | The icon of the pause button |
 | `pause-on-hover` | Boolean |  | false | Autoplay waits while the mouse is over the carousel |

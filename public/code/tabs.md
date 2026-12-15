@@ -6,6 +6,7 @@
   :inert="Boolean"
   placement="String"
   :size="String"
+  :swipeable="Boolean"
   :font-weight="String"
   :uppercase="Boolean"
   :icons-provider="String"

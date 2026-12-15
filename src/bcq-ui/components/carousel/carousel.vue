@@ -2,8 +2,8 @@
   <section
     :id="id"
     :inert="inert || null"
-    aria-roledescription="carousel"
-    :aria-label="currentLabels.carousel"
+    :aria-roledescription="carouselRole ? 'carousel' : null"
+    :aria-label="carouselRole ? currentLabels.carousel : null"
     :class="componentCssClasses"
     :style="componentStyle"
     @keydown="onKeyDown"
@@ -18,7 +18,7 @@
       :style="viewportStyle"
       @pointerdown="onPointerDown"
       @dragstart="onDragStart">
-      <div :id="`${id}-slides`" :aria-live="rotating ? 'off' : 'polite'" :class="trackCssClasses" :style="trackStyle">
+      <div :id="`${id}-slides`" :aria-live="carouselRole ? (rotating ? 'off' : 'polite') : null" :class="trackCssClasses" :style="trackStyle">
         <slot />
       </div>
       <template v-if="arrows && maxIndex > 0">
@@ -132,7 +132,10 @@ export default {
       focusWithin: false,
       pageHidden: false,
       reducedMotion: false,
-      autoplayTimer: null
+      autoplayTimer: null,
+      // auto-height: the current slide's height in px, kept by a ResizeObserver
+      slideHeight: null,
+      heightObserver: null
     }
   },
   emits: [
@@ -154,12 +157,17 @@ export default {
         this.jumpTo(index)
         this.$emit('update:slide', index)
       }
+      this.observeHeight()
+    },
+    autoHeight () {
+      this.observeHeight()
     },
     rotating () {
       this.scheduleAutoplay()
     },
     currentIndex () {
       this.scheduleAutoplay()
+      this.observeHeight()
     }
   },
   computed: {
@@ -216,6 +224,7 @@ export default {
       return [
         baseCss,
         `${baseCss}-transition-${this.isFade ? 'fade' : 'slide'}`,
+        this.autoHeight ? `${baseCss}-auto-height` : null,
         this.disabled ? `${baseCss}-disabled` : null,
         this.press && this.press.dragging ? `${baseCss}-dragging` : null,
         'block',
@@ -255,7 +264,7 @@ export default {
     },
     viewportStyle () {
       return {
-        height: this.height
+        height: this.autoHeight && this.slideHeight !== null ? `${this.slideHeight}px` : this.height
       }
     },
     trackCssClasses () {
@@ -279,9 +288,17 @@ export default {
       type: Boolean,
       default: true
     },
+    autoHeight: {
+      type: Boolean,
+      default: false
+    },
     autoplay: {
       type: Boolean,
       default: false
+    },
+    carouselRole: {
+      type: Boolean,
+      default: true
     },
     color: {
       type: String,
@@ -326,6 +343,10 @@ export default {
       type: Number,
       default: 5000
     },
+    keyboard: {
+      type: Boolean,
+      default: true
+    },
     labels: {
       type: Object,
       default () {
@@ -335,6 +356,10 @@ export default {
     loop: {
       type: Boolean,
       default: false
+    },
+    mouseDrag: {
+      type: Boolean,
+      default: true
     },
     nextIcon: {
       type: String,
@@ -390,6 +415,9 @@ export default {
     clearTimeout(this.autoplayTimer)
     clearTimeout(this.settleTimer)
     this.endPress()
+    if (this.heightObserver) {
+      this.heightObserver.disconnect()
+    }
   },
   methods: {
     // slides (bc-carousel-slide) register themselves once mounted; kept in DOM order (v-if/v-for can mount them in any order)
@@ -399,6 +427,40 @@ export default {
     },
     unregisterSlide (slide) {
       this.slides = this.slides.filter(item => item.id !== slide.id)
+    },
+    // auto-height: watches the current slide, whose height becomes the viewport's (animated by CSS)
+    observeHeight () {
+      if (this.heightObserver) {
+        this.heightObserver.disconnect()
+      }
+      if (!this.autoHeight) {
+        this.slideHeight = null
+        return
+      }
+      this.$nextTick(() => {
+        const slide = this.slides[this.currentIndex]
+        const element = slide && slide.element()
+        if (!element || !this.autoHeight) {
+          return
+        }
+        if (typeof ResizeObserver === 'undefined') {
+          this.slideHeight = element.offsetHeight
+          return
+        }
+        if (!this.heightObserver) {
+          this.heightObserver = new ResizeObserver(() => {
+            this.measureHeight()
+          })
+        }
+        this.heightObserver.observe(element)
+      })
+    },
+    measureHeight () {
+      const slide = this.slides[this.currentIndex]
+      const element = slide && slide.element()
+      if (element) {
+        this.slideHeight = element.offsetHeight
+      }
     },
     slideIndex (id) {
       return this.slides.findIndex(slide => slide.id === id)
@@ -556,7 +618,7 @@ export default {
       }
     },
     onKeyDown ($event) {
-      if (this.disabled || $event.defaultPrevented || $event.altKey || $event.ctrlKey || $event.metaKey || ($event.target.closest && $event.target.closest(EDITABLE))) {
+      if (!this.keyboard || this.disabled || $event.defaultPrevented || $event.altKey || $event.ctrlKey || $event.metaKey || ($event.target.closest && $event.target.closest(EDITABLE))) {
         return
       }
       const keys = {
@@ -577,7 +639,7 @@ export default {
       }
     },
     onPointerDown ($event) {
-      if (!this.canSwipe || this.press || ($event.pointerType === 'mouse' && $event.button !== 0) || $event.target.closest(`.${this.baseCss}-arrow, .${this.baseCss}-controls, ${EDITABLE}`)) {
+      if (!this.canSwipe || this.press || ($event.pointerType === 'mouse' && (!this.mouseDrag || $event.button !== 0)) || $event.target.closest(`.${this.baseCss}-arrow, .${this.baseCss}-controls, ${EDITABLE}`)) {
         return
       }
       this.press = {
@@ -717,6 +779,17 @@ export default {
 .bc-carousel.bc-carousel-dragging .bc-carousel-track
 {
   transition: none;
+}
+
+/* auto-height: every slide keeps its own height (not the tallest one's), the viewport follows the current one */
+.bc-carousel.bc-carousel-auto-height .bc-carousel-track
+{
+  align-items: start;
+}
+
+.bc-carousel.bc-carousel-auto-height .bc-carousel-viewport
+{
+  transition: height var(--bc-carousel-duration) cubic-bezier(.25, .8, .25, 1);
 }
 
 .bc-carousel.bc-carousel-transition-slide .bc-carousel-slide
@@ -876,6 +949,7 @@ export default {
 @media (prefers-reduced-motion: reduce)
 {
   .bc-carousel .bc-carousel-track,
+  .bc-carousel.bc-carousel-auto-height .bc-carousel-viewport,
   .bc-carousel.bc-carousel-transition-fade .bc-carousel-slide
   {
     transition: none;

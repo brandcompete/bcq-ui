@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.23.0",
+  "version": "3.24.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -347,7 +347,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcAsyncForm"
           },
-          "description": "Async-form is an HTML form on steroids and works perfectly with the rest of the <a href=\"https://bcq-ui.brandcompete.com/forms/\">form components</a> included in BCQ. Its fields can have validation <code>rules</code>: each field checks them on focus out and shows the first failed rule's message in its hint area, and on submitting the form checks them all, focuses the first invalid field and emits <code>invalid</code> instead of <code>submit</code>. The demo below uses the <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/number-field/\">number-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/tree-select/\">tree-select</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/segmented-control/\">segmented-control</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/otp-input/\">otp-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/chip-input/\">chip-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/rating/\">rating</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/slider/\">slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/range-slider/\">range-slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">upload</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/switcher/\">switcher</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio-group</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">btn-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a> and <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkbox</a>.",
+          "description": "Async-form is an HTML form on steroids and works perfectly with the rest of the <a href=\"https://bcq-ui.brandcompete.com/forms/\">form components</a> included in BCQ. Its fields can have validation <code>rules</code>: each field checks them on focus out and shows the first failed rule's message in its hint area, and on submitting the form checks them all, focuses the first invalid field and emits <code>invalid</code> instead of <code>submit</code>. The demo below uses the <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/number-field/\">number-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/tree-select/\">tree-select</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/segmented-control/\">segmented-control</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/otp-input/\">otp-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/chip-input/\">chip-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/editor/\">editor</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/rating/\">rating</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/slider/\">slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/range-slider/\">range-slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">upload</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/switcher/\">switcher</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio-group</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">btn-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a> and <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkbox</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/forms/async-form/",
           "props": [
             {
@@ -2162,10 +2162,22 @@
               "description": "Shows the previous/next buttons over the slides; without <code>loop</code> they hide at the ends"
             },
             {
+              "name": "auto-height",
+              "type": "boolean",
+              "default": "false",
+              "description": "The carousel takes the current slide's height and animates it to the next one's, instead of the tallest slide's height; it follows the slide's content as it changes"
+            },
+            {
               "name": "autoplay",
               "type": "boolean",
               "default": "false",
               "description": "Moves to the next slide every <code>interval</code> and shows a play/pause button. It waits while the keyboard focus is in the carousel, the mouse is over it (with <code>pause-on-hover</code>), a slide is dragged or the page is hidden, and starts paused when the user prefers reduced motion. Without <code>loop</code> it starts over after the last slide"
+            },
+            {
+              "name": "carousel-role",
+              "type": "boolean",
+              "default": "true",
+              "description": "The WAI-ARIA carousel semantics: the named carousel region and the slides announced as they change. <code>false</code> leaves them to the content, e.g. <a href='https://bcq-ui.brandcompete.com/ui/tabs/'>swipeable tabs</a>, whose panels are the slides"
             },
             {
               "name": "color",
@@ -2233,6 +2245,12 @@
               "description": "Milliseconds between the slides with <code>autoplay</code>"
             },
             {
+              "name": "keyboard",
+              "type": "boolean",
+              "default": "true",
+              "description": "The arrow keys (previous/next) and Home/End (first/last slide) while the focus is in the carousel"
+            },
+            {
               "name": "labels",
               "type": "Record<string, any>",
               "default": "{}",
@@ -2243,6 +2261,12 @@
               "type": "boolean",
               "default": "false",
               "description": "The last slide is followed by the first one (and the other way round): the slides move on instead of rewinding"
+            },
+            {
+              "name": "mouse-drag",
+              "type": "boolean",
+              "default": "true",
+              "description": "Swiping with the mouse; <code>false</code> leaves swiping to touch and pens, so the slides' text can be selected with the mouse"
             },
             {
               "name": "next-icon",
@@ -3677,6 +3701,161 @@
               "type": "number",
               "default": "2000",
               "description": "CSS <code>z-index</code> of the menu, a <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> teleported to <code>.bc-app</code>"
+            }
+          ]
+        },
+        {
+          "name": "BcCopyBtn",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcCopyBtn"
+          },
+          "description": "The <code>copy-btn</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is a <a href=\"https://bcq-ui.brandcompete.com/ui/btn/\">button</a> that copies a text to the clipboard: a fixed string, the result of a function, or the value or text of another element on the page. After a click it briefly shows a check mark (or that copying failed) and announces the result to screen readers. It shows only its icon by default, named and with a tooltip, or a label next to it. On plain http pages, where browsers offer no clipboard API, it falls back to the older copy command.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/copy-btn/",
+          "props": [
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the button as wide as its container"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>"
+            },
+            {
+              "name": "copied-color",
+              "type": "string",
+              "default": "'success'",
+              "description": "The color while showing that the text was copied; an empty string keeps <code>color</code>"
+            },
+            {
+              "name": "copied-duration",
+              "type": "number",
+              "default": "2000",
+              "description": "How long (ms) the copied or failed state is shown before the button goes back to its icon and label"
+            },
+            {
+              "name": "copied-icon",
+              "type": "string",
+              "default": "'check'",
+              "description": "The icon while showing that the text was copied"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'none'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+            },
+            {
+              "name": "failed-color",
+              "type": "string",
+              "default": "'danger'",
+              "description": "The color while showing that copying failed; an empty string keeps <code>color</code>"
+            },
+            {
+              "name": "failed-icon",
+              "type": "string",
+              "default": "'close'",
+              "description": "The icon while showing that copying failed"
+            },
+            {
+              "name": "font-weight",
+              "type": "string",
+              "default": "'medium'",
+              "description": "The label's font weight"
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "default": "'content-copy'",
+              "description": "The button's icon"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon font"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to inert"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "A visible label next to the icon, e.g. <code>'Copy link'</code>; while copied it reads <code>labels.copied</code>. Without it (and without the default slot) the button shows only the icon, named by <code>labels.copy</code>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for the tooltip and screen readers, merged over <code>{ copy: 'Copy', copied: 'Copied', failed: 'Copy failed' }</code>: <code>copy</code> names an icon-only button, <code>copied</code>/<code>failed</code> are announced after a click and shown in the tooltip (and as the label) meanwhile"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'full'",
+              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Component size: the font size and the paddings. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "target",
+              "type": "string",
+              "description": "Selector of an element to copy from when there is no <code>text</code>: the value of an input, textarea or select, else the element's text content"
+            },
+            {
+              "name": "text",
+              "type": [
+                "string",
+                "(...args: any[]) => any"
+              ],
+              "description": "The text to copy, or a function returning it (or a Promise of it), called on each click"
+            },
+            {
+              "name": "uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Renders the label uppercase"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'soft'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "copy",
+                "description": "Emitted with the copied text"
+              },
+              {
+                "name": "error",
+                "description": "Emitted when the browser refused to copy (e.g. denied permission) or the <code>text</code> function failed"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "The label instead of <code>label</code>, scoped with <code>{ state }</code> (<code>'idle'</code>, <code>'copied'</code> or <code>'failed'</code>)"
             }
           ]
         },
@@ -8384,6 +8563,12 @@
               "description": "Sets the component to disabled"
             },
             {
+              "name": "half-increments",
+              "type": "boolean",
+              "default": "false",
+              "description": "Splits every star into two halves, so values go in steps of <code>0.5</code> (clicks on the left or right half, arrow keys by half a star). Values between the steps (e.g. an average of <code>3.7</code>) are always drawn exactly"
+            },
+            {
               "name": "hint",
               "type": "string",
               "description": "Optional component hint, rendered at the bottom"
@@ -8450,7 +8635,7 @@
             {
               "name": "value",
               "type": "number",
-              "description": "Checked state"
+              "description": "The rating: <code>0</code> (none) up to <code>items</code>, in steps of <code>1</code> or, with <code>half-increments</code>, <code>0.5</code>"
             }
           ],
           "js": {
@@ -10026,6 +10211,12 @@
               "description": "One of the text size typography CSS classes"
             },
             {
+              "name": "swipeable",
+              "type": "boolean",
+              "default": "false",
+              "description": "The panels slide when the tab changes, and swiping a panel to the side (touch or pen) selects the next or previous tab, skipping disabled ones; the panels take the current panel's height, animated. Needs <code>v-model:default-tab</code>. Also on vertical tabs, with a horizontal swipe"
+            },
+            {
               "name": "tab-panel-height",
               "type": "string"
             },
@@ -10108,9 +10299,15 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcTerminal"
           },
-          "description": "The <code>terminal</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows shell commands and their output in a terminal window, for install instructions, tutorials and landing pages. Commands follow a <code>prompt</code> that can't be selected, and the copy button copies only the commands. Output, comments, successes, warnings and errors get their own colors. With <code>typing</code>, the lines play back once the terminal scrolls into view: commands are typed character by character, and nothing around the terminal moves while they appear. The terminal is dark in both themes; its colors are CSS variables.",
+          "description": "The <code>terminal</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows shell commands and their output in a terminal window, for install instructions, tutorials and landing pages. Commands follow a <code>prompt</code> that can't be selected, and the copy button copies only the commands. Output, comments, successes, warnings and errors get their own colors. With <code>typing</code>, the lines play back once the terminal scrolls into view: commands are typed character by character, and nothing around the terminal moves while they appear. With <code>interactive</code>, it also takes commands of your own, with history, Tab completion and the built-in <code>help</code> and <code>clear</code>. The terminal is dark in both themes.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/terminal/",
           "props": [
+            {
+              "name": "commands",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Interactive mode: the commands, by name. A command is a function <code>(args, context)</code> or <code>{ handler, description, hidden }</code>; <code>args</code> are the typed words after the name (quotes keep spaces), <code>context</code> is <code>{ name, args, input, print, clear }</code>. It returns what to print (a string, a line object or an array of them; strings are output here) or a Promise of it, during which a cursor replaces the input; a thrown error or rejection prints its message as an error line. Commands replace the built-in <code>help</code> and <code>clear</code> of the same name; <code>hidden</code> ones are left out of <code>help</code> and Tab completion"
+            },
             {
               "name": "copied-icon",
               "type": "string",
@@ -10163,6 +10360,18 @@
               "type": "boolean",
               "default": "false",
               "description": "Shows an empty prompt with a blinking cursor after the lines (after the typing animation, with <code>typing</code>)"
+            },
+            {
+              "name": "interactive",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds an input line after the lines: Enter runs the command, the up and down arrows go through the history, Tab completes a command's name, Ctrl+L clears the screen and Ctrl+C drops the line. A click on the screen focuses the input. The output is a <code>role=\"log\"</code> live region, so screen readers read new lines. Not a terminal emulator: no ANSI codes or cursor control"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts of the interactive mode, merged over <code>{ input: 'Command', output: 'Terminal output', notFound: 'command not found: {name}', help: 'Available commands:', helpDescription: 'lists the commands', clearDescription: 'clears the screen' }</code>: <code>input</code> and <code>output</code> name the input and the output for screen readers, <code>notFound</code> is printed for unknown commands (<code>{name}</code> is replaced), the others are the <code>help</code> output"
             },
             {
               "name": "line-delay",
@@ -10220,6 +10429,10 @@
           ],
           "js": {
             "events": [
+              {
+                "name": "command",
+                "description": "Interactive mode: emitted for every command entered, before it runs, with <code>{ name, args, input, print, clear, preventDefault }</code>. Calling <code>preventDefault()</code> takes the command over: the terminal then neither runs it nor prints \"command not found\", and the app prints the answer with <code>print()</code>, e.g. after asking a server"
+              },
               {
                 "name": "copy",
                 "description": "Emitted after the copy button copied the commands, with the copied text"

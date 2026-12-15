@@ -1,3 +1,11 @@
+## [3.24.0] - 2026-12-15
+
+* bc-copy-btn: new component, a button that copies a text, a function's result or another element's value or text to the clipboard, then briefly shows a check mark and announces it to screen readers; icon-only or with a label, and it also works on plain http pages
+* bc-terminal: new interactive mode: an input line running commands of your own (functions returning text or a Promise), with history, Tab completion, built-in help and clear, and a command event to handle input in the app; the copy button now also works on plain http pages
+* bc-tabs: new swipeable prop: the panels slide when the tab changes, swiping a panel selects the next or previous tab, and the panels take the current one's height
+* bc-carousel: new auto-height (the current slide's height, animated), keyboard, mouse-drag and carousel-role props
+* bc-rating: new half-increments prop for ratings in half stars; values between the steps, such as an average of 3.7, are now drawn as partly filled stars
+
 ## [3.23.0] - 2026-12-15
 
 * bc-editor: back, rewritten without Quill and dependencies: a configurable toolbar with shortcuts, own tools and a more button on narrow widths, sanitized HTML as its value, an optional HTML view, translatable through labels

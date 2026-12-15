@@ -46,6 +46,7 @@
     "compact": false,
     "uppercase": true,
     "vertical": false,
+    "swipeable": true,
     "placements": [
       "start",
       "end"
@@ -106,6 +107,7 @@
         "placement": ["String", false, "'start'", "Side of vertical tabs: <code>'start'</code> (left of the panels) or <code>'end'</code> (right)"],
         "selected-tab-marker-height": ["Number", false, 3, "Height of the selected tab marker"],
         "size": ["String", false, "'sm'", "One of the text size typography CSS classes"],
+        "swipeable": ["Boolean", false, false, "The panels slide when the tab changes, and swiping a panel to the side (touch or pen) selects the next or previous tab, skipping disabled ones; the panels take the current panel's height, animated. Needs <code>v-model:default-tab</code>. Also on vertical tabs, with a horizontal swipe"],
         "tab-panel-height": ["String", false, "undefined", ""],
         "tabs-width": ["String", false, "'max-content'", "CSS width of the vertical tab column, e.g. <code>'200px'</code> (long labels are truncated); at most half of the tabs' width"],
         "uppercase": ["Boolean", false, true, "Sets the tab button labels to uppercase"],

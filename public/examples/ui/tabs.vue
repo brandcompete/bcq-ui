@@ -1,6 +1,7 @@
 <template>
   <bc-container :class="['p-4']">
-    <bc-tabs v-model:default-tab="tab" :class="['mb-4']">
+    <!-- swipeable: swipe the panels on a touch screen, they slide when the tab changes -->
+    <bc-tabs v-model:default-tab="tab" swipeable :class="['mb-4']">
       <bc-tabs-panel v-for="panel in panels" :key="panel.label" :label="panel.label" :icon="panel.icon" :disabled="panel.disabled" :class="['p-2']">
         <p>{{ panel.text }}</p>
       </bc-tabs-panel>

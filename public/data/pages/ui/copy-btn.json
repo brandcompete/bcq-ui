@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "pageTitle": "Copy Button for Vue3",
+    "keywords": [
+      "copy",
+      "copy button",
+      "clipboard",
+      "copy to clipboard",
+      "copy code"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/copy-btn.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/copy-btn.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "soft"
+    ],
+    "size": [
+      "sm"
+    ],
+    "roundnesses": [
+      "full",
+      "xl",
+      "lg",
+      "md",
+      "sm",
+      "none"
+    ],
+    "roundness": [
+      "full"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "withLabel": false,
+    "label": "Copy link",
+    "link": "https://www.npmjs.com/package/@martin.ivanov.brandcompete/bcq-ui",
+    "apiKey": "bcq_live_4f8a2c91d7e34b6a",
+    "command": "npm install @martin.ivanov.brandcompete/bcq-ui"
+  },
+  "documentation": {
+    "bc-copy-btn": {
+      "props": {
+        "block": ["Boolean", false, false, "Makes the button as wide as its container"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
+        "copied-color": ["String", false, "'success'", "The color while showing that the text was copied; an empty string keeps <code>color</code>"],
+        "copied-duration": ["Number", false, 2000, "How long (ms) the copied or failed state is shown before the button goes back to its icon and label"],
+        "copied-icon": ["String", false, "'check'", "The icon while showing that the text was copied"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "elevation": ["String", false, "'none'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "failed-color": ["String", false, "'danger'", "The color while showing that copying failed; an empty string keeps <code>color</code>"],
+        "failed-icon": ["String", false, "'close'", "The icon while showing that copying failed"],
+        "font-weight": ["String", false, "'medium'", "The label's font weight"],
+        "icon": ["String", false, "'content-copy'", "The button's icon"],
+        "icon-provider": ["String", false, "'mdi'", "The icon font"],
+        "inert": ["Boolean", false, false, "Sets the component to inert"],
+        "label": ["String", false, "undefined", "A visible label next to the icon, e.g. <code>'Copy link'</code>; while copied it reads <code>labels.copied</code>. Without it (and without the default slot) the button shows only the icon, named by <code>labels.copy</code>"],
+        "labels": ["Object", false, "{}", "Texts for the tooltip and screen readers, merged over <code>{ copy: 'Copy', copied: 'Copied', failed: 'Copy failed' }</code>: <code>copy</code> names an icon-only button, <code>copied</code>/<code>failed</code> are announced after a click and shown in the tooltip (and as the label) meanwhile"],
+        "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "size": ["String", false, "'sm'", "Component size: the font size and the paddings. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "target": ["String", false, "undefined", "Selector of an element to copy from when there is no <code>text</code>: the value of an input, textarea or select, else the element's text content"],
+        "text": ["String|Function", false, "undefined", "The text to copy, or a function returning it (or a Promise of it), called on each click"],
+        "uppercase": ["Boolean", false, false, "Renders the label uppercase"],
+        "variant": ["String", false, "'soft'", "One of the <a href='/content/colors' v-link>UI color</a> variants"]
+      },
+      "slots": {
+        "default": ["The label instead of <code>label</code>, scoped with <code>{ state }</code> (<code>'idle'</code>, <code>'copied'</code> or <code>'failed'</code>)"]
+      },
+      "events": {
+        "copy": ["String", "Emitted with the copied text"],
+        "error": ["Error", "Emitted when the browser refused to copy (e.g. denied permission) or the <code>text</code> function failed"]
+      },
+      "methods": {
+        "copy()": ["Promise", "Copies like a click; resolves to <code>true</code> when copied, <code>false</code> when there was nothing to copy or it failed"],
+        "reset()": ["undefined", "Ends the copied or failed state at once"]
+      }
+    }
+  }
+}

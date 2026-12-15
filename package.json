@@ -1,6 +1,6 @@
 {
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.23.0",
+  "version": "3.24.0",
   "license": "MIT",
   "type": "module",
   "private": false,
@@ -91,7 +91,6 @@
     "@vitejs/plugin-vue": "^6.0.3",
     "axios": "^1.15.0",
     "chalk": "^4.1.2",
-    "clipboard-copy": "^4.0.1",
     "highlight.js": "^11.11.1",
     "js-beautify": "^2.0.3",
     "marked": "^17.0.1",

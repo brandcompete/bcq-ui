@@ -2,7 +2,7 @@
   <bc-container :class="componentCssClasses" v-if="content">
     <flat-card :title="title" :margin="margin">
       <template v-slot:title-controls>
-        <bc-icon @click="copyCode" :name="$icons.copy" :class="copyCodeIconCssClasses" :title="getLang.copy" />
+        <bc-copy-btn :text="getCode" :icon="$icons.copy" :labels="{ copy: getLang.copy }" color="secondary" variant="ghost" size="xs" />
       </template>
       <bc-card elevation="none">
         <bc-card-text><pre :class="[whiteSpaceBreakSpaces ? ['white-space-break-spaces', 'word-break-all'] : ['overflow-auto']]"><code :key="key" v-html="content" :class="codeCssClasses" /></pre></bc-card-text>
@@ -116,15 +116,9 @@ export default {
         this.content = highlight(response.data, language).value
       })
     },
-    copyCode () {
-      this.copyToClipboard(this.$el.querySelector('.code').textContent).then(() => {
-        this.$emitter.emit('bc-snackbar:message', {
-          message: this.getLang.copiedToClipboard,
-          autoCloseDelay: 5000,
-          color: 'success',
-          variant: 'solid'
-        })
-      })
+    // the copy button's text: the highlighted code as plain text
+    getCode () {
+      return this.$el.querySelector('.code').textContent
     }
   }
 }

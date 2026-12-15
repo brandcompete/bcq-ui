@@ -14,6 +14,7 @@
             <bc-checkbox v-model:checked="config.compact" label="compact" :block="false" />
             <bc-checkbox v-model:checked="config.uppercase" label="uppercase" :block="false" />
             <bc-checkbox v-model:checked="config.vertical" label="vertical" :block="false" />
+            <bc-checkbox v-model:checked="config.swipeable" label="swipeable" :block="false" />
           </bc-container>
         </toolbar>
         <bc-tabs
@@ -27,9 +28,11 @@
           :inert="config.disabledOptionsDropdownSelection[0] === 'inert'"
           :compact="config.compact"
           :vertical="config.vertical"
+          :swipeable="config.swipeable"
           :placement="config.placement[0]">
-          <bc-tabs-panel v-for="tabsPanel in config.tabs" :class="['p-2']" :icon="tabsPanel.icon" :disabled="tabsPanel.disabled" :label="tabsPanel.label">
-            <bc-lorem-ipsum :repeats="6" />
+          <!-- panels of different lengths: swipeable tabs take the current panel's height -->
+          <bc-tabs-panel v-for="(tabsPanel, index) in config.tabs" :key="tabsPanel.label" :class="['p-2']" :icon="tabsPanel.icon" :disabled="tabsPanel.disabled" :label="tabsPanel.label">
+            <bc-lorem-ipsum :repeats="index % 3 + 2" />
           </bc-tabs-panel>
         </bc-tabs>
       </flat-card>

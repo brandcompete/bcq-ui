@@ -49,6 +49,7 @@
   "/ui/collapsible",
   "/ui/command-palette",
   "/ui/context-menu",
+  "/ui/copy-btn",
   "/ui/data-table",
   "/ui/dialog-box",
   "/ui/divider",

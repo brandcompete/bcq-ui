@@ -20,6 +20,7 @@ A `tabs` component is a user interface element that organizes content into multi
 | `placement` | String |  | 'start' | Side of vertical tabs: `'start'` (left of the panels) or `'end'` (right) |
 | `selected-tab-marker-height` | Number |  | 3 | Height of the selected tab marker |
 | `size` | String |  | 'sm' | One of the text size typography CSS classes |
+| `swipeable` | Boolean |  | false | The panels slide when the tab changes, and swiping a panel to the side (touch or pen) selects the next or previous tab, skipping disabled ones; the panels take the current panel's height, animated. Needs `v-model:default-tab`. Also on vertical tabs, with a horizontal swipe |
 | `tab-panel-height` | String |  | undefined |  |
 | `tabs-width` | String |  | 'max-content' | CSS width of the vertical tab column, e.g. `'200px'` (long labels are truncated); at most half of the tabs' width |
 | `uppercase` | Boolean |  | true | Sets the tab button labels to uppercase |
@@ -68,7 +69,8 @@ A complete single-file component (`app.use(BcqUi)` registered globally):
 ```vue
 <template>
   <bc-container :class="['p-4']">
-    <bc-tabs v-model:default-tab="tab" :class="['mb-4']">
+    <!-- swipeable: swipe the panels on a touch screen, they slide when the tab changes -->
+    <bc-tabs v-model:default-tab="tab" swipeable :class="['mb-4']">
       <bc-tabs-panel v-for="panel in panels" :key="panel.label" :label="panel.label" :icon="panel.icon" :disabled="panel.disabled" :class="['p-2']">
         <p>{{ panel.text }}</p>
       </bc-tabs-panel>

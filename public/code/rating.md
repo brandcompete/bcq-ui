@@ -2,6 +2,7 @@
   :block="Boolean"
   :color-selected="String"
   :disabled="Boolean"
+  :half-increments="Boolean"
   :hint="String"
   :icon="String"
   :icon-no-rating="String"

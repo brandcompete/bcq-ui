@@ -6,15 +6,35 @@
     <button v-if="copyable && commandsText" type="button" :class="copyButtonCssClasses" :title="copied ? copiedLabel : copyLabel" :aria-label="copied ? copiedLabel : copyLabel" @click="copy">
       <bc-icon :name="copied ? copiedIcon : copyIcon" :provider="iconProvider" />
     </button>
-    <pre ref="screen" :class="screenCssClasses" :style="screenStyle" :aria-busy="typingActive ? 'true' : null"><code><span v-for="(line, index) in normalizedLines" :key="index" ref="lines" :class="lineCssClasses(line)"><span v-if="line.type === 'command'" :class="promptCssClasses(index)" aria-hidden="true">{{ line.prompt }} </span><span>{{ lineParts(line, index).visible }}</span><span v-if="isCursorLine(index)" :class="`${baseCss}-cursor`" aria-hidden="true" /><span v-if="lineParts(line, index).hidden" class="invisible" aria-hidden="true">{{ lineParts(line, index).hidden }}</span></span><span v-if="idlePrompt" :class="[`${baseCss}-line`, 'block', typingActive ? 'invisible' : null]" aria-hidden="true"><span :class="`${baseCss}-prompt`">{{ prompt }} </span><span :class="`${baseCss}-cursor`" /></span></code></pre>
+    <pre ref="screen" :class="screenCssClasses" :style="screenStyle" :aria-busy="typingActive && !interactive ? 'true' : null" @click="onScreenClick"><code><template v-if="!linesCleared"><span v-for="(line, index) in normalizedLines" :key="index" ref="lines" :class="lineCssClasses(line)"><span v-if="line.type === 'command'" :class="promptCssClasses(index)" aria-hidden="true">{{ line.prompt }} </span><span>{{ lineParts(line, index).visible }}</span><span v-if="isCursorLine(index)" :class="`${baseCss}-cursor`" aria-hidden="true" /><span v-if="lineParts(line, index).hidden" class="invisible" aria-hidden="true">{{ lineParts(line, index).hidden }}</span></span></template><span v-if="interactive" role="log" :aria-label="currentLabels.output" :class="['block']"><span v-for="line in entries" :key="line.id" :class="lineCssClasses(line)"><span v-if="line.type === 'command'" :class="[`${baseCss}-prompt`, 'select-none']" aria-hidden="true">{{ line.prompt }} </span><span>{{ line.text }}</span></span></span><span v-if="interactive && running" :class="[`${baseCss}-line`, 'block']" aria-hidden="true"><span :class="`${baseCss}-cursor`" /></span><span v-if="interactive" v-show="!running && !typingActive" :class="[`${baseCss}-line`, `${baseCss}-input-line`, 'flex']"><span :class="[`${baseCss}-prompt`, 'select-none']" aria-hidden="true">{{ prompt }} </span><input ref="input" v-model="inputText" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" :aria-label="currentLabels.input" :class="`${baseCss}-input`" @keydown="onInputKeyDown" /></span><span v-else-if="idlePrompt" :class="[`${baseCss}-line`, 'block', typingActive ? 'invisible' : null]" aria-hidden="true"><span :class="`${baseCss}-prompt`">{{ prompt }} </span><span :class="`${baseCss}-cursor`" /></span></code></pre>
   </bc-container>
 </template>
 <script>
 import methods from '../../mixins/methods'
 import BcContainer from '../container/container.vue'
 import BcIcon from '../icon/icon.vue'
+import { copyText } from '../copy-btn/clipboard.js'
 
 const LINE_TYPES = ['command', 'output', 'comment', 'success', 'warning', 'error']
+
+const DEFAULT_LABELS = {
+  input: 'Command',
+  output: 'Terminal output',
+  notFound: 'command not found: {name}',
+  help: 'Available commands:',
+  helpDescription: 'lists the commands',
+  clearDescription: 'clears the screen'
+}
+
+// splits a command line into words; "double" (with \" escapes) and 'single' quotes keep spaces
+function parseArgs (input) {
+  return Array.from(input.matchAll(/"((?:\\.|[^"\\])*)"|'([^']*)'|(\S+)/g), match => {
+    if (match[1] !== undefined) {
+      return match[1].replace(/\\(.)/g, '$1')
+    }
+    return match[2] !== undefined ? match[2] : match[3]
+  })
+}
 
 export default {
   name: 'BcTerminal',
@@ -38,10 +58,21 @@ export default {
       inView: false,
       played: false,
       copied: false,
-      copiedTimer: null
+      copiedTimer: null,
+      // interactive mode: the session's lines (after lines), the input, its history and a running command
+      entries: [],
+      entryCount: 0,
+      inputText: '',
+      history: [],
+      historyIndex: 0,
+      draft: '',
+      running: false,
+      // clear() also hides the lines given as a prop, until they change
+      linesCleared: false
     }
   },
   emits: [
+    'command',
     'copy',
     'typing-end'
   ],
@@ -49,6 +80,7 @@ export default {
     lines: {
       deep: true,
       handler () {
+        this.linesCleared = false
         if (!this.typing) {
           return
         }
@@ -65,6 +97,7 @@ export default {
     componentCssClasses () {
       return [
         this.baseCss,
+        this.interactive ? `${this.baseCss}-interactive` : null,
         this.makeElevation(this.elevation),
         this.makeBorderRadius(this.roundness),
         this.makeFontSize(this.size),
@@ -108,31 +141,61 @@ export default {
     },
     // strings are commands; objects can set type, text and prompt
     normalizedLines () {
-      return this.lines.map(line => {
-        if (typeof line === 'string') {
-          return {
-            type: 'command',
-            text: line,
-            prompt: this.prompt
-          }
-        }
-        const item = line || {}
-        return {
-          type: LINE_TYPES.includes(item.type) ? item.type : 'output',
-          text: item.text === undefined || item.text === null ? '' : String(item.text),
-          prompt: item.prompt === undefined ? this.prompt : item.prompt
-        }
-      })
+      return this.lines.map(line => this.normalizeLine(line, 'command'))
     },
-    // what the copy button copies: the commands only, without prompts
+    // what the copy button copies: the commands shown, without prompts
     commandsText () {
-      return this.normalizedLines.filter(line => line.type === 'command').map(line => line.text).join('\n')
+      const lines = this.linesCleared ? this.entries : this.normalizedLines.concat(this.entries)
+      return lines.filter(line => line.type === 'command' && line.text).map(line => line.text).join('\n')
+    },
+    currentLabels () {
+      return {
+        ...DEFAULT_LABELS,
+        ...this.labels
+      }
+    },
+    // built-ins first, so commands of the same name replace them; a command is a function or { handler, description, hidden }
+    commandList () {
+      const builtIns = {
+        clear: {
+          handler: () => {
+            this.clear()
+          },
+          description: this.currentLabels.clearDescription
+        },
+        help: {
+          handler: () => this.helpLines(),
+          description: this.currentLabels.helpDescription
+        }
+      }
+      const commands = {
+        ...builtIns,
+        ...this.commands
+      }
+      return Object.keys(commands).sort().map(name => {
+        const command = commands[name]
+        if (typeof command === 'function') {
+          return { name, handler: command, description: '', hidden: false }
+        }
+        return {
+          name,
+          handler: command && command.handler,
+          description: (command && command.description) || '',
+          hidden: Boolean(command && command.hidden)
+        }
+      }).filter(command => typeof command.handler === 'function')
     },
     animated () {
       return this.typing && !this.prefersReducedMotion()
     }
   },
   props: {
+    commands: {
+      type: Object,
+      default () {
+        return {}
+      }
+    },
     copiedIcon: {
       type: String,
       default: 'check'
@@ -167,6 +230,16 @@ export default {
     idlePrompt: {
       type: Boolean,
       default: false
+    },
+    interactive: {
+      type: Boolean,
+      default: false
+    },
+    labels: {
+      type: Object,
+      default () {
+        return {}
+      }
     },
     lineDelay: {
       type: Number,
@@ -233,6 +306,232 @@ export default {
     }
   },
   methods: {
+    // a line from lines (strings are commands) or printed output (strings are output)
+    normalizeLine (line, stringType) {
+      if (typeof line === 'string') {
+        return {
+          type: stringType,
+          text: line,
+          prompt: this.prompt
+        }
+      }
+      const item = line || {}
+      return {
+        type: LINE_TYPES.includes(item.type) ? item.type : 'output',
+        text: item.text === undefined || item.text === null ? '' : String(item.text),
+        prompt: item.prompt === undefined ? this.prompt : item.prompt
+      }
+    },
+    // adds output after the lines (interactive mode): a string, a line object or an array of them; strings are output
+    print (lines) {
+      if (lines === undefined || lines === null) {
+        return
+      }
+      const items = (Array.isArray(lines) ? lines : [lines]).filter(line => line !== undefined && line !== null)
+      this.addEntries(items.map(line => this.normalizeLine(line, 'output')))
+    },
+    addEntries (lines) {
+      if (!lines.length) {
+        return
+      }
+      lines.forEach(line => {
+        this.entryCount++
+        this.entries.push({ ...line, id: this.entryCount })
+      })
+      this.$nextTick(() => {
+        this.scrollToEnd()
+      })
+    },
+    // empties the screen: the session's lines and the lines prop (until it changes)
+    clear () {
+      this.entries = []
+      this.linesCleared = true
+    },
+    focus () {
+      if (this.$refs.input) {
+        this.$refs.input.focus({ preventScroll: true })
+      }
+    },
+    // runs a command as if it was typed: shows it after the prompt, adds it to the history and executes it;
+    // resolves once a command returning a Promise is done
+    run (input) {
+      const text = input === undefined || input === null ? '' : String(input)
+      this.addEntries([{ type: 'command', text, prompt: this.prompt }])
+      const trimmed = text.trim()
+      if (trimmed && this.history[this.history.length - 1] !== trimmed) {
+        this.history.push(trimmed)
+      }
+      this.historyIndex = this.history.length
+      this.draft = ''
+      return trimmed ? this.execute(trimmed) : Promise.resolve()
+    },
+    execute (input) {
+      const args = parseArgs(input)
+      const name = args.shift() || ''
+      const context = {
+        name,
+        args,
+        input,
+        print: lines => this.print(lines),
+        clear: () => this.clear()
+      }
+      // the app can take over a command in the event (e.g. to send it to a server), as with DOM events
+      let prevented = false
+      this.$emit('command', {
+        ...context,
+        preventDefault () {
+          prevented = true
+        }
+      })
+      if (prevented) {
+        return Promise.resolve()
+      }
+      const command = this.commandList.find(item => item.name === name)
+      if (!command) {
+        this.print({ type: 'error', text: this.currentLabels.notFound.replace('{name}', name) })
+        return Promise.resolve()
+      }
+      let result
+      try {
+        result = command.handler(args, context)
+      } catch (error) {
+        this.printError(error)
+        return Promise.resolve()
+      }
+      if (!result || typeof result.then !== 'function') {
+        this.print(result)
+        return Promise.resolve()
+      }
+      // a Promise: the input hides (a cursor shows meanwhile) and gets the focus back afterwards
+      const hadFocus = typeof document !== 'undefined' && document.activeElement === this.$refs.input
+      this.running = true
+      return result.then(value => {
+        this.print(value)
+      }, error => {
+        this.printError(error)
+      }).then(() => {
+        this.running = false
+        if (hadFocus) {
+          this.$nextTick(() => {
+            this.focus()
+          })
+        }
+      })
+    },
+    printError (error) {
+      this.print({ type: 'error', text: error && error.message ? error.message : String(error) })
+    },
+    helpLines () {
+      const commands = this.commandList.filter(command => !command.hidden)
+      const width = Math.max(...commands.map(command => command.name.length))
+      return [this.currentLabels.help].concat(commands.map(command => {
+        return command.description ? `  ${command.name.padEnd(width)}  ${command.description}` : `  ${command.name}`
+      }))
+    },
+    // a click on the screen focuses the input, unless it selected text (to copy)
+    onScreenClick () {
+      if (!this.interactive || this.running) {
+        return
+      }
+      const selection = window.getSelection ? window.getSelection() : null
+      if (selection && selection.toString()) {
+        return
+      }
+      this.focus()
+    },
+    onInputKeyDown (event) {
+      const key = event.key
+      if (key === 'Enter') {
+        event.preventDefault()
+        const text = this.inputText
+        this.inputText = ''
+        this.run(text)
+        return
+      }
+      if (key === 'ArrowUp' || key === 'ArrowDown') {
+        event.preventDefault()
+        this.browseHistory(key === 'ArrowUp' ? -1 : 1)
+        return
+      }
+      // Tab only completes when there is something to complete, otherwise it moves the focus on as usual
+      if (key === 'Tab' && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey && this.complete()) {
+        event.preventDefault()
+        return
+      }
+      if (event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey) {
+        const letter = key.toLowerCase()
+        if (letter === 'l') {
+          event.preventDefault()
+          this.clear()
+          return
+        }
+        // Ctrl+C with selected text copies as usual; without, it drops the line, as in a shell
+        const input = event.target
+        if (letter === 'c' && input.selectionStart === input.selectionEnd) {
+          event.preventDefault()
+          this.addEntries([{ type: 'command', text: `${this.inputText}^C`, prompt: this.prompt }])
+          this.inputText = ''
+          this.historyIndex = this.history.length
+        }
+      }
+    },
+    browseHistory (step) {
+      const length = this.history.length
+      if (!length) {
+        return
+      }
+      if (this.historyIndex === length) {
+        this.draft = this.inputText
+      }
+      const index = Math.min(Math.max(this.historyIndex + step, 0), length)
+      if (index === this.historyIndex) {
+        return
+      }
+      this.historyIndex = index
+      this.inputText = index === length ? this.draft : this.history[index]
+      this.$nextTick(() => {
+        const input = this.$refs.input
+        if (input) {
+          input.setSelectionRange(input.value.length, input.value.length)
+        }
+      })
+    },
+    // completes a command name: the only match, or the longest prefix the matches share
+    complete () {
+      const text = this.inputText
+      if (!text || /\s/.test(text)) {
+        return false
+      }
+      const names = this.commandList.filter(command => !command.hidden && command.name.startsWith(text)).map(command => command.name)
+      if (!names.length) {
+        return false
+      }
+      if (names.length === 1) {
+        this.inputText = `${names[0]} `
+        return true
+      }
+      const prefix = names.reduce((common, name) => {
+        const length = Array.from(common).findIndex((character, index) => character !== name[index])
+        return length === -1 ? common : common.slice(0, length)
+      })
+      if (prefix.length > text.length) {
+        this.inputText = prefix
+        return true
+      }
+      return false
+    },
+    // with a height the screen scrolls to the newest line; without, the page keeps a focused input in view
+    scrollToEnd () {
+      const screen = this.$refs.screen
+      if (this.height && screen) {
+        screen.scrollTop = screen.scrollHeight
+        return
+      }
+      const input = this.$refs.input
+      if (input && typeof document !== 'undefined' && document.activeElement === input) {
+        input.scrollIntoView({ block: 'nearest' })
+      }
+    },
     prefersReducedMotion () {
       return typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     },
@@ -338,13 +637,10 @@ export default {
       }
     },
     // copies the commands (without prompts) to the clipboard; resolves to false when the browser refuses
-    // (no clipboard API outside https, denied permission, unfocused document)
+    // (denied permission, unfocused document; on plain http it falls back to execCommand, see copy-btn/clipboard.js)
     copy () {
       const text = this.commandsText
-      if (typeof navigator === 'undefined' || !navigator.clipboard) {
-        return Promise.resolve(false)
-      }
-      return navigator.clipboard.writeText(text).then(() => {
+      return copyText(text, this.$el).then(() => {
         this.copied = true
         this.$emit('copy', text)
         clearTimeout(this.copiedTimer)
@@ -454,6 +750,40 @@ export default {
 .bc-terminal .bc-terminal-line-error
 {
   color: var(--terminal-error, rgb(248, 113, 113));
+}
+
+/* interactive mode: the input is plain text after the prompt, the native caret in the prompt color */
+.bc-terminal.bc-terminal-interactive .bc-terminal-screen
+{
+  cursor: text;
+}
+
+.bc-terminal .bc-terminal-input-line .bc-terminal-prompt
+{
+  flex-shrink: 0;
+  white-space: pre;
+}
+
+.bc-terminal .bc-terminal-input
+{
+  appearance: none;
+  background: transparent;
+  border: none;
+  caret-color: var(--terminal-prompt, rgb(66, 211, 146));
+  color: var(--terminal-command, rgb(250, 250, 250));
+  flex: 1 1 auto;
+  font: inherit;
+  line-height: inherit;
+  margin: 0;
+  min-width: 0;
+  outline: none;
+  padding: 0;
+}
+
+/* keyboard focus in the input: a ring around the whole terminal (box-shadow, like other focus rings) */
+.bc-terminal.bc-terminal-interactive:has(.bc-terminal-input:focus-visible)
+{
+  box-shadow: 0 0 0 2px var(--terminal-prompt, rgb(66, 211, 146));
 }
 
 .bc-terminal .bc-terminal-cursor
