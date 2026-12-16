@@ -17,7 +17,11 @@ A `tabs` component is a user interface element that organizes content into multi
 | `font-weight` | String |  | 'semibold' | One of the font weight [typography](https://bcq-ui.brandcompete.com/content/typography/) CSS classes |
 | `icons-provider` | String |  | 'mdi' | Icons provider prefix |
 | `inert` | Boolean |  | false | Applies the HTML `inert` attribute |
-| `placement` | String |  | 'start' | Side of vertical tabs: `'start'` (left of the panels) or `'end'` (right) |
+| `labels` | Object |  | {} | Tooltips of the scroll buttons, merged over the defaults: `{ previous: 'Scroll tabs back', next: 'Scroll tabs forward' }` |
+| `next-icon` | String |  | 'chevron-right' | Icon of the scroll button at the end |
+| `placement` | String |  | 'start' | Where the tabs are: `'top'` (above the panels) or `'bottom'` (below) for horizontal tabs, `'start'` (left of the panels) or `'end'` (right) for vertical ones; the selected tab marker is on the edge facing the panels. Other values mean top or start, so vertical tabs turning horizontal under `wrap-below` go on top |
+| `previous-icon` | String |  | 'chevron-left' | Icon of the scroll button at the start |
+| `scrollable` | Boolean |  | true | Horizontal tabs are at least as wide as the longest label; when they don't fit, the tab list scrolls sideways and arrow buttons appear at both ends, and the selected tab is scrolled into view. `false`: the tabs always share the width and long labels are truncated |
 | `selected-tab-marker-height` | Number |  | 3 | Height of the selected tab marker |
 | `size` | String |  | 'sm' | One of the text size typography CSS classes |
 | `swipeable` | Boolean |  | false | The panels slide when the tab changes, and swiping a panel to the side (touch or pen) selects the next or previous tab, skipping disabled ones; the panels take the current panel's height, animated. Needs `v-model:default-tab`. Also on vertical tabs, with a horizontal swipe |
@@ -82,6 +86,12 @@ A complete single-file component (`app.use(BcqUi)` registered globally):
         <p>{{ panel.text }}</p>
       </bc-tabs-panel>
     </bc-tabs>
+    <!-- many tabs: when they don't fit, the tab list scrolls between arrow buttons -->
+    <bc-tabs v-model:default-tab="monthTab" compact :class="['mt-4']">
+      <bc-tabs-panel v-for="month in months" :key="month" :label="month" :class="['p-2']">
+        <p>Reports for {{ month }}</p>
+      </bc-tabs-panel>
+    </bc-tabs>
     <!-- vertical: the tabs as a column next to the panels, horizontal on phones -->
     <bc-tabs vertical :wrap-below="576" tabs-width="180px" compact :uppercase="false" font-weight="normal" :class="['mt-4']">
       <bc-tabs-panel v-for="panel in panels" :key="panel.label" :label="panel.label" :icon="panel.icon" :disabled="panel.disabled" :class="['px-4', 'py-2']">
@@ -96,6 +106,8 @@ export default {
   data () {
     return {
       tab: 0,
+      monthTab: 0,
+      months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
       panels: [
         { label: 'Profile', icon: 'account', text: 'Name, photo and contact details shown to your team.' },
         { label: 'Notifications', icon: 'bell', text: 'Choose which updates arrive by email and which in the app.' },

@@ -104,6 +104,7 @@ const en = {
   searchComponents: 'Search Components...',
   consoleMessages: 'New Console Messages',
   terminalInteractive: 'Interactive mode',
+  tabsManyTabs: 'Many tabs: scroll buttons when they don\'t fit',
   clearConsole: 'Clear Console',
   clearConsoleOnPathChange: 'clear on path change',
   online: 'Online',
@@ -176,6 +177,9 @@ const en = {
   },
   masks: 'Masks',
   maskComplete: 'Complete',
+  textFieldPasswords: 'Password strength and Caps Lock',
+  textFieldStrengthBuiltIn: 'The built-in estimate and the minStrength rule (at least fair): try password1, Summer2024! or a few random words',
+  textFieldStrengthCustom: 'An own strength function (one level per 4 characters), gradient colors and German texts',
   highlightLayoutSlot (slot) {
     return `Show the ${slot} of this page`
   },

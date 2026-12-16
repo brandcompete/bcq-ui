@@ -16,6 +16,7 @@ Our `bc-text-field component` is an HTML input/textarea on steroids, designed to
 | `auto-resize` | Boolean |  | false | Auto resize input when `multiline` prop is set to `true` |
 | `block` | Boolean |  | true | Render as `block` or `inline-block` level element |
 | `border-width` | Number |  | 1 | Input border thickness |
+| `caps-lock-warning` | Boolean |  | false | Shows `labels.capsLock` under the field while Caps Lock is on and the field has the focus (read from the key events, so it shows from the first key press), announced to screen readers |
 | `clearable` | Boolean |  | false | Show "x" icon (configurable via the `icon-clear` prop) that when clicked clears the input |
 | `cols` | Number |  | undefined | HTML `cols` attribute when `multiline` prop is set to `true` |
 | `disabled` | Boolean |  | false | Sets the component to disabled |
@@ -23,6 +24,7 @@ Our `bc-text-field component` is an HTML input/textarea on steroids, designed to
 | `error-css-class` | String |  | 'bc-text-field-error' |  |
 | `hint` | String \| Number |  | undefined | Optional component hint, rendered at the bottom |
 | `icon-align` | String |  | 'middle' | Icons alignment (one of `'top'`, `'middle'`, `'bottom'` or `'baseline'`) |
+| `icon-caps-lock` | String |  | 'apple-keyboard-caps' | [Icon](https://bcq-ui.brandcompete.com/ui/icon/) of the Caps Lock warning (check the `caps-lock-warning` prop) |
 | `icon-clear` | String |  | 'close' | Clearable [icon](https://bcq-ui.brandcompete.com/ui/icon/) (check the `clearable` prop) |
 | `icon-cursor` | String |  | 'default' | Left and right icons cursor style (`'default'`, `'pointer'`, etc.) |
 | `icon-left` | String |  | undefined | Optional left icon |
@@ -31,7 +33,7 @@ Our `bc-text-field component` is an HTML input/textarea on steroids, designed to
 | `icon-right` | String |  | undefined | Optional right icon |
 | `inert` | Boolean |  | false | Disables the component without a visual clue |
 | `label` | String \| Number |  | undefined | Optional component label, rendered at the top |
-| `labels` | Object |  | {} | Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): `{ clear: 'Clear' }`, the name of the clear button |
+| `labels` | Object |  | {} | Texts merged over the defaults (so a partial object works, e.g. for translations): `{ capsLock: 'Caps Lock is on', clear: 'Clear', strength: 'Strength: {level}', strengthLevels: ['Very weak', 'Weak', 'Fair', 'Good', 'Strong'] }`: the Caps Lock warning, the name of the clear button, the strength meter's text and its five levels |
 | `labels-uppercase` | Boolean |  | false | Sets the `label` and `hint` prop values to uppercase |
 | `mask` | String \| Function |  | undefined | Input mask for the text-like types (`'text'`, `'tel'`, `'search'`, `'url'`, `'password'`), not `multiline`: `#` a digit, `A` a letter, `N` a letter or digit, `*` any character, `\` makes the next character literal; every other character is inserted by the mask, e.g. `'##.##.####'`. Characters that don't fit are skipped, pasted formatted text is accepted. A function gets the current text and returns the pattern, for masks that depend on the input (e.g. card types) |
 | `mask-placeholder` | String |  | undefined | With a `mask` and no `placeholder`: shows the pattern with every token replaced by this character, e.g. `'_'` gives `__.__.____` |
@@ -47,8 +49,11 @@ Our `bc-text-field component` is an HTML input/textarea on steroids, designed to
 | `reveal` | Boolean |  | false | Show a configurable "eye" icon for `type='password'` that unmasks the current value when pressed (check the `icon-reveal`) prop |
 | `roundness` | String |  | 'sm' | One of the `border-radius` CSS classes, available in the [utility CSS classes](https://bcq-ui.brandcompete.com/content/utility-css-classes/) |
 | `rows` | Number |  | undefined | HTML `rows` attribute when `multiline` prop is set to `true` |
-| `rules` | Array |  | [] | Validation rules for the `v-model:value` text, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (`'required'`, `'email'`), objects (`{ minLength: 3, message: '...' }`) or functions returning `true`, a message or a Promise; see the [async form](https://bcq-ui.brandcompete.com/forms/async-form/) for every rule |
+| `rules` | Array |  | [] | Validation rules for the `v-model:value` text, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (`'required'`, `'email'`), objects (`{ minLength: 3, message: '...' }`, `{ minStrength: 2 }` for a password's strength level) or functions returning `true`, a message or a Promise; see the [async form](https://bcq-ui.brandcompete.com/forms/async-form/) for every rule |
 | `size` | String |  | 'sm' | Component size. One of the [typography](https://bcq-ui.brandcompete.com/content/typography/) font-size treatments |
+| `strength` | Function |  | undefined | With `strength-meter`: a function of the value returning a score from 0 (very weak) to 4 (strong), e.g. a wrapper around zxcvbn; fractions move the bar between the levels, the level is the whole part; by default a built-in estimate (no dependencies) from the length, the variety of characters, repeated and sequential characters and common passwords |
+| `strength-colors` | Array |  | ['danger', 'caution', 'success'] | [UI colors](https://bcq-ui.brandcompete.com/content/colors/) of the meter's gradient, from very weak to strong |
+| `strength-meter` | Boolean |  | false | Shows a strength meter under the field: a bar filled up to the score as you type, in a gradient from red (very weak) over yellow to green (strong), and the level as text (`labels.strength`), e.g. for a new password with `type="password"` and `autocomplete="new-password"`. The level is part of the input's description and announced when it changes. To require a level, add the `{ minStrength: 2 }` rule (it uses the same `strength` function) |
 | `spellcheck` | Boolean |  | false | Enable or disable browser's inbuilt spellcheck for HTML inputs. One of `'on'`, `'off'` or custom value |
 | `touched-css-class` | String |  | 'bc-text-field-touched' | Default or user-defined touched CSS class |
 | `unmasked-value` | Boolean |  | false | With a `mask`: `v-model:value` holds only the typed characters, without the characters the mask inserts (`'4917012345'` instead of `'+49 170 12345'`); the value from outside may be either |
@@ -69,6 +74,7 @@ Our `bc-text-field component` is an HTML input/textarea on steroids, designed to
 | `keyup` | User defined | Triggered on input key-up |
 | `keydown` | User defined | Triggered on input key-down |
 | `mask-complete` | Boolean | With a `mask`: emitted when every character of the mask gets filled (`true`) or no longer is (`false`) |
+| `strength-change` | Number | With `strength-meter`: emitted when the score changes, from 0 (very weak) to 4 (strong), `null` when the field is emptied |
 
 ### Slots
 
@@ -103,7 +109,9 @@ A complete single-file component (`app.use(BcqUi)` registered globally):
         <bc-text-field v-model:value="email" type="email" label="Email" icon-left="email-outline" :error="!emailValid" :hint="emailValid ? 'We never share your email' : 'Enter a valid email address'" />
       </bc-grid-col>
       <bc-grid-col :span="12" :md="6" :class="['p-2']">
-        <bc-text-field v-model:value="password" type="password" label="Password" hint="At least 8 characters" :min-length="8" reveal />
+        <!-- a new password: strength meter and Caps Lock warning -->
+        <bc-text-field v-model:value="password" type="password" label="Password" hint="At least 8 characters" autocomplete="new-password" :min-length="8" reveal strength-meter caps-lock-warning :rules="[{ minStrength: 2 }]" @strength-change="strength = $event" />
+        <p :class="['mt-2', 'opacity-70']">Strength score: {{ strength === null ? '-' : strength }}</p>
       </bc-grid-col>
       <bc-grid-col :span="12" :md="6" :class="['p-2']">
         <!-- the mask formats the typed digits -->
@@ -121,6 +129,7 @@ export default {
   name: 'PageExample',
   data () {
     return {
+      strength: null,
       name: 'Jane Doe',
       email: 'jane@example',
       password: '',

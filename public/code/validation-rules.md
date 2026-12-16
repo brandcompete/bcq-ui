@@ -28,7 +28,8 @@ export default {
       // rules are checked in order and stop at the first failed one:
       // - strings: 'required', 'email'
       // - objects with one rule and an optional message: required, min, max (numbers), minLength, maxLength (text),
-      //   minItems, maxItems (arrays), pattern (a RegExp, or a string matching the whole value), email
+      //   minItems, maxItems (arrays), pattern (a RegExp, or a string matching the whole value), email,
+      //   minStrength (a password strength level from 0 to 4, as the text field's strength meter shows it)
       // - functions of the value returning true, an error message, false (the invalid message) or a Promise of these
       // built-in rules other than required let empty values through, so optional fields are checked once filled in
       passwordRules: [
@@ -48,7 +49,8 @@ export default {
         minItems: 'Mindestens {minItems} auswählen',
         maxItems: 'Höchstens {maxItems} auswählen',
         pattern: 'Ungültiges Format',
-        email: 'Ungültige E-Mail-Adresse'
+        email: 'Ungültige E-Mail-Adresse',
+        minStrength: 'Wählen Sie ein stärkeres Passwort'
       }
     }
   },

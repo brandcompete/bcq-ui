@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.24.0
+ * Becquerel UI for Vue3 v3.24.1
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -6457,6 +6457,35 @@ body
 {
   color: var(--text-field-color-error);
 }
+
+/* the strength meter: a faint track in the text color, the fill a gradient over the whole track, clipped to the score */
+.bc-text-field .bc-text-field-strength-track
+{
+  background: color-mix(in srgb, var(--text-field-color-light) 15%, transparent);
+  border-radius: 2px;
+  height: 4px;
+}
+.bc-app-theme-dark .bc-text-field .bc-text-field-strength-track
+{
+  background: color-mix(in srgb, var(--text-field-color-dark) 15%, transparent);
+}
+.bc-text-field .bc-text-field-strength-fill
+{
+  background: var(--bc-text-field-strength-light);
+  inset: 0;
+  transition: clip-path 0.3s ease-out;
+}
+.bc-app-theme-dark .bc-text-field .bc-text-field-strength-fill
+{
+  background: var(--bc-text-field-strength-dark);
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-text-field .bc-text-field-strength-fill
+  {
+    transition: none;
+}
+}
 .bc-text-field input[type=number]::-webkit-inner-spin-button,
 .bc-text-field input[type=number]::-webkit-outer-spin-button
 {
@@ -8522,11 +8551,64 @@ body
   background: var(--bg-tab-button-selected-dark);
 }
 
+/* scrollable: the tab list scrolls sideways between the scroll buttons; inline-size containment keeps its width out
+   of the tabs' intrinsic size, so a long list never widens a grid column or flex item around the tabs */
+.bc-tabs .bc-tabs-tabs-scroller
+{
+  flex-grow: 1;
+  min-width: 0;
+}
+.bc-tabs .bc-tabs-tabs-scroller-scrollable
+{
+  contain: inline-size;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.bc-tabs .bc-tabs-tabs-scroller-scrollable::-webkit-scrollbar
+{
+  display: none;
+}
+
+/* measureTabs(): every tab at its content's width */
+.bc-tabs .bc-tabs-tabs-measuring
+{
+  min-width: 0 !important;
+  table-layout: auto;
+  width: max-content;
+}
+.bc-tabs .bc-tabs-scroll-button
+{
+  background: var(--bg-tab-button);
+  border: none;
+  color: inherit;
+  flex-shrink: 0;
+  font-size: 1.5em;
+  padding: 0;
+  width: 1.5em;
+}
+.bc-app-theme-dark .bc-tabs .bc-tabs-scroll-button
+{
+  background: var(--bg-tab-button-dark);
+}
+.bc-tabs .bc-tabs-scroll-button:disabled
+{
+  cursor: default;
+  opacity: 0.3;
+}
+
 /* keyboard focus on a tab */
 .bc-tabs .bc-tabs-tabs-buttons-button:focus-visible
 {
   outline: none;
   box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* placement bottom: the tab list below the panels (first in the DOM still, as the tabs pattern expects) */
+.bc-tabs.bc-tabs-bottom
+{
+  display: flex;
+  flex-direction: column-reverse;
 }
 
 /* vertical: the tab list as a column next to the panels (placement end: on the right) */

@@ -8,7 +8,7 @@
             <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(getSizes)" />
             <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
             <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
-            <bc-dropdown :icon="$icons.placement" v-model:value="config.placement" label="placement (vertical)" :items="mapToDropdownArray(config.placements)" :visible-items="config.placements.length" :disabled="!config.vertical" />
+            <bc-dropdown :icon="$icons.placement" v-model:value="config.placement" label="placement" :items="mapToDropdownArray(placements)" :visible-items="placements.length" />
           </bc-container>
           <bc-container :class="['p-1', 'text-center']">
             <bc-checkbox v-model:checked="config.compact" label="compact" :block="false" />
@@ -57,6 +57,24 @@
         </bc-tabs>
       </flat-card>
     </bc-grid-col>
+    <bc-grid-col :span="12">
+      <flat-card>
+        <bc-container :class="['text-center', 'small-caps', 'font-semibold', 'lowercase', 'opacity-50', 'pb-1', 'px-1']">{{ getLang.tabsManyTabs }}</bc-container>
+        <bc-container :class="['p-1', 'text-center']">
+          <bc-checkbox v-model:checked="config.manyScrollable" label="scrollable" :block="false" />
+        </bc-container>
+        <bc-tabs
+          v-model:default-tab="config.manyTab"
+          :color="config.color[0]"
+          :scrollable="config.manyScrollable"
+          compact>
+          <bc-tabs-panel v-for="label in config.manyTabs" :key="label" :label="label" :class="['p-2']">
+            <bc-container :class="['text-lg', 'font-semibold', 'mb-2']" v-text="label" />
+            <bc-lorem-ipsum :repeats="1" font-size="sm" />
+          </bc-tabs-panel>
+        </bc-tabs>
+      </flat-card>
+    </bc-grid-col>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -75,6 +93,22 @@ export default {
   data () {
     return {
       config: null
+    }
+  },
+  watch: {
+    // start/end for vertical tabs, top/bottom for horizontal ones: switching keeps the same side
+    'config.vertical' (vertical, wasVertical) {
+      if (wasVertical === undefined) {
+        return
+      }
+      const from = wasVertical ? this.config.placements : this.config.horizontalPlacements
+      const index = Math.max(0, from.indexOf(this.config.placement[0]))
+      this.config.placement = [this.placements[index]]
+    }
+  },
+  computed: {
+    placements () {
+      return this.config.vertical ? this.config.placements : this.config.horizontalPlacements
     }
   },
   mounted () {

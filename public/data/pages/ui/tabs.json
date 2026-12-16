@@ -51,10 +51,17 @@
       "start",
       "end"
     ],
+    "horizontalPlacements": [
+      "top",
+      "bottom"
+    ],
     "placement": [
-      "start"
+      "top"
     ],
     "settingsTab": 0,
+    "manyTab": 0,
+    "manyScrollable": true,
+    "manyTabs": ["Overview", "Activity", "Analytics", "Reports", "Customers", "Orders", "Invoices", "Products", "Inventory", "Shipping", "Marketing", "Integrations", "Settings"],
     "settings": [{
       "label": "Profile",
       "icon": "account-outline",
@@ -104,7 +111,11 @@
         "font-weight": ["String", false, "'semibold'", "One of the font weight <a href='/content/typography' v-link>typography</a> CSS classes"],
         "icons-provider": ["String", false, "'mdi'", "Icons provider prefix"],
         "inert": ["Boolean", false, false, "Applies the HTML <code>inert</code> attribute"],
-        "placement": ["String", false, "'start'", "Side of vertical tabs: <code>'start'</code> (left of the panels) or <code>'end'</code> (right)"],
+        "labels": ["Object", false, "{}", "Tooltips of the scroll buttons, merged over the defaults: <code>{ previous: 'Scroll tabs back', next: 'Scroll tabs forward' }</code>"],
+        "next-icon": ["String", false, "'chevron-right'", "Icon of the scroll button at the end"],
+        "placement": ["String", false, "'start'", "Where the tabs are: <code>'top'</code> (above the panels) or <code>'bottom'</code> (below) for horizontal tabs, <code>'start'</code> (left of the panels) or <code>'end'</code> (right) for vertical ones; the selected tab marker is on the edge facing the panels. Other values mean top or start, so vertical tabs turning horizontal under <code>wrap-below</code> go on top"],
+        "previous-icon": ["String", false, "'chevron-left'", "Icon of the scroll button at the start"],
+        "scrollable": ["Boolean", false, true, "Horizontal tabs are at least as wide as the longest label; when they don't fit, the tab list scrolls sideways and arrow buttons appear at both ends, and the selected tab is scrolled into view. <code>false</code>: the tabs always share the width and long labels are truncated"],
         "selected-tab-marker-height": ["Number", false, 3, "Height of the selected tab marker"],
         "size": ["String", false, "'sm'", "One of the text size typography CSS classes"],
         "swipeable": ["Boolean", false, false, "The panels slide when the tab changes, and swiping a panel to the side (touch or pen) selects the next or previous tab, skipping disabled ones; the panels take the current panel's height, animated. Needs <code>v-model:default-tab</code>. Also on vertical tabs, with a horizontal swipe"],

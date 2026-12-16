@@ -102,6 +102,52 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <!-- passwords: the built-in strength estimate, and an own score with translated texts -->
+    <bc-grid-col :span="12">
+      <flat-card :margin="['mb-4']">
+        <bc-heading :margin="['mx-2', 'mt-2']">{{ getLang.textFieldPasswords }}</bc-heading>
+        <bc-grid>
+          <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-2']">
+            <bc-text-field
+              v-model:value="passwords.builtIn"
+              @strength-change="strengths.builtIn = $event"
+              type="password"
+              label="New password"
+              icon-left="lock-outline"
+              autocomplete="new-password"
+              :rules="[{ minStrength: 2 }]"
+              validate-on="input"
+              strength-meter
+              caps-lock-warning
+              reveal
+              clearable />
+            <bc-container :class="['mt-2', 'text-center']">
+              <code-chunk>@strength-change: {{ JSON.stringify(strengths.builtIn) }}</code-chunk>
+            </bc-container>
+            <bc-container :class="['mt-1', 'opacity-50', 'text-center']" v-text="getLang.textFieldStrengthBuiltIn" />
+          </bc-grid-col>
+          <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-2']">
+            <bc-text-field
+              v-model:value="passwords.custom"
+              @strength-change="strengths.custom = $event"
+              type="password"
+              label="Neues Passwort"
+              icon-left="lock-outline"
+              autocomplete="new-password"
+              :strength="lengthStrength"
+              :strength-colors="config.lengthColors"
+              :labels="config.germanLabels"
+              strength-meter
+              caps-lock-warning
+              clearable />
+            <bc-container :class="['mt-2', 'text-center']">
+              <code-chunk>@strength-change: {{ JSON.stringify(strengths.custom) }}</code-chunk>
+            </bc-container>
+            <bc-container :class="['mt-1', 'opacity-50', 'text-center']" v-text="getLang.textFieldStrengthCustom" />
+          </bc-grid-col>
+        </bc-grid>
+      </flat-card>
+    </bc-grid-col>
     <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
       <bc-grid>
         <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['p-1']">
@@ -134,6 +180,14 @@ export default {
     return {
       config: null,
       maskValues: {},
+      passwords: {
+        builtIn: '',
+        custom: ''
+      },
+      strengths: {
+        builtIn: null,
+        custom: null
+      },
       maskComplete: {},
       validation: {
         username: '',
@@ -187,6 +241,10 @@ export default {
       }
     },
     // card numbers starting with 34 or 37 have 15 digits, grouped 4-6-5
+    // an own score: one level per 4 characters, the bar moving with every character
+    lengthStrength (value) {
+      return Math.min(4, value.length / 4)
+    },
     cardMask (text) {
       return /^3[47]/.test(text.replace(/\D/g, '')) ? '#### ###### #####' : '#### #### #### ####'
     },

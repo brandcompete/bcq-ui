@@ -20,6 +20,7 @@
           :aria-describedby="shownHint ? `${id}-hint` : null"
           :aria-invalid="isInvalid ? 'true' : null"
           :aria-required="isRequired ? 'true' : null"
+          :aria-disabled="disabled && !inert ? 'true' : null"
           :aria-activedescendant="!hidden && activeIndex > -1 ? optionId(activeIndex) : null"
           :class="[`${baseCss}-header-controls`, `border-round-${this.roundness}`, 'outline-none']"
           @keydown="onKeyDown($event, 'header')">

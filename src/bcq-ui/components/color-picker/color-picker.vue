@@ -94,6 +94,7 @@
           </bc-container>
         </bc-container>
         <bc-container display="flex" :class="['align-items-center', 'gap-2', 'mt-3']">
+          <!-- disabled while it offers only one format: it still shows which one -->
           <bc-container v-if="allowFormatChange" :class="[`${baseCss}-format`]">
             <bc-dropdown
               :value="[currentFormat]"
@@ -101,6 +102,7 @@
               :visible-items="formatItems.length"
               :color="color"
               :aria-label="currentLabels.format"
+              :disabled="formatItems.length < 2"
               size="sm"
               @update:value="setFormat($event[0])" />
           </bc-container>

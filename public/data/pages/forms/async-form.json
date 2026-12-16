@@ -480,7 +480,7 @@
         "name": ["String", false, "undefined", "Optional form <code>name</code> attribute"],
         "method": ["String", false, "GET", "Form method, one of <code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>, etc."],
         "novalidate": ["Boolean", false, false, "Submits without checking the fields' <code>rules</code> (and without the browser's own checks, as the HTML attribute)"],
-        "rule-messages": ["Object", false, "{}", "The built-in rules' messages for every field in the form, merged over the defaults, e.g. for translations: <code>invalid</code>, <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>minItems</code>, <code>maxItems</code>, <code>pattern</code>, <code>email</code>; <code>{min}</code> etc. are replaced with the rule's value. A rule's own <code>message</code> wins"]
+        "rule-messages": ["Object", false, "{}", "The built-in rules' messages for every field in the form, merged over the defaults, e.g. for translations: <code>invalid</code>, <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>minItems</code>, <code>maxItems</code>, <code>pattern</code>, <code>email</code>, <code>minStrength</code>; <code>{min}</code> etc. are replaced with the rule's value. A rule's own <code>message</code> wins"]
       },
       "slots": {
         "default": ["The default Vue slot"],

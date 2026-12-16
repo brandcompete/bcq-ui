@@ -52,6 +52,12 @@
       "disabled",
       "inert"
     ],
+    "germanLabels": {
+      "capsLock": "Feststelltaste ist aktiv",
+      "strength": "Stärke: {level}",
+      "strengthLevels": ["Sehr schwach", "Schwach", "Mittel", "Gut", "Stark"]
+    },
+    "lengthColors": ["danger", "discovery", "info"],
     "masks": [{
       "key": "date",
       "label": "Date",
@@ -150,6 +156,7 @@
         "auto-resize": ["Boolean", false, false, "Auto resize input when <code>multiline</code> prop is set to <code>true</code>"],
         "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "border-width": ["Number", false, 1, "Input border thickness"],
+        "caps-lock-warning": ["Boolean", false, false, "Shows <code>labels.capsLock</code> under the field while Caps Lock is on and the field has the focus (read from the key events, so it shows from the first key press), announced to screen readers"],
         "clearable": ["Boolean", false, false, "Show \"x\" icon (configurable via the <code>icon-clear</code> prop) that when clicked clears the input"],
         "cols": ["Number", false, "undefined", "HTML <code>cols</code> attribute when <code>multiline</code> prop is set to <code>true</code>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
@@ -157,6 +164,7 @@
         "error-css-class": ["String", false, "'bc-text-field-error'", ""],
         "hint": ["String | Number", false, "undefined", "Optional component hint, rendered at the bottom"],
         "icon-align": ["String", false, "'middle'", "Icons alignment (one of <code>'top'</code>, <code>'middle'</code>, <code>'bottom'</code> or <code>'baseline'</code>)"],
+        "icon-caps-lock": ["String", false, "'apple-keyboard-caps'", "<a href='/ui/icon' v-link>Icon</a> of the Caps Lock warning (check the <code>caps-lock-warning</code> prop)"],
         "icon-clear": ["String", false, "'close'", "Clearable <a href='/ui/icon' v-link>icon</a> (check the <code>clearable</code> prop)"],
         "icon-cursor": ["String", false, "'default'", "Left and right icons cursor style (<code>'default'</code>, <code>'pointer'</code>, etc.)"],
         "icon-left": ["String", false, "undefined", "Optional left icon"],
@@ -165,7 +173,7 @@
         "icon-right": ["String", false, "undefined", "Optional right icon"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "label": ["String | Number", false, "undefined", "Optional component label, rendered at the top"],
-        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ clear: 'Clear' }</code>, the name of the clear button"],
+        "labels": ["Object", false, "{}", "Texts merged over the defaults (so a partial object works, e.g. for translations): <code>{ capsLock: 'Caps Lock is on', clear: 'Clear', strength: 'Strength: {level}', strengthLevels: ['Very weak', 'Weak', 'Fair', 'Good', 'Strong'] }</code>: the Caps Lock warning, the name of the clear button, the strength meter's text and its five levels"],
         "labels-uppercase": ["Boolean", false, false, "Sets the <code>label</code> and <code>hint</code> prop values to uppercase"],
         "mask": ["String | Function", false, "undefined", "Input mask for the text-like types (<code>'text'</code>, <code>'tel'</code>, <code>'search'</code>, <code>'url'</code>, <code>'password'</code>), not <code>multiline</code>: <code>#</code> a digit, <code>A</code> a letter, <code>N</code> a letter or digit, <code>*</code> any character, <code>\\</code> makes the next character literal; every other character is inserted by the mask, e.g. <code>'##.##.####'</code>. Characters that don't fit are skipped, pasted formatted text is accepted. A function gets the current text and returns the pattern, for masks that depend on the input (e.g. card types)"],
         "mask-placeholder": ["String", false, "undefined", "With a <code>mask</code> and no <code>placeholder</code>: shows the pattern with every token replaced by this character, e.g. <code>'_'</code> gives <code>__.__.____</code>"],
@@ -181,8 +189,11 @@
         "reveal": ["Boolean", false, false, "Show a configurable \"eye\" icon for <code>type='password'</code> that unmasks the current value when pressed (check the <code>icon-reveal</code>) prop"],
         "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "rows": ["Number", false, "undefined", "HTML <code>rows</code> attribute when <code>multiline</code> prop is set to <code>true</code>"],
-        "rules": ["Array", false, "[]", "Validation rules for the <code>v-model:value</code> text, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
+        "rules": ["Array", false, "[]", "Validation rules for the <code>v-model:value</code> text, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>, <code>{ minStrength: 2 }</code> for a password's strength level) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "size": ["String", false, "'sm'", "Component size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "strength": ["Function", false, "undefined", "With <code>strength-meter</code>: a function of the value returning a score from 0 (very weak) to 4 (strong), e.g. a wrapper around zxcvbn; fractions move the bar between the levels, the level is the whole part; by default a built-in estimate (no dependencies) from the length, the variety of characters, repeated and sequential characters and common passwords"],
+        "strength-colors": ["Array", false, "['danger', 'caution', 'success']", "<a href='/content/colors' v-link>UI colors</a> of the meter's gradient, from very weak to strong"],
+        "strength-meter": ["Boolean", false, false, "Shows a strength meter under the field: a bar filled up to the score as you type, in a gradient from red (very weak) over yellow to green (strong), and the level as text (<code>labels.strength</code>), e.g. for a new password with <code>type=\"password\"</code> and <code>autocomplete=\"new-password\"</code>. The level is part of the input's description and announced when it changes. To require a level, add the <code>{ minStrength: 2 }</code> rule (it uses the same <code>strength</code> function)"],
         "spellcheck": ["Boolean", false, false, "Enable or disable browser's inbuilt spellcheck for HTML inputs. One of <code>'on'</code>, <code>'off'</code> or custom value"],
         "touched-css-class": ["String", false, "'bc-text-field-touched'", "Default or user-defined touched CSS class"],
         "unmasked-value": ["Boolean", false, false, "With a <code>mask</code>: <code>v-model:value</code> holds only the typed characters, without the characters the mask inserts (<code>'4917012345'</code> instead of <code>'+49 170 12345'</code>); the value from outside may be either"],
@@ -205,7 +216,8 @@
         "icon-right-click": ["User defined" ,"Triggered on right icon click"],
         "keyup": ["User defined" ,"Triggered on input key-up"],
         "keydown": ["User defined" ,"Triggered on input key-down"],
-        "mask-complete": ["Boolean", "With a <code>mask</code>: emitted when every character of the mask gets filled (<code>true</code>) or no longer is (<code>false</code>)"]
+        "mask-complete": ["Boolean", "With a <code>mask</code>: emitted when every character of the mask gets filled (<code>true</code>) or no longer is (<code>false</code>)"],
+        "strength-change": ["Number", "With <code>strength-meter</code>: emitted when the score changes, from 0 (very weak) to 4 (strong), <code>null</code> when the field is emptied"]
       },
       "methods": {
         "isMaskComplete()": ["Boolean", "Whether a <code>mask</code> is set and every character of it is filled"],

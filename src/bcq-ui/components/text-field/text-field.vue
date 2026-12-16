@@ -20,11 +20,11 @@
                 @input="onInput"
                 @focusin="onFocusIn"
                 @focusout="onFocusOut"
-                @keyup="$emit('keyup', $event)"
-                @keydown="$emit('keydown', $event)"
+                @keyup="onKeyUp"
+                @keydown="onKeyDown"
                 ref="input"
                 :aria-labelledby="label ? `${id}-label` : null"
-                :aria-describedby="shownHint ? `${id}-hint` : null"
+                :aria-describedby="describedBy"
                 :aria-invalid="isInvalid ? 'true' : null"
                 :aria-required="isRequired ? 'true' : null"
                 :minlength="minLength"
@@ -62,6 +62,21 @@
           </bc-table-layout-row>
         </bc-table-layout>
       </bc-container>
+      <!-- strength meter: the bar is decorative (a gradient over the whole track, clipped to the score), the text says the
+           level and is a live region (it only changes with the level) -->
+      <bc-container v-if="strengthMeter" :class="[`${baseCss}-strength`, 'mt-1', 'px-1']">
+        <div aria-hidden="true" :class="[`${baseCss}-strength-track`, 'relative', 'overflow-hidden']">
+          <div :class="[`${baseCss}-strength-fill`, 'absolute']" :style="strengthFillStyle" />
+        </div>
+        <div :id="`${id}-strength`" aria-live="polite" :class="[`${baseCss}-strength-text`, 'text-xs', 'mt-1', 'text-left', 'select-none']">{{ strengthText }}</div>
+      </bc-container>
+      <!-- caps lock warning: always rendered while enabled, so screen readers announce it when the text appears -->
+      <bc-container v-if="capsLockWarning" aria-live="polite" :class="[`${baseCss}-caps-lock`, 'text-xs', 'text-left', 'px-1', 'select-none']">
+        <bc-container v-if="capsLockOn" :class="['flex', 'align-items-center', 'mt-1']">
+          <bc-icon :name="iconCapsLock" :provider="iconProvider" :class="['mr-1']" />
+          <span>{{ currentLabels.capsLock }}</span>
+        </bc-container>
+      </bc-container>
       <bc-text-field-label v-if="shownHint" :id="`${id}-hint`" :text="shownHint" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
       <bc-container v-if="$slots['bottom']">
         <slot name="bottom" />
@@ -73,6 +88,7 @@
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
 import { applyMask, isMaskComplete, isNumericMask, maskCaretPosition, maskPlaceholder, unmask } from './mask'
+import { passwordStrength } from './strength'
 import BcContainer from '../container/container.vue'
 import BcIcon from '../icon/icon.vue'
 import BcTableLayout from '../table-layout/table-layout.vue'
@@ -81,8 +97,23 @@ import BcTableLayoutRow from '../table-layout-row/table-layout-row.vue'
 import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
 const DEFAULT_LABELS = {
-  clear: 'Clear'
+  capsLock: 'Caps Lock is on',
+  clear: 'Clear',
+  strength: 'Strength: {level}',
+  strengthLevels: [
+    'Very weak',
+    'Weak',
+    'Fair',
+    'Good',
+    'Strong'
+  ]
 }
+
+// the strength score runs from 0 (very weak) to 4 (strong), fractions between the levels
+const MAX_STRENGTH = 4
+
+// the share of the bar filled at score 0, so a very weak password still shows some red
+const MIN_STRENGTH_FILL = 0.1
 
 // the input types whose caret can be set (setSelectionRange throws on the others)
 const MASKABLE_TYPES = [
@@ -118,6 +149,9 @@ export default {
       // with a mask: the formatted text shown in the input, and whether every token of the mask is filled
       maskedText: '',
       maskComplete: false,
+      // caps lock, as the last key event on the input reported it, and whether the input itself has the focus
+      capsLock: false,
+      inputFocused: false,
       baseCss: this.componentBaseCss('text-field')
     }
   },
@@ -137,6 +171,43 @@ export default {
         'transition-duration-300',
         empty ? (this.focus ? 'disabled' : ['opacity-0', 'pointer-events-none']) : null
       ]
+    },
+    describedBy () {
+      const ids = [
+        this.strengthMeter ? `${this.id}-strength` : null,
+        this.shownHint ? `${this.id}-hint` : null
+      ].filter(Boolean)
+      return ids.length ? ids.join(' ') : null
+    },
+    // 0 (very weak) to 4 (strong) with fractions, null while empty
+    strengthValue () {
+      if (!this.strengthMeter || this.value == null || this.value === '') {
+        return null
+      }
+      const score = (this.strength || passwordStrength)(String(this.value))
+      return score == null ? null : Math.min(MAX_STRENGTH, Math.max(0, Number(score) || 0))
+    },
+    // the level: the whole part of the score
+    strengthScore () {
+      return this.strengthValue === null ? null : Math.floor(this.strengthValue)
+    },
+    // the gradient spans the whole track (so the color at the fill's end tells the strength), clipped to the score
+    strengthFillStyle () {
+      const colors = this.strengthColors.length ? this.strengthColors : ['primary']
+      const stops = theme => (colors.length === 1 ? [colors[0], colors[0]] : colors).map(color => `var(--bg-${color}-solid${theme})`).join(', ')
+      const fill = this.strengthValue === null ? 0 : MIN_STRENGTH_FILL + (1 - MIN_STRENGTH_FILL) * this.strengthValue / MAX_STRENGTH
+      return {
+        '--bc-text-field-strength-light': `linear-gradient(to right, ${stops('')})`,
+        '--bc-text-field-strength-dark': `linear-gradient(to right, ${stops('-dark')})`,
+        clipPath: `inset(0 ${(100 - fill * 100).toFixed(2)}% 0 0)`
+      }
+    },
+    strengthText () {
+      const level = this.strengthScore === null ? null : this.currentLabels.strengthLevels[this.strengthScore]
+      return level == null ? '' : this.currentLabels.strength.replace('{level}', level)
+    },
+    capsLockOn () {
+      return this.capsLock && this.inputFocused
     },
     hasMask () {
       return Boolean(this.mask) && !this.multiline && MASKABLE_TYPES.includes(this.type)
@@ -198,6 +269,9 @@ export default {
     },
     mask () {
       this.syncMask()
+    },
+    strengthScore (score) {
+      this.$emit('strength-change', score)
     }
   },
   emits: [
@@ -208,7 +282,8 @@ export default {
     'focusout',
     'keyup',
     'keydown',
-    'mask-complete'
+    'mask-complete',
+    'strength-change'
   ],
   props: {
     autocomplete: {
@@ -231,6 +306,10 @@ export default {
     borderWidth: {
       type: Number,
       default: 1
+    },
+    capsLockWarning: {
+      type: Boolean,
+      default: false
     },
     clearable: {
       type: Boolean,
@@ -260,6 +339,10 @@ export default {
     iconAlign: {
       type: String,
       default: 'middle'
+    },
+    iconCapsLock: {
+      type: String,
+      default: 'apple-keyboard-caps'
     },
     iconClear: {
       type: String,
@@ -365,6 +448,23 @@ export default {
       default: 'sm'
     },
     spellcheck: {
+      type: Boolean,
+      default: false
+    },
+    strength: {
+      type: Function
+    },
+    strengthColors: {
+      type: Array,
+      default () {
+        return [
+          'danger',
+          'caution',
+          'success'
+        ]
+      }
+    },
+    strengthMeter: {
       type: Boolean,
       default: false
     },
@@ -476,10 +576,25 @@ export default {
         this.$emit('update:value', value)
       }
     },
+    // a key event tells the caps lock state (also the caps lock key itself: on with keydown, off with keyup on macOS)
+    updateCapsLock ($event) {
+      if (this.capsLockWarning && typeof $event.getModifierState === 'function') {
+        this.capsLock = $event.getModifierState('CapsLock')
+      }
+    },
+    onKeyDown ($event) {
+      this.updateCapsLock($event)
+      this.$emit('keydown', $event)
+    },
+    onKeyUp ($event) {
+      this.updateCapsLock($event)
+      this.$emit('keyup', $event)
+    },
     clearInput () {
       this.$emit('update:value', null)
     },
     onFocusIn () {
+      this.inputFocused = true
       this.focus = true
       if (!this.touched) {
         this.touched = true
@@ -487,6 +602,7 @@ export default {
       this.$emit('focusin', this.$el)
     },
     onFocusOut () {
+      this.inputFocused = false
       if (!this.isValue()) {
         this.focus = false
       }
@@ -548,6 +664,39 @@ export default {
 .bc-text-field .bc-text-field-label.bc-text-field-error
 {
   color: var(--text-field-color-error);
+}
+
+/* the strength meter: a faint track in the text color, the fill a gradient over the whole track, clipped to the score */
+.bc-text-field .bc-text-field-strength-track
+{
+  background: color-mix(in srgb, var(--text-field-color-light) 15%, transparent);
+  border-radius: 2px;
+  height: 4px;
+}
+
+.bc-app-theme-dark .bc-text-field .bc-text-field-strength-track
+{
+  background: color-mix(in srgb, var(--text-field-color-dark) 15%, transparent);
+}
+
+.bc-text-field .bc-text-field-strength-fill
+{
+  background: var(--bc-text-field-strength-light);
+  inset: 0;
+  transition: clip-path 0.3s ease-out;
+}
+
+.bc-app-theme-dark .bc-text-field .bc-text-field-strength-fill
+{
+  background: var(--bc-text-field-strength-dark);
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+  .bc-text-field .bc-text-field-strength-fill
+  {
+    transition: none;
+  }
 }
 
 .bc-text-field input[type=number]::-webkit-inner-spin-button,

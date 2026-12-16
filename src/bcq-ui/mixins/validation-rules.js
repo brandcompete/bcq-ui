@@ -4,6 +4,8 @@
 // - an object with one built-in rule and an optional message: { required: true }, { minLength: 3, message: '...' }
 // built-in rules other than required pass empty values, so optional fields are only checked once filled in
 
+import { passwordStrength } from '../components/text-field/strength'
+
 export const DEFAULT_RULE_MESSAGES = {
   invalid: 'This value is not valid',
   required: 'This field is required',
@@ -14,7 +16,8 @@ export const DEFAULT_RULE_MESSAGES = {
   minItems: 'Choose at least {minItems}',
   maxItems: 'Choose at most {maxItems}',
   pattern: 'This value does not have the expected format',
-  email: 'Enter a valid email address'
+  email: 'Enter a valid email address',
+  minStrength: 'Choose a stronger password'
 }
 
 // the built-in rules, in the order they are checked when an object names more than one
@@ -27,7 +30,8 @@ export const BUILT_IN_RULES = [
   'minItems',
   'maxItems',
   'pattern',
-  'email'
+  'email',
+  'minStrength'
 ]
 
 // a simple check (something@domain.tld), like the browsers' type="email" but requiring a dot in the domain
@@ -63,8 +67,9 @@ function toPattern (pattern) {
   return new RegExp(`^(?:${pattern})$`)
 }
 
-// whether a value passes one built-in rule
-function passes (name, parameter, value) {
+// whether a value passes one built-in rule; context.strength is the field's own strength function (a text field's
+// strength prop), so minStrength agrees with its meter
+function passes (name, parameter, value, context) {
   if (name === 'required') {
     return !parameter || !isEmptyValue(value)
   }
@@ -87,6 +92,8 @@ function passes (name, parameter, value) {
       return toPattern(parameter).test(String(value))
     case 'email':
       return !parameter || EMAIL_PATTERN.test(String(value).trim())
+    case 'minStrength':
+      return Math.floor(Number((context.strength || passwordStrength)(String(value))) || 0) >= parameter
   }
   return true
 }
@@ -100,14 +107,14 @@ function makeMessage (message, rule, value) {
 }
 
 // the result of one rule: true, an error message, or a Promise of either
-export function checkRule (rule, value, messages = DEFAULT_RULE_MESSAGES) {
+export function checkRule (rule, value, messages = DEFAULT_RULE_MESSAGES, context = {}) {
   if (typeof rule === 'function') {
     const result = rule(value)
     const toMessage = answer => answer === true ? true : (typeof answer === 'string' && answer ? answer : messages.invalid)
     return result && typeof result.then === 'function' ? result.then(toMessage) : toMessage(result)
   }
   const object = typeof rule === 'string' ? { [rule]: true } : (rule || {})
-  const failed = BUILT_IN_RULES.find(name => object[name] !== undefined && !passes(name, object[name], value))
+  const failed = BUILT_IN_RULES.find(name => object[name] !== undefined && !passes(name, object[name], value, context))
   if (!failed) {
     return true
   }
@@ -116,9 +123,9 @@ export function checkRule (rule, value, messages = DEFAULT_RULE_MESSAGES) {
 
 // runs the rules in order and resolves to the first error message, or null when all pass; a rule only runs once the
 // ones before it passed, so an async check (e.g. asking a server) isn't made for a value already known to be wrong
-export function checkRules (rules, value, messages = DEFAULT_RULE_MESSAGES) {
+export function checkRules (rules, value, messages = DEFAULT_RULE_MESSAGES, context = {}) {
   return (rules || []).reduce((previous, rule) => previous.then(error => {
-    return error !== null ? error : Promise.resolve(checkRule(rule, value, messages)).then(result => result === true ? null : result)
+    return error !== null ? error : Promise.resolve(checkRule(rule, value, messages, context)).then(result => result === true ? null : result)
   }), Promise.resolve(null))
 }
 

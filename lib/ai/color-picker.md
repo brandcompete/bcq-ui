@@ -23,7 +23,7 @@ Supported color spaces: sRGB as hex, `rgb()`/`rgba()`, `hsl()`/`hsla()` and the 
 | `elevation` | String |  | 'sm' | One of the [shadow](https://bcq-ui.brandcompete.com/content/elevation/) utility CSS classes, for the color preview |
 | `eye-dropper` | Boolean |  | true | Shows a button picking a color from the screen, in browsers with the [EyeDropper API](https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API) (Chromium-based); hidden elsewhere |
 | `eye-dropper-icon` | String |  | 'eyedropper' | Eye dropper button [icon](https://bcq-ui.brandcompete.com/ui/icon/) |
-| `formats` | Array |  | ['hex', 'rgb', 'hsl', 'lab', 'lch', 'oklch', 'named'] | Formats offered by the format dropdown. The `v-model:value`'s own format is always listed |
+| `formats` | Array |  | ['hex', 'rgb', 'hsl', 'lab', 'lch', 'oklch', 'named'] | Formats offered by the format dropdown. The `v-model:value`'s own format is always listed; with only one format to offer, the dropdown is disabled (it still shows the format) |
 | `icon` | String |  | undefined | Optional [icon](https://bcq-ui.brandcompete.com/ui/icon/) on the color preview |
 | `icon-color` | String |  | 'secondary' | One of the [UI colors](https://bcq-ui.brandcompete.com/content/colors/) |
 | `icon-provider` | String |  | 'mdi' | Component [icon](https://bcq-ui.brandcompete.com/ui/icon/) `provider`. One of `'mdi'`, `'fa'`, `'google'`, etc. |

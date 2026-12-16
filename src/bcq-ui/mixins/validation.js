@@ -105,7 +105,7 @@ export default {
         ...(this.bcAsyncForm ? this.bcAsyncForm.ruleMessages() : null)
       }
       this.ruleChecking = true
-      return checkRules(this.rules, this.validationValue, messages)
+      return checkRules(this.rules, this.validationValue, messages, { strength: this.$props.strength })
         // a rule that throws or rejects (e.g. a server that can't be reached) counts as failed
         .catch(() => messages.invalid)
         .then(error => {

@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.24.1] - 2026-12-16
+
+* bc-tabs: tabs that don't fit now scroll sideways between arrow buttons instead of truncating their labels (new scrollable prop, on by default; also previous-icon, next-icon and labels), and the selected tab is scrolled into view; horizontal tabs can go below the panels (placement="bottom")
+* bc-text-field: new strength-meter prop, a gradient bar that grows from red to green as a new password gets stronger, with its level as text (a built-in estimate without dependencies, or your own strength function; strength-colors, strength-change event), and caps-lock-warning, a hint while Caps Lock is on
+* bc-color-picker: the format dropdown is disabled when there is only one format to choose from (formats)
+* bc-dropdown: a disabled dropdown is now aria-disabled, so screen readers say so
+* Validation: new minStrength rule, requiring a password strength level (the same estimate as the text field's strength meter)
+
 ## [3.24.0] - 2026-12-15
 
 * bc-copy-btn: new component, a button that copies a text, a function's result or another element's value or text to the clipboard, then briefly shows a check mark and announces it to screen readers; icon-only or with a label, and it also works on plain http pages

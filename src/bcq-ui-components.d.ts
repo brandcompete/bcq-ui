@@ -2607,6 +2607,13 @@ declare module 'vue' {
       disabled?: boolean
       /** @default false */
       inert?: boolean
+      labels?: Record<string, any>
+      /** @default 'chevron-right' */
+      nextIcon?: string
+      /** @default 'chevron-left' */
+      previousIcon?: string
+      /** @default true */
+      scrollable?: boolean
       /** @default 'sm' */
       size?: string
       /** @default false */
@@ -2692,6 +2699,8 @@ declare module 'vue' {
       /** @default 1 */
       borderWidth?: number
       /** @default false */
+      capsLockWarning?: boolean
+      /** @default false */
       clearable?: boolean
       cols?: number
       /** @default false */
@@ -2703,6 +2712,8 @@ declare module 'vue' {
       hint?: string | number
       /** @default 'middle' */
       iconAlign?: string
+      /** @default 'apple-keyboard-caps' */
+      iconCapsLock?: string
       /** @default 'close' */
       iconClear?: string
       /** @default 'default' */
@@ -2741,6 +2752,10 @@ declare module 'vue' {
       size?: string
       /** @default false */
       spellcheck?: boolean
+      strength?: (...args: any[]) => any
+      strengthColors?: any[]
+      /** @default false */
+      strengthMeter?: boolean
       /** @default 'bc-text-field-touched' */
       touchedCssClass?: string
       /** @default 'text' */
@@ -2757,6 +2772,7 @@ declare module 'vue' {
       onKeyup?: (...args: any[]) => any
       onKeydown?: (...args: any[]) => any
       onMaskComplete?: (...args: any[]) => any
+      onStrengthChange?: (...args: any[]) => any
     }>
     BcTextFieldLabel: DefineComponent<{
       text?: string | number

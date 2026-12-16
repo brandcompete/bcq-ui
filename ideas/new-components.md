@@ -21,7 +21,6 @@ Noted on 2026-12-08.
 - **Input mask follow-ups** (the `mask` prop of `<bc-text-field>`, see `CLAUDE.md`): case transforms (e.g. uppercase IBAN letters),
   the date picker passing a mask matching its `format` through `text-field-props`, a thin `v-mask` directive for plain
   `<input>`s over the same helpers if asked for.
-- **Password field extras**: a strength meter under the field (`<bc-text-field>` already has `reveal`).
 - **Shared validation follow-ups** (`src/bcq-ui/mixins/validation.js`): rules for
   the fields not covered yet (`<bc-rating>`, `<bc-slider>`, `<bc-range-slider>`, `<bc-knob>`, `<bc-upload>`,
   `<bc-color-picker>`); a visible "checking…" state for async rules (`ruleChecking` exists, nothing shows it); a

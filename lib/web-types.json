@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.24.0",
+  "version": "3.24.1",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -412,7 +412,7 @@
               "name": "rule-messages",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "The built-in rules' messages for every field in the form, merged over the defaults, e.g. for translations: <code>invalid</code>, <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>minItems</code>, <code>maxItems</code>, <code>pattern</code>, <code>email</code>; <code>{min}</code> etc. are replaced with the rule's value. A rule's own <code>message</code> wins"
+              "description": "The built-in rules' messages for every field in the form, merged over the defaults, e.g. for translations: <code>invalid</code>, <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>minItems</code>, <code>maxItems</code>, <code>pattern</code>, <code>email</code>, <code>minStrength</code>; <code>{min}</code> etc. are replaced with the rule's value. A rule's own <code>message</code> wins"
             }
           ],
           "js": {
@@ -3300,7 +3300,7 @@
               "name": "formats",
               "type": "any[]",
               "default": "[ 'hex', 'rgb', 'hsl', 'lab', 'lch', 'oklch', 'named' ]",
-              "description": "Formats offered by the format dropdown. The <code>v-model:value</code>'s own format is always listed"
+              "description": "Formats offered by the format dropdown. The <code>v-model:value</code>'s own format is always listed; with only one format to offer, the dropdown is disabled (it still shows the format)"
             },
             {
               "name": "icon",
@@ -10193,10 +10193,34 @@
               "description": "Applies the HTML <code>inert</code> attribute"
             },
             {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Tooltips of the scroll buttons, merged over the defaults: <code>{ previous: 'Scroll tabs back', next: 'Scroll tabs forward' }</code>"
+            },
+            {
+              "name": "next-icon",
+              "type": "string",
+              "default": "'chevron-right'",
+              "description": "Icon of the scroll button at the end"
+            },
+            {
               "name": "placement",
               "type": "string",
               "default": "'start'",
-              "description": "Side of vertical tabs: <code>'start'</code> (left of the panels) or <code>'end'</code> (right)"
+              "description": "Where the tabs are: <code>'top'</code> (above the panels) or <code>'bottom'</code> (below) for horizontal tabs, <code>'start'</code> (left of the panels) or <code>'end'</code> (right) for vertical ones; the selected tab marker is on the edge facing the panels. Other values mean top or start, so vertical tabs turning horizontal under <code>wrap-below</code> go on top"
+            },
+            {
+              "name": "previous-icon",
+              "type": "string",
+              "default": "'chevron-left'",
+              "description": "Icon of the scroll button at the start"
+            },
+            {
+              "name": "scrollable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Horizontal tabs are at least as wide as the longest label; when they don't fit, the tab list scrolls sideways and arrow buttons appear at both ends, and the selected tab is scrolled into view. <code>false</code>: the tabs always share the width and long labels are truncated"
             },
             {
               "name": "selected-tab-marker-height",
@@ -10484,6 +10508,12 @@
               "description": "Input border thickness"
             },
             {
+              "name": "caps-lock-warning",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows <code>labels.capsLock</code> under the field while Caps Lock is on and the field has the focus (read from the key events, so it shows from the first key press), announced to screen readers"
+            },
+            {
               "name": "clearable",
               "type": "boolean",
               "default": "false",
@@ -10524,6 +10554,12 @@
               "type": "string",
               "default": "'middle'",
               "description": "Icons alignment (one of <code>'top'</code>, <code>'middle'</code>, <code>'bottom'</code> or <code>'baseline'</code>)"
+            },
+            {
+              "name": "icon-caps-lock",
+              "type": "string",
+              "default": "'apple-keyboard-caps'",
+              "description": "<a href='https://bcq-ui.brandcompete.com/ui/icon/'>Icon</a> of the Caps Lock warning (check the <code>caps-lock-warning</code> prop)"
             },
             {
               "name": "icon-clear",
@@ -10577,7 +10613,7 @@
               "name": "labels",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ clear: 'Clear' }</code>, the name of the clear button"
+              "description": "Texts merged over the defaults (so a partial object works, e.g. for translations): <code>{ capsLock: 'Caps Lock is on', clear: 'Clear', strength: 'Strength: {level}', strengthLevels: ['Very weak', 'Weak', 'Fair', 'Good', 'Strong'] }</code>: the Caps Lock warning, the name of the clear button, the strength meter's text and its five levels"
             },
             {
               "name": "labels-uppercase",
@@ -10666,7 +10702,7 @@
               "name": "rules",
               "type": "any[]",
               "default": "[]",
-              "description": "Validation rules for the <code>v-model:value</code> text, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+              "description": "Validation rules for the <code>v-model:value</code> text, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>, <code>{ minStrength: 2 }</code> for a password's strength level) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
             },
             {
               "name": "size",
@@ -10679,6 +10715,23 @@
               "type": "boolean",
               "default": "false",
               "description": "Enable or disable browser's inbuilt spellcheck for HTML inputs. One of <code>'on'</code>, <code>'off'</code> or custom value"
+            },
+            {
+              "name": "strength",
+              "type": "(...args: any[]) => any",
+              "description": "With <code>strength-meter</code>: a function of the value returning a score from 0 (very weak) to 4 (strong), e.g. a wrapper around zxcvbn; fractions move the bar between the levels, the level is the whole part; by default a built-in estimate (no dependencies) from the length, the variety of characters, repeated and sequential characters and common passwords"
+            },
+            {
+              "name": "strength-colors",
+              "type": "any[]",
+              "default": "[ 'danger', 'caution', 'success' ]",
+              "description": "<a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a> of the meter's gradient, from very weak to strong"
+            },
+            {
+              "name": "strength-meter",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a strength meter under the field: a bar filled up to the score as you type, in a gradient from red (very weak) over yellow to green (strong), and the level as text (<code>labels.strength</code>), e.g. for a new password with <code>type=\"password\"</code> and <code>autocomplete=\"new-password\"</code>. The level is part of the input's description and announced when it changes. To require a level, add the <code>{ minStrength: 2 }</code> rule (it uses the same <code>strength</code> function)"
             },
             {
               "name": "touched-css-class",
@@ -10751,6 +10804,10 @@
               {
                 "name": "mask-complete",
                 "description": "With a <code>mask</code>: emitted when every character of the mask gets filled (<code>true</code>) or no longer is (<code>false</code>)"
+              },
+              {
+                "name": "strength-change",
+                "description": "With <code>strength-meter</code>: emitted when the score changes, from 0 (very weak) to 4 (strong), <code>null</code> when the field is emptied"
               }
             ]
           },
