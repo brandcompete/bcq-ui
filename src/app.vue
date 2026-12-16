@@ -95,11 +95,11 @@
     <bc-notification />
     <bc-ajax-bar />
     <!-- back to top, once the page is scrolled down; hide-on-scroll: shown while scrolling back up; above the layout's footer
-         (the page console, bc-layout's default footer-height of 42px). always mounted (visible, not v-if): a fab mounted
+         (the page console, bc-layout's default footer-height of 42px; the home page has none). always mounted (visible, not v-if): a fab mounted
          while scrolling down would show until its first scroll event -->
     <bc-fab
       :visible="backToTopVisible"
-      :offset="[16, 58]"
+      :offset="[16, isHome ? 16 : 58]"
       :icon="$icons.chevronUp"
       :label="getLang.backToTop"
       size="sm"
@@ -253,6 +253,11 @@ export default {
     },
     'sidebarRight.expanded' () {
       this.toggleSidebarsZIndexes('Right')
+    },
+    // leaving the home page with its floating sidebar open: the sidebar stays expanded (no watcher above runs) but stops
+    // floating, so the page scroll lock it set must go too
+    floatingSidebars () {
+      this.toggleSidebarsZIndexes(this.sidebarRight.expanded ? 'Right' : 'Left')
     },
     dark () {
       this.toggleHighlightJsCssTheme()
@@ -442,6 +447,13 @@ export default {
 
 /* the home page has no right sidebar: its toggle (in the header while collapsed) is hidden */
 .site-home .bc-layout-header > .bc-container ~ .bc-layout-header-toggle
+{
+  display: none;
+}
+
+/* no footer on the home page, which ends with its own call to action. hidden by css: bc-layout reads its footer slot
+   in a computed, and $slots isn't reactive, so a slot left out by v-if would stay rendered */
+.site-home .bc-layout-footer
 {
   display: none;
 }
