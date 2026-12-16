@@ -6,7 +6,8 @@
       <span aria-hidden="true" :class="[`${baseCss}-hero-grid`, 'absolute']" />
       <span aria-hidden="true" :class="[`${baseCss}-hero-glow`, 'absolute']" />
       <bc-container :class="[`${baseCss}-wrap`, `${baseCss}-hero-content`, 'relative', 'text-center']">
-        <router-link to="/getting-started/release-notes" :class="[`${baseCss}-pill`, 'inline-flex', 'align-items-center', 'text-sm', 'font-semibold', 'mb-4']">
+        <!-- internal links: pageLink() gives to, the crawlable href (trailing slash) and v-link -->
+        <router-link v-bind="pageLink('/getting-started/release-notes')" :class="[`${baseCss}-pill`, 'inline-flex', 'align-items-center', 'text-sm', 'font-semibold', 'mb-4']">
           <bc-icon :name="$icons.newRelease" />
           <span :class="['px-1']">{{ getLang.homePage.whatsNew }} in {{ getConfig.version }}</span>
           <bc-icon :name="$icons.arrowRight" />
@@ -15,10 +16,10 @@
         <h1 :class="[`${baseCss}-title`, 'font-bold', 'm-0']">{{ getConfig.appName.replace(' for Vue3', '') }}</h1>
         <p :class="[`${baseCss}-tagline`, 'font-semibold', 'mt-2', 'mb-3']">{{ getLang.homePage.tagline }}</p>
         <p :class="[`${baseCss}-intro`, 'm-auto', 'mb-5', 'opacity-80']">{{ getLang.homePage.intro(componentCount, directiveCount) }}</p>
-        <bc-container :class="[`${baseCss}-actions`, 'flex', 'flex-wrap', 'justify-content-center', 'mb-5']">
-          <bc-btn tag="router-link" to="/getting-started/quick-start" size="lg" roundness="full" elevation="md" :icon-right="$icons.arrowRight">{{ getLang.homePage.getStarted }}</bc-btn>
-          <bc-btn tag="router-link" to="/ui" size="lg" roundness="full" variant="outline" :icon-left="$icons.ui">{{ getLang.homePage.browseComponents }}</bc-btn>
-          <bc-btn tag="a" :href="repositoryUrl" target="_blank" size="lg" roundness="full" variant="ghost" color="secondary" :icon-left="$icons.github">GitHub</bc-btn>
+        <bc-container :class="[`${baseCss}-actions`, 'mb-5']">
+          <bc-btn tag="router-link" v-bind="pageLink('/getting-started/quick-start')" size="sm" roundness="full" elevation="md" :icon-right="$icons.arrowRight">{{ getLang.homePage.getStarted }}</bc-btn>
+          <bc-btn tag="router-link" v-bind="pageLink('/ui')" size="sm" roundness="full" variant="outline" :icon-left="$icons.ui">{{ getLang.homePage.browseComponents }}</bc-btn>
+          <bc-btn tag="a" :href="repositoryUrl" target="_blank" size="sm" roundness="full" variant="outline" :icon-left="$icons.github">GitHub</bc-btn>
         </bc-container>
         <bc-terminal :title="getLang.homePage.createProject" :lines="terminalLines" typing :class="[`${baseCss}-terminal`, 'm-auto', 'text-left']" />
         <dl :class="[`${baseCss}-stats`, 'm-auto', 'mt-5', 'mb-0']">
@@ -123,7 +124,7 @@
             v-for="feature in getLang.homePage.features"
             :key="feature.title"
             :is="feature.to ? 'router-link' : 'div'"
-            :to="feature.to"
+            v-bind="feature.to ? pageLink(feature.to) : null"
             :class="[`${baseCss}-feature`, feature.to ? `${baseCss}-feature-link` : null, 'block', 'p-3']">
             <span :class="[`${baseCss}-feature-icon`, 'inline-flex', 'align-items-center', 'justify-content-center', 'mb-2']">
               <bc-icon :name="$icons[feature.icon]" />
@@ -141,7 +142,7 @@
         <bc-container>
           <h2 id="home-explore" :class="[`${baseCss}-section-title`, 'font-bold', 'm-0', 'mb-4']">{{ getLang.homePage.exploreTitle }}</h2>
           <bc-container :class="[`${baseCss}-categories`]">
-            <router-link v-for="category in categories" :key="category.slug" :to="`/${category.slug}`" :class="[`${baseCss}-category`, 'flex', 'align-items-start', 'p-3']">
+            <router-link v-for="category in categories" :key="category.slug" v-bind="pageLink(`/${category.slug}`)" :class="[`${baseCss}-category`, 'flex', 'align-items-start', 'p-3']">
               <span :class="[`${baseCss}-feature-icon`, 'inline-flex', 'align-items-center', 'justify-content-center', 'mr-3']">
                 <bc-icon :name="$icons[category.slug]" />
               </span>
@@ -161,7 +162,7 @@
               <span :class="['text-sm', 'opacity-70']">{{ release.date }}</span>
             </bc-container>
             <bc-container :class="[`${baseCss}-release-notes`, 'text-sm']" v-html="release.html" />
-            <router-link to="/getting-started/release-notes" :class="[`${baseCss}-more`, 'inline-flex', 'align-items-center', 'font-semibold', 'mt-2']">
+            <router-link v-bind="pageLink('/getting-started/release-notes')" :class="[`${baseCss}-more`, 'inline-flex', 'align-items-center', 'font-semibold', 'mt-2']">
               {{ getLang.homePage.allReleaseNotes }} <bc-icon :name="$icons.arrowRight" :class="['ml-1']" />
             </router-link>
           </bc-card>
@@ -179,7 +180,7 @@
           <bc-copy-btn :text="createCommand" variant="ghost" color="secondary" :labels="{ copy: getLang.homePage.copyCommand }" />
         </bc-container>
         <bc-container>
-          <bc-btn tag="router-link" to="/getting-started/quick-start" size="lg" roundness="full" color="secondary" elevation="md" :icon-right="$icons.arrowRight">{{ getLang.homePage.getStarted }}</bc-btn>
+          <bc-btn tag="router-link" v-bind="pageLink('/getting-started/quick-start')" size="lg" roundness="full" color="secondary" elevation="md" :icon-right="$icons.arrowRight">{{ getLang.homePage.getStarted }}</bc-btn>
         </bc-container>
       </bc-container>
     </section>
@@ -356,7 +357,8 @@ export default {
         this.release = {
           version: match ? match[1] : heading,
           date: match ? match[2].trim() : '',
-          html: linkComponentNames(marked(body.join('\n')), paths)
+          // the links get the trailing slash of every page url
+          html: linkComponentNames(marked(body.join('\n')), paths).replace(/href="(\/[^"]*[^/"])" v-link/g, 'href="$1/" v-link')
         }
       })
     },
@@ -374,6 +376,15 @@ export default {
         this.spotlight.y = Math.round(clientY - rect.top)
         this.spotlight.visible = true
       })
+    },
+    // an internal link: the route for vue-router, the page url (with the trailing slash nginx serves) for crawlers and
+    // new tabs, and v-link for the site's link handling
+    pageLink (path) {
+      return {
+        to: path,
+        href: `${path}${this.getConfig.addTrailingSlashToUrl ? '/' : ''}`,
+        'v-link': ''
+      }
     },
     createAccount () {
       this.form.sending = true
@@ -460,7 +471,7 @@ export default {
 /* hero */
 .home .home-hero
 {
-  padding: 4.5rem 0 4rem;
+  padding: 4.5rem 0 2.5rem;
 }
 
 .home .home-hero-grid
@@ -551,9 +562,33 @@ export default {
   max-width: 680px;
 }
 
+/* three buttons of one size, as wide together as the terminal and the stats; one under the other on narrow screens */
 .home .home-actions
 {
+  display: grid;
   gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 620px;
+}
+
+/* a small font (three labels in a third of the terminal's width each), the height of a large button */
+.home .home-actions .bc-btn
+{
+  justify-content: center;
+  padding-bottom: 0.4rem;
+  padding-top: 0.4rem;
+  text-align: center;
+  width: 100%;
+}
+
+@media (max-width: 800px)
+{
+  .home .home-actions
+  {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .home .home-terminal
@@ -591,6 +626,25 @@ export default {
 .home .home-section
 {
   padding: 4rem 0;
+}
+
+/* 56px between the sections' contents: the showcase follows the hero closely, the features (a tinted band: 32px
+   inside it, 24px outside) the showcase, the categories and release notes the features */
+.home .home-hero + .home-section
+{
+  padding-bottom: 1.5rem;
+  padding-top: 1rem;
+}
+
+.home .home-hero + .home-section + .home-section
+{
+  padding-bottom: 2rem;
+  padding-top: 2rem;
+}
+
+.home .home-hero + .home-section + .home-section + .home-section
+{
+  padding-top: 1.5rem;
 }
 
 .home .home-section-tinted
@@ -776,11 +830,25 @@ export default {
   }
 }
 
+/* two columns (one on phones); a last tile alone in its row takes the whole row */
 .home .home-categories
 {
   display: grid;
   gap: 0.75rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home .home-category:last-child:nth-child(odd)
+{
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 576px)
+{
+  .home .home-categories
+  {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .home .home-category-count,
