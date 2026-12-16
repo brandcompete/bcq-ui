@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://bcq-ui.brandcompete.com/"><img src="https://bcq-ui.brandcompete.com/images/icons/logo.svg" alt="Becquerel UI" width="120" height="120"></a>
+  <a href="https://bcq-ui.brandcompete.com/"><img src="https://bcq-ui.brandcompete.com/images/icons/logo.svg?v=2" alt="Becquerel UI" width="120" height="120"></a>
 </p>
 
 # Becquerel for Vue 3
