@@ -319,14 +319,25 @@ export default {
       }
       return element === window ? window.scrollY : element.scrollTop
     },
+    // scrolled to the end: nothing more to scroll down
+    isAtScrollEnd (position) {
+      const element = this.scrollElement
+      const max = element === window ? document.documentElement.scrollHeight - window.innerHeight : element.scrollHeight - element.clientHeight
+      return position >= max - 1
+    },
     onScroll () {
       const position = this.scrollPosition()
       const delta = position - this.lastScroll
       if (Math.abs(delta) < SCROLL_THRESHOLD) {
         return
       }
-      this.hidden = delta > 0 && position > 0
       this.lastScroll = position
+      // no showing at the end: a bar in the flow gives its space back when it hides, the content grows, and the browser
+      // pulls the scroll position back, which would read as scrolling up, show the bar, and so on
+      if (delta < 0 && this.isAtScrollEnd(position)) {
+        return
+      }
+      this.hidden = delta > 0 && position > 0
     }
   }
 }

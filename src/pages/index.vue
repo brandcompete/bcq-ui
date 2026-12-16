@@ -1,6 +1,6 @@
 <template>
   <!-- the home page has a layout of its own: full width, no sidebars (App.vue, isHome), sections instead of demo cards -->
-  <bc-container :class="[baseCss]" :style="spotlightStyle" @pointermove="onPointerMove" @pointerleave="spotlight.visible = false">
+  <bc-container :class="[baseCss]" @pointermove="onPointerMove" @pointerleave="spotlight.visible = false">
     <!-- hero -->
     <section :class="[`${baseCss}-hero`, 'relative', 'overflow-hidden']">
       <span aria-hidden="true" :class="[`${baseCss}-hero-grid`, 'absolute']" />
@@ -459,12 +459,10 @@ export default {
       terminalLines: [],
       release: null,
       accent: 'primary',
-      // the cursor glow: px from the page's top left
+      // the cursor glow; its position is set on the element, not in the state (see onPointerMove())
       spotlight: {
         visible: false,
-        jump: false,
-        x: 0,
-        y: 0
+        jump: false
       },
       form: {
         email: '',
@@ -545,12 +543,6 @@ export default {
     },
     createCommand () {
       return 'npm create becquerel@latest'
-    },
-    spotlightStyle () {
-      return {
-        '--home-spotlight-x': `${this.spotlight.x}px`,
-        '--home-spotlight-y': `${this.spotlight.y}px`
-      }
     },
     // every UI color of the library
     accentItems () {
@@ -693,10 +685,16 @@ export default {
       cancelAnimationFrame(this.spotlightFrame)
       this.spotlightFrame = requestAnimationFrame(() => {
         const rect = this.$el.getBoundingClientRect()
-        this.spotlight.jump = !this.spotlight.visible
-        this.spotlight.x = Math.round(clientX - rect.left)
-        this.spotlight.y = Math.round(clientY - rect.top)
-        this.spotlight.visible = true
+        // written to the element directly: a reactive style would re-render the whole page (and every demo
+        // in it) on each move
+        this.$el.style.setProperty('--home-spotlight-x', `${Math.round(clientX - rect.left)}px`)
+        this.$el.style.setProperty('--home-spotlight-y', `${Math.round(clientY - rect.top)}px`)
+        if (!this.spotlight.visible) {
+          this.spotlight.jump = true
+          this.spotlight.visible = true
+        } else if (this.spotlight.jump) {
+          this.spotlight.jump = false
+        }
       })
     },
     // an internal link: the route for vue-router, the page url (with the trailing slash nginx serves) for crawlers and
@@ -1105,17 +1103,21 @@ export default {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
 }
 
+/* lifted with top, not a transform: a transform would make the tile the containing block of the fixed elements
+   inside it (the dialog, the phone's parts), which would then jump while the pointer enters and leaves it */
 .home .home-tile
 {
   border: 1px solid var(--home-border);
   border-radius: 16px;
-  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+  top: 0;
+  transition: top 0.3s, box-shadow 0.3s;
 }
 
 .home .home-tile:hover
 {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
-  transform: translateY(-3px);
+  top: -3px;
 }
 
 @media (min-width: 960px)

@@ -283,7 +283,7 @@ const en = {
       app: '<template>\n  <bc-app>\n    <bc-btn color="success" icon-left="rocket-launch">\n      Launch\n    </bc-btn>\n  </bc-app>\n</template>',
       main: "import { createApp } from 'vue'\nimport BcqUi from '@martin.ivanov.brandcompete/bcq-ui'\nimport App from './App.vue'\n\ncreateApp(App).use(BcqUi).mount('#app')",
       styles: ':root {\n  --bg-primary-solid: #0a84ff;\n  --font-family: "Inter", sans-serif;\n}',
-      package: '{\n  "name": "my-app",\n  "dependencies": {\n    "@martin.ivanov.brandcompete/bcq-ui": "^3.24.2",\n    "vue": "^3.5.0"\n  }\n}'
+      package: '{\n  "name": "my-app",\n  "dependencies": {\n    "@martin.ivanov.brandcompete/bcq-ui": "^3.24.3",\n    "vue": "^3.5.0"\n  }\n}'
     },
     ideWelcome: [{ type: 'comment', text: '# type help and press Enter' }],
     ideCommands: {
@@ -318,7 +318,7 @@ const en = {
       popover: 'Popover',
       popoverText: 'Popovers position themselves, flip when there is no room and close on Escape or an outside click.',
       dialogTitle: 'Ship it?',
-      dialogText: 'Version 3.24.2 goes to production. Escape, the backdrop or Cancel close the dialog; the focus stays inside it meanwhile.',
+      dialogText: 'The new version goes to production. Escape, the backdrop or Cancel close the dialog; the focus stays inside it meanwhile.',
       cancel: 'Cancel',
       confirm: 'Ship',
       dialogDone: 'Shipped from the dialog.',

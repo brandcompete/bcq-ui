@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.24.3] - 2026-12-16
+
+* bc-bottom-navigation: with hide-on-scroll, a bar in the page flow no longer flickers in and out at the end of the scrolled content
+
 ## [3.24.2] - 2026-12-16
 
 * bc-avatar-group: avatars past the limit stay hidden when they re-render (e.g. after a color change), and the "+" count follows avatars added or removed
