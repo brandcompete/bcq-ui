@@ -13,7 +13,7 @@
           <bc-icon :name="$icons.arrowRight" />
         </router-link>
         <img src="/images/icons/logo.svg" alt="" :class="[`${baseCss}-logo`, 'block', 'm-auto', 'mb-3']" />
-        <h1 :class="[`${baseCss}-title`, 'font-bold', 'm-0']">{{ getConfig.appName.replace(' for Vue3', '') }}</h1>
+        <h1 id="page-heading" tabindex="-1" :class="[`${baseCss}-title`, 'font-bold', 'm-0']">{{ getConfig.appName.replace(' for Vue3', '') }}</h1>
         <p :class="[`${baseCss}-tagline`, 'font-semibold', 'mt-2', 'mb-3']">{{ getLang.homePage.tagline }}</p>
         <p :class="[`${baseCss}-intro`, 'm-auto', 'mb-5', 'opacity-80']">{{ getLang.homePage.intro(componentCount, directiveCount) }}</p>
         <bc-container :class="[`${baseCss}-actions`, 'mb-5']">

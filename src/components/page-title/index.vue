@@ -9,7 +9,8 @@
       <bc-table-layout y-align="middle">
         <bc-table-layout-row>
           <bc-table-layout-cell :class="['w-full']">
-            <bc-heading tag="h1" :truncate="false" v-gradient-text="{ tilt: 90, colors: getConfig.homePageGradient }" font-size="2xl" :divider="false">{{ removeForVue(page.meta.pageTitle) }} {{ isHomePage ? getConfig.version : null }}</bc-heading>
+            <!-- the skip link's target (the id lands on bc-heading's wrapper; the skip link focuses the h1 inside) -->
+            <bc-heading id="page-heading" tabindex="-1" tag="h1" :truncate="false" v-gradient-text="{ tilt: 90, colors: getConfig.homePageGradient }" font-size="2xl" :divider="false">{{ removeForVue(page.meta.pageTitle) }} {{ isHomePage ? getConfig.version : null }}</bc-heading>
           </bc-table-layout-cell>
           <bc-table-layout-cell>
             <!-- a GitHub badge marks the icon as the link to the source; clicks on icon and badge both reach the badge's root -->

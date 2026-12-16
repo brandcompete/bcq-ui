@@ -1,6 +1,7 @@
 <template>
   <bc-app :dark="dark" :class="isHome ? 'site-home' : null" v-resize="onResize">
-    <!-- the first Tab stop: past the site navigation to the page -->
+    <!-- the first Tab stop: past the site navigation to the page; #page-heading is always rendered (page-title, the home
+         page), so the link has a target without script too -->
     <a href="#page-heading" :class="['skip-link', 'sr-only']" @click.prevent="focusPageHeading">{{ getLang.skipToContent }}</a>
     <!-- the home page: no sidebars (the left one floats over the page from the header's menu button) and the full width -->
     <bc-layout :main="isHome ? homeMain : undefined" :sidebar-right="sidebarRight" :sidebar-left="sidebarLeft" :floating-sidebars="floatingSidebars" :floating-sidebars-blocker-blur="getConfig.floatingSidebarsBlockerBlur">
@@ -284,7 +285,6 @@ export default {
       const attempt = () => {
         const heading = document.querySelector('main h1')
         if (heading && heading.textContent !== previousText) {
-          heading.id = heading.id || 'page-heading'
           heading.setAttribute('tabindex', '-1')
           heading.focus({ preventScroll: true })
         } else if (Date.now() - started < 5000) {
@@ -446,7 +446,8 @@ export default {
   display: none;
 }
 
-main h1[tabindex="-1"]:focus
+main h1[tabindex="-1"]:focus,
+#page-heading:focus
 {
   outline: none;
 }
