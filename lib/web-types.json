@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.24.1",
+  "version": "3.24.2",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -9119,8 +9119,8 @@
             {
               "name": "stroke-width",
               "type": "number",
-              "default": "1",
-              "description": "Line width"
+              "default": "2",
+              "description": "Line width in pixels, the same along the whole line"
             },
             {
               "name": "width",

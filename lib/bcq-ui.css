@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.24.1
+ * Becquerel UI for Vue3 v3.24.2
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -10067,6 +10067,12 @@ body
 .bc-app.bc-app-theme-dark .bc-split-btn-menu .bc-split-btn-item:focus
 {
   background: var(--router-link\:hover-dark);
+}
+
+/* the line's ends and peaks may reach half its width past the svg */
+.bc-sparklines .bc-sparklines-svg
+{
+  overflow: visible;
 }
 
 .bc-speed-dial li:not(:first-of-type)

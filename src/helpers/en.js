@@ -118,6 +118,103 @@ const en = {
   cssVariablesEditorInfo: 'This is a visual editor for the variables.css file of Becquerel UI. You can modify the file and then download and replace the one in your project.',
   skipToContent: 'Skip to content',
   backToTop: 'Back to top',
+  homePage: {
+    whatsNew: 'What\'s new',
+    tagline: 'A Vue 3 Component Library',
+    intro (components, directives) {
+      return `${components} accessible components and ${directives} directives, utility CSS classes, light and dark themes, TypeScript types and a project scaffolder. Built and used every day at brandcompete, and this whole site runs on it.`
+    },
+    getStarted: 'Get started',
+    browseComponents: 'Browse components',
+    createProject: 'Create a project',
+    stats: {
+      components: 'components',
+      directives: 'directives',
+      themes: 'themes',
+      license: 'license'
+    },
+    showcaseTitle: 'Everything here is live',
+    showcaseText: 'Not screenshots: these are the real components. Pick a color, switch the theme, type, drag and click.',
+    accent: 'Color',
+    theme: 'theme',
+    signUp: 'Create an account',
+    email: 'Email',
+    password: 'Password',
+    newsletter: 'Send me the release notes',
+    createAccount: 'Create account',
+    accountCreated: 'Done, nothing was sent anywhere',
+    volume: 'Volume',
+    output: 'Output',
+    bass: 'Bass',
+    treble: 'Treble',
+    schedule: 'Plan a trip',
+    traffic: 'Traffic this week',
+    visitors: 'Visitors',
+    rating: 'Rate the library',
+    tasks: 'Tasks',
+    taskTabs: ['Design', 'Build', 'Ship'],
+    taskItems: [
+      ['Pick the colors', 'Sketch the screens'],
+      ['Scaffold the project', 'Wire up the forms'],
+      ['Run the build', 'Publish the release']
+    ],
+    featuresTitle: 'Why Becquerel UI',
+    features: [{
+      icon: 'accessibility',
+      title: 'Accessible by default',
+      text: 'WAI-ARIA patterns, full keyboard support, focus management and screen reader announcements in every component.'
+    }, {
+      icon: 'treeShaking',
+      title: 'Import only what you use',
+      text: 'Register everything with one line, or let the resolver import just the components your templates use.',
+      to: '/getting-started/quick-start'
+    }, {
+      icon: 'typescript',
+      title: 'Typed, in every editor',
+      text: 'TypeScript types for every component and prop, plus web-types for WebStorm and other JetBrains IDEs.',
+      to: '/getting-started/quick-start'
+    }, {
+      icon: 'robot',
+      title: 'Ready for AI assistants',
+      text: 'The package ships a reference written for coding assistants, so they use the components the right way.',
+      to: '/getting-started/ai-assistants'
+    }, {
+      icon: 'theme',
+      title: 'Themeable',
+      text: 'Light and dark themes out of the box; colors, fonts and sizes are CSS variables you can edit visually.',
+      to: '/content/css-variables'
+    }, {
+      icon: 'validation',
+      title: 'Forms with validation',
+      text: 'Shared rules for every field, async checks and a form that focuses the first invalid field for you.',
+      to: '/forms/async-form'
+    }, {
+      icon: 'css',
+      title: 'Utility CSS classes',
+      text: 'Spacing, flexbox, grid, typography, colors and elevation classes, so layouts need no CSS of their own.',
+      to: '/content/utility-css-classes'
+    }, {
+      icon: 'rocket',
+      title: 'A project in one command',
+      text: 'npm create becquerel sets up Vite, the library and optionally a router, Pinia, axios and TypeScript.',
+      to: '/getting-started/project-configurator'
+    }],
+    exploreTitle: 'Explore the library',
+    categoryTexts: {
+      'getting-started': 'Install, set up a project, work with AI assistants and see what is new.',
+      content: 'Layout, typography, colors, CSS variables and utility classes.',
+      ui: 'Buttons, cards, dialogs, tables, tabs, pickers and much more.',
+      forms: 'Text fields, pickers, selects, sliders and validation.',
+      directives: 'Tooltips, ripples, scroll locking, resizing and more.'
+    },
+    pages (count) {
+      return `${count} ${count === 1 ? 'page' : 'pages'}`
+    },
+    allReleaseNotes: 'All release notes',
+    ctaTitle: 'Start building',
+    ctaText: 'One command gives you a running Vue 3 project with Becquerel UI set up.',
+    copyCommand: 'Copy the command'
+  },
   siteSearch: {
     open: 'Search',
     placeholder: 'Search pages…',

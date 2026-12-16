@@ -13,7 +13,7 @@ The sparklines [component](https://bcq-ui.brandcompete.com/ui/) can be used to c
 | `color` | String |  | '#ababab' | Line color, any supported CSS [color](https://bcq-ui.brandcompete.com/content/colors/) values (hex, named, rgb(0), hsl(a), etc.) |
 | `height` | String |  | '128px' | Component height in any suitable CSS unit |
 | `series` | Array |  | [] | Series array, e.g: `[53.45, 98.07, 36.16, 28.10, 58.11]` |
-| `stroke-width` | Number |  | 1 | Line width |
+| `stroke-width` | Number |  | 2 | Line width in pixels, the same along the whole line |
 | `width` | String |  | '100%' | Component width in any suitable CSS unit |
 
 ### Events
@@ -37,7 +37,7 @@ A complete single-file component (`app.use(BcqUi)` registered globally):
               <span>{{ chart.label }}</span>
               <span :class="['font-bold']">{{ chart.series[chart.series.length - 1] }}</span>
             </bc-container>
-            <bc-sparklines :series="chart.series" :color="chart.color" :stroke-width="0.5" height="80px" />
+            <bc-sparklines :series="chart.series" :color="chart.color" height="80px" />
           </bc-card-text>
         </bc-card>
       </bc-grid-col>

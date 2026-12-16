@@ -27,7 +27,7 @@
     }],
     "height": "128px",
     "width": "100%",
-    "strokeWidth": 0.4,
+    "strokeWidth": 2,
     "items": [
       {
         "iterations": 50,
@@ -56,7 +56,7 @@
         "color": ["String", false, "'#ababab'", "Line color, any supported CSS <a href='/content/colors' v-link>color</a> values (hex, named, rgb(0), hsl(a), etc.)"],
         "height": ["String", false, "'128px'", "Component height in any suitable CSS unit"],
         "series": ["Array", false, "[]", "Series array, e.g: <code>[53.45, 98.07, 36.16, 28.10, 58.11]</code>"],
-        "stroke-width": ["Number", false, 1, "Line width"],
+        "stroke-width": ["Number", false, 2, "Line width in pixels, the same along the whole line"],
         "width": ["String", false, "'100%'", "Component width in any suitable CSS unit"]
       },
       "slots": {},

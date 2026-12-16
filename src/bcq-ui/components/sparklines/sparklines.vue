@@ -1,6 +1,10 @@
 <template>
   <bc-container :class="componentCssClasses">
-    <svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events" :stroke-width=".1" :width="width" :height="height" />
+    <!-- one unit per point horizontally, the value range vertically, stretched to the size (preserveAspectRatio none);
+         non-scaling-stroke keeps the line stroke-width px thick also where the stretching is uneven -->
+    <svg :width="width" :height="height" :viewBox="viewBox" preserveAspectRatio="none" :class="[`${baseCss}-svg`, 'block']" aria-hidden="true">
+      <polyline v-if="points" :points="points" :stroke="color" :stroke-width="strokeWidth" fill="none" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    </svg>
   </bc-container>
 </template>
 <script>
@@ -25,6 +29,33 @@ export default {
       return [
         this.baseCss
       ]
+    },
+    // the numbers of the series (empty entries skipped, numeric strings read as numbers)
+    values () {
+      return this.series.filter(value => value !== '' && value !== null && Number.isFinite(Number(value))).map(Number)
+    },
+    range () {
+      const min = Math.min(...this.values)
+      const max = Math.max(...this.values)
+      // a flat series: a line in the middle
+      return max > min ? { min, max } : { min: min - 1, max: max + 1 }
+    },
+    viewBox () {
+      if (!this.values.length) {
+        return null
+      }
+      const { min, max } = this.range
+      return `0 0 ${Math.max(this.values.length - 1, 1)} ${max - min}`
+    },
+    // higher values higher up: y counts down from the top
+    points () {
+      if (!this.values.length) {
+        return null
+      }
+      const { max } = this.range
+      const points = this.values.map((value, index) => `${index},${max - value}`)
+      // a single value: a flat line across
+      return points.length === 1 ? `${points[0]} 1,${max - this.values[0]}` : points.join(' ')
     }
   },
   props: {
@@ -38,66 +69,25 @@ export default {
     },
     series: {
       type: Array,
-      default: () => {
+      default () {
         return []
       }
     },
     strokeWidth: {
       type: Number,
-      default: 1
+      default: 2
     },
     width: {
       type: String,
       default: '100%'
     }
-  },
-  watch: {
-    series () {
-      this.draw()
-    }
-  },
-  mounted () {
-    this.draw()
-  },
-  methods: {
-    draw () {
-      let max = -99999999
-      let min = 99999999
-      let x = 0
-      let height
-      let width
-      let offset
-      const svg = this.$el.querySelector('svg')
-      const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline')
-      if (!this.series.length) {
-        return
-      }
-      this.$nextTick(() => {
-        svg.innerHTML = ''
-        this.series.forEach((n) => {
-          if (n !== '') {
-            let y = parseInt(n, 10)
-            let pt = svg.createSVGPoint()
-            pt.x = x
-            pt.y = y
-            polyline.points.appendItem(pt)
-            max = Math.max(max, y)
-            min = Math.min(min, y)
-            x = x + 1
-          }
-        })
-        height = max - min + 1
-        width = x
-        offset = height + min * 2
-        polyline.setAttribute('stroke', this.color)
-        polyline.setAttribute('stroke-width', this.strokeWidth)
-        polyline.setAttribute('fill', 'none')
-        polyline.setAttribute('transform', 'matrix(1 0 0 -1 0 ' + offset + ')')
-        svg.appendChild(polyline)
-        svg.setAttribute('viewBox', '0 ' + min + ' ' + width + ' ' + height)
-        svg.setAttribute('preserveAspectRatio', 'none')
-      })
-    }
   }
 }
 </script>
+<style>
+/* the line's ends and peaks may reach half its width past the svg */
+.bc-sparklines .bc-sparklines-svg
+{
+  overflow: visible;
+}
+</style>

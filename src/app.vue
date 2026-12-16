@@ -1,8 +1,9 @@
 <template>
-  <bc-app :dark="dark" v-resize="onResize">
+  <bc-app :dark="dark" :class="isHome ? 'site-home' : null" v-resize="onResize">
     <!-- the first Tab stop: past the site navigation to the page -->
     <a href="#page-heading" :class="['skip-link', 'sr-only']" @click.prevent="focusPageHeading">{{ getLang.skipToContent }}</a>
-    <bc-layout :sidebar-right="sidebarRight" :sidebar-left="sidebarLeft" :floating-sidebars="floatingSidebars" :floating-sidebars-blocker-blur="getConfig.floatingSidebarsBlockerBlur">
+    <!-- the home page: no sidebars (the left one floats over the page from the header's menu button) and the full width -->
+    <bc-layout :main="isHome ? homeMain : undefined" :sidebar-right="sidebarRight" :sidebar-left="sidebarLeft" :floating-sidebars="floatingSidebars" :floating-sidebars-blocker-blur="getConfig.floatingSidebarsBlockerBlur">
       <template v-slot:header>
         <bc-table-layout y-align="middle">
           <bc-table-layout-row>
@@ -32,50 +33,54 @@
         <site-navigation />
       </template>
       <template v-slot:main>
-        <bc-grid v-if="siteWorkInProgress" :class="['mb-3', 'mx-1']">
-          <bc-grid-col :span="12">
-            <bc-alert v-model:visible="siteWorkInProgress" :icon="$icons.info" color="discovery" variant="solid">{{ getLang.siteWorkInProgress }}</bc-alert>
-          </bc-grid-col>
-        </bc-grid>
-        <page-title :page="page" />
-        <bc-grid>
-          <bc-grid-col :span="12">
-            <section-md set-meta-content :class="['px-1', 'page-description', 'mb-4']" />
-            <bc-reactive-style>
-            .page-description a,
-            .page-description code,
-            .ui-colors .section-md a,
-            .ui-colors .section-md code,
-            .color-swatches .section-md a,
-            .color-swatches .section-md code
-            {
-              font-weight: 600;
-              color: {{ getConfig.homePageGradient[dark ? 0 : 1] }};
-              text-decoration: none;
-            }
-            .page-description a:hover
-            {
-              text-decoration: underline;
-            }
+        <template v-if="!isHome">
+          <bc-grid v-if="siteWorkInProgress" :class="['mb-3', 'mx-1']">
+            <bc-grid-col :span="12">
+              <bc-alert v-model:visible="siteWorkInProgress" :icon="$icons.info" color="discovery" variant="solid">{{ getLang.siteWorkInProgress }}</bc-alert>
+            </bc-grid-col>
+          </bc-grid>
+          <page-title :page="page" />
+          <bc-grid>
+            <bc-grid-col :span="12">
+              <section-md set-meta-content :class="['px-1', 'page-description', 'mb-4']" />
+              <bc-reactive-style>
+              .page-description a,
+              .page-description code,
+              .ui-colors .section-md a,
+              .ui-colors .section-md code,
+              .color-swatches .section-md a,
+              .color-swatches .section-md code
+              {
+                font-weight: 600;
+                color: {{ getConfig.homePageGradient[dark ? 0 : 1] }};
+                text-decoration: none;
+              }
+              .page-description a:hover
+              {
+                text-decoration: underline;
+              }
 
-            .page-description code
-            {
-              background: rgba(0, 0, 0, .05);
-              padding: 0 2px;
-              display: inline-block;
-            }
+              .page-description code
+              {
+                background: rgba(0, 0, 0, .05);
+                padding: 0 2px;
+                display: inline-block;
+              }
 
-            .bc-app-theme-dark .page-description code
-            {
-              background: rgba(255, 255, 255, .1);
-            }
-            </bc-reactive-style>
-          </bc-grid-col>
-        </bc-grid>
+              .bc-app-theme-dark .page-description code
+              {
+                background: rgba(255, 255, 255, .1);
+              }
+              </bc-reactive-style>
+            </bc-grid-col>
+          </bc-grid>
+        </template>
         <router-view />
-        <documentation v-if="page && page.documentation && $route.name !== 'PageBcCategoryPage'" :docs="page.documentation" :page-title="page.meta.pageTitle" />
-        <ui-category-page :category="$route.path.split('/')[1]" v-if="$route.name !== 'PageBcCategoryPage'" />
-        <page-data :page="page" :class="['mb-4']" v-if="$config.showPageData" />
+        <template v-if="!isHome">
+          <documentation v-if="page && page.documentation && $route.name !== 'PageBcCategoryPage'" :docs="page.documentation" :page-title="page.meta.pageTitle" />
+          <ui-category-page :category="$route.path.split('/')[1]" v-if="$route.name !== 'PageBcCategoryPage'" />
+          <page-data :page="page" :class="['mb-4']" v-if="$config.showPageData" />
+        </template>
       </template>
       <template v-slot:sidebar-right>
         <page-anchors @toggle-sidebar-right="onToggleSidebarRight" :links="page.meta.links" v-if="page && page.meta && page.meta.links" />
@@ -174,6 +179,10 @@ export default {
       backToTopVisible: false,
       // the search icon's title with the shortcut (⌘+K on macOS, Ctrl+K elsewhere), from the palette once it is mounted
       siteSearchTitle: null,
+      homeMain: {
+        maxWidth: 'none',
+        minWidth: '200px'
+      },
       sidebarLeftControls: [{
         icon: 'home',
         path: '/',
@@ -221,6 +230,9 @@ export default {
     }
   },
   watch: {
+    isHome () {
+      this.onResize()
+    },
     '$route' (route, previousRoute) {
       if (route.path === previousRoute.path) {
         return
@@ -243,6 +255,12 @@ export default {
     },
     dark () {
       this.toggleHighlightJsCssTheme()
+    }
+  },
+  computed: {
+    // by name: before the first navigation $route is START_LOCATION, whose path is '/' too
+    isHome () {
+      return this.$route.name === 'PageIndex'
     }
   },
   created () {
@@ -351,7 +369,11 @@ export default {
     },
     onResize () {
       const width = this.viewport().width
-      if (width < this.getConfig.mobileThreshold) {
+      if (this.isHome) {
+        this.sidebarLeft.expanded = false
+        this.sidebarRight.expanded = false
+        this.floatingSidebars = true
+      } else if (width < this.getConfig.mobileThreshold) {
         this.sidebarLeft.expanded = false
         this.sidebarRight.expanded = false
         this.floatingSidebars = true
@@ -416,6 +438,12 @@ export default {
 {
   background: var(--bg-primary-solid-dark);
   color: var(--text-primary-solid-dark);
+}
+
+/* the home page has no right sidebar: its toggle (in the header while collapsed) is hidden */
+.site-home .bc-layout-header > .bc-container ~ .bc-layout-header-toggle
+{
+  display: none;
 }
 
 main h1[tabindex="-1"]:focus

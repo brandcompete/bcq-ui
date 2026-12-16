@@ -2337,7 +2337,7 @@ declare module 'vue' {
       /** @default '128px' */
       height?: string
       series?: any[]
-      /** @default 1 */
+      /** @default 2 */
       strokeWidth?: number
       /** @default '100%' */
       width?: string

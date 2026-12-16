@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.24.2] - 2026-12-16
+
+* bc-avatar-group: avatars past the limit stay hidden when they re-render (e.g. after a color change), and the "+" count follows avatars added or removed
+* bc-sparklines: redraws when any prop changes (color, stroke-width), keeps decimal values, and draws an evenly thick line: stroke-width is now in pixels (default 2)
+
 ## [3.24.1] - 2026-12-16
 
 * bc-tabs: tabs that don't fit now scroll sideways between arrow buttons instead of truncating their labels (new scrollable prop, on by default; also previous-icon, next-icon and labels), and the selected tab is scrolled into view; horizontal tabs can go below the panels (placement="bottom")

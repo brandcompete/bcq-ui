@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.24.1
+ * Becquerel UI for Vue3 v3.24.2
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -2344,7 +2344,7 @@ declare module 'vue' {
       /** @default '128px' */
       height?: string
       series?: any[]
-      /** @default 1 */
+      /** @default 2 */
       strokeWidth?: number
       /** @default '100%' */
       width?: string

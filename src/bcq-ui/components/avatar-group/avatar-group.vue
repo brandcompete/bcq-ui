@@ -7,6 +7,13 @@
       margin-left: {{ gap }}px;
     }
     </bc-reactive-style>
+    <!-- the avatars past the limit (the "+" avatar comes after them) -->
+    <bc-reactive-style v-if="limit > 0">
+    .{{ baseCss }}[data-avatar-group-id="{{ id }}"] > .bc-avatar:not(.{{ baseCss }}-limit):nth-child(n + {{ limit + 1 }})
+    {
+      display: none;
+    }
+    </bc-reactive-style>
   </bc-container>
 </template>
 <script>
@@ -28,7 +35,8 @@ export default {
   data () {
     return {
       id: this.uuid(),
-      hiddenAvatars: 0,
+      // the avatars in the slot, counted after every render (the slot isn't reactive)
+      avatarCount: 0,
       baseCss: this.componentBaseCss('avatar-group')
     }
   },
@@ -39,13 +47,10 @@ export default {
         'select-none'
       ]
     },
-    avatarsLength () {
-      return this.$el.querySelectorAll('.bc-avatar:not(.bc-avatar-group-limit)').length
-    }
-  },
-  watch: {
-    limit () {
-      this.setLimit()
+    // the avatars past the limit (limit 0: none) are hidden by a style rule, not by classes on the avatars, which their
+    // own re-renders would remove
+    hiddenAvatars () {
+      return this.limit > 0 ? Math.max(this.avatarCount - this.limit, 0) : 0
     }
   },
   props: {
@@ -93,29 +98,15 @@ export default {
     }
   },
   mounted () {
-    this.init()
+    this.countAvatars()
+  },
+  // a changed slot (avatars added or removed) re-renders the group
+  updated () {
+    this.countAvatars()
   },
   methods: {
-    init () {
-      this.setLimit()
-    },
-    getAvatars () {
-      return this.$el.querySelectorAll('.bc-avatar:not(.bc-avatar-group-limit)')
-    },
-    getLimitAvatar () {
-      return this.$el.querySelector('.bc-avatar-group-limit')
-    },
-    // limit 0: every avatar, no "+" avatar; otherwise the first limit avatars, plus the "+" avatar for the rest
-    setLimit () {
-      const avatars = this.getAvatars()
-      const limitAvatar = this.getLimitAvatar()
-      const limit = this.limit > 0 ? this.limit : avatars.length
-      const hidden = 'hidden'
-      this.hiddenAvatars = Math.max(avatars.length - limit, 0)
-      avatars.forEach((avatar, index) => {
-        avatar.classList[index < limit ? 'remove' : 'add'](hidden)
-      })
-      limitAvatar.classList[this.hiddenAvatars > 0 ? 'remove' : 'add'](hidden)
+    countAvatars () {
+      this.avatarCount = this.$el.querySelectorAll(`:scope > .bc-avatar:not(.${this.baseCss}-limit)`).length
     }
   }
 }

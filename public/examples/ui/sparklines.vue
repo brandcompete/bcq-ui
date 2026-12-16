@@ -8,7 +8,7 @@
               <span>{{ chart.label }}</span>
               <span :class="['font-bold']">{{ chart.series[chart.series.length - 1] }}</span>
             </bc-container>
-            <bc-sparklines :series="chart.series" :color="chart.color" :stroke-width="0.5" height="80px" />
+            <bc-sparklines :series="chart.series" :color="chart.color" height="80px" />
           </bc-card-text>
         </bc-card>
       </bc-grid-col>

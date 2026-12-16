@@ -29,6 +29,7 @@
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 import props from '../../mixins/props.js'
+import { toTerminalLines } from '../../helpers/terminal-lines.js'
 
 export default {
   name: 'InstallBcq',
@@ -53,21 +54,9 @@ export default {
     this.loadTerminal('manual', '/code/install-bcq-ui.md')
   },
   methods: {
-    // the shell sessions are kept as text: "$ " starts a command, "# " a comment, anything else is output
     loadTerminal (name, url) {
       this.$http(`${url}?${this.rnd()}`).then(response => {
-        this.terminals[name] = response.data.split('\n').filter(line => line.trim()).map(line => {
-          if (line.startsWith('$ ')) {
-            return line.slice(2)
-          }
-          if (line.startsWith('# ')) {
-            return { type: 'comment', text: line }
-          }
-          if (line.startsWith('✔')) {
-            return { type: 'success', text: line }
-          }
-          return { text: line }
-        })
+        this.terminals[name] = toTerminalLines(response.data)
       })
     }
   }
