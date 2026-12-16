@@ -346,39 +346,6 @@ const en = {
         return `Chosen in the command palette: ${label}.`
       }
     },
-    pricingTitle: 'Pricing',
-    pricingHint: 'Switch the billing period, then pick a plan.',
-    pricingPeriods: [
-      { value: 'monthly', label: 'Monthly' },
-      { value: 'yearly', label: 'Yearly', badge: '-20%' }
-    ],
-    plans: [{
-      value: 'free',
-      name: 'Hobby',
-      description: 'For side projects',
-      price: 0,
-      buttonLabel: 'Start for free',
-      features: ['1 project', 'Community support', { text: 'Custom domains', included: false }]
-    }, {
-      value: 'pro',
-      name: 'Pro',
-      description: 'For growing teams',
-      featured: true,
-      price: { monthly: 29, yearly: 278.4 },
-      periodLabel: { monthly: '/ month', yearly: '/ year' },
-      priceNote: { monthly: 'billed monthly', yearly: 'billed yearly' },
-      features: ['Unlimited projects', 'Priority support', 'Custom domains']
-    }, {
-      value: 'business',
-      name: 'Business',
-      description: 'For large organizations',
-      price: 'Custom',
-      buttonLabel: 'Contact sales',
-      features: ['Everything in Pro', 'Single sign-on (SSO)', 'Dedicated account manager']
-    }],
-    planChosen (name, period) {
-      return `Chosen: ${name}, billed ${period}.`
-    },
     storageTitle: 'Usage',
     meterGroups: [{
       label: 'Storage',

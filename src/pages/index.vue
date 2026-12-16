@@ -301,14 +301,6 @@
             </bc-bottom-sheet>
             <bc-command-palette v-model:visible="overlays.palette" :items="getLang.homePage.overlays.commands" :shortcut="null" :placeholder="getLang.homePage.overlays.palettePlaceholder" @select="onPaletteSelect" />
           </bc-card>
-          <!-- a pricing table -->
-          <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
-            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.pricingTitle }}</h3>
-            <bc-pricing-table v-model:period="pricing.period" :periods="getLang.homePage.pricingPeriods" :color="accent" @select="onPlanSelect">
-              <bc-pricing-plan v-for="plan in getLang.homePage.plans" :key="plan.value" v-bind="plan" />
-            </bc-pricing-table>
-            <p :class="['text-sm', 'opacity-70', 'mt-3', 'mb-0', 'text-center']">{{ pricing.selected || getLang.homePage.pricingHint }}</p>
-          </bc-card>
         </bc-container>
       </bc-container>
     </section>
@@ -508,10 +500,6 @@ export default {
         sheet: false,
         palette: false,
         last: null
-      },
-      pricing: {
-        period: 'monthly',
-        selected: null
       },
       teamSelected: null,
       taskTab: 1,
@@ -754,10 +742,6 @@ export default {
     },
     onPaletteSelect (item) {
       this.overlays.last = this.getLang.homePage.overlays.chosen(item.label)
-    },
-    onPlanSelect ({ value, period }) {
-      const plan = this.getLang.homePage.plans.find(item => item.value === value)
-      this.pricing.selected = this.getLang.homePage.planChosen(plan ? plan.name : value, period)
     },
     reopenFinder () {
       this.finder.open = true
