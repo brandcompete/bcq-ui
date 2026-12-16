@@ -112,6 +112,204 @@
             <bc-progressbar :value="tasksDone" :comparator="taskCount" :progress-color="accent" :class="['mt-3']" />
           </bc-card>
         </bc-container>
+        <!-- key figures: the first two in the chosen color, the others in colors of their own -->
+        <bc-container :class="[`${baseCss}-kpis`, 'mt-3']">
+          <bc-kpi
+            v-for="kpi in kpis"
+            :key="kpi.label"
+            :label="kpi.label"
+            :label-icon="kpi.icon"
+            :value="kpi.value"
+            :prefix="kpi.prefix"
+            :postfix="kpi.postfix"
+            :decimals="kpi.decimals"
+            :trend="kpi.trend"
+            :comparison-label="getLang.homePage.kpiComparison"
+            :color="kpi.color || accent"
+            :variant="kpi.variant"
+            roundness="lg" />
+        </bc-container>
+        <!-- the bigger components, two per row -->
+        <bc-container :class="[`${baseCss}-bento`, `${baseCss}-bento-wide`, 'mt-3']">
+          <!-- the editor with every tool -->
+          <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.editorTitle }}</h3>
+            <bc-editor v-model:value="editorHtml" :color="accent" :labels="{ area: getLang.homePage.editorTitle }" :toolbar-rows="2" min-height="220px" max-height="320px" code-view @upload-image="onUploadImage" />
+          </bc-card>
+          <!-- the data table with its features on -->
+          <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.tableTitle(tableItems.length) }}</h3>
+            <bc-data-table
+              v-model:selected="tableSelected"
+              v-model:visible-columns="tableColumns"
+              :headers="tableHeaders"
+              :items="tableItems"
+              :color="accent"
+              :sticky-columns="1"
+              item-key="id"
+              height="340px"
+              expandable-rows
+              filterable
+              hoverable
+              reorderable-columns
+              resizable-columns
+              searchable
+              selectable-rows
+              sortable
+              toggle-columns
+              zebra-rows>
+              <template v-slot:expanded="{ item }">
+                <bc-container :class="['px-3', 'py-2', 'text-sm']">{{ getLang.homePage.tableDetails(item) }}</bc-container>
+              </template>
+            </bc-data-table>
+            <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.tableSelected(tableSelected.length) }}</p>
+          </bc-card>
+          <!-- a macOS window (working traffic lights) around a file tree; maximized, it takes the whole row -->
+          <bc-card :class="[`${baseCss}-tile`, `${baseCss}-window-tile`, finder.maximized ? `${baseCss}-tile-full` : null, 'p-3']" elevation="none">
+            <bc-container v-if="finder.open" :class="[`${baseCss}-window`, 'overflow-hidden']">
+              <bc-system-bar
+                platform="macos"
+                :title="getLang.homePage.filesTitle"
+                :maximized="finder.maximized"
+                buttons-interactive
+                @close="finder.open = false"
+                @minimize="finder.minimized = !finder.minimized"
+                @maximize="finder.maximized = !finder.maximized" />
+              <bc-container v-show="!finder.minimized" :class="['p-3']">
+                <bc-text-field v-model:value="finder.search" :placeholder="getLang.homePage.searchFiles" :icon-left="'magnify'" clearable :class="['mb-2']" />
+                <bc-treeview v-model:active="finder.active" v-model:selected="finder.selected" :items="files" :search="finder.search" :color="accent" checkboxes open-all :aria-label="getLang.homePage.filesTitle">
+                  <template v-slot:append="{ item }">
+                    <span v-if="item.size" :class="['text-xs', 'opacity-50', 'pl-2']">{{ item.size }}</span>
+                  </template>
+                </bc-treeview>
+              </bc-container>
+            </bc-container>
+            <bc-container v-else :class="['flex', 'align-items-center', 'justify-content-center', 'h-full']">
+              <bc-btn :color="accent" variant="soft" roundness="full" icon-left="application-outline" @click="reopenFinder">{{ getLang.homePage.reopenWindow }}</bc-btn>
+            </bc-container>
+          </bc-card>
+          <!-- a FAQ -->
+          <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.faqTitle }}</h3>
+            <bc-collapsible roundness="md">
+              <bc-collapsible-item v-for="(item, index) in getLang.homePage.faq" :key="item.label" v-model:expanded="faqExpanded[index]" :icon="item.icon" :label="item.label" :sub-label="item.subLabel">
+                {{ item.answer }}
+              </bc-collapsible-item>
+            </bc-collapsible>
+          </bc-card>
+          <!-- a list -->
+          <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.teamTitle }}</h3>
+            <bc-list divider hoverable clickable>
+              <bc-list-item v-for="member in getLang.homePage.team" :key="member.name" :disabled="member.away" @click="teamSelected = member.name">
+                <bc-list-item-icon>
+                  <bc-avatar :color="accent" variant="soft" size="36px" :icon="member.icon" />
+                </bc-list-item-icon>
+                <bc-list-item-content>
+                  <bc-list-item-content-title>{{ member.name }}</bc-list-item-content-title>
+                  <bc-list-item-content-sub-title>{{ member.role }}</bc-list-item-content-sub-title>
+                </bc-list-item-content>
+                <bc-list-item-icon>
+                  <bc-icon :name="teamSelected === member.name ? 'check-circle' : 'chevron-right'" />
+                </bc-list-item-icon>
+              </bc-list-item>
+            </bc-list>
+          </bc-card>
+          <!-- meter groups -->
+          <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.storageTitle }}</h3>
+            <bc-meter-group v-for="group in meterGroups" :key="group.label" :label="group.label" :hint="group.hint" height="12px" clickable :class="['mb-4']">
+              <template v-slot:label="slotProps">
+                <span :class="['inline-flex', 'align-items-center', 'm-1', 'text-sm']">
+                  <span :class="[`${baseCss}-meter-dot`, 'inline-block', 'mr-1']" :style="{ background: slotProps.data.color[0] }" />
+                  {{ slotProps.data.label }} {{ slotProps.data.value }}
+                </span>
+              </template>
+              <bc-meter-group-item v-for="item in group.items" :key="item.label" :value="item.value" :color="item.color" :label="item.label" />
+            </bc-meter-group>
+          </bc-card>
+          <!-- a phone: status bar, pull to refresh, a floating button and a bottom navigation -->
+          <bc-card :class="[`${baseCss}-tile`, 'p-3', 'flex', 'flex-column', 'align-items-center']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`, 'w-full']">{{ getLang.homePage.phoneTitle }}</h3>
+            <bc-container :class="[`${baseCss}-phone`, 'relative', 'flex', 'flex-column', 'overflow-hidden']">
+              <bc-system-bar platform="ios" :color="accent" />
+              <bc-container :class="[`${baseCss}-phone-header`, 'px-3', 'py-2', 'font-semibold']">{{ phoneTab.label }}</bc-container>
+              <bc-container id="home-phone-feed" :class="[`${baseCss}-phone-feed`, 'flex-grow-1', 'overflow-auto']">
+                <bc-pull-to-refresh :color="accent" mouse-pull @refresh="refreshFeed">
+                  <bc-container v-for="post in feed" :key="post.id" :class="[`${baseCss}-phone-post`, 'flex', 'gap-2', 'px-3', 'py-2']">
+                    <bc-avatar :color="post.color" variant="soft" size="36px" font-size="sm" font-weight="semibold" :class="[`${baseCss}-phone-avatar`]">{{ post.initials }}</bc-avatar>
+                    <bc-container :class="['flex-grow-1']">
+                      <bc-container :class="['text-sm', 'font-semibold']">{{ post.name }} <span :class="['opacity-50', 'font-normal']">· {{ post.time }}</span></bc-container>
+                      <bc-container :class="['text-sm']">{{ post.text }}</bc-container>
+                    </bc-container>
+                  </bc-container>
+                </bc-pull-to-refresh>
+              </bc-container>
+              <bc-fab :color="accent" icon="pencil" :label="getLang.homePage.newPost" position="absolute" :offset="[16, 72]" extended shrink-on-scroll scroll-target="#home-phone-feed" :z-index="2" @click="addPost" />
+              <bc-bottom-navigation v-model:value="phone.tab" :items="getLang.homePage.phoneTabs" :color="accent" hide-on-scroll scroll-target="#home-phone-feed" />
+            </bc-container>
+            <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0', 'text-center']">{{ getLang.homePage.phoneHint }}</p>
+          </bc-card>
+          <!-- a small IDE: resizable panes, a file tree, the file's code and an interactive terminal -->
+          <bc-card :class="[`${baseCss}-tile`, 'p-3', 'flex', 'flex-column']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.ideTitle }}</h3>
+            <bc-splitter :color="accent" :class="[`${baseCss}-ide`, 'flex-grow-1']">
+              <bc-splitter-pane :label="getLang.homePage.ideFilesLabel" :size="34" :min="20" collapsible :class="['p-2']">
+                <bc-treeview v-model:active="ide.file" :items="getLang.homePage.ideFiles" :color="accent" size="sm" open-all :aria-label="getLang.homePage.ideFilesLabel" />
+              </bc-splitter-pane>
+              <bc-splitter-pane :label="getLang.homePage.ideCodeLabel" :min="30">
+                <bc-splitter horizontal :color="accent">
+                  <bc-splitter-pane :label="getLang.homePage.ideCodeLabel" :size="45" :min="15">
+                    <syntax-highlight :data="ideCode" :language="ideLanguage" :title="ideFileName" :margin="[]" size="xs" highlight-plain-text :class="[`${baseCss}-ide-code`]" />
+                  </bc-splitter-pane>
+                  <bc-splitter-pane :label="getLang.homePage.ideTerminalLabel" :min="20" collapsible>
+                    <bc-terminal :lines="getLang.homePage.ideWelcome" :commands="ideCommands" :title-bar="false" roundness="none" height="100%" interactive />
+                  </bc-splitter-pane>
+                </bc-splitter>
+              </bc-splitter-pane>
+            </bc-splitter>
+            <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.ideHint }}</p>
+          </bc-card>
+          <!-- overlays, one click each -->
+          <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.overlaysTitle }}</h3>
+            <bc-container :class="[`${baseCss}-overlays`]">
+              <bc-btn :color="accent" variant="soft" icon-left="application-outline" @click="overlays.dialog = true">{{ getLang.homePage.overlays.dialog }}</bc-btn>
+              <bc-btn :color="accent" variant="soft" icon-left="dock-bottom" @click="overlays.sheet = true">{{ getLang.homePage.overlays.sheet }}</bc-btn>
+              <bc-btn :color="accent" variant="soft" icon-left="message-text-outline" @click="showSnackbar">{{ getLang.homePage.overlays.snackbar }}</bc-btn>
+              <bc-btn :color="accent" variant="soft" icon-left="bell-outline" @click="showNotification">{{ getLang.homePage.overlays.notification }}</bc-btn>
+              <bc-btn :color="accent" variant="soft" icon-left="magnify" @click="overlays.palette = true">{{ getLang.homePage.overlays.palette }}</bc-btn>
+              <bc-popover placement="top" :class="['block']">
+                <template v-slot:activator>
+                  <bc-btn :color="accent" variant="soft" icon-left="tooltip-outline" :class="['w-full']">{{ getLang.homePage.overlays.popover }}</bc-btn>
+                </template>
+                <bc-container :class="['p-3', 'text-sm']" :style="{ maxWidth: '260px' }">{{ getLang.homePage.overlays.popoverText }}</bc-container>
+              </bc-popover>
+            </bc-container>
+            <p :class="['text-sm', 'opacity-70', 'mt-3', 'mb-0']">{{ overlays.last || getLang.homePage.overlays.hint }}</p>
+            <bc-dialog-box v-model:visible="overlays.dialog" :title="getLang.homePage.overlays.dialogTitle" icon="rocket-launch-outline" :title-color="accent" :persistent="false" max-width="440px" :content-padding="['p-4']">
+              <p :class="['mb-4']">{{ getLang.homePage.overlays.dialogText }}</p>
+              <bc-container :class="['flex', 'justify-content-end', 'gap-2']">
+                <bc-btn variant="ghost" @click="overlays.dialog = false">{{ getLang.homePage.overlays.cancel }}</bc-btn>
+                <bc-btn :color="accent" @click="confirmDialog">{{ getLang.homePage.overlays.confirm }}</bc-btn>
+              </bc-container>
+            </bc-dialog-box>
+            <bc-bottom-sheet v-model:visible="overlays.sheet" :title="getLang.homePage.overlays.sheetTitle">
+              <bc-container :class="['flex', 'flex-wrap', 'gap-2']">
+                <bc-btn v-for="target in getLang.homePage.overlays.shareTargets" :key="target.label" :icon-left="target.icon" :color="accent" variant="ghost" @click="share(target.label)">{{ target.label }}</bc-btn>
+              </bc-container>
+            </bc-bottom-sheet>
+            <bc-command-palette v-model:visible="overlays.palette" :items="getLang.homePage.overlays.commands" :shortcut="null" :placeholder="getLang.homePage.overlays.palettePlaceholder" @select="onPaletteSelect" />
+          </bc-card>
+          <!-- a pricing table -->
+          <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.pricingTitle }}</h3>
+            <bc-pricing-table v-model:period="pricing.period" :periods="getLang.homePage.pricingPeriods" :color="accent" @select="onPlanSelect">
+              <bc-pricing-plan v-for="plan in getLang.homePage.plans" :key="plan.value" v-bind="plan" />
+            </bc-pricing-table>
+            <p :class="['text-sm', 'opacity-70', 'mt-3', 'mb-0', 'text-center']">{{ pricing.selected || getLang.homePage.pricingHint }}</p>
+          </bc-card>
+        </bc-container>
       </bc-container>
     </section>
 
@@ -214,6 +412,23 @@ const SPARKLINE_COLORS = {
 
 const SERIES_LENGTH = 40
 
+// the data table's generated rows
+const TABLE_ROWS = 1000
+const FIRST_NAMES = ['Ada', 'Grace', 'Linus', 'Margaret', 'Alan', 'Barbara', 'Dennis', 'Frances', 'Ken', 'Radia']
+const LAST_NAMES = ['Lovelace', 'Hopper', 'Torvalds', 'Hamilton', 'Turing', 'Liskov', 'Ritchie', 'Allen', 'Thompson', 'Perlman']
+const TEAMS = ['Design', 'Frontend', 'Backend', 'Platform']
+const CITIES = ['Berlin', 'Lisbon', 'Sofia', 'Toronto', 'Osaka']
+
+const makeTableItems = () => Array.from({ length: TABLE_ROWS }, (item, index) => ({
+  id: index + 1,
+  name: `${FIRST_NAMES[index % 10]} ${LAST_NAMES[(index * 7) % 10]}`,
+  team: TEAMS[index % 4],
+  age: 20 + (index * 13) % 45,
+  joined: `20${10 + index % 16}-${String(1 + index % 12).padStart(2, '0')}-${String(1 + index % 28).padStart(2, '0')}`,
+  remote: index % 3 === 0,
+  city: CITIES[index % 5]
+}))
+
 // a local ISO date, days from today
 const isoDate = days => {
   const date = new Date()
@@ -268,6 +483,39 @@ export default {
       rating: 4.5,
       people: ['account', 'account-tie', 'account-cowboy-hat', 'account-music', 'account-school', 'account-heart'],
       chips: ['Vue 3', 'Vite', 'TypeScript', 'MIT'],
+      editorHtml: this.$lang.homePage.editorHtml,
+      tableSelected: [],
+      // toggle-columns shows the columns listed here: all of them to start with
+      tableColumns: this.$lang.homePage.tableHeaders.map(header => header.value),
+      tableItems: makeTableItems(),
+      finder: {
+        open: true,
+        minimized: false,
+        maximized: false,
+        search: '',
+        active: 'brief',
+        selected: ['brief', 'logo']
+      },
+      faqExpanded: [true, false, false, false],
+      phone: {
+        tab: 'home',
+        postCount: 0
+      },
+      feed: this.$lang.homePage.feed.map((post, index) => ({ ...post, id: index })),
+      ide: {
+        file: 'app'
+      },
+      overlays: {
+        dialog: false,
+        sheet: false,
+        palette: false,
+        last: null
+      },
+      pricing: {
+        period: 'monthly',
+        selected: null
+      },
+      teamSelected: null,
       taskTab: 1,
       tasks: [
         [true, true],
@@ -313,6 +561,80 @@ export default {
     },
     visitors () {
       return Math.round(this.series.reduce((sum, value) => sum + value, 0) * 13)
+    },
+    kpis () {
+      // the visitors are the traffic card's
+      return this.getLang.homePage.kpis.map(kpi => kpi.live ? { ...kpi, value: this.visitors } : kpi)
+    },
+    phoneTab () {
+      return this.getLang.homePage.phoneTabs.find(tab => tab.value === this.phone.tab) || this.getLang.homePage.phoneTabs[0]
+    },
+    // the code of the file chosen in the IDE's tree
+    ideCode () {
+      return this.getLang.homePage.ideCode[this.ide.file] || this.getLang.homePage.ideFolder
+    },
+    ideFileName () {
+      return this.getLang.homePage.ideFileNames[this.ide.file] || this.getLang.homePage.ideFolderName
+    },
+    // highlight.js's language for the file's extension
+    ideLanguage () {
+      const extension = this.ideFileName.split('.').pop()
+      return { vue: 'xml', js: 'javascript', css: 'css', json: 'json' }[extension] || 'javascript'
+    },
+    // the IDE terminal's commands; color and theme change the whole showcase
+    ideCommands () {
+      const lang = this.getLang.homePage
+      return {
+        ls: {
+          description: lang.ideCommands.ls,
+          handler: () => Object.keys(lang.ideCode).map(file => lang.ideFileNames[file]).join('  ')
+        },
+        cat: {
+          description: lang.ideCommands.cat,
+          handler: args => {
+            const file = Object.keys(lang.ideFileNames).find(key => lang.ideFileNames[key] === args[0])
+            if (!file) {
+              return { type: 'error', text: lang.ideNoFile(args[0] || '') }
+            }
+            this.ide.file = file
+            return lang.ideCode[file].split('\n')
+          }
+        },
+        color: {
+          description: lang.ideCommands.color(this.accentItems),
+          handler: args => {
+            if (!this.accentItems.includes(args[0])) {
+              return { type: 'error', text: lang.ideColorError(this.accentItems) }
+            }
+            this.accent = args[0]
+            return { type: 'success', text: lang.ideColorDone(args[0]) }
+          }
+        },
+        theme: {
+          description: lang.ideCommands.theme,
+          handler: () => {
+            this.$emitter.emit('theme:toggle')
+            return { type: 'success', text: lang.ideThemeDone }
+          }
+        },
+        npm: {
+          description: lang.ideCommands.npm,
+          handler: args => new Promise(resolve => {
+            setTimeout(() => {
+              resolve(args[0] === 'run' && args[1] === 'build' ? lang.ideBuild : lang.ideDev)
+            }, 900)
+          })
+        }
+      }
+    },
+    tableHeaders () {
+      return this.getLang.homePage.tableHeaders
+    },
+    files () {
+      return this.getLang.homePage.files
+    },
+    meterGroups () {
+      return this.getLang.homePage.meterGroups
     },
     taskCount () {
       return this.tasks.flat().length
@@ -385,6 +707,63 @@ export default {
         href: `${path}${this.getConfig.addTrailingSlashToUrl ? '/' : ''}`,
         'v-link': ''
       }
+    },
+    // an image from the computer: read as a data URL (an app would upload it and insert its URL)
+    onUploadImage ({ file, insert }) {
+      const reader = new FileReader()
+      reader.onload = () => insert(reader.result)
+      reader.readAsDataURL(file)
+    },
+    // a pull on the phone's feed: a new post after a moment
+    refreshFeed (done) {
+      setTimeout(() => {
+        this.addPost()
+        done()
+      }, 1000)
+    },
+    addPost () {
+      const posts = this.getLang.homePage.newPosts
+      const post = posts[this.phone.postCount % posts.length]
+      this.phone.postCount++
+      this.feed.unshift({ ...post, time: this.getLang.homePage.justNow, id: this.feed.length + this.phone.postCount * 1000 })
+    },
+    showSnackbar () {
+      this.$emitter.emit('bc-snackbar:message', {
+        message: this.getLang.homePage.overlays.snackbarText,
+        color: 'discovery',
+        variant: 'solid',
+        autoCloseDelay: 3000
+      })
+    },
+    showNotification () {
+      this.$emitter.emit('bc-notification', {
+        icon: 'email',
+        title: this.getLang.homePage.overlays.notificationTitle,
+        text: this.getLang.homePage.overlays.notificationText,
+        dismissible: true,
+        autoCloseDelay: 5000,
+        color: 'success',
+        variant: 'solid'
+      })
+    },
+    confirmDialog () {
+      this.overlays.dialog = false
+      this.overlays.last = this.getLang.homePage.overlays.dialogDone
+    },
+    share (target) {
+      this.overlays.sheet = false
+      this.overlays.last = this.getLang.homePage.overlays.shared(target)
+    },
+    onPaletteSelect (item) {
+      this.overlays.last = this.getLang.homePage.overlays.chosen(item.label)
+    },
+    onPlanSelect ({ value, period }) {
+      const plan = this.getLang.homePage.plans.find(item => item.value === value)
+      this.pricing.selected = this.getLang.homePage.planChosen(plan ? plan.name : value, period)
+    },
+    reopenFinder () {
+      this.finder.open = true
+      this.finder.minimized = false
     },
     createAccount () {
       this.form.sending = true
@@ -745,6 +1124,129 @@ export default {
   {
     grid-column: span 2;
   }
+}
+
+/* the bigger components: two per row, one on narrow screens */
+.home .home-bento-wide
+{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 960px)
+{
+  .home .home-bento-wide
+  {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.home .home-tile-full
+{
+  grid-column: 1 / -1;
+}
+
+.home .home-kpis
+{
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 960px)
+{
+  .home .home-kpis
+  {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px)
+{
+  .home .home-kpis
+  {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* the macOS window: rounded, with a shadow, filling its tile */
+.home .home-window
+{
+  border: 1px solid var(--home-border);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+/* the phone: a rounded frame around a small app */
+.home .home-phone
+{
+  border: 8px solid #1b1b1f;
+  border-radius: 2.25rem;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  height: 560px;
+  max-width: 100%;
+  width: 300px;
+}
+
+.home .home-phone .bc-system-bar
+{
+  flex-shrink: 0;
+}
+
+/* not stretched to the post's height */
+.home .home-phone-avatar
+{
+  align-self: flex-start;
+  flex: 0 0 auto;
+}
+
+.home .home-phone-feed
+{
+  overscroll-behavior-y: contain;
+}
+
+.home .home-phone-post + .home-phone-post
+{
+  border-top: 1px solid var(--home-border);
+}
+
+/* the IDE: as tall as the phone next to it, at least 420px */
+.home .home-ide
+{
+  border: 1px solid var(--home-border);
+  border-radius: 8px;
+  min-height: 420px;
+}
+
+/* the code fills its pane and scrolls inside it */
+.home .home-ide-code
+{
+  height: 100%;
+  overflow: auto;
+}
+
+.home .home-ide .bc-terminal
+{
+  height: 100%;
+}
+
+/* the overlay buttons: as many per row as fit, all the same width */
+.home .home-overlays
+{
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+}
+
+.home .home-overlays .bc-btn
+{
+  width: 100%;
+}
+
+.home .home-meter-dot
+{
+  border-radius: 50%;
+  height: 0.6rem;
+  width: 0.6rem;
 }
 
 .home .home-tile-title

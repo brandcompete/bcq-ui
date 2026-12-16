@@ -153,6 +153,250 @@ const en = {
     rating: 'Rate the library',
     tasks: 'Tasks',
     taskTabs: ['Design', 'Build', 'Ship'],
+    kpiComparison: 'vs. last week',
+    kpis: [
+      { label: 'Visitors', icon: 'account-multiple', value: 0, decimals: 0, trend: 12.4, variant: 'solid', live: true },
+      { label: 'Downloads', icon: 'download', value: 18234, decimals: 0, trend: 4.1, variant: 'soft' },
+      { label: 'Conversion', icon: 'chart-box-outline', value: 3.82, postfix: '%', decimals: 2, trend: 0, color: 'discovery', variant: 'solid' },
+      { label: 'Response time', icon: 'clock-fast', value: 312, postfix: 'ms', decimals: 0, trend: -18, color: 'success', variant: 'soft' }
+    ],
+    editorTitle: 'Rich text editor',
+    editorHtml: '<h3>Release notes</h3><p>Select some text and try the toolbar: <b>bold</b>, <i>italic</i>, <span style="color: #42d392;">colors</span>, lists, links and more. Switch to <b>HTML</b> below to see the markup.</p><ul><li>Undo and redo</li><li>Fonts, sizes and styles</li><li>Fullscreen and print</li></ul>',
+    tableTitle (rows) {
+      return `${rows.toLocaleString('en-US')} rows, virtual scrolling`
+    },
+    tableHeaders: [
+      { value: 'name', label: 'Name' },
+      { value: 'team', label: 'Team', filterType: 'select' },
+      { value: 'age', label: 'Age', filterType: 'number' },
+      { value: 'joined', label: 'Joined', filterType: 'date', sortType: 'date' },
+      { value: 'remote', label: 'Remote', filterType: 'boolean' },
+      { value: 'city', label: 'City', filterType: 'select' }
+    ],
+    tableDetails (item) {
+      return `${item.name} works in ${item.team} from ${item.city}${item.remote ? ', remotely' : ''}, since ${item.joined}.`
+    },
+    tableSelected (count) {
+      return `${count} selected. Try the search, the filters, sorting, resizing and dragging the columns, or right-click the header.`
+    },
+    filesTitle: 'Files',
+    searchFiles: 'Search files',
+    reopenWindow: 'Reopen the window',
+    files: [{
+      value: 'relaunch',
+      label: 'Website relaunch',
+      children: [
+        { value: 'brief', label: 'brief.pdf', icon: 'file-pdf-box', size: '1.2 MB' },
+        { value: 'budget', label: 'budget.xlsx', icon: 'file-excel-box', size: '48 KB' },
+        { value: 'moodboard', label: 'moodboard.png', icon: 'file-image', size: '6.1 MB' }
+      ]
+    }, {
+      value: 'brand',
+      label: 'Brand',
+      children: [
+        { value: 'logo', label: 'logo.svg', icon: 'svg', size: '4 KB' },
+        { value: 'colors', label: 'colors.css', icon: 'language-css3', size: '2 KB' }
+      ]
+    }, {
+      value: 'archive',
+      label: 'Archive',
+      children: [
+        { value: 'contracts', label: 'contracts-2025.zip', icon: 'folder-zip', size: '22 MB' }
+      ]
+    }, { value: 'notes', label: 'notes.md', icon: 'language-markdown', size: '2 KB' }],
+    faqTitle: 'Questions',
+    faq: [{
+      icon: 'scale-balance',
+      label: 'Is it free?',
+      subLabel: 'License',
+      answer: 'Yes. Becquerel UI is MIT licensed: use it in commercial and open source projects alike.'
+    }, {
+      icon: 'language-typescript',
+      label: 'Does it work with TypeScript?',
+      subLabel: 'Types',
+      answer: 'Every component and prop is typed, so templates get autocomplete and type checks; JavaScript projects work just as well.'
+    }, {
+      icon: 'package-variant',
+      label: 'Can I import only some components?',
+      subLabel: 'Bundle size',
+      answer: 'Yes: import them by name, or let the included resolver import only the components your templates use.'
+    }, {
+      icon: 'theme-light-dark',
+      label: 'Is there a dark theme?',
+      subLabel: 'Theming',
+      answer: 'Light and dark themes are built in, and colors, fonts and sizes are CSS variables you can change.'
+    }],
+    teamTitle: 'Team',
+    team: [
+      { name: 'Anna Schmidt', role: 'Design lead', icon: 'account' },
+      { name: 'Lukas Weber', role: 'Frontend', icon: 'account-tie' },
+      { name: 'Mia Fischer', role: 'Backend (away)', icon: 'account-clock', away: true },
+      { name: 'Jonas Becker', role: 'Platform', icon: 'account-star' }
+    ],
+    phoneTitle: 'Mobile',
+    phoneHint: 'Pull the feed down to refresh (a mouse works too), scroll to hide the bar, tap the button to post.',
+    phoneTabs: [
+      { value: 'home', label: 'Home', icon: 'home-outline', activeIcon: 'home' },
+      { value: 'search', label: 'Search', icon: 'magnify' },
+      { value: 'inbox', label: 'Inbox', icon: 'email-outline', activeIcon: 'email', badge: 3 },
+      { value: 'profile', label: 'Profile', icon: 'account-outline', activeIcon: 'account', badge: true }
+    ],
+    newPost: 'Post',
+    justNow: 'now',
+    feed: [
+      { name: 'Anna Schmidt', initials: 'AS', color: 'primary', time: '2m', text: 'The new dashboard is live. Dark mode included!' },
+      { name: 'Lukas Weber', initials: 'LW', color: 'success', time: '15m', text: 'Shipped the release notes for 3.24.' },
+      { name: 'Mia Fischer', initials: 'MF', color: 'discovery', time: '1h', text: 'Who wants to review the pricing page?' },
+      { name: 'Jonas Becker', initials: 'JB', color: 'info', time: '2h', text: 'Bundle down to 60 KB with auto-import.' },
+      { name: 'Radia Perlman', initials: 'RP', color: 'caution', time: '3h', text: 'Accessibility pass done: keyboard and screen readers.' },
+      { name: 'Ken Thompson', initials: 'KT', color: 'secondary', time: '5h', text: 'Tried the command palette. ⌘K all the things.' },
+      { name: 'Grace Hopper', initials: 'GH', color: 'danger', time: '1d', text: 'Found a bug. An actual moth, this time.' }
+    ],
+    newPosts: [
+      { name: 'Ada Lovelace', initials: 'AL', color: 'discovery', text: 'Just pulled to refresh. It feels native.' },
+      { name: 'Alan Turing', initials: 'AT', color: 'success', text: 'This phone is made of plain components.' },
+      { name: 'Barbara Liskov', initials: 'BL', color: 'info', text: 'Substituted my old UI kit. No regrets.' }
+    ],
+    ideTitle: 'Developer tools',
+    ideHint: 'Drag the gutters, pick a file, and type help in the terminal: color success, theme, npm run dev…',
+    ideFilesLabel: 'Files',
+    ideCodeLabel: 'Code',
+    ideTerminalLabel: 'Terminal',
+    ideFiles: [{
+      value: 'src',
+      label: 'src',
+      children: [
+        { value: 'app', label: 'App.vue', icon: 'vuejs' },
+        { value: 'main', label: 'main.js', icon: 'language-javascript' },
+        { value: 'styles', label: 'variables.css', icon: 'language-css3' }
+      ]
+    }, { value: 'package', label: 'package.json', icon: 'code-json' }],
+    ideFileNames: {
+      app: 'App.vue',
+      main: 'main.js',
+      styles: 'variables.css',
+      package: 'package.json'
+    },
+    ideFolder: '// pick a file',
+    ideFolderName: 'src',
+    ideCode: {
+      app: '<template>\n  <bc-app>\n    <bc-btn color="success" icon-left="rocket-launch">\n      Launch\n    </bc-btn>\n  </bc-app>\n</template>',
+      main: "import { createApp } from 'vue'\nimport BcqUi from '@martin.ivanov.brandcompete/bcq-ui'\nimport App from './App.vue'\n\ncreateApp(App).use(BcqUi).mount('#app')",
+      styles: ':root {\n  --bg-primary-solid: #0a84ff;\n  --font-family: "Inter", sans-serif;\n}',
+      package: '{\n  "name": "my-app",\n  "dependencies": {\n    "@martin.ivanov.brandcompete/bcq-ui": "^3.24.2",\n    "vue": "^3.5.0"\n  }\n}'
+    },
+    ideWelcome: [{ type: 'comment', text: '# type help and press Enter' }],
+    ideCommands: {
+      ls: 'lists the files',
+      cat: 'shows a file, e.g. cat main.js',
+      color (colors) {
+        return `recolors the showcase: ${colors.join(', ')}`
+      },
+      theme: 'switches between the light and dark theme',
+      npm: 'npm run dev or npm run build'
+    },
+    ideNoFile (name) {
+      return `cat: ${name || '(no file)'}: no such file`
+    },
+    ideColorError (colors) {
+      return `unknown color, try one of: ${colors.join(', ')}`
+    },
+    ideColorDone (color) {
+      return `✔ showcase recolored: ${color}`
+    },
+    ideThemeDone: '✔ theme switched',
+    ideDev: [{ type: 'success', text: '  VITE ready in 312 ms' }, '  ➜  Local:   http://localhost:5173/'],
+    ideBuild: ['vite building for production...', '✓ 42 modules transformed.', { type: 'success', text: '✓ built in 1.84s' }],
+    overlaysTitle: 'Overlays',
+    overlays: {
+      hint: 'Dialogs, sheets, toasts, notifications, a command palette and popovers, one click each.',
+      dialog: 'Dialog',
+      sheet: 'Bottom sheet',
+      snackbar: 'Snackbar',
+      notification: 'Notification',
+      palette: 'Command palette',
+      popover: 'Popover',
+      popoverText: 'Popovers position themselves, flip when there is no room and close on Escape or an outside click.',
+      dialogTitle: 'Ship it?',
+      dialogText: 'Version 3.24.2 goes to production. Escape, the backdrop or Cancel close the dialog; the focus stays inside it meanwhile.',
+      cancel: 'Cancel',
+      confirm: 'Ship',
+      dialogDone: 'Shipped from the dialog.',
+      sheetTitle: 'Share this page',
+      shareTargets: [
+        { label: 'Email', icon: 'email-outline' },
+        { label: 'Message', icon: 'message-outline' },
+        { label: 'Copy link', icon: 'link-variant' }
+      ],
+      shared (target) {
+        return `Shared from the bottom sheet: ${target}.`
+      },
+      snackbarText: 'Changes saved',
+      notificationTitle: 'Anna Schmidt',
+      notificationText: 'Can we move the review to 3 pm?',
+      palettePlaceholder: 'Search actions…',
+      commands: [
+        { label: 'New project', value: 'new', icon: 'plus', group: 'Actions', shortcut: 'mod+n' },
+        { label: 'Invite member', value: 'invite', icon: 'account-plus-outline', group: 'Actions' },
+        { label: 'Export as CSV', value: 'export', icon: 'download', group: 'Actions', shortcut: 'mod+e' },
+        { label: 'Dashboard', value: 'dashboard', icon: 'view-dashboard-outline', group: 'Pages' },
+        { label: 'Settings', value: 'settings', icon: 'cog-outline', group: 'Pages', keywords: ['preferences'] }
+      ],
+      chosen (label) {
+        return `Chosen in the command palette: ${label}.`
+      }
+    },
+    pricingTitle: 'Pricing',
+    pricingHint: 'Switch the billing period, then pick a plan.',
+    pricingPeriods: [
+      { value: 'monthly', label: 'Monthly' },
+      { value: 'yearly', label: 'Yearly', badge: '-20%' }
+    ],
+    plans: [{
+      value: 'free',
+      name: 'Hobby',
+      description: 'For side projects',
+      price: 0,
+      buttonLabel: 'Start for free',
+      features: ['1 project', 'Community support', { text: 'Custom domains', included: false }]
+    }, {
+      value: 'pro',
+      name: 'Pro',
+      description: 'For growing teams',
+      featured: true,
+      price: { monthly: 29, yearly: 278.4 },
+      periodLabel: { monthly: '/ month', yearly: '/ year' },
+      priceNote: { monthly: 'billed monthly', yearly: 'billed yearly' },
+      features: ['Unlimited projects', 'Priority support', 'Custom domains']
+    }, {
+      value: 'business',
+      name: 'Business',
+      description: 'For large organizations',
+      price: 'Custom',
+      buttonLabel: 'Contact sales',
+      features: ['Everything in Pro', 'Single sign-on (SSO)', 'Dedicated account manager']
+    }],
+    planChosen (name, period) {
+      return `Chosen: ${name}, billed ${period}.`
+    },
+    storageTitle: 'Usage',
+    meterGroups: [{
+      label: 'Storage',
+      hint: '1 TB',
+      items: [
+        { label: 'Apps', value: '25%', color: ['#42d392', '#5f8bef'] },
+        { label: 'Media', value: '30%', color: ['#5f8bef', '#9250f7'] },
+        { label: 'System', value: '15%', color: ['#9250f7'] }
+      ]
+    }, {
+      label: 'Languages',
+      hint: 'of this repository',
+      items: [
+        { label: 'Vue', value: '55%', color: ['#42d392'] },
+        { label: 'JavaScript', value: '30%', color: ['#f7df1e'] },
+        { label: 'CSS', value: '15%', color: ['#5f8bef'] }
+      ]
+    }],
     taskItems: [
       ['Pick the colors', 'Sketch the screens'],
       ['Scaffold the project', 'Wire up the forms'],
