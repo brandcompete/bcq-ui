@@ -36,6 +36,8 @@
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml" />
     {{viteAssets}}
     <script>try { if (JSON.parse(localStorage.getItem('__bcqui_dark__')) === false) { document.documentElement.classList.add('ssr-theme-light') } } catch (e) {}</script>
+    <!-- with script the snapshot stays hidden until the app mounts (src/main.js), at most 3 seconds: crawlers and readers without script always see it -->
+    <script>(function () { var root = document.documentElement; root.classList.add('ssr-booting'); window.__bcquiSsrBootTimer = setTimeout(function () { root.classList.remove('ssr-booting') }, 3000) })()</script>
     <style>
     .ssr-page
     {
@@ -45,6 +47,11 @@
       font-family: var(--font-family-generic);
       font-size: 14px;
       line-height: 1.6;
+    }
+
+    .ssr-booting .ssr-page .ssr-page-content
+    {
+      visibility: hidden;
     }
 
     .ssr-theme-light .ssr-page

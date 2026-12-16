@@ -140,3 +140,7 @@ app
   .use(VueAxios, axios)
   .use(BcqUi)
   .mount('#app')
+
+// the snapshot (bcq-cli/ssr/index.html) is hidden while the app boots: mounting replaced it, so stop its safety timer
+clearTimeout(window.__bcquiSsrBootTimer)
+document.documentElement.classList.remove('ssr-booting')
