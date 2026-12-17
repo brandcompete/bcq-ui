@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.24.3",
+  "version": "3.25.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -347,7 +347,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcAsyncForm"
           },
-          "description": "Async-form is an HTML form on steroids and works perfectly with the rest of the <a href=\"https://bcq-ui.brandcompete.com/forms/\">form components</a> included in BCQ. Its fields can have validation <code>rules</code>: each field checks them on focus out and shows the first failed rule's message in its hint area, and on submitting the form checks them all, focuses the first invalid field and emits <code>invalid</code> instead of <code>submit</code>. The demo below uses the <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/number-field/\">number-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/tree-select/\">tree-select</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/segmented-control/\">segmented-control</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/otp-input/\">otp-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/chip-input/\">chip-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/editor/\">editor</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/rating/\">rating</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/slider/\">slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/range-slider/\">range-slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">upload</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/switcher/\">switcher</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio-group</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">btn-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a> and <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkbox</a>.",
+          "description": "Async-form is an HTML form on steroids and works perfectly with the rest of the <a href=\"https://bcq-ui.brandcompete.com/forms/\">form elements</a> included in BCQ. Its fields can have validation <code>rules</code>: each field checks them on focus out and shows the first failed rule's message in its hint area, and on submitting the form checks them all, focuses the first invalid field and emits <code>invalid</code> instead of <code>submit</code>. The demo below uses the <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/number-field/\">number-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/tree-select/\">tree-select</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/segmented-control/\">segmented-control</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/otp-input/\">otp-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/chip-input/\">chip-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/editor/\">editor</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/rating/\">rating</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/slider/\">slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/range-slider/\">range-slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">upload</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/switcher/\">switcher</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio-group</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">btn-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a> and <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkbox</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/forms/async-form/",
           "props": [
             {
@@ -2363,6 +2363,233 @@
             {
               "name": "default",
               "description": "The slide's content"
+            }
+          ]
+        },
+        {
+          "name": "BcChatMessage",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcChatMessage"
+          },
+          "description": "The <code>chat-message</code> component is one bubble of a chat or comment thread, for support widgets and AI assistants: received messages on the left, <code>sent</code> ones on the right. Several messages of one sender form a group with <code>first</code> and <code>last</code>: the name on the first, the <a href=\"https://bcq-ui.brandcompete.com/ui/avatar/\">avatar</a> on the last, joined corners in between. It shows a time and a delivery <code>status</code> (with Retry on errors), plain text or sanitized <code>html</code>, and an <code>actions</code> slot for reactions. <code>&lt;bc-chat-typing&gt;</code> is the \"…\" bubble while someone types. Put both in a <code>role=\"log\"</code> element, so screen readers announce new messages.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/chat-message/",
+          "props": [
+            {
+              "name": "avatar",
+              "type": "string",
+              "description": "Image URL of the sender's <a href='https://bcq-ui.brandcompete.com/ui/avatar/'>avatar</a>, shown next to the last message of a group. Without an image, <code>avatar-props</code> alone (e.g. <code>{ color: 'success' }</code>) shows the initials of <code>name</code>"
+            },
+            {
+              "name": "avatar-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Further <a href='https://bcq-ui.brandcompete.com/ui/avatar/'>avatar</a> props, merged over <code>{ size: '32px', elevation: 'none', borderWidth: 0, fontSize: 'xs' }</code>"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the bubble. Defaults to <code>primary</code> for <code>sent</code> messages and a neutral grey for received ones"
+            },
+            {
+              "name": "first",
+              "type": "boolean",
+              "default": "true",
+              "description": "The first message of a group (one sender's messages in a row): shows the name. Set to <code>false</code> on the following messages, which then join the bubble above with a tighter corner"
+            },
+            {
+              "name": "html",
+              "type": "boolean",
+              "default": "false",
+              "description": "<code>text</code> is HTML: it is sanitized (no scripts, styles or unsafe links) and rendered. Otherwise it is plain text, line breaks kept"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icons</a> <code>provider</code>, for the status icons"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>{ you: 'You', sending: 'Sending', sent: 'Sent', delivered: 'Delivered', read: 'Read', error: 'Not sent', retry: 'Retry' }</code>. The status texts are read by screen readers, <code>you</code> names own messages without a <code>name</code>"
+            },
+            {
+              "name": "last",
+              "type": "boolean",
+              "default": "true",
+              "description": "The last message of a group: shows the avatar. Set to <code>false</code> on the messages before it, which then join the bubble below with a tighter corner"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "BCP 47 locale for a <code>time</code> given as a Date or a timestamp, e.g. <code>'de-DE'</code>. Defaults to the browser's locale"
+            },
+            {
+              "name": "max-width",
+              "type": "string",
+              "default": "'75%'",
+              "description": "Maximum width of the bubbles, as a CSS width"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The sender's name, shown above the first message of a group and read by screen readers before every message"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'2xl'",
+              "description": "The bubbles' corner radius: one of the <code>border-radius</code> sizes of the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>, <code>'full'</code>, or a CSS length"
+            },
+            {
+              "name": "sent",
+              "type": "boolean",
+              "default": "false",
+              "description": "An own message: on the right, in <code>primary</code> by default"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "description": "The delivery status, an icon after the time: <code>'sending'</code>, <code>'sent'</code>, <code>'delivered'</code>, <code>'read'</code> or <code>'error'</code> (in red, with a Retry button emitting <code>retry</code>)"
+            },
+            {
+              "name": "status-icons",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "<a href='https://bcq-ui.brandcompete.com/ui/icon/'>Icons</a> of the statuses, merged over <code>{ sending: 'clock-outline', sent: 'check', delivered: 'check-all', read: 'check-all', error: 'alert-circle-outline' }</code>"
+            },
+            {
+              "name": "text",
+              "type": [
+                "string",
+                "any[]"
+              ],
+              "description": "The message. An array of strings is shown as one bubble per string"
+            },
+            {
+              "name": "time",
+              "type": [
+                "string",
+                "Date",
+                "number"
+              ],
+              "description": "When the message was sent: a string is shown as it is, a Date or a timestamp is formatted as the <code>locale</code>'s time (e.g. <code>14:30</code> or <code>2:30 PM</code>)"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, for the bubble (with a <code>color</code>, or on sent messages)"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "avatar-click",
+                "description": "Emitted on clicking the avatar. Only with a listener the avatar is a button (named by <code>name</code>)"
+              },
+              {
+                "name": "retry",
+                "description": "Emitted on clicking the Retry button of a message with <code>status</code> <code>'error'</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "name",
+              "description": "The name above the <code>first</code> message of a group"
+            },
+            {
+              "name": "avatar",
+              "description": "The avatar, shown on the <code>last</code> message of a group"
+            },
+            {
+              "name": "default",
+              "description": "The bubble's content instead of <code>text</code>, e.g. markdown, an attachment or a card"
+            },
+            {
+              "name": "actions",
+              "description": "Buttons next to the bubbles (reactions, copy, reply), visible while the message is hovered or has the focus, and always on touch screens"
+            },
+            {
+              "name": "meta",
+              "description": "The line below the bubbles, instead of the time and the status"
+            }
+          ]
+        },
+        {
+          "name": "BcChatTyping",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcChatTyping"
+          },
+          "description": "The <code>chat-message</code> component is one bubble of a chat or comment thread, for support widgets and AI assistants: received messages on the left, <code>sent</code> ones on the right. Several messages of one sender form a group with <code>first</code> and <code>last</code>: the name on the first, the <a href=\"https://bcq-ui.brandcompete.com/ui/avatar/\">avatar</a> on the last, joined corners in between. It shows a time and a delivery <code>status</code> (with Retry on errors), plain text or sanitized <code>html</code>, and an <code>actions</code> slot for reactions. <code>&lt;bc-chat-typing&gt;</code> is the \"…\" bubble while someone types. Put both in a <code>role=\"log\"</code> element, so screen readers announce new messages.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/chat-message/",
+          "props": [
+            {
+              "name": "avatar",
+              "type": "string",
+              "description": "Image URL of the typing person's avatar. Without an image, <code>avatar-props</code> alone shows the initials of <code>name</code>"
+            },
+            {
+              "name": "avatar-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Further <a href='https://bcq-ui.brandcompete.com/ui/avatar/'>avatar</a> props, as in <code>bc-chat-message</code>"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the bubble. Defaults to a neutral grey"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over <code>{ typing: '{name} is typing', someone: 'Someone is typing' }</code>"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Who is typing, announced to screen readers"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'2xl'",
+              "description": "The bubble's corner radius, as in <code>bc-chat-message</code>"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, with a <code>color</code>"
+            },
+            {
+              "name": "visible",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the bubble. The component stays rendered when hidden, so screen readers hear it appear (a live region only announces changes)"
+            }
+          ],
+          "slots": [
+            {
+              "name": "avatar",
+              "description": "The avatar"
             }
           ]
         },
@@ -4614,6 +4841,321 @@
           ]
         },
         {
+          "name": "BcDateTimePicker",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcDateTimePicker"
+          },
+          "description": "The <code>date-time-picker</code> component is a <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text field</a> that opens a <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a> and the <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time picker</a>'s clock (or columns) side by side, for one local date and time bound with <code>v-model:value</code> as <code>'YYYY-MM-DDTHH:mm'</code>, the format of <code>datetime-local</code> inputs. A picked day keeps the time, or gets <code>default-time</code>; typing <code>17/12/2026 14:30</code> works too. <code>min</code> and <code>max</code> are full date-times, so on their own days only the later or earlier times are offered. On phones the panel becomes a dialog with the time below the calendar.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/date-time-picker/",
+          "props": [
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "true",
+              "description": "Takes the full width of its container, otherwise it is <code>width</code> wide"
+            },
+            {
+              "name": "calendar-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Further <a href='https://bcq-ui.brandcompete.com/ui/calendar/'>calendar</a> props, e.g. <code>{ roundness: 'md', labels: { ... } }</code>"
+            },
+            {
+              "name": "clearable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a clear icon in the field"
+            },
+            {
+              "name": "close-on-select",
+              "type": "boolean",
+              "default": "true",
+              "description": "Closes the panel after <code>select()</code> (e.g. a button in the <code>footer</code> slot). Picking a day or a time keeps it open"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the selected day and time"
+            },
+            {
+              "name": "default-time",
+              "type": "string",
+              "default": "'00:00'",
+              "description": "The time a day gets when it is picked or typed without one and there is no value yet, <code>'HH:mm'</code>, or <code>'now'</code> for the current time (rounded down to <code>minute-step</code>). A time picked before the day is used instead; it is kept within <code>min</code>/<code>max</code>"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "disabled-dates",
+              "type": [
+                "any[]",
+                "(...args: any[]) => any"
+              ],
+              "description": "Days that can't be picked or typed: an array of ISO dates (<code>'2026-12-24'</code>), or a function receiving an ISO date and returning <code>true</code> for a disabled day"
+            },
+            {
+              "name": "editable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Dates and times can be typed into the field. With <code>false</code> they can only be picked"
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the field in the error state"
+            },
+            {
+              "name": "first-day-of-week",
+              "type": "number",
+              "default": "1",
+              "description": "The first column of the calendar's weeks, <code>0</code> (Sunday) to <code>6</code> (Saturday)"
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "description": "How the date part is shown and typed, with the tokens <code>yyyy</code>, <code>yy</code>, <code>MM</code>, <code>M</code>, <code>dd</code> and <code>d</code>, e.g. <code>'dd.MM.yyyy'</code>. Defaults to the numeric date format of <code>locale</code>. The time follows the locale's clock (or <code>hour12</code>)"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "The text field's hint"
+            },
+            {
+              "name": "hour12",
+              "type": "boolean",
+              "default": "null",
+              "description": "<code>true</code> for a 12-hour clock with an AM/PM column, <code>false</code> for 24 hours. <code>null</code> follows the <code>locale</code>"
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "default": "'calendar-clock'",
+              "description": "The field's icon, which also opens and closes the panel"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the component without a visual clue"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The text field's label"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Accessible labels of the time columns, merged over the defaults: <code>{ hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM' }</code>"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Uppercase label and hint"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "BCP 47 locale of the date format, the calendar's month and weekday names and the clock (12 or 24 hours, AM/PM words). Defaults to the browser's locale"
+            },
+            {
+              "name": "max",
+              "type": "string",
+              "description": "The latest date and time that can be picked or typed, <code>'YYYY-MM-DDTHH:mm'</code>. Later days are disabled; on its own day, so are the later times"
+            },
+            {
+              "name": "min",
+              "type": "string",
+              "description": "The earliest date and time that can be picked or typed, <code>'YYYY-MM-DDTHH:mm'</code>. Earlier days are disabled; on its own day, so are the earlier times"
+            },
+            {
+              "name": "minute-step",
+              "type": "number",
+              "default": "1",
+              "description": "The minutes offered, e.g. <code>15</code> for 00, 15, 30 and 45. Typed times must be on a step too"
+            },
+            {
+              "name": "month",
+              "type": "string",
+              "description": "The month shown in the calendar, as <code>'YYYY-MM'</code>. Without it the calendar opens on the month of the selected date, or on the current month"
+            },
+            {
+              "name": "month-year-picker",
+              "type": "boolean",
+              "default": "true",
+              "description": "The month title is a button that switches to a month grid, whose year title switches to a year grid"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The input's <code>name</code>"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "description": "The field's placeholder. Defaults to the date format and <code>hh:mm</code> (with <code>seconds</code> and AM/PM as needed)"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "'bottom-start'",
+              "description": "Where the panel opens, one of the <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> placements. On screens narrower than 576px it is a centered dialog with the time below the calendar"
+            },
+            {
+              "name": "popover-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Further <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> props, e.g. <code>{ elevation: 'md', dialogBelow: 0 }</code>"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the value without letting it change"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Text field roundness. One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the <code>'YYYY-MM-DDTHH:mm'</code> string, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>), objects (<code>{ required: true, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
+              "name": "second-step",
+              "type": "number",
+              "default": "1",
+              "description": "With <code>seconds</code>: the seconds offered, e.g. <code>5</code>"
+            },
+            {
+              "name": "seconds",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds a seconds column; the value is then <code>'YYYY-MM-DDTHH:mm:ss'</code>"
+            },
+            {
+              "name": "separator",
+              "type": "string",
+              "default": "' '",
+              "description": "Between the date and the time in the field. Typing also accepts a comma"
+            },
+            {
+              "name": "show-outside-days",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the days of the neighbouring months in the calendar"
+            },
+            {
+              "name": "show-week-numbers",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds the ISO 8601 week numbers to the calendar"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size of the field and the panel. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "text-field-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Further <a href='https://bcq-ui.brandcompete.com/forms/text-field/'>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "description": "The date and time as a local ISO string, <code>'YYYY-MM-DDTHH:mm'</code> (<code>'2026-12-17T14:30'</code>), or with <code>seconds</code> <code>'YYYY-MM-DDTHH:mm:ss'</code>, the format of <code>&lt;input type=\"datetime-local\"&gt;</code>. No timezone. A date alone counts as midnight. Cleared, it is <code>null</code>"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, for the selected day and time"
+            },
+            {
+              "name": "view",
+              "type": "string",
+              "default": "'clock'",
+              "description": "The time part of the panel: <code>clock</code> (a clock face, as in the <a href='https://bcq-ui.brandcompete.com/forms/time-picker/'>time picker</a>: the hours first, then the minutes and seconds) or <code>columns</code> (scrollable lists of hours, minutes and seconds)"
+            },
+            {
+              "name": "visible",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the panel is open"
+            },
+            {
+              "name": "weekday-format",
+              "type": "string",
+              "default": "'short'",
+              "description": "Length of the calendar's weekday names, one of <code>'narrow'</code>, <code>'short'</code> or <code>'long'</code>"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "default": "'20em'",
+              "description": "Width of the field without <code>block</code>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "change",
+                "description": "Emitted when the value is final and differs from the last one: when the panel closes after picking, on clearing, on <code>select()</code>, and after typing on Enter or leaving the field. Unlike <code>update:value</code> not on every pick or typed character, e.g. for saving"
+              },
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>: on picking a day (with the time it keeps or gets) or a time once there is a day, on typing a valid date and time and on clearing"
+              },
+              {
+                "name": "update:visible",
+                "description": "Emitted on updating the <code>v-model:visible</code>, when the panel opens or closes"
+              },
+              {
+                "name": "update:month",
+                "description": "Emitted on updating the <code>v-model:month</code>, when the calendar moves to another month"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "day",
+              "description": "The content of a calendar day, see the <a href='https://bcq-ui.brandcompete.com/ui/calendar/'>calendar</a>'s <code>day</code> slot"
+            },
+            {
+              "name": "footer",
+              "description": "Below the calendar and the time, e.g. for a Now button. Slot props: <code>select(value)</code> (sets a date and time), <code>clear()</code> and <code>close()</code>"
+            }
+          ]
+        },
+        {
           "name": "BcDialogBox",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -4809,6 +5351,12 @@
               "description": "Render as <code>block</code> or <code>inline-block</code> level element"
             },
             {
+              "name": "clearable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a clear button in the header while something is selected; Delete or Backspace on the focused header clear too. Check also <code>icon-clear</code>"
+            },
+            {
               "name": "disabled",
               "type": "boolean",
               "default": "false",
@@ -4853,6 +5401,12 @@
               "name": "icon",
               "type": "string",
               "description": "Optional component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a>"
+            },
+            {
+              "name": "icon-clear",
+              "type": "string",
+              "default": "'close'",
+              "description": "Clear <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a>, if <code>clearable</code> is enabled"
             },
             {
               "name": "icon-collapse",
@@ -4926,7 +5480,7 @@
               "name": "labels",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ dropdown: 'Select an option' }</code>, the name of the dropdown when it has no <code>label</code> or <code>title</code>"
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ clear: 'Clear', dropdown: 'Select an option' }</code>: the clear button's name and the name of the dropdown when it has no <code>label</code> or <code>title</code>"
             },
             {
               "name": "labels-uppercase",
@@ -6749,9 +7303,27 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcLoadingOverlay"
           },
-          "description": "Fully customizable page loading indicator. For contextual changes or waiting state, you might consider also using our <a href=\"https://bcq-ui.brandcompete.com/ui/progressbar/\">progressbar</a> or <a href=\"https://bcq-ui.brandcompete.com/ui/skeleton-loader/\">skeleton-loader</a> components.",
+          "description": "A loading indicator over the whole app, or with <code>contained</code> over one card, table or form while that part loads: placed inside the element (or teleported into a <code>target</code>), it covers it, makes the content behind it inert for the keyboard and screen readers, and announces \"Loading\" or its <code>message</code>. A <code>delay</code> keeps quick loads from flashing, <code>blur</code> softens the content behind. For smaller waiting states, see also the <a href=\"https://bcq-ui.brandcompete.com/ui/progressbar/\">progressbar</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/circular-progress/\">circular progress</a> and <a href=\"https://bcq-ui.brandcompete.com/ui/skeleton-loader/\">skeleton loader</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/loading-overlay/",
           "props": [
+            {
+              "name": "blur",
+              "type": "number",
+              "default": "0",
+              "description": "Backdrop blur of the content behind the overlay, in px"
+            },
+            {
+              "name": "contained",
+              "type": "boolean",
+              "default": "false",
+              "description": "Covers its parent element instead of the whole app: place the overlay inside the card, table or form it covers. A parent with <code>position: static</code> gets <code>position: relative</code> while the overlay is shown"
+            },
+            {
+              "name": "delay",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds before the overlay shows, so loads that finish sooner never flash it. Hiding is immediate"
+            },
             {
               "name": "icon",
               "type": "string",
@@ -6768,7 +7340,18 @@
               "name": "labels",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ loading: 'Loading' }</code>, announced while it is visible"
+              "description": "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ loading: 'Loading' }</code>, announced while it is visible and there is no <code>message</code>"
+            },
+            {
+              "name": "message",
+              "type": "string",
+              "description": "A text under the icon, e.g. <code>'Loading reports...'</code>, also announced to screen readers"
+            },
+            {
+              "name": "message-size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size of the <code>message</code>. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
             },
             {
               "name": "size",
@@ -6777,16 +7360,41 @@
               "description": "Icon font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
             },
             {
+              "name": "target",
+              "type": [
+                "string",
+                "Record<string, any>"
+              ],
+              "description": "Covers this element instead (a CSS selector or the element): the overlay is teleported into it, for markup the overlay can't be placed in. Implies <code>contained</code>"
+            },
+            {
               "name": "visible",
               "type": "boolean",
               "default": "false",
-              "description": "Component visibility"
+              "description": "Component visibility. While a contained overlay is shown, the other content of the covered element is <code>inert</code> and <code>aria-busy</code>"
             },
             {
               "name": "z-index",
               "type": "number",
-              "default": "1100",
-              "description": "Component CSS <code>z-index</code>"
+              "description": "Component CSS <code>z-index</code>. Defaults to 1100 over the whole app, 10 over one element"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "hidden",
+                "description": "Emitted when a shown overlay hides; not when <code>visible</code> went back to <code>false</code> within the <code>delay</code>"
+              },
+              {
+                "name": "shown",
+                "description": "Emitted when the overlay shows (after <code>delay</code>)"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "The content instead of the spinning icon, e.g. a <a href='https://bcq-ui.brandcompete.com/ui/circular-progress/'>circular progress</a> with the percentage loaded"
             }
           ]
         },
@@ -11408,6 +12016,182 @@
           ]
         },
         {
+          "name": "BcTour",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcTour"
+          },
+          "description": "A guided tour, or product walkthrough, for onboarding users and introducing new features. Step by step, it dims the page around one element, a CSS selector or an element per step, and shows a panel next to it with a title, text and Back/Next/Skip buttons. The panel flips to the side with more room, and off-screen targets are scrolled into view. A step's `beforeShow` can open a section or tab first. The panel is a dialog that takes the focus; Escape skips the tour and the arrow keys move between steps.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/tour/",
+          "props": [
+            {
+              "name": "allow-interaction",
+              "type": "boolean",
+              "default": "false",
+              "description": "The highlighted element can be clicked and typed into during its step. Otherwise the whole page is blocked"
+            },
+            {
+              "name": "arrow",
+              "type": "boolean",
+              "default": "true",
+              "description": "A callout arrow on the panel pointing at the highlighted element. It follows the side the panel ends up on and is left out when the panel can't sit next to the element"
+            },
+            {
+              "name": "backdrop",
+              "type": "boolean",
+              "default": "true",
+              "description": "Dims the page around the highlighted element. Without it, the element gets a ring"
+            },
+            {
+              "name": "closable",
+              "type": "boolean",
+              "default": "true",
+              "description": "The tour can be ended early, with the Skip button and Escape"
+            },
+            {
+              "name": "close-on-backdrop",
+              "type": "boolean",
+              "default": "false",
+              "description": "A click outside the panel and the highlighted element ends the tour (with <code>closable</code>)"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the buttons"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'lg'",
+              "description": "The panel's shadow, one of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>elevation</a> classes"
+            },
+            {
+              "name": "keyboard",
+              "type": "boolean",
+              "default": "true",
+              "description": "The left and right arrow keys go back and forth (not while typing in a field)"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>{ tour: 'Tour', next: 'Next', previous: 'Back', finish: 'Finish', skip: 'Skip', progress: '{current} of {total}' }</code>; <code>tour</code> names steps without a title for screen readers"
+            },
+            {
+              "name": "padding",
+              "type": "number",
+              "default": "6",
+              "description": "Space around the highlighted element, in px. A step's own <code>padding</code> wins"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "'bottom'",
+              "description": "Where the panel goes: <code>top</code>, <code>bottom</code>, <code>left</code> or <code>right</code> of the element, optionally with <code>-start</code> or <code>-end</code> (e.g. <code>'bottom-start'</code>). It flips to the other side when there is more room there. A step's own <code>placement</code> wins"
+            },
+            {
+              "name": "radius",
+              "type": "number",
+              "default": "8",
+              "description": "Corner radius of the highlight, in px"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "The panel's roundness. One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "show-progress",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows <code>labels.progress</code>, e.g. 2 of 5, in the panel"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size of the panel. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "step",
+              "type": "number",
+              "default": "0",
+              "description": "The index of the current step"
+            },
+            {
+              "name": "steps",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The steps: <code>[{ target, title, text, placement, padding, beforeShow }]</code>. <code>target</code> is a CSS selector or an element; without one (or when it doesn't appear) the step shows in the middle of the screen. <code>beforeShow</code> is a function called before the step shows, e.g. to open a section or switch a tab; a returned Promise is waited for. Other keys are free for the slots"
+            },
+            {
+              "name": "teleport-to",
+              "type": [
+                "string",
+                "boolean"
+              ],
+              "default": "'.bc-app'",
+              "description": "Where the tour is rendered (a CSS selector), or <code>false</code> to render it in place"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, for the Next button"
+            },
+            {
+              "name": "visible",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the tour runs. Setting it to <code>true</code> starts at <code>step</code>; also the <code>start()</code> method"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "default": "'320px'",
+              "description": "The panel's width, at most the screen's"
+            },
+            {
+              "name": "z-index",
+              "type": "number",
+              "default": "1050",
+              "description": "CSS <code>z-index</code>: above dialogs (1000), below popovers (1100), so popovers opened by a step still show"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "finish",
+                "description": "Emitted when the tour is done (Finish on the last step, or <code>finish()</code>)"
+              },
+              {
+                "name": "skip",
+                "description": "Emitted when the tour is ended early (Skip, Escape, <code>close()</code>), with the index of the step it was on"
+              },
+              {
+                "name": "update:step",
+                "description": "Emitted on updating the <code>v-model:step</code>"
+              },
+              {
+                "name": "update:visible",
+                "description": "Emitted on updating the <code>v-model:visible</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "The panel's content instead of the step's <code>text</code>. Slot props: <code>step</code> (the step object), <code>index</code>, <code>total</code>, <code>next()</code>, <code>previous()</code> and <code>close()</code>"
+            },
+            {
+              "name": "actions",
+              "description": "The buttons at the bottom of the panel, with the same slot props"
+            }
+          ]
+        },
+        {
           "name": "BcTreeSelect",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -12193,6 +12977,11 @@
           "doc-url": "https://bcq-ui.brandcompete.com/directives/blur/"
         },
         {
+          "name": "click-outside",
+          "description": "The `v-click-outside` <a href=\"https://bcq-ui.brandcompete.com/directives/\">directive</a> calls a function when the user presses anywhere outside the element, the usual way to close your own menus, inline editors and panels. It listens to `pointerdown`, so a text selection that starts inside and ends outside doesn't count, and the press that rendered the element is ignored. `include` lists elements that aren't outside, such as the toggle button, `disabled` pauses it, and with `focus` the function also runs when the keyboard focus moves out of the element.",
+          "doc-url": "https://bcq-ui.brandcompete.com/directives/click-outside/"
+        },
+        {
           "name": "default-btn",
           "description": "A useful <a href=\"https://bcq-ui.brandcompete.com/directives/\">directive</a> for focusing a button, so the \"Enter\" and \"Space\" keystrokes are handled automatically. Only one button can be focused on the page.",
           "doc-url": "https://bcq-ui.brandcompete.com/directives/default-btn/"
@@ -12226,6 +13015,11 @@
           "name": "scroll-lock",
           "description": "This <a href=\"https://bcq-ui.brandcompete.com/directives/\">directive</a> will help you prevent the <code>&lt;body /&gt;</code> from scrolling when you have a modal opened. Our <a href=\"https://bcq-ui.brandcompete.com/ui/dialog-box/\">dialog-box</a> component is using the directive internally. The <code>overflow: hidden</code> is applied to the <code>&lt;body /&gt;</code> element when the target HTMLElement or Vue component is <code>mounted</code> and removed on the <code>beforeUnmount</code> hook.",
           "doc-url": "https://bcq-ui.brandcompete.com/directives/scroll-lock/"
+        },
+        {
+          "name": "shortcut",
+          "description": "The `v-shortcut` <a href=\"https://bcq-ui.brandcompete.com/directives/\">directive</a> gives an element a keyboard shortcut: `v-shortcut=\"'mod+s'\"` clicks a button, or focuses a field, and `mod` is ⌘ on macOS and Ctrl elsewhere. A `handler` can run instead. Shortcuts of disabled, hidden or inert elements don't fire, the newest element wins when two share keys, and while the user types in a field only shortcuts with a modifier work. The element gets `aria-keyshortcuts`, so screen readers announce the shortcut.",
+          "doc-url": "https://bcq-ui.brandcompete.com/directives/shortcut/"
         },
         {
           "name": "tooltip",

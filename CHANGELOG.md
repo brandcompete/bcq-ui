@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.25.0] - 2026-12-17
+
+* bc-date-time-picker: new component, a date and a time in one field: a calendar and the time picker's clock (or columns) side by side, the value a local 'YYYY-MM-DDTHH:mm' string; min and max are full date-times, a picked day keeps its time or gets default-time, and dates and times can be typed
+* bc-chat-message: new component, a chat or comment bubble for support widgets and AI assistants: sent and received messages, grouped by sender (first, last), avatar or initials, time, delivery status with Retry, sanitized HTML and an actions slot; bc-chat-typing shows the typing dots and announces them to screen readers
+* bc-tour: new component, a guided product tour: step by step it dims the page around one element and explains it in a panel next to it with a callout arrow (placement, flipping, scrolling into view), with before-show for steps that need a section opened first, keyboard navigation and a focus-trapping dialog
+* v-click-outside: new directive, calls a function on a press outside the element (pointerdown, so text selections starting inside don't count), with include for toggle buttons, disabled and an optional focus mode for keyboard users
+* v-shortcut: new directive, a keyboard shortcut that clicks an element or focuses a field (mod is ⌘ on macOS, Ctrl elsewhere), or calls a handler; skips disabled, hidden and inert elements, single keys don't fire while typing, and the element gets aria-keyshortcuts
+* bc-loading-overlay: can now cover a single card, table or form (contained, or target to place it in another element), with the content behind it inert while loading; new delay, blur, message and a slot for custom content
+* bc-dropdown: new clearable prop, a clear button in the header while something is selected (also Delete or Backspace), plus icon-clear and a clear() method
+* bc-data-table: the clear button of the select column filters works again and no longer opens the list
+
 ## [3.24.3] - 2026-12-16
 
 * bc-bottom-navigation: with hide-on-scroll, a bar in the page flow no longer flickers in and out at the end of the scrolled content

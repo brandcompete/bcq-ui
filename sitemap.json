@@ -43,6 +43,7 @@
   "/ui/calendar",
   "/ui/card",
   "/ui/carousel",
+  "/ui/chat-message",
   "/ui/chip",
   "/ui/circular-progress",
   "/ui/color-picker",
@@ -84,6 +85,7 @@
   "/ui/timeline",
   "/ui/toolbar",
   "/ui/tooltip",
+  "/ui/tour",
   "/ui/treeview",
   "/ui/vid",
 
@@ -94,6 +96,7 @@
   "/forms/checkbox-group",
   "/forms/chip-input",
   "/forms/date-picker",
+  "/forms/date-time-picker",
   "/forms/dropdown",
   "/forms/editor",
   "/forms/knob",
@@ -113,6 +116,7 @@
   "/directives",
   "/directives/aspect-ratio",
   "/directives/blur",
+  "/directives/click-outside",
   "/directives/default-btn",
   "/directives/gradient-text",
   "/directives/intersect",
@@ -120,6 +124,7 @@
   "/directives/resize",
   "/directives/ripple",
   "/directives/scroll-lock",
+  "/directives/shortcut",
   "/directives/tooltip",
 
   "/sitemap"

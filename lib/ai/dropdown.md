@@ -12,6 +12,7 @@ The `dropdown` component is used for collecting user provided information from a
 | --- | --- | --- | --- | --- |
 | `v-model:value` | Array |  | [] | If a dropdown array item looks like `{ label: 'Item Label', value: 'item-value' }`, the model will be `['item-value']`. The model is always an array, regardless of the `multiple` prop setting. Make sure you also check the `items`, `labelKey` and `labelValue` props |
 | `block` | Boolean |  | true | Render as `block` or `inline-block` level element |
+| `clearable` | Boolean |  | false | Shows a clear button in the header while something is selected; Delete or Backspace on the focused header clear too. Check also `icon-clear` |
 | `disabled` | Boolean |  | false | Sets the component to disabled |
 | `error` | Boolean |  | false | Apply the `error-css-class` prop |
 | `error-css-class` | String |  | 'bc-dropdown-error' | Error CSS class |
@@ -20,6 +21,7 @@ The `dropdown` component is used for collecting user provided information from a
 | `header-items` | Number |  | 10 | Max number of the displayed selected items in header. Useful when working with large arrays |
 | `hint` | String |  | undefined | Optional component hint, rendered at the bottom right |
 | `icon` | String |  | undefined | Optional component [icon](https://bcq-ui.brandcompete.com/ui/icon/) |
+| `icon-clear` | String |  | 'close' | Clear [icon](https://bcq-ui.brandcompete.com/ui/icon/), if `clearable` is enabled |
 | `icon-collapse` | String |  | 'chevron-up' | Collapse [icon](https://bcq-ui.brandcompete.com/ui/icon/), rendered on the right |
 | `icon-expand` | String |  | 'chevron-down' | Expand [icon](https://bcq-ui.brandcompete.com/ui/icon/), rendered on the right |
 | `icon-multiple-checked` | String |  | 'checkbox-marked-outline' | Checked item [icon](https://bcq-ui.brandcompete.com/ui/icon/) if `multiple` is enabled |
@@ -31,7 +33,7 @@ The `dropdown` component is used for collecting user provided information from a
 | `items-z-index` | Number |  | 1100 | CSS `z-index` of the items list, a [popover](https://bcq-ui.brandcompete.com/ui/popover/) teleported to `.bc-app` (so containers with `overflow: hidden` don't clip it); above a [dialog box](https://bcq-ui.brandcompete.com/ui/dialog-box/) (1000) by default |
 | `label` | String |  | undefined | Optional component label, rendered at the top left |
 | `label-key` | String \| Number |  | 'label' | Label key of an `items` array item |
-| `labels` | Object |  | {} | Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): `{ dropdown: 'Select an option' }`, the name of the dropdown when it has no `label` or `title` |
+| `labels` | Object |  | {} | Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): `{ clear: 'Clear', dropdown: 'Select an option' }`: the clear button's name and the name of the dropdown when it has no `label` or `title` |
 | `labels-uppercase` | Boolean |  | false | Sets `label` and `hint` to uppercase |
 | `multiple` | Boolean |  | false | Allow multiple selection |
 | `roundness` | String |  | 'sm' | One of the `border-radius` CSS classes, available in the [utility CSS classes](https://bcq-ui.brandcompete.com/content/utility-css-classes/) |
@@ -69,6 +71,7 @@ The `dropdown` component is used for collecting user provided information from a
 | --- | --- | --- |
 | `validate()` | Promise | Checks the `rules` now and shows the first failed rule's message; resolves to whether the value is valid |
 | `resetValidation()` | undefined | Hides the message without checking (a check still running is ignored) |
+| `clear()` | undefined | Empties the selection (emits `update:value` with `[]` only when something was selected) and closes the list |
 | `focus()` | undefined | Focuses the header (with `expanded`, the list) |
 
 ## Example

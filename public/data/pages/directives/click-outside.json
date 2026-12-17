@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "pageTitle": "Click Outside for Vue3",
+    "keywords": [
+      "click outside", "outside click", "close on outside click", "dismiss", "dropdown", "menu"
+    ],
+    "links": [
+      "directives"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/click-outside.md",
+      "title": "directive",
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/directives/click-outside.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
+    }]
+  },
+  "documentation": null
+}

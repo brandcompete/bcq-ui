@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.24.3
+ * Becquerel UI for Vue3 v3.25.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -613,6 +613,53 @@ declare module 'vue' {
     BcCarouselSlide: DefineComponent<{
       label?: string
     }>
+    BcChatMessage: DefineComponent<{
+      avatar?: string
+      avatarProps?: Record<string, any>
+      color?: string
+      /** @default true */
+      first?: boolean
+      /** @default false */
+      html?: boolean
+      /** @default 'mdi' */
+      iconProvider?: string
+      labels?: Record<string, any>
+      /** @default true */
+      last?: boolean
+      locale?: string
+      /** @default '75%' */
+      maxWidth?: string
+      name?: string
+      /** @default '2xl' */
+      roundness?: string
+      /** @default false */
+      sent?: boolean
+      /** @default 'sm' */
+      size?: string
+      status?: string
+      statusIcons?: Record<string, any>
+      text?: string | any[]
+      time?: string | Date | number
+      /** @default 'solid' */
+      variant?: string
+      onAvatarClick?: (...args: any[]) => any
+      onRetry?: (...args: any[]) => any
+    }>
+    BcChatTyping: DefineComponent<{
+      avatar?: string
+      avatarProps?: Record<string, any>
+      color?: string
+      labels?: Record<string, any>
+      name?: string
+      /** @default '2xl' */
+      roundness?: string
+      /** @default 'sm' */
+      size?: string
+      /** @default 'solid' */
+      variant?: string
+      /** @default true */
+      visible?: boolean
+    }>
     BcCheckbox: DefineComponent<{
       rules?: any[]
       /** @default 'blur' */
@@ -1214,6 +1261,90 @@ declare module 'vue' {
       'onUpdate:visible'?: (...args: any[]) => any
       'onUpdate:month'?: (...args: any[]) => any
     }>
+    BcDateTimePicker: DefineComponent<{
+      rules?: any[]
+      /** @default 'blur' */
+      validateOn?: string
+      /** @default true */
+      block?: boolean
+      /** @default false */
+      clearable?: boolean
+      /** @default true */
+      closeOnSelect?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default true */
+      editable?: boolean
+      /** @default false */
+      error?: boolean
+      hint?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      label?: string
+      /** @default false */
+      labelsUppercase?: boolean
+      locale?: string
+      name?: string
+      placeholder?: string
+      /** @default 'bottom-start' */
+      placement?: string
+      popoverProps?: Record<string, any>
+      /** @default false */
+      readonly?: boolean
+      /** @default 'sm' */
+      roundness?: string
+      /** @default 'sm' */
+      size?: string
+      textFieldProps?: Record<string, any>
+      /** @default 'solid' */
+      variant?: string
+      /** @default false */
+      visible?: boolean
+      calendarProps?: Record<string, any>
+      /** @default '00:00' */
+      defaultTime?: string
+      disabledDates?: any[] | ((...args: any[]) => any)
+      /** @default 1 */
+      firstDayOfWeek?: number
+      format?: string
+      /** @default null */
+      hour12?: boolean
+      /** @default 'calendar-clock' */
+      icon?: string
+      labels?: Record<string, any>
+      max?: string
+      min?: string
+      /** @default 1 */
+      minuteStep?: number
+      month?: string
+      /** @default true */
+      monthYearPicker?: boolean
+      /** @default 1 */
+      secondStep?: number
+      /** @default false */
+      seconds?: boolean
+      /** @default ' ' */
+      separator?: string
+      /** @default true */
+      showOutsideDays?: boolean
+      /** @default false */
+      showWeekNumbers?: boolean
+      value?: string
+      /** @default 'clock' */
+      view?: string
+      /** @default 'short' */
+      weekdayFormat?: string
+      /** @default '20em' */
+      width?: string
+      onChange?: (...args: any[]) => any
+      'onUpdate:value'?: (...args: any[]) => any
+      'onUpdate:visible'?: (...args: any[]) => any
+      'onUpdate:month'?: (...args: any[]) => any
+    }>
     BcDialogBox: DefineComponent<{
       /** @default true */
       backdropBlur?: boolean
@@ -1266,6 +1397,8 @@ declare module 'vue' {
       /** @default true */
       block?: boolean
       /** @default false */
+      clearable?: boolean
+      /** @default false */
       disabled?: boolean
       /** @default false */
       error?: boolean
@@ -1279,6 +1412,8 @@ declare module 'vue' {
       headerItems?: number
       hint?: string
       icon?: string
+      /** @default 'close' */
+      iconClear?: string
       /** @default 'chevron-up' */
       iconCollapse?: string
       /** @default 'chevron-down' */
@@ -1740,17 +1875,28 @@ declare module 'vue' {
       padding?: any[]
     }>
     BcLoadingOverlay: DefineComponent<{
+      /** @default 0 */
+      blur?: number
+      /** @default false */
+      contained?: boolean
+      /** @default 0 */
+      delay?: number
       /** @default 'loading' */
       icon?: string
       /** @default 'mdi' */
       iconProvider?: string
       labels?: Record<string, any>
+      message?: string
+      /** @default 'sm' */
+      messageSize?: string
       /** @default '3xl' */
       size?: string
+      target?: string | Record<string, any>
       /** @default false */
       visible?: boolean
-      /** @default 1100 */
       zIndex?: number
+      onHidden?: (...args: any[]) => any
+      onShown?: (...args: any[]) => any
     }>
     BcLoremIpsum: DefineComponent<{
       /** @default 1 */
@@ -2929,6 +3075,54 @@ declare module 'vue' {
       /** @default 1300 */
       zIndex?: number
     }>
+    BcTour: DefineComponent<{
+      /** @default false */
+      allowInteraction?: boolean
+      /** @default true */
+      arrow?: boolean
+      /** @default true */
+      backdrop?: boolean
+      /** @default true */
+      closable?: boolean
+      /** @default false */
+      closeOnBackdrop?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default 'lg' */
+      elevation?: string
+      /** @default true */
+      keyboard?: boolean
+      labels?: Record<string, any>
+      /** @default 6 */
+      padding?: number
+      /** @default 'bottom' */
+      placement?: string
+      /** @default 8 */
+      radius?: number
+      /** @default 'md' */
+      roundness?: string
+      /** @default true */
+      showProgress?: boolean
+      /** @default 'sm' */
+      size?: string
+      /** @default 0 */
+      step?: number
+      steps?: any[]
+      /** @default '.bc-app' */
+      teleportTo?: string | boolean
+      /** @default 'solid' */
+      variant?: string
+      /** @default false */
+      visible?: boolean
+      /** @default '320px' */
+      width?: string
+      /** @default 1050 */
+      zIndex?: number
+      onFinish?: (...args: any[]) => any
+      onSkip?: (...args: any[]) => any
+      'onUpdate:step'?: (...args: any[]) => any
+      'onUpdate:visible'?: (...args: any[]) => any
+    }>
     BcTreeSelect: DefineComponent<{
       rules?: any[]
       /** @default 'blur' */
@@ -3158,6 +3352,8 @@ export declare const BcCardText: GlobalComponents['BcCardText']
 export declare const BcCardTitle: GlobalComponents['BcCardTitle']
 export declare const BcCarousel: GlobalComponents['BcCarousel']
 export declare const BcCarouselSlide: GlobalComponents['BcCarouselSlide']
+export declare const BcChatMessage: GlobalComponents['BcChatMessage']
+export declare const BcChatTyping: GlobalComponents['BcChatTyping']
 export declare const BcCheckbox: GlobalComponents['BcCheckbox']
 export declare const BcCheckboxGroup: GlobalComponents['BcCheckboxGroup']
 export declare const BcChip: GlobalComponents['BcChip']
@@ -3172,6 +3368,7 @@ export declare const BcContextMenu: GlobalComponents['BcContextMenu']
 export declare const BcCopyBtn: GlobalComponents['BcCopyBtn']
 export declare const BcDataTable: GlobalComponents['BcDataTable']
 export declare const BcDatePicker: GlobalComponents['BcDatePicker']
+export declare const BcDateTimePicker: GlobalComponents['BcDateTimePicker']
 export declare const BcDialogBox: GlobalComponents['BcDialogBox']
 export declare const BcDivider: GlobalComponents['BcDivider']
 export declare const BcDropdown: GlobalComponents['BcDropdown']
@@ -3243,12 +3440,14 @@ export declare const BcToolbarActions: GlobalComponents['BcToolbarActions']
 export declare const BcToolbarIcon: GlobalComponents['BcToolbarIcon']
 export declare const BcToolbarTitle: GlobalComponents['BcToolbarTitle']
 export declare const BcTooltip: GlobalComponents['BcTooltip']
+export declare const BcTour: GlobalComponents['BcTour']
 export declare const BcTreeSelect: GlobalComponents['BcTreeSelect']
 export declare const BcTreeview: GlobalComponents['BcTreeview']
 export declare const BcUpload: GlobalComponents['BcUpload']
 export declare const BcVid: GlobalComponents['BcVid']
 export declare const vAspectRatio: Directive
 export declare const vBlur: Directive
+export declare const vClickOutside: Directive
 export declare const vDefaultBtn: Directive
 export declare const vGradientText: Directive
 export declare const vIntersect: Directive
@@ -3256,4 +3455,5 @@ export declare const vLiquidGlass: Directive
 export declare const vResize: Directive
 export declare const vRipple: Directive
 export declare const vScrollLock: Directive
+export declare const vShortcut: Directive
 export declare const vTooltip: Directive

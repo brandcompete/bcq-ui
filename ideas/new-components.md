@@ -28,58 +28,22 @@ Noted on 2026-12-08.
   `ideas/beyond-components.md`; today `rule-messages` on the form); `<bc-chip-input>` has no `validate()` method
   (its `validate` prop, which checks single chips, takes the name), only `resetValidation()` and the form's.
 
-A combined date-time picker is listed under the date and time follow-ups below; `bc-editor`'s validation is under its
-follow-ups (4.4).
+`bc-editor`'s validation is under its follow-ups (4.4).
 
 ## 3. Follow-ups for the date and time components
 
 Considered while building `bc-calendar`, `bc-date-picker` and `bc-time-picker`:
 
-- Date and time pickers: time ranges (from–to), a combined date-time picker, `disabled-times`, month/year-only pickers,
-  text formats with month names (`MMM`).
+- Date and time pickers: time ranges (from–to), date-time ranges in `bc-date-time-picker`, `disabled-times`,
+  month/year-only pickers, text formats with month names (`MMM`).
 - Calendar: public `goTo()`/`goToToday()`/`clear()`, a `day-class` function, a `readonly` mode, `multiple` dates.
 - Date picker: `focusCalendar()`, a `presets` prop (presets work through the `footer` slot today), an `invalid`
   event for rejected typed text.
 
 ## 4. Proposals from 2026-12-11
 
-Collected on 2026-12-11; names are suggestions. Each entry lists the planned API (props in alphabetical order besides
-the common ones, which every component takes where they make sense: `color`, `variant`, `size`, `roundness`,
-`elevation`, `disabled`, `inert`, `icon-provider`, `labels` for screen reader texts). Suggested order, by value and
-effort: inner loading overlay, chat message (the floating action button and the editor are built).
-
-### 4.1 Inner loading overlay (`contained` on `<bc-loading-overlay>`)
-
-Today `<bc-loading-overlay>` covers the whole app (fixed, `z-index`). Most apps also need it over one card, table or
-form while that part loads. Rather than a second component, a prop on the existing one:
-
-- **Props**: `contained` (Boolean: covers its parent element instead of the viewport; `position: absolute`, inset 0,
-  the parent gets `position: relative` while shown unless it is positioned already), `target` (String selector or
-  element: covers that element instead, teleported into it, for markup the overlay can't be placed in), `blur`
-  (Number, px of backdrop blur), `delay` (Number, ms before showing, so quick loads don't flash), `message` (String,
-  text under the icon).
-- **Slots**: `default` (custom content instead of the icon, e.g. a `<bc-circular-progress>`).
-- **Events**: `update:visible`, `shown`, `hidden`.
-- **Accessibility**: while shown, the covered content is `inert` and `aria-busy="true"` (on the content, never on the
-  overlay's own status region, see CLAUDE.md), the "Loading" status as today.
-- Several contained overlays can be visible at once; the app-wide one keeps working through `loading-overlay:show`.
-
-### 4.3 `<bc-chat-message>` (+ `<bc-chat-typing>`)
-
-One message bubble of a chat or comment thread, for support widgets and AI assistants.
-
-- **Props**: `avatar` (String, image URL, or `avatar-props` for `<bc-avatar>`), `color`/`variant` (the bubble),
-  `first`/`last` (Booleans: grouped messages of one sender only show the avatar and name on the first/last, and get
-  tighter corners), `name` (String), `sent` (Boolean: the own message, on the right), `status` (`'sending'` | `'sent'`
-  | `'delivered'` | `'read'` | `'error'`, icons after the time), `text` (String or Array of strings, one paragraph or
-  bubble each), `time` (String, or a Date formatted with `locale`), `html` (Boolean: `text` as sanitized HTML;
-  default plain text).
-- **Slots**: `default` (the content instead of `text`: markdown, attachments, cards), `avatar`, `name`, `meta`,
-  `actions` (reactions, copy, retry; shown on hover/focus).
-- **Events**: `retry` (on an `error` message), `avatar-click`.
-- **`<bc-chat-typing>`**: the "…" bubble with three animated dots (`name` for "Anna is typing").
-- **Accessibility**: messages as list items of a `role="log"` container (a future `<bc-chat>` list, which would also
-  keep the scroll at the bottom while new messages come in); the status and time as text for screen readers.
+Collected on 2026-12-11; names are suggestions. The inner loading overlay, the floating action button, the editor and the chat
+message are built; what is left are the editor's follow-ups.
 
 ### 4.4 `<bc-editor>` follow-ups
 

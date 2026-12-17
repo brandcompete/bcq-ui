@@ -1,5 +1,6 @@
 import AspectRatio from '../directives/aspect-ratio.js'
 import Blur from '../directives/blur.js'
+import ClickOutside from '../directives/click-outside.js'
 import DefaultBtn from '../directives/default-btn.js'
 import GradientText from '../directives/gradient-text.js'
 import Intersect from '../directives/intersect.js'
@@ -8,6 +9,7 @@ import ScrollLock from '../directives/scroll-lock.js'
 import Tooltip from '../directives/tooltip.js'
 import Resize from '../directives/resize.js'
 import Ripple from '../directives/ripple.js'
+import Shortcut from '../directives/shortcut.js'
 
 const BcUi = {
   install (Vue, opts = {}) {
@@ -16,6 +18,7 @@ const BcUi = {
     }
     Vue.directive('aspect-ratio', AspectRatio)
     Vue.directive('blur', Blur)
+    Vue.directive('click-outside', ClickOutside)
     Vue.directive('default-btn', DefaultBtn)
     Vue.directive('gradient-text', GradientText)
     Vue.directive('intersect', Intersect)
@@ -24,6 +27,7 @@ const BcUi = {
     Vue.directive('tooltip', Tooltip)
     Vue.directive('resize', Resize)
     Vue.directive('ripple', Ripple)
+    Vue.directive('shortcut', Shortcut)
 
     if (opts.components) {
       Object.keys(opts.components).forEach(key => {

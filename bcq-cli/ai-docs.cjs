@@ -25,7 +25,7 @@ const siteUrl = pkg.website.replace(/\/?$/, '/')
 const CATEGORIES = [
   ['content', 'Layout and content'],
   ['ui', 'UI components'],
-  ['forms', 'Form components'],
+  ['forms', 'Form elements'],
   ['directives', 'Directives']
 ]
 // the first sentence of a page's description in the index, at most this long

@@ -5,6 +5,7 @@
     <section :class="[`${baseCss}-hero`, 'relative', 'overflow-hidden']">
       <span aria-hidden="true" :class="[`${baseCss}-hero-grid`, 'absolute']" />
       <span aria-hidden="true" :class="[`${baseCss}-hero-glow`, 'absolute']" />
+      <hero-particles :source="() => $refs.logo" :colors="particleColors" />
       <bc-container :class="[`${baseCss}-wrap`, `${baseCss}-hero-content`, 'relative', 'text-center']">
         <!-- internal links: pageLink() gives to, the crawlable href (trailing slash) and v-link -->
         <router-link v-bind="pageLink('/getting-started/release-notes')" :class="[`${baseCss}-pill`, 'inline-flex', 'align-items-center', 'text-sm', 'font-semibold', 'mb-4']">
@@ -12,10 +13,10 @@
           <span :class="['px-1']">{{ getLang.homePage.whatsNew }} in {{ getConfig.version }}</span>
           <bc-icon :name="$icons.arrowRight" />
         </router-link>
-        <img src="/images/icons/logo.svg" alt="" :class="[`${baseCss}-logo`, 'block', 'm-auto', 'mb-3']" />
+        <img ref="logo" src="/images/icons/logo.svg" alt="" :class="[`${baseCss}-logo`, 'block', 'm-auto', 'mb-3']" />
         <h1 id="page-heading" tabindex="-1" :class="[`${baseCss}-title`, 'font-bold', 'm-0']">{{ getConfig.appName.replace(' for Vue3', '') }}</h1>
         <p :class="[`${baseCss}-tagline`, 'font-semibold', 'mt-2', 'mb-3']">{{ getLang.homePage.tagline }}</p>
-        <p :class="[`${baseCss}-intro`, 'm-auto', 'mb-5', 'opacity-80']">{{ getLang.homePage.intro(componentCount, directiveCount) }}</p>
+        <p :class="[`${baseCss}-intro`, 'm-auto', 'mb-5', 'opacity-80']">{{ getLang.homePage.intro(pageCount('ui'), pageCount('forms'), directiveCount) }}</p>
         <bc-container :class="[`${baseCss}-actions`, 'mb-5']">
           <bc-btn tag="router-link" v-bind="pageLink('/getting-started/quick-start')" size="sm" roundness="full" elevation="md" :icon-right="$icons.arrowRight">{{ getLang.homePage.getStarted }}</bc-btn>
           <bc-btn tag="router-link" v-bind="pageLink('/ui')" size="sm" roundness="full" variant="outline" :icon-left="$icons.ui">{{ getLang.homePage.browseComponents }}</bc-btn>
@@ -24,10 +25,14 @@
         <bc-terminal :title="getLang.homePage.createProject" :lines="terminalLines" typing :class="[`${baseCss}-terminal`, 'm-auto', 'text-left']" />
         <dl :class="[`${baseCss}-stats`, 'm-auto', 'mt-5', 'mb-0']">
           <bc-container v-for="stat in stats" :key="stat.label" :class="[`${baseCss}-stat`]">
-            <dt :class="['text-sm', 'uppercase', 'opacity-70']">{{ stat.label }}</dt>
+            <dt :class="['text-xs', 'uppercase', 'opacity-70']">{{ stat.label }}</dt>
             <dd :class="[`${baseCss}-stat-value`, 'font-bold', 'm-0']">{{ stat.value }}</dd>
           </bc-container>
         </dl>
+      </bc-container>
+      <!-- as wide as the showcase below it -->
+      <bc-container :class="[`${baseCss}-wrap`, `${baseCss}-marquee-wrap`]">
+        <page-marquee :rows="marqueeRows" :label="getLang.homePage.marqueeLabel" />
       </bc-container>
     </section>
 
@@ -344,14 +349,16 @@
             </router-link>
           </bc-container>
         </bc-container>
-        <bc-container v-if="release">
-          <h2 :class="[`${baseCss}-section-title`, 'font-bold', 'm-0', 'mb-4']">{{ getLang.homePage.whatsNew }}</h2>
+        <!-- as high as the categories: the notes scroll -->
+        <bc-container v-if="release" :class="[`${baseCss}-release-column`]">
+          <h2 id="home-whats-new" :class="[`${baseCss}-section-title`, 'font-bold', 'm-0', 'mb-4']">{{ getLang.homePage.whatsNew }}</h2>
           <bc-card :class="[`${baseCss}-release`, 'p-3']" elevation="none">
             <bc-container :class="['flex', 'align-items-center', 'justify-content-between', 'mb-2']">
               <span :class="[`${baseCss}-release-version`, 'font-bold']">{{ release.version }}</span>
               <span :class="['text-sm', 'opacity-70']">{{ release.date }}</span>
             </bc-container>
-            <bc-container :class="[`${baseCss}-release-notes`, 'text-sm']" v-html="release.html" />
+            <!-- a scroll container must be reachable with the keyboard: focusable, named by the heading -->
+            <bc-container role="region" tabindex="0" aria-labelledby="home-whats-new" :class="[`${baseCss}-release-notes`, 'text-sm']" v-html="release.html" />
             <router-link v-bind="pageLink('/getting-started/release-notes')" :class="[`${baseCss}-more`, 'inline-flex', 'align-items-center', 'font-semibold', 'mt-2']">
               {{ getLang.homePage.allReleaseNotes }} <bc-icon :name="$icons.arrowRight" :class="['ml-1']" />
             </router-link>
@@ -386,10 +393,15 @@ import { marked } from 'marked'
 import methods from '../mixins/methods.js'
 import computed from '../mixins/computed.js'
 import props from '../mixins/props.js'
-import * as components from '../bcq-ui/components/index.js'
 import * as directives from '../bcq-ui/directives/index.js'
 import { linkComponentNames } from '../helpers/changelog-links.js'
 import { toTerminalLines } from '../helpers/terminal-lines.js'
+import HeroParticles from '../components/hero-particles/index.vue'
+import PageMarquee from '../components/page-marquee/index.vue'
+
+// the brand's green and blue; primary (black or white) and secondary (grey) keep them
+const PARTICLE_COLORS = ['#42d392', '#5f8bef']
+const NEUTRAL_ACCENTS = ['primary', 'secondary']
 
 // the sparkline's color per UI color (it takes CSS colors, not UI color names); primary (black or white) gets the logo's green
 const SPARKLINE_COLORS = {
@@ -439,6 +451,10 @@ const makeSeries = () => {
 
 export default {
   name: 'PageIndex',
+  components: {
+    HeroParticles,
+    PageMarquee
+  },
   mixins: [
     props,
     methods,
@@ -451,6 +467,8 @@ export default {
       terminalLines: [],
       release: null,
       accent: 'primary',
+      // the hero's particles: the brand's green and blue, with the showcase's accent mixed in (setParticleColors())
+      particleColors: PARTICLE_COLORS,
       // the cursor glow; its position is set on the element, not in the state (see onPointerMove())
       spotlight: {
         visible: false,
@@ -510,17 +528,20 @@ export default {
       ]
     }
   },
+  watch: {
+    accent () {
+      this.setParticleColors()
+    }
+  },
   computed: {
-    componentCount () {
-      return Object.keys(components).length
-    },
     directiveCount () {
       return Object.keys(directives).length
     },
     stats () {
       const lang = this.getLang.homePage.stats
       return [
-        { label: lang.components, value: this.componentCount },
+        { label: lang.uiComponents, value: this.pageCount('ui') },
+        { label: lang.formComponents, value: this.pageCount('forms') },
         { label: lang.directives, value: this.directiveCount },
         { label: lang.themes, value: 2 },
         { label: lang.license, value: this.getConfig.license || 'MIT' }
@@ -622,21 +643,48 @@ export default {
     tasksDone () {
       return this.tasks.flat().filter(Boolean).length
     },
+    // the marquee: the UI components, then the form components and directives
+    marqueeRows () {
+      const items = category => this.getRoutes
+        .filter(route => route.category === category && route.render)
+        .map(route => ({
+          path: route.path,
+          title: this.removeForVue(route.meta.pageTitle),
+          icon: route.icon,
+          link: this.pageLink(route.path)
+        }))
+      return [items('ui'), [...items('forms'), ...items('directives')]]
+    },
     // the pages per category, from route metadata only
     categories () {
       return this.getConfig.pageCategories.map(slug => ({
         slug,
-        count: this.getRoutes.filter(route => route.category === slug && route.render).length
+        count: this.pageCount(slug)
       }))
     }
   },
   mounted () {
     this.init()
+    this.setParticleColors()
   },
   beforeUnmount () {
     cancelAnimationFrame(this.spotlightFrame)
   },
   methods: {
+    // a canvas can't read css variables: the accent's color is resolved here
+    setParticleColors () {
+      if (NEUTRAL_ACCENTS.includes(this.accent) || !this.$el) {
+        this.particleColors = PARTICLE_COLORS
+        return
+      }
+      const dark = !!this.$el.closest('.bc-app-theme-dark')
+      const color = getComputedStyle(this.$el).getPropertyValue(`--bg-${this.accent}-solid${dark ? '-dark' : ''}`).trim()
+      this.particleColors = color ? [color, color, ...PARTICLE_COLORS] : PARTICLE_COLORS
+    },
+    // the docs pages of a category (from route metadata only), as the category tiles count them
+    pageCount (slug) {
+      return this.getRoutes.filter(route => route.category === slug && route.render).length
+    },
     init () {
       this.getPageMeta('/index').then(data => {
         this.config = data.config
@@ -952,6 +1000,12 @@ export default {
   }
 }
 
+/* clear of the stats above it */
+.home .home-marquee-wrap
+{
+  margin-top: 3rem;
+}
+
 .home .home-terminal
 {
   max-width: 620px;
@@ -962,13 +1016,18 @@ export default {
 {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   max-width: 620px;
 }
 
+/* the label may wrap (UI components): the values line up at the bottom */
 .home .home-stat
 {
   background: var(--home-surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.25rem;
   border: 1px solid var(--home-border);
   border-radius: 12px;
   padding: 0.75rem;
@@ -1346,10 +1405,61 @@ export default {
   text-decoration: none;
 }
 
+/* the categories decide the row's height (contain: size, the card counts as empty), the card fills it, the notes scroll */
+.home .home-release-column
+{
+  display: flex;
+  flex-direction: column;
+}
+
 .home .home-release
 {
   border: 1px solid var(--home-border);
   border-radius: 16px;
+}
+
+.home .home-release-column .home-release
+{
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+  contain: size;
+}
+
+.home .home-release-notes
+{
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.5rem;
+  /* the cut-off end fades out; the padding lets the last note scroll clear of it */
+  padding-bottom: 1.5rem;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent);
+  border-radius: 8px;
+}
+
+.home .home-release-notes:focus-visible
+{
+  outline: none;
+  box-shadow: 0 0 0 2px var(--home-green);
+}
+
+/* one column: nothing beside it to match, a fixed height instead */
+@media (max-width: 960px)
+{
+  .home .home-release-column .home-release
+  {
+    contain: none;
+    flex: 0 1 auto;
+    max-height: 32rem;
+  }
+
+  .home .home-release-notes
+  {
+    flex-basis: auto;
+  }
 }
 
 .home .home-release-version
@@ -1433,7 +1543,18 @@ export default {
 
   .home .home-stats
   {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  /* five boxes in two rows: the two component counts, then the other three */
+  .home .home-stat
+  {
+    grid-column: span 2;
+  }
+
+  .home .home-stat:nth-child(-n + 2)
+  {
+    grid-column: span 3;
   }
 
   .home .home-hero

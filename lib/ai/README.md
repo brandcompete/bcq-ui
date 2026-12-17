@@ -1,7 +1,7 @@
-# Becquerel UI 3.24.3: reference for AI coding assistants
+# Becquerel UI 3.25.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 112 components
-(`<bc-*>`), 10 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 116 components
+(`<bc-*>`), 12 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
 
@@ -115,6 +115,7 @@ app.use(BcqUi)
 - [Calendar](calendar.md) `bc-calendar`: The `calendar` component is an inline month view for picking a date, or with `range` a date range, bound with `v-model:value` as timezone-safe ISO strings (`'2026-12-02'`).
 - [Card](card.md) `bc-card`, `bc-card-title`, `bc-card-text`, `bc-card-actions`: The `card` component is a versatile component that can be used for anything from a panel to a static image.
 - [Carousel](carousel.md) `bc-carousel`, `bc-carousel-slide`: The `carousel` component shows its `<bc-carousel-slide>`s one at a time, or several side by side with `slides-per-view`, moving or fading between them.
+- [Chat Message](chat-message.md) `bc-chat-message`, `bc-chat-typing`: The `chat-message` component is one bubble of a chat or comment thread, for support widgets and AI assistants: received messages on the left, `sent` ones on the right.
 - [Chip](chip.md) `bc-chip`: Chips are compact elements that represent an input, attribute, or action.
 - [Circular Progress](circular-progress.md) `bc-circular-progress`: The `circular-progress` component is a ring version of the progressbar, for places too small for a bar: buttons, cards, list items or a loading overlay.
 - [Collapsible](collapsible.md) `bc-collapsible`, `bc-collapsible-item`: The `collapsible` is a lightweight container that may either stand alone or be connected to a larger surface, such as card that replaces the standard HTML5 `details` and…
@@ -133,7 +134,7 @@ app.use(BcqUi)
 - [KPI](kpi.md) `bc-kpi`: Our KPI component is a flexible UI element designed to display key performance indicators with rich visual context.
 - [Lazy Image](lazy-image.md) `bc-lazy-image`: Extended HTML image tag with lazy loading and plenty of configuration options, used internally by our ambient-image component.
 - [List](list.md) `bc-list`, `bc-list-item`, `bc-list-item-content`, `bc-list-item-content-sub-title`, `bc-list-item-content-title`, `bc-list-item-icon`: Lists present content in a way that makes it easy to identify a specific item in a collection.
-- [Loading Overlay](loading-overlay.md) `bc-loading-overlay`: Fully customizable page loading indicator.
+- [Loading Overlay](loading-overlay.md) `bc-loading-overlay`: A loading indicator over the whole app, or with `contained` over one card, table or form while that part loads: placed inside the element (or teleported into a `target`), it…
 - [Meter Group](meter-group.md) `bc-meter-group`, `bc-meter-group-item`: Our `meter-group` component displays scalar measurements within a known range.
 - [Multiline Ellipsis](multiline-ellipsis.md) `bc-multiline-ellipsis`: A useful component for achieving multiline ellipsis (...) for long text with an option to set root element `tag` and `line-clamp` number.
 - [Notification](notification.md) `bc-notification`: Notifications provide short, timely, and relevant information about your app.
@@ -156,17 +157,19 @@ app.use(BcqUi)
 - [Timeline](timeline.md) `bc-timeline`: The `timeline` component visually organizes events in chronological order, helping users quickly understand progression over time.
 - [Toolbar](toolbar.md) `bc-toolbar`, `bc-toolbar-actions`, `bc-toolbar-icon`, `bc-toolbar-title`: The `toolbar` component is pivotal to any user interface, as it generally is the primary source of site navigation.
 - [Tooltip](tooltip.md) `bc-tooltip`: Rich text tooltip, with support for color and variant, size, placement, manual dismissal and more.
+- [Tour](tour.md) `bc-tour`: A guided tour, or product walkthrough, for onboarding users and introducing new features.
 - [Treeview](treeview.md) `bc-treeview`: The `treeview` component shows nested data such as folders and files as a tree that opens and closes.
 - [Video](vid.md) `bc-vid`: A component that makes easy the seamless embedding of videos from multiple sources such as YouTube, Vimeo, Facebook or self-hosted files.
 
-### Form components
+### Form elements
 
-- [Async Form](async-form.md) `bc-async-form`: Async-form is an HTML form on steroids and works perfectly with the rest of the form components included in BCQ.
+- [Async Form](async-form.md) `bc-async-form`: Async-form is an HTML form on steroids and works perfectly with the rest of the form elements included in BCQ.
 - [Autocomplete](autocomplete.md) `bc-autocomplete`: The `autocomplete` component is a text field that suggests values while the user types.
 - [Checkbox Group](checkbox-group.md) `bc-checkbox-group`: The `checkbox-group` component is the multiple choice counterpart of the radio group: a list of checkboxes built from `items`, whose checked values are one array in…
 - [Checkbox](checkbox.md) `bc-checkbox`: The `checkbox` is a selection control component, similar to the switcher, allowing users to select a single option.
 - [Chip Input](chip-input.md) `bc-chip-input`: The `chip-input` component collects a list of short values, such as tags, keywords or email addresses, and shows each one as a chip in front of a text field.
 - [Date Picker](date-picker.md) `bc-date-picker`: The `date-picker` component is a text field that opens a calendar in a popover, for a single date or with `range` a date range, bound with `v-model:value` as ISO strings.
+- [Date Time Picker](date-time-picker.md) `bc-date-time-picker`: The `date-time-picker` component is a text field that opens a calendar and the time picker's clock (or columns) side by side, for one local date and time bound with…
 - [Dropdown](dropdown.md) `bc-dropdown`: The `dropdown` component is used for collecting user provided information from a list of options, allowing single or multiple selection, filtering and much more.
 - [Rich Text Editor (WYSIWYG)](editor.md) `bc-editor`: The `editor` form component is a rich text (WYSIWYG) editor without dependencies.
 - [Knob](knob.md) `bc-knob`: The `knob` component is a rotary control for values in a range, such as volume, gain or a thermostat.
@@ -187,6 +190,7 @@ app.use(BcqUi)
 
 - [Aspect Ratio](v-aspect-ratio.md) `v-aspect-ratio`: The `v-aspect-ratio` directive can be used to fix any section to a specific aspect ratio regardless of the screen size.
 - [Blur](v-blur.md) `v-blur`: A lightweight directive that partially hides UI elements by applying a configurable blur effect and adjustable opacity.
+- [Click Outside](v-click-outside.md) `v-click-outside`: The `v-click-outside` directive calls a function when the user presses anywhere outside the element, the usual way to close your own menus, inline editors and panels.
 - [Default Button](v-default-btn.md) `v-default-btn`: A useful directive for focusing a button, so the "Enter" and "Space" keystrokes are handled automatically.
 - [Gradient Text](v-gradient-text.md) `v-gradient-text`: A directive for creating gradient texts by `tilt` (`0-360` degrees) and array of colors.
 - [Intersect](v-intersect.md) `v-intersect`: The `v-intersect` directive utilizes the Intersection Observer API.
@@ -194,4 +198,5 @@ app.use(BcqUi)
 - [Resize](v-resize.md) `v-resize`: Our `v-resize` directive can be used to execute specific code on `window.resize` and can be applied to any element.
 - [Ripple](v-ripple.md) `v-ripple`: Ripples are visual representations used to communicate the status of a component or interactive element.
 - [Scroll Lock](v-scroll-lock.md) `v-scroll-lock`: This directive will help you prevent the `<body />` from scrolling when you have a modal opened.
+- [Shortcut](v-shortcut.md) `v-shortcut`: The `v-shortcut` directive gives an element a keyboard shortcut: `v-shortcut="'mod+s'"` clicks a button, or focuses a field, and `mod` is ⌘ on macOS and Ctrl elsewhere.
 - [Tooltip](v-tooltip.md) `v-tooltip`: The "tooltip", "infotip" or "hint" is a common graphical user interface element.

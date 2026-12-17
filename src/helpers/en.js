@@ -13,7 +13,7 @@ const en = {
   previewOnDarkLightBackground: 'Dark Theme',
   ui: 'UI Components',
   randomComponent: 'Random Component or Directive',
-  forms: 'Form Components',
+  forms: 'Form Elements',
   directives: 'Directives',
   checked: 'Checked',
   value: 'Value',
@@ -120,20 +120,22 @@ const en = {
   backToTop: 'Back to top',
   homePage: {
     whatsNew: 'What\'s new',
+    marqueeLabel: 'All components and directives',
     tagline: 'A Vue 3 Component Library',
-    intro (components, directives) {
-      return `${components} accessible components and ${directives} directives, utility CSS classes, light and dark themes, TypeScript types and a project scaffolder. Built and used every day at brandcompete, and this whole site runs on it.`
+    intro (uiComponents, formComponents, directives) {
+      return `${uiComponents} accessible UI components, ${formComponents} form elements and ${directives} directives, utility CSS classes, light and dark themes, TypeScript types and a project scaffolder. Built and used every day at brandcompete, and this whole site runs on it.`
     },
     getStarted: 'Get started',
     browseComponents: 'Browse components',
     createProject: 'Create a project',
     stats: {
-      components: 'components',
+      uiComponents: 'UI components',
+      formComponents: 'form elements',
       directives: 'directives',
       themes: 'themes',
       license: 'license'
     },
-    showcaseTitle: 'Everything here is live',
+    showcaseTitle: 'See it in action',
     showcaseText: 'Not screenshots: these are the real components. Pick a color, switch the theme, type, drag and click.',
     accent: 'Color',
     theme: 'theme',

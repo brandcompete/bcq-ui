@@ -1,0 +1,132 @@
+{
+  "meta": {
+    "pageTitle": "Tour for Vue3",
+    "keywords": [
+      "tour",
+      "product tour",
+      "guided tour",
+      "onboarding",
+      "walkthrough",
+      "coach marks",
+      "spotlight",
+      "intro",
+      "feature highlight"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/tour.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/tour.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "solid"
+    ],
+    "booleanProps": {
+            "arrow": true,
+"backdrop": true,
+      "show-progress": true,
+      "keyboard": true,
+      "closable": true,
+      "close-on-backdrop": false,
+      "allow-interaction": false
+    },
+    "startTour": "Start the tour",
+    "appTitle": "Reports",
+    "search": "Search reports...",
+    "newReport": "New report",
+    "kpis": [
+      { "label": "Visitors", "value": "12,480" },
+      { "label": "Sign-ups", "value": "842" },
+      { "label": "Revenue", "value": "€18,200" }
+    ],
+    "advanced": "Advanced settings",
+    "advancedText": "Export schedule: every Monday at 08:00",
+    "exportButton": "Export now",
+    "steps": [{
+      "title": "Welcome to Reports",
+      "text": "A quick tour of the most important parts. Use the arrow keys or the buttons; Escape skips it."
+    }, {
+      "target": "#tour-demo-search",
+      "title": "Find anything",
+      "text": "Search every report by name, author or tag.",
+      "placement": "bottom-start"
+    }, {
+      "target": "#tour-demo-new",
+      "title": "Create a report",
+      "text": "Start from scratch or from a template.",
+      "placement": "left"
+    }, {
+      "target": "#tour-demo-kpis",
+      "title": "Your numbers",
+      "text": "The key figures of the last 30 days, updated every hour."
+    }, {
+      "target": "#tour-demo-export",
+      "title": "Scheduled exports",
+      "text": "This step opened the advanced settings first (before-show), so there is something to point at.",
+      "placement": "top",
+      "openAdvanced": true
+    }]
+  },
+  "documentation": {
+    "bc-tour": {
+      "props": {
+        "<code>v-model:</code>step": ["Number", false, 0, "The index of the current step"],
+        "<code>v-model:</code>visible": ["Boolean", false, false, "Whether the tour runs. Setting it to <code>true</code> starts at <code>step</code>; also the <code>start()</code> method"],
+        "allow-interaction": ["Boolean", false, false, "The highlighted element can be clicked and typed into during its step. Otherwise the whole page is blocked"],
+        "arrow": ["Boolean", false, true, "A callout arrow on the panel pointing at the highlighted element. It follows the side the panel ends up on and is left out when the panel can't sit next to the element"],
+        "backdrop": ["Boolean", false, true, "Dims the page around the highlighted element. Without it, the element gets a ring"],
+        "closable": ["Boolean", false, true, "The tour can be ended early, with the Skip button and Escape"],
+        "close-on-backdrop": ["Boolean", false, false, "A click outside the panel and the highlighted element ends the tour (with <code>closable</code>)"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the buttons"],
+        "elevation": ["String", false, "'lg'", "The panel's shadow, one of the <a href='/content/elevation' v-link>elevation</a> classes"],
+        "keyboard": ["Boolean", false, true, "The left and right arrow keys go back and forth (not while typing in a field)"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>{ tour: 'Tour', next: 'Next', previous: 'Back', finish: 'Finish', skip: 'Skip', progress: '{current} of {total}' }</code>; <code>tour</code> names steps without a title for screen readers"],
+        "padding": ["Number", false, 6, "Space around the highlighted element, in px. A step's own <code>padding</code> wins"],
+        "placement": ["String", false, "'bottom'", "Where the panel goes: <code>top</code>, <code>bottom</code>, <code>left</code> or <code>right</code> of the element, optionally with <code>-start</code> or <code>-end</code> (e.g. <code>'bottom-start'</code>). It flips to the other side when there is more room there. A step's own <code>placement</code> wins"],
+        "radius": ["Number", false, 8, "Corner radius of the highlight, in px"],
+        "roundness": ["String", false, "'md'", "The panel's roundness. One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "show-progress": ["Boolean", false, true, "Shows <code>labels.progress</code>, e.g. 2 of 5, in the panel"],
+        "size": ["String", false, "'sm'", "Font size of the panel. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "steps": ["Array", false, "[]", "The steps: <code>[{ target, title, text, placement, padding, beforeShow }]</code>. <code>target</code> is a CSS selector or an element; without one (or when it doesn't appear) the step shows in the middle of the screen. <code>beforeShow</code> is a function called before the step shows, e.g. to open a section or switch a tab; a returned Promise is waited for. Other keys are free for the slots"],
+        "teleport-to": ["String | Boolean", false, "'.bc-app'", "Where the tour is rendered (a CSS selector), or <code>false</code> to render it in place"],
+        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, for the Next button"],
+        "width": ["String", false, "'320px'", "The panel's width, at most the screen's"],
+        "z-index": ["Number", false, 1050, "CSS <code>z-index</code>: above dialogs (1000), below popovers (1100), so popovers opened by a step still show"]
+      },
+      "slots": {
+        "default": ["The panel's content instead of the step's <code>text</code>. Slot props: <code>step</code> (the step object), <code>index</code>, <code>total</code>, <code>next()</code>, <code>previous()</code> and <code>close()</code>"],
+        "actions": ["The buttons at the bottom of the panel, with the same slot props"]
+      },
+      "events": {
+        "finish": ["-", "Emitted when the tour is done (Finish on the last step, or <code>finish()</code>)"],
+        "skip": ["Number", "Emitted when the tour is ended early (Skip, Escape, <code>close()</code>), with the index of the step it was on"],
+        "update:step": ["Number", "Emitted on updating the <code>v-model:step</code>"],
+        "update:visible": ["Boolean", "Emitted on updating the <code>v-model:visible</code>"],
+        "default": ["Default", "Default JavaScript events"]
+      },
+      "methods": {
+        "start(index)": ["-", "Starts the tour at a step (default 0)"],
+        "next()": ["-", "Goes to the next step, or finishes on the last one"],
+        "previous()": ["-", "Goes to the previous step"],
+        "goTo(index)": ["-", "Goes to a step"],
+        "finish()": ["-", "Ends the tour as done"],
+        "close()": ["-", "Ends the tour early"]
+      }
+    }
+  }
+}

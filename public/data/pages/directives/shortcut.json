@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "pageTitle": "Shortcut for Vue3",
+    "keywords": [
+      "keyboard shortcut", "hotkey", "keybinding", "accelerator", "aria-keyshortcuts", "command key"
+    ],
+    "links": [
+      "directives"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/shortcut.md",
+      "title": "directive",
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/directives/shortcut.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
+    }]
+  },
+  "documentation": null
+}

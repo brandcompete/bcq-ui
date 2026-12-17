@@ -53,6 +53,7 @@ const PageBcBtnGroup = () => import('../pages/ui/btn-group.vue')
 const PageBcCalendar = () => import('../pages/ui/calendar.vue')
 const PageBcCard = () => import('../pages/ui/card.vue')
 const PageBcCarousel = () => import('../pages/ui/carousel.vue')
+const PageBcChatMessage = () => import('../pages/ui/chat-message.vue')
 const PageBcChip = () => import('../pages/ui/chip.vue')
 const PageBcCircularProgress = () => import('../pages/ui/circular-progress.vue')
 const PageBcCollapsible = () => import('../pages/ui/collapsible.vue')
@@ -94,6 +95,7 @@ const PageBcTerminal = () => import('../pages/ui/terminal.vue')
 const PageBcTimeline = () => import('../pages/ui/timeline.vue')
 const PageBcToolbar = () => import('../pages/ui/toolbar.vue')
 const PageBcTooltip = () => import('../pages/ui/tooltip.vue')
+const PageBcTour = () => import('../pages/ui/tour.vue')
 const PageBcTreeview = () => import('../pages/ui/treeview.vue')
 const PageBcVid = () => import('../pages/ui/vid.vue')
 
@@ -104,6 +106,7 @@ const PageBcCheckbox = () => import('../pages/forms/checkbox.vue')
 const PageBcCheckboxGroup = () => import('../pages/forms/checkbox-group.vue')
 const PageBcChipInput = () => import('../pages/forms/chip-input.vue')
 const PageBcDatePicker = () => import('../pages/forms/date-picker.vue')
+const PageBcDateTimePicker = () => import('../pages/forms/date-time-picker.vue')
 const PageBcDropdown = () => import('../pages/forms/dropdown.vue')
 const PageBcEditor = () => import('../pages/forms/editor.vue')
 const PageBcKnob = () => import('../pages/forms/knob.vue')
@@ -123,6 +126,7 @@ const PageBcUpload = () => import('../pages/forms/upload.vue')
 // directives
 const PageBcAspectRatio = () => import('../pages/directives/aspect-ratio.vue')
 const PageBcBlur = () => import('../pages/directives/blur.vue')
+const PageBcClickOutside = () => import('../pages/directives/click-outside.vue')
 const PageBcDefaultBtn = () => import('../pages/directives/default-btn.vue')
 const PageBcGradientText = () => import('../pages/directives/gradient-text.vue')
 const PageBcIntersect = () => import('../pages/directives/intersect.vue')
@@ -130,6 +134,7 @@ const PageBcLiquidGlass = () => import('../pages/directives/liquid-glass.vue')
 const PageBcResize = () => import('../pages/directives/resize.vue')
 const PageBcRipple = () => import('../pages/directives/ripple.vue')
 const PageBcScrollLock = () => import('../pages/directives/scroll-lock.vue')
+const PageBcShortcut = () => import('../pages/directives/shortcut.vue')
 const PageBcTooltipDirective = () => import('../pages/directives/tooltip.vue')
 
 // category pages
@@ -519,6 +524,14 @@ const routes = [{
   name: 'PageBcCarousel',
   meta: meta.carousel
 }, {
+  path: '/ui/chat-message',
+  component: PageBcChatMessage,
+  render: true,
+  category: 'ui',
+  icon: 'message-text-outline',
+  name: 'PageBcChatMessage',
+  meta: meta.chatMessage
+}, {
   path: '/ui/chip',
   component: PageBcChip,
   render: true,
@@ -895,6 +908,14 @@ const routes = [{
   name: 'PageBcTooltip',
   meta: meta.tooltip
 }, {
+  path: '/ui/tour',
+  component: PageBcTour,
+  render: true,
+  category: 'ui',
+  icon: 'map-marker-path',
+  name: 'PageBcTour',
+  meta: meta.tour
+}, {
   path: '/ui/treeview',
   component: PageBcTreeview,
   render: true,
@@ -974,6 +995,14 @@ const routes = [{
   icon: 'calendar-edit',
   name: 'PageBcDatePicker',
   meta: meta.datePicker
+}, {
+  path: '/forms/date-time-picker',
+  component: PageBcDateTimePicker,
+  render: true,
+  category: 'forms',
+  icon: 'calendar-clock',
+  name: 'PageBcDateTimePicker',
+  meta: meta.dateTimePicker
 }, {
   path: '/forms/dropdown',
   component: PageBcDropdown,
@@ -1111,6 +1140,14 @@ const routes = [{
   name: 'PageBcBlur',
   meta: meta.blur
 }, {
+  path: '/directives/click-outside',
+  component: PageBcClickOutside,
+  render: true,
+  category: 'directives',
+  icon: 'gesture-tap',
+  name: 'PageBcClickOutside',
+  meta: meta.clickOutside
+}, {
   path: '/directives/default-btn',
   component: PageBcDefaultBtn,
   render: true,
@@ -1166,6 +1203,14 @@ const routes = [{
   icon: 'arrow-vertical-lock',
   name: 'PageBcScrollLock',
   meta: meta.scrollLock
+}, {
+  path: '/directives/shortcut',
+  component: PageBcShortcut,
+  render: true,
+  category: 'directives',
+  icon: 'keyboard-outline',
+  name: 'PageBcShortcut',
+  meta: meta.shortcut
 }, {
   path: '/directives/tooltip',
   component: PageBcTooltipDirective,

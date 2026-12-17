@@ -32,6 +32,13 @@
               <bc-table-layout-cell :class="[cellPadding]" x-align="left">
                 <bc-container v-text="header" :class="['truncate', icon ? null : 'pl-1', value.length ? null : 'opacity-50']" />
               </bc-table-layout-cell>
+              <!-- inside the combobox, so not a Tab stop of its own: the keyboard clears with Delete/Backspace; its press
+                   doesn't reach the header (no toggling) -->
+              <bc-table-layout-cell v-if="isClearable" :class="[cellPadding, `${baseCss}-icon-cell`]" x-align="center">
+                <button type="button" tabindex="-1" :title="currentLabels.clear" :aria-label="currentLabels.clear" :class="[`${baseCss}-clear`, 'cursor-pointer']" @pointerdown.stop @click.stop="clear">
+                  <bc-icon :name="iconClear" :provider="iconProvider" />
+                </button>
+              </bc-table-layout-cell>
               <bc-table-layout-cell :class="[cellPadding, `${baseCss}-icon-cell`]" x-align="center">
                 <bc-icon :name="hidden ? iconExpand : iconCollapse" :provider="iconProvider" />
               </bc-table-layout-cell>
@@ -116,6 +123,7 @@ import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 const DIALOG_BELOW = 576
 // the combobox's name without a label or title
 const DEFAULT_LABELS = {
+  clear: 'Clear',
   dropdown: 'Select an option'
 }
 
@@ -170,6 +178,10 @@ export default {
       type: Boolean,
       default: true
     },
+    clearable: {
+      type: Boolean,
+      default: false
+    },
     disabled: {
       type: Boolean,
       default: false
@@ -199,6 +211,10 @@ export default {
     },
     icon: {
       type: String
+    },
+    iconClear: {
+      type: String,
+      default: 'close'
     },
     iconCollapse: {
       type: String,
@@ -365,6 +381,10 @@ export default {
         ...this.labels
       }
     },
+    // the clear button: only while something is selected and it can be changed
+    isClearable () {
+      return this.clearable && this.value.length > 0 && !this.disabled && !this.inert
+    },
     listId () {
       return `${this.id}-list`
     },
@@ -520,6 +540,16 @@ export default {
         this.$emit('update:value', [id])
       }
     },
+    // public: empties the selection (only emits when something was selected), closes the list, focuses the header
+    clear () {
+      if (!this.expanded) {
+        this.hidden = true
+        this.focusHeader()
+      }
+      if (this.value.length) {
+        this.$emit('update:value', [])
+      }
+    },
     optionId (index) {
       return `${this.id}-option-${index}`
     },
@@ -619,6 +649,12 @@ export default {
     onKeyDown ($event, source) {
       const key = $event.key
       const open = this.expanded || !this.hidden
+      // clearable: Delete/Backspace on the header (closed or open) empty the selection
+      if (source === 'header' && ['Delete', 'Backspace'].includes(key) && this.isClearable) {
+        $event.preventDefault()
+        this.clear()
+        return
+      }
       if (!open) {
         if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(key)) {
           $event.preventDefault()
@@ -805,6 +841,17 @@ export default {
 .bc-dropdown-panel .bc-dropdown-icon-cell
 {
   width: var(--icon-cell-width);
+}
+
+/* the clear button: only the icon shows */
+.bc-dropdown .bc-dropdown-clear
+{
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  padding: 0;
 }
 
 .bc-dropdown .bc-dropdown-header

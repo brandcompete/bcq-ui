@@ -14,6 +14,7 @@
               <bc-checkbox v-model:checked="config.showIcon" label="icon" :block="false" />
               <bc-checkbox v-model:checked="config.showLabel" label="label" :block="false" />
               <bc-checkbox v-model:checked="config.showHint" label="hint" :block="false" />
+              <bc-checkbox v-model:checked="config.clearable" label="clearable" :block="false" />
               <bc-checkbox v-model:checked="config.error" label="error" :block="false" />
               <bc-checkbox v-model:checked="config.searchable" label="searchable" :block="false" />
               <bc-checkbox v-model:checked="config.fuzzySearch" label="fuzzy-search" :block="false" />
@@ -32,6 +33,7 @@
                   :icon="config.showIcon ? config.icon : null"
                   :label="config.showLabel ? config.label : null"
                   :hint="config.showHint ? config.hint : null"
+                  :clearable="config.clearable"
                   :error="config.error"
                   :searchable="config.searchable"
                   :expanded="config.expanded"

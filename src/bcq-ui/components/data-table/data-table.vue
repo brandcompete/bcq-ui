@@ -30,7 +30,7 @@
                 </div>
                 <template v-else-if="columnFilterType(header) === 'select'">
                   <!-- a read-only field opening a list of the column's values (teleported: the header clips its content) -->
-                  <bc-text-field block clearable :size="headersFontSize" :value="selectFilterText(header.value)" :placeholder="currentFilterLabels.all" :icon-right="filterSelectIcon" :icon-provider="iconProvider" @update:value="$event === '' && setFilter(header.value, [])" @pointerdown="onSelectFilterPointerDown(header.value, $event)" @keydown="onSelectFilterKeyDown(header.value, $event)" />
+                  <bc-text-field block clearable :size="headersFontSize" :value="selectFilterText(header.value)" :placeholder="currentFilterLabels.all" :icon-right="filterSelectIcon" :icon-provider="iconProvider" @update:value="!$event && setFilter(header.value, [])" @pointerdown="onSelectFilterPointerDown(header.value, $event)" @keydown="onSelectFilterKeyDown(header.value, $event)" />
                   <bc-popover ref="filterPopovers" trigger="manual" placement="bottom-start" match-anchor-width max-height="260px" :visible="openFilter === header.value" :anchor="`#${id}-filter-${index} .bc-text-field-wrapper`" :class="['p-2']" @update:visible="setFilterOpen(header.value, $event)">
                     <bc-container :data-filter-options="header.value" :class="['flex', 'flex-column', 'gap-1', makeFontSize(itemsFontSize)]">
                       <bc-checkbox v-for="option in filterOptions(header)" :key="option" :label="option" :checked="isFilterOptionChecked(header.value, option)" :icon-provider="iconProvider" @update:checked="setFilterOption(header.value, option, $event)" />
@@ -1533,13 +1533,16 @@ export default {
     },
     // pressing the field toggles the list, the clear icon only clears; pointerdown, not click: the field is a <label>
     onSelectFilterPointerDown (key, $event) {
-      const target = $event.target
-      if (target.closest('.bc-icon') && !target.closest('.bc-text-field-icon-right')) {
+      if ($event.target.closest('.bc-text-field-clear')) {
         return
       }
       this.setFilterOpen(key, this.openFilter !== key)
     },
     onSelectFilterKeyDown (key, $event) {
+      // Enter/Space on the clear button are its click: they clear, they don't open the list
+      if ($event.target.closest('.bc-text-field-clear')) {
+        return
+      }
       if (['Enter', ' ', 'ArrowDown'].includes($event.key)) {
         $event.preventDefault()
         this.setFilterOpen(key, true)
