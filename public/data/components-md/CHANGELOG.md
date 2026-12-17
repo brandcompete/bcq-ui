@@ -1,3 +1,8 @@
+## [3.25.1] - 2026-12-17
+
+* bc-data-table: the row checkboxes have names (new select-row-label, "Select row {row}"), and the virtual scroller's resize detector no longer breaks the table structure for screen readers
+* bc-dropdown: the options are announced as plain options (no table rows inside them), and the virtual scroller's resize detector is hidden from screen readers
+
 ## [3.25.0] - 2026-12-17
 
 * bc-date-time-picker: new component, a date and a time in one field: a calendar and the time picker's clock (or columns) side by side, the value a local 'YYYY-MM-DDTHH:mm' string; min and max are full date-times, a picked day keeps its time or gets default-time, and dates and times can be typed

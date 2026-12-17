@@ -53,6 +53,7 @@
   :searchable="Boolean"
   :selectable-rows="Boolean"
   :select-all-label="String"
+  :select-row-label="String"
   :searchable-icon="String"
   :searchable-label="String"
   :search-input-align="String"

@@ -58,7 +58,7 @@
               </button>
             </div>
             <div v-if="selectableRows" role="cell" :class="[`${baseCss}-table-cell`, `${baseCss}-select-cell`, stickyCellCssClasses(selectTrack)]" :style="stickyCellStyle(selectTrack)" @click.stop @dblclick.stop>
-              <bc-checkbox :block="false" :checked="isRowSelected(row.item)" :icon-provider="iconProvider" @update:checked="setRowSelected(row.item, $event)" />
+              <bc-checkbox :block="false" :checked="isRowSelected(row.item)" :icon-provider="iconProvider" :aria-label="rowSelectLabel(pageOffset + index + 1)" @update:checked="setRowSelected(row.item, $event)" />
             </div>
             <div role="cell" v-for="(header, columnIndex) in columns" :key="header.value" :class="[tdCssClasses, stickyCellCssClasses(leadingTracks + columnIndex), header.cssClasses || [], row.item[header.value]?.cssClasses || []]" :style="stickyCellStyle(leadingTracks + columnIndex)" :data-col="header.value">
               <slot v-if="cellSlot(header, row.item)" :name="cellSlot(header, row.item)" :data="row.item[header.value]" />
@@ -93,7 +93,7 @@
                 </button>
               </div>
               <div v-if="selectableRows" role="cell" :class="[`${baseCss}-table-cell`, `${baseCss}-select-cell`, stickyCellCssClasses(selectTrack)]" :style="stickyCellStyle(selectTrack)" @click.stop @dblclick.stop>
-                <bc-checkbox :block="false" :checked="isRowSelected(row.item)" :icon-provider="iconProvider" @update:checked="setRowSelected(row.item, $event)" />
+                <bc-checkbox :block="false" :checked="isRowSelected(row.item)" :icon-provider="iconProvider" :aria-label="rowSelectLabel(index + 1)" @update:checked="setRowSelected(row.item, $event)" />
               </div>
               <div role="cell" v-for="(header, columnIndex) in columns" :key="header.value" :class="[tdCssClasses, stickyCellCssClasses(leadingTracks + columnIndex), header.cssClasses || [], row.item[header.value]?.cssClasses || []]" :style="stickyCellStyle(leadingTracks + columnIndex)" :data-col="header.value">
                 <slot v-if="cellSlot(header, row.item)" :name="cellSlot(header, row.item)" :data="row.item[header.value]" />
@@ -546,6 +546,10 @@ export default {
     selectAllLabel: {
       type: String,
       default: 'Select all rows'
+    },
+    selectRowLabel: {
+      type: String,
+      default: 'Select row {row}'
     },
     selected: {
       type: Array,
@@ -1062,9 +1066,11 @@ export default {
   },
   mounted () {
     this.init()
+    this.$nextTick(() => this.hideScrollerHelpers(this.$el))
   },
   updated () {
     this.syncFilterInputs()
+    this.hideScrollerHelpers(this.$el)
   },
   beforeUnmount () {
     this.resizeObserver?.disconnect()
@@ -1073,6 +1079,10 @@ export default {
     cancelAnimationFrame(this.reorderScrollFrame)
   },
   methods: {
+    // the row checkboxes' names: select-row-label with {row}, the row's number among the data rows
+    rowSelectLabel (number) {
+      return this.selectRowLabel.replace('{row}', number)
+    },
     cellSlot (header, item) {
       return header.slot || item[header.value]?.slot
     },

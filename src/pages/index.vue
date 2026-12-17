@@ -649,7 +649,9 @@ export default {
         .filter(route => route.category === category && route.render)
         .map(route => ({
           path: route.path,
-          title: this.removeForVue(route.meta.pageTitle),
+          // directives by their names (v-tooltip): the tooltip component has a page of its own, and two links with
+          // one name must not lead to different pages
+          title: category === 'directives' ? `v-${route.path.split('/').pop()}` : this.removeForVue(route.meta.pageTitle),
           icon: route.icon,
           link: this.pageLink(route.path)
         }))

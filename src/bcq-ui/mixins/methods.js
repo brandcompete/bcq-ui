@@ -27,6 +27,14 @@ const methods = {
     componentBaseCss (name = '', additionalCssClasses = []) {
       return `bc-${name}${additionalCssClasses.length ? ' ' + additionalCssClasses.join(' ') : ''}`
     },
+    // <recycle-scroller> (vue-virtual-scroller) always renders a resize detector (vue-resize's div.resize-observer,
+    // tabindex -1, no role) inside it: in a table, rowgroup or listbox that is a child these roles don't allow, so it
+    // is hidden from assistive technology; call after the scroller renders
+    hideScrollerHelpers (root) {
+      if (root && root.querySelectorAll) {
+        root.querySelectorAll('.resize-observer:not([aria-hidden])').forEach(element => element.setAttribute('aria-hidden', 'true'))
+      }
+    },
     uuid () {
       return '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c =>
         (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c / 4).toString(16)

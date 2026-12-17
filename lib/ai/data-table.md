@@ -65,6 +65,7 @@ Set `sticky-columns` to keep the first columns in view while scrolling sideways 
 | `searchable` | Boolean |  | false | Enable row search/filtering. Only the visible columns are searched, minus headers with `searchable: false` |
 | `selectable-rows` | Boolean |  | false | Adds a [checkbox](https://bcq-ui.brandcompete.com/forms/checkbox/) column for selecting rows. The header checkbox (de)selects all rows matching the search and the column filters, on all pages |
 | `select-all-label` | String |  | 'Select all rows' | `aria-label` of the header checkbox (if `selectable-rows` is enabled) |
+| `select-row-label` | String |  | 'Select row {row}' | `aria-label` of the row checkboxes (if `selectable-rows` is enabled); `{row}` becomes the row's number |
 | `searchable-icon` | String |  | 'filter' | Search/filter input icon (if `searchable` is enabled) |
 | `searchable-label` | String |  | 'Filter Rows...' | Search/filter input label (if `searchable` is enabled) |
 | `search-input-align` | String |  | 'left' | Search/filter input alignment (if `searchable` is enabled), one of `'left'` or `'right'` |

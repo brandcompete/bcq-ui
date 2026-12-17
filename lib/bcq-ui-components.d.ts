@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.25.0
+ * Becquerel UI for Vue3 v3.25.1
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -1132,6 +1132,8 @@ declare module 'vue' {
       selectableRows?: boolean
       /** @default 'Select all rows' */
       selectAllLabel?: string
+      /** @default 'Select row {row}' */
+      selectRowLabel?: string
       selected?: any[]
       /** @default 'filter' */
       searchableIcon?: string

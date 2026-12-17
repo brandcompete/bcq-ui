@@ -151,6 +151,7 @@
         "searchable": ["Boolean", false, false, "Enable row search/filtering. Only the visible columns are searched, minus headers with <code>searchable: false</code>"],
         "selectable-rows": ["Boolean", false, false, "Adds a <a href='/forms/checkbox' v-link>checkbox</a> column for selecting rows. The header checkbox (de)selects all rows matching the search and the column filters, on all pages"],
         "select-all-label": ["String", false, "'Select all rows'", "<code>aria-label</code> of the header checkbox (if <code>selectable-rows</code> is enabled)"],
+        "select-row-label": ["String", false, "'Select row {row}'", "<code>aria-label</code> of the row checkboxes (if <code>selectable-rows</code> is enabled); <code>{row}</code> becomes the row's number"],
         "searchable-icon": ["String", false, "'filter'", "Search/filter input icon (if <code>searchable</code> is enabled)"],
         "searchable-label": ["String", false, "'Filter Rows...'", "Search/filter input label (if <code>searchable</code> is enabled)"],
         "search-input-align": ["String", false, "'left'", "Search/filter input alignment (if <code>searchable</code> is enabled), one of <code>'left'</code> or <code>'right'</code>"],

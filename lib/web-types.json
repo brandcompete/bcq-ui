@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.25.0",
+  "version": "3.25.1",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -4373,6 +4373,12 @@
               "type": "string",
               "default": "'Select all rows'",
               "description": "<code>aria-label</code> of the header checkbox (if <code>selectable-rows</code> is enabled)"
+            },
+            {
+              "name": "select-row-label",
+              "type": "string",
+              "default": "'Select row {row}'",
+              "description": "<code>aria-label</code> of the row checkboxes (if <code>selectable-rows</code> is enabled); <code>{row}</code> becomes the row's number"
             },
             {
               "name": "selectable-rows",

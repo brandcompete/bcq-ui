@@ -1125,6 +1125,8 @@ declare module 'vue' {
       selectableRows?: boolean
       /** @default 'Select all rows' */
       selectAllLabel?: string
+      /** @default 'Select row {row}' */
+      selectRowLabel?: string
       selected?: any[]
       /** @default 'filter' */
       searchableIcon?: string

@@ -65,7 +65,8 @@
             <bc-alert v-if="searchable" :roundness="roundness" :visible="!filtered.length" :dismissible="false" :color="searchableColor" :variant="searchableVariant">
               <div :class="['text-center']">{{ searchableNoResultsText }}</div>
             </bc-alert>
-            <recycle-scroller ref="scroller" v-if="filtered.length" role="listbox" :id="listId" :aria-multiselectable="multiple ? 'true' : null" :key-field="valueKey" v-slot="{item, index}" :style="{height: itemHeight * visibleItems + 'px', '--bc-dropdown-list-height': itemHeight * filtered.length + 'px'}" :items="filtered" :item-size="itemHeight" :class="['bc-list']">
+            <!-- vue:mounted: the scroller's resize detector is hidden as soon as the (teleported) list exists -->
+            <recycle-scroller ref="scroller" v-if="filtered.length" role="listbox" :id="listId" :aria-multiselectable="multiple ? 'true' : null" :key-field="valueKey" v-slot="{item, index}" :style="{height: itemHeight * visibleItems + 'px', '--bc-dropdown-list-height': itemHeight * filtered.length + 'px'}" :items="filtered" :item-size="itemHeight" :class="['bc-list']" @vue:mounted="hideScrollerHelpers($event.el)">
               <bc-table-layout
                 role="option"
                 equal-cells
@@ -76,11 +77,12 @@
                 :class="['cursor-pointer', 'transition-all', 'transition-duration-200', `${baseCss}-dropdown-item`, value.includes(item[valueKey]) ? `${baseCss}-dropdown-item-selected` : null, index === activeIndex ? `${baseCss}-dropdown-item-active` : null, item.disabled ? 'disabled' : null]"
                 @click="toggleItem($event, item)"
                 @mousemove="activeIndex = index">
-                <bc-table-layout-row>
-                  <bc-table-layout-cell :class="[cellPadding, `${baseCss}-icon-cell`]" x-align="center" v-if="multiple">
+                <!-- layout only inside the option -->
+                <bc-table-layout-row role="none">
+                  <bc-table-layout-cell role="none" :class="[cellPadding, `${baseCss}-icon-cell`]" x-align="center" v-if="multiple">
                     <bc-icon :name="value.includes(item[valueKey]) ? iconMultipleChecked : iconMultipleUnchecked" :provider="iconProvider" />
                   </bc-table-layout-cell>
-                  <bc-table-layout-cell :class="[cellPadding]" x-align="left">
+                  <bc-table-layout-cell role="none" :class="[cellPadding]" x-align="left">
                     <bc-container :class="['truncate']" :style="item.style" v-text="item[labelKey]" />
                   </bc-table-layout-cell>
                 </bc-table-layout-row>
