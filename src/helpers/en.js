@@ -550,6 +550,39 @@ const en = {
     ideDev: [{ type: 'success', text: '  VITE ready in 312 ms' }, '  ➜  Local:   http://localhost:5173/'],
     ideBuild: ['vite building for production...', '✓ 42 modules transformed.', { type: 'success', text: '✓ built in 1.84s' }],
     overlaysTitle: 'Overlays',
+    orgChartTitle: 'Org chart',
+    orgChartHint: 'Drag to pan, Ctrl/⌘ + wheel or pinch to zoom, click a person to select them and the chevrons to fold a team; with the keyboard: Tab in, the arrow keys, Enter, + and -.',
+    orgChart: [{
+      key: 'ceo',
+      label: 'Founders',
+      members: [{ label: 'Amelia Hart', title: 'CEO' }, { label: 'Max Schneider', title: 'CTO' }],
+      children: [{
+        key: 'product',
+        label: 'Lena Fischer',
+        title: 'Head of Product',
+        children: [
+          { key: 'design', label: 'Oscar Lind', title: 'Design Lead' },
+          { key: 'research', label: 'Nora Berg', title: 'UX Research' }
+        ]
+      }, {
+        key: 'engineering',
+        label: 'Jonas Weber',
+        title: 'Head of Engineering',
+        children: [
+          { key: 'frontend', label: 'Yuki Tanaka', title: 'Frontend Lead' },
+          { key: 'backend', label: 'Samuel Okafor', title: 'Backend Lead' },
+          { key: 'platform', label: 'Ines Costa', title: 'Platform Lead' }
+        ]
+      }, {
+        key: 'operations',
+        label: 'Priya Raman',
+        title: 'Head of Operations',
+        children: [
+          { key: 'finance', label: 'Mateo García', title: 'Finance' },
+          { key: 'people', label: 'Clara Novak', title: 'People & Culture' }
+        ]
+      }]
+    }],
     pedalboardTitle: 'Pedalboard',
     pedalboardHint: 'Stomp the footswitches, rock the pitch pedal, tap a tempo and click a name for the controls: the pedals take the color picked above.',
     overlays: {

@@ -76,6 +76,7 @@ const PageBcLoadingOverlay = () => import('../pages/ui/loading-overlay.vue')
 const PageBcMeterGroup = () => import('../pages/ui/meter-group.vue')
 const PageBcMultilineEllipsis = () => import('../pages/ui/multiline-ellipsis.vue')
 const PageBcNotification = () => import('../pages/ui/notification.vue')
+const PageBcOrgChart = () => import('../pages/ui/org-chart.vue')
 const PageBcPager = () => import('../pages/ui/pager.vue')
 const PageBcPedalboard = () => import('../pages/ui/pedalboard.vue')
 const PageBcPopover = () => import('../pages/ui/popover.vue')
@@ -748,6 +749,14 @@ const routes = [{
   icon: 'message-badge-outline',
   name: 'PageBcNotification',
   meta: meta.notification
+}, {
+  path: '/ui/org-chart',
+  component: PageBcOrgChart,
+  render: true,
+  category: 'ui',
+  icon: 'sitemap',
+  name: 'PageBcOrgChart',
+  meta: meta.orgChart
 }, {
   path: '/ui/pager',
   component: PageBcPager,

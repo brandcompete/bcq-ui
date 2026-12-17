@@ -306,6 +306,22 @@
             </bc-bottom-sheet>
             <bc-command-palette v-model:visible="overlays.palette" :items="getLang.homePage.overlays.commands" :shortcut="null" :placeholder="getLang.homePage.overlays.palettePlaceholder" @select="onPaletteSelect" />
           </bc-card>
+          <!-- an org chart: pan, zoom, fold teams, select a person -->
+          <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.orgChartTitle }}</h3>
+            <bc-card elevation="none" :class="['overflow-hidden']">
+              <bc-org-chart
+                v-model:selected="orgChartSelected"
+                :aria-label="getLang.homePage.orgChartTitle"
+                :items="getLang.homePage.orgChart"
+                :color="accent"
+                selection-mode="single"
+                size="xs"
+                node-min-width="120px"
+                height="460px" />
+            </bc-card>
+            <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.orgChartHint }}</p>
+          </bc-card>
           <!-- a small pedalboard (the pedalboard page's second demo), every unit in the chosen color -->
           <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
             <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.pedalboardTitle }}</h3>
@@ -489,6 +505,7 @@ export default {
       terminalLines: [],
       release: null,
       accent: 'primary',
+      orgChartSelected: ['engineering'],
       // own copies of the small pedalboard's pedals plus the amp and cabinet: their v-models change them
       pedals: JSON.parse(JSON.stringify([
         ...this.$lang.stompBoxesSmall,

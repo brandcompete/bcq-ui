@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "pageTitle": "Org Chart for Vue3",
+    "keywords": [
+      "org chart",
+      "organization chart",
+      "organizational chart",
+      "organigram",
+      "hierarchy",
+      "family tree",
+      "tree diagram"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "size": [
+      "sm"
+    ],
+    "orientation": [
+      "vertical"
+    ],
+    "orientations": [
+      "vertical",
+      "horizontal"
+    ],
+    "selectionMode": [
+      "single"
+    ],
+    "selectionModes": [
+      "none",
+      "single",
+      "multiple"
+    ],
+    "collapsible": true,
+    "avatars": true,
+    "pannable": true,
+    "collapsed": [
+      "sales"
+    ],
+    "selected": [
+      "cto"
+    ],
+    "people": [
+      { "key": "ceo", "label": "Co-CEOs", "color": "primary", "members": [{ "label": "Amelia Hart", "title": "Co-CEO" }, { "label": "Max Schneider", "title": "Co-CEO" }] },
+      { "key": "cto", "parent": "ceo", "label": "Jonas Weber", "title": "Chief Technology Officer", "color": "info" },
+      { "key": "cfo", "parent": "ceo", "label": "Priya Raman", "title": "Chief Financial Officer", "color": "success" },
+      { "key": "coo", "parent": "ceo", "label": "Mateo García", "title": "Chief Operating Officer", "color": "caution" },
+      { "key": "eng", "parent": "cto", "label": "Lena Fischer", "title": "Head of Engineering" },
+      { "key": "design", "parent": "cto", "label": "Oscar Lind", "title": "Head of Design" },
+      { "key": "frontend", "parent": "eng", "label": "Yuki Tanaka", "title": "Frontend Lead" },
+      { "key": "backend", "parent": "eng", "label": "Samuel Okafor", "title": "Backend Lead" },
+      { "key": "ux", "parent": "design", "label": "Chloé Martin", "title": "UX Researcher" },
+      { "key": "accounting", "parent": "cfo", "label": "David Novak", "title": "Accounting" },
+      { "key": "controlling", "parent": "cfo", "label": "Hana Kim", "title": "Controlling", "disabled": true },
+      { "key": "sales", "parent": "coo", "label": "Elif Demir", "title": "Head of Sales" },
+      { "key": "sales-emea", "parent": "sales", "label": "Tom Becker", "title": "Sales EMEA" },
+      { "key": "sales-us", "parent": "sales", "label": "Grace Lee", "title": "Sales Americas" },
+      { "key": "sales-apac", "parent": "sales", "label": "Arjun Mehta", "title": "Sales APAC" },
+      { "key": "support", "parent": "coo", "label": "Nora Svensson", "title": "Customer Support" }
+    ],
+    "departments": {
+      "key": "company",
+      "label": "Becquerel Inc.",
+      "icon": "domain",
+      "children": [{
+        "key": "product",
+        "label": "Product",
+        "icon": "rocket-launch-outline",
+        "people": 42,
+        "children": [
+          { "key": "web", "label": "Web", "icon": "web", "people": 18 },
+          { "key": "mobile", "label": "Mobile", "icon": "cellphone", "people": 11 },
+          { "key": "platform", "label": "Platform", "icon": "server", "people": 13, "lazy": true }
+        ]
+      }, {
+        "key": "marketing",
+        "label": "Marketing",
+        "icon": "bullhorn-outline",
+        "people": 9,
+        "lazy": true
+      }, {
+        "key": "people-ops",
+        "label": "People",
+        "icon": "account-group-outline",
+        "people": 6
+      }]
+    },
+    "codeFiles": [{
+      "uri": "/code/org-chart.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/org-chart.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-org-chart": {
+      "props": {
+        "<code>v-model:</code>collapsed": ["Array", false, "undefined", "Keys of the collapsed nodes. Without it, items with <code>collapsed: true</code> start collapsed"],
+        "<code>v-model:</code>selected": ["Array", false, "[]", "Keys of the selected nodes (with <code>selection-mode</code> <code>single</code> or <code>multiple</code>)"],
+        "<code>v-model:</code>zoom": ["Number", false, 1, "Zoom factor, between <code>min-zoom</code> and <code>max-zoom</code>"],
+        "avatar-size": ["String", false, "40px", "Size of the built-in avatars"],
+        "avatars": ["Boolean", false, true, "Shows an avatar in the built-in node content: the item's <code>avatar</code> image, else its <code>icon</code>, else the initials of its <code>label</code>"],
+        "collapsible": ["Boolean", false, true, "Nodes with children get a toggle (showing the number of children while collapsed)"],
+        "color": ["String", false, "primary", "Color of the selected nodes and the default color of the avatars"],
+        "disabled": ["Boolean", false, false, "Disables the chart"],
+        "elevation": ["String", false, "sm", "Shadow of the nodes"],
+        "height": ["String", false, "undefined", "Height of the chart, e.g. <code>480px</code>; a taller chart scrolls. Without it the chart is as high as its content and scrolls only sideways"],
+        "icon-collapse": ["String", false, "chevron-up", "Toggle icon of an expanded node"],
+        "icon-expand": ["String", false, "chevron-down", "Toggle icon of a collapsed node whose children aren't loaded yet"],
+        "icon-loading": ["String", false, "loading", "Toggle icon while <code>load-children</code> runs"],
+        "icon-provider": ["String", false, "mdi", "Icon provider"],
+        "inert": ["Boolean", false, false, "Makes the chart inert"],
+        "item-children": ["String", false, "children", "Field holding an item's nested children"],
+        "item-key": ["String", false, "key", "Field holding an item's unique key (the index path is used without one)"],
+        "item-parent": ["String", false, "parent", "Field holding the key of an item's parent, for flat lists: top-level items whose parent key exists are placed under that item"],
+        "items": ["Array|Object", false, "[]", "The chart's data: nested items (<code>{ key, label, title, avatar, icon, color, members, class, disabled, selectable, collapsed, lazy, children }</code>; <code>members</code>, an array of <code>{ label, title, avatar, icon, color }</code>, puts several people side by side in one node, e.g. co-leads, with the <code>label</code> above them), a flat list of items with parent keys, or both. Several roots are drawn side by side"],
+        "labels": ["Object", false, "{}", "Built-in texts, for translations: <code>{ collapse, empty, expand }</code>"],
+        "level-gap": ["String", false, "40px", "Space between the levels"],
+        "line-color": ["String", false, "undefined", "Color of the connecting lines (any CSS color)"],
+        "line-style": ["String", false, "solid", "Style of the connecting lines: <code>solid</code>, <code>dashed</code>, <code>dotted</code>"],
+        "line-width": ["String", false, "1px", "Width of the connecting lines"],
+        "load-children": ["Function", false, "undefined", "Called with the item when a <code>lazy</code> node is opened for the first time; returns a Promise of its children"],
+        "max-zoom": ["Number", false, 2, "Largest zoom factor"],
+        "min-zoom": ["Number", false, 0.25, "Smallest zoom factor"],
+        "node-max-width": ["String", false, "220px", "Largest width of a node; longer texts wrap"],
+        "node-min-width": ["String", false, "140px", "Smallest width of a node"],
+        "orientation": ["String", false, "vertical", "<code>vertical</code> (top down) or <code>horizontal</code> (left to right)"],
+        "pannable": ["Boolean", false, true, "Dragging the chart with the mouse scrolls it, once it is larger than its box"],
+        "roundness": ["String", false, "md", "Roundness of the nodes"],
+        "selection-mode": ["String", false, "none", "<code>none</code>, <code>single</code> or <code>multiple</code>; items with <code>selectable: false</code> can't be selected"],
+        "sibling-gap": ["String", false, "16px", "Space between neighbouring nodes"],
+        "size": ["String", false, "sm", "Font size"],
+        "variant": ["String", false, "soft", "Color variant of the selected nodes"],
+        "wheel-zoom": ["Boolean", false, true, "Ctrl/⌘ + mouse wheel and trackpad pinches zoom the chart"]
+      },
+      "slots": {
+        "empty": ["Shown when there are no items"],
+        "node": ["Content of a node, replacing the avatar, label and title. Scope: <code>{ item, key, level, children, descendants, expanded, selected, disabled, loading, toggle }</code>"]
+      },
+      "events": {
+        "update:collapsed": ["Array", "Emitted on updating the <code>v-model:collapsed</code>"],
+        "update:selected": ["Array", "Emitted on updating the <code>v-model:selected</code>"],
+        "update:zoom": ["Number", "Emitted on updating the <code>v-model:zoom</code>"],
+        "node-click": ["Object", "A node was clicked (or Enter/Space pressed on it): <code>{ item, key, level, $event }</code>"],
+        "node-collapse": ["Object", "A node was collapsed: <code>{ item, key }</code>"],
+        "node-expand": ["Object", "A node was expanded or its lazy children loaded: <code>{ item, key }</code>"],
+        "node-select": ["Object", "A node was selected: <code>{ item, key }</code>"],
+        "node-unselect": ["Object", "A node was unselected: <code>{ item, key }</code>"]
+      },
+      "methods": {
+        "collapseAll()": ["undefined", "Collapses every node, so only the roots are shown"],
+        "expandAll()": ["undefined", "Expands every node"],
+        "fit()": ["undefined", "Zooms out until the whole chart fits (its height too when the chart has a <code>height</code>), never above 1"],
+        "resetZoom()": ["undefined", "Sets the zoom back to 1"],
+        "reveal(key)": ["undefined", "Expands the node's ancestors and scrolls the node into the middle of the chart"],
+        "scrollToNode(key, center, smooth)": ["undefined", "Scrolls the chart so the node is in view (<code>center</code>: in the middle)"],
+        "zoomIn()": ["undefined", "Zooms in one step"],
+        "zoomOut()": ["undefined", "Zooms out one step"]
+      }
+    }
+  }
+}

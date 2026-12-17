@@ -7854,6 +7854,284 @@
           }
         },
         {
+          "name": "BcOrgChart",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcOrgChart"
+          },
+          "description": "The <code>org-chart</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> draws a hierarchy, such as a company's reporting lines, as boxes joined by lines, top down or left to right. It takes a JSON feed as it comes: nested children, a flat list where each item names its parent's key, or both. Nodes show an avatar, name and title or your own content, collapse and load their children when first opened, and can be selected; the chart zooms, pans with the mouse and works with the keyboard. For long hierarchies in a list, use the <a href=\"https://bcq-ui.brandcompete.com/ui/treeview/\">treeview</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/org-chart/",
+          "props": [
+            {
+              "name": "avatar-size",
+              "type": "string",
+              "default": "'40px'",
+              "description": "Size of the built-in avatars"
+            },
+            {
+              "name": "avatars",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows an avatar in the built-in node content: the item's <code>avatar</code> image, else its <code>icon</code>, else the initials of its <code>label</code>"
+            },
+            {
+              "name": "collapsed",
+              "type": "any[]",
+              "description": "Keys of the collapsed nodes. Without it, items with <code>collapsed: true</code> start collapsed"
+            },
+            {
+              "name": "collapsible",
+              "type": "boolean",
+              "default": "true",
+              "description": "Nodes with children get a toggle (showing the number of children while collapsed)"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "Color of the selected nodes and the default color of the avatars"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the chart"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Shadow of the nodes"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "description": "Height of the chart, e.g. <code>480px</code>; a taller chart scrolls. Without it the chart is as high as its content and scrolls only sideways"
+            },
+            {
+              "name": "icon-collapse",
+              "type": "string",
+              "default": "'chevron-up'",
+              "description": "Toggle icon of an expanded node"
+            },
+            {
+              "name": "icon-expand",
+              "type": "string",
+              "default": "'chevron-down'",
+              "description": "Toggle icon of a collapsed node whose children aren't loaded yet"
+            },
+            {
+              "name": "icon-loading",
+              "type": "string",
+              "default": "'loading'",
+              "description": "Toggle icon while <code>load-children</code> runs"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Icon provider"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the chart inert"
+            },
+            {
+              "name": "item-children",
+              "type": "string",
+              "default": "'children'",
+              "description": "Field holding an item's nested children"
+            },
+            {
+              "name": "item-key",
+              "type": "string",
+              "default": "'key'",
+              "description": "Field holding an item's unique key (the index path is used without one)"
+            },
+            {
+              "name": "item-parent",
+              "type": "string",
+              "default": "'parent'",
+              "description": "Field holding the key of an item's parent, for flat lists: top-level items whose parent key exists are placed under that item"
+            },
+            {
+              "name": "items",
+              "type": [
+                "any[]",
+                "Record<string, any>"
+              ],
+              "default": "[]",
+              "description": "The chart's data: nested items (<code>{ key, label, title, avatar, icon, color, members, class, disabled, selectable, collapsed, lazy, children }</code>; <code>members</code>, an array of <code>{ label, title, avatar, icon, color }</code>, puts several people side by side in one node, e.g. co-leads, with the <code>label</code> above them), a flat list of items with parent keys, or both. Several roots are drawn side by side"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Built-in texts, for translations: <code>{ collapse, empty, expand }</code>"
+            },
+            {
+              "name": "level-gap",
+              "type": "string",
+              "default": "'40px'",
+              "description": "Space between the levels"
+            },
+            {
+              "name": "line-color",
+              "type": "string",
+              "description": "Color of the connecting lines (any CSS color)"
+            },
+            {
+              "name": "line-style",
+              "type": "string",
+              "default": "'solid'",
+              "description": "Style of the connecting lines: <code>solid</code>, <code>dashed</code>, <code>dotted</code>"
+            },
+            {
+              "name": "line-width",
+              "type": "string",
+              "default": "'1px'",
+              "description": "Width of the connecting lines"
+            },
+            {
+              "name": "load-children",
+              "type": "(...args: any[]) => any",
+              "description": "Called with the item when a <code>lazy</code> node is opened for the first time; returns a Promise of its children"
+            },
+            {
+              "name": "max-zoom",
+              "type": "number",
+              "default": "2",
+              "description": "Largest zoom factor"
+            },
+            {
+              "name": "min-zoom",
+              "type": "number",
+              "default": "0.25",
+              "description": "Smallest zoom factor"
+            },
+            {
+              "name": "node-max-width",
+              "type": "string",
+              "default": "'220px'",
+              "description": "Largest width of a node; longer texts wrap"
+            },
+            {
+              "name": "node-min-width",
+              "type": "string",
+              "default": "'140px'",
+              "description": "Smallest width of a node"
+            },
+            {
+              "name": "orientation",
+              "type": "string",
+              "default": "'vertical'",
+              "description": "<code>vertical</code> (top down) or <code>horizontal</code> (left to right)"
+            },
+            {
+              "name": "pannable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Dragging the chart with the mouse scrolls it, once it is larger than its box"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "Roundness of the nodes"
+            },
+            {
+              "name": "selected",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Keys of the selected nodes (with <code>selection-mode</code> <code>single</code> or <code>multiple</code>)"
+            },
+            {
+              "name": "selection-mode",
+              "type": "string",
+              "default": "'none'",
+              "description": "<code>none</code>, <code>single</code> or <code>multiple</code>; items with <code>selectable: false</code> can't be selected"
+            },
+            {
+              "name": "sibling-gap",
+              "type": "string",
+              "default": "'16px'",
+              "description": "Space between neighbouring nodes"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'soft'",
+              "description": "Color variant of the selected nodes"
+            },
+            {
+              "name": "wheel-zoom",
+              "type": "boolean",
+              "default": "true",
+              "description": "Ctrl/⌘ + mouse wheel and trackpad pinches zoom the chart"
+            },
+            {
+              "name": "zoom",
+              "type": "number",
+              "default": "1",
+              "description": "Zoom factor, between <code>min-zoom</code> and <code>max-zoom</code>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:collapsed",
+                "description": "Emitted on updating the <code>v-model:collapsed</code>"
+              },
+              {
+                "name": "update:selected",
+                "description": "Emitted on updating the <code>v-model:selected</code>"
+              },
+              {
+                "name": "update:zoom",
+                "description": "Emitted on updating the <code>v-model:zoom</code>"
+              },
+              {
+                "name": "node-click",
+                "description": "A node was clicked (or Enter/Space pressed on it): <code>{ item, key, level, $event }</code>"
+              },
+              {
+                "name": "node-collapse",
+                "description": "A node was collapsed: <code>{ item, key }</code>"
+              },
+              {
+                "name": "node-expand",
+                "description": "A node was expanded or its lazy children loaded: <code>{ item, key }</code>"
+              },
+              {
+                "name": "node-select",
+                "description": "A node was selected: <code>{ item, key }</code>"
+              },
+              {
+                "name": "node-unselect",
+                "description": "A node was unselected: <code>{ item, key }</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "empty",
+              "description": "Shown when there are no items"
+            },
+            {
+              "name": "node",
+              "description": "Content of a node, replacing the avatar, label and title. Scope: <code>{ item, key, level, children, descendants, expanded, selected, disabled, loading, toggle }</code>"
+            }
+          ]
+        },
+        {
           "name": "BcOtpInput",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

@@ -66,6 +66,7 @@ export { meta as loadingOverlay } from '../../public/data/pages/ui/loading-overl
 export { meta as meterGroup } from '../../public/data/pages/ui/meter-group.json'
 export { meta as multilineEllipsis } from '../../public/data/pages/ui/multiline-ellipsis.json'
 export { meta as notification } from '../../public/data/pages/ui/notification.json'
+export { meta as orgChart } from '../../public/data/pages/ui/org-chart.json'
 export { meta as pager } from '../../public/data/pages/ui/pager.json'
 export { meta as pedalboard } from '../../public/data/pages/ui/pedalboard.json'
 export { meta as popover } from '../../public/data/pages/ui/popover.json'

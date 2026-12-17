@@ -10129,6 +10129,261 @@ body
   cursor: default;
 }
 
+.bc-org-chart
+{
+  position: relative;
+  overflow: auto;
+  --bc-org-chart-line: var(--bc-org-chart-line-light, rgb(178, 180, 186));
+  --bc-org-chart-accent: var(--bc-org-chart-accent-light);
+}
+.bc-app-theme-dark .bc-org-chart
+{
+  --bc-org-chart-line: var(--bc-org-chart-line-dark, rgb(88, 90, 96));
+}
+.bc-app-theme-dark .bc-org-chart .bc-org-chart-node
+{
+  --bc-org-chart-accent: var(--bc-org-chart-accent-dark);
+}
+.bc-org-chart.bc-org-chart-pannable
+{
+  cursor: grab;
+}
+.bc-org-chart.bc-org-chart-panning,
+.bc-org-chart.bc-org-chart-panning *
+{
+  cursor: grabbing;
+  user-select: none;
+}
+.bc-org-chart .bc-org-chart-sizer
+{
+  position: relative;
+  margin: 0 auto;
+}
+.bc-org-chart .bc-org-chart-canvas
+{
+  width: max-content;
+  padding: 16px;
+  transform-origin: 0 0;
+}
+.bc-org-chart .bc-org-chart-canvas.bc-org-chart-canvas-measured
+{
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* the layout is written with logical properties; horizontal charts turn it by their writing mode, the nodes turn back */
+.bc-org-chart.bc-org-chart-horizontal .bc-org-chart-roots
+{
+  writing-mode: vertical-lr;
+}
+.bc-org-chart .bc-org-chart-tree
+{
+  position: relative;
+  display: flex;
+  justify-content: center;
+  inline-size: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bc-org-chart .bc-org-chart-tree .bc-org-chart-tree
+{
+  padding-block-start: calc(var(--bc-org-chart-level-gap) / 2);
+}
+.bc-org-chart .bc-org-chart-branch
+{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  padding-inline: calc(var(--bc-org-chart-sibling-gap) / 2);
+  outline: none;
+}
+.bc-org-chart .bc-org-chart-tree .bc-org-chart-tree > .bc-org-chart-branch
+{
+  padding-block-start: calc(var(--bc-org-chart-level-gap) / 2);
+}
+
+/* connectors: the line down from a parent, then each child's half of the bar above the children and its line down */
+.bc-org-chart .bc-org-chart-tree .bc-org-chart-tree::before
+{
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  block-size: calc(var(--bc-org-chart-level-gap) / 2);
+  margin-inline-start: calc(var(--bc-org-chart-line-width) / -2);
+  border-inline-start: var(--bc-org-chart-line-width) var(--bc-org-chart-line-style) var(--bc-org-chart-line);
+}
+.bc-org-chart .bc-org-chart-tree .bc-org-chart-tree > .bc-org-chart-branch::before,
+.bc-org-chart .bc-org-chart-tree .bc-org-chart-tree > .bc-org-chart-branch::after
+{
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 50%;
+  inline-size: 50%;
+  block-size: calc(var(--bc-org-chart-level-gap) / 2);
+  box-sizing: border-box;
+  border-block-start: var(--bc-org-chart-line-width) var(--bc-org-chart-line-style) var(--bc-org-chart-line);
+}
+.bc-org-chart .bc-org-chart-tree .bc-org-chart-tree > .bc-org-chart-branch::after
+{
+  inset-inline-start: 50%;
+  inset-inline-end: auto;
+  margin-inline-start: calc(var(--bc-org-chart-line-width) / -2);
+  border-inline-start: var(--bc-org-chart-line-width) var(--bc-org-chart-line-style) var(--bc-org-chart-line);
+}
+.bc-org-chart .bc-org-chart-tree .bc-org-chart-tree > .bc-org-chart-branch:first-child::before,
+.bc-org-chart .bc-org-chart-tree .bc-org-chart-tree > .bc-org-chart-branch:last-child::after
+{
+  border: 0 none;
+}
+.bc-org-chart .bc-org-chart-tree .bc-org-chart-tree > .bc-org-chart-branch:last-child::before
+{
+  margin-inline-end: calc(var(--bc-org-chart-line-width) / -2);
+  border-inline-end: var(--bc-org-chart-line-width) var(--bc-org-chart-line-style) var(--bc-org-chart-line);
+  border-start-end-radius: 8px;
+}
+.bc-org-chart .bc-org-chart-tree .bc-org-chart-tree > .bc-org-chart-branch:first-child::after
+{
+  border-start-start-radius: 8px;
+}
+.bc-org-chart .bc-org-chart-tree .bc-org-chart-tree > .bc-org-chart-branch:only-child::before
+{
+  display: none;
+}
+
+/* an only child is a last child too: no bar, but its line down comes back */
+.bc-org-chart .bc-org-chart-tree .bc-org-chart-tree > .bc-org-chart-branch:only-child::after
+{
+  border-block-start: 0 none;
+  border-inline-start: var(--bc-org-chart-line-width) var(--bc-org-chart-line-style) var(--bc-org-chart-line);
+  border-start-start-radius: 0;
+}
+.bc-org-chart .bc-org-chart-node
+{
+  position: relative;
+  writing-mode: horizontal-tb;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: var(--bc-org-chart-node-min-width);
+  max-width: var(--bc-org-chart-node-max-width);
+  padding: 12px 14px;
+  border: 1px solid var(--border-color-light);
+  overflow-wrap: anywhere;
+}
+.bc-org-chart .bc-org-chart-node:not(.bc-org-chart-node-selected)
+{
+  background: var(--card-background-light);
+}
+.bc-app-theme-dark .bc-org-chart .bc-org-chart-node
+{
+  border-color: var(--border-color-dark);
+}
+.bc-app-theme-dark .bc-org-chart .bc-org-chart-node:not(.bc-org-chart-node-selected)
+{
+  background: var(--card-background-dark);
+}
+.bc-org-chart .bc-org-chart-node.bc-org-chart-node-accent
+{
+  border-top: 3px solid var(--bc-org-chart-accent);
+}
+
+/* a box of several people: each one as wide as a node may be, divided by a line */
+.bc-org-chart .bc-org-chart-node.bc-org-chart-node-members
+{
+  max-width: none;
+}
+.bc-org-chart .bc-org-chart-member
+{
+  box-sizing: border-box;
+  min-width: calc(var(--bc-org-chart-node-min-width) - 28px);
+  max-width: var(--bc-org-chart-node-max-width);
+  padding: 0 12px;
+}
+.bc-org-chart .bc-org-chart-member + .bc-org-chart-member
+{
+  border-left: 1px solid var(--border-color-light);
+}
+.bc-app-theme-dark .bc-org-chart .bc-org-chart-member + .bc-org-chart-member
+{
+  border-left-color: var(--border-color-dark);
+}
+.bc-org-chart .bc-org-chart-node.bc-org-chart-node-disabled
+{
+  opacity: 0.5;
+}
+.bc-org-chart .bc-org-chart-branch:focus-visible > .bc-org-chart-node
+{
+  box-shadow: 0 0 0 2px var(--card-background-light), 0 0 0 4px currentColor;
+}
+.bc-app-theme-dark .bc-org-chart .bc-org-chart-branch:focus-visible > .bc-org-chart-node
+{
+  box-shadow: 0 0 0 2px var(--card-background-dark), 0 0 0 4px currentColor;
+}
+.bc-org-chart .bc-org-chart-label,
+.bc-org-chart .bc-org-chart-title
+{
+  display: block;
+  max-width: 100%;
+}
+.bc-org-chart .bc-org-chart-toggle
+{
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 50%;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  border: var(--bc-org-chart-line-width) solid var(--bc-org-chart-line);
+  background: var(--card-background-light);
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+.bc-app-theme-dark .bc-org-chart .bc-org-chart-toggle
+{
+  background: var(--card-background-dark);
+}
+.bc-org-chart.bc-org-chart-horizontal .bc-org-chart-toggle
+{
+  top: 50%;
+  left: 100%;
+}
+.bc-org-chart.bc-org-chart-horizontal .bc-org-chart-node.bc-org-chart-node-toggleable
+{
+  padding-right: 20px;
+}
+.bc-org-chart.bc-org-chart-horizontal .bc-org-chart-toggle-icon
+{
+  transform: rotate(-90deg);
+}
+.bc-org-chart .bc-org-chart-loading-icon
+{
+  animation: bc-org-chart-spin 0.8s linear infinite;
+}
+@keyframes bc-org-chart-spin
+{
+to
+  {
+    transform: rotate(360deg);
+}
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-org-chart .bc-org-chart-loading-icon
+  {
+    animation: none;
+}
+}
+
 .bc-otp-input .bc-text-field input
 {
   text-align: center;

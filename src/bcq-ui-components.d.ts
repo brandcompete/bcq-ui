@@ -1999,6 +1999,83 @@ declare module 'vue' {
       'onUpdate:value'?: (...args: any[]) => any
       onChange?: (...args: any[]) => any
     }>
+    BcOrgChart: DefineComponent<{
+      /** @default '40px' */
+      avatarSize?: string
+      /** @default true */
+      avatars?: boolean
+      collapsed?: any[]
+      /** @default true */
+      collapsible?: boolean
+      /** @default 'primary' */
+      color?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default 'sm' */
+      elevation?: string
+      height?: string
+      /** @default 'chevron-up' */
+      iconCollapse?: string
+      /** @default 'chevron-down' */
+      iconExpand?: string
+      /** @default 'loading' */
+      iconLoading?: string
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default false */
+      inert?: boolean
+      /** @default 'children' */
+      itemChildren?: string
+      /** @default 'key' */
+      itemKey?: string
+      /** @default 'parent' */
+      itemParent?: string
+      items?: any[] | Record<string, any>
+      labels?: Record<string, any>
+      /** @default '40px' */
+      levelGap?: string
+      lineColor?: string
+      /** @default 'solid' */
+      lineStyle?: string
+      /** @default '1px' */
+      lineWidth?: string
+      loadChildren?: (...args: any[]) => any
+      /** @default 2 */
+      maxZoom?: number
+      /** @default 0.25 */
+      minZoom?: number
+      /** @default '220px' */
+      nodeMaxWidth?: string
+      /** @default '140px' */
+      nodeMinWidth?: string
+      /** @default 'vertical' */
+      orientation?: string
+      /** @default true */
+      pannable?: boolean
+      /** @default 'md' */
+      roundness?: string
+      selected?: any[]
+      /** @default 'none' */
+      selectionMode?: string
+      /** @default '16px' */
+      siblingGap?: string
+      /** @default 'sm' */
+      size?: string
+      /** @default 'soft' */
+      variant?: string
+      /** @default true */
+      wheelZoom?: boolean
+      /** @default 1 */
+      zoom?: number
+      'onUpdate:collapsed'?: (...args: any[]) => any
+      'onUpdate:selected'?: (...args: any[]) => any
+      'onUpdate:zoom'?: (...args: any[]) => any
+      onNodeClick?: (...args: any[]) => any
+      onNodeCollapse?: (...args: any[]) => any
+      onNodeExpand?: (...args: any[]) => any
+      onNodeSelect?: (...args: any[]) => any
+      onNodeUnselect?: (...args: any[]) => any
+    }>
     BcOtpInput: DefineComponent<{
       rules?: any[]
       /** @default 'blur' */
@@ -3494,6 +3571,7 @@ export declare const BcMultilineEllipsis: GlobalComponents['BcMultilineEllipsis'
 export declare const BcNavigatorOnline: GlobalComponents['BcNavigatorOnline']
 export declare const BcNotification: GlobalComponents['BcNotification']
 export declare const BcNumberField: GlobalComponents['BcNumberField']
+export declare const BcOrgChart: GlobalComponents['BcOrgChart']
 export declare const BcOtpInput: GlobalComponents['BcOtpInput']
 export declare const BcPager: GlobalComponents['BcPager']
 export declare const BcPedalboard: GlobalComponents['BcPedalboard']
