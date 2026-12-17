@@ -306,6 +306,28 @@
             </bc-bottom-sheet>
             <bc-command-palette v-model:visible="overlays.palette" :items="getLang.homePage.overlays.commands" :shortcut="null" :placeholder="getLang.homePage.overlays.palettePlaceholder" @select="onPaletteSelect" />
           </bc-card>
+          <!-- a small pedalboard (the pedalboard page's second demo), every unit in the chosen color -->
+          <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.pedalboardTitle }}</h3>
+            <bc-container :class="[`${baseCss}-pedalboard`]">
+              <bc-pedalboard size="xs" :columns="4">
+                <bc-stomp-box
+                  v-for="pedal in pedals"
+                  :key="pedal.name"
+                  v-model:on="pedal.on"
+                  v-model:controls="pedal.controls"
+                  v-model:expression="pedal.expression"
+                  v-model:tempo="pedal.tempo"
+                  :type="pedal.type"
+                  :tap-tempo="!!pedal.tapTempo"
+                  :footswitch="pedal.footswitch || 'latch'"
+                  :name="pedal.name"
+                  :model="pedal.model"
+                  :color="accent" />
+              </bc-pedalboard>
+            </bc-container>
+            <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.pedalboardHint }}</p>
+          </bc-card>
         </bc-container>
       </bc-container>
     </section>
@@ -467,6 +489,11 @@ export default {
       terminalLines: [],
       release: null,
       accent: 'primary',
+      // own copies of the small pedalboard's pedals plus the amp and cabinet: their v-models change them
+      pedals: JSON.parse(JSON.stringify([
+        ...this.$lang.stompBoxesSmall,
+        ...this.$lang.stompBoxes.filter(unit => ['amp', 'cabinet'].includes(unit.type))
+      ])),
       // the hero's particles: the brand's green and blue, with the showcase's accent mixed in (setParticleColors())
       particleColors: PARTICLE_COLORS,
       // the cursor glow; its position is set on the element, not in the state (see onPointerMove())
@@ -1287,6 +1314,14 @@ export default {
 .home .home-overlays .bc-btn
 {
   width: 100%;
+}
+
+/* the pedalboard: centered; the chain wraps its pedals into rows */
+.home .home-pedalboard
+{
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0 0.5rem;
 }
 
 .home .home-meter-dot

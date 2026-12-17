@@ -118,6 +118,246 @@ const en = {
   cssVariablesEditorInfo: 'This is a visual editor for the variables.css file of Becquerel UI. You can modify the file and then download and replace the one in your project.',
   skipToContent: 'Skip to content',
   backToTop: 'Back to top',
+  // the stomp box demo page and the home page: an effect chain in the usual effect colors, from the guitar (a volume
+  // pedal first) to the amp
+  // the small pedalboard (the home page): in the color picked there, followed by the amp and cabinet of stompBoxes
+  stompBoxesSmall: [
+    {
+      name: 'Pitch',
+      model: 'BQ-PS9',
+      type: 'expression',
+      on: true,
+      expression: 50,
+      controls: [
+        { name: 'mix', label: 'Mix', value: 7 },
+        { name: 'interval', label: 'Interval', min: -12, max: 12, step: 1, value: 12 }
+      ]
+    },
+    {
+      name: 'Tremolo',
+      model: 'BQ-TR4',
+      on: true,
+      tapTempo: true,
+      tempo: 120,
+      controls: [
+        { name: 'depth', label: 'Depth', value: 6 },
+        { name: 'wave', label: 'Wave', type: 'selector', options: ['sine', 'square', 'ramp'], value: 'sine' },
+        { name: 'shape', label: 'Shape', type: 'toggle', options: ['soft', 'mid', 'hard'], value: 'mid' }
+      ]
+    },
+    {
+      name: 'Boost',
+      model: 'BQ-BS1',
+      on: false,
+      footswitch: 'momentary',
+      controls: [
+        { name: 'gain', label: 'Gain', value: 7 }
+      ]
+    },
+    {
+      name: 'Gate',
+      model: 'BQ-NG3',
+      on: true,
+      controls: [
+        { name: 'threshold', label: 'Thresh', value: 4 },
+        { name: 'decay', label: 'Decay', value: 3 }
+      ]
+    }
+  ],
+  stompBoxes: [
+    // display only: a real tuner would set note and cents from the guitar's pitch
+    {
+      name: 'Tuner',
+      model: 'BQ-TU3',
+      type: 'tuner',
+      color: '#202326',
+      on: true,
+      note: 'A',
+      cents: -8,
+      controls: []
+    },
+    {
+      name: 'Volume',
+      model: 'BQ-V2',
+      type: 'expression',
+      color: '#c9ccd1',
+      on: true,
+      expression: 80,
+      controls: []
+    },
+    {
+      name: 'Wah',
+      model: 'BQ-W1',
+      type: 'expression',
+      color: '#2b2b2b',
+      on: true,
+      expression: 40,
+      controls: [
+        { name: 'q', label: 'Q', value: 6 }
+      ]
+    },
+    {
+      name: 'Compressor',
+      model: 'BQ-CP7',
+      color: '#2d5bd3',
+      on: true,
+      controls: [
+        { name: 'level', label: 'Level', value: 6 },
+        { name: 'tone', label: 'Tone', value: 5 },
+        { name: 'attack', label: 'Attack', value: 4 },
+        { name: 'sustain', label: 'Sustain', value: 7 }
+      ]
+    },
+    {
+      name: 'Harmonizer',
+      model: 'BQ-HM2',
+      color: '#5b5fc7',
+      on: false,
+      controls: [
+        { name: 'interval', label: 'Interval', min: -12, max: 12, step: 1, value: 4 },
+        { name: 'mix', label: 'Mix', value: 5 },
+        { name: 'level', label: 'Level', value: 6 }
+      ]
+    },
+    {
+      name: 'Overdrive',
+      model: 'BQ-OD3',
+      color: '#f6c700',
+      on: true,
+      controls: [
+        { name: 'level', label: 'Level', value: 6 },
+        { name: 'tone', label: 'Tone', value: 5 },
+        { name: 'drive', label: 'Drive', value: 7 }
+      ]
+    },
+    {
+      name: 'Distortion',
+      model: 'BQ-DX5',
+      color: '#f2711c',
+      on: false,
+      controls: [
+        { name: 'level', label: 'Level', value: 5 },
+        { name: 'tone', label: 'Tone', value: 6.5 },
+        { name: 'dist', label: 'Dist', value: 8 },
+        { name: 'mode', label: 'Mode', type: 'toggle', options: ['vintage', 'modern'], value: 'modern' }
+      ]
+    },
+    {
+      name: 'Noise Gate',
+      model: 'BQ-NG3',
+      color: '#5a5f66',
+      on: true,
+      controls: [
+        { name: 'threshold', label: 'Thresh', value: 4 },
+        { name: 'decay', label: 'Decay', value: 3 }
+      ]
+    },
+    {
+      name: 'Chorus',
+      model: 'BQ-CH2',
+      color: '#4ea6dc',
+      on: true,
+      controls: [
+        { name: 'level', label: 'Level', value: 5 },
+        { name: 'rate', label: 'Rate', value: 3 },
+        { name: 'depth', label: 'Depth', value: 6 }
+      ]
+    },
+    {
+      name: 'Phaser',
+      model: 'BQ-PH4',
+      color: '#d9352a',
+      on: false,
+      controls: [
+        { name: 'rate', label: 'Rate', value: 4 },
+        { name: 'depth', label: 'Depth', value: 7 },
+        { name: 'res', label: 'Res', value: 5 }
+      ]
+    },
+    {
+      name: 'Flanger',
+      model: 'BQ-FL6',
+      color: '#7b3fa0',
+      on: false,
+      controls: [
+        { name: 'manual', label: 'Manual', value: 5 },
+        { name: 'depth', label: 'Depth', value: 6 },
+        { name: 'rate', label: 'Rate', value: 3 },
+        { name: 'res', label: 'Res', value: 7 }
+      ]
+    },
+    // the amp and its cabinet (an IR loader's controls): the amp's controls open in a dialog
+    {
+      name: 'Half-Life 50',
+      model: 'Becquerel amp',
+      type: 'amp',
+      color: '#cdb67c',
+      on: true,
+      controls: [
+        { name: 'channel', label: 'Channel', type: 'toggle', options: ['clean', 'crunch', 'lead'], value: 'crunch' },
+        { name: 'bright', label: 'Bright', type: 'toggle', value: false },
+        { name: 'gain', label: 'Gain', value: 6 },
+        { name: 'bass', label: 'Bass', value: 5 },
+        { name: 'middle', label: 'Middle', value: 6.5 },
+        { name: 'treble', label: 'Treble', value: 7 },
+        { name: 'presence', label: 'Presence', value: 5 },
+        { name: 'reverb', label: 'Reverb', value: 3 },
+        { name: 'master', label: 'Master', value: 4 }
+      ]
+    },
+    {
+      name: 'Half-Life 212',
+      model: 'Cabinet · IR',
+      type: 'cabinet',
+      color: '#cdb67c',
+      on: true,
+      controls: [
+        { name: 'ir', label: 'IR', type: 'toggle', options: ['4x12', '2x12', '1x12'], value: '2x12' },
+        { name: 'mic', label: 'Mic', type: 'toggle', options: ['57', '121'], value: '57' },
+        { name: 'level', label: 'Level', value: 6 }
+      ]
+    },
+    {
+      name: 'Reverb',
+      model: 'BQ-RV6',
+      color: '#1d6f7a',
+      on: true,
+      controls: [
+        { name: 'mix', label: 'Mix', value: 4 },
+        { name: 'tone', label: 'Tone', value: 6 },
+        { name: 'decay', label: 'Decay', value: 7 }
+      ]
+    },
+    {
+      name: 'Delay',
+      model: 'BQ-DL8',
+      color: '#3fae5a',
+      on: true,
+      tapTempo: true,
+      tempo: 96,
+      controls: [
+        { name: 'level', label: 'Level', value: 5 },
+        { name: 'repeat', label: 'Repeat', value: 6 },
+        { name: 'type', label: 'Type', type: 'toggle', options: ['digital', 'analog', 'tape'], value: 'analog' }
+      ]
+    },
+    {
+      name: 'EQ',
+      model: 'BQ-EQ5',
+      color: '#d6336c',
+      on: true,
+      // a graphic EQ: seven faders, ±15 dB
+      controls: [
+        { name: '100', label: '100', type: 'fader', min: -15, max: 15, step: 1, value: 4 },
+        { name: '200', label: '200', type: 'fader', min: -15, max: 15, step: 1, value: 2 },
+        { name: '400', label: '400', type: 'fader', min: -15, max: 15, step: 1, value: -3 },
+        { name: '800', label: '800', type: 'fader', min: -15, max: 15, step: 1, value: -5 },
+        { name: '1.6k', label: '1.6k', type: 'fader', min: -15, max: 15, step: 1, value: 0 },
+        { name: '3.2k', label: '3.2k', type: 'fader', min: -15, max: 15, step: 1, value: 3 },
+        { name: '6.4k', label: '6.4k', type: 'fader', min: -15, max: 15, step: 1, value: 5 }
+      ]
+    }
+  ],
   homePage: {
     whatsNew: 'What\'s new',
     marqueeLabel: 'All components and directives',
@@ -310,6 +550,8 @@ const en = {
     ideDev: [{ type: 'success', text: '  VITE ready in 312 ms' }, '  ➜  Local:   http://localhost:5173/'],
     ideBuild: ['vite building for production...', '✓ 42 modules transformed.', { type: 'success', text: '✓ built in 1.84s' }],
     overlaysTitle: 'Overlays',
+    pedalboardTitle: 'Pedalboard',
+    pedalboardHint: 'Stomp the footswitches, rock the pitch pedal, tap a tempo and click a name for the controls: the pedals take the color picked above.',
     overlays: {
       hint: 'Dialogs, sheets, toasts, notifications, a command palette and popovers, one click each.',
       dialog: 'Dialog',

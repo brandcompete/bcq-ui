@@ -170,55 +170,6 @@
     }, {
       "label": "Master",
       "value": 3
-    }],
-    "pedals": [{
-      "name": "Drive",
-      "model": "BQ-D1",
-      "color": "#f6c700",
-      "text": "#1b1405",
-      "on": true,
-      "knobs": [{
-        "label": "Level",
-        "value": 6
-      }, {
-        "label": "Tone",
-        "value": 5
-      }, {
-        "label": "Drive",
-        "value": 7
-      }]
-    }, {
-      "name": "Distortion",
-      "model": "BQ-D2",
-      "color": "#f2711c",
-      "text": "#1f0c02",
-      "on": false,
-      "knobs": [{
-        "label": "Level",
-        "value": 5
-      }, {
-        "label": "Tone",
-        "value": 6.5
-      }, {
-        "label": "Dist",
-        "value": 8
-      }]
-    }, {
-      "name": "Chorus",
-      "model": "BQ-C1",
-      "color": "#4ea6dc",
-      "text": "#06192b",
-      "on": true,
-      "knobs": [{
-        "label": "Level",
-        "value": 5
-      }, {
-        "label": "Rate",
-        "value": 3
-      }, {
-        "label": "Depth",
-        "value": 6
-      }]
     }]
   },
   "documentation": {

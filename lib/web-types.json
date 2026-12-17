@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.25.1",
+  "version": "3.26.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -6469,7 +6469,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcKnob"
           },
-          "description": "The <code>knob</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">component</a> is a rotary control for values in a range, such as volume, gain or a thermostat. Users turn it by dragging around its center (or up and down with <code>drag-mode=\"vertical\"</code>), with the mouse wheel, or with the arrow, Page Up/Down, Home and End keys. The value is a <code>v-model</code> between <code>min</code> and <code>max</code> in <code>step</code>s, shown in the middle and formatted by <code>value-template</code>; the default slot can replace it. <code>angle-range</code>, tick marks, sizes and the UI colors shape its look; <code>appearance=\"cap\"</code> draws a physical knob instead, as on the amp and pedals below. Screen readers announce it as a slider.",
+          "description": "The <code>knob</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">component</a> is a rotary control for values in a range, such as volume, gain or a thermostat. Users turn it by dragging around its center (or up and down with <code>drag-mode=\"vertical\"</code>), with the mouse wheel, or with the arrow, Page Up/Down, Home and End keys. The value is a <code>v-model</code> between <code>min</code> and <code>max</code> in <code>step</code>s, shown in the middle and formatted by <code>value-template</code>; the default slot can replace it. <code>angle-range</code>, tick marks, sizes and the UI colors shape its look; <code>appearance=\"cap\"</code> draws a physical knob instead, as on the amp below and the <a href=\"https://bcq-ui.brandcompete.com/ui/pedalboard/\">pedalboard</a>'s pedals. Screen readers announce it as a slider.",
           "doc-url": "https://bcq-ui.brandcompete.com/forms/knob/",
           "props": [
             {
@@ -8146,6 +8146,194 @@
               }
             ]
           }
+        },
+        {
+          "name": "BcPedalboard",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcPedalboard"
+          },
+          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog, and <code>battle-worn</code> pedals have chipped paint and scratches.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/pedalboard/",
+          "props": [
+            {
+              "name": "cable-color",
+              "type": "string",
+              "default": "'#1c1c1c'",
+              "description": "Any CSS color, for the cables"
+            },
+            {
+              "name": "cable-colors",
+              "type": "any[]",
+              "default": "[]",
+              "description": "CSS colors for the cables in signal order (the guitar's first), repeated when there are more cables; instead of <code>cable-color</code>"
+            },
+            {
+              "name": "cables",
+              "type": "boolean",
+              "default": "true",
+              "description": "Draws the patch cables between the pedals and plugs them into the jacks"
+            },
+            {
+              "name": "columns",
+              "type": "number",
+              "description": "At most this many pedals in a row (fewer where there is no room): the pedalboard is as wide as that many pedals and their gaps, centered"
+            },
+            {
+              "name": "direction",
+              "type": "string",
+              "default": "'ltr'",
+              "description": "<code>ltr</code>: the signal runs from left to right, the first pedal is on the left; <code>rtl</code>: from right to left, as on a real board seen from above (pedals have their input jack on the right). The pedals' jacks follow it"
+            },
+            {
+              "name": "empty-slots",
+              "type": "number",
+              "default": "0",
+              "description": "The number of empty places, outlined as large as a pedal and numbered by their place on the board from 1 (on a <code>surface</code>, the room left for more): after the pedals, and where a pedal was removed or moved away (the pedals after it keep their places); it changes when a pedal is removed (+1) or put into an empty slot (-1). Fill them through the <code>empty</code> slot, e.g. with a button adding a pedal"
+            },
+            {
+              "name": "end-cables",
+              "type": "boolean",
+              "default": "true",
+              "description": "Also draws the cables at the ends: into the first pedal's input from the <code>input-icon</code> and out of the last pedal's output to the <code>output-icon</code>"
+            },
+            {
+              "name": "gaps",
+              "type": "any[]",
+              "description": "The empty slots among the pedals, by number (from 1), e.g. <code>[1]</code> for one before the first pedal; the chain updates it when a pedal is removed or moved into an empty slot, so a layout can be saved and restored. They count in <code>empty-slots</code>, the rest of which follow the last pedal"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon font of <code>input-icon</code> and <code>output-icon</code>"
+            },
+            {
+              "name": "input-icon",
+              "type": "string",
+              "default": "'guitar-electric'",
+              "description": "The source at the start of the chain, a button (<code>input-click</code>) where the lead cable into the first pedal starts; empty for none"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over the defaults: <code>{ chain: 'Effect chain', input: 'Input', output: 'Output', remove: 'Drop here to remove', slot: 'Empty slot {number}' }</code> (the group's, the input/output buttons' and the selectable slots' names, the remove zone's text)"
+            },
+            {
+              "name": "output-icon",
+              "type": "string",
+              "default": "'speaker-multiple'",
+              "description": "The destination at the end of the chain, a button (<code>output-click</code>) where the lead cable out of the last pedal ends; empty for none"
+            },
+            {
+              "name": "removable",
+              "type": "boolean",
+              "default": "false",
+              "description": "With <code>reorderable</code>, a red zone across the bottom of the screen appears while a pedal is dragged: dropping it there (or Delete on its footswitch) emits <code>remove</code>, and the app removes the pedal from its array; an empty slot stays in its place"
+            },
+            {
+              "name": "remove-icon",
+              "type": "string",
+              "default": "'delete-outline'",
+              "description": "The icon of the remove zone (<code>icon-provider</code>)"
+            },
+            {
+              "name": "reorderable",
+              "type": "boolean",
+              "default": "false",
+              "description": "The pedals can be dragged by their enclosure to another place in the chain (a dashed outline shows where it will land, the other pedals make room), or moved with Alt + the arrow keys on their footswitch; the chain emits <code>reorder</code>, and the app moves the pedal in its array. Dropped on an empty slot, the pedal takes that place and leaves its own empty"
+            },
+            {
+              "name": "selectable-slots",
+              "type": "boolean",
+              "default": "false",
+              "description": "A click (or Enter/Space) on an empty slot selects it, again deselects it (<code>v-model:selected-slot</code>); <code>insertPedal()</code> fills the selected slot first, e.g. from a click on a palette of spare pedals"
+            },
+            {
+              "name": "selected-slot",
+              "type": "number",
+              "description": "With <code>selectable-slots</code>: the number of the selected empty slot (as shown, from 1), or <code>null</code>; it clears when that slot is filled"
+            },
+            {
+              "name": "signal-color",
+              "type": "string",
+              "default": "'#e8f7ff'",
+              "description": "Any CSS color, for the <code>signal-flow</code> pulses before the first pedal that is on"
+            },
+            {
+              "name": "signal-flow",
+              "type": "boolean",
+              "default": "false",
+              "description": "Pulses run along the cables in the signal's direction, after each pedal that is on in that pedal's color, so the chain shows which effects color the sound (still pulses under reduced motion)"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'md'",
+              "description": "<code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code> or <code>xl</code>: the size of the gaps and cables, and of the pedals without a <code>size</code> of their own"
+            },
+            {
+              "name": "surface",
+              "type": "boolean",
+              "default": "false",
+              "description": "Puts the pedals on a pedalboard surface: an aluminium frame and dark carpet on slats"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "change",
+                "description": "<code>{ type, index, pedal: { name, model }, ... }</code>: every event of the pedals, repeated by the chain, with the pedal's index in the signal order. <code>type</code> is <code>on</code>, <code>expression</code>, <code>tempo</code> (with <code>value</code>), <code>control-input</code>, <code>control-change</code> (with <code>name</code> and <code>value</code>), <code>expression-change</code> (with <code>value</code>) or <code>hold</code>"
+              },
+              {
+                "name": "clear",
+                "description": "<code>{ pedals: [{ name, model }] }</code>: <code>removeAll()</code> took every pedal off the board; the app empties its array"
+              },
+              {
+                "name": "input-click",
+                "description": "The <code>input-icon</code> was clicked"
+              },
+              {
+                "name": "insert",
+                "description": "<code>{ index, data }</code>: a new pedal was dragged in (<code>startInsert()</code>), added with <code>insertPedal()</code> or through an empty slot's <code>insert()</code>; the app puts its pedal made from <code>data</code> at <code>index</code> in its array"
+              },
+              {
+                "name": "output-click",
+                "description": "The <code>output-icon</code> was clicked"
+              },
+              {
+                "name": "remove",
+                "description": "<code>{ index, pedal: { name, model } }</code>: a pedal was dropped on the remove zone or Delete was pressed on its footswitch (<code>removable</code>); the app removes it from its array"
+              },
+              {
+                "name": "reorder",
+                "description": "<code>{ from, to, order }</code>, emitted when a pedal was dropped at another place, moved into an empty slot or moved with the keyboard: <code>from</code> and <code>to</code> are the moved pedal's old and new index in signal order, <code>order</code> every pedal's old index in the new order, so the app can replace its array, e.g. <code>pedals = order.map(index =&gt; pedals[index])</code> (or move the one item: <code>pedals.splice(to, 0, pedals.splice(from, 1)[0])</code>)"
+              },
+              {
+                "name": "update:empty-slots",
+                "description": "Emitted on updating the <code>v-model:empty-slots</code>"
+              },
+              {
+                "name": "update:gaps",
+                "description": "Emitted on updating the <code>v-model:gaps</code>"
+              },
+              {
+                "name": "update:selected-slot",
+                "description": "Emitted on updating the <code>v-model:selected-slot</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "The <code>&lt;bc-stomp-box&gt;</code>es, in signal order (the reading and Tab order too): the guitar goes into the first one, the last one goes to the amp"
+            },
+            {
+              "name": "empty",
+              "description": "The content of each empty slot, with <code>{ index, number, selected, insert }</code>: <code>index</code> is where a pedal put there goes in the signal order, <code>number</code> the slot's place on the board (from 1), <code>selected</code> whether it is the selected slot, <code>insert(data)</code> fills it (the chain emits <code>insert</code> with the data); without it the empty slots are hidden from screen readers"
+            }
+          ]
         },
         {
           "name": "BcPopover",
@@ -10391,6 +10579,210 @@
             {
               "name": "default",
               "description": "The step content, shown while the step is the current one"
+            }
+          ]
+        },
+        {
+          "name": "BcStompBox",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcStompBox"
+          },
+          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog, and <code>battle-worn</code> pedals have chipped paint and scratches.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/pedalboard/",
+          "props": [
+            {
+              "name": "aspect-ratio",
+              "type": "string",
+              "description": "The enclosure's proportions, e.g. <code>'1/1'</code>; by default <code>'4/7'</code>, a compact pedal's, for every type but the amp head (<code>'13/8'</code>) and the cabinet (<code>'1/1'</code>), so all pedals have the same size. Content that needs more room makes it taller"
+            },
+            {
+              "name": "battle-worn",
+              "type": "boolean",
+              "default": "false",
+              "description": "Chipped paint, scratches, rubbed edges, boot wear around the footswitch and a partly rubbed-off name"
+            },
+            {
+              "name": "cents",
+              "type": "number",
+              "default": "0",
+              "description": "<code>type=\"tuner\"</code>: how far the note is off, -50 to 50 (lights a segment of the meter, the middle one green within 3 cents)"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The enclosure's color: one of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a> (with its own lettering color, following the theme) or any CSS color (the lettering is then dark or white, whichever contrasts better)"
+            },
+            {
+              "name": "controls",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The controls: <code>{ name, label, type, min, max, step, ticks, options, value, disabled }</code> objects (<code>ticks</code> overrides the pedal's for a knob). <code>type</code> is <code>knob</code> (default; 0 to 10 in steps of 0.1 unless set), <code>selector</code> (a knob with click stops, the <code>options</code>' labels around it), <code>toggle</code> (a 2 or 3-way mini switch between the <code>options</code>, off/on without them) or <code>fader</code> (a vertical slider, as on a graphic EQ; a pedal with only faders has up to eight in a row). <code>options</code> are strings/numbers or <code>{ value, label }</code>. The v-model gets a new array with the changed control's new <code>value</code>"
+            },
+            {
+              "name": "direction",
+              "type": "string",
+              "description": "<code>ltr</code> (input jack on the left, output on the right) or <code>rtl</code> (the other way round, as on real pedals); inside a <code>&lt;bc-pedalboard&gt;</code> the chain's direction, else <code>ltr</code>"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "The footswitch, knobs and treadle can't be used"
+            },
+            {
+              "name": "expression",
+              "type": "number",
+              "default": "0",
+              "description": "With <code>type=\"expression\"</code>: the treadle's position from 0 (heel down) to 100 (toe down)"
+            },
+            {
+              "name": "footswitch",
+              "type": "string",
+              "default": "'latch'",
+              "description": "<code>latch</code>: a press turns the effect on or off; <code>momentary</code>: it is on only while the footswitch is held (a boost or a kill switch). A long press emits <code>hold</code> instead of switching"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the pedal inert"
+            },
+            {
+              "name": "input-jack",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the input jack, on the side the signal comes from (see <code>direction</code>)"
+            },
+            {
+              "name": "knob-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Props for every <a href='https://bcq-ui.brandcompete.com/forms/knob/'>knob</a>, merged over the pedal's defaults (<code>appearance: 'cap'</code>, <code>size: 'xs'</code>, 0 to 10 in steps of 0.1), e.g. <code>{ capColor: '#eee', showTicks: true }</code>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over <code>{ pedal: 'pedal', footswitch: 'on', led: 'check', input: 'in', output: 'out', expression: 'expression', tap: 'tap', tempo: '{bpm} BPM', amp: 'amplifier', cabinet: 'cabinet', controls: 'controls', power: 'power', tuner: 'tuner', cents: '{note}, {cents} cents' }</code>: <code>led</code>, <code>input</code>, <code>output</code> and <code>tap</code> are printed on the pedal (an empty <code>led</code> hides the LED's caption), the others name the pedal, its footswitch and its treadle for screen readers, after the <code>name</code>"
+            },
+            {
+              "name": "led-color",
+              "type": "string",
+              "default": "'#ff3b1f'",
+              "description": "Any CSS color, for the LED"
+            },
+            {
+              "name": "model",
+              "type": "string",
+              "description": "The model, printed under the name"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The pedal's name, printed in large letters, e.g. <code>Overdrive</code>"
+            },
+            {
+              "name": "note",
+              "type": "string",
+              "default": "'E'",
+              "description": "<code>type=\"tuner\"</code>: the note on the screen. The tuner only shows it: the app sets it (and <code>cents</code>) from the guitar's pitch"
+            },
+            {
+              "name": "on",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the effect is on: the footswitch toggles it and the LED shows it"
+            },
+            {
+              "name": "output-jack",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the output jack, on the side the signal goes to (see <code>direction</code>)"
+            },
+            {
+              "name": "seed",
+              "type": "number",
+              "description": "Picks one of the battle wear patterns; by default it comes from the name, model and color, so a pedal always looks the same"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "description": "<code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code> or <code>xl</code>; inside a <code>&lt;bc-pedalboard&gt;</code> the chain's size, else <code>md</code>"
+            },
+            {
+              "name": "tap-tempo",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds a small tap switch next to the footswitch: its taps set <code>v-model:tempo</code> (the average of the last intervals), announced to screen readers"
+            },
+            {
+              "name": "tempo",
+              "type": "number",
+              "description": "A tempo in beats per minute: the LED blinks at it while the pedal is on (e.g. a delay's or tremolo's speed); with <code>tap-tempo</code> the taps set it"
+            },
+            {
+              "name": "text-color",
+              "type": "string",
+              "description": "Any CSS color, for the lettering, instead of the one that comes with <code>color</code>"
+            },
+            {
+              "name": "ticks",
+              "type": [
+                "boolean",
+                "number"
+              ],
+              "default": "false",
+              "description": "Ticks around the knobs (not the selectors), printed in the lettering color: <code>true</code> for every tenth of the range, a number for that many steps; a control's own <code>ticks</code> overrides it"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "default": "'stomp'",
+              "description": "<code>stomp</code>, <code>expression</code> (a wah, volume or pitch pedal: a rocking treadle carrying the name), <code>amp</code> (a head: as wide as a pedal but short (<code>13/8</code>), black tolex with a handle, metal corners and a strip of its faceplate in the <code>color</code>), <code>cabinet</code> (a slanted 4x12, square (<code>1/1</code>)); both are centered in their row and have no label: their front opens a dialog with the logo plate, the <code>controls</code> (an IR loader's on a cabinet) and, on an amp, the pilot jewel and power switch for <code>v-model:on</code> or <code>tuner</code> (a screen showing <code>note</code> and <code>cents</code> while on). All have the same size"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:on",
+                "description": "Emitted on updating the <code>v-model:on</code>"
+              },
+              {
+                "name": "update:controls",
+                "description": "Emitted on updating the <code>v-model:controls</code>"
+              },
+              {
+                "name": "update:expression",
+                "description": "Emitted on updating the <code>v-model:expression</code>"
+              },
+              {
+                "name": "update:tempo",
+                "description": "Emitted on updating the <code>v-model:tempo</code>"
+              },
+              {
+                "name": "control-input",
+                "description": "<code>{ name, value, pedal: { name, model } }</code>, emitted on every move of a control (knob, selector, toggle or fader), while it moves; <code>name</code> is the control's <code>name</code>, else its <code>label</code>, else its index"
+              },
+              {
+                "name": "control-change",
+                "description": "<code>{ name, value, pedal: { name, model } }</code>, emitted when a control was moved and let go (or moved with a key or the wheel); <code>pedal</code> is the pedal it belongs to"
+              },
+              {
+                "name": "expression-change",
+                "description": "<code>{ value, pedal: { name, model } }</code>, emitted when the treadle was moved and let go (or moved with a key or the wheel)"
+              },
+              {
+                "name": "hold",
+                "description": "<code>{ pedal: { name, model } }</code>, emitted on a long press on the footswitch (which then doesn't switch), e.g. for a second function"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "Replaces the name and model, e.g. with a logo or artwork"
             }
           ]
         },

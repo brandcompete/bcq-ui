@@ -2079,6 +2079,55 @@ declare module 'vue' {
       visiblePages?: number
       'onUpdate:page'?: (...args: any[]) => any
     }>
+    BcPedalboard: DefineComponent<{
+      /** @default '#1c1c1c' */
+      cableColor?: string
+      cableColors?: any[]
+      /** @default true */
+      cables?: boolean
+      columns?: number
+      /** @default 'ltr' */
+      direction?: string
+      /** @default 0 */
+      emptySlots?: number
+      /** @default true */
+      endCables?: boolean
+      gaps?: any[]
+      /** @default 'mdi' */
+      iconProvider?: string
+      /** @default 'guitar-electric' */
+      inputIcon?: string
+      labels?: Record<string, any>
+      /** @default 'speaker-multiple' */
+      outputIcon?: string
+      /** @default false */
+      removable?: boolean
+      /** @default 'delete-outline' */
+      removeIcon?: string
+      /** @default false */
+      reorderable?: boolean
+      /** @default false */
+      selectableSlots?: boolean
+      selectedSlot?: number
+      /** @default '#e8f7ff' */
+      signalColor?: string
+      /** @default false */
+      signalFlow?: boolean
+      /** @default 'md' */
+      size?: string
+      /** @default false */
+      surface?: boolean
+      onChange?: (...args: any[]) => any
+      onClear?: (...args: any[]) => any
+      onInputClick?: (...args: any[]) => any
+      onInsert?: (...args: any[]) => any
+      onOutputClick?: (...args: any[]) => any
+      onRemove?: (...args: any[]) => any
+      onReorder?: (...args: any[]) => any
+      'onUpdate:emptySlots'?: (...args: any[]) => any
+      'onUpdate:gaps'?: (...args: any[]) => any
+      'onUpdate:selectedSlot'?: (...args: any[]) => any
+    }>
     BcPopover: DefineComponent<{
       anchor?: any
       /** @default 1 */
@@ -2662,6 +2711,57 @@ declare module 'vue' {
       label: string
       /** @default true */
       valid?: boolean
+    }>
+    BcStompBox: DefineComponent<{
+      aspectRatio?: string
+      /** @default false */
+      battleWorn?: boolean
+      /** @default 'primary' */
+      color?: string
+      controls?: any[]
+      /** @default 0 */
+      cents?: number
+      direction?: string
+      /** @default false */
+      disabled?: boolean
+      /** @default 0 */
+      expression?: number
+      /** @default 'latch' */
+      footswitch?: string
+      /** @default false */
+      inert?: boolean
+      /** @default true */
+      inputJack?: boolean
+      knobProps?: Record<string, any>
+      labels?: Record<string, any>
+      /** @default '#ff3b1f' */
+      ledColor?: string
+      model?: string
+      name?: string
+      /** @default 'E' */
+      note?: string
+      /** @default false */
+      on?: boolean
+      /** @default true */
+      outputJack?: boolean
+      seed?: number
+      size?: string
+      /** @default false */
+      tapTempo?: boolean
+      tempo?: number
+      textColor?: string
+      /** @default false */
+      ticks?: boolean | number
+      /** @default 'stomp' */
+      type?: string
+      'onUpdate:on'?: (...args: any[]) => any
+      'onUpdate:controls'?: (...args: any[]) => any
+      'onUpdate:expression'?: (...args: any[]) => any
+      'onUpdate:tempo'?: (...args: any[]) => any
+      onControlInput?: (...args: any[]) => any
+      onControlChange?: (...args: any[]) => any
+      onExpressionChange?: (...args: any[]) => any
+      onHold?: (...args: any[]) => any
     }>
     BcSvgIcon: DefineComponent<{
       /** @default false */
@@ -3396,6 +3496,7 @@ export declare const BcNotification: GlobalComponents['BcNotification']
 export declare const BcNumberField: GlobalComponents['BcNumberField']
 export declare const BcOtpInput: GlobalComponents['BcOtpInput']
 export declare const BcPager: GlobalComponents['BcPager']
+export declare const BcPedalboard: GlobalComponents['BcPedalboard']
 export declare const BcPopover: GlobalComponents['BcPopover']
 export declare const BcPricingPlan: GlobalComponents['BcPricingPlan']
 export declare const BcPricingTable: GlobalComponents['BcPricingTable']
@@ -3417,6 +3518,7 @@ export declare const BcSplitter: GlobalComponents['BcSplitter']
 export declare const BcSplitterPane: GlobalComponents['BcSplitterPane']
 export declare const BcStepper: GlobalComponents['BcStepper']
 export declare const BcStepperStep: GlobalComponents['BcStepperStep']
+export declare const BcStompBox: GlobalComponents['BcStompBox']
 export declare const BcSvgIcon: GlobalComponents['BcSvgIcon']
 export declare const BcSwitcher: GlobalComponents['BcSwitcher']
 export declare const BcSystemBar: GlobalComponents['BcSystemBar']

@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/forms/knob/
 
-The `knob` [component](https://bcq-ui.brandcompete.com/forms/) is a rotary control for values in a range, such as volume, gain or a thermostat. Users turn it by dragging around its center (or up and down with `drag-mode="vertical"`), with the mouse wheel, or with the arrow, Page Up/Down, Home and End keys. The value is a `v-model` between `min` and `max` in `step`s, shown in the middle and formatted by `value-template`; the default slot can replace it. `angle-range`, tick marks, sizes and the UI colors shape its look; `appearance="cap"` draws a physical knob instead, as on the amp and pedals below. Screen readers announce it as a slider.
+The `knob` [component](https://bcq-ui.brandcompete.com/forms/) is a rotary control for values in a range, such as volume, gain or a thermostat. Users turn it by dragging around its center (or up and down with `drag-mode="vertical"`), with the mouse wheel, or with the arrow, Page Up/Down, Home and End keys. The value is a `v-model` between `min` and `max` in `step`s, shown in the middle and formatted by `value-template`; the default slot can replace it. `angle-range`, tick marks, sizes and the UI colors shape its look; `appearance="cap"` draws a physical knob instead, as on the amp below and the [pedalboard](https://bcq-ui.brandcompete.com/ui/pedalboard/)'s pedals. Screen readers announce it as a slider.
 
 ## `<bc-knob>`
 

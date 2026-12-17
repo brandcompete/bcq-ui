@@ -77,6 +77,7 @@ const PageBcMeterGroup = () => import('../pages/ui/meter-group.vue')
 const PageBcMultilineEllipsis = () => import('../pages/ui/multiline-ellipsis.vue')
 const PageBcNotification = () => import('../pages/ui/notification.vue')
 const PageBcPager = () => import('../pages/ui/pager.vue')
+const PageBcPedalboard = () => import('../pages/ui/pedalboard.vue')
 const PageBcPopover = () => import('../pages/ui/popover.vue')
 const PageBcPricingTable = () => import('../pages/ui/pricing-table.vue')
 const PageBcProgressbar = () => import('../pages/ui/progressbar.vue')
@@ -755,6 +756,14 @@ const routes = [{
   icon: 'page-last',
   name: 'PageBcPager',
   meta: meta.pager
+}, {
+  path: '/ui/pedalboard',
+  component: PageBcPedalboard,
+  render: true,
+  category: 'ui',
+  icon: 'guitar-electric',
+  name: 'PageBcPedalboard',
+  meta: meta.pedalboard
 }, {
   path: '/ui/popover',
   component: PageBcPopover,

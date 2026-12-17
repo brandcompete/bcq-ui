@@ -1,6 +1,6 @@
-# Becquerel UI 3.25.1: reference for AI coding assistants
+# Becquerel UI 3.26.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 116 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 118 components
 (`<bc-*>`), 12 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -139,6 +139,7 @@ app.use(BcqUi)
 - [Multiline Ellipsis](multiline-ellipsis.md) `bc-multiline-ellipsis`: A useful component for achieving multiline ellipsis (...) for long text with an option to set root element `tag` and `line-clamp` number.
 - [Notification](notification.md) `bc-notification`: Notifications provide short, timely, and relevant information about your app.
 - [Pager](pager.md) `bc-pager`: The `pager` component is used to separate long sets of data so that it is easier for a user to consume information.
+- [Pedalboard](pedalboard.md) `bc-pedalboard`, `bc-stomp-box`: The `pedalboard` component lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to…
 - [Popover](popover.md) `bc-popover`: The `popover` component is a floating panel anchored to another element, for real content: text, forms, lists or pickers.
 - [Pricing Table](pricing-table.md) `bc-pricing-table`, `bc-pricing-plan`: The `pricing-table` component compares plans side by side, as on a pricing page, and lets one of them stand out as the most popular.
 - [Progressbar](progressbar.md) `bc-progressbar`: The `progressbar` component is used to convey data visually to users.

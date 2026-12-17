@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.26.0] - 2026-12-18
+
+* bc-pedalboard: new component, a board of guitar effect pedals, amps and cabinets (bc-stomp-box) joined by patch cables, with input and output buttons and the signal flowing; pedals have knobs, selectors, toggles or faders, footswitches, tap tempo, expression treadles or a tuner screen, and can be moved, dragged in from a palette of your own or off into a remove zone, with numbered empty slots; one change event carries every pedal event
+
 ## [3.25.1] - 2026-12-17
 
 * bc-data-table: the row checkboxes have names (new select-row-label, "Select row {row}"), and the virtual scroller's resize detector no longer breaks the table structure for screen readers

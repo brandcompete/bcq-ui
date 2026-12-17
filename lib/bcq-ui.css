@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.25.1
+ * Becquerel UI for Vue3 v3.26.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -10139,6 +10139,264 @@ body
   color: var(--text-field-color-error);
 }
 
+/* the first pedal in the slot (the guitar's) is on the left (ltr) or, as on a real board seen from above, on the right
+   (rtl); the reading and Tab order stay the signal order */
+.bc-pedalboard
+{
+  isolation: isolate;
+  gap: 2em 3.5em;
+  max-width: 100%;
+  padding: 0 2.5em 1em;
+}
+
+/* room for the input and output icons beside the pedals */
+.bc-pedalboard.bc-pedalboard-with-ends
+{
+  padding-left: 7em;
+  padding-right: 7em;
+}
+.bc-pedalboard .bc-pedalboard-end
+{
+  z-index: 1;
+  width: 4.5em;
+  height: 4.5em;
+  margin: -2.25em 0 0 -2.25em;
+  padding: 0;
+  border: 0.12em solid #3a3a3a;
+  border-radius: 50%;
+  font-size: 1em;
+  color: #e9e9e9;
+  background: radial-gradient(circle at 35% 30%, #4a4a4a, #1a1a1a);
+  box-shadow: 0 0.12em 0.3em rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.bc-pedalboard .bc-pedalboard-end:hover
+{
+  transform: scale(1.08);
+}
+.bc-pedalboard .bc-pedalboard-end:focus-visible
+{
+  outline: none;
+  box-shadow: 0 0 0 0.15em var(--bc-pedalboard-focus, #fff), 0 0.12em 0.3em rgba(0, 0, 0, 0.45);
+}
+.bc-pedalboard.bc-pedalboard-rtl
+{
+  flex-direction: row-reverse;
+}
+.bc-pedalboard.bc-pedalboard-xs
+{
+  font-size: 0.625rem;
+}
+.bc-pedalboard.bc-pedalboard-sm
+{
+  font-size: 0.8rem;
+}
+.bc-pedalboard.bc-pedalboard-md
+{
+  font-size: 1rem;
+}
+.bc-pedalboard.bc-pedalboard-lg
+{
+  font-size: 1.25rem;
+}
+.bc-pedalboard.bc-pedalboard-xl
+{
+  font-size: 1.5rem;
+}
+.bc-pedalboard .bc-pedalboard-cables
+{
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+}
+.bc-pedalboard .bc-pedalboard-cable
+{
+  fill: none;
+  stroke: var(--bc-pedalboard-cable);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0.15em 0.15em rgba(0, 0, 0, 0.35));
+}
+
+/* signal-flow: the pulses move one period (dash + gap) per beat along the path's direction */
+.bc-pedalboard .bc-pedalboard-cable-flow
+{
+  fill: none;
+  stroke-linecap: round;
+  animation: bc-pedalboard-flow 0.9s linear infinite;
+}
+@keyframes bc-pedalboard-flow
+{
+from
+  {
+    stroke-dashoffset: 0;
+}
+to
+  {
+    stroke-dashoffset: calc(-1 * var(--bc-pedalboard-flow-period));
+}
+}
+
+/* empty slots and the drop zone: a dashed outline of a pedal's enclosure; every item's CSS order is its place on the
+   board (applyLayout(), the slots' style) */
+.bc-pedalboard .bc-pedalboard-slot-box
+{
+  gap: 0.5em;
+  border: 0.15em dashed color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 0.6em;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+/* selectable-slots: a button over the whole slot box, under its content; the content only takes clicks on its own
+   controls */
+.bc-pedalboard .bc-pedalboard-slot-select
+{
+  inset: 0;
+  padding: 0;
+  border: none;
+  border-radius: inherit;
+  background: none;
+  cursor: pointer;
+}
+.bc-pedalboard .bc-pedalboard-slot-select:hover
+{
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+.bc-pedalboard .bc-pedalboard-slot-select:focus-visible
+{
+  outline: none;
+  box-shadow: 0 0 0 0.2em currentColor;
+}
+.bc-pedalboard .bc-pedalboard-slot-content
+{
+  gap: 0.5em;
+  pointer-events: none;
+}
+.bc-pedalboard .bc-pedalboard-slot-content :is(a, button, input, select, textarea, [tabindex])
+{
+  pointer-events: auto;
+}
+
+/* the selected slot: a solid outline, its number in full */
+.bc-pedalboard .bc-pedalboard-slot-selected .bc-pedalboard-slot-box
+{
+  border-style: solid;
+  border-color: currentColor;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+.bc-pedalboard .bc-pedalboard-slot-selected .bc-pedalboard-slot-number
+{
+  opacity: 1;
+}
+
+/* the slot's place on the board, in its corner */
+.bc-pedalboard .bc-pedalboard-slot-number
+{
+  pointer-events: none;
+  top: 0.5em;
+  left: 0.75em;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.45;
+}
+
+/* the empty slot a dragged pedal would go into, and the placeholder of a pedal dragged in from outside */
+.bc-pedalboard .bc-pedalboard-slot-target .bc-pedalboard-slot-box,
+.bc-pedalboard .bc-pedalboard-slot-placeholder .bc-pedalboard-slot-box
+{
+  border-color: color-mix(in srgb, currentColor 65%, transparent);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+/* removable: the zone a pedal is dropped on to remove it, red, across the bottom of the screen (teleported out of the
+   chain, so its selectors don't start with .bc-pedalboard) */
+.bc-pedalboard-remove-zone
+{
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1200;
+  gap: 0.5rem;
+  height: 7rem;
+  padding: 0 1.5rem env(safe-area-inset-bottom);
+  border-top: 2px dashed rgba(239, 68, 68, 0.85);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(239, 68, 68, 0.45);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 -0.5rem 1.5rem rgba(0, 0, 0, 0.25);
+  transition: background 0.15s ease, color 0.15s ease;
+  pointer-events: none;
+}
+.bc-pedalboard-remove-zone.bc-pedalboard-remove-zone-active
+{
+  color: #fff;
+  background: rgba(220, 38, 38, 0.88);
+}
+
+/* a pedal dragged in from outside: a copy of the pressed element */
+.bc-pedalboard-ghost
+{
+  opacity: 0.9;
+  box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.35);
+  cursor: grabbing;
+}
+.bc-pedalboard .bc-pedalboard-drop-zone
+{
+  border-color: color-mix(in srgb, currentColor 65%, transparent);
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  pointer-events: none;
+  transition: left 0.2s ease, top 0.2s ease;
+}
+
+/* touches on an enclosure drag sideways; vertical moves still scroll the page */
+.bc-pedalboard.bc-pedalboard-reorderable .bc-stomp-box-body
+{
+  touch-action: pan-y;
+}
+
+/* surface: a pedalboard behind the pedals: an aluminium frame, dark carpet on slats with gaps between them */
+.bc-pedalboard.bc-pedalboard-surface
+{
+  padding: 2.5em 3em 3em;
+  border-radius: 0.75em;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 4.5em, rgba(0, 0, 0, 0.6) 4.5em 5.25em),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #2b2b2d, #1c1c1e);
+  box-shadow:
+    inset 0 0 0 0.35em #8c8f94,
+    inset 0 0.35em 0 0.35em #b9bcc1,
+    inset 0 0 0 0.45em rgba(0, 0, 0, 0.5),
+    0 1em 2em rgba(0, 0, 0, 0.35);
+  color: #e8e8e8;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-pedalboard .bc-pedalboard-cable-flow
+  {
+    animation: none;
+}
+.bc-pedalboard .bc-pedalboard-drop-zone
+  {
+    transition: none;
+}
+}
+
+/* a soft highlight along the top of the cable */
+.bc-pedalboard .bc-pedalboard-cable-shine
+{
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-linecap: round;
+}
+
 .bc-pricing-plan
 {
   --bc-pricing-plan-accent: var(--bc-pricing-plan-accent-light);
@@ -10732,6 +10990,1069 @@ body
 .bc-stepper .bc-stepper-vertical-body-content
 {
   padding-left: calc(1em + .5rem - .5px);
+}
+
+.bc-stomp-box-control
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* the labels match bc-knob's in a pedal: engraved, in the pedal's lettering color */
+.bc-stomp-box-control .bc-stomp-box-control-label
+{
+  overflow: visible;
+  white-space: nowrap;
+  text-overflow: clip;
+  padding-left: 0;
+  padding-right: 0;
+  color: var(--bc-stomp-box-text);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 0.6em;
+}
+
+/* the selector: the knob in the middle, the stops' labels on a circle around it */
+.bc-stomp-box-control .bc-stomp-box-control-selector
+{
+  --bc-stomp-box-control-stop-radius: calc(var(--bc-knob-diameter) / 2 + 0.5em);
+  padding-top: 1.15em;
+}
+
+/* the stop is positioned at the control's font size (the radius is in em), its text is smaller */
+.bc-stomp-box-control .bc-stomp-box-control-stop
+{
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.65;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.bc-stomp-box-control .bc-stomp-box-control-stop .bc-stomp-box-control-stop-text
+{
+  font-size: 0.45em;
+}
+.bc-stomp-box-control .bc-stomp-box-control-stop.bc-stomp-box-control-stop-active
+{
+  opacity: 1;
+}
+
+/* the toggle: a hex bushing with a chrome bat lever, the positions' labels next to it */
+/* a dial's footprint, so a toggle lines up with the knobs next to it; longer position labels overflow it */
+.bc-stomp-box-control .bc-stomp-box-control-toggle
+{
+  gap: 0.25em;
+  width: var(--bc-knob-diameter);
+  height: var(--bc-knob-diameter);
+  justify-content: center;
+}
+
+/* the bushing: a round chrome nut with a dark hole the lever comes out of */
+.bc-stomp-box-control .bc-stomp-box-control-lever-slot
+{
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #1a1a1a 0 0.22em, transparent 0.26em),
+    conic-gradient(from 30deg, #c4c4c4 0 60deg, #8b8b8b 60deg 120deg, #6c6c6c 120deg 180deg, #a2a2a2 180deg 240deg, #e6e6e6 240deg 300deg, #f6f6f6 300deg 360deg);
+  box-shadow: 0 0.1em 0.15em rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+/* the bat: from the bushing's middle toward the chosen side, rounded at its tip */
+.bc-stomp-box-control .bc-stomp-box-control-lever
+{
+  left: 50%;
+  bottom: 50%;
+  width: 0.36em;
+  height: 1.1em;
+  margin-left: -0.18em;
+  border-radius: 0.18em 0.18em 0.08em 0.08em;
+  transform-origin: 50% 100%;
+  background: linear-gradient(90deg, #8a8a8a, #f2f2f2 45%, #9a9a9a);
+  box-shadow: 0 0.08em 0.12em rgba(0, 0, 0, 0.5);
+  transition: transform 0.12s;
+}
+.bc-stomp-box-control .bc-stomp-box-control-toggle:has(input:focus-visible) .bc-stomp-box-control-lever-slot
+{
+  box-shadow: 0 0 0 0.15em currentColor, 0 0.1em 0.15em rgba(0, 0, 0, 0.4);
+}
+.bc-stomp-box-control .bc-stomp-box-control-toggle-options
+{
+  justify-content: space-between;
+  height: 100%;
+}
+.bc-stomp-box-control .bc-stomp-box-control-toggle-option
+{
+  font-size: 0.45em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+  opacity: 0.65;
+  cursor: pointer;
+}
+.bc-stomp-box-control .bc-stomp-box-control-toggle-option.bc-stomp-box-control-toggle-option-active
+{
+  opacity: 1;
+}
+
+/* the fader: a dark slot and a chrome cap with a line across it */
+/* faders are narrow, so a graphic EQ's seven fit; their labels are smaller */
+.bc-stomp-box-control.bc-stomp-box-control-type-fader .bc-stomp-box-control-label
+{
+  font-size: 0.5em;
+  letter-spacing: 0;
+}
+.bc-stomp-box-control .bc-stomp-box-control-fader
+{
+  width: 1.1em;
+  height: calc(var(--bc-knob-diameter) * 1.5);
+  margin: 0.3em 0;
+  border-radius: 0.2em;
+  touch-action: none;
+  cursor: ns-resize;
+  outline: none;
+}
+.bc-stomp-box-control .bc-stomp-box-control-fader:focus-visible
+{
+  box-shadow: 0 0 0 0.15em currentColor;
+}
+.bc-stomp-box-control .bc-stomp-box-control-fader-slot
+{
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 0.3em;
+  margin-left: -0.15em;
+  border-radius: 0.15em;
+  background: #141414;
+  box-shadow: inset 0 0.06em 0.12em rgba(0, 0, 0, 0.8), 0 0.04em 0 rgba(255, 255, 255, 0.25);
+}
+.bc-stomp-box-control .bc-stomp-box-control-fader-cap
+{
+  left: 0;
+  right: 0;
+  height: 0.7em;
+  margin-bottom: -0.35em;
+  border-radius: 0.12em;
+  background:
+    linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.75) 45% 55%, transparent 55%),
+    linear-gradient(180deg, #f2f2f2, #a9a9a9 50%, #7d7d7d);
+  box-shadow: 0 0.12em 0.2em rgba(0, 0, 0, 0.5);
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-stomp-box-control .bc-stomp-box-control-lever
+  {
+    transition: none;
+}
+}
+
+.bc-stomp-box
+{
+  --bc-stomp-box-color: var(--bc-stomp-box-color-light);
+  --bc-stomp-box-text: var(--bc-stomp-box-text-light);
+  --bc-stomp-box-width: 13em;
+  max-width: 100%;
+}
+.bc-stomp-box.bc-stomp-box-xs
+{
+  font-size: 0.625rem;
+}
+.bc-stomp-box.bc-stomp-box-sm
+{
+  font-size: 0.8rem;
+}
+.bc-stomp-box.bc-stomp-box-md
+{
+  font-size: 1rem;
+}
+.bc-stomp-box.bc-stomp-box-lg
+{
+  font-size: 1.25rem;
+}
+.bc-stomp-box.bc-stomp-box-xl
+{
+  font-size: 1.5rem;
+}
+.bc-app-theme-dark .bc-stomp-box
+{
+  --bc-stomp-box-color: var(--bc-stomp-box-color-dark);
+  --bc-stomp-box-text: var(--bc-stomp-box-text-dark);
+}
+
+/* a painted die-cast box, lit from the top */
+.bc-stomp-box .bc-stomp-box-body
+{
+  isolation: isolate;
+  width: var(--bc-stomp-box-width);
+  max-width: 100%;
+  padding: 1em 1em 1.25em;
+  border-radius: 0.75em;
+  color: var(--bc-stomp-box-text);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0.22)),
+    var(--bc-stomp-box-color);
+  box-shadow: inset 0 0 0 0.0625em rgba(0, 0, 0, 0.25), inset 0 0.125em 0 rgba(255, 255, 255, 0.4), 0 0.625em 1.375em rgba(0, 0, 0, 0.35), 0 0.125em 0.25em rgba(0, 0, 0, 0.3);
+}
+
+/* an amp or cabinet: black tolex with light lettering; the color is the amp's faceplate and the cabinet's control
+   panel */
+.bc-stomp-box .bc-stomp-box-body.bc-stomp-box-body-amp,
+.bc-stomp-box .bc-stomp-box-body.bc-stomp-box-body-cabinet
+{
+  padding: 0.8em 0.8em 1em;
+  color: #e9e5dc;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #2c2c2c, #151515);
+}
+
+/* an amp head: as wide as a pedal but short, centered in its row (the jacks of every unit are at its middle, so the
+   cables stay level), with a handle and metal corners and its logo plate in the middle */
+.bc-stomp-box.bc-stomp-box-head,
+.bc-stomp-box.bc-stomp-box-cab
+{
+  align-self: center;
+}
+
+/* the head's front: grille cloth down to a strip of its faceplate (the controls are in the dialog) */
+.bc-stomp-box .bc-stomp-box-head-front
+{
+  margin-top: 0.6em;
+}
+.bc-stomp-box .bc-stomp-box-head-strip
+{
+  position: absolute;
+  left: 0.24em;
+  right: 0.24em;
+  bottom: 0.24em;
+  height: 1.1em;
+  border-radius: 0 0 0.15em 0.15em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.2)),
+    var(--bc-stomp-box-color);
+  box-shadow: 0 -0.08em 0.15em rgba(0, 0, 0, 0.45);
+}
+
+/* the dialog's power switch, the pilot jewel above it */
+.bc-stomp-box .bc-stomp-box-power-group
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45em;
+  padding-right: 0.5em;
+}
+.bc-stomp-box .bc-stomp-box-handle
+{
+  position: absolute;
+  left: 50%;
+  top: -0.55em;
+  width: 4.5em;
+  height: 0.75em;
+  margin-left: -2.25em;
+  border-radius: 0.4em 0.4em 0.15em 0.15em;
+  background: linear-gradient(180deg, #3a3a3a, #111);
+  box-shadow: inset 0 0.08em 0 rgba(255, 255, 255, 0.15), 0 0.1em 0.2em rgba(0, 0, 0, 0.5);
+}
+.bc-stomp-box .bc-stomp-box-body-amp .bc-stomp-box-screw
+{
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 0.2em;
+  background: linear-gradient(135deg, #f0f0f0, #9a9a9a 55%, #6d6d6d);
+  box-shadow: inset 0 0 0 0.06em rgba(0, 0, 0, 0.3), 0 0.06em 0.1em rgba(0, 0, 0, 0.5);
+}
+.bc-stomp-box .bc-stomp-box-body-amp .bc-stomp-box-screw-tl,
+.bc-stomp-box .bc-stomp-box-body-amp .bc-stomp-box-screw-tr
+{
+  top: 0;
+}
+.bc-stomp-box .bc-stomp-box-body-amp .bc-stomp-box-screw-bl,
+.bc-stomp-box .bc-stomp-box-body-amp .bc-stomp-box-screw-br
+{
+  bottom: 0;
+}
+.bc-stomp-box .bc-stomp-box-body-amp .bc-stomp-box-screw-tl,
+.bc-stomp-box .bc-stomp-box-body-amp .bc-stomp-box-screw-bl
+{
+  left: 0;
+}
+.bc-stomp-box .bc-stomp-box-body-amp .bc-stomp-box-screw-tr,
+.bc-stomp-box .bc-stomp-box-body-amp .bc-stomp-box-screw-br
+{
+  right: 0;
+}
+
+/* the pilot jewel: the LED, faceted */
+.bc-stomp-box .bc-stomp-box-jewel
+{
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 15deg, rgba(255, 255, 255, 0.18) 0 30deg, transparent 30deg 60deg, rgba(255, 255, 255, 0.12) 60deg 90deg, transparent 90deg 120deg, rgba(255, 255, 255, 0.18) 120deg 150deg, transparent 150deg 180deg, rgba(255, 255, 255, 0.12) 180deg 210deg, transparent 210deg 240deg, rgba(255, 255, 255, 0.18) 240deg 270deg, transparent 270deg 300deg, rgba(255, 255, 255, 0.12) 300deg 330deg, transparent 330deg),
+    radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--bc-stomp-box-led), black 45%), color-mix(in srgb, var(--bc-stomp-box-led), black 80%) 70%);
+  box-shadow: 0 0 0 0.14em #b9b9b9, 0 0 0 0.2em rgba(0, 0, 0, 0.5);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.bc-stomp-box.bc-stomp-box-on .bc-stomp-box-jewel
+{
+  background:
+    conic-gradient(from 15deg, rgba(255, 255, 255, 0.3) 0 30deg, transparent 30deg 60deg, rgba(255, 255, 255, 0.2) 60deg 90deg, transparent 90deg 120deg, rgba(255, 255, 255, 0.3) 120deg 150deg, transparent 150deg 180deg, rgba(255, 255, 255, 0.2) 180deg 210deg, transparent 210deg 240deg, rgba(255, 255, 255, 0.3) 240deg 270deg, transparent 270deg 300deg, rgba(255, 255, 255, 0.2) 300deg 330deg, transparent 330deg),
+    radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--bc-stomp-box-led), white 70%), var(--bc-stomp-box-led) 45%, color-mix(in srgb, var(--bc-stomp-box-led), black 35%) 85%);
+  box-shadow: 0 0 0 0.14em #b9b9b9, 0 0 0 0.2em rgba(0, 0, 0, 0.5), 0 0 0.8em 0.25em color-mix(in srgb, var(--bc-stomp-box-led) 70%, transparent);
+}
+.bc-stomp-box .bc-stomp-box-power:focus-visible
+{
+  outline: none;
+  box-shadow: 0 0 0 0.15em var(--bc-stomp-box-text);
+}
+
+/* the power rocker: its upper half pressed in while on */
+.bc-stomp-box .bc-stomp-box-power
+{
+  flex: none;
+  width: 1.15em;
+  height: 1.7em;
+  padding: 0.12em;
+  border: none;
+  border-radius: 0.18em;
+  background: #0d0d0d;
+  box-shadow: 0 0 0 0.08em rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
+.bc-stomp-box .bc-stomp-box-power:disabled
+{
+  cursor: default;
+}
+.bc-stomp-box .bc-stomp-box-power-rocker
+{
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.1em;
+  background: linear-gradient(180deg, #5a5a5a, #2a2a2a 48%, #151515 52%, #3a3a3a);
+  transition: background 0.12s;
+}
+.bc-stomp-box.bc-stomp-box-on .bc-stomp-box-power-rocker
+{
+  background: linear-gradient(180deg, #151515, #2e2e2e 48%, #4a4a4a 52%, #6a6a6a);
+}
+
+/* the grille cloth, framed by piping; the logo plate near its top */
+.bc-stomp-box .bc-stomp-box-grille
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 auto;
+  margin-top: 0.7em;
+  padding: 0;
+  border: none;
+  border-radius: 0.35em;
+  overflow: hidden;
+  font: inherit;
+  color: inherit;
+  background:
+    repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.32) 0 0.07em, transparent 0.07em 0.28em),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.07) 0 0.07em, transparent 0.07em 0.28em),
+    linear-gradient(180deg, #4b4438, #2c2822);
+  box-shadow: inset 0 0 0 0.16em #d9d2c2, inset 0 0 0 0.24em rgba(0, 0, 0, 0.45), inset 0 0.4em 0.8em rgba(0, 0, 0, 0.45);
+}
+button.bc-stomp-box-grille
+{
+  cursor: pointer;
+}
+button.bc-stomp-box-grille:disabled
+{
+  cursor: default;
+}
+.bc-stomp-box button.bc-stomp-box-grille:hover:not(:disabled)
+{
+  filter: brightness(1.12);
+}
+.bc-stomp-box button.bc-stomp-box-grille:focus-visible
+{
+  outline: none;
+  box-shadow: 0 0 0 0.15em #e9e5dc, inset 0 0 0 0.16em #d9d2c2, inset 0 0 0 0.24em rgba(0, 0, 0, 0.45), inset 0 0.4em 0.8em rgba(0, 0, 0, 0.45);
+}
+
+/* the dialog's logo plate (a cabinet's) */
+.bc-stomp-box .bc-stomp-box-dialog-logo
+{
+  align-self: center;
+  margin-right: 0.5em;
+}
+
+/* the cabinet's speaker, showing through the cloth */
+/* a 4x12's two baffles: the upper one angled back (narrower at its top, foreshortened, in shade), a crease between */
+.bc-stomp-box .bc-stomp-box-baffle
+{
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  flex: 1 1 0;
+}
+.bc-stomp-box .bc-stomp-box-baffle-top
+{
+  flex-grow: 0.85;
+  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.08));
+  box-shadow: inset 0 -0.12em 0 rgba(0, 0, 0, 0.5);
+}
+.bc-stomp-box .bc-stomp-box-baffle-top .bc-stomp-box-speaker
+{
+  transform: scaleY(0.82);
+}
+.bc-stomp-box .bc-stomp-box-baffle-bottom
+{
+  border-top: 0.08em solid rgba(255, 255, 255, 0.12);
+}
+.bc-stomp-box .bc-stomp-box-speaker
+{
+  width: 40%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.5) 0 13%, rgba(0, 0, 0, 0.2) 14% 56%, rgba(0, 0, 0, 0.4) 57% 63%, rgba(0, 0, 0, 0.12) 64% 70%, transparent 71%);
+}
+.bc-stomp-box .bc-stomp-box-logo
+{
+  position: relative;
+  padding: 0.3em 0.7em;
+  border-radius: 0.25em;
+  color: var(--bc-stomp-box-text);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.2)),
+    var(--bc-stomp-box-color);
+  box-shadow: 0 0.12em 0.25em rgba(0, 0, 0, 0.6);
+}
+.bc-stomp-box .bc-stomp-box-logo .bc-stomp-box-name
+{
+  font-size: 1.05em;
+}
+
+/* an amp's controls in the dialog: on its faceplate */
+.bc-stomp-box.bc-stomp-box-faceplate
+{
+  display: block;
+  padding: 1.25em 1.5em 1.5em;
+  border-radius: 0;
+  color: var(--bc-stomp-box-text);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 40%, rgba(0, 0, 0, 0.18)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 3px),
+    var(--bc-stomp-box-color);
+  box-shadow: inset 0 0 0 0.08em rgba(0, 0, 0, 0.35);
+}
+
+/* the controls in the dialog: one row, wrapping only where the screen runs out of room. The dialog's card is fixed at
+   left 50%, so it would only take half the screen's width: the row's max-content width (capped below the screen's,
+   less the dialog's and faceplate's padding) widens it */
+.bc-stomp-box.bc-stomp-box-faceplate .bc-stomp-box-dialog-controls
+{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1em 1.25em;
+  width: max-content;
+  max-width: calc(96vw - 6em);
+}
+
+/* a tuner's screen: a dark LCD with the note and a row of LED segments, the middle one green */
+.bc-stomp-box .bc-stomp-box-screen
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 0.4em;
+  padding: 0.6em 0.6em 0.7em;
+  border-radius: 0.4em;
+  background: linear-gradient(180deg, #0c0f0d, #171c19);
+  box-shadow: inset 0 0.12em 0.3em rgba(0, 0, 0, 0.9), 0 0 0 0.15em rgba(0, 0, 0, 0.35), 0 0.08em 0 0.15em rgba(255, 255, 255, 0.2);
+}
+.bc-stomp-box .bc-stomp-box-screen-note
+{
+  display: flex;
+  align-items: baseline;
+  gap: 0.3em;
+  min-height: 1.15em;
+  font-size: 2.2em;
+  font-weight: 700;
+  line-height: 1;
+  color: #e9f7ef;
+  text-shadow: 0 0 0.3em rgba(120, 255, 180, 0.45);
+}
+.bc-stomp-box .bc-stomp-box-screen-offset
+{
+  font-size: 0.32em;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.bc-stomp-box .bc-stomp-box-screen-meter
+{
+  display: flex;
+  align-items: flex-end;
+  gap: 0.18em;
+}
+.bc-stomp-box .bc-stomp-box-segment
+{
+  width: 0.42em;
+  height: 0.8em;
+  border-radius: 0.08em;
+  background: #3a1612;
+}
+.bc-stomp-box .bc-stomp-box-segment.bc-stomp-box-segment-center
+{
+  height: 1.1em;
+  background: #12341f;
+}
+.bc-stomp-box .bc-stomp-box-segment.bc-stomp-box-segment-lit
+{
+  background: #ff4a2e;
+  box-shadow: 0 0 0.4em rgba(255, 74, 46, 0.8);
+}
+.bc-stomp-box .bc-stomp-box-segment.bc-stomp-box-segment-in-tune
+{
+  background: #3dff7a;
+  box-shadow: 0 0 0.5em rgba(61, 255, 122, 0.85);
+}
+
+/* battle-worn: boot wear around the footswitch (paint rubbed thin and dirty) and grime in the lower corners */
+.bc-stomp-box .bc-stomp-box-body.bc-stomp-box-worn
+{
+  background:
+    radial-gradient(ellipse 38% 16% at 50% 84%, rgba(60, 50, 40, 0.28), rgba(200, 200, 190, 0.18) 55%, transparent 75%),
+    radial-gradient(ellipse 30% 20% at 0% 100%, rgba(40, 30, 20, 0.25), transparent 70%),
+    radial-gradient(ellipse 30% 20% at 100% 100%, rgba(40, 30, 20, 0.2), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0.22)),
+    var(--bc-stomp-box-color);
+}
+
+/* the wear, on the paint but under the knobs and lettering (isolation + z-index -1): grain, aluminium showing through
+   chips at the corners and edges, long scratches (::before), and the edges rubbed through to the metal (::after) */
+.bc-stomp-box .bc-stomp-box-worn::before,
+.bc-stomp-box .bc-stomp-box-worn::after
+{
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.bc-stomp-box .bc-stomp-box-worn::before
+{
+  background:
+    /* chips: bare aluminium with a dark paint edge, two overlapping ellipses each for a ragged outline */
+    radial-gradient(ellipse 0.5em 0.25em at 4% 10%, #b9b7ae 0 55%, rgba(0, 0, 0, 0.3) 62% 70%, transparent 74%),
+    radial-gradient(ellipse 0.3125em 0.3125em at 5.5% 12.5%, #b9b7ae 0 55%, rgba(0, 0, 0, 0.3) 62% 70%, transparent 74%),
+    radial-gradient(ellipse 0.25em 0.4375em at 96.5% 31%, #b1afa6 0 55%, rgba(0, 0, 0, 0.3) 62% 70%, transparent 74%),
+    radial-gradient(ellipse 0.1875em 0.25em at 95.5% 33.5%, #b1afa6 0 55%, rgba(0, 0, 0, 0.3) 62% 70%, transparent 74%),
+    radial-gradient(ellipse 0.625em 0.25em at 90% 96.5%, #b5b3aa 0 55%, rgba(0, 0, 0, 0.3) 62% 70%, transparent 74%),
+    radial-gradient(ellipse 0.3125em 0.3125em at 86.5% 95.5%, #b5b3aa 0 55%, rgba(0, 0, 0, 0.3) 62% 70%, transparent 74%),
+    radial-gradient(ellipse 0.1875em 0.125em at 22% 97.5%, #b5b3aa 0 55%, rgba(0, 0, 0, 0.3) 62% 70%, transparent 74%),
+    radial-gradient(ellipse 0.125em 0.1875em at 23.2% 96.5%, #b5b3aa 0 55%, rgba(0, 0, 0, 0.3) 62% 70%, transparent 74%),
+    radial-gradient(ellipse 0.1875em 0.125em at 3% 64%, #b1afa6 0 55%, rgba(0, 0, 0, 0.3) 62% 70%, transparent 74%),
+    radial-gradient(ellipse 0.125em 0.25em at 2.2% 66%, #b1afa6 0 55%, rgba(0, 0, 0, 0.3) 62% 70%, transparent 74%),
+    radial-gradient(ellipse 0.125em 0.0938em at 63% 55%, #b9b7ae 0 55%, transparent 72%),
+    radial-gradient(ellipse 0.0938em 0.0938em at 35% 48%, #b9b7ae 0 55%, transparent 72%),
+    radial-gradient(ellipse 0.0938em 0.0625em at 78% 44%, #b9b7ae 0 55%, transparent 72%),
+    /* scratches */
+    linear-gradient(162deg, transparent 49.6%, rgba(255, 255, 255, 0.45) 49.8% 50.1%, rgba(0, 0, 0, 0.2) 50.2% 50.4%, transparent 50.6%) 12% 58% / 70% 18% no-repeat,
+    linear-gradient(28deg, transparent 49.5%, rgba(255, 255, 255, 0.35) 49.7% 50.2%, transparent 50.4%) 85% 70% / 40% 14% no-repeat,
+    linear-gradient(95deg, transparent 49.4%, rgba(255, 255, 255, 0.3) 49.6% 50.1%, transparent 50.3%) 30% 22% / 30% 30% no-repeat,
+    /* grain */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.12 0 0 0 0 0.1 0 0 0 0.55 -0.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* the edges rubbed through to the metal, in patches (a noise mask) */
+.bc-stomp-box .bc-stomp-box-worn::after
+{
+  box-shadow: inset 0 0 0 0.125em rgba(205, 205, 198, 0.75), inset 0 0 0.375em 0.1875em rgba(205, 205, 198, 0.35);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 7 -3.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.06' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 7 -3.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* the same pattern mirrored and turned, so pedals next to each other don't look alike */
+.bc-stomp-box .bc-stomp-box-wear-1::before
+{
+  transform: scaleX(-1);
+}
+.bc-stomp-box .bc-stomp-box-wear-2::before
+{
+  transform: scale(-1, -1);
+}
+.bc-stomp-box .bc-stomp-box-wear-2::after,
+.bc-stomp-box .bc-stomp-box-wear-3::after
+{
+  transform: rotate(180deg);
+}
+.bc-stomp-box .bc-stomp-box-wear-3::before
+{
+  transform: scaleY(-1);
+}
+
+/* the printed name, partly rubbed off */
+.bc-stomp-box .bc-stomp-box-worn .bc-stomp-box-name
+{
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 3.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='40'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 3.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* a worn footswitch: the chrome dulled */
+.bc-stomp-box .bc-stomp-box-worn .bc-stomp-box-switch-cap
+{
+  filter: saturate(0.6) brightness(0.88) contrast(1.1);
+}
+.bc-stomp-box .bc-stomp-box-screw
+{
+  position: absolute;
+  width: 0.5625em;
+  height: 0.5625em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, transparent 42%, rgba(0, 0, 0, 0.55) 42% 58%, transparent 58%), radial-gradient(circle at 35% 35%, #f2f2f2, #8a8a8a 70%);
+  box-shadow: 0 0.0625em 0.0625em rgba(0, 0, 0, 0.5);
+}
+.bc-stomp-box .bc-stomp-box-screw-tl
+{
+  top: 0.4375em;
+  left: 0.4375em;
+}
+.bc-stomp-box .bc-stomp-box-screw-tr
+{
+  top: 0.4375em;
+  right: 0.4375em;
+}
+.bc-stomp-box .bc-stomp-box-screw-bl
+{
+  bottom: 0.4375em;
+  left: 0.4375em;
+}
+.bc-stomp-box .bc-stomp-box-screw-br
+{
+  bottom: 0.4375em;
+  right: 0.4375em;
+}
+
+/* the jacks on the sides, seen from above: a threaded barrel sticking out of a nut against the box */
+.bc-stomp-box .bc-stomp-box-jack
+{
+  position: relative;
+  flex: none;
+  width: 0.75em;
+  height: 1.125em;
+  align-self: center;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0 0.0625em, transparent 0.0625em 0.1875em),
+    linear-gradient(180deg, #f4f4f4, #a8a8a8 45%, #5c5c5c);
+  box-shadow: 0 0.1875em 0.25em rgba(0, 0, 0, 0.35);
+}
+.bc-stomp-box .bc-stomp-box-jack::after
+{
+  content: '';
+  position: absolute;
+  top: -0.3125em;
+  bottom: -0.3125em;
+  width: 0.3125em;
+  border-radius: 0.0625em;
+  background: linear-gradient(180deg, #e0e0e0, #9a9a9a 30%, #c8c8c8 55%, #5a5a5a);
+  box-shadow: 0 0.1875em 0.25em rgba(0, 0, 0, 0.35);
+}
+.bc-stomp-box .bc-stomp-box-jack-left
+{
+  border-radius: 0.1875em 0 0 0.1875em;
+  margin-right: 0.3125em;
+}
+.bc-stomp-box .bc-stomp-box-jack-left::after
+{
+  left: 100%;
+}
+.bc-stomp-box .bc-stomp-box-jack-right
+{
+  border-radius: 0 0.1875em 0.1875em 0;
+  margin-left: 0.3125em;
+}
+.bc-stomp-box .bc-stomp-box-jack-right::after
+{
+  right: 100%;
+}
+
+/* a plugged cable's plug, sticking out of the jack: a chrome ring and a black body; the cable itself is drawn by
+   bc-pedalboard from the plug's outer end */
+.bc-stomp-box .bc-stomp-box-plug
+{
+  position: absolute;
+  top: 50%;
+  width: 1.4em;
+  height: 0.85em;
+  margin-top: -0.425em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.3)),
+    #222;
+  box-shadow: 0 0.15em 0.25em rgba(0, 0, 0, 0.4);
+}
+.bc-stomp-box .bc-stomp-box-jack-left .bc-stomp-box-plug
+{
+  right: 100%;
+  border-radius: 0.35em 0.15em 0.15em 0.35em;
+  border-right: 0.2em solid #c9c9c9;
+}
+.bc-stomp-box .bc-stomp-box-jack-right .bc-stomp-box-plug
+{
+  left: 100%;
+  border-radius: 0.15em 0.35em 0.35em 0.15em;
+  border-left: 0.2em solid #c9c9c9;
+}
+
+/* in/out, printed along the edges next to the jacks */
+.bc-stomp-box .bc-stomp-box-jack-label
+{
+  position: absolute;
+  top: 50%;
+  font-size: 0.55em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  opacity: 0.8;
+}
+.bc-stomp-box .bc-stomp-box-jack-label-left
+{
+  left: 0.25em;
+  transform: translateY(-50%) rotate(180deg);
+}
+.bc-stomp-box .bc-stomp-box-jack-label-right
+{
+  right: 0.25em;
+  transform: translateY(-50%);
+}
+
+/* a knob's ticks, printed on the enclosure in the lettering color */
+.bc-stomp-box .bc-knob .bc-knob-tick,
+.bc-stomp-box .bc-knob .bc-knob-tick.bc-knob-tick-active
+{
+  stroke: var(--bc-stomp-box-text);
+  stroke-width: 1.5;
+  opacity: 0.85;
+}
+
+/* a grid: the columns come from controlsStyle; aligned at the bottom, so the dials of a row line up whatever is above
+   them (a selector's stops, a longer label) */
+.bc-stomp-box .bc-stomp-box-controls
+{
+  display: grid;
+  justify-content: center;
+  justify-items: center;
+  align-items: end;
+  gap: 0.25em 0.75em;
+}
+
+/* the knobs scale with the pedal (beats the knob's size classes); the other controls are sized from it too */
+.bc-stomp-box .bc-stomp-box-controls,
+.bc-stomp-box .bc-stomp-box-controls .bc-knob
+{
+  --bc-knob-diameter: 3.4em;
+}
+
+/* engraved knob labels in the pedal's lettering color; a knob is as wide as its dial, a longer label overflows it
+   centered (not truncated), so it never pushes a knob into the next row */
+.bc-stomp-box .bc-stomp-box-controls .bc-knob
+{
+  width: var(--bc-knob-diameter);
+}
+.bc-stomp-box .bc-stomp-box-controls .bc-knob .bc-knob-label
+{
+  overflow: visible;
+  white-space: nowrap;
+  text-overflow: clip;
+  padding-left: 0;
+  padding-right: 0;
+  color: var(--bc-stomp-box-text);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 0.6em;
+}
+.bc-stomp-box .bc-stomp-box-controls .bc-knob .bc-knob-dial:focus-visible
+{
+  box-shadow: 0 0 0 0.125em var(--bc-stomp-box-text);
+}
+.bc-stomp-box .bc-stomp-box-led-row
+{
+  display: flex;
+  align-items: center;
+  gap: 0.375em;
+  margin: 0.625em 0 0.375em;
+}
+.bc-stomp-box .bc-stomp-box-led
+{
+  width: 0.625em;
+  height: 0.625em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--bc-stomp-box-led), black 45%), color-mix(in srgb, var(--bc-stomp-box-led), black 80%) 70%);
+  box-shadow: 0 0 0 0.125em rgba(0, 0, 0, 0.35);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.bc-stomp-box.bc-stomp-box-on .bc-stomp-box-led
+{
+  background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--bc-stomp-box-led), white 75%), var(--bc-stomp-box-led) 40%, color-mix(in srgb, var(--bc-stomp-box-led), black 40%) 80%);
+  box-shadow: 0 0 0 0.125em rgba(0, 0, 0, 0.35), 0 0 0.625em 0.1875em color-mix(in srgb, var(--bc-stomp-box-led) 75%, transparent);
+}
+
+/* the LED blinking at the tempo: lit for the first half of each beat */
+.bc-stomp-box.bc-stomp-box-on .bc-stomp-box-led.bc-stomp-box-led-blink
+{
+  animation: bc-stomp-box-blink var(--bc-stomp-box-beat) steps(1) infinite;
+}
+@keyframes bc-stomp-box-blink
+{
+50%
+  {
+    filter: brightness(0.35);
+    box-shadow: 0 0 0 0.125em rgba(0, 0, 0, 0.35);
+}
+}
+.bc-stomp-box .bc-stomp-box-caption
+{
+  font-size: 0.7em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.bc-stomp-box .bc-stomp-box-title
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125em;
+  margin-bottom: 0.875em;
+  text-align: center;
+}
+
+/* a pedal's title opening its dialog */
+.bc-stomp-box .bc-stomp-box-title-button
+{
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0.15em 0.4em;
+  border: none;
+  border-radius: 0.3em;
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+.bc-stomp-box .bc-stomp-box-title-button:hover:not(:disabled)
+{
+  background: rgba(255, 255, 255, 0.12);
+}
+.bc-stomp-box .bc-stomp-box-title-button:disabled
+{
+  cursor: default;
+}
+.bc-stomp-box .bc-stomp-box-title-button:focus-visible
+{
+  outline: none;
+  box-shadow: 0 0 0 0.12em currentColor;
+}
+.bc-stomp-box .bc-stomp-box-name
+{
+  font-size: 1.35em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+/* the footswitches sit at the bottom, whatever the height */
+.bc-stomp-box .bc-stomp-box-switches
+{
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.25em;
+  margin-top: auto;
+  flex: none;
+}
+.bc-stomp-box .bc-stomp-box-tap
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+}
+
+/* the tap switch: the footswitch scaled down (it is drawn in em) */
+.bc-stomp-box .bc-stomp-box-switch.bc-stomp-box-switch-tap
+{
+  font-size: 0.72em;
+}
+
+/* in a reorderable chain the enclosure is the handle */
+.bc-pedalboard-reorderable .bc-stomp-box .bc-stomp-box-body
+{
+  cursor: grab;
+}
+.bc-stomp-box.bc-stomp-box-dragging
+{
+  position: relative;
+  z-index: 2;
+  opacity: 0.9;
+}
+.bc-stomp-box.bc-stomp-box-dragging .bc-stomp-box-body
+{
+  cursor: grabbing;
+  box-shadow: inset 0 0 0 0.06em rgba(0, 0, 0, 0.25), 0 1.5em 2.5em rgba(0, 0, 0, 0.45);
+}
+
+/* the expression pedal's treadle: a rubber-topped plate rocking around its middle (perspective + rotateX), the end
+   that is up catching the light; the name plate sits in the middle of it */
+.bc-stomp-box .bc-stomp-box-treadle
+{
+  flex: 1 1 auto;
+  min-height: 9em;
+  margin: 0.25em 0 0.875em;
+  border-radius: 0.6em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) var(--bc-stomp-box-treadle-light), rgba(0, 0, 0, 0.35)),
+    repeating-linear-gradient(180deg, #2a2a2a 0 0.35em, #151515 0.35em 0.6em);
+  box-shadow: 0 0.6em 1em rgba(0, 0, 0, 0.45), inset 0 0 0 0.1em rgba(0, 0, 0, 0.6), inset 0 0.12em 0 rgba(255, 255, 255, 0.15);
+  transform: perspective(30em) rotateX(var(--bc-stomp-box-treadle-tilt));
+  transition: transform 0.08s;
+  touch-action: none;
+  cursor: ns-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bc-stomp-box .bc-stomp-box-treadle.bc-stomp-box-treadle-dragging
+{
+  transition: none;
+}
+.bc-stomp-box .bc-stomp-box-treadle:focus-visible
+{
+  outline: none;
+  box-shadow: 0 0 0 0.19em var(--bc-stomp-box-text), 0 0.6em 1em rgba(0, 0, 0, 0.45);
+}
+.bc-stomp-box.disabled .bc-stomp-box-treadle
+{
+  cursor: default;
+}
+
+/* the plate in the enclosure's color, so the name keeps its colors */
+.bc-stomp-box .bc-stomp-box-treadle-plate
+{
+  margin: 0;
+  padding: 0.5em 0.75em;
+  border-radius: 0.3em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(0, 0, 0, 0.15)),
+    var(--bc-stomp-box-color);
+  box-shadow: 0 0.06em 0.12em rgba(0, 0, 0, 0.6);
+  max-width: 85%;
+}
+.bc-stomp-box .bc-stomp-box-treadle-plate .bc-stomp-box-name
+{
+  font-size: 1.1em;
+}
+
+/* the footswitch, lit from the top left: a faceted hex nut with a dark recess, and a short chrome button in it whose
+   domed top, lit upper rim and shadowed lower rim make the cylinder; pressed in (lower, smaller shadow) while on */
+.bc-stomp-box .bc-stomp-box-switch
+{
+  position: relative;
+  width: 3.75em;
+  height: 3.75em;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.bc-stomp-box .bc-stomp-box-switch:disabled
+{
+  cursor: default;
+}
+.bc-stomp-box .bc-stomp-box-switch-nut
+{
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%);
+  background:
+    radial-gradient(circle, transparent 0 1.0625em, rgba(0, 0, 0, 0.55) 1.0625em 1.1875em, rgba(0, 0, 0, 0.15) 1.25em, transparent 1.375em),
+    conic-gradient(from 30deg, #c4c4c4 0 60deg, #8b8b8b 60deg 120deg, #6c6c6c 120deg 180deg, #a2a2a2 180deg 240deg, #e6e6e6 240deg 300deg, #f6f6f6 300deg 360deg);
+}
+
+/* the nut's shadow on the paint: clip-path would cut a box-shadow, so a blurred copy of the hexagon below it */
+.bc-stomp-box .bc-stomp-box-switch::before
+{
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0 50%);
+  background: rgba(0, 0, 0, 0.35);
+  transform: translate(0.125em, 0.1875em);
+  filter: blur(0.125em);
+}
+.bc-stomp-box .bc-stomp-box-switch-cap
+{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.125em;
+  height: 2.125em;
+  margin: -1.0625em 0 0 -1.0625em;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 36%, rgba(255, 255, 255, 0.95) 0 10%, rgba(255, 255, 255, 0) 38%),
+    radial-gradient(circle at 50% 50%, #e9e9e9 0 52%, #b9b9b9 70%, #8e8e8e 86%, #6a6a6a 100%);
+  box-shadow:
+    inset 0 0.125em 0.0625em rgba(255, 255, 255, 0.9),
+    inset 0 -0.1875em 0.1875em rgba(0, 0, 0, 0.35),
+    0 0.1875em 0 #5e5e5e,
+    0 0.3125em 0.3125em rgba(0, 0, 0, 0.45);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.bc-stomp-box.bc-stomp-box-on .bc-stomp-box-switch-cap
+{
+  transform: translateY(0.125em);
+  box-shadow:
+    inset 0 0.125em 0.0625em rgba(255, 255, 255, 0.75),
+    inset 0 -0.125em 0.1875em rgba(0, 0, 0, 0.4),
+    0 0.0625em 0 #5e5e5e,
+    0 0.125em 0.125em rgba(0, 0, 0, 0.45);
+}
+.bc-stomp-box .bc-stomp-box-switch:focus-visible
+{
+  box-shadow: 0 0 0 0.1875em var(--bc-stomp-box-text);
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-stomp-box .bc-stomp-box-led,
+  .bc-stomp-box .bc-stomp-box-jewel,
+  .bc-stomp-box .bc-stomp-box-power-rocker,
+  .bc-stomp-box .bc-stomp-box-switch-cap,
+  .bc-stomp-box .bc-stomp-box-treadle
+  {
+    transition: none;
+}
+.bc-stomp-box.bc-stomp-box-on .bc-stomp-box-led.bc-stomp-box-led-blink
+  {
+    animation: none;
+}
 }
 
 /* the visually hidden input is placed inside the label (focusing it mustn't scroll elsewhere) */
