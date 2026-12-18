@@ -36,11 +36,13 @@ The dependencies are installed with the package manager you ran the command with
 
 ## What you get
 
-- `src/main.js` with Becquerel UI and everything it needs: the `this.$emitter` event bus (created by `app.use(BcqUi)`), Material Design Icons
+- `src/main.js` with Becquerel UI and everything it needs: the `this.$emitter` event bus and `this.$bcq` (both created by `app.use(BcqUi)`), Material Design Icons
   (`@mdi/font`) and `RecycleScroller` (`vue-virtual-scroller`, used by `<bc-dropdown>`).
 - `src/styles/variables.css`: the theme variables (colors, fonts, etc.), ready to customize.
 - `src/App.vue`: a `<bc-layout>` with the project name in the header and `src/pages/hello-world.vue` in the main area,
-  which lists what was installed (Vue, Vite, Becquerel UI and the chosen options) and shows the Pinia example if chosen.
+  which lists what was installed (Vue, Vite, Becquerel UI and the chosen options), tries `this.$bcq.snackbar()` and
+  `confirm()` and shows the Pinia example if chosen. After the layout, the app-wide components `this.$bcq` talks to:
+  `<bc-snackbar>`, `<bc-notification>`, `<bc-loading-overlay event-bus>` and `<bc-confirm-dialog>`.
 - `AGENTS.md` for AI coding assistants, pointing them at the reference shipped in the library
   (`node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/ai/`), and a `CLAUDE.md` for Claude Code importing
   `AGENTS.md` and the reference's `README.md`, so both are loaded at the start of every session.

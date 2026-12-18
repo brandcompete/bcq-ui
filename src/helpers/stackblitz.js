@@ -30,6 +30,9 @@ const APP_EDITS = [
   ['    PageHelloWorld\n', '    PageExample\n']
 ]
 
+// the template's app-wide components for this.$bcq: examples render the ones they need, two would show everything twice
+const APP_WIDE_BLOCK = /( *)<!-- app-wide components:[\s\S]*?<bc-confirm-dialog \/>\n/
+
 // the template's whole <bc-layout> block, which examples without a layout replace with the example alone
 const LAYOUT_BLOCK = /( *)<bc-layout>[\s\S]*?<\/bc-layout>\n/
 
@@ -55,6 +58,10 @@ const stackBlitz = {
       }
       app = app.replace(find, replace)
     })
+    if (!APP_WIDE_BLOCK.test(app)) {
+      throw new Error('StackBlitz: no app-wide components block found in the template\'s src/App.vue')
+    }
+    app = app.replace(APP_WIDE_BLOCK, '')
     if (!layout) {
       if (!LAYOUT_BLOCK.test(app)) {
         throw new Error('StackBlitz: no <bc-layout> block found in the template\'s src/App.vue')

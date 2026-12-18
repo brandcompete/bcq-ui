@@ -118,7 +118,7 @@ const FEATURES = [
         ["import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'\n", "import { createBcqApi, createEmitter } from '@martin.ivanov.brandcompete/bcq-ui'\n"],
         // without app.use(BcqUi) the components would create the event bus on first use: created here, this.$emitter
         // also exists for the app's own code before any of them mounts
-        ['app.use(BcqUi)\n\n', '// Becquerel UI: no app.use(BcqUi), the components and directives your templates use are imported\n// at build time (unplugin-vue-components in vite.config.js), so the bundle only contains those.\n// What app.use(BcqUi) would create: the event bus (this.$emitter.on(event, handler), this.$emitter.emit(event, data))\n// and this.$bcq (this.$bcq.snackbar('Saved'), await this.$bcq.confirm('Delete?'), ...)\napp.config.globalProperties.$emitter = createEmitter()\napp.config.globalProperties.$bcq = createBcqApi(app)\n\n']
+        ['app.use(BcqUi)\n\n', '// Becquerel UI: no app.use(BcqUi), the components and directives your templates use are imported\n// at build time (unplugin-vue-components in vite.config.js), so the bundle only contains those.\n// What app.use(BcqUi) would create: the event bus (this.$emitter.on(event, handler), this.$emitter.emit(event, data))\n// and this.$bcq (this.$bcq.snackbar(\'Saved\'), await this.$bcq.confirm(\'Delete?\'), ...)\napp.config.globalProperties.$emitter = createEmitter()\napp.config.globalProperties.$bcq = createBcqApi(app)\n\n']
       ],
       'vite.config.js': [
         ["import vue from '@vitejs/plugin-vue'\n", "import vue from '@vitejs/plugin-vue'\nimport Components from 'unplugin-vue-components/vite'\nimport { BcqUiResolver } from '@martin.ivanov.brandcompete/bcq-ui/resolver'\n"],

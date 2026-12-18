@@ -12,6 +12,7 @@
 * Theming: createTheme() generates every variable of a color (solid, soft, outline, ghost, light and dark) from one base color with WCAG AA contrast, also for custom colors such as brand; applyTheme(), themeToCss() and the theme option of app.use(); documented on the new Theme Builder page
 * variables.css: the theme colors regenerated with createTheme(), so every text reaches 4.5:1 in both themes: info, success and caution solids keep white text on slightly darker backgrounds, the dark theme gets lighter text and outlines, error messages a lighter red; the unused --tabs-bg-* variables are gone (update your copy)
 * Types: every component's props as an exported interface (BcBtnProps, ...)
+* create-becquerel 1.5.0: new projects render the app-wide snackbar, notification, loading overlay and confirm dialog, so this.$bcq works out of the box, with a snackbar and confirm example on the hello-world page
 
 ## [3.25.1] - 2026-12-17
 
