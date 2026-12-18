@@ -131,10 +131,9 @@ const solidIn = (text, name) => {
 
 const between = ([min, max]) => min + Math.random() * (max - min)
 const randomColor = () => colorToHex(hslToColor({ h: Math.random() * 360, s: between(RANDOM_SATURATION), l: between(RANDOM_LIGHTNESS) }), false)
-// what the page starts with: primary rebranded (the other built-in colors start from the site's), one custom color
+// what the page starts with: primary rebranded (the other built-in colors start from the site's), no custom colors: users add them when they need them
 const START = {
-  primary: '#3366ff',
-  custom: [{ name: 'brand', value: '#ff6a00' }]
+  primary: '#3366ff'
 }
 
 export default {
@@ -236,7 +235,6 @@ export default {
           original: styles.getPropertyValue(`--bg-${name}-solid`).trim(),
           value: name === 'primary' ? START.primary : styles.getPropertyValue(`--bg-${name}-solid`).trim()
         }))
-        START.custom.forEach(row => this.addCustom(row))
         this.$nextTick(() => this.applyPreview())
       })
     },
