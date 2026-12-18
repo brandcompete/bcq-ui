@@ -2113,8 +2113,8 @@ export interface BcPedalboardProps {
   signalFlow?: boolean
   /** @default 'md' */
   size?: string
-  /** @default false */
-  surface?: boolean
+  /** @default null */
+  surface?: string | boolean
 }
 export interface BcPopoverProps {
   anchor?: any

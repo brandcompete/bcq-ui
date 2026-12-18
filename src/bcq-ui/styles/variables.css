@@ -93,22 +93,22 @@
   --text-danger-solid: rgb(255, 255, 255);
   --bg-danger-solid-dark: rgb(224, 46, 42);
   --text-danger-solid-dark: rgb(255, 255, 255);
-  --bg-info-solid: rgb(2, 133, 255);
-  --text-info-solid: rgb(13, 13, 13);
-  --bg-info-solid-dark: rgb(2, 133, 255);
-  --text-info-solid-dark: rgb(13, 13, 13);
+  --bg-info-solid: rgb(2, 117, 224);
+  --text-info-solid: rgb(255, 255, 255);
+  --bg-info-solid-dark: rgb(2, 117, 224);
+  --text-info-solid-dark: rgb(255, 255, 255);
   --bg-discovery-solid: rgb(143, 76, 243);
   --text-discovery-solid: rgb(255, 255, 255);
   --bg-discovery-solid-dark: rgb(143, 76, 243);
   --text-discovery-solid-dark: rgb(255, 255, 255);
-  --bg-success-solid: rgb(0, 162, 64);
-  --text-success-solid: rgb(13, 13, 13);
-  --bg-success-solid-dark: rgb(0, 162, 64);
-  --text-success-solid-dark: rgb(13, 13, 13);
-  --bg-caution-solid: rgb(186, 142, 0);
-  --text-caution-solid: rgb(13, 13, 13);
-  --bg-caution-solid-dark: rgb(186, 142, 0);
-  --text-caution-solid-dark: rgb(13, 13, 13);
+  --bg-success-solid: rgb(0, 137, 54);
+  --text-success-solid: rgb(255, 255, 255);
+  --bg-success-solid-dark: rgb(0, 137, 54);
+  --text-success-solid-dark: rgb(255, 255, 255);
+  --bg-caution-solid: rgb(148, 113, 0);
+  --text-caution-solid: rgb(255, 255, 255);
+  --bg-caution-solid-dark: rgb(148, 113, 0);
+  --text-caution-solid-dark: rgb(255, 255, 255);
 
   /* soft colors */
   --bg-primary-soft: rgb(238, 238, 238);

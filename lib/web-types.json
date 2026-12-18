@@ -8608,9 +8608,12 @@
             },
             {
               "name": "surface",
-              "type": "boolean",
-              "default": "false",
-              "description": "Puts the pedals on a pedalboard surface: an aluminium frame and dark carpet on slats"
+              "type": [
+                "string",
+                "boolean"
+              ],
+              "default": "null",
+              "description": "Puts the pedals on a board: <code>slats</code> (an aluminium frame, dark carpet on slats; also <code>true</code>), <code>velcro</code> (one sheet, its color from <code>--bc-pedalboard-velcro</code>), <code>wood</code>, <code>perforated</code> (a steel plate with holes), <code>rails</code> (an open frame, the page showing between the rails), <code>flight-case</code>, <code>diamond-plate</code>, <code>stage</code> (a black floor with spike tape) or <code>rug</code>. Each sets the color of the slots and end icons to suit it"
             }
           ],
           "js": {

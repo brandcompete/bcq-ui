@@ -21,8 +21,8 @@ numbered slots, the board-level `change` event.
   of connections.
 - Signal level: `signal-flow` pulses brighter/faster after a boost or overdrive, quieter after a gate, from a level the
   app passes per pedal.
-- Board looks: a rail (metal bars under the pedals instead of the plain surface), a power supply with daisy-chain
-  cables to each pedal, more `surface` textures (velcro, wood).
+- Board looks: a power supply with daisy-chain cables to each pedal (the surfaces are done: slats, velcro, wood,
+  perforated, rails, flight-case, diamond-plate, stage, rug).
 - A text summary for screen readers: the chain in order with each pedal's state.
 
 ## Pedals

@@ -3,13 +3,13 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['stomp-box-demo-dropdowns', 'stomp-box-demo-dropdowns-3', 'px-1', 'pb-2']">
+          <bc-container :class="['stomp-box-demo-dropdowns', 'stomp-box-demo-dropdowns-4', 'px-1', 'pb-2']">
+            <bc-dropdown :icon="$icons.color" v-model:value="config.surface" label="surface" :items="surfaceItems" :visible-items="surfaceItems.length" />
             <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
             <bc-dropdown :icon="$icons.animation" v-model:value="config.direction" label="direction" :items="mapToDropdownArray(config.directions)" :visible-items="config.directions.length" />
             <bc-dropdown :icon="$icons.size" v-model:value="config.emptySlots" label="empty-slots" :items="mapToDropdownArray(emptySlotCounts)" :visible-items="9" />
           </bc-container>
           <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.surface" label="surface" :block="false" />
             <bc-checkbox v-model:checked="config.reorderable" label="reorderable" :block="false" />
             <bc-checkbox v-model:checked="config.removable" label="removable" :block="false" />
             <bc-checkbox v-model:checked="config.signalFlow" label="signal-flow" :block="false" />
@@ -45,7 +45,7 @@
             :direction="config.direction[0]"
             :cables="config.cables"
             :end-cables="config.endCables"
-            :surface="config.surface"
+            :surface="surface"
             :reorderable="config.reorderable"
             :removable="config.removable"
             selectable-slots
@@ -247,6 +247,13 @@ export default {
     }
   },
   computed: {
+    // the surfaces, none first: the dropdown keys its items by value, so "none" stands for null
+    surfaceItems () {
+      return this.config.surfaces.map(value => ({ value, label: value === 'none' ? 'null (none)' : value }))
+    },
+    surface () {
+      return this.config.surface[0] === 'none' ? null : this.config.surface[0]
+    },
     // the empty-slots dropdown's choices: 0 to 8, or up to the count the board reached (removing pedals adds slots)
     emptySlotCounts () {
       return Array.from({ length: Math.max(this.config.emptySlotCounts.length, this.config.emptySlots[0] + 1) }, (_, count) => count)
@@ -390,10 +397,24 @@ export default {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.stomp-box-demo-dropdowns.stomp-box-demo-dropdowns-4
+{
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 992px)
+{
+  .stomp-box-demo-dropdowns.stomp-box-demo-dropdowns-4
+  {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 576px)
 {
   .stomp-box-demo-dropdowns,
-  .stomp-box-demo-dropdowns.stomp-box-demo-dropdowns-3
+  .stomp-box-demo-dropdowns.stomp-box-demo-dropdowns-3,
+  .stomp-box-demo-dropdowns.stomp-box-demo-dropdowns-4
   {
     grid-template-columns: minmax(0, 1fr);
   }

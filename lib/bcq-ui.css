@@ -10616,11 +10616,23 @@ to
   touch-action: pan-y;
 }
 
-/* surface: a pedalboard behind the pedals: an aluminium frame, dark carpet on slats with gaps between them */
+/* surface: a board behind the pedals (surface prop); the board's own text color for the slots and the end icons */
 .bc-pedalboard.bc-pedalboard-surface
 {
-  padding: 2.5em 3em 3em;
+  padding-top: 2.5em;
+  padding-bottom: 3em;
   border-radius: 0.75em;
+  box-shadow: 0 1em 2em rgba(0, 0, 0, 0.35);
+}
+.bc-pedalboard.bc-pedalboard-surface:not(.bc-pedalboard-with-ends)
+{
+  padding-left: 3em;
+  padding-right: 3em;
+}
+
+/* slats: an aluminium frame, dark carpet on slats with gaps between them */
+.bc-pedalboard.bc-pedalboard-surface-slats
+{
   background:
     repeating-linear-gradient(180deg, transparent 0 4.5em, rgba(0, 0, 0, 0.6) 4.5em 5.25em),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
@@ -10631,6 +10643,149 @@ to
     inset 0 0 0 0.45em rgba(0, 0, 0, 0.5),
     0 1em 2em rgba(0, 0, 0, 0.35);
   color: #e8e8e8;
+}
+
+/* velcro: one sheet of loop fabric (--bc-pedalboard-velcro, black by default) in a black rubber edge */
+.bc-pedalboard.bc-pedalboard-surface-velcro
+{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.4' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    var(--bc-pedalboard-velcro, #232325);
+  box-shadow:
+    inset 0 0 0 0.5em #121212,
+    inset 0 0.55em 0 0.5em rgba(255, 255, 255, 0.05),
+    0 1em 2em rgba(0, 0, 0, 0.35);
+  color: #e8e8e8;
+}
+
+/* wood: a board with its grain running lengthwise and a darker edge */
+.bc-pedalboard.bc-pedalboard-surface-wood
+{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.09' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.13 0 0 0 0 0.05 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(180deg, rgba(90, 50, 20, 0.08) 0 0.4em, transparent 0.4em 1.1em, rgba(255, 230, 190, 0.06) 1.1em 1.4em, transparent 1.4em 2.3em),
+    linear-gradient(180deg, #b98450, #9a6634);
+  box-shadow:
+    inset 0 0 0 0.4em #6b4421,
+    inset 0 0.45em 0 0.4em rgba(255, 220, 170, 0.18),
+    inset 0 0 1.5em rgba(60, 30, 10, 0.35),
+    0 1em 2em rgba(0, 0, 0, 0.35);
+  color: #2a180a;
+}
+
+/* perforated: a dark steel plate with a grid of holes for screwed-on pedals, in an aluminium edge */
+.bc-pedalboard.bc-pedalboard-surface-perforated
+{
+  background:
+    radial-gradient(circle, #050505 0 0.26em, rgba(255, 255, 255, 0.12) 0.3em, transparent 0.36em) 0 0 / 1.4em 1.4em,
+    linear-gradient(180deg, #34373c, #25272b);
+  box-shadow:
+    inset 0 0 0 0.3em #9a9ea4,
+    inset 0 0.3em 0 0.3em #c6c9ce,
+    inset 0 0 0 0.4em rgba(0, 0, 0, 0.5),
+    0 1em 2em rgba(0, 0, 0, 0.35);
+  color: #e8e8e8;
+}
+
+/* rails: an open frame, bare aluminium rails across it and the floor (the page) between them */
+.bc-pedalboard.bc-pedalboard-surface-rails
+{
+  background: repeating-linear-gradient(180deg, transparent 0 3.6em, rgba(0, 0, 0, 0.3) 3.6em 3.75em, #d3d6da 3.75em 4em, #a9adb2 4em 4.6em, #7c8086 4.6em 4.9em, rgba(0, 0, 0, 0.25) 4.9em 5.1em, transparent 5.1em 6.4em);
+  box-shadow:
+    inset 0.7em 0 0 #9a9ea4,
+    inset -0.7em 0 0 #9a9ea4,
+    inset 0.85em 0 0 rgba(0, 0, 0, 0.3),
+    inset -0.85em 0 0 rgba(0, 0, 0, 0.3),
+    0 1em 2em rgba(0, 0, 0, 0.2);
+}
+
+/* flight-case: black tolex in an aluminium edge with round metal corners, like an open road case */
+.bc-pedalboard.bc-pedalboard-surface-flight-case
+{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #2c2c2c, #151515);
+  border-radius: 0.3em;
+  box-shadow:
+    inset 0 0 0 0.45em #a7abb0,
+    inset 0 0.2em 0 0.45em #d5d8dc,
+    inset 0 0 0 0.6em rgba(0, 0, 0, 0.55),
+    0 1em 2em rgba(0, 0, 0, 0.35);
+  color: #e9e5dc;
+}
+
+/* the corner pieces, above the edge (inset shadows paint over the background) */
+.bc-pedalboard.bc-pedalboard-surface-flight-case::before
+{
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 0 0, #e2e5e8 0 3em, #8b9096 3em 3.25em, rgba(0, 0, 0, 0.4) 3.25em 3.5em, transparent 3.5em) top left / 3.8em 3.8em no-repeat,
+    radial-gradient(circle at 100% 0, #e2e5e8 0 3em, #8b9096 3em 3.25em, rgba(0, 0, 0, 0.4) 3.25em 3.5em, transparent 3.5em) top right / 3.8em 3.8em no-repeat,
+    radial-gradient(circle at 0 100%, #c9cdd1 0 3em, #7b8086 3em 3.25em, rgba(0, 0, 0, 0.4) 3.25em 3.5em, transparent 3.5em) bottom left / 3.8em 3.8em no-repeat,
+    radial-gradient(circle at 100% 100%, #c9cdd1 0 3em, #7b8086 3em 3.25em, rgba(0, 0, 0, 0.4) 3.25em 3.5em, transparent 3.5em) bottom right / 3.8em 3.8em no-repeat;
+}
+
+/* diamond-plate: aluminium tread plate */
+.bc-pedalboard.bc-pedalboard-surface-diamond-plate
+{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cg fill='%23dfe3e7' stroke='%235f646a' stroke-width='0.7'%3E%3Crect x='1' y='5.5' width='12' height='3' rx='1.5' transform='rotate(-45 7 7)'/%3E%3Crect x='15' y='19.5' width='12' height='3' rx='1.5' transform='rotate(45 21 21)'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 1.6em 1.6em,
+    linear-gradient(135deg, rgba(255, 255, 255, 0.25), transparent 40%, rgba(0, 0, 0, 0.12)),
+    linear-gradient(180deg, #b7bbc0, #8f949a);
+  box-shadow:
+    inset 0 0 0 0.3em #6f747a,
+    inset 0 0 0 0.4em rgba(0, 0, 0, 0.3),
+    0 1em 2em rgba(0, 0, 0, 0.35);
+  color: #1d1f22;
+}
+
+/* stage: a scuffed black floor of boards with spike tape marking the corners */
+.bc-pedalboard.bc-pedalboard-surface-stage
+{
+  background:
+    linear-gradient(#e6cf45, #e6cf45) 1em 1em / 3em 0.55em no-repeat,
+    linear-gradient(#e6cf45, #e6cf45) 1em 1em / 0.55em 3em no-repeat,
+    linear-gradient(#e6cf45, #e6cf45) right 1em top 1em / 3em 0.55em no-repeat,
+    linear-gradient(#e6cf45, #e6cf45) right 1em top 1em / 0.55em 3em no-repeat,
+    linear-gradient(#e6cf45, #e6cf45) left 1em bottom 1em / 3em 0.55em no-repeat,
+    linear-gradient(#e6cf45, #e6cf45) left 1em bottom 1em / 0.55em 3em no-repeat,
+    linear-gradient(#e6cf45, #e6cf45) right 1em bottom 1em / 3em 0.55em no-repeat,
+    linear-gradient(#e6cf45, #e6cf45) right 1em bottom 1em / 0.55em 3em no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.05 0.4' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(180deg, transparent 0 5.9em, rgba(0, 0, 0, 0.8) 5.9em 6em),
+    linear-gradient(180deg, #1d1d1d, #141414);
+  border-radius: 0;
+  color: #e8e8e8;
+}
+
+/* rug: a red Persian-style rug, its borders in navy and gold */
+.bc-pedalboard.bc-pedalboard-surface-rug
+{
+  background:
+    radial-gradient(circle, rgba(217, 180, 94, 0.75) 0 0.2em, transparent 0.25em) 0 0 / 4em 4em,
+    radial-gradient(circle, rgba(217, 180, 94, 0.35) 0 0.12em, transparent 0.16em) 2em 2em / 4em 4em,
+    conic-gradient(from 45deg, rgba(23, 33, 74, 0.3) 0 25%, transparent 0 50%, rgba(23, 33, 74, 0.3) 0 75%, transparent 0) 0 0 / 4em 4em,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.2 0 0 0 0 0.05 0 0 0 0 0.05 0 0 0 0.25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center, #9a2a26, #6e1a19);
+  border-radius: 0.2em;
+  box-shadow:
+    inset 0 0 0 0.6em #1c2550,
+    inset 0 0 0 0.75em #c9a24f,
+    inset 0 0 0 1.3em #7d1f1d,
+    inset 0 0 0 1.4em #c9a24f,
+    0 1em 2em rgba(0, 0, 0, 0.35);
+  color: #f3e6c4;
+}
+
+/* the empty slots on the rug: a darker fill, so their text stays readable on the pattern */
+.bc-pedalboard.bc-pedalboard-surface-rug .bc-pedalboard-slot-box
+{
+  background: rgba(60, 12, 12, 0.6);
 }
 @media (prefers-reduced-motion: reduce)
 {
