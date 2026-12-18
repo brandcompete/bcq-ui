@@ -22,6 +22,7 @@ const icons = {
   sitemap: 'sitemap',
   info: 'information-outline',
   download: 'download-box',
+  openFile: 'folder-open',
   chevronUp: 'chevron-up',
   chevronRight: 'chevron-right',
   chevronDown: 'chevron-down',

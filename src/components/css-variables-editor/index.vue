@@ -2,20 +2,23 @@
   <bc-container :class="[baseCss]" v-if="variables">
     <bc-card>
       <bc-card-title :padding="['p-1', 'pb-0']" font-size="lg">
-        <bc-table-layout :class="['my-2']">
-          <bc-table-layout-row>
-            <bc-table-layout-cell :class="['w-10']">{{ getLang.cssVariablesEditor }}</bc-table-layout-cell>
-            <bc-table-layout-cell>
-              <bc-btn color="discovery" variant="ghost" @click="downloadCssVariables()" :icon-left="$icons.download" roundness="sm" size="sm" block uppercase>{{ getLang.download }}</bc-btn>
-            </bc-table-layout-cell>
-          </bc-table-layout-row>
-        </bc-table-layout>
+        <bc-container :class="['flex', 'flex-wrap', 'align-items-center', 'gap-2', 'my-2']">
+          <span :class="['flex-1', 'white-space-nowrap']">{{ getLang.cssVariablesEditor }}</span>
+          <bc-btn color="discovery" variant="ghost" @click="openFile()" :icon-left="$icons.openFile" roundness="sm" size="sm" uppercase :class="['css-variables-editor-action']">{{ getLang.cssVariablesEditorOpen }}</bc-btn>
+          <bc-btn color="discovery" variant="ghost" @click="downloadCssVariables()" :icon-left="$icons.download" roundness="sm" size="sm" uppercase :class="['css-variables-editor-action']">{{ getLang.download }}</bc-btn>
+        </bc-container>
       </bc-card-title>
       <bc-card-text>
-        <bc-alert visible color="discovery" variant="solid" :icon="$icons.info" :dismissible="false" :class="['mb-2']">{{ getLang.cssVariablesEditorInfo }}</bc-alert>
+        <bc-alert visible color="discovery" variant="solid" :icon="$icons.info" :dismissible="false" :class="['mb-2']">
+          {{ getLang.cssVariablesEditorInfo }}
+          <router-link to="/api/theme-builder/" :class="['font-semibold', 'underline']">{{ getLang.cssVariablesEditorThemeBuilder }}</router-link>.
+          <template v-if="fileName !== defaultFileName">{{ getLang.cssVariablesEditorEditing }} <b>{{ fileName }}</b>.</template>
+        </bc-alert>
+        <!-- "open": the user's own variables.css, edited instead of the site's -->
+        <input ref="file" type="file" accept=".css,text/css" :class="['hidden']" @change="onFileChosen" />
         <bc-collapsible :multiple="multiple" header-font-weight="normal">
-          <bc-collapsible-item v-for="block in variables" :icon="$icons.cssVariable" :label="block.comment" v-model:expanded="block.expanded">
-            <bc-grid-col :span="12" v-for="variable in block.variables" :class="['p-2']">
+          <bc-collapsible-item v-for="block in shownBlocks" :icon="$icons.cssVariable" :label="block.comment" v-model:expanded="block.expanded">
+            <bc-grid-col :span="12" v-for="variable in block.shown" :class="['p-2']">
               <bc-grid>
                 <bc-grid-col :span="6" :class="['text-right', 'align-content-center', 'pr-1']">{{ variable.name }}:</bc-grid-col>
                 <bc-grid-col :span="6" :class="['pl-2']">
@@ -28,14 +31,10 @@
         </bc-collapsible>
       </bc-card-text>
       <bc-card-actions :padding="['p-1', 'pb-0']" font-size="lg">
-        <bc-table-layout :class="['my-2']">
-          <bc-table-layout-row>
-            <bc-table-layout-cell :class="['w-10']" />
-            <bc-table-layout-cell>
-              <bc-btn color="discovery" variant="ghost" @click="downloadCssVariables()" :icon-left="$icons.download" roundness="sm" size="sm" block uppercase>{{ getLang.download }}</bc-btn>
-            </bc-table-layout-cell>
-          </bc-table-layout-row>
-        </bc-table-layout>
+        <bc-container :class="['flex', 'flex-wrap', 'justify-content-end', 'gap-2', 'my-2']">
+          <bc-btn color="discovery" variant="ghost" @click="openFile()" :icon-left="$icons.openFile" roundness="sm" size="sm" uppercase :class="['css-variables-editor-action']">{{ getLang.cssVariablesEditorOpen }}</bc-btn>
+          <bc-btn color="discovery" variant="ghost" @click="downloadCssVariables()" :icon-left="$icons.download" roundness="sm" size="sm" uppercase :class="['css-variables-editor-action']">{{ getLang.download }}</bc-btn>
+        </bc-container>
       </bc-card-actions>
     </bc-card>
   </bc-container>
@@ -44,6 +43,9 @@
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 import props from '../../mixins/props.js'
+
+// a theme color's variable (--bg-primary-solid, --text-brand-ghost-dark), built-in or custom
+const THEME_VARIABLE = /^--(bg|text|outline)-[a-z0-9-]+-(solid|soft|outline|ghost)(-dark)?$/
 
 export default {
   name: 'CssVariablesEditor',
@@ -55,7 +57,23 @@ export default {
   data () {
     return {
       baseCss: 'css-variables-editor',
-      variables: null
+      variables: null,
+      // the file's text: the download changes only the edited values in it, so other rules (the dark theme's), the custom
+      // colors' classes and the comments stay as they are
+      source: '',
+      fileName: ''
+    }
+  },
+  computed: {
+    defaultFileName () {
+      return this.url.replace('/code/', '')
+    },
+    // the theme colors' variables are left to the theme builder (it keeps a color's variables in step and checks their
+    // contrast); blocks with nothing else are hidden
+    shownBlocks () {
+      return (this.variables || [])
+        .map(block => ({ ...block, shown: block.variables.filter(variable => !THEME_VARIABLE.test(variable.name)) }))
+        .filter(block => block.shown.length)
     }
   },
   props: {
@@ -76,8 +94,27 @@ export default {
       this.$http({
         url: this.url
       }).then(response => {
-        this.variables = this.parseCssVariables(response.data).root
+        this.load(response.data, this.defaultFileName)
       })
+    },
+    load (text, fileName) {
+      this.source = text
+      this.fileName = fileName
+      this.variables = this.parseCssVariables(text).root || []
+      // the values as read, to write back only what was edited
+      this.variables.forEach(block => block.variables.forEach(variable => {
+        variable.original = variable.value
+      }))
+    },
+    openFile () {
+      this.$refs.file.value = ''
+      this.$refs.file.click()
+    },
+    onFileChosen ($event) {
+      const file = $event.target.files[0]
+      if (file) {
+        file.text().then(text => this.load(text, file.name))
+      }
     },
     detectType (value) {
       const v = value.trim()
@@ -138,21 +175,27 @@ export default {
 
       return result
     },
-    exportCssVariables (blocks = this.variables, selector = ':root') {
-      const body = blocks
-        .filter(block => block.variables.length)
-        .map(block => {
-          const lines = block.comment ? [`  /* ${block.comment} */`] : []
-          block.variables.forEach(variable => {
-            lines.push(`  ${variable.name}: ${String(variable.value).trim()};`)
-          })
-          return lines.join('\n')
-        })
-        .join('\n\n')
-
-      return `${selector}\n{\n${body}\n}\n`
+    // the file with the edited values in its first :root rule (the one the editor shows); everything else as it was
+    exportCssVariables () {
+      const changed = {}
+      this.variables.forEach(block => block.variables.forEach(variable => {
+        if (String(variable.value).trim() !== variable.original) {
+          changed[variable.name] = String(variable.value).trim()
+        }
+      }))
+      // comments may contain braces ("bg-{color}"): found with them blanked out, same length, so the indexes match
+      const masked = this.source.replace(/\/\*[\s\S]*?\*\//g, comment => ' '.repeat(comment.length))
+      const rule = masked.match(/:root\s*\{[^}]*\}/)
+      if (!rule) {
+        return this.source
+      }
+      const text = this.source.slice(rule.index, rule.index + rule[0].length)
+      const edited = text.replace(/^(\s*)(--(?:\\.|[^:\s;])+)(\s*:\s*)[^;]*;/mg, (line, space, name, colon) => {
+        return name in changed ? `${space}${name}${colon}${changed[name]};` : line
+      })
+      return this.source.slice(0, rule.index) + edited + this.source.slice(rule.index + rule[0].length)
     },
-    downloadCssVariables (fileName = this.url.replace('/code/', '')) {
+    downloadCssVariables (fileName = this.fileName) {
       const url = URL.createObjectURL(new Blob([this.exportCssVariables()], { type: 'text/css' }))
       const link = document.createElement('a')
       link.href = url
@@ -165,3 +208,10 @@ export default {
   }
 }
 </script>
+<style>
+/* open and download: the same width */
+.css-variables-editor .css-variables-editor-action
+{
+  min-width: 9rem;
+}
+</style>

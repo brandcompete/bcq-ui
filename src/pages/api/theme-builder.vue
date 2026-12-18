@@ -2,11 +2,18 @@
   <bc-grid v-if="config">
     <bc-grid-col :span="12">
       <flat-card>
-        <toolbar :margin="[]" :divider="false">
+        <toolbar :margin="[]" :divider="false" :title="false">
           <bc-grid>
-            <bc-grid-col :span="12" :class="['p-1']">
+            <bc-grid-col :span="6" :class="['p-1']">
               <bc-dropdown label="contrast" v-model:value="contrast" :items="contrastItems" :visible-items="contrastItems.length" />
             </bc-grid-col>
+            <!-- the user's own variables.css: its colors become the base colors, and the download keeps the rest of it -->
+            <bc-grid-col :span="6" :class="['p-1']">
+              <bc-text-field-label :text="'\u00a0'" aria-hidden="true" />
+              <bc-btn variant="soft" icon-left="folder-open" roundness="sm" size="md" block @click="openFile()">Open your variables.css</bc-btn>
+              <input ref="file" type="file" accept=".css,text/css" :class="['hidden']" @change="onFileChosen" />
+            </bc-grid-col>
+            <bc-grid-col v-if="source !== null" :span="12" :class="['px-1', 'text-sm']">Editing <b>{{ fileName }}</b>: its colors are the base colors below, and the download keeps the rest of it.</bc-grid-col>
           </bc-grid>
         </toolbar>
         <bc-grid :class="['p-2']">
@@ -114,6 +121,13 @@ const toHex = value => {
 // an object key as JavaScript writes it: quoted only when it isn't a plain name (deep-sea)
 const jsKey = name => /^[a-z_$][\w$]*$/i.test(name) ? name : `'${name}'`
 const DEFAULT_CONTRAST = 4.5
+// the comment before the custom colors the download appends: an opened file loses that part, it is written again
+const CUSTOM_MARKER = '/* custom colors (createTheme()) */'
+// a color's base value in a file: its light solid background
+const solidIn = (text, name) => {
+  const match = text.match(new RegExp(`--bg-${name}-solid\\s*:\\s*([^;]+);`))
+  return match ? match[1].trim() : null
+}
 
 const between = ([min, max]) => min + Math.random() * (max - min)
 const randomColor = () => colorToHex(hslToColor({ h: Math.random() * 360, s: between(RANDOM_SATURATION), l: between(RANDOM_LIGHTNESS) }), false)
@@ -138,7 +152,10 @@ export default {
       variants: VARIANTS,
       builtIn: [],
       custom: [],
-      customCount: 0
+      customCount: 0,
+      // an opened variables.css (null: the site's)
+      source: null,
+      fileName: 'variables.css'
     }
   },
   watch: {
@@ -272,9 +289,39 @@ export default {
       link.click()
       URL.revokeObjectURL(url)
     },
-    // the site's variables.css with the generated values in place, the custom colors' variables and classes after it
+    openFile () {
+      this.$refs.file.value = ''
+      this.$refs.file.click()
+    },
+    onFileChosen ($event) {
+      const file = $event.target.files[0]
+      if (file) {
+        file.text().then(text => this.loadFile(text, file.name))
+      }
+    },
+    // the file's base colors replace the current ones; custom colors come from the part an earlier download appended
+    loadFile (text, fileName) {
+      const marker = text.indexOf(CUSTOM_MARKER)
+      const own = marker < 0 ? text : text.slice(0, marker).replace(/\s+$/, '\n')
+      const appended = marker < 0 ? '' : text.slice(marker)
+      this.builtIn.forEach(row => {
+        const value = solidIn(own, row.name)
+        if (value) {
+          row.value = value
+          row.original = value
+        }
+      })
+      this.custom = []
+      const names = [...new Set([...appended.matchAll(/--bg-([a-z0-9-]+)-solid\s*:/g)].map(match => match[1]))]
+      names.filter(name => !THEME_COLORS.includes(name)).forEach(name => this.addCustom({ name, value: solidIn(appended, name) }))
+      this.source = own
+      this.fileName = fileName
+    },
+    // the opened file (else the site's variables.css) with the generated values in place, the custom colors' variables
+    // and classes after it
     downloadVariables () {
-      fetch('/code/variables.css').then(response => response.text()).then(source => {
+      const source = this.source !== null ? Promise.resolve(this.source) : fetch('/code/variables.css').then(response => response.text())
+      source.then(source => {
         const theme = this.theme
         const replaced = new Set()
         let text = source.replace(/^(\s*)(--[\w-]+):\s*[^;]+;/mg, (line, space, name) => {
@@ -290,9 +337,9 @@ export default {
           rest.forEach(name => {
             custom[name] = theme[name]
           })
-          text += `\n/* custom colors (createTheme()) */\n${themeToCss(custom)}`
+          text += `\n${CUSTOM_MARKER}\n${themeToCss(custom)}`
         }
-        this.download('variables.css', text, 'text/css')
+        this.download(this.fileName, text, 'text/css')
       })
     },
     // design tokens in the W3C Design Tokens format (Tokens Studio, Style Dictionary): every value a

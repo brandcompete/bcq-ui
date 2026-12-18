@@ -116,7 +116,10 @@ const en = {
   download: 'Download',
   viewPageOnGitHub: 'View page on GitHub',
   viewSourceOnGitHub: 'View source on GitHub',
-  cssVariablesEditorInfo: 'This is a visual editor for the variables.css file of Becquerel UI. You can modify the file and then download and replace the one in your project.',
+  cssVariablesEditorInfo: 'This is a visual editor for the variables.css file of Becquerel UI. Open your own copy or start from ours, change the values, then download the file and replace the one in your project. The theme colors are made with the',
+  cssVariablesEditorThemeBuilder: 'theme builder',
+  cssVariablesEditorOpen: 'Open',
+  cssVariablesEditorEditing: 'Editing',
   skipToContent: 'Skip to content',
   backToTop: 'Back to top',
   // the stomp box demo page and the home page: an effect chain in the usual effect colors, from the guitar (a volume

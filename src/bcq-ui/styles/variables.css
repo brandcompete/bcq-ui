@@ -31,7 +31,7 @@
   /* <bc-text-field /> */
   --text-field-color-light: rgb(0, 0, 0);
   --text-field-color-dark: rgb(255, 255, 255);
-  /* error messages and borders: the danger text color, readable on the page (the dark theme's below) */
+  /* form error color (the dark theme's at the end of the file) */
   --text-field-color-error: var(--text-danger-ghost);
 
   /* <bc-collapsible /> */

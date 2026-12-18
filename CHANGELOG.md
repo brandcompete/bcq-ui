@@ -12,7 +12,7 @@
 * Date and time helpers: formatDate(), parseDate(), localeFormat(), formatTime(), parseTime(), toDate(), toIso(), addDays(), addMonths(), daysBetween() and isoWeek() are exported, the pickers' own parsing and formatting; documented on the new Date and Time Helpers page
 * Global defaults: app.use(BcqUi, options) takes the app's locale, validation messages and prop defaults by component (or '*' for all), translated labels merged under a tag's own; BcqDefaults for apps without the plugin; documented on the new Global Defaults page
 * Theming: createTheme() generates every variable of a color (solid, soft, outline, ghost, light and dark) from one base color with WCAG AA contrast, also for custom colors such as brand; applyTheme(), themeToCss() and the theme option of app.use(); documented on the new Theme Builder page
-* variables.css: the unused --tabs-bg-* variables are gone
+* variables.css: the theme colors regenerated with createTheme(), so every text reaches 4.5:1 in both themes: info, success and caution solids get dark text, the dark theme gets lighter text and outlines, error messages a lighter red; the unused --tabs-bg-* variables are gone (update your copy)
 * Types: every component's props as an exported interface (BcBtnProps, ...)
 
 ## [3.25.1] - 2026-12-17
