@@ -18,7 +18,14 @@ Header set Cache-Control "max-age=7200, must-revalidate"
 </FilesMatch>
 
 AddType image/svg+xml .svg
+# the docs pages' markdown, code snippets and runnable examples: without a type Apache sends none, so they are never compressed
+AddType "text/markdown; charset=utf-8" .md
+AddType "text/plain; charset=utf-8" .vue
 
+AddOutputFilterByType DEFLATE application/json
+AddOutputFilterByType DEFLATE application/manifest+json
+AddOutputFilterByType DEFLATE text/markdown
+AddOutputFilterByType DEFLATE image/svg+xml
 AddOutputFilterByType DEFLATE text/plain
 AddOutputFilterByType DEFLATE text/html
 AddOutputFilterByType DEFLATE text/xml
