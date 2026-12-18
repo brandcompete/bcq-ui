@@ -8334,6 +8334,62 @@ body
   opacity: 0;
 }
 
+/* the macos appearance: a narrow, translucent panel with large corners */
+.bc-dialog-box.bc-confirm-dialog-box-macos > .bc-card
+{
+  border-radius: 26px;
+  background: rgba(246, 246, 246, .82);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .14), inset 0 1px 0 rgba(255, 255, 255, .6), 0 24px 64px rgba(0, 0, 0, .3);
+}
+.bc-app-theme-dark .bc-dialog-box.bc-confirm-dialog-box-macos > .bc-card
+{
+  background: rgba(44, 44, 46, .78);
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .6), inset 0 0 0 .5px rgba(255, 255, 255, .14), 0 24px 64px rgba(0, 0, 0, .55);
+}
+.bc-confirm-dialog-macos .bc-confirm-dialog-macos-icon
+{
+  font-size: 64px;
+  line-height: 1;
+  color: var(--bc-confirm-dialog-accent-light);
+}
+.bc-app-theme-dark .bc-confirm-dialog-macos .bc-confirm-dialog-macos-icon
+{
+  color: var(--bc-confirm-dialog-accent-dark);
+}
+.bc-confirm-dialog-macos .bc-confirm-dialog-macos-title,
+.bc-confirm-dialog-macos .bc-confirm-dialog-macos-message
+{
+  overflow-wrap: anywhere;
+}
+.bc-confirm-dialog-macos .bc-confirm-dialog-macos-message
+{
+  opacity: .85;
+}
+
+/* side by side and equally wide, the default button on the right; stacked, the default one on top, once a label
+   needs more than half the width */
+.bc-confirm-dialog-macos .bc-confirm-dialog-macos-actions
+{
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+}
+.bc-confirm-dialog-macos .bc-confirm-dialog-macos-button
+{
+  flex: 1 0 auto;
+  min-width: calc(50% - .25rem);
+}
+.bc-confirm-dialog-macos .bc-confirm-dialog-macos-cancel
+{
+  background: rgba(0, 0, 0, .07);
+  color: inherit;
+}
+.bc-app-theme-dark .bc-confirm-dialog-macos .bc-confirm-dialog-macos-cancel
+{
+  background: rgba(255, 255, 255, .12);
+}
+
 .bc-list.bc-list-divider .bc-list-item
 {
   border-bottom: solid 1px var(--border-color-light);

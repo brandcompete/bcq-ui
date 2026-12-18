@@ -4,11 +4,12 @@
     <bc-snackbar />
     <bc-notification />
     <bc-loading-overlay event-bus />
-    <bc-confirm-dialog />
+    <bc-confirm-dialog appearance="macos" />
     <bc-container :class="['flex', 'flex-wrap', 'gap-2', 'mb-4']">
       <bc-btn @click="save">Save</bc-btn>
       <bc-btn variant="soft" color="danger" @click="remove">Delete</bc-btn>
       <bc-btn variant="outline" @click="rename">Rename</bc-btn>
+      <bc-btn variant="ghost" @click="share">Share</bc-btn>
     </bc-container>
     <p>File: {{ name }}</p>
   </bc-container>
@@ -36,6 +37,10 @@ export default {
           this.$bcq.notify({ title: 'Deleted', text: `${this.name} is gone`, icon: 'delete-outline', dismissible: true, autoCloseDelay: 4000 })
         }
       })
+    },
+    // an alert has one button; its Promise resolves once it is closed
+    share () {
+      this.$bcq.alert({ title: 'Read only', message: 'This file is shared with you to view.' })
     },
     rename () {
       this.$bcq.prompt({ title: 'Rename', label: 'Name', value: this.name, rules: ['required'] }).then(name => {

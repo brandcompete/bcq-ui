@@ -25,7 +25,7 @@ export function createBcqApi (app) {
     }
     return heard
   }
-  // confirm() and prompt(): the dialog resolves the Promise; without a dialog on the page, the answer is "cancel"
+  // alert(), confirm() and prompt(): the dialog resolves the Promise; without a dialog on the page, the answer is "cancel"
   const ask = (type, options, cancelValue) => new Promise(resolve => {
     if (!isHeard('bc-confirm-dialog:open')) {
       resolve(cancelValue)
@@ -54,7 +54,12 @@ export function createBcqApi (app) {
         bus().emit('bc-loading-overlay:hide')
       }
     },
-    // await confirm({ title, message, confirmLabel, cancelLabel, color, icon }) or confirm('Delete?'): true or false
+    // await alert({ title, message, confirmLabel, color, icon, appearance }) or alert('Saved'): resolves once closed
+    alert (options) {
+      return ask('alert', toOptions(options, 'message'), undefined)
+    },
+    // await confirm({ title, message, confirmLabel, cancelLabel, color, icon, appearance }) or confirm('Delete?'):
+    // true or false
     confirm (options) {
       return ask('confirm', toOptions(options, 'message'), false)
     },

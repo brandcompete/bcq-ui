@@ -37,10 +37,10 @@ app.use(BcqUi)
   themselves: `app.config.globalProperties.$emitter = createEmitter()` (`import { createEmitter } from
   '@martin.ivanov.brandcompete/bcq-ui'`).
 - `this.$bcq` (created by `app.use(BcqUi)`, else `createBcqApi(app)`) shows the app-wide components in one line:
-  `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`/`loading(false)`, `await confirm('Delete?')`
+  `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`/`loading(false)`, `await alert('Saved')`, `await confirm('Delete?')`
   (true/false), `await prompt({ title, value })` (text or null). Each needs its component rendered once in `App.vue`:
   `<bc-snackbar />`, `<bc-notification />`, `<bc-loading-overlay event-bus />`, `<bc-confirm-dialog />`
-  (`messages-and-dialogs.md`). Prefer `confirm()`/`prompt()` over writing a dialog for a yes/no question.
+  (`messages-and-dialogs.md`). Prefer `alert()`/`confirm()`/`prompt()` over writing a dialog for a message, a yes/no question or a single value.
 - App-wide settings go to `app.use(BcqUi, { locale, ruleMessages, defaults: { '*': {...}, BcBtn: {...} } })` (or
   `app.use(BcqDefaults, ...)` with auto-import) instead of repeating a prop on every tag; translated `labels` there are
   merged under a tag's own (`global-defaults.md`).
@@ -220,5 +220,5 @@ app.use(BcqUi)
 - [Date and Time Helpers](date-and-time-helpers.md) `date and time helpers`: The functions the date, time and date-time pickers use to read and show their values, exported for your own code, so a date in a table or a summary looks exactly like the one in…
 - [Event Bus](event-bus.md) `$emitter`: The event bus, `this.$emitter`, drives the library's app-wide components: you show a snackbar, a notification, a tooltip or a context menu by emitting an event, and dropdowns or…
 - [Global Defaults](global-defaults.md) `app.use(BcqUi, options)`: The options of `app.use(BcqUi, options)` set the app's defaults once instead of on every tag: a `locale` for every calendar, picker and number field, validation `ruleMessages`,…
-- [Messages and Dialogs](messages-and-dialogs.md) `$bcq`, `bc-confirm-dialog`: `this.$bcq` shows the app-wide components in one line: `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`, and the Promise-based `await confirm('Delete this file?')`…
+- [Messages and Dialogs](messages-and-dialogs.md) `$bcq`, `bc-confirm-dialog`: `this.$bcq` shows the app-wide components in one line: `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`, and the Promise-based `await alert('Saved')`, `await…
 - [Theme Builder](theme-builder.md) `theming`: `createTheme()` turns a few base colors into the 18 CSS variables each color has in `variables.css` (solid, soft, outline and ghost, light and dark), computed in OKLCH so the…

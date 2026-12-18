@@ -19,7 +19,7 @@ The event bus, `this.$emitter`, drives the library's app-wide components: you sh
 | `bc-ajax-bar:stop` | undefined | A request finished: after the last one the ajax bar completes |
 | `bc-loading-overlay:show` | Object | Shows the [loading overlay](https://bcq-ui.brandcompete.com/ui/loading-overlay/) that has `event-bus`, with an optional `{ message }`; counted, every show needs its hide. Sent by [$bcq.loading()](https://bcq-ui.brandcompete.com/api/messages-and-dialogs/) |
 | `bc-loading-overlay:hide` | undefined | Hides the loading overlay after the last show |
-| `bc-confirm-dialog:open` | Object | Opens the `<bc-confirm-dialog>`: `{ type, resolve, ...options }`, sent by [$bcq.confirm()/prompt()](https://bcq-ui.brandcompete.com/api/messages-and-dialogs/), which wait for the answer |
+| `bc-confirm-dialog:open` | Object | Opens the `<bc-confirm-dialog>`: `{ type, resolve, ...options }`, sent by [$bcq.alert()/confirm()/prompt()](https://bcq-ui.brandcompete.com/api/messages-and-dialogs/), which wait for the answer |
 | `bc-collapsible:expand-all` | undefined | Opens every [collapsible](https://bcq-ui.brandcompete.com/ui/collapsible/) item |
 | `bc-collapsible:collapse-all` | undefined | Closes every collapsible item |
 | `bc-collapsible-item:collapse` | Object \| null | Emitted by an item opening in a collapsible without `multiple`: `{ id, collapsible }` closes that collapsible's other items, `null` every item |

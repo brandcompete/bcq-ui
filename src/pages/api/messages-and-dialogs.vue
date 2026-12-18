@@ -13,7 +13,9 @@
           </bc-grid-col>
           <bc-grid-col :xl="6" :lg="6" :md="12" :sm="12" :xs="12" :class="['p-2']">
             <h3 :class="['text-base', 'font-semibold', 'mt-0', 'mb-3']">Dialogs</h3>
+            <bc-segmented-control v-model:value="appearance" :items="appearances" label="appearance" block :class="['mb-3']" />
             <bc-container :class="['flex', 'flex-column', 'gap-2']">
+              <bc-btn variant="soft" icon-left="alert-circle-outline" block @click="showAlert">await $bcq.alert()</bc-btn>
               <bc-btn variant="soft" icon-left="help-circle-outline" block @click="askConfirm">await $bcq.confirm()</bc-btn>
               <bc-btn variant="soft" color="danger" icon-left="delete-outline" block @click="askDelete">await $bcq.confirm() (danger)</bc-btn>
               <bc-btn variant="soft" icon-left="form-textbox" block @click="askName">await $bcq.prompt()</bc-btn>
@@ -49,7 +51,13 @@ export default {
       config: null,
       answer: '',
       name: 'Quarterly report',
-      loading: false
+      loading: false,
+      // passed with every call, so the site's one confirm dialog switches its look per call
+      appearance: 'default',
+      appearances: [
+        { value: 'default', label: 'Default' },
+        { value: 'macos', label: 'macOS' }
+      ]
     }
   },
   mounted () {
@@ -88,8 +96,17 @@ export default {
         this.loading = false
       }, LOADING_TIME)
     },
+    showAlert () {
+      this.$bcq.alert({
+        title: 'Read only',
+        message: `"${this.name}" is shared with you to view. Ask its owner for edit access.`,
+        appearance: this.appearance
+      }).then(() => {
+        this.answer = 'alert() → closed'
+      })
+    },
     askConfirm () {
-      this.$bcq.confirm('Publish the changes?').then(confirmed => {
+      this.$bcq.confirm({ message: 'Publish the changes?', appearance: this.appearance }).then(confirmed => {
         this.answer = `confirm() → ${confirmed}`
       })
     },
@@ -99,7 +116,8 @@ export default {
         message: `"${this.name}" will be deleted. This can't be undone.`,
         icon: 'delete-outline',
         confirmLabel: 'Delete',
-        color: 'danger'
+        color: 'danger',
+        appearance: this.appearance
       }).then(confirmed => {
         this.answer = `confirm() → ${confirmed}`
       })
@@ -111,7 +129,8 @@ export default {
         value: this.name,
         hint: 'Up to 40 characters',
         rules: ['required', { maxLength: 40 }],
-        confirmLabel: 'Rename'
+        confirmLabel: 'Rename',
+        appearance: this.appearance
       }).then(name => {
         if (name !== null) {
           this.name = name
@@ -120,8 +139,9 @@ export default {
       })
     },
     askTwice () {
-      const first = this.$bcq.confirm({ title: 'First question', message: 'The second one waits until this one is answered.' })
-      const second = this.$bcq.confirm({ title: 'Second question', message: 'Asked at the same time as the first.' })
+      const appearance = this.appearance
+      const first = this.$bcq.confirm({ title: 'First question', message: 'The second one waits until this one is answered.', appearance })
+      const second = this.$bcq.confirm({ title: 'Second question', message: 'Asked at the same time as the first.', appearance })
       Promise.all([first, second]).then(answers => {
         this.answer = `confirm(), confirm() → ${answers.join(', ')}`
       })

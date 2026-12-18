@@ -947,10 +947,13 @@ export interface BcCommandPaletteProps {
   zIndex?: number
 }
 export interface BcConfirmDialogProps {
+  /** @default 'default' */
+  appearance?: string
   /** @default 'primary' */
   color?: string
   /** @default 'mdi' */
   iconProvider?: string
+  icons?: Record<string, any>
   labels?: Record<string, any>
   /** @default '480px' */
   maxWidth?: string

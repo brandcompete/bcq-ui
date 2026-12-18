@@ -21,10 +21,10 @@ Done once, in `src/main.js` (projects created with `npm create becquerel` alread
   themselves: `app.config.globalProperties.$emitter = createEmitter()` (`import { createEmitter } from
   '@martin.ivanov.brandcompete/bcq-ui'`).
 - `this.$bcq` (created by `app.use(BcqUi)`, else `createBcqApi(app)`) shows the app-wide components in one line:
-  `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`/`loading(false)`, `await confirm('Delete?')`
+  `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`/`loading(false)`, `await alert('Saved')`, `await confirm('Delete?')`
   (true/false), `await prompt({ title, value })` (text or null). Each needs its component rendered once in `App.vue`:
   `<bc-snackbar />`, `<bc-notification />`, `<bc-loading-overlay event-bus />`, `<bc-confirm-dialog />`
-  (`messages-and-dialogs.md`). Prefer `confirm()`/`prompt()` over writing a dialog for a yes/no question.
+  (`messages-and-dialogs.md`). Prefer `alert()`/`confirm()`/`prompt()` over writing a dialog for a message, a yes/no question or a single value.
 - App-wide settings go to `app.use(BcqUi, { locale, ruleMessages, defaults: { '*': {...}, BcBtn: {...} } })` (or
   `app.use(BcqDefaults, ...)` with auto-import) instead of repeating a prop on every tag; translated `labels` there are
   merged under a tag's own (`global-defaults.md`).

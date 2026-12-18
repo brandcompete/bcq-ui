@@ -7,6 +7,6 @@
   <bc-notification />
   <!-- $bcq.loading(); event-bus makes it listen -->
   <bc-loading-overlay event-bus />
-  <!-- $bcq.confirm() and $bcq.prompt() -->
-  <bc-confirm-dialog :labels="{ confirm: 'OK', cancel: 'Cancel' }" />
+  <!-- $bcq.alert(), confirm() and prompt(); appearance="macos" for the macOS alert look -->
+  <bc-confirm-dialog appearance="default" :labels="{ confirm: 'OK', cancel: 'Cancel' }" />
 </bc-app>

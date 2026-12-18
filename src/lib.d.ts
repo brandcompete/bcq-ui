@@ -131,17 +131,23 @@ export interface BcqNotification {
   click?: () => void
 }
 
-/** Options of `$bcq.confirm()` */
-export interface BcqConfirmOptions {
-  /** The title bar text; without one the dialog has no title bar */
+/** Options of `$bcq.alert()` */
+export interface BcqAlertOptions {
+  /** The title bar text (without one the dialog has no title bar); with the macos appearance the bold line */
   title?: string
   message?: string
-  /** An icon in the title bar */
-  icon?: string
+  /** An icon in the title bar; with the macos appearance the big icon (`false` for none, else the type's icon) */
+  icon?: string | false
   confirmLabel?: string
-  cancelLabel?: string
   /** The title bar and the confirm button, e.g. `'danger'` for deleting */
   color?: string
+  /** This call's look, over the dialog's `appearance` prop */
+  appearance?: 'default' | 'macos'
+}
+
+/** Options of `$bcq.confirm()`: those of `alert()` plus the cancel button's label */
+export interface BcqConfirmOptions extends BcqAlertOptions {
+  cancelLabel?: string
 }
 
 /** Options of `$bcq.prompt()`: those of `confirm()` plus the text field's */
@@ -169,6 +175,8 @@ export interface BcqApi {
   notify (notification: BcqNotification | string): void
   /** Shows (`true`, the default) or hides the `<bc-loading-overlay event-bus>`; counted: every show needs a hide */
   loading (visible?: boolean, options?: { message?: string }): void
+  /** Tells in `<bc-confirm-dialog>`, with one OK button: resolves once closed; a string is the message */
+  alert (options: BcqAlertOptions | string): Promise<void>
   /** Asks in `<bc-confirm-dialog>`: `true` when confirmed, `false` when cancelled; a string is the message */
   confirm (options: BcqConfirmOptions | string): Promise<boolean>
   /** Asks for a text in `<bc-confirm-dialog>`: the text, or `null` when cancelled; a string is the message */
