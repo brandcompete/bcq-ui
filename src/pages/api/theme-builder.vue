@@ -1,16 +1,23 @@
 <template>
   <bc-grid v-if="config">
     <bc-grid-col :span="12">
-      <flat-card>
+      <!-- a neutral card: the default card backgrounds are primary's own colors, its swatches vanished on them -->
+      <flat-card :class="['theme-builder']">
         <toolbar :margin="[]" :divider="false" :title="false">
           <bc-grid>
             <bc-grid-col :span="6" :class="['p-1']">
-              <bc-dropdown label="contrast" v-model:value="contrast" :items="contrastItems" :visible-items="contrastItems.length" />
+              <!-- the app's <bc-tooltip> (flips when there is no room above), on hover and keyboard focus, gone once the list opens -->
+              <div @mouseenter="showTooltip($event, 'contrast')" @mouseleave="hideTooltip" @focusin="showTooltip($event, 'contrast')" @focusout="hideTooltip" @pointerdown="hideTooltip">
+                <bc-dropdown label="contrast" v-model:value="contrast" :items="contrastItems" :visible-items="contrastItems.length" />
+              </div>
             </bc-grid-col>
             <!-- the user's own variables.css: its colors become the base colors, and the download keeps the rest of it -->
             <bc-grid-col :span="6" :class="['p-1']">
               <bc-text-field-label :text="'\u00a0'" aria-hidden="true" />
-              <bc-btn variant="soft" icon-left="folder-open" roundness="sm" size="md" block @click="openFile()">Open your variables.css</bc-btn>
+              <!-- the same tooltip behaviour as the contrast dropdown -->
+              <div @mouseenter="showTooltip($event, 'open')" @mouseleave="hideTooltip" @focusin="showTooltip($event, 'open')" @focusout="hideTooltip" @pointerdown="hideTooltip">
+                <bc-btn variant="soft" icon-left="folder-open" roundness="sm" size="md" block @click="openFile()">Open your variables.css</bc-btn>
+              </div>
               <input ref="file" type="file" accept=".css,text/css" :class="['hidden']" @change="onFileChosen" />
             </bc-grid-col>
             <bc-grid-col v-if="source !== null" :span="12" :class="['px-1', 'text-sm']">Editing <b>{{ fileName }}</b>: its colors are the base colors below, and the download keeps the rest of it.</bc-grid-col>
@@ -22,7 +29,12 @@
             <h3 :class="['text-base', 'font-semibold', 'mt-0', 'mb-2']">Colors</h3>
             <bc-container v-for="row in builtIn" :key="row.name" :class="['flex', 'align-items-center', 'gap-2', 'mb-2']">
               <span :class="['theme-builder-name', 'px-1']">{{ row.name }}</span>
-              <bc-color-picker v-model:value="row.value" :label="null" :labels="{ open: `${row.name} base color` }" />
+              <bc-color-picker v-model:value="row.value" :label="null" :labels="{ open: row.dark ? `${row.name} light theme color` : `${row.name} base color` }" />
+              <!-- colors with their own dark theme color (primary, secondary): a second picker after a moon -->
+              <template v-if="row.dark">
+                <bc-icon :name="$icons.dark" :title="`${row.name} in the dark theme`" :class="['opacity-70']" />
+                <bc-color-picker v-model:value="row.dark" :label="null" :labels="{ open: `${row.name} dark theme color` }" />
+              </template>
             </bc-container>
             <!-- custom colors: the name is editable, and they can be removed -->
             <bc-container v-for="(row, index) in custom" :key="row.id" :class="['flex', 'align-items-center', 'gap-2', 'mb-2']">
@@ -39,11 +51,12 @@
           <bc-grid-col :xl="7" :lg="7" :md="12" :sm="12" :xs="12" :class="['p-2']">
             <h3 :class="['text-base', 'font-semibold', 'mt-0', 'mb-2']">Preview</h3>
             <div ref="preview" :class="['theme-builder-preview']">
-              <bc-container v-for="name in names" :key="name" :class="['flex', 'flex-wrap', 'align-items-center', 'gap-2', 'mb-3']">
-                <code :class="['theme-builder-label', 'text-sm']">{{ name }}</code>
-                <bc-btn v-for="variant in variants" :key="variant" :color="name" :variant="variant" size="sm">{{ variant }}</bc-btn>
-                <bc-chip :color="name" variant="soft" :dismissible="false" font-size="xs">chip</bc-chip>
-              </bc-container>
+              <!-- a grid row per color: the name, then the buttons and the chip sharing the rest of the width -->
+              <div v-for="name in names" :key="name" :class="['theme-builder-preview-row', 'align-items-center', 'gap-2', 'mb-3']">
+                <code :class="['text-sm', 'truncate']">{{ name }}</code>
+                <bc-btn v-for="variant in variants" :key="variant" :color="name" :variant="variant" size="sm" block>{{ variant }}</bc-btn>
+                <bc-chip :color="name" variant="soft" :dismissible="false" font-size="xs" block>chip</bc-chip>
+              </div>
             </div>
           </bc-grid-col>
           <!-- both themes as plain swatches (inline styles), whatever the site's theme -->
@@ -121,20 +134,24 @@ const toHex = value => {
 // an object key as JavaScript writes it: quoted only when it isn't a plain name (deep-sea)
 const jsKey = name => /^[a-z_$][\w$]*$/i.test(name) ? name : `'${name}'`
 const DEFAULT_CONTRAST = 4.5
+// the colors whose dark theme color differs by design (variables.css): a light and a dark picker
+const DARK_PICKER_COLORS = ['primary', 'secondary']
+// the toolbar's tooltips (shown by the app's <bc-tooltip>)
+const TOOLTIP_WIDTH = '280px'
+const TOOLTIPS = {
+  contrast: 'The minimum contrast every generated text color must reach on its background. 4.5:1 (WCAG AA) suits most apps, 7:1 (WCAG AAA) is stricter, 3:1 is only enough for large or bold text.',
+  open: 'Start from your own variables.css: its colors become the base colors below, and the variables.css download keeps the rest of your file (other variables, rules and comments).'
+}
 // the comment before the custom colors the download appends: an opened file loses that part, it is written again
 const CUSTOM_MARKER = '/* custom colors (createTheme()) */'
-// a color's base value in a file: its light solid background
-const solidIn = (text, name) => {
-  const match = text.match(new RegExp(`--bg-${name}-solid\\s*:\\s*([^;]+);`))
+// a color's base value in a file: its light solid background (suffix '-dark': the dark one)
+const solidIn = (text, name, suffix = '') => {
+  const match = text.match(new RegExp(`--bg-${name}-solid${suffix}\\s*:\\s*([^;]+);`))
   return match ? match[1].trim() : null
 }
 
 const between = ([min, max]) => min + Math.random() * (max - min)
 const randomColor = () => colorToHex(hslToColor({ h: Math.random() * 360, s: between(RANDOM_SATURATION), l: between(RANDOM_LIGHTNESS) }), false)
-// what the page starts with: primary rebranded (the other built-in colors start from the site's), no custom colors: users add them when they need them
-const START = {
-  primary: '#3366ff'
-}
 
 export default {
   name: 'PageBcThemeBuilder',
@@ -177,7 +194,7 @@ export default {
     colors () {
       const colors = {}
       this.builtIn.forEach(row => {
-        colors[row.name] = row.value
+        colors[row.name] = row.dark ? { light: row.value, dark: row.dark } : row.value
       })
       this.custom.filter(row => this.isValidName(row.name) && !THEME_COLORS.includes(row.name)).forEach(row => {
         colors[row.name] = row.value
@@ -195,9 +212,12 @@ export default {
     },
     // the app.use() code: the built-in colors changed from the site's and the custom ones, contrast when not the default
     useCode () {
-      const colors = this.builtIn.filter(row => toHex(row.value) !== toHex(row.original))
+      const colors = this.builtIn.filter(row => this.isChanged(row))
         .concat(this.custom.filter(row => this.isValidName(row.name) && !THEME_COLORS.includes(row.name)))
-      const lines = colors.map(row => `    ${jsKey(row.name)}: '${toHex(row.value) || row.value}'`)
+      const hex = value => `'${toHex(value) || value}'`
+      const lines = colors.map(row => row.dark
+        ? `    ${jsKey(row.name)}: { light: ${hex(row.value)}, dark: ${hex(row.dark)} }`
+        : `    ${jsKey(row.name)}: ${hex(row.value)}`)
       // the colors at four spaces, the closing brace at two, inside app.use({ ... })
       const theme = lines.length ? `{\n${lines.join(',\n')}\n  }` : '{}'
       const options = this.target === DEFAULT_CONTRAST
@@ -222,19 +242,19 @@ export default {
   },
   beforeUnmount () {
     this.removePreview()
+    this.hideTooltip()
   },
   methods: {
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config
-        // the current base colors, as the page's variables.css has them
+        // the current base colors, as the page's variables.css has them; no custom colors (users add them when they need them)
         const styles = getComputedStyle(document.documentElement)
-        this.builtIn = THEME_COLORS.map(name => ({
+        this.builtIn = THEME_COLORS.map(name => this.makeRow(
           name,
-          // the site's value, to tell which colors were changed
-          original: styles.getPropertyValue(`--bg-${name}-solid`).trim(),
-          value: name === 'primary' ? START.primary : styles.getPropertyValue(`--bg-${name}-solid`).trim()
-        }))
+          styles.getPropertyValue(`--bg-${name}-solid`).trim(),
+          styles.getPropertyValue(`--bg-${name}-solid-dark`).trim()
+        ))
         this.$nextTick(() => this.applyPreview())
       })
     },
@@ -244,6 +264,27 @@ export default {
       if (input) {
         input.setAttribute('aria-label', 'Color name')
       }
+    },
+    // a built-in color; primary and secondary keep their dark theme color too, with a picker each (the others: dark
+    // null, derived from the light one); original/originalDark: the file's values, to tell what changed
+    makeRow (name, light, dark) {
+      const ownDark = DARK_PICKER_COLORS.includes(name) ? dark || light : null
+      return { name, original: light, value: light, originalDark: ownDark, dark: ownDark }
+    },
+    isChanged (row) {
+      return toHex(row.value) !== toHex(row.original) || toHex(row.dark) !== toHex(row.originalDark)
+    },
+    // name: a key of TOOLTIPS
+    showTooltip ($event, name) {
+      this.$emitter.emit('bc-tooltip:show', {
+        target: $event.currentTarget,
+        content: TOOLTIPS[name],
+        placement: 'top',
+        width: TOOLTIP_WIDTH
+      })
+    },
+    hideTooltip () {
+      this.$emitter.emit('bc-tooltip:hide')
     },
     isValidName (name) {
       return NAME_PATTERN.test(name || '')
@@ -302,12 +343,9 @@ export default {
       const marker = text.indexOf(CUSTOM_MARKER)
       const own = marker < 0 ? text : text.slice(0, marker).replace(/\s+$/, '\n')
       const appended = marker < 0 ? '' : text.slice(marker)
-      this.builtIn.forEach(row => {
+      this.builtIn = this.builtIn.map(row => {
         const value = solidIn(own, row.name)
-        if (value) {
-          row.value = value
-          row.original = value
-        }
+        return value ? this.makeRow(row.name, value, solidIn(own, row.name, '-dark')) : row
       })
       this.custom = []
       const names = [...new Set([...appended.matchAll(/--bg-([a-z0-9-]+)-solid\s*:/g)].map(match => match[1]))]
@@ -366,6 +404,23 @@ export default {
 }
 </script>
 <style>
+/* neutral greys, away from the default primary's rgb(24, 24, 24) and rgb(238, 238, 238) */
+.bc-card.theme-builder
+{
+  background: rgb(255, 255, 255);
+}
+
+.bc-app-theme-dark .bc-card.theme-builder
+{
+  background: rgb(46, 46, 48);
+}
+
+/* a ring around each swatch, so a color as light or dark as the card still shows */
+.theme-builder .bc-color-picker-preview
+{
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, .6);
+}
+
 .theme-builder-name
 {
   width: 9rem;
@@ -397,9 +452,11 @@ export default {
   box-shadow: 0 0 0 2px currentColor;
 }
 
-.theme-builder-label
+/* the name column, then four buttons and the chip in equal columns */
+.theme-builder-preview-row
 {
-  min-width: 6rem;
+  display: grid;
+  grid-template-columns: 6rem repeat(5, minmax(0, 1fr));
 }
 
 .theme-builder-report
