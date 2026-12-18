@@ -471,15 +471,15 @@ export default {
       this.hidden = false
     }
     // e.g. bc-dialog-box: clicks in its body close the open dropdowns
-    this.$emitter.on('bc-dropdown-hide', this.onHideEvent)
+    this.getEmitter().on('bc-dropdown-hide', this.onHideEvent)
   },
   beforeUnmount () {
-    this.$emitter.off('bc-dropdown-hide', this.onHideEvent)
+    this.getEmitter().off('bc-dropdown-hide', this.onHideEvent)
     clearTimeout(this.typedTimeout)
   },
   methods: {
     toggleDropdown () {
-      const emitter = this.$emitter
+      const emitter = this.getEmitter()
       if (this.hidden) {
         const controls = this.$refs.dropdown?.querySelector(`.${this.baseCss}-header-controls`)
         this.panelWidth = controls ? `${controls.getBoundingClientRect().width}px` : null

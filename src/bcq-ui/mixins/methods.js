@@ -1,5 +1,12 @@
+import { appEmitter } from '../utils/emitter.js'
+
 const methods = {
   methods: {
+    // the app's event bus (this.$emitter): the app's own, the one app.use(BcqUi) created, or (components imported
+    // without the plugin) one created on first use; read on every call, see appEmitter()
+    getEmitter () {
+      return appEmitter(this.$.appContext.app)
+    },
     gcd (a, b) {
       return b ? this.gcd(b, a % b) : a
     },

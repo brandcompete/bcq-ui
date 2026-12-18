@@ -146,11 +146,15 @@ export default {
   created () {
     this.bind()
   },
+  beforeUnmount () {
+    this.getEmitter().off('bc-snackbar:message', this.onMessage)
+  },
   methods: {
     bind () {
-      this.$emitter.on('bc-snackbar:message', data => {
-        this.message = data
-      })
+      this.getEmitter().on('bc-snackbar:message', this.onMessage)
+    },
+    onMessage (data) {
+      this.message = data
     },
     dismiss () {
       this.message = null

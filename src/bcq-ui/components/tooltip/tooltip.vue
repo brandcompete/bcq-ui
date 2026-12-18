@@ -143,14 +143,14 @@ export default {
     this.bind()
   },
   beforeUnmount () {
-    const emitter = this.$emitter
+    const emitter = this.getEmitter()
     emitter.off('bc-tooltip:show', this.show)
     emitter.off('bc-tooltip:hide', this.dismiss)
     window.removeEventListener('scroll', this.dismiss)
   },
   methods: {
     bind () {
-      const emitter = this.$emitter
+      const emitter = this.getEmitter()
       emitter.on('bc-tooltip:show', this.show)
       emitter.on('bc-tooltip:hide', this.dismiss)
       // the target may scroll away: the tooltip closes rather than following it

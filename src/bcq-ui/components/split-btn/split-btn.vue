@@ -104,7 +104,6 @@ export default {
       expanded: false,
       // the buttons' width, measured on opening: the default width of the items (their content would widen the panel)
       anchorWidth: null,
-      hideEvent: 'bc-split-btn:hide',
       // type-ahead: the letters typed in the last 500 ms
       typed: '',
       typedTimeout: null,
@@ -272,11 +271,11 @@ export default {
   methods: {
     // the popover closes on outside clicks and Escape; the event closes the other split buttons' items
     bind () {
-      this.$emitter.on(this.hideEvent, this.hideDropdown)
+      this.getEmitter().on('bc-split-btn:hide', this.hideDropdown)
     },
     unbind () {
       // only this instance's listener (without the handler, mitt would remove every split button's)
-      this.$emitter.off(this.hideEvent, this.hideDropdown)
+      this.getEmitter().off('bc-split-btn:hide', this.hideDropdown)
     },
     onClick (value) {
       this.$emit('update:value', value || this.value)
@@ -293,7 +292,7 @@ export default {
         const wrapper = this.$el.querySelector(`[data-split-btn='${this.id}']`)
         this.anchorWidth = wrapper ? `${wrapper.getBoundingClientRect().width}px` : null
       }
-      this.$emitter.emit('bc-split-btn:hide')
+      this.getEmitter().emit('bc-split-btn:hide')
       this.expanded = !expanded
       if (this.expanded) {
         // a click from the keyboard (Enter/Space) has no detail: its user goes on with the first item

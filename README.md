@@ -64,19 +64,17 @@ Available options: `--ts` / `--js`, `--theme dark|light`, `--router` / `--no-rou
 $ npm install --save @martin.ivanov.brandcompete/bcq-ui
 # Virtual scroller, required by <bc-dropdown />: https://www.npmjs.com/package/vue-virtual-scroller
 $ npm install --save vue-virtual-scroller
-# Event bus: https://www.npmjs.com/package/mitt
-$ npm install --save mitt
 # Material Design font: https://www.npmjs.com/package/@mdi/font, required by <bc-icon />
 $ npm install --save @mdi/font
 ```
 
-Or all at once, with your package manager. Install all four packages: `main.js` below imports each of them, and pnpm (and Yarn in Plug'n'Play mode) only let a project import packages it declares itself.
+Or all at once, with your package manager. Install all three packages: `main.js` below imports each of them, and pnpm (and Yarn in Plug'n'Play mode) only let a project import packages it declares itself.
 
 ```bash
-$ npm i @martin.ivanov.brandcompete/bcq-ui mitt @mdi/font vue-virtual-scroller
-$ pnpm add @martin.ivanov.brandcompete/bcq-ui mitt @mdi/font vue-virtual-scroller
-$ yarn add @martin.ivanov.brandcompete/bcq-ui mitt @mdi/font vue-virtual-scroller
-$ bun add @martin.ivanov.brandcompete/bcq-ui mitt @mdi/font vue-virtual-scroller
+$ npm i @martin.ivanov.brandcompete/bcq-ui @mdi/font vue-virtual-scroller
+$ pnpm add @martin.ivanov.brandcompete/bcq-ui @mdi/font vue-virtual-scroller
+$ yarn add @martin.ivanov.brandcompete/bcq-ui @mdi/font vue-virtual-scroller
+$ bun add @martin.ivanov.brandcompete/bcq-ui @mdi/font vue-virtual-scroller
 ```
 
 // main.js
@@ -90,18 +88,13 @@ import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'
 // Import RecycleScroller, required by <bc-dropdown />
 import { RecycleScroller } from 'vue-virtual-scroller'
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
-// Import mitt
-import mitt from 'mitt'
 // Import Material Design Icon font, required by <bc-icon />
 import '@mdi/font/css/materialdesignicons.css'
-
-// Add mitt event emitter to the global properties
-app.config.globalProperties.$emitter = mitt() // Use as this.$emitter.on(event, data), this.$emitter.emit(event, data), etc.
 
 // Register RecycleScroller globally, <bc-dropdown /> uses it as <recycle-scroller />
 app.component('RecycleScroller', RecycleScroller)
 
-// use BCQ UI
+// use BCQ UI; it also creates the event bus this.$emitter: this.$emitter.on(event, handler), this.$emitter.emit(event, data), etc.
 app.use(BcqUi)
 ```
 

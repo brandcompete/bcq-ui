@@ -23,4 +23,46 @@ export * from './bcq-ui-components'
  */
 declare const BcqUi: Plugin
 
+/** An event name of the event bus */
+export type EventType = string | symbol
+
+/** A handler of one event type, called with the emitted data */
+export type Handler<T = any> = (event: T) => void
+
+/** A handler of every event ('*'), called with the event type and its data */
+export type WildcardHandler = (type: EventType, event?: any) => void
+
+/**
+ * The event bus (`this.$emitter`), compatible with mitt: the same `on`, `off`, `emit` and `all`.
+ */
+export interface Emitter {
+  /** The handlers by event type */
+  all: Map<EventType, Array<Handler | WildcardHandler>>
+  /** Calls the handler on every event of the type; `'*'` for every event */
+  on (type: '*', handler: WildcardHandler): void
+  on<T = any> (type: EventType, handler: Handler<T>): void
+  /** Removes the handler; without one, every handler of the type */
+  off (type: '*', handler?: WildcardHandler): void
+  off<T = any> (type: EventType, handler?: Handler<T>): void
+  /** Calls the type's handlers with the data, then the `'*'` handlers with the type and the data */
+  emit<T = any> (type: EventType, event?: T): void
+}
+
+/**
+ * Creates an event bus. `app.use(BcqUi)` (or the first component, without the plugin) creates `this.$emitter` with
+ * it unless the app has set one of its own.
+ *
+ * @example
+ * import { createEmitter } from '@martin.ivanov.brandcompete/bcq-ui'
+ * app.config.globalProperties.$emitter = createEmitter()
+ *
+ * // typing this.$emitter (e.g. in src/env.d.ts)
+ * declare module 'vue' {
+ *   interface ComponentCustomProperties {
+ *     $emitter: Emitter
+ *   }
+ * }
+ */
+export declare function createEmitter (all?: Map<EventType, Array<Handler | WildcardHandler>>): Emitter
+
 export default BcqUi

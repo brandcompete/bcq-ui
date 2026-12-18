@@ -1,9 +1,9 @@
 /// <reference types="vite/client" />
-import type { Emitter, EventType } from 'mitt'
+import type { Emitter } from '@martin.ivanov.brandcompete/bcq-ui'
 
-// Type for this.$emitter (set in src/main.ts), used by Becquerel UI components and available in your own components
+// Type for this.$emitter (the event bus app.use(BcqUi) creates), used by Becquerel UI components and available in your own components
 declare module 'vue' {
   interface ComponentCustomProperties {
-    $emitter: Emitter<Record<EventType, any>>
+    $emitter: Emitter
   }
 }

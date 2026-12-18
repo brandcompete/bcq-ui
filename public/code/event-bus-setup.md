@@ -1,0 +1,21 @@
+// main.js: app.use(BcqUi) creates this.$emitter, nothing else to set up
+app.use(BcqUi)
+
+// a bus of your own: set it before app.use(BcqUi), the library then uses it
+// (a mitt() instance works too: the same API)
+import { createEmitter } from '@martin.ivanov.brandcompete/bcq-ui'
+app.config.globalProperties.$emitter = createEmitter()
+app.use(BcqUi)
+
+// without app.use(BcqUi) (imported or auto-imported components): the first component that needs the bus creates it;
+// create it yourself, so this.$emitter also exists for your code before that
+app.config.globalProperties.$emitter = createEmitter()
+
+// TypeScript: type this.$emitter, e.g. in src/env.d.ts
+import type { Emitter } from '@martin.ivanov.brandcompete/bcq-ui'
+
+declare module 'vue' {
+  interface ComponentCustomProperties {
+    $emitter: Emitter
+  }
+}

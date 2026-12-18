@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/context-menu/
 
-Built on top of three other components - [card](https://bcq-ui.brandcompete.com/ui/card/), [list](https://bcq-ui.brandcompete.com/ui/list/) and [container](https://bcq-ui.brandcompete.com/content/container/), our context menu can be seamlessly integrated with any other [component](https://bcq-ui.brandcompete.com/ui/) or [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) and called via [@contextmenu](https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event), [@click](https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event) or any other suitable event.
+Built on top of three other components - [card](https://bcq-ui.brandcompete.com/ui/card/), [list](https://bcq-ui.brandcompete.com/ui/list/) and [container](https://bcq-ui.brandcompete.com/content/container/), our context menu can be seamlessly integrated with any other [component](https://bcq-ui.brandcompete.com/ui/) or [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement) and called via [@contextmenu](https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event), [@click](https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event) or any other suitable event, opened through the [event bus](https://bcq-ui.brandcompete.com/api/event-bus/).
 
 Right-click on the [images](https://bcq-ui.brandcompete.com/ui/lazy-image/), [avatars](https://bcq-ui.brandcompete.com/ui/avatar/) and [flags](https://bcq-ui.brandcompete.com/ui/flag/) below to view context menus with different setting, icons, etc.
 
@@ -25,7 +25,7 @@ Right-click on the [images](https://bcq-ui.brandcompete.com/ui/lazy-image/), [av
 
 | Event | Payload | Description |
 | --- | --- | --- |
-| `bc-context-menu:show` | Object | Check the code samples to learn how to show context menu |
+| `bc-context-menu:show` | Object | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to: opens the menu at the pointer: `{ $event, items, leftIcons, rightIcons, width }`; a clicked item emits its own `event.name` on the bus with `{ item, $event }` |
 
 ## Example
 

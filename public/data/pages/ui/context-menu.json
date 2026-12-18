@@ -123,7 +123,7 @@
       },
       "slots": {},
       "events": {
-        "bc-context-menu:show": ["Object" ,"Check the code samples to learn how to show context menu"]
+        "bc-context-menu:show": ["Object", "<a href='/api/event-bus' v-link>Event bus</a>, listened to: opens the menu at the pointer: <code>{ $event, items, leftIcons, rightIcons, width }</code>; a clicked item emits its own <code>event.name</code> on the bus with <code>{ item, $event }</code>"]
       },
       "methods": {}
     }

@@ -37,7 +37,7 @@ Our `split-button` is a Vue component that combines a primary action button with
 | Event | Payload | Description |
 | --- | --- | --- |
 | `update:value` | String | The current `v-model:value` |
-| `bc-split-btn:hide` | Null | Emitted on menu hide |
+| `bc-split-btn:hide` | undefined | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), emitted and listened to: a split button opening emits it, and the others close |
 | `default` | Default | Default JavaScript events |
 
 ## Example

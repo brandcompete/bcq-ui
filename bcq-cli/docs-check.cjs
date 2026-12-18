@@ -223,7 +223,12 @@ function compare (component, block) {
       : ['', '']
     issue(`missing event   ${event}`, { section: 'events', op: 'add', key: event, value })
   })
-  // documented event bus events (this.$emitter.on/emit, also through a local emitter variable) are fine too
+  // event bus events the component listens to or emits (literal names in getEmitter()/emitter .on/.emit/.off calls)
+  // must be in its events table too; their payload and description can't be guessed, so they are added by hand
+  component.busEvents.filter(event => !documentedEvents.some(other => eventKey(other) === eventKey(event))).forEach(event => {
+    issue(`missing bus event ${event}  (add a row starting with "Event bus:", as on /api/event-bus)`)
+  })
+  // documented event bus events (this.getEmitter().on/emit, also through a local emitter variable) are fine too
   documentedEvents.filter(event => !component.events.concat(component.busEvents).some(other => eventKey(other) === eventKey(event))).forEach(event => {
     issue(`extra event     ${event}`)
   })

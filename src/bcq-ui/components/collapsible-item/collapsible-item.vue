@@ -70,10 +70,7 @@ export default {
       id: this.uuid(),
       baseCss: this.componentBaseCss('collapsible-item'),
       events: {
-        collapse: 'bc-collapsible-item:collapse',
-        update: 'update:expanded',
-        expandAll: 'bc-collapsible:expand-all',
-        collapseAll: 'bc-collapsible:collapse-all',
+        update: 'update:expanded'
       }
     }
   },
@@ -151,11 +148,10 @@ export default {
     this.bind()
   },
   unmounted () {
-    const emitter = this.$emitter
-    const events = this.events
-    emitter.off(events.collapse, this.onCollapse)
-    emitter.off(events.expandAll, this.expand)
-    emitter.off(events.collapseAll, this.collapse)
+    const emitter = this.getEmitter()
+    emitter.off('bc-collapsible-item:collapse', this.onCollapse)
+    emitter.off('bc-collapsible:expand-all', this.expand)
+    emitter.off('bc-collapsible:collapse-all', this.collapse)
   },
   methods: {
     init () {
@@ -168,22 +164,21 @@ export default {
       }
     },
     toggle () {
-      const events = this.events
-      this.$emit(events.update, !this.expanded)
+      this.$emit(this.events.update, !this.expanded)
       if (!this.multiple) {
         // only the other items of the same collapsible close
-        this.$emitter.emit(events.collapse, {
+        this.getEmitter().emit('bc-collapsible-item:collapse', {
           id: this.id,
           collapsible: this.$parent
         })
       }
     },
     bind () {
-      const emitter = this.$emitter
-      const events = this.events
-      emitter.on(events.collapse, this.onCollapse)
-      emitter.on(events.expandAll, this.expand)
-      emitter.on(events.collapseAll, this.collapse)
+      // the bus names are written out (not kept in data), so the docs check finds them
+      const emitter = this.getEmitter()
+      emitter.on('bc-collapsible-item:collapse', this.onCollapse)
+      emitter.on('bc-collapsible:expand-all', this.expand)
+      emitter.on('bc-collapsible:collapse-all', this.collapse)
     },
     // { id, collapsible }: the other items of that collapsible close; no payload (emitted as null, as before 3.9.1):
     // every item closes

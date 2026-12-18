@@ -45,6 +45,7 @@ By default the dialog box is `modal`: a semi-transparent, blurred backdrop cover
 | Event | Payload | Description |
 | --- | --- | --- |
 | `update:visible` | Boolean | Emitted with `false` when the user closes the dialog box (close icon, double-click on the title bar icon, a click on the backdrop if not `persistent`) or the route changes |
+| `bc-dropdown-hide` | Event | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), emitted: on clicks in the body, with the click, so the open [dropdowns](https://bcq-ui.brandcompete.com/forms/dropdown/) it isn't in close |
 
 ### Slots
 

@@ -10,12 +10,15 @@ import Tooltip from '../directives/tooltip.js'
 import Resize from '../directives/resize.js'
 import Ripple from '../directives/ripple.js'
 import Shortcut from '../directives/shortcut.js'
+import { appEmitter } from '../utils/emitter.js'
 
 const BcUi = {
   install (Vue, opts = {}) {
     if (this.installed) {
       return
     }
+    // this.$emitter, unless the app has its own
+    appEmitter(Vue)
     Vue.directive('aspect-ratio', AspectRatio)
     Vue.directive('blur', Blur)
     Vue.directive('click-outside', ClickOutside)

@@ -5,9 +5,8 @@ easier, nothing breaks), with 3 before both if releases keep coming this fast.
 
 ## 1. A programmatic API (`this.$bcq`)
 
-Today snackbars, notifications and the loading overlay are driven by event names on `this.$emitter`
-(`'bc-snackbar:message'`, ...), and the host app must create that `mitt` instance itself or the components break. A
-small typed API, installed by the plugin:
+Today snackbars, notifications and the loading overlay are driven by event names on the built-in
+`this.$emitter` (`'bc-snackbar:message'`, ...). A small typed API, installed by the plugin:
 
 ```js
 this.$bcq.snackbar('Saved', { color: 'success' })
@@ -20,33 +19,16 @@ this.$bcq.loading(true)
 - Promise-based `confirm()` / `prompt()` remove most dialog boilerplate in apps.
 - Types in `src/lib.d.ts` (augmenting `ComponentCustomProperties`).
 
-### Backwards compatibility: the event bus
+### The event bus
 
-Decided (2026-12-07): no second bus system. `$bcq` is a layer over the existing `$emitter`, which the library creates
-only when the app hasn't (`mitt` is already a library dependency):
+Done in 3.26.0 (`ideas/event-bus.md`): `app.use(BcqUi)` creates `$emitter` (`createEmitter()`, mitt-compatible) unless
+the app has set one, and mitt is no longer a dependency. `$bcq` stays a layer over that bus, no second system:
 
-```js
-// in BcqUi's install (app, opts)
-const globals = app.config.globalProperties
-if (!globals.$emitter) {
-  // no bus from the app: the library brings its own
-  globals.$emitter = mitt()
-}
-globals.$bcq = createApi(globals)
-```
-
-- **Existing apps don't change.** All current setups (`src/main.js`, the `create-becquerel` template,
-  `public/code/bcq-ui-main-js.md`) create `$emitter` before `app.use(BcqUi)`, so the check finds it and the library
-  uses their instance; every event name (`'bc-snackbar:message'`, ...) and app-side `this.$emitter.on()` keeps
-  working.
-- **New apps may skip the `mitt()` line**; `this.$emitter` still exists for app code.
 - **`$bcq` only emits the existing events** (e.g. `snackbar('Saved')` emits `'bc-snackbar:message'`), so old and new
   calls can be mixed, even in one component.
-- **Rule: never keep a reference to the bus**; look up `globals.$emitter` on every call. An app that sets `$emitter`
-  after `app.use()` replaces the library's instance: the components follow (they read `this.$emitter` on every call),
-  a `$bcq` holding the first instance would emit to nobody. Optionally a development-only warning for that case.
-- The `mitt()` line stays in the docs snippet and the template as long as wanted, later marked optional. No deprecation,
-  no major version: nothing that works today stops working.
+- **Rule: never keep a reference to the bus**; look it up on every call (`appEmitter(app)`, as the components'
+  `getEmitter()` does). An app that sets `$emitter` after `app.use()` replaces the library's instance.
+- Its page goes into the API category, next to the event bus.
 
 ## 2. Global defaults and locale through `app.use()`
 

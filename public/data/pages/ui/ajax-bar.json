@@ -90,7 +90,9 @@
       "slots": {},
       "events": {
         "start": ["-", "Emitted when the first request starts (also within <code>skip-delay</code>)"],
-        "stop": ["-", "Emitted when the last request stops, or on <code>done()</code>"]
+        "stop": ["-", "Emitted when the last request stops, or on <code>done()</code>"],
+        "bc-ajax-bar:start": ["undefined", "<a href='/api/event-bus' v-link>Event bus</a>, listened to: the same as <code>start()</code>, unless <code>event-bus</code> is <code>false</code>"],
+        "bc-ajax-bar:stop": ["undefined", "<a href='/api/event-bus' v-link>Event bus</a>, listened to: the same as <code>stop()</code>, unless <code>event-bus</code> is <code>false</code>"]
       },
       "methods": {
         "start()": ["undefined", "One more running request; the first one starts the bar. Every <code>start()</code> needs a <code>stop()</code>"],

@@ -406,7 +406,7 @@ class SSR {
       if (!tables) {
         return ''
       }
-      return `<section><h2>${escapeHtml(this.label('documentation'))}: <code>&lt;${escapeHtml(component)} /&gt;</code></h2>${tables}</section>`
+      return `<section><h2>${escapeHtml(this.label('documentation'))}: <code>${component.startsWith('bc-') ? `&lt;${escapeHtml(component)} /&gt;` : escapeHtml(component)}</code></h2>${tables}</section>`
     }).join('')
   }
 

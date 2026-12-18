@@ -139,6 +139,9 @@ const PageBcScrollLock = () => import('../pages/directives/scroll-lock.vue')
 const PageBcShortcut = () => import('../pages/directives/shortcut.vue')
 const PageBcTooltipDirective = () => import('../pages/directives/tooltip.vue')
 
+// api
+const PageBcEventBus = () => import('../pages/api/event-bus.vue')
+
 // category pages
 import PageBcCategoryPage from '../pages/category.vue'
 
@@ -1237,6 +1240,14 @@ const routes = [{
   icon: 'tooltip',
   name: 'PageBcTooltipDirective',
   meta: meta.tooltipDirective
+}, {
+  path: '/api/event-bus',
+  component: PageBcEventBus,
+  render: true,
+  category: 'api',
+  icon: 'transit-connection-variant',
+  name: 'PageBcEventBus',
+  meta: meta.eventBus
 }, {
   // moved from the ui category (3.23.0)
   path: '/ui/editor',

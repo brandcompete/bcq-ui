@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/tooltip/
 
-Rich text tooltip, with support for [color and variant](https://bcq-ui.brandcompete.com/content/colors/), [size](https://bcq-ui.brandcompete.com/content/typography/), placement, manual dismissal and more. If you are looking for a simpler, more straightforward, CSS-only solution check our [v-tooltip](https://bcq-ui.brandcompete.com/directives/tooltip/) directive.
+Rich text tooltip, with support for [color and variant](https://bcq-ui.brandcompete.com/content/colors/), [size](https://bcq-ui.brandcompete.com/content/typography/), placement, manual dismissal and more, shown and hidden through the [event bus](https://bcq-ui.brandcompete.com/api/event-bus/). If you are looking for a simpler, more straightforward, CSS-only solution check our [v-tooltip](https://bcq-ui.brandcompete.com/directives/tooltip/) directive.
 
 ## `<bc-tooltip>`
 
@@ -27,8 +27,8 @@ Rich text tooltip, with support for [color and variant](https://bcq-ui.brandcomp
 
 | Event | Payload | Description |
 | --- | --- | --- |
-| `bc-tooltip:show` | null | Show the tooltip by passing a config object. Check the example code for more info |
-| `bc-tooltip:hide` | null | Hide the tooltip |
+| `bc-tooltip:show` | Object | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to: shows the tooltip at an element: `{ target, content }`, plus any of its props to override (`color`, `variant`, `placement`, `size`, `roundness`, `width`, `zIndex`, `dismissible`) |
+| `bc-tooltip:hide` | undefined | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to: hides the tooltip; a [dropdown](https://bcq-ui.brandcompete.com/forms/dropdown/) emits it on opening or closing |
 | `default` | Default | Default JavaScript events |
 
 ## Example

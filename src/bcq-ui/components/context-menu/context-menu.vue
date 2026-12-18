@@ -143,10 +143,10 @@ export default {
   },
   methods: {
     bind () {
-      this.$emitter.on('bc-context-menu:show', this.showContextMenu)
+      this.getEmitter().on('bc-context-menu:show', this.showContextMenu)
     },
     unbind () {
-      this.$emitter.off('bc-context-menu:show', this.showContextMenu)
+      this.getEmitter().off('bc-context-menu:show', this.showContextMenu)
       this.stopScrollWatch()
     },
     // config.$event: the pointer event to open at; flipping and keeping the menu in the viewport is the popover's job
@@ -185,7 +185,7 @@ export default {
     },
     onItemClick (item) {
       const data = {item, $event: this.config.$event}
-      this.$emitter.emit(item.event.name, data)
+      this.getEmitter().emit(item.event.name, data)
       this.hideContextMenu()
     },
     hideContextMenu () {

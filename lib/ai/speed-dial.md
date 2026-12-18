@@ -33,6 +33,7 @@ Docs: https://bcq-ui.brandcompete.com/ui/speed-dial/
 | Event | Payload | Description |
 | --- | --- | --- |
 | `item-click` | Object | Еmitted on item click, returns an `item` object |
+| `bc-speed-dial:hide` | String | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), emitted and listened to: a speed dial toggling emits its id, and the others close |
 | `default` | Default | Default JavaScript events |
 
 ## Example

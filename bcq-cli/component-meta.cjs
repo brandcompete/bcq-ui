@@ -175,7 +175,7 @@ const unique = list => list.filter((item, index) => list.indexOf(item) === index
 // the event names of every literal call like $emit('name') / $emitter.on('name') in the code
 function literalCalls (code, pattern) {
   return (code.match(new RegExp(`${pattern}\\(\\s*['"][^'"]+['"]`, 'g')) || [])
-    .map(match => match.replace(/^[^(]*\(\s*['"]/, '').replace(/['"]$/, ''))
+    .map(match => match.replace(/^.*\(\s*['"]/, '').replace(/['"]$/, ''))
 }
 
 // props, events (declared emits + $emit calls), event bus events and methods of an options object, merged with its mixins' (the component's own win)
@@ -199,7 +199,7 @@ function readOptions (object, program, code, file) {
   const methods = option('methods')
   Object.assign(result.props, readProps(option('props') && option('props').value, code, consts))
   result.events = unique(result.events.concat(declared, literalCalls(code, '\\$emit')))
-  result.busEvents = unique(result.busEvents.concat(literalCalls(code, '\\bemitter\\.(?:on|emit|off)')))
+  result.busEvents = unique(result.busEvents.concat(literalCalls(code, '\\b(?:emitter|getEmitter\\(\\))\\.(?:on|emit|off)')))
   result.methods = unique(result.methods.concat(methods && methods.value.type === 'ObjectExpression' ? methods.value.properties.map(keyName) : []))
   return result
 }

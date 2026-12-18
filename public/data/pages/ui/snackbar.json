@@ -65,6 +65,7 @@
       },
       "slots": {},
       "events": {
+        "bc-snackbar:message": ["Object", "<a href='/api/event-bus' v-link>Event bus</a>, listened to: shows the message: <code>{ message, autoCloseDelay, color, variant }</code>"],
         "default": ["Default" ,"Default JavaScript events"]
       },
       "methods": {}

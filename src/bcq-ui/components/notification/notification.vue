@@ -106,17 +106,21 @@ export default {
   created () {
     this.bind()
   },
+  beforeUnmount () {
+    this.getEmitter().off('bc-notification', this.onNotification)
+  },
   methods: {
     bind () {
-      this.$emitter.on('bc-notification', data => {
-        data.id = `bc-notification-${this.uuid()}`
-        if (data.autoCloseDelay) {
-          data.timer = this.sleep(data.autoCloseDelay).then(() => {
-            this.dismissNotification(data.id)
-          })
-        }
-        this.notifications.push(data)
-      })
+      this.getEmitter().on('bc-notification', this.onNotification)
+    },
+    onNotification (data) {
+      data.id = `bc-notification-${this.uuid()}`
+      if (data.autoCloseDelay) {
+        data.timer = this.sleep(data.autoCloseDelay).then(() => {
+          this.dismissNotification(data.id)
+        })
+      }
+      this.notifications.push(data)
     },
     dismissNotification (id) {
       const node = this.getNotificationNodeById(id)

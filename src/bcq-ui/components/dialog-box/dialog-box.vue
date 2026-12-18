@@ -352,7 +352,7 @@ export default {
       this.$emit('update:visible', false)
     },
     onDialogBodyClick ($event) {
-      this.$emitter.emit('bc-dropdown-hide', $event)
+      this.getEmitter().emit('bc-dropdown-hide', $event)
     }
   }
 }

@@ -103,7 +103,8 @@ const config = {
     'content',
     'ui',
     'forms',
-    'directives'
+    'directives',
+    'api'
   ],
   uiColorVariants: [
     'solid',

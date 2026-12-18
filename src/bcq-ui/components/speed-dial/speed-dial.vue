@@ -35,7 +35,6 @@ export default {
       id: this.uuid(),
       expanded: false,
       dimensions: null,
-      eventHide: 'bc-speed-dial:hide',
       baseCss: this.componentBaseCss('speed-dial')
     }
   },
@@ -193,17 +192,22 @@ export default {
   },
   beforeUnmount () {
     document.removeEventListener('click', this.documentClick)
+    this.getEmitter().off('bc-speed-dial:hide', this.onHideEvent)
   },
   methods: {
     init () {
       document.addEventListener('click', this.documentClick)
       this.dimensions = `${this.$el.querySelector('li:first-of-type').getBoundingClientRect().height}px`
-      this.$emitter.on(this.eventHide, id => {
-        id !== this.id ? this.hide() : null
-      })
+      this.getEmitter().on('bc-speed-dial:hide', this.onHideEvent)
+    },
+    // another speed dial opened or closed: this one closes
+    onHideEvent (id) {
+      if (id !== this.id) {
+        this.hide()
+      }
     },
     toggle () {
-      this.$emitter.emit(this.eventHide, this.id)
+      this.getEmitter().emit('bc-speed-dial:hide', this.id)
       this.$nextTick(() => {
         this.expanded = !this.expanded
       })

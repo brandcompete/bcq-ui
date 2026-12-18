@@ -19,25 +19,23 @@ import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'
 // Import RecycleScroller, required by <bc-dropdown /> and <bc-data-table />
 import { RecycleScroller } from 'vue-virtual-scroller'
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
-// Import mitt
-import mitt from 'mitt'
 // Import Material Design Icon font, required by <bc-icon />
 import '@mdi/font/css/materialdesignicons.css'
-
-// Add mitt event emitter to the global properties
-app.config.globalProperties.$emitter = mitt() // Use as this.$emitter.on(event, data), this.$emitter.emit(event, data), etc.
 
 // Register RecycleScroller globally, <bc-dropdown /> and <bc-data-table /> use it as <recycle-scroller />
 app.component('RecycleScroller', RecycleScroller)
 
-// use BCQ UI
+// use BCQ UI; it also creates the event bus this.$emitter: this.$emitter.on(event, handler), this.$emitter.emit(event, data), etc.
 app.use(BcqUi)
 ```
 
 - `variables.css` (theme colors, fonts) is copied from `node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/variables.css`
   into the project, customized there, and imported **before** `style.css`.
-- The library needs `app.config.globalProperties.$emitter = mitt()` (its components talk over this event bus) and the
-  global `RecycleScroller` component (used by `<bc-dropdown>` and `<bc-data-table>`).
+- The library needs the global `RecycleScroller` component (used by `<bc-dropdown>` and `<bc-data-table>`).
+- Its components talk over an event bus, `this.$emitter` (`on`, `off`, `emit`, mitt-compatible; the event names are in
+  `event-bus.md`), which `app.use(BcqUi)` creates unless the app set one. Apps without `app.use(BcqUi)` create it
+  themselves: `app.config.globalProperties.$emitter = createEmitter()` (`import { createEmitter } from
+  '@martin.ivanov.brandcompete/bcq-ui'`).
 - Smaller bundles: instead of `app.use(BcqUi)`, import components by name (`import { BcBtn, vTooltip } from
   '@martin.ivanov.brandcompete/bcq-ui'`) or let `unplugin-vue-components` import them with
   `BcqUiResolver()` from `@martin.ivanov.brandcompete/bcq-ui/resolver`.
@@ -137,7 +135,7 @@ app.use(BcqUi)
 - [Loading Overlay](loading-overlay.md) `bc-loading-overlay`: A loading indicator over the whole app, or with `contained` over one card, table or form while that part loads: placed inside the element (or teleported into a `target`), it…
 - [Meter Group](meter-group.md) `bc-meter-group`, `bc-meter-group-item`: Our `meter-group` component displays scalar measurements within a known range.
 - [Multiline Ellipsis](multiline-ellipsis.md) `bc-multiline-ellipsis`: A useful component for achieving multiline ellipsis (...) for long text with an option to set root element `tag` and `line-clamp` number.
-- [Notification](notification.md) `bc-notification`: Notifications provide short, timely, and relevant information about your app.
+- [Notification](notification.md) `bc-notification`: Notifications provide short, timely, and relevant information about your app, sent from anywhere through the event bus.
 - [Org Chart](org-chart.md) `bc-org-chart`: The `org-chart` component draws a hierarchy, such as a company's reporting lines, as boxes joined by lines, top down or left to right.
 - [Pager](pager.md) `bc-pager`: The `pager` component is used to separate long sets of data so that it is easier for a user to consume information.
 - [Pedalboard](pedalboard.md) `bc-pedalboard`, `bc-stomp-box`: The `pedalboard` component lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to…
@@ -146,7 +144,7 @@ app.use(BcqUi)
 - [Progressbar](progressbar.md) `bc-progressbar`: The `progressbar` component is used to convey data visually to users.
 - [Pull to Refresh](pull-to-refresh.md) `bc-pull-to-refresh`: The `pull-to-refresh` component reloads its content when the user pulls it down at the top, as in mobile apps.
 - [Skeleton Loader](skeleton-loader.md) `bc-skeleton-loader`: Loader showing skeleton view while data is being loaded to improve UX.
-- [Snackbar](snackbar.md) `bc-snackbar`: A lightweight message with an action button which briefly displays at the bottom or top of the screen.
+- [Snackbar](snackbar.md) `bc-snackbar`: A lightweight message with an action button which briefly displays at the bottom or top of the screen, sent from anywhere in the app through the event bus.
 - [Sparklines](sparklines.md) `bc-sparklines`: The sparklines component can be used to create simple graphs, such as GitHub's contribution chart.
 - [Speed Dial](speed-dial.md) `bc-speed-dial`: `Speed Dial` is a compact UI component that reveals a set of related actions when triggered, typically by a floating button.
 - [Split Button](split-btn.md) `bc-split-btn`: Our `split-button` is a Vue component that combines a primary action button with a secondary dropdown trigger.
@@ -158,7 +156,7 @@ app.use(BcqUi)
 - [Terminal](terminal.md) `bc-terminal`: The `terminal` component shows shell commands and their output in a terminal window, for install instructions, tutorials and landing pages.
 - [Timeline](timeline.md) `bc-timeline`: The `timeline` component visually organizes events in chronological order, helping users quickly understand progression over time.
 - [Toolbar](toolbar.md) `bc-toolbar`, `bc-toolbar-actions`, `bc-toolbar-icon`, `bc-toolbar-title`: The `toolbar` component is pivotal to any user interface, as it generally is the primary source of site navigation.
-- [Tooltip](tooltip.md) `bc-tooltip`: Rich text tooltip, with support for color and variant, size, placement, manual dismissal and more.
+- [Tooltip](tooltip.md) `bc-tooltip`: Rich text tooltip, with support for color and variant, size, placement, manual dismissal and more, shown and hidden through the event bus.
 - [Tour](tour.md) `bc-tour`: A guided tour, or product walkthrough, for onboarding users and introducing new features.
 - [Treeview](treeview.md) `bc-treeview`: The `treeview` component shows nested data such as folders and files as a tree that opens and closes.
 - [Video](vid.md) `bc-vid`: A component that makes easy the seamless embedding of videos from multiple sources such as YouTube, Vimeo, Facebook or self-hosted files.
@@ -202,3 +200,7 @@ app.use(BcqUi)
 - [Scroll Lock](v-scroll-lock.md) `v-scroll-lock`: This directive will help you prevent the `<body />` from scrolling when you have a modal opened.
 - [Shortcut](v-shortcut.md) `v-shortcut`: The `v-shortcut` directive gives an element a keyboard shortcut: `v-shortcut="'mod+s'"` clicks a button, or focuses a field, and `mod` is ⌘ on macOS and Ctrl elsewhere.
 - [Tooltip](v-tooltip.md) `v-tooltip`: The "tooltip", "infotip" or "hint" is a common graphical user interface element.
+
+### API
+
+- [Event Bus](event-bus.md) `$emitter`: The event bus, `this.$emitter`, drives the library's app-wide components: you show a snackbar, a notification, a tooltip or a context menu by emitting an event, and dropdowns or…

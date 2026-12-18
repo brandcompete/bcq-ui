@@ -7,16 +7,12 @@ import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'
 // Import RecycleScroller, required by <bc-dropdown />
 import { RecycleScroller } from 'vue-virtual-scroller'
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
-// Import mitt
-import mitt from 'mitt'
 // Import Material Design Icon font, required by <bc-icon />
 import '@mdi/font/css/materialdesignicons.css'
-
-// Add mitt event emitter to the global properties (typed in src/bcq-ui-env.d.ts)
-app.config.globalProperties.$emitter = mitt() // Use as this.$emitter.on(event, data), this.$emitter.emit(event, data), etc.
 
 // Register RecycleScroller globally, <bc-dropdown /> uses it as <recycle-scroller />
 app.component('RecycleScroller', RecycleScroller)
 
-// use BCQ UI
+// use BCQ UI; it also creates the event bus this.$emitter (typed in src/bcq-ui-env.d.ts):
+// this.$emitter.on(event, handler), this.$emitter.emit(event, data), etc.
 app.use(BcqUi)

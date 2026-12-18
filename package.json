@@ -81,8 +81,7 @@
     "bcq:screenshot": "node --experimental-websocket bcq-cli/screenshot.cjs"
   },
   "dependencies": {
-    "@mdi/font": "^7.4.47",
-    "mitt": "^3.0.1"
+    "@mdi/font": "^7.4.47"
   },
   "devDependencies": {
     "@inquirer/prompts": "^7.10.1",

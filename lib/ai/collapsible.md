@@ -60,8 +60,9 @@ The `collapsible` is a lightweight container that may either stand alone or be c
 | --- | --- | --- |
 | `default` | Default | Default JavaScript events |
 | `update:expanded` | Boolean | Triggered on `v-model:expanded` update |
-| `bc-collapsible:expand-all` | null | Expand all items |
-| `bc-collapsible:collapse-all` | null | Collapse all items |
+| `bc-collapsible:expand-all` | undefined | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to: opens every item |
+| `bc-collapsible:collapse-all` | undefined | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to: closes every item |
+| `bc-collapsible-item:collapse` | Object \| null | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), emitted and listened to: an item opening in a collapsible without `multiple` emits `{ id, collapsible }`, and that collapsible's other items close; `null` closes every item |
 
 ### Slots
 

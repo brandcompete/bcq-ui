@@ -1,0 +1,1 @@
+The parts of Becquerel UI you use from your own code rather than in templates, starting with the event bus the components talk over: show snackbars, notifications, tooltips and context menus with one call, and send your app's own events.

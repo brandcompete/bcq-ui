@@ -126,6 +126,8 @@
       },
       "events": {
         "update:value": ["Array", "Emitted on <code>v-model:value</code> update"],
+        "bc-dropdown-hide": ["Event", "<a href='/api/event-bus' v-link>Event bus</a>, listened to: closes the list unless the event's target is inside the dropdown or its list; a <a href='/ui/dialog-box' v-link>dialog box</a> emits it on clicks in its body"],
+        "bc-tooltip:hide": ["undefined", "<a href='/api/event-bus' v-link>Event bus</a>, emitted: on opening or closing the list, so an open <a href='/ui/tooltip' v-link>tooltip</a> doesn't cover it"],
         "default": ["Default" ,"Default JavaScript events"]
       },
       "methods": {

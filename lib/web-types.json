@@ -14,7 +14,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcAjaxBar"
           },
-          "description": "The <code>ajax-bar</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is a thin line at the top or bottom of the page that shows activity while requests run, as on YouTube or GitHub. Place one in the app and drive it through the <code>bc-ajax-bar:start</code> and <code>bc-ajax-bar:stop</code> event-bus events, for example from axios interceptors, or through its methods. It counts parallel requests, stays hidden for quick ones (<code>skip-delay</code>) and creeps forward until the last one is done. It is decorative, so keep your own <a href=\"https://bcq-ui.brandcompete.com/ui/circular-progress/\">loading states</a> for screen readers. This site runs one for its page loads.",
+          "description": "The <code>ajax-bar</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is a thin line at the top or bottom of the page that shows activity while requests run, as on YouTube or GitHub. Place one in the app and drive it through the <code>bc-ajax-bar:start</code> and <code>bc-ajax-bar:stop</code> <a href=\"https://bcq-ui.brandcompete.com/api/event-bus/\">event bus</a> events, for example from axios interceptors, or through its methods. It counts parallel requests, stays hidden for quick ones (<code>skip-delay</code>) and creeps forward until the last one is done. It is decorative, so keep your own <a href=\"https://bcq-ui.brandcompete.com/ui/circular-progress/\">loading states</a> for screen readers. This site runs one for its page loads.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/ajax-bar/",
           "props": [
             {
@@ -3878,7 +3878,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcContextMenu"
           },
-          "description": "Built on top of three other components - <a href=\"https://bcq-ui.brandcompete.com/ui/card/\">card</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/list/\">list</a> and <a href=\"https://bcq-ui.brandcompete.com/content/container/\">container</a>, our context menu can be seamlessly integrated with any other <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> or <a rel=\"noopener\" href=\"https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement\" target=\"_blank\">HTMLElement</a> and called via <a rel=\"noopener\" href=\"https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event\" target=\"_blank\">@contextmenu</a>, <a rel=\"noopener\" href=\"https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event\" target=\"_blank\">@click</a> or any other suitable event.",
+          "description": "Built on top of three other components - <a href=\"https://bcq-ui.brandcompete.com/ui/card/\">card</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/list/\">list</a> and <a href=\"https://bcq-ui.brandcompete.com/content/container/\">container</a>, our context menu can be seamlessly integrated with any other <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> or <a rel=\"noopener\" href=\"https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement\" target=\"_blank\">HTMLElement</a> and called via <a rel=\"noopener\" href=\"https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event\" target=\"_blank\">@contextmenu</a>, <a rel=\"noopener\" href=\"https://developer.mozilla.org/en-US/docs/Web/API/Element/click_event\" target=\"_blank\">@click</a> or any other suitable event, opened through the <a href=\"https://bcq-ui.brandcompete.com/api/event-bus/\">event bus</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/context-menu/",
           "props": [
             {
@@ -7598,7 +7598,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcNotification"
           },
-          "description": "Notifications provide short, timely, and relevant information about your app. Internally, our notification component is using <a href=\"https://bcq-ui.brandcompete.com/ui/alert/\">alert</a> and supports all of its features. Since you are here, you might also want to check our <a href=\"https://bcq-ui.brandcompete.com/ui/snackbar/\">snackbar</a> anf <a href=\"https://bcq-ui.brandcompete.com/ui/badge/\">badge</a> component, which provide similar functionality.",
+          "description": "Notifications provide short, timely, and relevant information about your app, sent from anywhere through the <a href=\"https://bcq-ui.brandcompete.com/api/event-bus/\">event bus</a>. Internally, our notification component is using <a href=\"https://bcq-ui.brandcompete.com/ui/alert/\">alert</a> and supports all of its features. Since you are here, you might also want to check our <a href=\"https://bcq-ui.brandcompete.com/ui/snackbar/\">snackbar</a> anf <a href=\"https://bcq-ui.brandcompete.com/ui/badge/\">badge</a> component, which provide similar functionality.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/notification/",
           "props": [
             {
@@ -10098,7 +10098,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcSnackbar"
           },
-          "description": "A lightweight message with an action button which briefly displays at the bottom or top of the screen. Since you are here, you might also want to check our <a href=\"https://bcq-ui.brandcompete.com/ui/notification/\">notification</a> component, which provides similar functionality but with a lot more customization options and notifications stacking or <a href=\"https://bcq-ui.brandcompete.com/ui/badge/\">badge</a> for contextual notifications.",
+          "description": "A lightweight message with an action button which briefly displays at the bottom or top of the screen, sent from anywhere in the app through the <a href=\"https://bcq-ui.brandcompete.com/api/event-bus/\">event bus</a>. Since you are here, you might also want to check our <a href=\"https://bcq-ui.brandcompete.com/ui/notification/\">notification</a> component, which provides similar functionality but with a lot more customization options and notifications stacking or <a href=\"https://bcq-ui.brandcompete.com/ui/badge/\">badge</a> for contextual notifications.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/snackbar/",
           "props": [
             {
@@ -12616,7 +12616,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcTooltip"
           },
-          "description": "Rich text tooltip, with support for <a href=\"https://bcq-ui.brandcompete.com/content/colors/\">color and variant</a>, <a href=\"https://bcq-ui.brandcompete.com/content/typography/\">size</a>, placement, manual dismissal and more. If you are looking for a simpler, more straightforward, CSS-only solution check our <a href=\"https://bcq-ui.brandcompete.com/directives/tooltip/\">v-tooltip</a> directive.",
+          "description": "Rich text tooltip, with support for <a href=\"https://bcq-ui.brandcompete.com/content/colors/\">color and variant</a>, <a href=\"https://bcq-ui.brandcompete.com/content/typography/\">size</a>, placement, manual dismissal and more, shown and hidden through the <a href=\"https://bcq-ui.brandcompete.com/api/event-bus/\">event bus</a>. If you are looking for a simpler, more straightforward, CSS-only solution check our <a href=\"https://bcq-ui.brandcompete.com/directives/tooltip/\">v-tooltip</a> directive.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/tooltip/",
           "props": [
             {

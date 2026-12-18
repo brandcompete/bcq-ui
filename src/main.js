@@ -9,8 +9,6 @@ import {
 } from 'vue-virtual-scroller'
 import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
 
-import mitt from 'mitt'
-
 import {
   createPinia
 } from 'pinia'
@@ -132,7 +130,7 @@ app.config.globalProperties.$lang = en
 app.config.globalProperties.$icons = icons
 app.config.globalProperties.$config = config
 // app.config.globalProperties.$dark = true
-app.config.globalProperties.$emitter = mitt()
+// no $emitter here: app.use(BcqUi) creates the event bus (the site runs on the library's own)
 
 app
   .use(router)

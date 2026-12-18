@@ -11,7 +11,7 @@ import pkg from './package.json'
 //   both         -> variables.css                   (copied as-is, see below)
 //   each pass    -> bcq-ui.d.ts / bcq-ui.min.d.ts   (copied from src/lib.d.ts) + bcq-ui-components.d.ts
 // Every package in `dependencies` / `peerDependencies` stays external (imported, not bundled),
-// so the consumer's package manager installs them (e.g. `vue`, `mitt`).
+// so the consumer's package manager installs them (e.g. `vue`, `@mdi/font`).
 // The unbundled entry (src/lib.js) is left untouched for the docs site / development.
 
 const externals = Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies })

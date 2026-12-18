@@ -56,6 +56,8 @@ The `dropdown` component is used for collecting user provided information from a
 | Event | Payload | Description |
 | --- | --- | --- |
 | `update:value` | Array | Emitted on `v-model:value` update |
+| `bc-dropdown-hide` | Event | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to: closes the list unless the event's target is inside the dropdown or its list; a [dialog box](https://bcq-ui.brandcompete.com/ui/dialog-box/) emits it on clicks in its body |
+| `bc-tooltip:hide` | undefined | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), emitted: on opening or closing the list, so an open [tooltip](https://bcq-ui.brandcompete.com/ui/tooltip/) doesn't cover it |
 | `default` | Default | Default JavaScript events |
 
 ### Slots

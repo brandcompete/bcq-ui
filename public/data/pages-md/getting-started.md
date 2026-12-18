@@ -10,6 +10,7 @@ to review the following components and guides:
 - <a href="/content/utility-css-classes" v-link>Utility CSS Classes</a>
 - <a href="/content/colors" v-link>Colors</a>
 - <a href="/content/brand-color" v-link>Brand Color</a>
+- <a href="/api/event-bus" v-link>Event Bus</a>
 
 Optionally, you could use the <a :class="['underline']" href="/getting-started/project-configurator/" v-link>project configurator</a> 
 to select only the options you need and the <code>create becquerel@latest</code> command will be generated for you to paste 

@@ -3,6 +3,8 @@
 ## [3.26.0] - 2026-12-18
 
 * bc-pedalboard: new component, a board of guitar effect pedals, amps and cabinets (bc-stomp-box) joined by patch cables, with input and output buttons and the signal flowing; pedals have knobs, selectors, toggles or faders, footswitches, tap tempo, expression treadles or a tuner screen, and can be moved, dragged in from a palette of your own or off into a remove zone, with numbered empty slots; one change event carries every pedal event
+* bc-org-chart: new component, an organization chart drawn from a JSON feed of nested children, flat items with parent keys, or both; top down or left to right, with avatars or a custom node slot, several people in one node (members), collapsible nodes that can load their children, single or multiple selection, zoom, mouse panning, reveal() and keyboard navigation
+* Event bus: built in, `app.use(BcqUi)` creates `this.$emitter` unless the app has set one, so `mitt` is no longer needed (existing `mitt()` setups keep working); `createEmitter()` is a new named export; documented on the new API page, the first of a new API category, and in the events tables of the components that use it; the snackbar, notification and speed dial remove their listeners when unmounted
 
 ## [3.25.1] - 2026-12-17
 

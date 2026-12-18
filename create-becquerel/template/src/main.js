@@ -1,5 +1,4 @@
 import { createApp } from 'vue'
-import mitt from 'mitt'
 import { RecycleScroller } from 'vue-virtual-scroller'
 import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'
 
@@ -15,9 +14,6 @@ import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
 import App from './App.vue'
 
 const app = createApp(App)
-
-// Global event bus, required by Becquerel UI. Use it as this.$emitter.on(event, handler), this.$emitter.emit(event, data), etc.
-app.config.globalProperties.$emitter = mitt()
 
 // <bc-dropdown /> renders its options and <bc-data-table /> its rows with <recycle-scroller />
 app.component('RecycleScroller', RecycleScroller)

@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "pageTitle": "Event Bus for Vue3",
+    "keywords": [
+      "event bus", "emitter", "this.$emitter", "mitt", "createEmitter", "events", "pub sub", "publish subscribe", "wildcard", "snackbar message", "show notification", "show tooltip"
+    ],
+    "links": [
+      "documentation",
+      "api"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/event-bus.md",
+      "title": "listening-and-emitting",
+      "language": "javascript",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/code/event-bus-setup.md",
+      "title": "setup-and-typescript",
+      "language": "javascript",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/api/event-bus.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
+    }]
+  },
+  "documentation": {
+    "$emitter": {
+      "props": {},
+      "slots": {},
+      "events": {
+        "bc-snackbar:message": ["Object", "Shows a message in the <a href='/ui/snackbar' v-link>snackbar</a>: <code>{ message, autoCloseDelay, color, variant }</code>"],
+        "bc-notification": ["Object", "Adds a <a href='/ui/notification' v-link>notification</a>: <code>{ title, text, icon, dismissible, autoCloseDelay, color, variant, click }</code>"],
+        "bc-tooltip:show": ["Object", "Shows the <a href='/ui/tooltip' v-link>tooltip</a> at an element: <code>{ target, content }</code>, plus any of its props to override (<code>color</code>, <code>variant</code>, <code>placement</code>, <code>size</code>, <code>roundness</code>, <code>width</code>, <code>zIndex</code>, <code>dismissible</code>)"],
+        "bc-tooltip:hide": ["undefined", "Hides the tooltip; also emitted by a <a href='/forms/dropdown' v-link>dropdown</a> opening or closing"],
+        "bc-context-menu:show": ["Object", "Opens the <a href='/ui/context-menu' v-link>context menu</a> at the pointer: <code>{ $event, items, leftIcons, rightIcons, width }</code>. A clicked item emits its own <code>event.name</code> with <code>{ item, $event }</code>"],
+        "bc-ajax-bar:start": ["undefined", "A request started: the <a href='/ui/ajax-bar' v-link>ajax bar</a> counts it and shows (unless its <code>event-bus</code> prop is <code>false</code>)"],
+        "bc-ajax-bar:stop": ["undefined", "A request finished: after the last one the ajax bar completes"],
+        "bc-collapsible:expand-all": ["undefined", "Opens every <a href='/ui/collapsible' v-link>collapsible</a> item"],
+        "bc-collapsible:collapse-all": ["undefined", "Closes every collapsible item"],
+        "bc-collapsible-item:collapse": ["Object | null", "Emitted by an item opening in a collapsible without <code>multiple</code>: <code>{ id, collapsible }</code> closes that collapsible's other items, <code>null</code> every item"],
+        "bc-dropdown-hide": ["Event", "Closes the open <a href='/forms/dropdown' v-link>dropdowns</a> the event's target isn't in; emitted by a <a href='/ui/dialog-box' v-link>dialog box</a> on clicks in its body"],
+        "bc-split-btn:hide": ["undefined", "Emitted by a <a href='/ui/split-btn' v-link>split button</a> opening: the others close"],
+        "bc-speed-dial:hide": ["String", "Emitted by a <a href='/ui/speed-dial' v-link>speed dial</a> toggling, with its id: the others close"]
+      },
+      "methods": {
+        "on(type, handler)": ["undefined", "Calls <code>handler(data)</code> on every <code>emit(type, data)</code>; with the type <code>'*'</code>, on every event as <code>handler(type, data)</code>"],
+        "off(type, handler)": ["undefined", "Removes the handler (pass the same function); without a handler, every handler of the type"],
+        "emit(type, data)": ["undefined", "Calls the type's handlers with <code>data</code>, then the <code>'*'</code> handlers with <code>type</code> and <code>data</code>; handlers added or removed meanwhile don't change this call"],
+        "all": ["Map", "The handlers by event type, e.g. <code>this.$emitter.all.clear()</code> removes every handler"],
+        "createEmitter()": ["Object", "A named export of the library (<code>import { createEmitter } from '@martin.ivanov.brandcompete/bcq-ui'</code>): a new bus with this API, for an app that sets its own or doesn't call <code>app.use(BcqUi)</code>"]
+      }
+    }
+  }
+}

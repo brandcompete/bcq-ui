@@ -36,7 +36,7 @@ The dependencies are installed with the package manager you ran the command with
 
 ## What you get
 
-- `src/main.js` with Becquerel UI and everything it needs: the `$emitter` event bus (`mitt`), Material Design Icons
+- `src/main.js` with Becquerel UI and everything it needs: the `this.$emitter` event bus (created by `app.use(BcqUi)`), Material Design Icons
   (`@mdi/font`) and `RecycleScroller` (`vue-virtual-scroller`, used by `<bc-dropdown>`).
 - `src/styles/variables.css`: the theme variables (colors, fonts, etc.), ready to customize.
 - `src/App.vue`: a `<bc-layout>` with the project name in the header and `src/pages/hello-world.vue` in the main area,

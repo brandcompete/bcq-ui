@@ -14,4 +14,7 @@ export default defineConfig({
   ]
 })
 
-// main.js: as above (styles, mitt, RecycleScroller), but without app.use(BcqUi)
+// main.js: as above (styles, RecycleScroller), but without app.use(BcqUi), which would create the event bus;
+// create it yourself, so this.$emitter exists before the first component needs it
+import { createEmitter } from '@martin.ivanov.brandcompete/bcq-ui'
+app.config.globalProperties.$emitter = createEmitter()

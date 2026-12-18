@@ -60,6 +60,11 @@ const SOURCE_CATEGORIES = [
   'ui'
 ]
 
+// the API pages' source files
+const API_SOURCES = {
+  'event-bus': 'src/bcq-ui/utils/emitter.js'
+}
+
 export default {
   name: 'PageTitle',
   mixins: [
@@ -83,6 +88,9 @@ export default {
     // (getting started, sitemap, home, category pages, and style pages such as colors or typography)
     sourceSlug () {
       const [, category, slug] = this.getCurrentPath.split('/')
+      if (category === 'api') {
+        return API_SOURCES[slug] ? slug : null
+      }
       if (!slug || !SOURCE_CATEGORIES.includes(category)) {
         return null
       }
@@ -110,10 +118,12 @@ export default {
   methods: {
     // opens the library source on GitHub: a component's folder (src/bcq-ui/components/<slug>, with its index.js, local
     // mixins and helpers) or, on a directive page, the directive's file (src/bcq-ui/directives/<slug>.js; the directives
-    // share one folder); tooltip is both, so the page's category decides
+    // share one folder; tooltip is both, so the page's category decides) or an API page's file (API_SOURCES)
     toGitHubSource (slug, branch = 'main') {
-      const directive = this.getCurrentPath.split('/')[1] === 'directives'
-      const path = directive ? `blob/${branch}/src/bcq-ui/directives/${slug}.js` : `tree/${branch}/src/bcq-ui/components/${slug}`
+      const category = this.getCurrentPath.split('/')[1]
+      const path = category === 'api'
+        ? `blob/${branch}/${API_SOURCES[slug]}`
+        : category === 'directives' ? `blob/${branch}/src/bcq-ui/directives/${slug}.js` : `tree/${branch}/src/bcq-ui/components/${slug}`
       window.open(`${this.getConfig.repository.url.replace('.git', '')}/${path}`, '_blank', 'noopener')
     },
     setBreadcrumbs () {

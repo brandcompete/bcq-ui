@@ -1,0 +1,18 @@
+{
+  "meta": {
+    "pageTitle": "API for Vue3",
+    "keywords": [
+      "api",
+      "event bus",
+      "emitter",
+      "mitt",
+      "this.$emitter",
+      "programmatic"
+    ],
+    "links": [
+      "api"
+    ]
+  },
+  "config": {},
+  "documentation": null
+}

@@ -71,7 +71,9 @@
         "z-index": ["Number", false, 1000, "Component CSS <code>z-index</code>"]
       },
       "slots": {},
-      "events": {},
+      "events": {
+        "bc-notification": ["Object", "<a href='/api/event-bus' v-link>Event bus</a>, listened to: adds a notification: <code>{ title, text, icon, dismissible, autoCloseDelay, color, variant, click }</code>"]
+      },
       "methods": {}
     }
   }

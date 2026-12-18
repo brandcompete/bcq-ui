@@ -134,9 +134,7 @@ import PageData from '@/components/page-data/index.vue'
 import Logo from '@/components/logo/index.vue'
 import PageAnchors from '@/components/page-anchors/index.vue'
 
-import mitt from 'mitt'
 import { START_LOCATION } from 'vue-router'
-const emitter = mitt()
 
 // scrolled further than this (px), the back to top button shows
 const BACK_TO_TOP_SCROLL = 600
@@ -208,6 +206,10 @@ export default {
         icon: 'directives',
         path: '/directives', // @todo: /directives
         category: 'directives'
+      }, {
+        icon: 'api',
+        path: '/api',
+        category: 'api'
       }],
       sidebarLeft: {
         width: 280,

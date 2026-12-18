@@ -26,7 +26,8 @@ const CATEGORIES = [
   ['content', 'Layout and content'],
   ['ui', 'UI components'],
   ['forms', 'Form elements'],
-  ['directives', 'Directives']
+  ['directives', 'Directives'],
+  ['api', 'API']
 ]
 // the first sentence of a page's description in the index, at most this long
 const INDEX_DESCRIPTION_LENGTH = 180
@@ -69,12 +70,14 @@ const table = (headers, rows) => rows.length
 const plainKey = key => decode(String(key).replace(/<[^>]*>/g, '')).trim()
 
 function componentSection (tag, block) {
-  const parts = [`## \`<${tag}>\``]
+  // a component's tag, or an API such as $emitter (its methods are called on it, not through a template ref)
+  const isComponent = tag.startsWith('bc-')
+  const parts = [isComponent ? `## \`<${tag}>\`` : `## \`${tag}\``]
   const props = table(['Prop', 'Type', 'Required', 'Default', 'Description'], Object.entries(block.props || {}).map(([key, row]) => [`\`${plainKey(key)}\``, row[0], row[1] ? 'yes' : '', row[2], row[3]]))
   const events = table(['Event', 'Payload', 'Description'], Object.entries(block.events || {}).map(([key, row]) => [`\`${plainKey(key)}\``, row[0], row[1]]))
   const slots = table(['Slot', 'Description'], Object.entries(block.slots || {}).map(([key, row]) => [`\`${plainKey(key)}\``, row[0]]))
   const methods = table(['Method', 'Returns', 'Description'], Object.entries(block.methods || {}).map(([key, row]) => [`\`${plainKey(key)}\``, row[0], row[1]]))
-  ;[['Props', props], ['Events', events], ['Slots', slots], ['Methods (through a template ref)', methods]].forEach(([title, content]) => {
+  ;[['Props', props], ['Events', events], ['Slots', slots], [isComponent ? 'Methods (through a template ref)' : 'Methods', methods]].forEach(([title, content]) => {
     if (content) {
       parts.push(`### ${title}\n\n${content}`)
     }
@@ -140,7 +143,7 @@ function build () {
       const fileName = fileNameOf(category, name)
       const url = `${siteUrl}${category}/${name}/`
       const tags = category === 'directives' ? [`v-${name}`] : blocks.map(([tag]) => tag)
-      componentCount += category === 'directives' ? 0 : blocks.length
+      componentCount += ['directives', 'api'].includes(category) ? 0 : blocks.length
       directiveCount += category === 'directives' ? 1 : 0
       const parts = [`# ${pageTitle}${tags.length ? ` (${tags.map(tag => `\`${tag}\``).join(', ')})` : ''}`, `Docs: ${url}`, ...paragraphs]
       blocks.forEach(([tag, block]) => parts.push(componentSection(tag, block)))

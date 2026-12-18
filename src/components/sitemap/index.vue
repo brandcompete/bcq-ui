@@ -74,7 +74,8 @@ export default {
           'content',
           'ui',
           'forms',
-          'directives'
+          'directives',
+          'api'
         ]
       }
     }

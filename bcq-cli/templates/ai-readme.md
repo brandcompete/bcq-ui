@@ -15,8 +15,11 @@ Done once, in `src/main.js` (projects created with `npm create becquerel` alread
 
 - `variables.css` (theme colors, fonts) is copied from `node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/variables.css`
   into the project, customized there, and imported **before** `style.css`.
-- The library needs `app.config.globalProperties.$emitter = mitt()` (its components talk over this event bus) and the
-  global `RecycleScroller` component (used by `<bc-dropdown>` and `<bc-data-table>`).
+- The library needs the global `RecycleScroller` component (used by `<bc-dropdown>` and `<bc-data-table>`).
+- Its components talk over an event bus, `this.$emitter` (`on`, `off`, `emit`, mitt-compatible; the event names are in
+  `event-bus.md`), which `app.use(BcqUi)` creates unless the app set one. Apps without `app.use(BcqUi)` create it
+  themselves: `app.config.globalProperties.$emitter = createEmitter()` (`import { createEmitter } from
+  '@martin.ivanov.brandcompete/bcq-ui'`).
 - Smaller bundles: instead of `app.use(BcqUi)`, import components by name (`import { BcBtn, vTooltip } from
   '@martin.ivanov.brandcompete/bcq-ui'`) or let `unplugin-vue-components` import them with
   `BcqUiResolver()` from `@martin.ivanov.brandcompete/bcq-ui/resolver`.

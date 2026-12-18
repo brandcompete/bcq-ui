@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/snackbar/
 
-A lightweight message with an action button which briefly displays at the bottom or top of the screen. Since you are here, you might also want to check our [notification](https://bcq-ui.brandcompete.com/ui/notification/) component, which provides similar functionality but with a lot more customization options and notifications stacking or [badge](https://bcq-ui.brandcompete.com/ui/badge/) for contextual notifications.
+A lightweight message with an action button which briefly displays at the bottom or top of the screen, sent from anywhere in the app through the [event bus](https://bcq-ui.brandcompete.com/api/event-bus/). Since you are here, you might also want to check our [notification](https://bcq-ui.brandcompete.com/ui/notification/) component, which provides similar functionality but with a lot more customization options and notifications stacking or [badge](https://bcq-ui.brandcompete.com/ui/badge/) for contextual notifications.
 
 ## `<bc-snackbar>`
 
@@ -26,6 +26,7 @@ A lightweight message with an action button which briefly displays at the bottom
 
 | Event | Payload | Description |
 | --- | --- | --- |
+| `bc-snackbar:message` | Object | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to: shows the message: `{ message, autoCloseDelay, color, variant }` |
 | `default` | Default | Default JavaScript events |
 
 ## Example

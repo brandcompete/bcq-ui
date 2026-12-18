@@ -129,5 +129,8 @@
   "/directives/shortcut",
   "/directives/tooltip",
 
+  "/api",
+  "/api/event-bus",
+
   "/sitemap"
 ]

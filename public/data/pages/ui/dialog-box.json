@@ -101,7 +101,8 @@
         "default": ["The dialog box content"]
       },
       "events": {
-        "update:visible": ["Boolean", "Emitted with <code>false</code> when the user closes the dialog box (close icon, double-click on the title bar icon, a click on the backdrop if not <code>persistent</code>) or the route changes"]
+        "update:visible": ["Boolean", "Emitted with <code>false</code> when the user closes the dialog box (close icon, double-click on the title bar icon, a click on the backdrop if not <code>persistent</code>) or the route changes"],
+        "bc-dropdown-hide": ["Event", "<a href='/api/event-bus' v-link>Event bus</a>, emitted: on clicks in the body, with the click, so the open <a href='/forms/dropdown' v-link>dropdowns</a> it isn't in close"]
       },
       "methods": {}
     }

@@ -15,6 +15,7 @@ const en = {
   randomComponent: 'Random Component or Directive',
   forms: 'Form Elements',
   directives: 'Directives',
+  api: 'API',
   checked: 'Checked',
   value: 'Value',
   sitemap: 'Sitemap',
@@ -693,7 +694,8 @@ const en = {
       content: 'Layout, typography, colors, CSS variables and utility classes.',
       ui: 'Buttons, cards, dialogs, tables, tabs, pickers and much more.',
       forms: 'Text fields, pickers, selects, sliders and validation.',
-      directives: 'Tooltips, ripples, scroll locking, resizing and more.'
+      directives: 'Tooltips, ripples, scroll locking, resizing and more.',
+      api: 'The event bus that shows snackbars, notifications and tooltips from your code.'
     },
     pages (count) {
       return `${count} ${count === 1 ? 'page' : 'pages'}`
@@ -716,6 +718,8 @@ const en = {
     'bcq-commands': 'Development commands',
     'component-tags': 'Vue component (all slots, events and props, including optional)',
     'runnable-example': 'Runnable example',
+    'listening-and-emitting': 'Listening to and emitting events in a component',
+    'setup-and-typescript': 'Setup: your own bus, apps without app.use(BcqUi), TypeScript',
     'autocomplete-load-items': 'Loading suggestions from a server with load-items',
     'autocomplete-search-event': 'Loading suggestions yourself with the search event',
     'pull-to-refresh-fetch': 'Refreshing data from a server',
@@ -771,8 +775,10 @@ const en = {
   setTheme (dark) {
     return `Set ${dark ? 'light' : 'dark'} theme`
   },
+  // a component's tag (bc-btn) as <bc-btn />, anything else (an API such as $emitter) as it is
   componentDocumentation (component) {
-    return `documentation for <code class="opacity-50">&lt;${component} /&gt;</code>`
+    const name = String(component)
+    return `documentation for <code class="opacity-50">${name.startsWith('bc-') ? `&lt;${name} /&gt;` : name}</code>`
   },
   searchDocumentationTab (tab) {
     return `Filter ${tab.toLowerCase()} by name`
@@ -780,8 +786,8 @@ const en = {
   noDocumentationMatches (search) {
     return `No names match "${search}"`
   },
-  noDocumentationForComponentTab (tab) {
-    return `No component ${tab.toLowerCase()}`
+  noDocumentationForComponentTab (tab, component = true) {
+    return `No ${component ? 'component ' : ''}${tab.toLowerCase()}`
   },
   componentWorkInProgress (name, type = 'component') {
     return `The ${type} "${name}" is not fully implemented yet or is missing documentation or code samples.`
@@ -796,6 +802,9 @@ const en = {
     return `${position} Tooltip`
   },
   uiCategoryPageTitle (category, items, slug) {
+    if (slug === 'api') {
+      return `${items} ${category} ${items === 1 ? 'page' : 'pages'}`
+    }
     return `${items} ${category}${['content', 'getting-started'].includes(slug) ? ' items' : ''}`
   },
   clampAt (value) {

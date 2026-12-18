@@ -8,7 +8,6 @@
       "create becquerel",
       "cli",
       "virtual scroller",
-      "mitt",
       "events",
       "mdi",
       "icons"

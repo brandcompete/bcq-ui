@@ -22,7 +22,7 @@
           <bc-tabs :compact="compact" v-model:default-tab="defaultTab" :tab-panel-height="tabPanelHeight">
             <bc-tabs-panel v-for="tabPanel in tabs" :key="tabPanel" :icon="$icons[tabPanel]" :label="getLang[tabPanel]">
               <documentation-grid v-if="objectNotEmpty(docs[selectedComponent][tabPanel] || {})" :tab="docs[selectedComponent][tabPanel]" :type="tabPanel" />
-              <bc-alert v-else :class="['m-1', 'mt-2']" :icon="$icons.info" :dismissible="false" color="success" variant="soft">{{ getLang.noDocumentationForComponentTab(getLang[tabPanel]) }}</bc-alert>
+              <bc-alert v-else :class="['m-1', 'mt-2']" :icon="$icons.info" :dismissible="false" color="success" variant="soft">{{ getLang.noDocumentationForComponentTab(getLang[tabPanel], String(selectedComponent).startsWith('bc-')) }}</bc-alert>
             </bc-tabs-panel>
           </bc-tabs>
         </template>

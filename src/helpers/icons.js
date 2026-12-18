@@ -10,6 +10,7 @@ const icons = {
   ui: 'view-quilt',
   forms: 'form-select',
   directives: 'apps',
+  api: 'api',
   props: 'code-tags',
   slots: 'application',
   events: 'lightning-bolt',

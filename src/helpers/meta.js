@@ -126,3 +126,6 @@ export { meta as ripple } from '../../public/data/pages/directives/ripple.json'
 export { meta as scrollLock } from '../../public/data/pages/directives/scroll-lock.json'
 export { meta as shortcut } from '../../public/data/pages/directives/shortcut.json'
 export { meta as tooltipDirective } from '../../public/data/pages/directives/tooltip.json'
+
+// api
+export { meta as eventBus } from '../../public/data/pages/api/event-bus.json'

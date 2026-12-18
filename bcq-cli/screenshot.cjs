@@ -22,7 +22,7 @@ const root = path.resolve(__dirname, '..')
 const thumbnailsDir = path.join(root, 'public/images/thumbnails')
 
 // the pages that have demos; getting-started and the category pages keep their random thumbnails
-const CATEGORIES = ['content', 'ui', 'forms', 'directives']
+const CATEGORIES = ['content', 'ui', 'forms', 'directives', 'api']
 const WIDTH = 1200
 const HEIGHT = 630
 const BACKGROUND = '#212121'

@@ -116,16 +116,16 @@ export default {
     }
   },
   mounted () {
-    if (this.eventBus && this.$emitter) {
-      this.$emitter.on('bc-ajax-bar:start', this.start)
-      this.$emitter.on('bc-ajax-bar:stop', this.stop)
+    if (this.eventBus) {
+      const emitter = this.getEmitter()
+      emitter.on('bc-ajax-bar:start', this.start)
+      emitter.on('bc-ajax-bar:stop', this.stop)
     }
   },
   beforeUnmount () {
-    if (this.$emitter) {
-      this.$emitter.off('bc-ajax-bar:start', this.start)
-      this.$emitter.off('bc-ajax-bar:stop', this.stop)
-    }
+    const emitter = this.getEmitter()
+    emitter.off('bc-ajax-bar:start', this.start)
+    emitter.off('bc-ajax-bar:stop', this.stop)
     this.clearTimers()
   },
   methods: {

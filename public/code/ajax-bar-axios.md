@@ -1,6 +1,6 @@
 // main.js: every axios request runs the bar (the response handlers stop it, also for rejected requests)
-const emitter = mitt()
-app.config.globalProperties.$emitter = emitter
+// after app.use(BcqUi): the event bus it created
+const emitter = app.config.globalProperties.$emitter
 
 axios.interceptors.request.use(config => {
   emitter.emit('bc-ajax-bar:start')

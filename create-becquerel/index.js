@@ -115,8 +115,10 @@ const FEATURES = [
     devDependencies: { 'unplugin-vue-components': '^32.1.0' },
     edits: {
       'src/main.js': [
-        ["import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'\n", ''],
-        ['app.use(BcqUi)\n\n', '// Becquerel UI: no app.use(BcqUi), the components and directives your templates use are imported\n// at build time (unplugin-vue-components in vite.config.js), so the bundle only contains those\n\n']
+        ["import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'\n", "import { createEmitter } from '@martin.ivanov.brandcompete/bcq-ui'\n"],
+        // without app.use(BcqUi) the components would create the event bus on first use: created here, this.$emitter
+        // also exists for the app's own code before any of them mounts
+        ['app.use(BcqUi)\n\n', '// Becquerel UI: no app.use(BcqUi), the components and directives your templates use are imported\n// at build time (unplugin-vue-components in vite.config.js), so the bundle only contains those.\n// The event bus app.use(BcqUi) would create: this.$emitter.on(event, handler), this.$emitter.emit(event, data)\napp.config.globalProperties.$emitter = createEmitter()\n\n']
       ],
       'vite.config.js': [
         ["import vue from '@vitejs/plugin-vue'\n", "import vue from '@vitejs/plugin-vue'\nimport Components from 'unplugin-vue-components/vite'\nimport { BcqUiResolver } from '@martin.ivanov.brandcompete/bcq-ui/resolver'\n"],

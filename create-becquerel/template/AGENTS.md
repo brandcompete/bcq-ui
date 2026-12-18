@@ -17,7 +17,7 @@ The rules that are easiest to get wrong:
 - Styling uses the library's utility classes (`p-2`, `flex`, `text-sm`; listed in `lib/ai/utility-css-classes.md`),
   not Tailwind. Theme colors and fonts are CSS variables in `src/styles/variables.css`.
 - The app is wrapped in `<bc-app>` and laid out with `<bc-layout>` (`src/App.vue`); `src/main.js` installs the
-  library, its `$emitter` event bus (`mitt`) and `RecycleScroller`. Keep that setup.
+  library (which creates the `this.$emitter` event bus) and `RecycleScroller`. Keep that setup.
 
 ## This project
 

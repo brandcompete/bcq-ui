@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/notification/
 
-Notifications provide short, timely, and relevant information about your app. Internally, our notification component is using [alert](https://bcq-ui.brandcompete.com/ui/alert/) and supports all of its features. Since you are here, you might also want to check our [snackbar](https://bcq-ui.brandcompete.com/ui/snackbar/) anf [badge](https://bcq-ui.brandcompete.com/ui/badge/) component, which provide similar functionality.
+Notifications provide short, timely, and relevant information about your app, sent from anywhere through the [event bus](https://bcq-ui.brandcompete.com/api/event-bus/). Internally, our notification component is using [alert](https://bcq-ui.brandcompete.com/ui/alert/) and supports all of its features. Since you are here, you might also want to check our [snackbar](https://bcq-ui.brandcompete.com/ui/snackbar/) anf [badge](https://bcq-ui.brandcompete.com/ui/badge/) component, which provide similar functionality.
 
 ## `<bc-notification>`
 
@@ -17,6 +17,12 @@ Notifications provide short, timely, and relevant information about your app. In
 | `right` | Boolean |  | true | Render on the right or left of the screen |
 | `width` | String |  | '320px' | Component CSS `width` |
 | `z-index` | Number |  | 1000 | Component CSS `z-index` |
+
+### Events
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `bc-notification` | Object | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to: adds a notification: `{ title, text, icon, dismissible, autoCloseDelay, color, variant, click }` |
 
 ## Example
 

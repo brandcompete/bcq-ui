@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/ajax-bar/
 
-The `ajax-bar` [component](https://bcq-ui.brandcompete.com/ui/) is a thin line at the top or bottom of the page that shows activity while requests run, as on YouTube or GitHub. Place one in the app and drive it through the `bc-ajax-bar:start` and `bc-ajax-bar:stop` event-bus events, for example from axios interceptors, or through its methods. It counts parallel requests, stays hidden for quick ones (`skip-delay`) and creeps forward until the last one is done. It is decorative, so keep your own [loading states](https://bcq-ui.brandcompete.com/ui/circular-progress/) for screen readers. This site runs one for its page loads.
+The `ajax-bar` [component](https://bcq-ui.brandcompete.com/ui/) is a thin line at the top or bottom of the page that shows activity while requests run, as on YouTube or GitHub. Place one in the app and drive it through the `bc-ajax-bar:start` and `bc-ajax-bar:stop` [event bus](https://bcq-ui.brandcompete.com/api/event-bus/) events, for example from axios interceptors, or through its methods. It counts parallel requests, stays hidden for quick ones (`skip-delay`) and creeps forward until the last one is done. It is decorative, so keep your own [loading states](https://bcq-ui.brandcompete.com/ui/circular-progress/) for screen readers. This site runs one for its page loads.
 
 ## `<bc-ajax-bar>`
 
@@ -26,6 +26,8 @@ The `ajax-bar` [component](https://bcq-ui.brandcompete.com/ui/) is a thin line a
 | --- | --- | --- |
 | `start` | - | Emitted when the first request starts (also within `skip-delay`) |
 | `stop` | - | Emitted when the last request stops, or on `done()` |
+| `bc-ajax-bar:start` | undefined | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to: the same as `start()`, unless `event-bus` is `false` |
+| `bc-ajax-bar:stop` | undefined | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to: the same as `stop()`, unless `event-bus` is `false` |
 
 ### Methods (through a template ref)
 

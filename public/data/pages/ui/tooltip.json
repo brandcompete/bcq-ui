@@ -67,8 +67,8 @@
       },
       "slots": {},
       "events": {
-        "bc-tooltip:show": ["null", "Show the tooltip by passing a config object. Check the example code for more info"],
-        "bc-tooltip:hide": ["null", "Hide the tooltip"],
+        "bc-tooltip:show": ["Object", "<a href='/api/event-bus' v-link>Event bus</a>, listened to: shows the tooltip at an element: <code>{ target, content }</code>, plus any of its props to override (<code>color</code>, <code>variant</code>, <code>placement</code>, <code>size</code>, <code>roundness</code>, <code>width</code>, <code>zIndex</code>, <code>dismissible</code>)"],
+        "bc-tooltip:hide": ["undefined", "<a href='/api/event-bus' v-link>Event bus</a>, listened to: hides the tooltip; a <a href='/forms/dropdown' v-link>dropdown</a> emits it on opening or closing"],
         "default": ["Default" ,"Default JavaScript events"]
       },
       "methods": {}

@@ -32,3 +32,5 @@ export default BcqUi
 // import { BcBtn, vTooltip } from '@martin.ivanov.brandcompete/bcq-ui'
 export * from './components'
 export * from './directives'
+// the event bus, for apps that want one of their own (app.use(BcqUi) creates this.$emitter otherwise)
+export { createEmitter } from './utils/emitter.js'

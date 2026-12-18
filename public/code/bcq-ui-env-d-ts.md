@@ -1,9 +1,9 @@
-import type { Emitter, EventType } from 'mitt'
+import type { Emitter } from '@martin.ivanov.brandcompete/bcq-ui'
 
-// Type for this.$emitter, used by BCQ UI components and available in your own components
+// Type for this.$emitter (the event bus app.use(BcqUi) creates), used by BCQ UI components and available in your own components
 declare module 'vue' {
   interface ComponentCustomProperties {
-    $emitter: Emitter<Record<EventType, any>>
+    $emitter: Emitter
   }
 }
 

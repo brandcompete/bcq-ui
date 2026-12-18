@@ -131,6 +131,7 @@
       "slots": {},
       "events": {
         "item-click": ["Object", "Еmitted on item click, returns an <code>item</code> object"],
+        "bc-speed-dial:hide": ["String", "<a href='/api/event-bus' v-link>Event bus</a>, emitted and listened to: a speed dial toggling emits its id, and the others close"],
         "default": ["Default" ,"Default JavaScript events"]
       },
       "methods": {}

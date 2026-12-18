@@ -121,7 +121,7 @@
       "slots": {},
       "events": {
         "update:value": ["String", "The current <code>v-model:value</code>"],
-        "bc-split-btn:hide": ["Null", "Emitted on menu hide"],
+        "bc-split-btn:hide": ["undefined", "<a href='/api/event-bus' v-link>Event bus</a>, emitted and listened to: a split button opening emits it, and the others close"],
         "default": ["Default" ,"Default JavaScript events"]
       },
       "methods": {}
