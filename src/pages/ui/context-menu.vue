@@ -36,6 +36,7 @@
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 import props from '../../mixins/props.js'
+import { loadFlagIcons } from '../../helpers/flag-icons.js'
 
 export default {
   name: 'PageBcContextMenu',
@@ -50,6 +51,7 @@ export default {
     }
   },
   mounted () {
+    loadFlagIcons()
     this.init()
     // the items emit '<menu>:<item>' events (built in onContextMenu): one wildcard listener logs them all
     this.$emitter.on('*', this.onMenuEvent)

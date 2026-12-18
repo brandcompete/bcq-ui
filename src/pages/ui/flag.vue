@@ -42,6 +42,7 @@
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 import props from '../../mixins/props.js'
+import { loadFlagIcons } from '../../helpers/flag-icons.js'
 
 export default {
   name: 'PageBcFlag',
@@ -77,6 +78,7 @@ export default {
     }
   },
   mounted () {
+    loadFlagIcons()
     this.init()
   },
   methods: {

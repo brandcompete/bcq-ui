@@ -98,6 +98,7 @@
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 import props from '../../mixins/props.js'
+import { loadFlagIcons } from '../../helpers/flag-icons.js'
 
 // free public APIs without a key: real cities (Open-Meteo) and demo products (DummyJSON)
 const CITIES_API = 'https://geocoding-api.open-meteo.com/v1/search'
@@ -132,6 +133,7 @@ export default {
     }
   },
   mounted () {
+    loadFlagIcons()
     this.init()
   },
   methods: {
