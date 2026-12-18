@@ -130,7 +130,11 @@
   "/directives/tooltip",
 
   "/api",
+  "/api/date-and-time-helpers",
   "/api/event-bus",
+  "/api/global-defaults",
+  "/api/messages-and-dialogs",
+  "/api/theme-builder",
 
   "/sitemap"
 ]

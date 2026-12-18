@@ -695,7 +695,7 @@ const en = {
       ui: 'Buttons, cards, dialogs, tables, tabs, pickers and much more.',
       forms: 'Text fields, pickers, selects, sliders and validation.',
       directives: 'Tooltips, ripples, scroll locking, resizing and more.',
-      api: 'The event bus that shows snackbars, notifications and tooltips from your code.'
+      api: 'The event bus, global defaults, a theme builder, one-line messages and dialogs, and date and time helpers for your code.'
     },
     pages (count) {
       return `${count} ${count === 1 ? 'page' : 'pages'}`
@@ -720,6 +720,12 @@ const en = {
     'runnable-example': 'Runnable example',
     'listening-and-emitting': 'Listening to and emitting events in a component',
     'setup-and-typescript': 'Setup: your own bus, apps without app.use(BcqUi), TypeScript',
+    'theme-builder': 'Creating and applying a theme',
+    'global-defaults': 'The app\'s defaults in main.js',
+    'global-defaults-auto-import': 'Apps with auto-import: BcqDefaults',
+    'bcq-calls': 'Messages, loading and dialogs from a component',
+    'bcq-setup': 'The components $bcq needs, once in App.vue',
+    'date-helpers': 'Showing and reading dates and times as the pickers do',
     'autocomplete-load-items': 'Loading suggestions from a server with load-items',
     'autocomplete-search-event': 'Loading suggestions yourself with the search event',
     'pull-to-refresh-fetch': 'Refreshing data from a server',

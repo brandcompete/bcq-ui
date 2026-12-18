@@ -1,3 +1,5 @@
 import BcDataTable from './data-table.vue'
+import { withAppDefaults } from '../../utils/defaults.js'
 
-export default BcDataTable
+// the app's defaults (app.use(BcqUi, { defaults })) for its props; pure: dropped from bundles that don't use it
+export default /*#__PURE__*/ withAppDefaults(BcDataTable)

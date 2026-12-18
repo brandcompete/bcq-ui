@@ -19,8 +19,16 @@ import './styles/css-slider.css'
 import './styles/liquid-glass.css'
 import Installer from './components/bcq-ui.js'
 import * as components from './components'
+import { setAppDefaults } from './utils/defaults.js'
+import { applyTheme } from './utils/theme.js'
 
-function BcqUi (Vue) {
+// app.use(BcqUi, { locale, ruleMessages, defaults, theme }): the options are the app's defaults; theme: base colors
+// (or a createTheme() result) applied to the page
+function BcqUi (Vue, options = {}) {
+  setAppDefaults(Vue, options)
+  if (options.theme) {
+    applyTheme(options.theme)
+  }
   Vue.use(Installer, {
     components
   })
@@ -34,3 +42,11 @@ export * from './components'
 export * from './directives'
 // the event bus, for apps that want one of their own (app.use(BcqUi) creates this.$emitter otherwise)
 export { createEmitter } from './utils/emitter.js'
+// this.$bcq (app.use(BcqUi) creates it), for apps without the plugin
+export { createBcqApi } from './utils/api.js'
+// the app's defaults for apps without app.use(BcqUi): app.use(BcqDefaults, { locale, defaults })
+export { BcqDefaults } from './utils/defaults.js'
+// theming: the variables of colors, built-in or custom, from base colors
+export { applyTheme, contrastRatio, createTheme, themeToCss } from './utils/theme.js'
+// the pickers' date and time helpers
+export { addDays, addMonths, daysBetween, formatDate, formatTime, isoWeek, localeFormat, parseDate, parseTime, toDate, toIso } from './utils/dates.js'

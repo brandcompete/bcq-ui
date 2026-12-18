@@ -11,14 +11,17 @@ import Resize from '../directives/resize.js'
 import Ripple from '../directives/ripple.js'
 import Shortcut from '../directives/shortcut.js'
 import { appEmitter } from '../utils/emitter.js'
+import { createBcqApi } from '../utils/api.js'
 
 const BcUi = {
+  // no installed flag of its own: app.use() already installs a plugin once per app, and a flag here would leave a
+  // second app on the page without components
   install (Vue, opts = {}) {
-    if (this.installed) {
-      return
-    }
-    // this.$emitter, unless the app has its own
+    // this.$emitter, unless the app has its own, and this.$bcq over it
     appEmitter(Vue)
+    if (!Vue.config.globalProperties.$bcq) {
+      Vue.config.globalProperties.$bcq = createBcqApi(Vue)
+    }
     Vue.directive('aspect-ratio', AspectRatio)
     Vue.directive('blur', Blur)
     Vue.directive('click-outside', ClickOutside)
@@ -41,7 +44,6 @@ const BcUi = {
         }
       })
     }
-    this.installed = true
   }
 }
 

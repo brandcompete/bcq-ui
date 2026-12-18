@@ -128,4 +128,8 @@ export { meta as shortcut } from '../../public/data/pages/directives/shortcut.js
 export { meta as tooltipDirective } from '../../public/data/pages/directives/tooltip.json'
 
 // api
+export { meta as dateAndTimeHelpers } from '../../public/data/pages/api/date-and-time-helpers.json'
 export { meta as eventBus } from '../../public/data/pages/api/event-bus.json'
+export { meta as globalDefaults } from '../../public/data/pages/api/global-defaults.json'
+export { meta as messagesAndDialogs } from '../../public/data/pages/api/messages-and-dialogs.json'
+export { meta as themeBuilder } from '../../public/data/pages/api/theme-builder.json'

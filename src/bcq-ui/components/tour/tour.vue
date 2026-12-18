@@ -118,6 +118,7 @@ export default {
     currentLabels () {
       return {
         ...DEFAULT_LABELS,
+        ...this.appDefault('labels'),
         ...this.labels
       }
     },

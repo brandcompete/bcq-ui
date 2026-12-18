@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "pageTitle": "Messages and Dialogs for Vue3",
+    "keywords": [
+      "$bcq", "this.$bcq", "confirm", "prompt", "confirm dialog", "await confirm", "snackbar", "notify", "notification", "loading", "loading overlay", "window.confirm", "window.prompt"
+    ],
+    "links": [
+      "documentation",
+      "api"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/messages-and-dialogs.md",
+      "title": "bcq-calls",
+      "language": "javascript",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/code/messages-and-dialogs-setup.md",
+      "title": "bcq-setup",
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/api/messages-and-dialogs.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
+    }]
+  },
+  "documentation": {
+    "$bcq": {
+      "props": {},
+      "slots": {},
+      "events": {},
+      "methods": {
+        "snackbar(message, options)": ["undefined", "Shows the message in the <a href='/ui/snackbar' v-link>snackbar</a>; <code>options</code>: <code>{ autoCloseDelay, color, variant }</code> (without <code>autoCloseDelay</code> it stays until dismissed)"],
+        "notify(notification)": ["undefined", "Adds a <a href='/ui/notification' v-link>notification</a>: <code>{ title, text, icon, dismissible, autoCloseDelay, color, variant, click }</code>, or a string as its text"],
+        "loading(visible, options)": ["undefined", "<code>loading()</code> / <code>loading(true, { message })</code> shows the <a href='/ui/loading-overlay' v-link>loading overlay</a> that has <code>event-bus</code>, <code>loading(false)</code> hides it. Counted: every show needs its hide"],
+        "confirm(options)": ["Promise<Boolean>", "Opens the confirm dialog: <code>true</code> when confirmed, <code>false</code> when cancelled (Cancel, Escape, the close button, a route change). <code>options</code>: <code>{ title, message, icon, confirmLabel, cancelLabel, color }</code>, or a string as the message"],
+        "prompt(options)": ["Promise<String | null>", "Opens the confirm dialog with a <a href='/forms/text-field' v-link>text field</a>: its text when confirmed, <code>null</code> when cancelled. <code>options</code>: those of <code>confirm()</code> plus <code>{ value, label, placeholder, hint, inputType, rules, maxLength }</code>; <code>rules</code> are checked before it closes"],
+        "createBcqApi(app)": ["Object", "A named export of the library: <code>$bcq</code> for an app without <code>app.use(BcqUi)</code>, e.g. <code>app.config.globalProperties.$bcq = createBcqApi(app)</code>"]
+      }
+    },
+    "bc-confirm-dialog": {
+      "props": {
+        "color": ["String", false, "'primary'", "The title bar and confirm button color, unless a call has its own. One of the <a href='/content/colors' v-link>UI colors</a>"],
+        "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code> of the calls' <code>icon</code>"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults (so a partial object works, e.g. for translations): <code>{ confirm: 'OK', cancel: 'Cancel', confirmTitle: 'Confirm', promptTitle: 'Enter a value' }</code>; the titles name a dialog for screen readers when a call has no <code>title</code>"],
+        "max-width": ["String", false, "'480px'", "CSS <code>max-width</code> of the dialog"],
+        "min-width": ["String", false, "'320px'", "CSS <code>min-width</code> of the dialog, at most the screen's width"]
+      },
+      "slots": {},
+      "events": {
+        "answer": ["Object", "A call was answered: <code>{ type, value }</code>, <code>type</code> being <code>'confirm'</code> or <code>'prompt'</code>"],
+        "bc-confirm-dialog:open": ["Object", "<a href='/api/event-bus' v-link>Event bus</a>, listened to: <code>{ type, resolve, ...options }</code> from <code>$bcq.confirm()</code>/<code>prompt()</code>; calls while a dialog is open wait their turn"]
+      },
+      "methods": {}
+    }
+  }
+}

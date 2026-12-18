@@ -108,7 +108,8 @@
       hide-on-scroll
       @click="onBackToTop" />
     <bc-tooltip />
-    <bc-loading-overlay :visible="loadingOverlay" />
+    <bc-loading-overlay :visible="loadingOverlay" event-bus />
+    <bc-confirm-dialog />
     <bc-context-menu />
     <bc-svg-icon-sprite :color="dark ? '#fff' : '#000'" />
     <bc-navigator-online />

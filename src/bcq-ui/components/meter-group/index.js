@@ -1,3 +1,5 @@
 import BcMeterGroup from './meter-group.vue'
+import { withAppDefaults } from '../../utils/defaults.js'
 
-export default BcMeterGroup
+// the app's defaults (app.use(BcqUi, { defaults })) for its props; pure: dropped from bundles that don't use it
+export default /*#__PURE__*/ withAppDefaults(BcMeterGroup)

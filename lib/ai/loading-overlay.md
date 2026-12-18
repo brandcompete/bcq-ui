@@ -13,6 +13,7 @@ A loading indicator over the whole app, or with `contained` over one card, table
 | `blur` | Number |  | 0 | Backdrop blur of the content behind the overlay, in px |
 | `contained` | Boolean |  | false | Covers its parent element instead of the whole app: place the overlay inside the card, table or form it covers. A parent with `position: static` gets `position: relative` while the overlay is shown |
 | `delay` | Number |  | 0 | Milliseconds before the overlay shows, so loads that finish sooner never flash it. Hiding is immediate |
+| `event-bus` | Boolean |  | false | Listen to the `bc-loading-overlay:show`/`hide` events, which [$bcq.loading()](https://bcq-ui.brandcompete.com/api/messages-and-dialogs/) sends: give it to the one overlay over the whole app |
 | `icon` | String |  | 'loading' | Spinner [icon](https://bcq-ui.brandcompete.com/ui/icon/) |
 | `icon-provider` | String |  | 'mdi' | Component [icon](https://bcq-ui.brandcompete.com/ui/icon/) `provider`. One of `'mdi'`, `'fa'`, `'google'`, etc. |
 | `labels` | Object |  | {} | Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): `{ loading: 'Loading' }`, announced while it is visible and there is no `message` |
@@ -30,6 +31,8 @@ A loading indicator over the whole app, or with `contained` over one card, table
 | `shown` | - | Emitted when the overlay shows (after `delay`) |
 | `hidden` | - | Emitted when a shown overlay hides; not when `visible` went back to `false` within the `delay` |
 | `default` | Default | Default JavaScript events |
+| `bc-loading-overlay:show` | Object | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to with `event-bus`: shows the overlay, with `{ message }` instead of the `message` prop; counted, so every show needs its hide |
+| `bc-loading-overlay:hide` | undefined | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to with `event-bus`: hides the overlay after the last show |
 
 ### Slots
 

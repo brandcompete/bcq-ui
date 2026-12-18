@@ -1,1 +1,1 @@
-The parts of Becquerel UI you use from your own code rather than in templates, starting with the event bus the components talk over: show snackbars, notifications, tooltips and context menus with one call, and send your app's own events.
+The parts of Becquerel UI you use from your own code rather than in templates, the event bus the components talk over, the app's defaults (locale, translations, prop defaults), themes generated from your brand colors, one-line messages and Promise-based confirm and prompt dialogs (`this.$bcq`), and the pickers' date and time helpers.

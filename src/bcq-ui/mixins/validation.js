@@ -102,6 +102,7 @@ export default {
       }
       const messages = {
         ...DEFAULT_RULE_MESSAGES,
+        ...(this.bcqSettings ? this.bcqSettings.ruleMessages : null),
         ...(this.bcAsyncForm ? this.bcAsyncForm.ruleMessages() : null)
       }
       this.ruleChecking = true

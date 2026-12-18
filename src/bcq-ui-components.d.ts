@@ -3,1167 +3,3575 @@
 
 import type { DefineComponent, Directive, GlobalComponents } from 'vue'
 
+export interface BcAjaxBarProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default true */
+  eventBus?: boolean
+  /** @default true */
+  fixed?: boolean
+  /** @default 3 */
+  height?: number
+  /** @default 'top' */
+  position?: string
+  /** @default false */
+  reversed?: boolean
+  /** @default 250 */
+  skipDelay?: number
+  /** @default 300 */
+  speed?: number
+  /** @default 1400 */
+  zIndex?: number
+}
+export interface BcAlertProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default true */
+  dismissible?: boolean
+  /** @default 'close-circle-outline' */
+  dismissIcon?: string
+  /** @default 'md' */
+  elevation?: string
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  labels?: Record<string, any>
+  padding?: any[]
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default true */
+  unselectable?: boolean
+  /** @default 'outline' */
+  variant?: string
+  /** @default true */
+  visible?: boolean
+}
+export interface BcAmbientImageProps {
+  /** @default '4/3' */
+  aspectRatio?: string
+  /** @default 'cover' */
+  backgroundSize?: string
+  /** @default true */
+  block?: boolean
+  /** @default 14 */
+  blur?: number
+  /** @default 'image-broken-variant' */
+  errorIcon?: string
+  height?: string
+  href?: string
+  /** @default 'loading' */
+  loadingIcon?: string
+  /** @default 'mdi' */
+  iconsProvider?: string
+  /** @default '3xl' */
+  iconsSize?: any
+  /** @default 0.9 */
+  opacity?: number
+  options?: Record<string, any>
+  /** @default 'xl' */
+  roundness?: string
+  /** @default 14 */
+  spread?: number
+  src: string
+  /** @default 'figure' */
+  tag?: string
+  to?: string
+  width?: string
+}
+export interface BcAppProps {
+  /** @default true */
+  dark?: boolean
+  colors?: Record<string, any>
+}
+export interface BcAsyncFormProps {
+  acceptCharset?: string
+  action?: string
+  /** @default 'on' */
+  autocomplete?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'application/x-www-form-urlencoded' */
+  enctype?: string
+  /** @default false */
+  inert?: boolean
+  name?: string
+  /** @default false */
+  novalidate?: boolean
+  ruleMessages?: Record<string, any>
+  formData: Record<string, any>
+  /** @default 'GET' */
+  method?: string
+}
+export interface BcAutocompleteProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default false */
+  autoSelectFirst?: boolean
+  /** @default true */
+  block?: boolean
+  /** @default false */
+  clearable?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default 250 */
+  debounce?: number
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  error?: boolean
+  /** @default true */
+  filter?: boolean | ((...args: any[]) => any)
+  /** @default true */
+  freeText?: boolean
+  /** @default true */
+  highlight?: boolean
+  hint?: string
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  itemText?: (...args: any[]) => any
+  items?: any[]
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  loadItems?: (...args: any[]) => any
+  /** @default false */
+  loading?: boolean
+  /** @default 10 */
+  maxResults?: number
+  /** @default 1 */
+  minChars?: number
+  name?: string
+  placeholder?: string
+  /** @default 'bottom-start' */
+  placement?: string
+  popoverProps?: Record<string, any>
+  /** @default false */
+  readonly?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  textFieldProps?: Record<string, any>
+  value?: string
+  /** @default 6 */
+  visibleItems?: number
+  width?: string
+}
+export interface BcAvatarProps {
+  /** @default false */
+  block?: boolean
+  /** @default 2 */
+  borderWidth?: number
+  /** @default 'secondary' */
+  color?: string
+  /** @default 'md' */
+  elevation?: string
+  /** @default 'md' */
+  fontSize?: string
+  /** @default 'semibold' */
+  fontWeight?: string
+  icon?: string
+  iconProvider?: string
+  /** @default '48px' */
+  size?: string
+  src?: string
+  /** @default false */
+  tile?: boolean
+  /** @default 'outline' */
+  variant?: string
+}
+export interface BcAvatarGroupProps {
+  gap?: number
+  /** @default 0 */
+  limit?: number
+  /** @default 'secondary' */
+  limitColor?: string
+  /** @default 'md' */
+  limitElevation?: string
+  /** @default 'normal' */
+  limitFontWeight?: string
+  /** @default 'sm' */
+  limitFontSize?: string
+  limitLabel?: (...args: any[]) => any
+  /** @default '48px' */
+  limitSize?: string
+  /** @default false */
+  limitTile?: boolean
+  /** @default 'outline' */
+  limitVariant?: string
+}
+export interface BcBadgeProps {
+  /** @default 'danger' */
+  color?: string
+  /** @default 'bold' */
+  fontWeight?: string
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 2 */
+  offset?: number
+  /** @default 'top-right' */
+  placement?: string
+  /** @default 'full' */
+  roundness?: string
+  value?: string | number
+  /** @default 'solid' */
+  variant?: string
+  /** @default true */
+  visible?: boolean
+}
+export interface BcBannerProps {
+  /** @default 'primary' */
+  color?: string
+  dismissible?: boolean
+  /** @default 'close' */
+  dismissIcon?: string
+  /** @default 'none' */
+  elevation?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  padding?: any[]
+  /** @default 'none' */
+  roundness?: string
+  /** @default 'lg' */
+  size?: string
+  /** @default 'solid' */
+  variant?: string
+  visible?: boolean
+  /** @default 'center' */
+  xAlign?: string
+}
+export interface BcBottomNavigationProps {
+  /** @default 'danger' */
+  badgeColor?: string
+  /** @default true */
+  border?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default 'none' */
+  elevation?: string
+  /** @default false */
+  fixed?: boolean
+  /** @default '64px' */
+  height?: string
+  /** @default false */
+  hideOnScroll?: boolean
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'xl' */
+  iconSize?: string
+  items?: any[]
+  /** @default 'always' */
+  labelVisibility?: string
+  labels?: Record<string, any>
+  /** @default '168px' */
+  maxItemWidth?: string
+  /** @default 'none' */
+  roundness?: string
+  scrollTarget?: string
+  /** @default true */
+  useRouter?: boolean
+  value?: string | number
+  /** @default 'soft' */
+  variant?: string
+  /** @default 900 */
+  zIndex?: number
+}
+export interface BcBottomSheetProps {
+  /** @default false */
+  backdropBlur?: boolean
+  contentPadding?: any[]
+  /** @default false */
+  dismissButton?: boolean
+  /** @default 'close' */
+  dismissIcon?: string
+  /** @default '3xl' */
+  elevation?: string
+  footerPadding?: any[]
+  /** @default true */
+  handle?: boolean
+  /** @default 'mdi' */
+  iconProvider?: string
+  labels?: Record<string, any>
+  /** @default '90vh' */
+  maxHeight?: string
+  /** @default '640px' */
+  maxWidth?: string
+  /** @default true */
+  modal?: boolean
+  /** @default false */
+  persistent?: boolean
+  /** @default 'xl' */
+  roundness?: string
+  /** @default 0 */
+  snap?: number
+  snapPoints?: any[]
+  /** @default true */
+  swipeToClose?: boolean
+  /** @default '.bc-app' */
+  teleportTo?: string | boolean
+  title?: string
+  /** @default 'lg' */
+  titleFontSize?: string
+  /** @default 'semibold' */
+  titleFontWeight?: string
+  /** @default false */
+  visible?: boolean
+  /** @default 1000 */
+  zIndex?: number
+}
+export interface BcBrandColorProps {
+  hex: string
+  name: string
+  swatches?: Record<string, any>
+}
+export interface BcBreadcrumbsProps {
+  /** @default 'left' */
+  xAlign?: string
+  /** @default true */
+  useRouter?: boolean
+  /** @default true */
+  underline?: boolean
+  /** @default 'sm' */
+  fontSize?: string
+  labels?: Record<string, any>
+  /** @default true */
+  lastItemDisabled?: boolean
+  /** @default '_self' */
+  target?: string
+  /** @default '&raquo;' */
+  divider?: string
+}
+export interface BcBreadcrumbsItemProps {
+  to: string
+}
+export interface BcBtnProps {
+  /** @default false */
+  block?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'sm' */
+  elevation?: string
+  /** @default 'medium' */
+  fontWeight?: string
+  href?: string
+  icon?: string
+  iconLeft?: string
+  /** @default 'loading' */
+  iconLoading?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  iconRight?: string
+  /** @default false */
+  inert?: boolean
+  /** @default false */
+  loading?: boolean
+  /** @default 'full' */
+  roundness?: string
+  /** @default 'button' */
+  tag?: string
+  to?: string
+  /** @default 'button' */
+  type?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default false */
+  uppercase?: boolean
+  /** @default 'solid' */
+  variant?: string
+  width?: string
+}
+export interface BcBtnGroupProps {
+  /** @default true */
+  block?: boolean
+  buttons?: any[]
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'sm' */
+  elevation?: string
+  /** @default false */
+  exclusive?: boolean
+  /** @default 'medium' */
+  fontWeight?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  /** @default 'full' */
+  roundness?: string
+  selection?: any[]
+  selectedVariant?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default false */
+  uppercase?: boolean
+  /** @default 'solid' */
+  variant?: string
+  width?: string
+}
+export interface BcCalendarProps {
+  /** @default false */
+  allowDisabledInRange?: boolean
+  /** @default false */
+  block?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  disabledDates?: any[] | ((...args: any[]) => any)
+  /** @default 1 */
+  firstDayOfWeek?: number
+  /** @default 'medium' */
+  fontWeight?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  icons?: Record<string, any>
+  /** @default false */
+  inert?: boolean
+  labels?: Record<string, any>
+  locale?: string
+  max?: string
+  maxRange?: number
+  min?: string
+  minRange?: number
+  month?: string
+  /** @default 1 */
+  months?: number
+  /** @default 0 */
+  monthsBefore?: number
+  /** @default true */
+  monthYearPicker?: boolean
+  /** @default false */
+  range?: boolean
+  /** @default 'full' */
+  roundness?: string
+  /** @default true */
+  showOutsideDays?: boolean
+  /** @default false */
+  showWeekNumbers?: boolean
+  /** @default 'sm' */
+  size?: string
+  value?: string | any[]
+  /** @default 'solid' */
+  variant?: string
+  /** @default 'short' */
+  weekdayFormat?: string
+}
+export interface BcCardProps {
+  /** @default 2 */
+  borderWidth?: string | number
+  /** @default 'md' */
+  elevation?: string
+  /** @default 'md' */
+  roundness?: string
+  /** @default 'div' */
+  tag?: string
+  to?: string
+  href?: string
+}
+export interface BcCardActionsProps {
+  padding?: any[]
+  /** @default 'div' */
+  tag?: string
+  /** @default 'sm' */
+  fontSize?: string
+  xAlign?: string
+  /** @default 'none' */
+  color?: string
+  /** @default 'solid' */
+  variant?: string
+}
+export interface BcCardTextProps {
+  padding?: any[]
+  /** @default 'div' */
+  tag?: string
+  /** @default 'sm' */
+  fontSize?: string
+  xAlign?: string
+  height?: string
+  overflow?: string
+  /** @default 'none' */
+  color?: string
+  /** @default 'solid' */
+  variant?: string
+}
+export interface BcCardTitleProps {
+  padding?: any[]
+  /** @default 'div' */
+  tag?: string
+  /** @default 'sm' */
+  fontSize?: string
+  xAlign?: string
+  /** @default true */
+  truncate?: boolean
+  /** @default 'semibold' */
+  fontWeight?: string
+  /** @default 'none' */
+  color?: string
+  /** @default 'solid' */
+  variant?: string
+}
+export interface BcCarouselProps {
+  /** @default true */
+  arrows?: boolean
+  /** @default false */
+  autoHeight?: boolean
+  /** @default false */
+  autoplay?: boolean
+  /** @default true */
+  carouselRole?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default true */
+  dots?: boolean
+  /** @default false */
+  dotsInside?: boolean
+  /** @default 400 */
+  duration?: number
+  /** @default 'none' */
+  elevation?: string
+  /** @default 0 */
+  gap?: number
+  height?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  /** @default 5000 */
+  interval?: number
+  /** @default true */
+  keyboard?: boolean
+  labels?: Record<string, any>
+  /** @default false */
+  loop?: boolean
+  /** @default true */
+  mouseDrag?: boolean
+  /** @default 'chevron-right' */
+  nextIcon?: string
+  /** @default 'pause' */
+  pauseIcon?: string
+  /** @default false */
+  pauseOnHover?: boolean
+  /** @default 'play' */
+  playIcon?: string
+  /** @default 'chevron-left' */
+  previousIcon?: string
+  /** @default 'md' */
+  roundness?: string
+  /** @default 0 */
+  slide?: number
+  /** @default 1 */
+  slidesPerView?: number
+  /** @default true */
+  swipe?: boolean
+  /** @default 'slide' */
+  transition?: string
+}
+export interface BcCarouselSlideProps {
+  label?: string
+}
+export interface BcChatMessageProps {
+  avatar?: string
+  avatarProps?: Record<string, any>
+  color?: string
+  /** @default true */
+  first?: boolean
+  /** @default false */
+  html?: boolean
+  /** @default 'mdi' */
+  iconProvider?: string
+  labels?: Record<string, any>
+  /** @default true */
+  last?: boolean
+  locale?: string
+  /** @default '75%' */
+  maxWidth?: string
+  name?: string
+  /** @default '2xl' */
+  roundness?: string
+  /** @default false */
+  sent?: boolean
+  /** @default 'sm' */
+  size?: string
+  status?: string
+  statusIcons?: Record<string, any>
+  text?: string | any[]
+  time?: string | Date | number
+  /** @default 'solid' */
+  variant?: string
+}
+export interface BcChatTypingProps {
+  avatar?: string
+  avatarProps?: Record<string, any>
+  color?: string
+  labels?: Record<string, any>
+  name?: string
+  /** @default '2xl' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default 'solid' */
+  variant?: string
+  /** @default true */
+  visible?: boolean
+}
+export interface BcCheckboxProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default true */
+  block?: boolean
+  /** @default false */
+  checked?: boolean
+  disabled?: boolean
+  /** @default 'checkbox-marked-outline' */
+  iconChecked?: string
+  /** @default 'checkbox-intermediate' */
+  iconIndeterminate?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'checkbox-blank-outline' */
+  iconUnchecked?: string
+  id?: string
+  indeterminate?: boolean
+  /** @default false */
+  inert?: boolean
+  label?: string
+  /** @default 'normal' */
+  labelFontWeight?: string
+  /** @default false */
+  labelUppercase?: boolean
+  name?: string
+  /** @default 'sm' */
+  size?: string
+}
+export interface BcCheckboxGroupProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default true */
+  block?: boolean
+  /** @default false */
+  disabled?: boolean
+  /** @default 'checkbox-marked-outline' */
+  iconChecked?: string
+  /** @default 'checkbox-intermediate' */
+  iconIndeterminate?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'checkbox-blank-outline' */
+  iconUnchecked?: string
+  /** @default false */
+  inert?: boolean
+  items?: any[]
+  /** @default 'normal' */
+  labelFontWeight?: string
+  /** @default false */
+  labelUppercase?: boolean
+  labels?: Record<string, any>
+  max?: number
+  name?: string
+  /** @default false */
+  selectAll?: boolean
+  /** @default 'sm' */
+  size?: string
+  value?: any[]
+  /** @default true */
+  vertical?: boolean
+  /** @default 'left' */
+  xAlign?: string
+}
+export interface BcChipProps {
+  /** @default false */
+  block?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  clickable?: boolean
+  /** @default false */
+  disabled?: boolean
+  /** @default 'close-circle' */
+  dismissIcon?: string
+  /** @default true */
+  dismissible?: boolean
+  /** @default 'sm' */
+  elevation?: string
+  /** @default 'sm' */
+  fontSize?: string
+  /** @default 'normal' */
+  fontWeight?: string
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  labels?: Record<string, any>
+  padding?: any[]
+  /** @default 'full' */
+  roundness?: string
+  /** @default 'div' */
+  tag?: string
+  /** @default false */
+  uppercase?: boolean
+  /** @default 'solid' */
+  variant?: string
+  /** @default true */
+  visible?: boolean
+  width?: string
+}
+export interface BcChipInputProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default false */
+  allowDuplicates?: boolean
+  /** @default true */
+  caseSensitive?: boolean
+  chips?: any[]
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default true */
+  dismissible?: boolean
+  /** @default true */
+  editable?: boolean
+  /** @default false */
+  error?: boolean
+  /** @default 'sm' */
+  fontSize?: string
+  hint?: string
+  /** @default 'tag-multiple' */
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  /** @default false */
+  labelsUppercase?: boolean
+  max?: number
+  /** @default 'Type and press Enter...' */
+  placeholder?: string
+  /** @default false */
+  readonly?: boolean
+  separators?: any[]
+  validate?: (...args: any[]) => any
+  /** @default 'solid' */
+  variant?: string
+}
+export interface BcCircularProgressProps {
+  /** @default 100 */
+  comparator?: number
+  diameter?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  indeterminate?: boolean
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  /** @default 0 */
+  percentageToFixed?: number
+  /** @default 'primary' */
+  progressColor?: string
+  /** @default false */
+  reversed?: boolean
+  /** @default 0 */
+  rotate?: number
+  /** @default true */
+  rounded?: boolean
+  /** @default false */
+  showValue?: boolean
+  /** @default 'md' */
+  size?: string
+  /** @default 10 */
+  thickness?: number
+  trackColor?: string
+  /** @default 0 */
+  value?: number
+}
+export interface BcCollapsibleProps {
+  /** @default 200 */
+  animationSpeed?: number
+  contentMaxHeight?: string
+  /** @default 'sm' */
+  contentSize?: string
+  contentPadding?: any[]
+  /** @default false */
+  disabled?: boolean
+  /** @default 'md' */
+  elevation?: string
+  /** @default 'semibold' */
+  headerFontWeight?: string
+  /** @default 'sm' */
+  headerSize?: string
+  /** @default 'chevron-up' */
+  iconCollapse?: string
+  /** @default 'chevron-down' */
+  iconExpand?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  /** @default true */
+  multiple?: boolean
+  /** @default 'md' */
+  roundness?: string
+}
+export interface BcCollapsibleItemProps {
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  expanded?: boolean
+  icon?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  subLabel?: string
+}
+export interface BcColorPickerProps {
+  /** @default true */
+  allowFormatChange?: boolean
+  /** @default true */
+  alpha?: boolean
+  /** @default '150px' */
+  areaHeight?: string
+  /** @default false */
+  block?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default 'hex' */
+  defaultFormat?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'sm' */
+  elevation?: string
+  /** @default true */
+  eyeDropper?: boolean
+  /** @default 'eyedropper' */
+  eyeDropperIcon?: string
+  formats?: any[]
+  icon?: string
+  /** @default 'secondary' */
+  iconColor?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'md' */
+  iconSize?: string
+  /** @default false */
+  inert?: boolean
+  /** @default true */
+  label?: boolean
+  /** @default 'sm' */
+  labelFontSize?: string
+  /** @default 'normal' */
+  labelFontWeight?: string
+  labelPadding?: any[]
+  labels?: Record<string, any>
+  /** @default true */
+  labelsUppercase?: boolean
+  /** @default '280px' */
+  panelWidth?: string
+  /** @default 'bottom-start' */
+  placement?: string
+  popoverProps?: Record<string, any>
+  /** @default 'sm' */
+  roundness?: string
+  /** @default '32px' */
+  size?: string
+  swatches?: any[]
+  value: string
+}
+export interface BcCommandPaletteProps {
+  /** @default true */
+  backdropBlur?: boolean
+  /** @default true */
+  closeOnSelect?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default '3xl' */
+  elevation?: string
+  /** @default false */
+  fuzzySearch?: boolean
+  /** @default true */
+  hints?: boolean
+  /** @default 'magnify' */
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  items?: any[]
+  labels?: Record<string, any>
+  /** @default 'min(26em, 60vh)' */
+  maxHeight?: string
+  maxResults?: number
+  /** @default 'No results' */
+  noResultsText?: string
+  /** @default 'Type a command or search…' */
+  placeholder?: string
+  /** @default '' */
+  query?: string
+  /** @default 'xl' */
+  roundness?: string
+  /** @default 'mod+k' */
+  shortcut?: string
+  /** @default 'md' */
+  size?: string
+  /** @default '.bc-app' */
+  teleportTo?: string | boolean
+  /** @default '12vh' */
+  top?: string
+  /** @default 'soft' */
+  variant?: string
+  /** @default false */
+  visible?: boolean
+  /** @default '640px' */
+  width?: string
+  /** @default 1200 */
+  zIndex?: number
+}
+export interface BcConfirmDialogProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  labels?: Record<string, any>
+  /** @default '480px' */
+  maxWidth?: string
+  /** @default '320px' */
+  minWidth?: string
+}
+export interface BcContainerProps {
+  /** @default 'block' */
+  display?: string
+  /** @default 'div' */
+  tag?: string
+  /** @default false */
+  truncate?: boolean
+}
+export interface BcContextMenuProps {
+  /** @default 'xl' */
+  elevation?: string
+  /** @default 'xs' */
+  fontSizeSubTitle?: string
+  /** @default 'sm' */
+  fontSizeTitle?: string
+  /** @default 'normal' */
+  fontWeightSubTitle?: string
+  /** @default 'normal' */
+  fontWeightTitle?: string
+  /** @default 'mdi' */
+  iconsProvider?: string
+  /** @default 'xl' */
+  roundness?: string
+  /** @default 2000 */
+  zIndex?: number
+}
+export interface BcCopyBtnProps {
+  /** @default false */
+  block?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default 'success' */
+  copiedColor?: string
+  /** @default 2000 */
+  copiedDuration?: number
+  /** @default 'check' */
+  copiedIcon?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'none' */
+  elevation?: string
+  /** @default 'danger' */
+  failedColor?: string
+  /** @default 'close' */
+  failedIcon?: string
+  /** @default 'medium' */
+  fontWeight?: string
+  /** @default 'content-copy' */
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  /** @default 'full' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  target?: string
+  text?: string | ((...args: any[]) => any)
+  /** @default false */
+  uppercase?: boolean
+  /** @default 'soft' */
+  variant?: string
+}
+export interface BcDataTableProps {
+  clickableRows?: boolean
+  /** @default 'primary' */
+  color?: string
+  columnOrder?: any[]
+  columnWidths?: Record<string, any>
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  expandableRows?: boolean
+  expanded?: any[]
+  /** @default 'chevron-right' */
+  expandIcon?: string
+  /** @default false */
+  expandOnClick?: boolean
+  /** @default 'Toggle row details' */
+  expandRowLabel?: string
+  /** @default false */
+  filterable?: boolean
+  filterDatePickerProps?: Record<string, any>
+  filterLabels?: Record<string, any>
+  filters?: Record<string, any>
+  /** @default 'chevron-down' */
+  filterSelectIcon?: string
+  headers?: any[]
+  /** @default 'sm' */
+  headersFontSize?: string
+  /** @default 'semibold' */
+  headersFontWeight?: string
+  /** @default true */
+  headersUppercase?: boolean
+  height?: string
+  /** @default false */
+  hoverable?: boolean
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  itemKey?: string
+  items?: any[]
+  /** @default 10 */
+  itemsPerPage?: number
+  /** @default 'Rows per page' */
+  itemsPerPageLabel?: string
+  itemsPerPageOptions?: any[]
+  /** @default 'sm' */
+  itemsFontSize?: string
+  /** @default 48 */
+  minColumnWidth?: number
+  /** @default 'No matching records found...' */
+  noMatchingRecordsFoundLabel?: string
+  padding?: any[]
+  /** @default 0 */
+  page?: number
+  /** @default '{from}-{to} of {total}' */
+  pageInfoLabel?: string
+  /** @default false */
+  paginatedRows?: boolean
+  pagerProps?: Record<string, any>
+  /** @default false */
+  reorderableColumns?: boolean
+  /** @default false */
+  resizableColumns?: boolean
+  /** @default 'Resize column {label}' */
+  resizeColumnLabel?: string
+  rowHeight?: number
+  /** @default false */
+  searchable?: boolean
+  /** @default false */
+  selectableRows?: boolean
+  /** @default 'Select all rows' */
+  selectAllLabel?: string
+  /** @default 'Select row {row}' */
+  selectRowLabel?: string
+  selected?: any[]
+  /** @default 'filter' */
+  searchableIcon?: string
+  /** @default 'Filter Rows...' */
+  searchableLabel?: string
+  /** @default 'left' */
+  searchInputAlign?: string
+  /** @default true */
+  searchInputClearable?: boolean
+  /** @default 4 */
+  searchInputGridSpan?: number
+  /** @default false */
+  singleExpand?: boolean
+  /** @default false */
+  sortable?: boolean
+  /** @default 0 */
+  stickyColumns?: number
+  /** @default false */
+  toggleColumns?: boolean
+  visibleColumns?: any[]
+  /** @default '236px' */
+  visibleColumnsContextMenuHeight?: string
+  /** @default '300px' */
+  visibleColumnsContextMenuWidth?: string
+  /** @default 1100 */
+  visibleColumnsContextMenuZIndex?: number
+  /** @default 'Visible columns' */
+  visibleColumnsLabel?: string
+  unselectableRows?: boolean
+  /** @default 'solid' */
+  variant?: string
+  /** @default 'left' */
+  xAlign?: string
+  /** @default 'center' */
+  yAlign?: string
+  /** @default false */
+  zebraRows?: boolean
+}
+export interface BcDatePickerProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default true */
+  block?: boolean
+  /** @default false */
+  clearable?: boolean
+  /** @default true */
+  closeOnSelect?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default true */
+  editable?: boolean
+  /** @default false */
+  error?: boolean
+  hint?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  /** @default false */
+  labelsUppercase?: boolean
+  locale?: string
+  name?: string
+  placeholder?: string
+  /** @default 'bottom-start' */
+  placement?: string
+  popoverProps?: Record<string, any>
+  /** @default false */
+  readonly?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  textFieldProps?: Record<string, any>
+  /** @default 'solid' */
+  variant?: string
+  /** @default false */
+  visible?: boolean
+  /** @default false */
+  allowDisabledInRange?: boolean
+  calendarProps?: Record<string, any>
+  disabledDates?: any[] | ((...args: any[]) => any)
+  /** @default 1 */
+  firstDayOfWeek?: number
+  format?: string
+  /** @default 'calendar-month' */
+  icon?: string
+  max?: string
+  maxRange?: number
+  min?: string
+  minRange?: number
+  month?: string
+  /** @default 1 */
+  months?: number
+  /** @default 0 */
+  monthsBefore?: number
+  /** @default true */
+  monthYearPicker?: boolean
+  /** @default false */
+  range?: boolean
+  /** @default ' – ' */
+  separator?: string
+  /** @default true */
+  showOutsideDays?: boolean
+  /** @default false */
+  showWeekNumbers?: boolean
+  value?: string | any[]
+  /** @default 'short' */
+  weekdayFormat?: string
+  /** @default '16em' */
+  width?: string
+}
+export interface BcDateTimePickerProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default true */
+  block?: boolean
+  /** @default false */
+  clearable?: boolean
+  /** @default true */
+  closeOnSelect?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default true */
+  editable?: boolean
+  /** @default false */
+  error?: boolean
+  hint?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  /** @default false */
+  labelsUppercase?: boolean
+  locale?: string
+  name?: string
+  placeholder?: string
+  /** @default 'bottom-start' */
+  placement?: string
+  popoverProps?: Record<string, any>
+  /** @default false */
+  readonly?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  textFieldProps?: Record<string, any>
+  /** @default 'solid' */
+  variant?: string
+  /** @default false */
+  visible?: boolean
+  calendarProps?: Record<string, any>
+  /** @default '00:00' */
+  defaultTime?: string
+  disabledDates?: any[] | ((...args: any[]) => any)
+  /** @default 1 */
+  firstDayOfWeek?: number
+  format?: string
+  /** @default null */
+  hour12?: boolean
+  /** @default 'calendar-clock' */
+  icon?: string
+  labels?: Record<string, any>
+  max?: string
+  min?: string
+  /** @default 1 */
+  minuteStep?: number
+  month?: string
+  /** @default true */
+  monthYearPicker?: boolean
+  /** @default 1 */
+  secondStep?: number
+  /** @default false */
+  seconds?: boolean
+  /** @default ' ' */
+  separator?: string
+  /** @default true */
+  showOutsideDays?: boolean
+  /** @default false */
+  showWeekNumbers?: boolean
+  value?: string
+  /** @default 'clock' */
+  view?: string
+  /** @default 'short' */
+  weekdayFormat?: string
+  /** @default '20em' */
+  width?: string
+}
+export interface BcDialogBoxProps {
+  /** @default true */
+  backdropBlur?: boolean
+  contentHeight?: string
+  contentOverflow?: string
+  contentPadding?: any[]
+  /** @default true */
+  dismissButton?: boolean
+  /** @default true */
+  dismissOnRouteChange?: boolean
+  /** @default '3xl' */
+  elevation?: string
+  /** @default false */
+  fullScreen?: boolean
+  icon?: string
+  iconProvider?: string
+  labels?: Record<string, any>
+  /** @default '60%' */
+  maxWidth?: string
+  /** @default '480px' */
+  minWidth?: string
+  /** @default true */
+  modal?: boolean
+  /** @default false */
+  modalInert?: boolean
+  /** @default true */
+  persistent?: boolean
+  /** @default 'xl' */
+  roundness?: string
+  title?: number | string
+  /** @default true */
+  titleBar?: boolean
+  /** @default 'primary' */
+  titleColor?: string
+  /** @default true */
+  titleDivider?: boolean
+  titleFontSize?: string
+  titleFontWeight?: string
+  /** @default false */
+  visible?: boolean
+  /** @default 1000 */
+  zIndex?: number
+}
+export interface BcDividerProps {}
+export interface BcDropdownProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default true */
+  block?: boolean
+  /** @default false */
+  clearable?: boolean
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  error?: boolean
+  /** @default 'bc-dropdown-error' */
+  errorCssClass?: string
+  /** @default false */
+  expanded?: boolean
+  /** @default false */
+  fuzzySearch?: boolean
+  /** @default 10 */
+  headerItems?: number
+  hint?: string
+  icon?: string
+  /** @default 'close' */
+  iconClear?: string
+  /** @default 'chevron-up' */
+  iconCollapse?: string
+  /** @default 'chevron-down' */
+  iconExpand?: string
+  /** @default 'checkbox-marked-outline' */
+  iconMultipleChecked?: string
+  /** @default 'checkbox-blank-outline' */
+  iconMultipleUnchecked?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'magnify' */
+  iconSearchable?: string
+  /** @default false */
+  inert?: boolean
+  items?: any[]
+  /** @default 1100 */
+  itemsZIndex?: number
+  label?: string
+  /** @default 'label' */
+  labelKey?: string | number
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  /** @default false */
+  multiple?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'Nothing Found...' */
+  searchableNoResultsText?: string
+  /** @default false */
+  searchable?: boolean
+  /** @default 'caution' */
+  searchableColor?: string
+  /** @default 'soft' */
+  searchableVariant?: string
+  /** @default 'Filter Items...' */
+  searchLabel?: string
+  /** @default 'sm' */
+  size?: string
+  sort?: Record<string, any>
+  title?: string
+  value?: any[]
+  /** @default 'value' */
+  valueKey?: string | number
+  /** @default 5 */
+  visibleItems?: number
+  width?: string
+}
+export interface BcEditorProps {
+  characters?: any[]
+  /** @default false */
+  codeView?: boolean
+  /** @default 'secondary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'none' */
+  elevation?: string
+  fonts?: any[]
+  /** @default false */
+  fullscreen?: boolean
+  height?: string
+  hint?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  lineHeights?: any[]
+  loadImages?: (...args: any[]) => any
+  /** @default '600px' */
+  maxHeight?: string
+  maxImageSize?: number
+  /** @default '200px' */
+  minHeight?: string
+  /** @default 'visual' */
+  mode?: string
+  name?: string
+  placeholder?: string
+  /** @default false */
+  readonly?: boolean
+  /** @default true */
+  resizable?: boolean
+  /** @default 'md' */
+  roundness?: string
+  /** @default 'soft' */
+  selectedVariant?: string
+  /** @default 'sm' */
+  size?: string
+  sizes?: any[]
+  /** @default true */
+  spellcheck?: boolean
+  styles?: any[]
+  swatches?: any[]
+  toolbars?: any[]
+  /** @default 'more' */
+  toolbarOverflow?: string
+  /** @default 2 */
+  toolbarRows?: number
+  /** @default '' */
+  value?: string
+  /** @default 'ghost' */
+  variant?: string
+  zoomLevels?: any[]
+}
+export interface BcEmptyProps {
+  /** @default true */
+  divider?: boolean
+  /** @default 'normal' */
+  fontWeight?: string
+  /** @default true */
+  grayscale?: boolean
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default '2xl' */
+  iconSize?: string
+  /** @default 50 */
+  opacity?: number
+  subTitle?: string
+  /** @default 'md' */
+  subTitleFontSize?: string
+  title?: string
+  /** @default 'xl' */
+  titleFontSize?: string
+}
+export interface BcFabProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'lg' */
+  elevation?: string
+  /** @default false */
+  extended?: boolean
+  /** @default false */
+  hideOnScroll?: boolean
+  href?: string
+  /** @default 'plus' */
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  offset?: any[]
+  /** @default 'fixed' */
+  position?: string
+  /** @default 'full' */
+  roundness?: string
+  scrollTarget?: string
+  /** @default false */
+  shrinkOnScroll?: boolean
+  /** @default 'md' */
+  size?: string
+  target?: string
+  to?: string | Record<string, any>
+  /** @default 'button' */
+  type?: string
+  /** @default 'solid' */
+  variant?: string
+  /** @default true */
+  visible?: boolean
+  /** @default 'right' */
+  xAlign?: string
+  /** @default 'bottom' */
+  yAlign?: string
+  /** @default 900 */
+  zIndex?: number
+}
+export interface BcFlagProps {
+  /** @default false */
+  block?: boolean
+  code: string
+  /** @default 'sm' */
+  elevation?: string
+  href?: string
+  /** @default false */
+  square?: boolean
+  /** @default 'span' */
+  tag?: string
+  to?: string
+  /** @default '100%' */
+  width?: string
+}
+export interface BcGridProps {
+  /** @default true */
+  noGutter?: boolean
+  /** @default true */
+  wrap?: boolean
+}
+export interface BcGridColProps {
+  /** @default false */
+  fixed?: boolean
+  /** @default 0 */
+  offset?: number
+  span?: string | number
+  width?: string
+  xs?: number
+  sm?: number
+  md?: number
+  lg?: number
+  xl?: number
+}
+export interface BcHeadingProps {
+  dividerMargin?: any[]
+  /** @default 'div' */
+  tag?: string
+  /** @default 'sm' */
+  fontSize?: string
+  /** @default 'semibold' */
+  fontWeight?: string
+  /** @default true */
+  divider?: boolean
+  padding?: any[]
+  margin?: any[]
+  /** @default true */
+  truncate?: boolean
+  to?: string
+  href?: string
+}
+export interface BcIconProps {
+  /** @default 'home' */
+  name?: string
+  /** @default 'mdi' */
+  provider?: string
+  /** @default 1.5 */
+  size?: number | string
+  /** @default 'i' */
+  tag?: string
+}
+export interface BcKbdProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default 'flex' */
+  display?: string
+  /** @default 'none' */
+  elevation?: string
+  /** @default 'normal' */
+  fontWeight?: string
+  padding?: any[]
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  value: string | number
+  /** @default 'outline' */
+  variant?: string
+}
+export interface BcKnobProps {
+  /** @default 270 */
+  angleRange?: number
+  /** @default 'arc' */
+  appearance?: string
+  capColor?: string
+  capPointerColor?: string
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'circular' */
+  dragMode?: string
+  hint?: string
+  /** @default false */
+  inert?: boolean
+  /** @default true */
+  innerLabel?: boolean
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  /** @default 100 */
+  max?: number
+  /** @default 0 */
+  min?: number
+  /** @default false */
+  minMaxLabels?: boolean
+  name?: string
+  /** @default false */
+  readonly?: boolean
+  /** @default false */
+  showTicks?: boolean
+  /** @default 'md' */
+  size?: string
+  /** @default 1 */
+  step?: number
+  /** @default 8 */
+  thickness?: number
+  /** @default 10 */
+  ticks?: number
+  value?: number
+  valueTemplate?: (...args: any[]) => any
+  /** @default 'solid' */
+  variant?: string
+  /** @default true */
+  wheel?: boolean
+}
+export interface BcKpiProps {
+  /** @default 2 */
+  borderWidth?: string | number
+  /** @default 'md' */
+  elevation?: string
+  /** @default 'md' */
+  roundness?: string
+  /** @default 'div' */
+  tag?: string
+  to?: string
+  href?: string
+  color?: string
+  comparisonLabel?: string
+  /** @default 2 */
+  decimals?: number
+  /** @default 'mdi' */
+  iconsProvider?: string
+  /** @default 'arrow-up-thick' */
+  iconTrendUp?: string
+  iconTrendUpColor?: string
+  /** @default 'arrow-down-thick' */
+  iconTrendDown?: string
+  iconTrendDownColor?: string
+  /** @default 'minus-box' */
+  iconTrendFlat?: string
+  iconTrendFlatColor?: string
+  label: string
+  /** @default false */
+  labelDivider?: boolean
+  labelDividerMargin?: any[]
+  /** @default 'md' */
+  labelFontSize?: string
+  /** @default 'normal' */
+  labelFontWeight?: string
+  labelIcon?: string
+  /** @default true */
+  labelTruncate?: boolean
+  /** @default 'en-US' */
+  locale?: string
+  padding?: any[]
+  postfix?: string
+  prefix?: string
+  trend?: number
+  /** @default 'xs' */
+  trendFontSize?: string
+  value: string | number
+  /** @default 'xl' */
+  valueFontSize?: string
+  /** @default 'semibold' */
+  valueFontWeight?: string
+  valueMargin?: any[]
+  /** @default 'solid' */
+  variant?: string
+  /** @default 'left' */
+  xAlign?: string
+}
+export interface BcLayoutProps {
+  /** @default 'mdi' */
+  iconsProvider?: string
+  /** @default 0 */
+  sidebarsCollapsedWidth?: number
+  /** @default false */
+  floatingSidebars?: boolean
+  /** @default true */
+  floatingSidebarsBlockerBlur?: boolean
+  /** @default 42 */
+  headerHeight?: number
+  /** @default 42 */
+  footerHeight?: number
+  sidebarLeft?: Record<string, any>
+  sidebarRight?: Record<string, any>
+  /** @default true */
+  swipeSidebars?: boolean
+  labels?: Record<string, any>
+  main?: Record<string, any>
+  header?: Record<string, any>
+  footer?: Record<string, any>
+}
+export interface BcLazyImageProps {
+  /** @default '4/3' */
+  aspectRatio?: string
+  /** @default 'cover' */
+  backgroundSize?: string
+  /** @default true */
+  block?: boolean
+  /** @default 'image-broken-variant' */
+  errorIcon?: string
+  height?: string
+  href?: string
+  /** @default 'loading' */
+  loadingIcon?: string
+  /** @default 'mdi' */
+  iconsProvider?: string
+  /** @default '3xl' */
+  iconsSize?: any
+  options?: Record<string, any>
+  src: string
+  /** @default 'figure' */
+  tag?: string
+  to?: string
+  width?: string
+}
+export interface BcListProps {
+  /** @default false */
+  clickable?: boolean
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  divider?: boolean
+  /** @default 'none' */
+  elevation?: string
+  /** @default false */
+  hoverable?: boolean
+  /** @default false */
+  inert?: boolean
+  maxHeight?: string
+}
+export interface BcListItemProps {
+  disabled?: boolean
+  href?: string
+  inert?: boolean
+  /** @default 'div' */
+  tag?: string
+  to?: string
+}
+export interface BcListItemContentProps {
+  padding?: any[]
+}
+export interface BcListItemContentSubTitleProps {
+  /** @default 'xs' */
+  fontSize?: string
+  /** @default 'normal' */
+  fontWeight?: string
+  /** @default true */
+  truncate?: boolean
+}
+export interface BcListItemContentTitleProps {
+  /** @default 'sm' */
+  fontSize?: string
+  /** @default 'semibold' */
+  fontWeight?: string
+  /** @default true */
+  truncate?: boolean
+}
+export interface BcListItemIconProps {
+  padding?: any[]
+}
+export interface BcLoadingOverlayProps {
+  /** @default 0 */
+  blur?: number
+  /** @default false */
+  contained?: boolean
+  /** @default 0 */
+  delay?: number
+  /** @default false */
+  eventBus?: boolean
+  /** @default 'loading' */
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  labels?: Record<string, any>
+  message?: string
+  /** @default 'sm' */
+  messageSize?: string
+  /** @default '3xl' */
+  size?: string
+  target?: string | Record<string, any>
+  /** @default false */
+  visible?: boolean
+  zIndex?: number
+}
+export interface BcLoremIpsumProps {
+  /** @default 1 */
+  repeats?: number
+  /** @default 'p' */
+  tag?: string
+  /** @default 'sm' */
+  fontSize?: string
+  itemsMargin?: any[]
+}
+export interface BcMeterGroupProps {
+  clickable?: boolean
+  /** @default '6px' */
+  height?: string
+  hint?: string
+  /** @default 'none' */
+  elevation?: string
+  label?: string
+  /** @default false */
+  labelsUppercase?: boolean
+  /** @default 'sm' */
+  meterLabelSize?: string
+  /** @default 'full' */
+  roundness?: string
+}
+export interface BcMeterGroupItemProps {
+  color?: any[]
+  icon?: string
+  label?: string
+  value: string
+}
+export interface BcMultilineEllipsisProps {
+  lineClamp?: number
+  /** @default 'p' */
+  tag?: string
+}
+export interface BcNavigatorOnlineProps {}
+export interface BcNotificationProps {
+  /** @default true */
+  bottom?: boolean
+  /** @default 'xl' */
+  elevation?: string
+  margin?: any[]
+  padding?: any[]
+  /** @default true */
+  right?: boolean
+  /** @default '320px' */
+  width?: string
+  /** @default 1000 */
+  zIndex?: number
+}
+export interface BcNumberFieldProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default true */
+  block?: boolean
+  /** @default false */
+  clearable?: boolean
+  /** @default 'stacked' */
+  controls?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  error?: boolean
+  formatOptions?: Record<string, any>
+  hint?: string
+  icon?: string
+  /** @default 'menu-down' */
+  iconDecrement?: string
+  /** @default 'menu-up' */
+  iconIncrement?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  largeStep?: number
+  locale?: string
+  max?: number
+  min?: number
+  name?: string
+  placeholder?: string
+  prefix?: string
+  /** @default false */
+  readonly?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default 1 */
+  step?: number
+  suffix?: string
+  textFieldProps?: Record<string, any>
+  value?: number
+  width?: string
+  /** @default 'left' */
+  xAlign?: string
+}
+export interface BcOrgChartProps {
+  /** @default '40px' */
+  avatarSize?: string
+  /** @default true */
+  avatars?: boolean
+  collapsed?: any[]
+  /** @default true */
+  collapsible?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'sm' */
+  elevation?: string
+  height?: string
+  /** @default 'chevron-up' */
+  iconCollapse?: string
+  /** @default 'chevron-down' */
+  iconExpand?: string
+  /** @default 'loading' */
+  iconLoading?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  /** @default 'children' */
+  itemChildren?: string
+  /** @default 'key' */
+  itemKey?: string
+  /** @default 'parent' */
+  itemParent?: string
+  items?: any[] | Record<string, any>
+  labels?: Record<string, any>
+  /** @default '40px' */
+  levelGap?: string
+  lineColor?: string
+  /** @default 'solid' */
+  lineStyle?: string
+  /** @default '1px' */
+  lineWidth?: string
+  loadChildren?: (...args: any[]) => any
+  /** @default 2 */
+  maxZoom?: number
+  /** @default 0.25 */
+  minZoom?: number
+  /** @default '220px' */
+  nodeMaxWidth?: string
+  /** @default '140px' */
+  nodeMinWidth?: string
+  /** @default 'vertical' */
+  orientation?: string
+  /** @default true */
+  pannable?: boolean
+  /** @default 'md' */
+  roundness?: string
+  selected?: any[]
+  /** @default 'none' */
+  selectionMode?: string
+  /** @default '16px' */
+  siblingGap?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default 'soft' */
+  variant?: string
+  /** @default true */
+  wheelZoom?: boolean
+  /** @default 1 */
+  zoom?: number
+}
+export interface BcOtpInputProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default false */
+  autofocus?: boolean
+  /** @default 1 */
+  borderWidth?: number
+  /** @default 'numeric' */
+  characters?: string | any
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  error?: boolean
+  /** @default 'Character {index} of {length}' */
+  fieldLabel?: string
+  hint?: string
+  /** @default false */
+  inert?: boolean
+  /** @default 4 */
+  length?: number
+  label?: string
+  /** @default false */
+  labelsUppercase?: boolean
+  /** @default false */
+  mask?: boolean
+  /** @default '○' */
+  placeholder?: string
+  /** @default false */
+  readonly?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  fontSize?: string
+  /** @default '–' */
+  separator?: string
+  separators?: any[]
+  /** @default '48px' */
+  size?: string
+  /** @default false */
+  uppercase?: boolean
+  value?: any[]
+}
+export interface BcPagerProps {
+  /** @default 'center' */
+  align?: string
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'md' */
+  elevation?: string
+  /** @default false */
+  ellipsis?: boolean
+  /** @default true */
+  firstLastButtons?: boolean
+  /** @default 'medium' */
+  fontWeight?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  icons?: Record<string, any>
+  /** @default false */
+  inert?: boolean
+  labels?: Record<string, any>
+  page: number
+  pages: number
+  /** @default true */
+  prevNextButtons?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default 'solid' */
+  variant?: string
+  /** @default 0 */
+  visiblePages?: number
+}
+export interface BcPedalboardProps {
+  /** @default '#1c1c1c' */
+  cableColor?: string
+  cableColors?: any[]
+  /** @default true */
+  cables?: boolean
+  columns?: number
+  /** @default 'ltr' */
+  direction?: string
+  /** @default 0 */
+  emptySlots?: number
+  /** @default true */
+  endCables?: boolean
+  gaps?: any[]
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'guitar-electric' */
+  inputIcon?: string
+  labels?: Record<string, any>
+  /** @default 'speaker-multiple' */
+  outputIcon?: string
+  /** @default false */
+  removable?: boolean
+  /** @default 'delete-outline' */
+  removeIcon?: string
+  /** @default false */
+  reorderable?: boolean
+  /** @default false */
+  selectableSlots?: boolean
+  selectedSlot?: number
+  /** @default '#e8f7ff' */
+  signalColor?: string
+  /** @default false */
+  signalFlow?: boolean
+  /** @default 'md' */
+  size?: string
+  /** @default false */
+  surface?: boolean
+}
+export interface BcPopoverProps {
+  anchor?: any
+  /** @default 1 */
+  borderWidth?: number
+  /** @default 150 */
+  closeDelay?: number
+  /** @default true */
+  closeOnClickOutside?: boolean
+  /** @default true */
+  closeOnEscape?: boolean
+  /** @default 0 */
+  dialogBelow?: number
+  /** @default false */
+  disabled?: boolean
+  /** @default 'xl' */
+  elevation?: string
+  /** @default true */
+  flip?: boolean
+  /** @default false */
+  matchAnchorWidth?: boolean
+  maxHeight?: string
+  maxWidth?: string
+  /** @default 8 */
+  offset?: number
+  /** @default 0 */
+  openDelay?: number
+  /** @default 'bottom-start' */
+  placement?: string
+  /** @default 'lg' */
+  roundness?: string
+  /** @default '.bc-app' */
+  teleportTo?: string | boolean
+  /** @default 'click' */
+  trigger?: string
+  /** @default false */
+  visible?: boolean
+  width?: string
+  /** @default 1100 */
+  zIndex?: number
+}
+export interface BcPricingPlanProps {
+  /** @default 'Get started' */
+  buttonLabel?: string
+  buttonProps?: Record<string, any>
+  color?: string
+  /** @default 'EUR' */
+  currency?: string
+  description?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'none' */
+  elevation?: string
+  /** @default 'check' */
+  featureIcon?: string
+  /** @default 'close' */
+  featureIconExcluded?: string
+  /** @default false */
+  featured?: boolean
+  /** @default 'lg' */
+  featuredElevation?: string
+  /** @default 'Most popular' */
+  featuredLabel?: string
+  features?: any[]
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  labels?: Record<string, any>
+  locale?: string
+  name?: string
+  period?: string
+  periodLabel?: string | Record<string, any>
+  price?: number | string | Record<string, any>
+  priceNote?: string | Record<string, any>
+  roundness?: string
+  value?: string | number
+}
+export interface BcPricingTableProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default true */
+  equalHeight?: boolean
+  /** @default 16 */
+  gap?: number
+  /** @default false */
+  inert?: boolean
+  labels?: Record<string, any>
+  /** @default 200 */
+  minPlanWidth?: number
+  period?: string
+  periods?: any[]
+  /** @default 'outline' */
+  periodsVariant?: string
+  /** @default 'md' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+}
+export interface BcProgressbarProps {
+  /** @default true */
+  block?: boolean
+  /** @default 100 */
+  comparator?: number
+  /** @default false */
+  disabled?: boolean
+  /** @default 'none' */
+  elevation?: string
+  /** @default '8px' */
+  height?: string
+  hint?: string
+  /** @default 'default' */
+  iconCursor?: string
+  iconLeft?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  iconRight?: string
+  /** @default false */
+  indeterminate?: boolean
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  /** @default 0 */
+  percentageToFixed?: number
+  /** @default 'secondary' */
+  progressColor?: string
+  /** @default false */
+  reversed?: boolean
+  /** @default 'full' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default 'div' */
+  tag?: string
+  /** @default 0 */
+  value?: number
+  width?: string
+}
+export interface BcPullToRefreshProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 80 */
+  distance?: number
+  /** @default 'md' */
+  elevation?: string
+  /** @default 'arrow-down' */
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  labels?: Record<string, any>
+  /** @default 140 */
+  maxDistance?: number
+  /** @default false */
+  mousePull?: boolean
+  /** @default false */
+  refreshing?: boolean
+}
+export interface BcRadioProps {
+  label?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  inert?: boolean
+  value?: string | number
+}
+export interface BcRadioGroupProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default true */
+  block?: boolean
+  /** @default false */
+  disabled?: boolean
+  /** @default 'normal' */
+  labelFontWeight?: string
+  /** @default false */
+  labelUppercase?: boolean
+  /** @default 'radiobox-marked' */
+  iconChecked?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'radiobox-blank' */
+  iconUnchecked?: string
+  /** @default false */
+  inert?: boolean
+  name: string
+  /** @default 'sm' */
+  size?: string
+  value?: string | number
+  /** @default true */
+  vertical?: boolean
+  /** @default 'left' */
+  xAlign?: string
+}
+export interface BcRangeSliderProps {
+  /** @default true */
+  block?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'sm' */
+  fontSize?: string
+  /** @default 8 */
+  height?: number
+  hint?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  /** @default false */
+  labelsUppercase?: boolean
+  /** @default 100 */
+  max?: number | string
+  /** @default 0 */
+  min?: number
+  /** @default true */
+  minMaxLabels?: boolean
+  name?: string
+  /** @default true */
+  rounded?: boolean
+  /** @default true */
+  showSelectedRange?: boolean
+  /** @default 1 */
+  step?: number | string
+  /** @default true */
+  tooltip?: boolean
+  /** @default 'solid' */
+  variant?: string
+  width?: string
+  labels?: Record<string, any>
+  value?: any[]
+}
+export interface BcRatingProps {
+  /** @default false */
+  block?: boolean
+  /** @default '#f59e0b' */
+  colorSelected?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  halfIncrements?: boolean
+  hint?: string
+  /** @default 'star' */
+  icon?: string
+  /** @default 'cancel' */
+  iconNoRating?: string
+  /** @default 'mdi' */
+  iconsProvider?: string
+  /** @default 2 */
+  iconsSize?: number
+  /** @default false */
+  inert?: boolean
+  /** @default 5 */
+  items?: number
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  /** @default false */
+  noRating?: boolean
+  value?: number
+}
+export interface BcReactiveStyleProps {}
+export interface BcSegmentedControlProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default false */
+  block?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'none' */
+  elevation?: string
+  /** @default false */
+  error?: boolean
+  /** @default 'medium' */
+  fontWeight?: string
+  hint?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  items?: any[]
+  label?: string
+  /** @default false */
+  labelsUppercase?: boolean
+  name?: string
+  /** @default 'full' */
+  roundness?: string
+  /** @default 'solid' */
+  selectedVariant?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default false */
+  uppercase?: boolean
+  value?: string | number
+  /** @default 'soft' */
+  variant?: string
+  width?: string
+}
+export interface BcSkeletonLoaderProps {
+  /** @default 'pulse' */
+  animation?: string
+  /** @default true */
+  block?: boolean
+  /** @default 'secondary' */
+  color?: string
+  /** @default 'md' */
+  elevation?: string
+  /** @default '16px' */
+  height?: string
+  /** @default 'full' */
+  roundness?: string
+  /** @default 'solid' */
+  variant?: string
+}
+export interface BcSliderProps {
+  /** @default true */
+  block?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'sm' */
+  fontSize?: string
+  /** @default 8 */
+  height?: number
+  hint?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  /** @default false */
+  labelsUppercase?: boolean
+  /** @default 100 */
+  max?: number | string
+  /** @default 0 */
+  min?: number
+  /** @default true */
+  minMaxLabels?: boolean
+  name?: string
+  /** @default true */
+  rounded?: boolean
+  /** @default true */
+  showSelectedRange?: boolean
+  /** @default 1 */
+  step?: number | string
+  /** @default true */
+  tooltip?: boolean
+  /** @default 'solid' */
+  variant?: string
+  width?: string
+  /** @default 0 */
+  value?: number | string
+}
+export interface BcSnackbarProps {
+  /** @default true */
+  bottom?: boolean
+  /** @default 'close-circle-outline' */
+  dismissIcon?: string
+  /** @default 'xl' */
+  elevation?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  labels?: Record<string, any>
+  /** @default 3 */
+  offset?: number
+  padding?: any[]
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default '260px' */
+  width?: string
+  /** @default 1000 */
+  zIndex?: number
+}
+export interface BcSparklinesProps {
+  /** @default '#ababab' */
+  color?: string
+  /** @default '128px' */
+  height?: string
+  series?: any[]
+  /** @default 2 */
+  strokeWidth?: number
+  /** @default '100%' */
+  width?: string
+}
+export interface BcSpeedDialProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default 'md' */
+  elevation?: string
+  /** @default 'plus' */
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  items?: any[]
+  itemsPadding?: any[]
+  label?: string
+  labels?: Record<string, any>
+  /** @default 'static' */
+  position?: string
+  /** @default true */
+  rotateIconOnExpand?: boolean
+  /** @default 'full' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default 'solid' */
+  variant?: string
+  /** @default false */
+  vertical?: boolean
+  /** @default 'left' */
+  xAlign?: string
+  /** @default 'top' */
+  yAlign?: string
+  /** @default 1000 */
+  zIndex?: number
+}
+export interface BcSplitBtnProps {
+  /** @default false */
+  block?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'sm' */
+  elevation?: string
+  /** @default 'medium' */
+  fontWeight?: string
+  /** @default 'chevron-up' */
+  iconCollapse?: string
+  /** @default 'chevron-down' */
+  iconExpand?: string
+  /** @default false */
+  iconHeader?: boolean
+  /** @default 'mdi' */
+  iconsProvider?: string
+  /** @default false */
+  inert?: boolean
+  items?: any[]
+  itemsDropdownWidth?: string
+  /** @default 1100 */
+  itemsZIndex?: number
+  /** @default 'full' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default 'More options' */
+  toggleLabel?: string
+  /** @default true */
+  updateLabelOnValueUpdate?: boolean
+  /** @default false */
+  uppercase?: boolean
+  /** @default 'solid' */
+  variant?: string
+  value: string
+  width?: string
+}
+export interface BcSplitterProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 8 */
+  gutterSize?: number
+  height?: string
+  /** @default false */
+  horizontal?: boolean
+  /** @default false */
+  inert?: boolean
+  /** @default 5 */
+  keyboardStep?: number
+  labels?: Record<string, any>
+  /** @default false */
+  lazy?: boolean
+  /** @default false */
+  pushOtherPanes?: boolean
+  sizes?: any[]
+}
+export interface BcSplitterPaneProps {
+  /** @default false */
+  collapsible?: boolean
+  label?: string
+  max?: number
+  min?: number
+  size?: number
+}
+export interface BcStepperProps {
+  /** @default true */
+  actions?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default 'success' */
+  completeColor?: string
+  /** @default 'check' */
+  completeIcon?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  editable?: boolean
+  /** @default 'alert' */
+  errorIcon?: string
+  /** @default 'check' */
+  finishIcon?: string
+  /** @default 'Finish' */
+  finishLabel?: string
+  /** @default 'semibold' */
+  fontWeight?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  /** @default false */
+  keepAlive?: boolean
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  /** @default 'chevron-right' */
+  nextIcon?: string
+  /** @default 'Next' */
+  nextLabel?: string
+  /** @default false */
+  nonLinear?: boolean
+  /** @default 'chevron-left' */
+  previousIcon?: string
+  /** @default 'Previous' */
+  previousLabel?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default 0 */
+  step?: number
+  /** @default 'solid' */
+  variant?: string
+  /** @default false */
+  vertical?: boolean
+}
+export interface BcStepperStepProps {
+  beforeLeave?: (...args: any[]) => any
+  /** @default false */
+  complete?: boolean
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  error?: boolean
+  hint?: string
+  icon?: string
+  label: string
+  /** @default true */
+  valid?: boolean
+}
+export interface BcStompBoxProps {
+  aspectRatio?: string
+  /** @default false */
+  battleWorn?: boolean
+  /** @default 'primary' */
+  color?: string
+  controls?: any[]
+  /** @default 0 */
+  cents?: number
+  direction?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 0 */
+  expression?: number
+  /** @default 'latch' */
+  footswitch?: string
+  /** @default false */
+  inert?: boolean
+  /** @default true */
+  inputJack?: boolean
+  knobProps?: Record<string, any>
+  labels?: Record<string, any>
+  /** @default '#ff3b1f' */
+  ledColor?: string
+  model?: string
+  name?: string
+  /** @default 'E' */
+  note?: string
+  /** @default false */
+  on?: boolean
+  /** @default true */
+  outputJack?: boolean
+  seed?: number
+  size?: string
+  /** @default false */
+  tapTempo?: boolean
+  tempo?: number
+  textColor?: string
+  /** @default false */
+  ticks?: boolean | number
+  /** @default 'stomp' */
+  type?: string
+}
+export interface BcSvgIconProps {
+  /** @default false */
+  block?: boolean
+  /** @default '#000000' */
+  color?: string
+  name: string
+  /** @default '24px' */
+  size?: string
+}
+export interface BcSwitcherProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  inert?: boolean
+  /** @default true */
+  block?: boolean
+  /** @default false */
+  checked?: boolean
+  name?: string
+  label?: string
+  /** @default 'normal' */
+  labelFontWeight?: string
+  /** @default 'sm' */
+  labelFontSize?: string
+  /** @default false */
+  labelTruncate?: boolean
+  /** @default false */
+  labelUppercase?: boolean
+}
+export interface BcSystemBarProps {
+  /** @default 100 */
+  battery?: number
+  /** @default true */
+  buttons?: boolean
+  /** @default false */
+  buttonsInteractive?: boolean
+  /** @default false */
+  charging?: boolean
+  color?: string
+  height?: number | string
+  labels?: Record<string, any>
+  locale?: string
+  /** @default false */
+  maximized?: boolean
+  /** @default 'macos' */
+  platform?: string
+  /** @default 4 */
+  signal?: number
+  /** @default 'auto' */
+  theme?: string
+  time?: string
+  title?: string
+  /** @default 'solid' */
+  variant?: string
+  /** @default true */
+  wifi?: boolean
+}
+export interface BcTableLayoutProps {
+  /** @default true */
+  borderCollapse?: boolean
+  height?: string
+  /** @default false */
+  equalCells?: boolean
+  width?: string
+  yAlign?: string
+  xAlign?: string
+}
+export interface BcTableLayoutCellProps {
+  xAlign?: string
+  yAlign?: string
+  fullWidth?: boolean
+  width?: string
+}
+export interface BcTableLayoutRowProps {}
+export interface BcTabsProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  compact?: boolean
+  /** @default 0 */
+  defaultTab?: number
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  inert?: boolean
+  labels?: Record<string, any>
+  /** @default 'chevron-right' */
+  nextIcon?: string
+  /** @default 'chevron-left' */
+  previousIcon?: string
+  /** @default true */
+  scrollable?: boolean
+  /** @default 'sm' */
+  size?: string
+  /** @default false */
+  swipeable?: boolean
+  /** @default 'semibold' */
+  fontWeight?: string
+  /** @default true */
+  uppercase?: boolean
+  /** @default 'mdi' */
+  iconsProvider?: string
+  /** @default 'start' */
+  placement?: string
+  /** @default 3 */
+  selectedTabMarkerHeight?: number
+  tabPanelHeight?: string
+  /** @default 'max-content' */
+  tabsWidth?: string
+  /** @default false */
+  vertical?: boolean
+  /** @default 0 */
+  wrapBelow?: number
+}
+export interface BcTabsPanelProps {
+  disabled?: boolean
+  icon?: string
+  label?: string
+}
+export interface BcTerminalProps {
+  commands?: Record<string, any>
+  /** @default 'check' */
+  copiedIcon?: string
+  /** @default 'Copied' */
+  copiedLabel?: string
+  /** @default true */
+  copyable?: boolean
+  /** @default 'content-copy' */
+  copyIcon?: string
+  /** @default 'Copy commands' */
+  copyLabel?: string
+  /** @default 'md' */
+  elevation?: string
+  height?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  idlePrompt?: boolean
+  /** @default false */
+  interactive?: boolean
+  labels?: Record<string, any>
+  /** @default 400 */
+  lineDelay?: number
+  lines?: any[]
+  /** @default '$' */
+  prompt?: string
+  /** @default 'md' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  title?: string
+  /** @default true */
+  titleBar?: boolean
+  /** @default false */
+  typing?: boolean
+  /** @default 40 */
+  typingSpeed?: number
+}
+export interface BcTextFieldProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default 'on' */
+  autocomplete?: string
+  /** @default false */
+  autofocus?: boolean
+  /** @default false */
+  autoResize?: boolean
+  /** @default true */
+  block?: boolean
+  /** @default 1 */
+  borderWidth?: number
+  /** @default false */
+  capsLockWarning?: boolean
+  /** @default false */
+  clearable?: boolean
+  cols?: number
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  error?: boolean
+  /** @default 'bc-text-field-error' */
+  errorCssClass?: string
+  hint?: string | number
+  /** @default 'middle' */
+  iconAlign?: string
+  /** @default 'apple-keyboard-caps' */
+  iconCapsLock?: string
+  /** @default 'close' */
+  iconClear?: string
+  /** @default 'default' */
+  iconCursor?: string
+  iconLeft?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'eye' */
+  iconReveal?: string
+  iconRight?: string
+  /** @default false */
+  inert?: boolean
+  label?: string | number
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  mask?: string | ((...args: any[]) => any)
+  maskPlaceholder?: string
+  maxLength?: number
+  minHeight?: string
+  minLength?: number
+  /** @default false */
+  multiline?: boolean
+  name?: string
+  pattern?: string
+  placeholder?: string
+  /** @default false */
+  readonly?: boolean
+  /** @default 'none' */
+  resize?: string
+  reveal?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  rows?: number
+  /** @default 'sm' */
+  size?: string
+  /** @default false */
+  spellcheck?: boolean
+  strength?: (...args: any[]) => any
+  strengthColors?: any[]
+  /** @default false */
+  strengthMeter?: boolean
+  /** @default 'bc-text-field-touched' */
+  touchedCssClass?: string
+  /** @default 'text' */
+  type?: string
+  /** @default false */
+  unmaskedValue?: boolean
+  value?: string | number
+  width?: string
+}
+export interface BcTextFieldLabelProps {
+  text?: string | number
+  /** @default true */
+  truncate?: boolean
+}
+export interface BcTimelineProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default 4 */
+  barWidth?: number
+  items?: any[]
+  /** @default false */
+  markerClickable?: boolean
+  /** @default 'sm' */
+  markerElevation?: string
+  markerRoundness?: string
+  padding?: any[]
+  paddingVertical?: any[]
+  /** @default true */
+  unselectable?: boolean
+  /** @default 'solid' */
+  variant?: string
+}
+export interface BcTimePickerProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default true */
+  block?: boolean
+  /** @default false */
+  clearable?: boolean
+  /** @default true */
+  closeOnSelect?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default true */
+  editable?: boolean
+  /** @default false */
+  error?: boolean
+  hint?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  /** @default false */
+  labelsUppercase?: boolean
+  locale?: string
+  name?: string
+  placeholder?: string
+  /** @default 'bottom-start' */
+  placement?: string
+  popoverProps?: Record<string, any>
+  /** @default false */
+  readonly?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  textFieldProps?: Record<string, any>
+  /** @default 'solid' */
+  variant?: string
+  /** @default false */
+  visible?: boolean
+  /** @default null */
+  hour12?: boolean
+  /** @default 'clock-outline' */
+  icon?: string
+  labels?: Record<string, any>
+  max?: string
+  min?: string
+  /** @default 1 */
+  minuteStep?: number
+  /** @default 1 */
+  secondStep?: number
+  /** @default false */
+  seconds?: boolean
+  value?: string
+  /** @default 'clock' */
+  view?: string
+  width?: string
+}
+export interface BcToolbarProps {
+  /** @default 'secondary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'md' */
+  elevation?: string
+  height?: string
+  /** @default false */
+  inert?: boolean
+  padding?: any[]
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'md' */
+  size?: string
+  /** @default 'solid' */
+  variant?: string
+}
+export interface BcToolbarActionsProps {
+  /** @default 'right' */
+  xAlign?: string
+}
+export interface BcToolbarIconProps {
+  /** @default '40px' */
+  width?: string
+  /** @default 'center' */
+  xAlign?: string
+}
+export interface BcToolbarTitleProps {
+  /** @default 'semibold' */
+  fontWeight?: string
+  /** @default 'w-full' */
+  width?: string
+  /** @default 'left' */
+  xAlign?: string
+}
+export interface BcTooltipProps {
+  /** @default false */
+  dismissible?: boolean
+  /** @default 'close-circle' */
+  dismissIcon?: any
+  /** @default 'secondary' */
+  color?: string
+  /** @default 'xl' */
+  elevation?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'top' */
+  placement?: string
+  /** @default true */
+  pointer?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default 'solid' */
+  variant?: string
+  width?: string
+  /** @default 1300 */
+  zIndex?: number
+}
+export interface BcTourProps {
+  /** @default false */
+  allowInteraction?: boolean
+  /** @default true */
+  arrow?: boolean
+  /** @default true */
+  backdrop?: boolean
+  /** @default true */
+  closable?: boolean
+  /** @default false */
+  closeOnBackdrop?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default 'lg' */
+  elevation?: string
+  /** @default true */
+  keyboard?: boolean
+  labels?: Record<string, any>
+  /** @default 6 */
+  padding?: number
+  /** @default 'bottom' */
+  placement?: string
+  /** @default 8 */
+  radius?: number
+  /** @default 'md' */
+  roundness?: string
+  /** @default true */
+  showProgress?: boolean
+  /** @default 'sm' */
+  size?: string
+  /** @default 0 */
+  step?: number
+  steps?: any[]
+  /** @default '.bc-app' */
+  teleportTo?: string | boolean
+  /** @default 'solid' */
+  variant?: string
+  /** @default false */
+  visible?: boolean
+  /** @default '320px' */
+  width?: string
+  /** @default 1050 */
+  zIndex?: number
+}
+export interface BcTreeSelectProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default true */
+  block?: boolean
+  /** @default false */
+  clearable?: boolean
+  /** @default true */
+  closeOnSelect?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  error?: boolean
+  /** @default false */
+  foldersSelectable?: boolean
+  hint?: string
+  /** @default 'chevron-down' */
+  icon?: string
+  iconLeft?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'magnify' */
+  iconSearch?: string
+  /** @default false */
+  inert?: boolean
+  items?: any[]
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  loadChildren?: (...args: any[]) => any
+  /** @default 3 */
+  maxLabels?: number
+  /** @default false */
+  multiple?: boolean
+  name?: string
+  /** @default false */
+  openAll?: boolean
+  /** @default '320px' */
+  panelHeight?: string
+  /** @default ' › ' */
+  pathSeparator?: string
+  placeholder?: string
+  /** @default 'bottom-start' */
+  placement?: string
+  popoverProps?: Record<string, any>
+  /** @default false */
+  readonly?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default false */
+  searchable?: boolean
+  /** @default 'leaf' */
+  selectionMode?: string
+  /** @default true */
+  showIcons?: boolean
+  /** @default false */
+  showPath?: boolean
+  /** @default 'sm' */
+  size?: string
+  textFieldProps?: Record<string, any>
+  treeviewProps?: Record<string, any>
+  value?: string | number | any[]
+  /** @default 'soft' */
+  variant?: string
+  /** @default false */
+  visible?: boolean
+  /** @default '300px' */
+  width?: string
+}
+export interface BcTreeviewProps {
+  /** @default true */
+  activatable?: boolean
+  /** @default true */
+  activatableFolders?: boolean
+  active?: string | number
+  /** @default false */
+  checkboxes?: boolean
+  /** @default 'checkbox-marked-outline' */
+  checkboxesIconChecked?: string
+  /** @default 'checkbox-intermediate' */
+  checkboxesIconIndeterminate?: string
+  /** @default 'checkbox-blank-outline' */
+  checkboxesIconUnchecked?: string
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'chevron-right' */
+  iconExpand?: string
+  /** @default 'file' */
+  iconFile?: string
+  /** @default 'folder' */
+  iconFolderClosed?: string
+  /** @default 'folder-open' */
+  iconFolderOpen?: string
+  /** @default 'loading' */
+  iconLoading?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default '20px' */
+  indent?: string
+  /** @default false */
+  inert?: boolean
+  items?: any[] | Record<string, any>
+  labels?: Record<string, any>
+  loadChildren?: (...args: any[]) => any
+  /** @default false */
+  openAll?: boolean
+  /** @default true */
+  openOnClick?: boolean
+  opened?: any[]
+  /** @default 'md' */
+  roundness?: string
+  /** @default '' */
+  search?: string
+  selected?: any[]
+  /** @default 'leaf' */
+  selectionMode?: string
+  /** @default true */
+  showIconFile?: boolean
+  /** @default true */
+  showIcons?: boolean
+  /** @default 'sm' */
+  size?: string
+  /** @default 'soft' */
+  variant?: string
+}
+export interface BcUploadProps {
+  /** @default true */
+  block?: boolean
+  /** @default true */
+  clearable?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default 'danger' */
+  colorFileTooBig?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'md' */
+  elevation?: string
+  /** @default '48px' */
+  fileListImageThumbnailSize?: string
+  fileListMaxHeight?: string
+  hint?: string
+  /** @default 'close-circle' */
+  iconClearable?: string
+  /** @default 'file' */
+  iconFile?: string
+  /** @default 'alert' */
+  iconFileTooBig?: string
+  iconLeft?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  iconRight?: string
+  /** @default false */
+  inert?: boolean
+  /** @default 'Choose File...' */
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  /** @default 'normal' */
+  labelsFontWeight?: string
+  /** @default false */
+  loading?: boolean
+  maxFileSize?: number
+  /** @default 'File too big. Choose a smaller file' */
+  messageFileTooBig?: string
+  mimeTypes?: any[]
+  /** @default false */
+  multiple?: boolean
+  name?: string
+  /** @default "full" */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  sizes?: any[]
+  /** @default 'solid' */
+  variant?: string
+  width?: string
+}
+export interface BcVidProps {
+  src: string
+  /** @default 'Video' */
+  title?: string
+  /** @default 560 */
+  width?: number
+  /** @default 314 */
+  height?: number
+}
+
+/** The app's defaults by component: app.use(BcqUi, { defaults: { BcBtn: { roundness: 'sm' } } }) */
+export interface BcqComponentDefaults {
+  BcAjaxBar?: Partial<BcAjaxBarProps>
+  BcAlert?: Partial<BcAlertProps>
+  BcAmbientImage?: Partial<BcAmbientImageProps>
+  BcApp?: Partial<BcAppProps>
+  BcAsyncForm?: Partial<BcAsyncFormProps>
+  BcAutocomplete?: Partial<BcAutocompleteProps>
+  BcAvatar?: Partial<BcAvatarProps>
+  BcAvatarGroup?: Partial<BcAvatarGroupProps>
+  BcBadge?: Partial<BcBadgeProps>
+  BcBanner?: Partial<BcBannerProps>
+  BcBottomNavigation?: Partial<BcBottomNavigationProps>
+  BcBottomSheet?: Partial<BcBottomSheetProps>
+  BcBrandColor?: Partial<BcBrandColorProps>
+  BcBreadcrumbs?: Partial<BcBreadcrumbsProps>
+  BcBreadcrumbsItem?: Partial<BcBreadcrumbsItemProps>
+  BcBtn?: Partial<BcBtnProps>
+  BcBtnGroup?: Partial<BcBtnGroupProps>
+  BcCalendar?: Partial<BcCalendarProps>
+  BcCard?: Partial<BcCardProps>
+  BcCardActions?: Partial<BcCardActionsProps>
+  BcCardText?: Partial<BcCardTextProps>
+  BcCardTitle?: Partial<BcCardTitleProps>
+  BcCarousel?: Partial<BcCarouselProps>
+  BcCarouselSlide?: Partial<BcCarouselSlideProps>
+  BcChatMessage?: Partial<BcChatMessageProps>
+  BcChatTyping?: Partial<BcChatTypingProps>
+  BcCheckbox?: Partial<BcCheckboxProps>
+  BcCheckboxGroup?: Partial<BcCheckboxGroupProps>
+  BcChip?: Partial<BcChipProps>
+  BcChipInput?: Partial<BcChipInputProps>
+  BcCircularProgress?: Partial<BcCircularProgressProps>
+  BcCollapsible?: Partial<BcCollapsibleProps>
+  BcCollapsibleItem?: Partial<BcCollapsibleItemProps>
+  BcColorPicker?: Partial<BcColorPickerProps>
+  BcCommandPalette?: Partial<BcCommandPaletteProps>
+  BcConfirmDialog?: Partial<BcConfirmDialogProps>
+  BcContainer?: Partial<BcContainerProps>
+  BcContextMenu?: Partial<BcContextMenuProps>
+  BcCopyBtn?: Partial<BcCopyBtnProps>
+  BcDataTable?: Partial<BcDataTableProps>
+  BcDatePicker?: Partial<BcDatePickerProps>
+  BcDateTimePicker?: Partial<BcDateTimePickerProps>
+  BcDialogBox?: Partial<BcDialogBoxProps>
+  BcDivider?: Partial<BcDividerProps>
+  BcDropdown?: Partial<BcDropdownProps>
+  BcEditor?: Partial<BcEditorProps>
+  BcEmpty?: Partial<BcEmptyProps>
+  BcFab?: Partial<BcFabProps>
+  BcFlag?: Partial<BcFlagProps>
+  BcGrid?: Partial<BcGridProps>
+  BcGridCol?: Partial<BcGridColProps>
+  BcHeading?: Partial<BcHeadingProps>
+  BcIcon?: Partial<BcIconProps>
+  BcKbd?: Partial<BcKbdProps>
+  BcKnob?: Partial<BcKnobProps>
+  BcKpi?: Partial<BcKpiProps>
+  BcLayout?: Partial<BcLayoutProps>
+  BcLazyImage?: Partial<BcLazyImageProps>
+  BcList?: Partial<BcListProps>
+  BcListItem?: Partial<BcListItemProps>
+  BcListItemContent?: Partial<BcListItemContentProps>
+  BcListItemContentSubTitle?: Partial<BcListItemContentSubTitleProps>
+  BcListItemContentTitle?: Partial<BcListItemContentTitleProps>
+  BcListItemIcon?: Partial<BcListItemIconProps>
+  BcLoadingOverlay?: Partial<BcLoadingOverlayProps>
+  BcLoremIpsum?: Partial<BcLoremIpsumProps>
+  BcMeterGroup?: Partial<BcMeterGroupProps>
+  BcMeterGroupItem?: Partial<BcMeterGroupItemProps>
+  BcMultilineEllipsis?: Partial<BcMultilineEllipsisProps>
+  BcNavigatorOnline?: Partial<BcNavigatorOnlineProps>
+  BcNotification?: Partial<BcNotificationProps>
+  BcNumberField?: Partial<BcNumberFieldProps>
+  BcOrgChart?: Partial<BcOrgChartProps>
+  BcOtpInput?: Partial<BcOtpInputProps>
+  BcPager?: Partial<BcPagerProps>
+  BcPedalboard?: Partial<BcPedalboardProps>
+  BcPopover?: Partial<BcPopoverProps>
+  BcPricingPlan?: Partial<BcPricingPlanProps>
+  BcPricingTable?: Partial<BcPricingTableProps>
+  BcProgressbar?: Partial<BcProgressbarProps>
+  BcPullToRefresh?: Partial<BcPullToRefreshProps>
+  BcRadio?: Partial<BcRadioProps>
+  BcRadioGroup?: Partial<BcRadioGroupProps>
+  BcRangeSlider?: Partial<BcRangeSliderProps>
+  BcRating?: Partial<BcRatingProps>
+  BcReactiveStyle?: Partial<BcReactiveStyleProps>
+  BcSegmentedControl?: Partial<BcSegmentedControlProps>
+  BcSkeletonLoader?: Partial<BcSkeletonLoaderProps>
+  BcSlider?: Partial<BcSliderProps>
+  BcSnackbar?: Partial<BcSnackbarProps>
+  BcSparklines?: Partial<BcSparklinesProps>
+  BcSpeedDial?: Partial<BcSpeedDialProps>
+  BcSplitBtn?: Partial<BcSplitBtnProps>
+  BcSplitter?: Partial<BcSplitterProps>
+  BcSplitterPane?: Partial<BcSplitterPaneProps>
+  BcStepper?: Partial<BcStepperProps>
+  BcStepperStep?: Partial<BcStepperStepProps>
+  BcStompBox?: Partial<BcStompBoxProps>
+  BcSvgIcon?: Partial<BcSvgIconProps>
+  BcSwitcher?: Partial<BcSwitcherProps>
+  BcSystemBar?: Partial<BcSystemBarProps>
+  BcTableLayout?: Partial<BcTableLayoutProps>
+  BcTableLayoutCell?: Partial<BcTableLayoutCellProps>
+  BcTableLayoutRow?: Partial<BcTableLayoutRowProps>
+  BcTabs?: Partial<BcTabsProps>
+  BcTabsPanel?: Partial<BcTabsPanelProps>
+  BcTerminal?: Partial<BcTerminalProps>
+  BcTextField?: Partial<BcTextFieldProps>
+  BcTextFieldLabel?: Partial<BcTextFieldLabelProps>
+  BcTimeline?: Partial<BcTimelineProps>
+  BcTimePicker?: Partial<BcTimePickerProps>
+  BcToolbar?: Partial<BcToolbarProps>
+  BcToolbarActions?: Partial<BcToolbarActionsProps>
+  BcToolbarIcon?: Partial<BcToolbarIconProps>
+  BcToolbarTitle?: Partial<BcToolbarTitleProps>
+  BcTooltip?: Partial<BcTooltipProps>
+  BcTour?: Partial<BcTourProps>
+  BcTreeSelect?: Partial<BcTreeSelectProps>
+  BcTreeview?: Partial<BcTreeviewProps>
+  BcUpload?: Partial<BcUploadProps>
+  BcVid?: Partial<BcVidProps>
+}
+
 declare module 'vue' {
   export interface GlobalComponents {
-    BcAjaxBar: DefineComponent<{
-      /** @default 'primary' */
-      color?: string
-      /** @default true */
-      eventBus?: boolean
-      /** @default true */
-      fixed?: boolean
-      /** @default 3 */
-      height?: number
-      /** @default 'top' */
-      position?: string
-      /** @default false */
-      reversed?: boolean
-      /** @default 250 */
-      skipDelay?: number
-      /** @default 300 */
-      speed?: number
-      /** @default 1400 */
-      zIndex?: number
+    BcAjaxBar: DefineComponent<BcAjaxBarProps & {
       onStart?: (...args: any[]) => any
       onStop?: (...args: any[]) => any
     }>
-    BcAlert: DefineComponent<{
-      /** @default 'primary' */
-      color?: string
-      /** @default true */
-      dismissible?: boolean
-      /** @default 'close-circle-outline' */
-      dismissIcon?: string
-      /** @default 'md' */
-      elevation?: string
-      icon?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      labels?: Record<string, any>
-      padding?: any[]
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default true */
-      unselectable?: boolean
-      /** @default 'outline' */
-      variant?: string
-      /** @default true */
-      visible?: boolean
+    BcAlert: DefineComponent<BcAlertProps & {
       'onUpdate:visible'?: (...args: any[]) => any
     }>
-    BcAmbientImage: DefineComponent<{
-      /** @default '4/3' */
-      aspectRatio?: string
-      /** @default 'cover' */
-      backgroundSize?: string
-      /** @default true */
-      block?: boolean
-      /** @default 14 */
-      blur?: number
-      /** @default 'image-broken-variant' */
-      errorIcon?: string
-      height?: string
-      href?: string
-      /** @default 'loading' */
-      loadingIcon?: string
-      /** @default 'mdi' */
-      iconsProvider?: string
-      /** @default '3xl' */
-      iconsSize?: any
-      /** @default 0.9 */
-      opacity?: number
-      options?: Record<string, any>
-      /** @default 'xl' */
-      roundness?: string
-      /** @default 14 */
-      spread?: number
-      src: string
-      /** @default 'figure' */
-      tag?: string
-      to?: string
-      width?: string
-    }>
-    BcApp: DefineComponent<{
-      /** @default true */
-      dark?: boolean
-      colors?: Record<string, any>
-    }>
-    BcAsyncForm: DefineComponent<{
-      acceptCharset?: string
-      action?: string
-      /** @default 'on' */
-      autocomplete?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'application/x-www-form-urlencoded' */
-      enctype?: string
-      /** @default false */
-      inert?: boolean
-      name?: string
-      /** @default false */
-      novalidate?: boolean
-      ruleMessages?: Record<string, any>
-      formData: Record<string, any>
-      /** @default 'GET' */
-      method?: string
+    BcAmbientImage: DefineComponent<BcAmbientImageProps>
+    BcApp: DefineComponent<BcAppProps>
+    BcAsyncForm: DefineComponent<BcAsyncFormProps & {
       onInvalid?: (...args: any[]) => any
       onSubmit?: (...args: any[]) => any
       onReset?: (...args: any[]) => any
     }>
-    BcAutocomplete: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default false */
-      autoSelectFirst?: boolean
-      /** @default true */
-      block?: boolean
-      /** @default false */
-      clearable?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default 250 */
-      debounce?: number
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      error?: boolean
-      /** @default true */
-      filter?: boolean | ((...args: any[]) => any)
-      /** @default true */
-      freeText?: boolean
-      /** @default true */
-      highlight?: boolean
-      hint?: string
-      icon?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      itemText?: (...args: any[]) => any
-      items?: any[]
-      label?: string
-      labels?: Record<string, any>
-      /** @default false */
-      labelsUppercase?: boolean
-      loadItems?: (...args: any[]) => any
-      /** @default false */
-      loading?: boolean
-      /** @default 10 */
-      maxResults?: number
-      /** @default 1 */
-      minChars?: number
-      name?: string
-      placeholder?: string
-      /** @default 'bottom-start' */
-      placement?: string
-      popoverProps?: Record<string, any>
-      /** @default false */
-      readonly?: boolean
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      textFieldProps?: Record<string, any>
-      value?: string
-      /** @default 6 */
-      visibleItems?: number
-      width?: string
+    BcAutocomplete: DefineComponent<BcAutocompleteProps & {
       'onUpdate:value'?: (...args: any[]) => any
       onChange?: (...args: any[]) => any
       onSelect?: (...args: any[]) => any
       onSearch?: (...args: any[]) => any
       onError?: (...args: any[]) => any
     }>
-    BcAvatar: DefineComponent<{
-      /** @default false */
-      block?: boolean
-      /** @default 2 */
-      borderWidth?: number
-      /** @default 'secondary' */
-      color?: string
-      /** @default 'md' */
-      elevation?: string
-      /** @default 'md' */
-      fontSize?: string
-      /** @default 'semibold' */
-      fontWeight?: string
-      icon?: string
-      iconProvider?: string
-      /** @default '48px' */
-      size?: string
-      src?: string
-      /** @default false */
-      tile?: boolean
-      /** @default 'outline' */
-      variant?: string
-    }>
-    BcAvatarGroup: DefineComponent<{
-      gap?: number
-      /** @default 0 */
-      limit?: number
-      /** @default 'secondary' */
-      limitColor?: string
-      /** @default 'md' */
-      limitElevation?: string
-      /** @default 'normal' */
-      limitFontWeight?: string
-      /** @default 'sm' */
-      limitFontSize?: string
-      limitLabel?: (...args: any[]) => any
-      /** @default '48px' */
-      limitSize?: string
-      /** @default false */
-      limitTile?: boolean
-      /** @default 'outline' */
-      limitVariant?: string
-    }>
-    BcBadge: DefineComponent<{
-      /** @default 'danger' */
-      color?: string
-      /** @default 'bold' */
-      fontWeight?: string
-      icon?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default 2 */
-      offset?: number
-      /** @default 'top-right' */
-      placement?: string
-      /** @default 'full' */
-      roundness?: string
-      value?: string | number
-      /** @default 'solid' */
-      variant?: string
-      /** @default true */
-      visible?: boolean
+    BcAvatar: DefineComponent<BcAvatarProps>
+    BcAvatarGroup: DefineComponent<BcAvatarGroupProps>
+    BcBadge: DefineComponent<BcBadgeProps & {
       'onUpdate:visible'?: (...args: any[]) => any
     }>
-    BcBanner: DefineComponent<{
-      /** @default 'primary' */
-      color?: string
-      dismissible?: boolean
-      /** @default 'close' */
-      dismissIcon?: string
-      /** @default 'none' */
-      elevation?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      padding?: any[]
-      /** @default 'none' */
-      roundness?: string
-      /** @default 'lg' */
-      size?: string
-      /** @default 'solid' */
-      variant?: string
-      visible?: boolean
-      /** @default 'center' */
-      xAlign?: string
+    BcBanner: DefineComponent<BcBannerProps & {
       'onUpdate:visible'?: (...args: any[]) => any
     }>
-    BcBottomNavigation: DefineComponent<{
-      /** @default 'danger' */
-      badgeColor?: string
-      /** @default true */
-      border?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default 'none' */
-      elevation?: string
-      /** @default false */
-      fixed?: boolean
-      /** @default '64px' */
-      height?: string
-      /** @default false */
-      hideOnScroll?: boolean
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default 'xl' */
-      iconSize?: string
-      items?: any[]
-      /** @default 'always' */
-      labelVisibility?: string
-      labels?: Record<string, any>
-      /** @default '168px' */
-      maxItemWidth?: string
-      /** @default 'none' */
-      roundness?: string
-      scrollTarget?: string
-      /** @default true */
-      useRouter?: boolean
-      value?: string | number
-      /** @default 'soft' */
-      variant?: string
-      /** @default 900 */
-      zIndex?: number
+    BcBottomNavigation: DefineComponent<BcBottomNavigationProps & {
       'onUpdate:value'?: (...args: any[]) => any
       onSelect?: (...args: any[]) => any
     }>
-    BcBottomSheet: DefineComponent<{
-      /** @default false */
-      backdropBlur?: boolean
-      contentPadding?: any[]
-      /** @default false */
-      dismissButton?: boolean
-      /** @default 'close' */
-      dismissIcon?: string
-      /** @default '3xl' */
-      elevation?: string
-      footerPadding?: any[]
-      /** @default true */
-      handle?: boolean
-      /** @default 'mdi' */
-      iconProvider?: string
-      labels?: Record<string, any>
-      /** @default '90vh' */
-      maxHeight?: string
-      /** @default '640px' */
-      maxWidth?: string
-      /** @default true */
-      modal?: boolean
-      /** @default false */
-      persistent?: boolean
-      /** @default 'xl' */
-      roundness?: string
-      /** @default 0 */
-      snap?: number
-      snapPoints?: any[]
-      /** @default true */
-      swipeToClose?: boolean
-      /** @default '.bc-app' */
-      teleportTo?: string | boolean
-      title?: string
-      /** @default 'lg' */
-      titleFontSize?: string
-      /** @default 'semibold' */
-      titleFontWeight?: string
-      /** @default false */
-      visible?: boolean
-      /** @default 1000 */
-      zIndex?: number
+    BcBottomSheet: DefineComponent<BcBottomSheetProps & {
       'onUpdate:visible'?: (...args: any[]) => any
       'onUpdate:snap'?: (...args: any[]) => any
     }>
-    BcBrandColor: DefineComponent<{
-      hex: string
-      name: string
-      swatches?: Record<string, any>
-    }>
-    BcBreadcrumbs: DefineComponent<{
-      /** @default 'left' */
-      xAlign?: string
-      /** @default true */
-      useRouter?: boolean
-      /** @default true */
-      underline?: boolean
-      /** @default 'sm' */
-      fontSize?: string
-      labels?: Record<string, any>
-      /** @default true */
-      lastItemDisabled?: boolean
-      /** @default '_self' */
-      target?: string
-      /** @default '&raquo;' */
-      divider?: string
-    }>
-    BcBreadcrumbsItem: DefineComponent<{
-      to: string
-    }>
-    BcBtn: DefineComponent<{
-      /** @default false */
-      block?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'sm' */
-      elevation?: string
-      /** @default 'medium' */
-      fontWeight?: string
-      href?: string
-      icon?: string
-      iconLeft?: string
-      /** @default 'loading' */
-      iconLoading?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      iconRight?: string
-      /** @default false */
-      inert?: boolean
-      /** @default false */
-      loading?: boolean
-      /** @default 'full' */
-      roundness?: string
-      /** @default 'button' */
-      tag?: string
-      to?: string
-      /** @default 'button' */
-      type?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default false */
-      uppercase?: boolean
-      /** @default 'solid' */
-      variant?: string
-      width?: string
-    }>
-    BcBtnGroup: DefineComponent<{
-      /** @default true */
-      block?: boolean
-      buttons?: any[]
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'sm' */
-      elevation?: string
-      /** @default false */
-      exclusive?: boolean
-      /** @default 'medium' */
-      fontWeight?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      /** @default 'full' */
-      roundness?: string
-      selection?: any[]
-      selectedVariant?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default false */
-      uppercase?: boolean
-      /** @default 'solid' */
-      variant?: string
-      width?: string
+    BcBrandColor: DefineComponent<BcBrandColorProps>
+    BcBreadcrumbs: DefineComponent<BcBreadcrumbsProps>
+    BcBreadcrumbsItem: DefineComponent<BcBreadcrumbsItemProps>
+    BcBtn: DefineComponent<BcBtnProps>
+    BcBtnGroup: DefineComponent<BcBtnGroupProps & {
       'onUpdate:selection'?: (...args: any[]) => any
     }>
-    BcCalendar: DefineComponent<{
-      /** @default false */
-      allowDisabledInRange?: boolean
-      /** @default false */
-      block?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      disabledDates?: any[] | ((...args: any[]) => any)
-      /** @default 1 */
-      firstDayOfWeek?: number
-      /** @default 'medium' */
-      fontWeight?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      icons?: Record<string, any>
-      /** @default false */
-      inert?: boolean
-      labels?: Record<string, any>
-      locale?: string
-      max?: string
-      maxRange?: number
-      min?: string
-      minRange?: number
-      month?: string
-      /** @default 1 */
-      months?: number
-      /** @default 0 */
-      monthsBefore?: number
-      /** @default true */
-      monthYearPicker?: boolean
-      /** @default false */
-      range?: boolean
-      /** @default 'full' */
-      roundness?: string
-      /** @default true */
-      showOutsideDays?: boolean
-      /** @default false */
-      showWeekNumbers?: boolean
-      /** @default 'sm' */
-      size?: string
-      value?: string | any[]
-      /** @default 'solid' */
-      variant?: string
-      /** @default 'short' */
-      weekdayFormat?: string
+    BcCalendar: DefineComponent<BcCalendarProps & {
       'onUpdate:month'?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
     }>
-    BcCard: DefineComponent<{
-      /** @default 2 */
-      borderWidth?: string | number
-      /** @default 'md' */
-      elevation?: string
-      /** @default 'md' */
-      roundness?: string
-      /** @default 'div' */
-      tag?: string
-      to?: string
-      href?: string
-    }>
-    BcCardActions: DefineComponent<{
-      padding?: any[]
-      /** @default 'div' */
-      tag?: string
-      /** @default 'sm' */
-      fontSize?: string
-      xAlign?: string
-      /** @default 'none' */
-      color?: string
-      /** @default 'solid' */
-      variant?: string
-    }>
-    BcCardText: DefineComponent<{
-      padding?: any[]
-      /** @default 'div' */
-      tag?: string
-      /** @default 'sm' */
-      fontSize?: string
-      xAlign?: string
-      height?: string
-      overflow?: string
-      /** @default 'none' */
-      color?: string
-      /** @default 'solid' */
-      variant?: string
-    }>
-    BcCardTitle: DefineComponent<{
-      padding?: any[]
-      /** @default 'div' */
-      tag?: string
-      /** @default 'sm' */
-      fontSize?: string
-      xAlign?: string
-      /** @default true */
-      truncate?: boolean
-      /** @default 'semibold' */
-      fontWeight?: string
-      /** @default 'none' */
-      color?: string
-      /** @default 'solid' */
-      variant?: string
-    }>
-    BcCarousel: DefineComponent<{
-      /** @default true */
-      arrows?: boolean
-      /** @default false */
-      autoHeight?: boolean
-      /** @default false */
-      autoplay?: boolean
-      /** @default true */
-      carouselRole?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default true */
-      dots?: boolean
-      /** @default false */
-      dotsInside?: boolean
-      /** @default 400 */
-      duration?: number
-      /** @default 'none' */
-      elevation?: string
-      /** @default 0 */
-      gap?: number
-      height?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      /** @default 5000 */
-      interval?: number
-      /** @default true */
-      keyboard?: boolean
-      labels?: Record<string, any>
-      /** @default false */
-      loop?: boolean
-      /** @default true */
-      mouseDrag?: boolean
-      /** @default 'chevron-right' */
-      nextIcon?: string
-      /** @default 'pause' */
-      pauseIcon?: string
-      /** @default false */
-      pauseOnHover?: boolean
-      /** @default 'play' */
-      playIcon?: string
-      /** @default 'chevron-left' */
-      previousIcon?: string
-      /** @default 'md' */
-      roundness?: string
-      /** @default 0 */
-      slide?: number
-      /** @default 1 */
-      slidesPerView?: number
-      /** @default true */
-      swipe?: boolean
-      /** @default 'slide' */
-      transition?: string
+    BcCard: DefineComponent<BcCardProps>
+    BcCardActions: DefineComponent<BcCardActionsProps>
+    BcCardText: DefineComponent<BcCardTextProps>
+    BcCardTitle: DefineComponent<BcCardTitleProps>
+    BcCarousel: DefineComponent<BcCarouselProps & {
       'onUpdate:slide'?: (...args: any[]) => any
     }>
-    BcCarouselSlide: DefineComponent<{
-      label?: string
-    }>
-    BcChatMessage: DefineComponent<{
-      avatar?: string
-      avatarProps?: Record<string, any>
-      color?: string
-      /** @default true */
-      first?: boolean
-      /** @default false */
-      html?: boolean
-      /** @default 'mdi' */
-      iconProvider?: string
-      labels?: Record<string, any>
-      /** @default true */
-      last?: boolean
-      locale?: string
-      /** @default '75%' */
-      maxWidth?: string
-      name?: string
-      /** @default '2xl' */
-      roundness?: string
-      /** @default false */
-      sent?: boolean
-      /** @default 'sm' */
-      size?: string
-      status?: string
-      statusIcons?: Record<string, any>
-      text?: string | any[]
-      time?: string | Date | number
-      /** @default 'solid' */
-      variant?: string
+    BcCarouselSlide: DefineComponent<BcCarouselSlideProps>
+    BcChatMessage: DefineComponent<BcChatMessageProps & {
       onAvatarClick?: (...args: any[]) => any
       onRetry?: (...args: any[]) => any
     }>
-    BcChatTyping: DefineComponent<{
-      avatar?: string
-      avatarProps?: Record<string, any>
-      color?: string
-      labels?: Record<string, any>
-      name?: string
-      /** @default '2xl' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default 'solid' */
-      variant?: string
-      /** @default true */
-      visible?: boolean
-    }>
-    BcCheckbox: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default true */
-      block?: boolean
-      /** @default false */
-      checked?: boolean
-      disabled?: boolean
-      /** @default 'checkbox-marked-outline' */
-      iconChecked?: string
-      /** @default 'checkbox-intermediate' */
-      iconIndeterminate?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default 'checkbox-blank-outline' */
-      iconUnchecked?: string
-      id?: string
-      indeterminate?: boolean
-      /** @default false */
-      inert?: boolean
-      label?: string
-      /** @default 'normal' */
-      labelFontWeight?: string
-      /** @default false */
-      labelUppercase?: boolean
-      name?: string
-      /** @default 'sm' */
-      size?: string
+    BcChatTyping: DefineComponent<BcChatTypingProps>
+    BcCheckbox: DefineComponent<BcCheckboxProps & {
       'onUpdate:checked'?: (...args: any[]) => any
       'onUpdate:indeterminate'?: (...args: any[]) => any
     }>
-    BcCheckboxGroup: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default true */
-      block?: boolean
-      /** @default false */
-      disabled?: boolean
-      /** @default 'checkbox-marked-outline' */
-      iconChecked?: string
-      /** @default 'checkbox-intermediate' */
-      iconIndeterminate?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default 'checkbox-blank-outline' */
-      iconUnchecked?: string
-      /** @default false */
-      inert?: boolean
-      items?: any[]
-      /** @default 'normal' */
-      labelFontWeight?: string
-      /** @default false */
-      labelUppercase?: boolean
-      labels?: Record<string, any>
-      max?: number
-      name?: string
-      /** @default false */
-      selectAll?: boolean
-      /** @default 'sm' */
-      size?: string
-      value?: any[]
-      /** @default true */
-      vertical?: boolean
-      /** @default 'left' */
-      xAlign?: string
+    BcCheckboxGroup: DefineComponent<BcCheckboxGroupProps & {
       'onUpdate:value'?: (...args: any[]) => any
     }>
-    BcChip: DefineComponent<{
-      /** @default false */
-      block?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      clickable?: boolean
-      /** @default false */
-      disabled?: boolean
-      /** @default 'close-circle' */
-      dismissIcon?: string
-      /** @default true */
-      dismissible?: boolean
-      /** @default 'sm' */
-      elevation?: string
-      /** @default 'sm' */
-      fontSize?: string
-      /** @default 'normal' */
-      fontWeight?: string
-      icon?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      labels?: Record<string, any>
-      padding?: any[]
-      /** @default 'full' */
-      roundness?: string
-      /** @default 'div' */
-      tag?: string
-      /** @default false */
-      uppercase?: boolean
-      /** @default 'solid' */
-      variant?: string
-      /** @default true */
-      visible?: boolean
-      width?: string
+    BcChip: DefineComponent<BcChipProps & {
       'onUpdate:visible'?: (...args: any[]) => any
     }>
-    BcChipInput: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default false */
-      allowDuplicates?: boolean
-      /** @default true */
-      caseSensitive?: boolean
-      chips?: any[]
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default true */
-      dismissible?: boolean
-      /** @default true */
-      editable?: boolean
-      /** @default false */
-      error?: boolean
-      /** @default 'sm' */
-      fontSize?: string
-      hint?: string
-      /** @default 'tag-multiple' */
-      icon?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      label?: string
-      /** @default false */
-      labelsUppercase?: boolean
-      max?: number
-      /** @default 'Type and press Enter...' */
-      placeholder?: string
-      /** @default false */
-      readonly?: boolean
-      separators?: any[]
-      validate?: (...args: any[]) => any
-      /** @default 'solid' */
-      variant?: string
+    BcChipInput: DefineComponent<BcChipInputProps & {
       'onUpdate:chips'?: (...args: any[]) => any
       onAdd?: (...args: any[]) => any
       onEdit?: (...args: any[]) => any
       onRemove?: (...args: any[]) => any
     }>
-    BcCircularProgress: DefineComponent<{
-      /** @default 100 */
-      comparator?: number
-      diameter?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      indeterminate?: boolean
-      /** @default false */
-      inert?: boolean
-      label?: string
-      labels?: Record<string, any>
-      /** @default false */
-      labelsUppercase?: boolean
-      /** @default 0 */
-      percentageToFixed?: number
-      /** @default 'primary' */
-      progressColor?: string
-      /** @default false */
-      reversed?: boolean
-      /** @default 0 */
-      rotate?: number
-      /** @default true */
-      rounded?: boolean
-      /** @default false */
-      showValue?: boolean
-      /** @default 'md' */
-      size?: string
-      /** @default 10 */
-      thickness?: number
-      trackColor?: string
-      /** @default 0 */
-      value?: number
-    }>
-    BcCollapsible: DefineComponent<{
-      /** @default 200 */
-      animationSpeed?: number
-      contentMaxHeight?: string
-      /** @default 'sm' */
-      contentSize?: string
-      contentPadding?: any[]
-      /** @default false */
-      disabled?: boolean
-      /** @default 'md' */
-      elevation?: string
-      /** @default 'semibold' */
-      headerFontWeight?: string
-      /** @default 'sm' */
-      headerSize?: string
-      /** @default 'chevron-up' */
-      iconCollapse?: string
-      /** @default 'chevron-down' */
-      iconExpand?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      /** @default true */
-      multiple?: boolean
-      /** @default 'md' */
-      roundness?: string
-    }>
-    BcCollapsibleItem: DefineComponent<{
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      expanded?: boolean
-      icon?: string
-      /** @default false */
-      inert?: boolean
-      label?: string
-      subLabel?: string
+    BcCircularProgress: DefineComponent<BcCircularProgressProps>
+    BcCollapsible: DefineComponent<BcCollapsibleProps>
+    BcCollapsibleItem: DefineComponent<BcCollapsibleItemProps & {
       'onUpdate:expanded'?: (...args: any[]) => any
     }>
-    BcColorPicker: DefineComponent<{
-      /** @default true */
-      allowFormatChange?: boolean
-      /** @default true */
-      alpha?: boolean
-      /** @default '150px' */
-      areaHeight?: string
-      /** @default false */
-      block?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default 'hex' */
-      defaultFormat?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'sm' */
-      elevation?: string
-      /** @default true */
-      eyeDropper?: boolean
-      /** @default 'eyedropper' */
-      eyeDropperIcon?: string
-      formats?: any[]
-      icon?: string
-      /** @default 'secondary' */
-      iconColor?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default 'md' */
-      iconSize?: string
-      /** @default false */
-      inert?: boolean
-      /** @default true */
-      label?: boolean
-      /** @default 'sm' */
-      labelFontSize?: string
-      /** @default 'normal' */
-      labelFontWeight?: string
-      labelPadding?: any[]
-      labels?: Record<string, any>
-      /** @default true */
-      labelsUppercase?: boolean
-      /** @default '280px' */
-      panelWidth?: string
-      /** @default 'bottom-start' */
-      placement?: string
-      popoverProps?: Record<string, any>
-      /** @default 'sm' */
-      roundness?: string
-      /** @default '32px' */
-      size?: string
-      swatches?: any[]
-      value: string
+    BcColorPicker: DefineComponent<BcColorPickerProps & {
       'onUpdate:value'?: (...args: any[]) => any
       onChange?: (...args: any[]) => any
     }>
-    BcCommandPalette: DefineComponent<{
-      /** @default true */
-      backdropBlur?: boolean
-      /** @default true */
-      closeOnSelect?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default '3xl' */
-      elevation?: string
-      /** @default false */
-      fuzzySearch?: boolean
-      /** @default true */
-      hints?: boolean
-      /** @default 'magnify' */
-      icon?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      items?: any[]
-      labels?: Record<string, any>
-      /** @default 'min(26em, 60vh)' */
-      maxHeight?: string
-      maxResults?: number
-      /** @default 'No results' */
-      noResultsText?: string
-      /** @default 'Type a command or search…' */
-      placeholder?: string
-      /** @default '' */
-      query?: string
-      /** @default 'xl' */
-      roundness?: string
-      /** @default 'mod+k' */
-      shortcut?: string
-      /** @default 'md' */
-      size?: string
-      /** @default '.bc-app' */
-      teleportTo?: string | boolean
-      /** @default '12vh' */
-      top?: string
-      /** @default 'soft' */
-      variant?: string
-      /** @default false */
-      visible?: boolean
-      /** @default '640px' */
-      width?: string
-      /** @default 1200 */
-      zIndex?: number
+    BcCommandPalette: DefineComponent<BcCommandPaletteProps & {
       onSelect?: (...args: any[]) => any
       'onUpdate:query'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
     }>
-    BcContainer: DefineComponent<{
-      /** @default 'block' */
-      display?: string
-      /** @default 'div' */
-      tag?: string
-      /** @default false */
-      truncate?: boolean
+    BcConfirmDialog: DefineComponent<BcConfirmDialogProps & {
+      onAnswer?: (...args: any[]) => any
     }>
-    BcContextMenu: DefineComponent<{
-      /** @default 'xl' */
-      elevation?: string
-      /** @default 'xs' */
-      fontSizeSubTitle?: string
-      /** @default 'sm' */
-      fontSizeTitle?: string
-      /** @default 'normal' */
-      fontWeightSubTitle?: string
-      /** @default 'normal' */
-      fontWeightTitle?: string
-      /** @default 'mdi' */
-      iconsProvider?: string
-      /** @default 'xl' */
-      roundness?: string
-      /** @default 2000 */
-      zIndex?: number
-    }>
-    BcCopyBtn: DefineComponent<{
-      /** @default false */
-      block?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default 'success' */
-      copiedColor?: string
-      /** @default 2000 */
-      copiedDuration?: number
-      /** @default 'check' */
-      copiedIcon?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'none' */
-      elevation?: string
-      /** @default 'danger' */
-      failedColor?: string
-      /** @default 'close' */
-      failedIcon?: string
-      /** @default 'medium' */
-      fontWeight?: string
-      /** @default 'content-copy' */
-      icon?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      label?: string
-      labels?: Record<string, any>
-      /** @default 'full' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      target?: string
-      text?: string | ((...args: any[]) => any)
-      /** @default false */
-      uppercase?: boolean
-      /** @default 'soft' */
-      variant?: string
+    BcContainer: DefineComponent<BcContainerProps>
+    BcContextMenu: DefineComponent<BcContextMenuProps>
+    BcCopyBtn: DefineComponent<BcCopyBtnProps & {
       onCopy?: (...args: any[]) => any
       onError?: (...args: any[]) => any
     }>
-    BcDataTable: DefineComponent<{
-      clickableRows?: boolean
-      /** @default 'primary' */
-      color?: string
-      columnOrder?: any[]
-      columnWidths?: Record<string, any>
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      expandableRows?: boolean
-      expanded?: any[]
-      /** @default 'chevron-right' */
-      expandIcon?: string
-      /** @default false */
-      expandOnClick?: boolean
-      /** @default 'Toggle row details' */
-      expandRowLabel?: string
-      /** @default false */
-      filterable?: boolean
-      filterDatePickerProps?: Record<string, any>
-      filterLabels?: Record<string, any>
-      filters?: Record<string, any>
-      /** @default 'chevron-down' */
-      filterSelectIcon?: string
-      headers?: any[]
-      /** @default 'sm' */
-      headersFontSize?: string
-      /** @default 'semibold' */
-      headersFontWeight?: string
-      /** @default true */
-      headersUppercase?: boolean
-      height?: string
-      /** @default false */
-      hoverable?: boolean
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      itemKey?: string
-      items?: any[]
-      /** @default 10 */
-      itemsPerPage?: number
-      /** @default 'Rows per page' */
-      itemsPerPageLabel?: string
-      itemsPerPageOptions?: any[]
-      /** @default 'sm' */
-      itemsFontSize?: string
-      /** @default 48 */
-      minColumnWidth?: number
-      /** @default 'No matching records found...' */
-      noMatchingRecordsFoundLabel?: string
-      padding?: any[]
-      /** @default 0 */
-      page?: number
-      /** @default '{from}-{to} of {total}' */
-      pageInfoLabel?: string
-      /** @default false */
-      paginatedRows?: boolean
-      pagerProps?: Record<string, any>
-      /** @default false */
-      reorderableColumns?: boolean
-      /** @default false */
-      resizableColumns?: boolean
-      /** @default 'Resize column {label}' */
-      resizeColumnLabel?: string
-      rowHeight?: number
-      /** @default false */
-      searchable?: boolean
-      /** @default false */
-      selectableRows?: boolean
-      /** @default 'Select all rows' */
-      selectAllLabel?: string
-      /** @default 'Select row {row}' */
-      selectRowLabel?: string
-      selected?: any[]
-      /** @default 'filter' */
-      searchableIcon?: string
-      /** @default 'Filter Rows...' */
-      searchableLabel?: string
-      /** @default 'left' */
-      searchInputAlign?: string
-      /** @default true */
-      searchInputClearable?: boolean
-      /** @default 4 */
-      searchInputGridSpan?: number
-      /** @default false */
-      singleExpand?: boolean
-      /** @default false */
-      sortable?: boolean
-      /** @default 0 */
-      stickyColumns?: number
-      /** @default false */
-      toggleColumns?: boolean
-      visibleColumns?: any[]
-      /** @default '236px' */
-      visibleColumnsContextMenuHeight?: string
-      /** @default '300px' */
-      visibleColumnsContextMenuWidth?: string
-      /** @default 1100 */
-      visibleColumnsContextMenuZIndex?: number
-      /** @default 'Visible columns' */
-      visibleColumnsLabel?: string
-      unselectableRows?: boolean
-      /** @default 'solid' */
-      variant?: string
-      /** @default 'left' */
-      xAlign?: string
-      /** @default 'center' */
-      yAlign?: string
-      /** @default false */
-      zebraRows?: boolean
+    BcDataTable: DefineComponent<BcDataTableProps & {
       'onUpdate:visibleColumns'?: (...args: any[]) => any
       'onUpdate:page'?: (...args: any[]) => any
       'onUpdate:itemsPerPage'?: (...args: any[]) => any
@@ -1175,346 +3583,26 @@ declare module 'vue' {
       onRowClick?: (...args: any[]) => any
       onRowDblclick?: (...args: any[]) => any
     }>
-    BcDatePicker: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default true */
-      block?: boolean
-      /** @default false */
-      clearable?: boolean
-      /** @default true */
-      closeOnSelect?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default true */
-      editable?: boolean
-      /** @default false */
-      error?: boolean
-      hint?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      label?: string
-      /** @default false */
-      labelsUppercase?: boolean
-      locale?: string
-      name?: string
-      placeholder?: string
-      /** @default 'bottom-start' */
-      placement?: string
-      popoverProps?: Record<string, any>
-      /** @default false */
-      readonly?: boolean
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      textFieldProps?: Record<string, any>
-      /** @default 'solid' */
-      variant?: string
-      /** @default false */
-      visible?: boolean
-      /** @default false */
-      allowDisabledInRange?: boolean
-      calendarProps?: Record<string, any>
-      disabledDates?: any[] | ((...args: any[]) => any)
-      /** @default 1 */
-      firstDayOfWeek?: number
-      format?: string
-      /** @default 'calendar-month' */
-      icon?: string
-      max?: string
-      maxRange?: number
-      min?: string
-      minRange?: number
-      month?: string
-      /** @default 1 */
-      months?: number
-      /** @default 0 */
-      monthsBefore?: number
-      /** @default true */
-      monthYearPicker?: boolean
-      /** @default false */
-      range?: boolean
-      /** @default ' – ' */
-      separator?: string
-      /** @default true */
-      showOutsideDays?: boolean
-      /** @default false */
-      showWeekNumbers?: boolean
-      value?: string | any[]
-      /** @default 'short' */
-      weekdayFormat?: string
-      /** @default '16em' */
-      width?: string
+    BcDatePicker: DefineComponent<BcDatePickerProps & {
       onChange?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
       'onUpdate:month'?: (...args: any[]) => any
     }>
-    BcDateTimePicker: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default true */
-      block?: boolean
-      /** @default false */
-      clearable?: boolean
-      /** @default true */
-      closeOnSelect?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default true */
-      editable?: boolean
-      /** @default false */
-      error?: boolean
-      hint?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      label?: string
-      /** @default false */
-      labelsUppercase?: boolean
-      locale?: string
-      name?: string
-      placeholder?: string
-      /** @default 'bottom-start' */
-      placement?: string
-      popoverProps?: Record<string, any>
-      /** @default false */
-      readonly?: boolean
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      textFieldProps?: Record<string, any>
-      /** @default 'solid' */
-      variant?: string
-      /** @default false */
-      visible?: boolean
-      calendarProps?: Record<string, any>
-      /** @default '00:00' */
-      defaultTime?: string
-      disabledDates?: any[] | ((...args: any[]) => any)
-      /** @default 1 */
-      firstDayOfWeek?: number
-      format?: string
-      /** @default null */
-      hour12?: boolean
-      /** @default 'calendar-clock' */
-      icon?: string
-      labels?: Record<string, any>
-      max?: string
-      min?: string
-      /** @default 1 */
-      minuteStep?: number
-      month?: string
-      /** @default true */
-      monthYearPicker?: boolean
-      /** @default 1 */
-      secondStep?: number
-      /** @default false */
-      seconds?: boolean
-      /** @default ' ' */
-      separator?: string
-      /** @default true */
-      showOutsideDays?: boolean
-      /** @default false */
-      showWeekNumbers?: boolean
-      value?: string
-      /** @default 'clock' */
-      view?: string
-      /** @default 'short' */
-      weekdayFormat?: string
-      /** @default '20em' */
-      width?: string
+    BcDateTimePicker: DefineComponent<BcDateTimePickerProps & {
       onChange?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
       'onUpdate:month'?: (...args: any[]) => any
     }>
-    BcDialogBox: DefineComponent<{
-      /** @default true */
-      backdropBlur?: boolean
-      contentHeight?: string
-      contentOverflow?: string
-      contentPadding?: any[]
-      /** @default true */
-      dismissButton?: boolean
-      /** @default true */
-      dismissOnRouteChange?: boolean
-      /** @default '3xl' */
-      elevation?: string
-      /** @default false */
-      fullScreen?: boolean
-      icon?: string
-      iconProvider?: string
-      labels?: Record<string, any>
-      /** @default '60%' */
-      maxWidth?: string
-      /** @default '480px' */
-      minWidth?: string
-      /** @default true */
-      modal?: boolean
-      /** @default false */
-      modalInert?: boolean
-      /** @default true */
-      persistent?: boolean
-      /** @default 'xl' */
-      roundness?: string
-      title?: number | string
-      /** @default true */
-      titleBar?: boolean
-      /** @default 'primary' */
-      titleColor?: string
-      /** @default true */
-      titleDivider?: boolean
-      titleFontSize?: string
-      titleFontWeight?: string
-      /** @default false */
-      visible?: boolean
-      /** @default 1000 */
-      zIndex?: number
+    BcDialogBox: DefineComponent<BcDialogBoxProps & {
       'onUpdate:visible'?: (...args: any[]) => any
     }>
-    BcDivider: DefineComponent<{}>
-    BcDropdown: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default true */
-      block?: boolean
-      /** @default false */
-      clearable?: boolean
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      error?: boolean
-      /** @default 'bc-dropdown-error' */
-      errorCssClass?: string
-      /** @default false */
-      expanded?: boolean
-      /** @default false */
-      fuzzySearch?: boolean
-      /** @default 10 */
-      headerItems?: number
-      hint?: string
-      icon?: string
-      /** @default 'close' */
-      iconClear?: string
-      /** @default 'chevron-up' */
-      iconCollapse?: string
-      /** @default 'chevron-down' */
-      iconExpand?: string
-      /** @default 'checkbox-marked-outline' */
-      iconMultipleChecked?: string
-      /** @default 'checkbox-blank-outline' */
-      iconMultipleUnchecked?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default 'magnify' */
-      iconSearchable?: string
-      /** @default false */
-      inert?: boolean
-      items?: any[]
-      /** @default 1100 */
-      itemsZIndex?: number
-      label?: string
-      /** @default 'label' */
-      labelKey?: string | number
-      labels?: Record<string, any>
-      /** @default false */
-      labelsUppercase?: boolean
-      /** @default false */
-      multiple?: boolean
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'Nothing Found...' */
-      searchableNoResultsText?: string
-      /** @default false */
-      searchable?: boolean
-      /** @default 'caution' */
-      searchableColor?: string
-      /** @default 'soft' */
-      searchableVariant?: string
-      /** @default 'Filter Items...' */
-      searchLabel?: string
-      /** @default 'sm' */
-      size?: string
-      sort?: Record<string, any>
-      title?: string
-      value?: any[]
-      /** @default 'value' */
-      valueKey?: string | number
-      /** @default 5 */
-      visibleItems?: number
-      width?: string
+    BcDivider: DefineComponent<BcDividerProps>
+    BcDropdown: DefineComponent<BcDropdownProps & {
       'onUpdate:value'?: (...args: any[]) => any
     }>
-    BcEditor: DefineComponent<{
-      characters?: any[]
-      /** @default false */
-      codeView?: boolean
-      /** @default 'secondary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'none' */
-      elevation?: string
-      fonts?: any[]
-      /** @default false */
-      fullscreen?: boolean
-      height?: string
-      hint?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      label?: string
-      labels?: Record<string, any>
-      lineHeights?: any[]
-      loadImages?: (...args: any[]) => any
-      /** @default '600px' */
-      maxHeight?: string
-      maxImageSize?: number
-      /** @default '200px' */
-      minHeight?: string
-      /** @default 'visual' */
-      mode?: string
-      name?: string
-      placeholder?: string
-      /** @default false */
-      readonly?: boolean
-      /** @default true */
-      resizable?: boolean
-      /** @default 'md' */
-      roundness?: string
-      /** @default 'soft' */
-      selectedVariant?: string
-      /** @default 'sm' */
-      size?: string
-      sizes?: any[]
-      /** @default true */
-      spellcheck?: boolean
-      styles?: any[]
-      swatches?: any[]
-      toolbars?: any[]
-      /** @default 'more' */
-      toolbarOverflow?: string
-      /** @default 2 */
-      toolbarRows?: number
-      /** @default '' */
-      value?: string
-      /** @default 'ghost' */
-      variant?: string
-      zoomLevels?: any[]
+    BcEditor: DefineComponent<BcEditorProps & {
       'onUpdate:value'?: (...args: any[]) => any
       'onUpdate:mode'?: (...args: any[]) => any
       'onUpdate:fullscreen'?: (...args: any[]) => any
@@ -1526,547 +3614,48 @@ declare module 'vue' {
       onUploadImage?: (...args: any[]) => any
       onTool?: (...args: any[]) => any
     }>
-    BcEmpty: DefineComponent<{
-      /** @default true */
-      divider?: boolean
-      /** @default 'normal' */
-      fontWeight?: string
-      /** @default true */
-      grayscale?: boolean
-      icon?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default '2xl' */
-      iconSize?: string
-      /** @default 50 */
-      opacity?: number
-      subTitle?: string
-      /** @default 'md' */
-      subTitleFontSize?: string
-      title?: string
-      /** @default 'xl' */
-      titleFontSize?: string
-    }>
-    BcFab: DefineComponent<{
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'lg' */
-      elevation?: string
-      /** @default false */
-      extended?: boolean
-      /** @default false */
-      hideOnScroll?: boolean
-      href?: string
-      /** @default 'plus' */
-      icon?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      label?: string
-      labels?: Record<string, any>
-      offset?: any[]
-      /** @default 'fixed' */
-      position?: string
-      /** @default 'full' */
-      roundness?: string
-      scrollTarget?: string
-      /** @default false */
-      shrinkOnScroll?: boolean
-      /** @default 'md' */
-      size?: string
-      target?: string
-      to?: string | Record<string, any>
-      /** @default 'button' */
-      type?: string
-      /** @default 'solid' */
-      variant?: string
-      /** @default true */
-      visible?: boolean
-      /** @default 'right' */
-      xAlign?: string
-      /** @default 'bottom' */
-      yAlign?: string
-      /** @default 900 */
-      zIndex?: number
+    BcEmpty: DefineComponent<BcEmptyProps>
+    BcFab: DefineComponent<BcFabProps & {
       onClick?: (...args: any[]) => any
     }>
-    BcFlag: DefineComponent<{
-      /** @default false */
-      block?: boolean
-      code: string
-      /** @default 'sm' */
-      elevation?: string
-      href?: string
-      /** @default false */
-      square?: boolean
-      /** @default 'span' */
-      tag?: string
-      to?: string
-      /** @default '100%' */
-      width?: string
-    }>
-    BcGrid: DefineComponent<{
-      /** @default true */
-      noGutter?: boolean
-      /** @default true */
-      wrap?: boolean
-    }>
-    BcGridCol: DefineComponent<{
-      /** @default false */
-      fixed?: boolean
-      /** @default 0 */
-      offset?: number
-      span?: string | number
-      width?: string
-      xs?: number
-      sm?: number
-      md?: number
-      lg?: number
-      xl?: number
-    }>
-    BcHeading: DefineComponent<{
-      dividerMargin?: any[]
-      /** @default 'div' */
-      tag?: string
-      /** @default 'sm' */
-      fontSize?: string
-      /** @default 'semibold' */
-      fontWeight?: string
-      /** @default true */
-      divider?: boolean
-      padding?: any[]
-      margin?: any[]
-      /** @default true */
-      truncate?: boolean
-      to?: string
-      href?: string
-    }>
-    BcIcon: DefineComponent<{
-      /** @default 'home' */
-      name?: string
-      /** @default 'mdi' */
-      provider?: string
-      /** @default 1.5 */
-      size?: number | string
-      /** @default 'i' */
-      tag?: string
-    }>
-    BcKbd: DefineComponent<{
-      /** @default 'primary' */
-      color?: string
-      /** @default 'flex' */
-      display?: string
-      /** @default 'none' */
-      elevation?: string
-      /** @default 'normal' */
-      fontWeight?: string
-      padding?: any[]
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      value: string | number
-      /** @default 'outline' */
-      variant?: string
-    }>
-    BcKnob: DefineComponent<{
-      /** @default 270 */
-      angleRange?: number
-      /** @default 'arc' */
-      appearance?: string
-      capColor?: string
-      capPointerColor?: string
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'circular' */
-      dragMode?: string
-      hint?: string
-      /** @default false */
-      inert?: boolean
-      /** @default true */
-      innerLabel?: boolean
-      label?: string
-      labels?: Record<string, any>
-      /** @default false */
-      labelsUppercase?: boolean
-      /** @default 100 */
-      max?: number
-      /** @default 0 */
-      min?: number
-      /** @default false */
-      minMaxLabels?: boolean
-      name?: string
-      /** @default false */
-      readonly?: boolean
-      /** @default false */
-      showTicks?: boolean
-      /** @default 'md' */
-      size?: string
-      /** @default 1 */
-      step?: number
-      /** @default 8 */
-      thickness?: number
-      /** @default 10 */
-      ticks?: number
-      value?: number
-      valueTemplate?: (...args: any[]) => any
-      /** @default 'solid' */
-      variant?: string
-      /** @default true */
-      wheel?: boolean
+    BcFlag: DefineComponent<BcFlagProps>
+    BcGrid: DefineComponent<BcGridProps>
+    BcGridCol: DefineComponent<BcGridColProps>
+    BcHeading: DefineComponent<BcHeadingProps>
+    BcIcon: DefineComponent<BcIconProps>
+    BcKbd: DefineComponent<BcKbdProps>
+    BcKnob: DefineComponent<BcKnobProps & {
       'onUpdate:value'?: (...args: any[]) => any
       onChange?: (...args: any[]) => any
     }>
-    BcKpi: DefineComponent<{
-      /** @default 2 */
-      borderWidth?: string | number
-      /** @default 'md' */
-      elevation?: string
-      /** @default 'md' */
-      roundness?: string
-      /** @default 'div' */
-      tag?: string
-      to?: string
-      href?: string
-      color?: string
-      comparisonLabel?: string
-      /** @default 2 */
-      decimals?: number
-      /** @default 'mdi' */
-      iconsProvider?: string
-      /** @default 'arrow-up-thick' */
-      iconTrendUp?: string
-      iconTrendUpColor?: string
-      /** @default 'arrow-down-thick' */
-      iconTrendDown?: string
-      iconTrendDownColor?: string
-      /** @default 'minus-box' */
-      iconTrendFlat?: string
-      iconTrendFlatColor?: string
-      label: string
-      /** @default false */
-      labelDivider?: boolean
-      labelDividerMargin?: any[]
-      /** @default 'md' */
-      labelFontSize?: string
-      /** @default 'normal' */
-      labelFontWeight?: string
-      labelIcon?: string
-      /** @default true */
-      labelTruncate?: boolean
-      /** @default 'en-US' */
-      locale?: string
-      padding?: any[]
-      postfix?: string
-      prefix?: string
-      trend?: number
-      /** @default 'xs' */
-      trendFontSize?: string
-      value: string | number
-      /** @default 'xl' */
-      valueFontSize?: string
-      /** @default 'semibold' */
-      valueFontWeight?: string
-      valueMargin?: any[]
-      /** @default 'solid' */
-      variant?: string
-      /** @default 'left' */
-      xAlign?: string
-    }>
-    BcLayout: DefineComponent<{
-      /** @default 'mdi' */
-      iconsProvider?: string
-      /** @default 0 */
-      sidebarsCollapsedWidth?: number
-      /** @default false */
-      floatingSidebars?: boolean
-      /** @default true */
-      floatingSidebarsBlockerBlur?: boolean
-      /** @default 42 */
-      headerHeight?: number
-      /** @default 42 */
-      footerHeight?: number
-      sidebarLeft?: Record<string, any>
-      sidebarRight?: Record<string, any>
-      /** @default true */
-      swipeSidebars?: boolean
-      labels?: Record<string, any>
-      main?: Record<string, any>
-      header?: Record<string, any>
-      footer?: Record<string, any>
-    }>
-    BcLazyImage: DefineComponent<{
-      /** @default '4/3' */
-      aspectRatio?: string
-      /** @default 'cover' */
-      backgroundSize?: string
-      /** @default true */
-      block?: boolean
-      /** @default 'image-broken-variant' */
-      errorIcon?: string
-      height?: string
-      href?: string
-      /** @default 'loading' */
-      loadingIcon?: string
-      /** @default 'mdi' */
-      iconsProvider?: string
-      /** @default '3xl' */
-      iconsSize?: any
-      options?: Record<string, any>
-      src: string
-      /** @default 'figure' */
-      tag?: string
-      to?: string
-      width?: string
-    }>
-    BcList: DefineComponent<{
-      /** @default false */
-      clickable?: boolean
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      divider?: boolean
-      /** @default 'none' */
-      elevation?: string
-      /** @default false */
-      hoverable?: boolean
-      /** @default false */
-      inert?: boolean
-      maxHeight?: string
-    }>
-    BcListItem: DefineComponent<{
-      disabled?: boolean
-      href?: string
-      inert?: boolean
-      /** @default 'div' */
-      tag?: string
-      to?: string
-    }>
-    BcListItemContent: DefineComponent<{
-      padding?: any[]
-    }>
-    BcListItemContentSubTitle: DefineComponent<{
-      /** @default 'xs' */
-      fontSize?: string
-      /** @default 'normal' */
-      fontWeight?: string
-      /** @default true */
-      truncate?: boolean
-    }>
-    BcListItemContentTitle: DefineComponent<{
-      /** @default 'sm' */
-      fontSize?: string
-      /** @default 'semibold' */
-      fontWeight?: string
-      /** @default true */
-      truncate?: boolean
-    }>
-    BcListItemIcon: DefineComponent<{
-      padding?: any[]
-    }>
-    BcLoadingOverlay: DefineComponent<{
-      /** @default 0 */
-      blur?: number
-      /** @default false */
-      contained?: boolean
-      /** @default 0 */
-      delay?: number
-      /** @default 'loading' */
-      icon?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      labels?: Record<string, any>
-      message?: string
-      /** @default 'sm' */
-      messageSize?: string
-      /** @default '3xl' */
-      size?: string
-      target?: string | Record<string, any>
-      /** @default false */
-      visible?: boolean
-      zIndex?: number
+    BcKpi: DefineComponent<BcKpiProps>
+    BcLayout: DefineComponent<BcLayoutProps>
+    BcLazyImage: DefineComponent<BcLazyImageProps>
+    BcList: DefineComponent<BcListProps>
+    BcListItem: DefineComponent<BcListItemProps>
+    BcListItemContent: DefineComponent<BcListItemContentProps>
+    BcListItemContentSubTitle: DefineComponent<BcListItemContentSubTitleProps>
+    BcListItemContentTitle: DefineComponent<BcListItemContentTitleProps>
+    BcListItemIcon: DefineComponent<BcListItemIconProps>
+    BcLoadingOverlay: DefineComponent<BcLoadingOverlayProps & {
       onHidden?: (...args: any[]) => any
       onShown?: (...args: any[]) => any
     }>
-    BcLoremIpsum: DefineComponent<{
-      /** @default 1 */
-      repeats?: number
-      /** @default 'p' */
-      tag?: string
-      /** @default 'sm' */
-      fontSize?: string
-      itemsMargin?: any[]
-    }>
-    BcMeterGroup: DefineComponent<{
-      clickable?: boolean
-      /** @default '6px' */
-      height?: string
-      hint?: string
-      /** @default 'none' */
-      elevation?: string
-      label?: string
-      /** @default false */
-      labelsUppercase?: boolean
-      /** @default 'sm' */
-      meterLabelSize?: string
-      /** @default 'full' */
-      roundness?: string
-    }>
-    BcMeterGroupItem: DefineComponent<{
-      color?: any[]
-      icon?: string
-      label?: string
-      value: string
+    BcLoremIpsum: DefineComponent<BcLoremIpsumProps>
+    BcMeterGroup: DefineComponent<BcMeterGroupProps>
+    BcMeterGroupItem: DefineComponent<BcMeterGroupItemProps & {
       onItemClick?: (...args: any[]) => any
     }>
-    BcMultilineEllipsis: DefineComponent<{
-      lineClamp?: number
-      /** @default 'p' */
-      tag?: string
-    }>
-    BcNavigatorOnline: DefineComponent<{
+    BcMultilineEllipsis: DefineComponent<BcMultilineEllipsisProps>
+    BcNavigatorOnline: DefineComponent<BcNavigatorOnlineProps & {
       onChange?: (...args: any[]) => any
     }>
-    BcNotification: DefineComponent<{
-      /** @default true */
-      bottom?: boolean
-      /** @default 'xl' */
-      elevation?: string
-      margin?: any[]
-      padding?: any[]
-      /** @default true */
-      right?: boolean
-      /** @default '320px' */
-      width?: string
-      /** @default 1000 */
-      zIndex?: number
-    }>
-    BcNumberField: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default true */
-      block?: boolean
-      /** @default false */
-      clearable?: boolean
-      /** @default 'stacked' */
-      controls?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      error?: boolean
-      formatOptions?: Record<string, any>
-      hint?: string
-      icon?: string
-      /** @default 'menu-down' */
-      iconDecrement?: string
-      /** @default 'menu-up' */
-      iconIncrement?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      label?: string
-      labels?: Record<string, any>
-      /** @default false */
-      labelsUppercase?: boolean
-      largeStep?: number
-      locale?: string
-      max?: number
-      min?: number
-      name?: string
-      placeholder?: string
-      prefix?: string
-      /** @default false */
-      readonly?: boolean
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default 1 */
-      step?: number
-      suffix?: string
-      textFieldProps?: Record<string, any>
-      value?: number
-      width?: string
-      /** @default 'left' */
-      xAlign?: string
+    BcNotification: DefineComponent<BcNotificationProps>
+    BcNumberField: DefineComponent<BcNumberFieldProps & {
       'onUpdate:value'?: (...args: any[]) => any
       onChange?: (...args: any[]) => any
     }>
-    BcOrgChart: DefineComponent<{
-      /** @default '40px' */
-      avatarSize?: string
-      /** @default true */
-      avatars?: boolean
-      collapsed?: any[]
-      /** @default true */
-      collapsible?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'sm' */
-      elevation?: string
-      height?: string
-      /** @default 'chevron-up' */
-      iconCollapse?: string
-      /** @default 'chevron-down' */
-      iconExpand?: string
-      /** @default 'loading' */
-      iconLoading?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      /** @default 'children' */
-      itemChildren?: string
-      /** @default 'key' */
-      itemKey?: string
-      /** @default 'parent' */
-      itemParent?: string
-      items?: any[] | Record<string, any>
-      labels?: Record<string, any>
-      /** @default '40px' */
-      levelGap?: string
-      lineColor?: string
-      /** @default 'solid' */
-      lineStyle?: string
-      /** @default '1px' */
-      lineWidth?: string
-      loadChildren?: (...args: any[]) => any
-      /** @default 2 */
-      maxZoom?: number
-      /** @default 0.25 */
-      minZoom?: number
-      /** @default '220px' */
-      nodeMaxWidth?: string
-      /** @default '140px' */
-      nodeMinWidth?: string
-      /** @default 'vertical' */
-      orientation?: string
-      /** @default true */
-      pannable?: boolean
-      /** @default 'md' */
-      roundness?: string
-      selected?: any[]
-      /** @default 'none' */
-      selectionMode?: string
-      /** @default '16px' */
-      siblingGap?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default 'soft' */
-      variant?: string
-      /** @default true */
-      wheelZoom?: boolean
-      /** @default 1 */
-      zoom?: number
+    BcOrgChart: DefineComponent<BcOrgChartProps & {
       'onUpdate:collapsed'?: (...args: any[]) => any
       'onUpdate:selected'?: (...args: any[]) => any
       'onUpdate:zoom'?: (...args: any[]) => any
@@ -2076,124 +3665,14 @@ declare module 'vue' {
       onNodeSelect?: (...args: any[]) => any
       onNodeUnselect?: (...args: any[]) => any
     }>
-    BcOtpInput: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default false */
-      autofocus?: boolean
-      /** @default 1 */
-      borderWidth?: number
-      /** @default 'numeric' */
-      characters?: string | any
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      error?: boolean
-      /** @default 'Character {index} of {length}' */
-      fieldLabel?: string
-      hint?: string
-      /** @default false */
-      inert?: boolean
-      /** @default 4 */
-      length?: number
-      label?: string
-      /** @default false */
-      labelsUppercase?: boolean
-      /** @default false */
-      mask?: boolean
-      /** @default '○' */
-      placeholder?: string
-      /** @default false */
-      readonly?: boolean
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'sm' */
-      fontSize?: string
-      /** @default '–' */
-      separator?: string
-      separators?: any[]
-      /** @default '48px' */
-      size?: string
-      /** @default false */
-      uppercase?: boolean
-      value?: any[]
+    BcOtpInput: DefineComponent<BcOtpInputProps & {
       'onUpdate:value'?: (...args: any[]) => any
       onComplete?: (...args: any[]) => any
     }>
-    BcPager: DefineComponent<{
-      /** @default 'center' */
-      align?: string
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'md' */
-      elevation?: string
-      /** @default false */
-      ellipsis?: boolean
-      /** @default true */
-      firstLastButtons?: boolean
-      /** @default 'medium' */
-      fontWeight?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      icons?: Record<string, any>
-      /** @default false */
-      inert?: boolean
-      labels?: Record<string, any>
-      page: number
-      pages: number
-      /** @default true */
-      prevNextButtons?: boolean
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default 'solid' */
-      variant?: string
-      /** @default 0 */
-      visiblePages?: number
+    BcPager: DefineComponent<BcPagerProps & {
       'onUpdate:page'?: (...args: any[]) => any
     }>
-    BcPedalboard: DefineComponent<{
-      /** @default '#1c1c1c' */
-      cableColor?: string
-      cableColors?: any[]
-      /** @default true */
-      cables?: boolean
-      columns?: number
-      /** @default 'ltr' */
-      direction?: string
-      /** @default 0 */
-      emptySlots?: number
-      /** @default true */
-      endCables?: boolean
-      gaps?: any[]
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default 'guitar-electric' */
-      inputIcon?: string
-      labels?: Record<string, any>
-      /** @default 'speaker-multiple' */
-      outputIcon?: string
-      /** @default false */
-      removable?: boolean
-      /** @default 'delete-outline' */
-      removeIcon?: string
-      /** @default false */
-      reorderable?: boolean
-      /** @default false */
-      selectableSlots?: boolean
-      selectedSlot?: number
-      /** @default '#e8f7ff' */
-      signalColor?: string
-      /** @default false */
-      signalFlow?: boolean
-      /** @default 'md' */
-      size?: string
-      /** @default false */
-      surface?: boolean
+    BcPedalboard: DefineComponent<BcPedalboardProps & {
       onChange?: (...args: any[]) => any
       onClear?: (...args: any[]) => any
       onInputClick?: (...args: any[]) => any
@@ -2205,510 +3684,53 @@ declare module 'vue' {
       'onUpdate:gaps'?: (...args: any[]) => any
       'onUpdate:selectedSlot'?: (...args: any[]) => any
     }>
-    BcPopover: DefineComponent<{
-      anchor?: any
-      /** @default 1 */
-      borderWidth?: number
-      /** @default 150 */
-      closeDelay?: number
-      /** @default true */
-      closeOnClickOutside?: boolean
-      /** @default true */
-      closeOnEscape?: boolean
-      /** @default 0 */
-      dialogBelow?: number
-      /** @default false */
-      disabled?: boolean
-      /** @default 'xl' */
-      elevation?: string
-      /** @default true */
-      flip?: boolean
-      /** @default false */
-      matchAnchorWidth?: boolean
-      maxHeight?: string
-      maxWidth?: string
-      /** @default 8 */
-      offset?: number
-      /** @default 0 */
-      openDelay?: number
-      /** @default 'bottom-start' */
-      placement?: string
-      /** @default 'lg' */
-      roundness?: string
-      /** @default '.bc-app' */
-      teleportTo?: string | boolean
-      /** @default 'click' */
-      trigger?: string
-      /** @default false */
-      visible?: boolean
-      width?: string
-      /** @default 1100 */
-      zIndex?: number
+    BcPopover: DefineComponent<BcPopoverProps & {
       'onUpdate:visible'?: (...args: any[]) => any
     }>
-    BcPricingPlan: DefineComponent<{
-      /** @default 'Get started' */
-      buttonLabel?: string
-      buttonProps?: Record<string, any>
-      color?: string
-      /** @default 'EUR' */
-      currency?: string
-      description?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'none' */
-      elevation?: string
-      /** @default 'check' */
-      featureIcon?: string
-      /** @default 'close' */
-      featureIconExcluded?: string
-      /** @default false */
-      featured?: boolean
-      /** @default 'lg' */
-      featuredElevation?: string
-      /** @default 'Most popular' */
-      featuredLabel?: string
-      features?: any[]
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      labels?: Record<string, any>
-      locale?: string
-      name?: string
-      period?: string
-      periodLabel?: string | Record<string, any>
-      price?: number | string | Record<string, any>
-      priceNote?: string | Record<string, any>
-      roundness?: string
-      value?: string | number
+    BcPricingPlan: DefineComponent<BcPricingPlanProps & {
       onSelect?: (...args: any[]) => any
     }>
-    BcPricingTable: DefineComponent<{
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default true */
-      equalHeight?: boolean
-      /** @default 16 */
-      gap?: number
-      /** @default false */
-      inert?: boolean
-      labels?: Record<string, any>
-      /** @default 200 */
-      minPlanWidth?: number
-      period?: string
-      periods?: any[]
-      /** @default 'outline' */
-      periodsVariant?: string
-      /** @default 'md' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
+    BcPricingTable: DefineComponent<BcPricingTableProps & {
       onSelect?: (...args: any[]) => any
       'onUpdate:period'?: (...args: any[]) => any
     }>
-    BcProgressbar: DefineComponent<{
-      /** @default true */
-      block?: boolean
-      /** @default 100 */
-      comparator?: number
-      /** @default false */
-      disabled?: boolean
-      /** @default 'none' */
-      elevation?: string
-      /** @default '8px' */
-      height?: string
-      hint?: string
-      /** @default 'default' */
-      iconCursor?: string
-      iconLeft?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      iconRight?: string
-      /** @default false */
-      indeterminate?: boolean
-      /** @default false */
-      inert?: boolean
-      label?: string
-      labels?: Record<string, any>
-      /** @default false */
-      labelsUppercase?: boolean
-      /** @default 0 */
-      percentageToFixed?: number
-      /** @default 'secondary' */
-      progressColor?: string
-      /** @default false */
-      reversed?: boolean
-      /** @default 'full' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default 'div' */
-      tag?: string
-      /** @default 0 */
-      value?: number
-      width?: string
+    BcProgressbar: DefineComponent<BcProgressbarProps & {
       'onUpdate:value'?: (...args: any[]) => any
       onIconLeftClick?: (...args: any[]) => any
       onIconRightClick?: (...args: any[]) => any
     }>
-    BcPullToRefresh: DefineComponent<{
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 80 */
-      distance?: number
-      /** @default 'md' */
-      elevation?: string
-      /** @default 'arrow-down' */
-      icon?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      labels?: Record<string, any>
-      /** @default 140 */
-      maxDistance?: number
-      /** @default false */
-      mousePull?: boolean
-      /** @default false */
-      refreshing?: boolean
+    BcPullToRefresh: DefineComponent<BcPullToRefreshProps & {
       onRefresh?: (...args: any[]) => any
       'onUpdate:refreshing'?: (...args: any[]) => any
     }>
-    BcRadio: DefineComponent<{
-      label?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      inert?: boolean
-      value?: string | number
+    BcRadio: DefineComponent<BcRadioProps & {
       'onUpdate:value'?: (...args: any[]) => any
     }>
-    BcRadioGroup: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default true */
-      block?: boolean
-      /** @default false */
-      disabled?: boolean
-      /** @default 'normal' */
-      labelFontWeight?: string
-      /** @default false */
-      labelUppercase?: boolean
-      /** @default 'radiobox-marked' */
-      iconChecked?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default 'radiobox-blank' */
-      iconUnchecked?: string
-      /** @default false */
-      inert?: boolean
-      name: string
-      /** @default 'sm' */
-      size?: string
-      value?: string | number
-      /** @default true */
-      vertical?: boolean
-      /** @default 'left' */
-      xAlign?: string
+    BcRadioGroup: DefineComponent<BcRadioGroupProps & {
       'onUpdate:value'?: (...args: any[]) => any
     }>
-    BcRangeSlider: DefineComponent<{
-      /** @default true */
-      block?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'sm' */
-      fontSize?: string
-      /** @default 8 */
-      height?: number
-      hint?: string
-      /** @default false */
-      inert?: boolean
-      label?: string
-      /** @default false */
-      labelsUppercase?: boolean
-      /** @default 100 */
-      max?: number | string
-      /** @default 0 */
-      min?: number
-      /** @default true */
-      minMaxLabels?: boolean
-      name?: string
-      /** @default true */
-      rounded?: boolean
-      /** @default true */
-      showSelectedRange?: boolean
-      /** @default 1 */
-      step?: number | string
-      /** @default true */
-      tooltip?: boolean
-      /** @default 'solid' */
-      variant?: string
-      width?: string
-      labels?: Record<string, any>
-      value?: any[]
+    BcRangeSlider: DefineComponent<BcRangeSliderProps & {
       'onUpdate:value'?: (...args: any[]) => any
     }>
-    BcRating: DefineComponent<{
-      /** @default false */
-      block?: boolean
-      /** @default '#f59e0b' */
-      colorSelected?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      halfIncrements?: boolean
-      hint?: string
-      /** @default 'star' */
-      icon?: string
-      /** @default 'cancel' */
-      iconNoRating?: string
-      /** @default 'mdi' */
-      iconsProvider?: string
-      /** @default 2 */
-      iconsSize?: number
-      /** @default false */
-      inert?: boolean
-      /** @default 5 */
-      items?: number
-      label?: string
-      labels?: Record<string, any>
-      /** @default false */
-      labelsUppercase?: boolean
-      /** @default false */
-      noRating?: boolean
-      value?: number
+    BcRating: DefineComponent<BcRatingProps & {
       'onUpdate:value'?: (...args: any[]) => any
     }>
-    BcReactiveStyle: DefineComponent<{}>
-    BcSegmentedControl: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default false */
-      block?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'none' */
-      elevation?: string
-      /** @default false */
-      error?: boolean
-      /** @default 'medium' */
-      fontWeight?: string
-      hint?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      items?: any[]
-      label?: string
-      /** @default false */
-      labelsUppercase?: boolean
-      name?: string
-      /** @default 'full' */
-      roundness?: string
-      /** @default 'solid' */
-      selectedVariant?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default false */
-      uppercase?: boolean
-      value?: string | number
-      /** @default 'soft' */
-      variant?: string
-      width?: string
+    BcReactiveStyle: DefineComponent<BcReactiveStyleProps>
+    BcSegmentedControl: DefineComponent<BcSegmentedControlProps & {
       onChange?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
     }>
-    BcSkeletonLoader: DefineComponent<{
-      /** @default 'pulse' */
-      animation?: string
-      /** @default true */
-      block?: boolean
-      /** @default 'secondary' */
-      color?: string
-      /** @default 'md' */
-      elevation?: string
-      /** @default '16px' */
-      height?: string
-      /** @default 'full' */
-      roundness?: string
-      /** @default 'solid' */
-      variant?: string
-    }>
-    BcSlider: DefineComponent<{
-      /** @default true */
-      block?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'sm' */
-      fontSize?: string
-      /** @default 8 */
-      height?: number
-      hint?: string
-      /** @default false */
-      inert?: boolean
-      label?: string
-      /** @default false */
-      labelsUppercase?: boolean
-      /** @default 100 */
-      max?: number | string
-      /** @default 0 */
-      min?: number
-      /** @default true */
-      minMaxLabels?: boolean
-      name?: string
-      /** @default true */
-      rounded?: boolean
-      /** @default true */
-      showSelectedRange?: boolean
-      /** @default 1 */
-      step?: number | string
-      /** @default true */
-      tooltip?: boolean
-      /** @default 'solid' */
-      variant?: string
-      width?: string
-      /** @default 0 */
-      value?: number | string
+    BcSkeletonLoader: DefineComponent<BcSkeletonLoaderProps>
+    BcSlider: DefineComponent<BcSliderProps & {
       'onUpdate:value'?: (...args: any[]) => any
     }>
-    BcSnackbar: DefineComponent<{
-      /** @default true */
-      bottom?: boolean
-      /** @default 'close-circle-outline' */
-      dismissIcon?: string
-      /** @default 'xl' */
-      elevation?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      labels?: Record<string, any>
-      /** @default 3 */
-      offset?: number
-      padding?: any[]
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default '260px' */
-      width?: string
-      /** @default 1000 */
-      zIndex?: number
-    }>
-    BcSparklines: DefineComponent<{
-      /** @default '#ababab' */
-      color?: string
-      /** @default '128px' */
-      height?: string
-      series?: any[]
-      /** @default 2 */
-      strokeWidth?: number
-      /** @default '100%' */
-      width?: string
-    }>
-    BcSpeedDial: DefineComponent<{
-      /** @default 'primary' */
-      color?: string
-      /** @default 'md' */
-      elevation?: string
-      /** @default 'plus' */
-      icon?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      items?: any[]
-      itemsPadding?: any[]
-      label?: string
-      labels?: Record<string, any>
-      /** @default 'static' */
-      position?: string
-      /** @default true */
-      rotateIconOnExpand?: boolean
-      /** @default 'full' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default 'solid' */
-      variant?: string
-      /** @default false */
-      vertical?: boolean
-      /** @default 'left' */
-      xAlign?: string
-      /** @default 'top' */
-      yAlign?: string
-      /** @default 1000 */
-      zIndex?: number
-    }>
-    BcSplitBtn: DefineComponent<{
-      /** @default false */
-      block?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'sm' */
-      elevation?: string
-      /** @default 'medium' */
-      fontWeight?: string
-      /** @default 'chevron-up' */
-      iconCollapse?: string
-      /** @default 'chevron-down' */
-      iconExpand?: string
-      /** @default false */
-      iconHeader?: boolean
-      /** @default 'mdi' */
-      iconsProvider?: string
-      /** @default false */
-      inert?: boolean
-      items?: any[]
-      itemsDropdownWidth?: string
-      /** @default 1100 */
-      itemsZIndex?: number
-      /** @default 'full' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default 'More options' */
-      toggleLabel?: string
-      /** @default true */
-      updateLabelOnValueUpdate?: boolean
-      /** @default false */
-      uppercase?: boolean
-      /** @default 'solid' */
-      variant?: string
-      value: string
-      width?: string
+    BcSnackbar: DefineComponent<BcSnackbarProps>
+    BcSparklines: DefineComponent<BcSparklinesProps>
+    BcSpeedDial: DefineComponent<BcSpeedDialProps>
+    BcSplitBtn: DefineComponent<BcSplitBtnProps & {
       'onUpdate:value'?: (...args: any[]) => any
     }>
-    BcSplitter: DefineComponent<{
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 8 */
-      gutterSize?: number
-      height?: string
-      /** @default false */
-      horizontal?: boolean
-      /** @default false */
-      inert?: boolean
-      /** @default 5 */
-      keyboardStep?: number
-      labels?: Record<string, any>
-      /** @default false */
-      lazy?: boolean
-      /** @default false */
-      pushOtherPanes?: boolean
-      sizes?: any[]
+    BcSplitter: DefineComponent<BcSplitterProps & {
       onPaneCollapse?: (...args: any[]) => any
       onPaneExpand?: (...args: any[]) => any
       onResize?: (...args: any[]) => any
@@ -2716,121 +3738,13 @@ declare module 'vue' {
       onResizeStart?: (...args: any[]) => any
       'onUpdate:sizes'?: (...args: any[]) => any
     }>
-    BcSplitterPane: DefineComponent<{
-      /** @default false */
-      collapsible?: boolean
-      label?: string
-      max?: number
-      min?: number
-      size?: number
-    }>
-    BcStepper: DefineComponent<{
-      /** @default true */
-      actions?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default 'success' */
-      completeColor?: string
-      /** @default 'check' */
-      completeIcon?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      editable?: boolean
-      /** @default 'alert' */
-      errorIcon?: string
-      /** @default 'check' */
-      finishIcon?: string
-      /** @default 'Finish' */
-      finishLabel?: string
-      /** @default 'semibold' */
-      fontWeight?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      /** @default false */
-      keepAlive?: boolean
-      labels?: Record<string, any>
-      /** @default false */
-      labelsUppercase?: boolean
-      /** @default 'chevron-right' */
-      nextIcon?: string
-      /** @default 'Next' */
-      nextLabel?: string
-      /** @default false */
-      nonLinear?: boolean
-      /** @default 'chevron-left' */
-      previousIcon?: string
-      /** @default 'Previous' */
-      previousLabel?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default 0 */
-      step?: number
-      /** @default 'solid' */
-      variant?: string
-      /** @default false */
-      vertical?: boolean
+    BcSplitterPane: DefineComponent<BcSplitterPaneProps>
+    BcStepper: DefineComponent<BcStepperProps & {
       onComplete?: (...args: any[]) => any
       'onUpdate:step'?: (...args: any[]) => any
     }>
-    BcStepperStep: DefineComponent<{
-      beforeLeave?: (...args: any[]) => any
-      /** @default false */
-      complete?: boolean
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      error?: boolean
-      hint?: string
-      icon?: string
-      label: string
-      /** @default true */
-      valid?: boolean
-    }>
-    BcStompBox: DefineComponent<{
-      aspectRatio?: string
-      /** @default false */
-      battleWorn?: boolean
-      /** @default 'primary' */
-      color?: string
-      controls?: any[]
-      /** @default 0 */
-      cents?: number
-      direction?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 0 */
-      expression?: number
-      /** @default 'latch' */
-      footswitch?: string
-      /** @default false */
-      inert?: boolean
-      /** @default true */
-      inputJack?: boolean
-      knobProps?: Record<string, any>
-      labels?: Record<string, any>
-      /** @default '#ff3b1f' */
-      ledColor?: string
-      model?: string
-      name?: string
-      /** @default 'E' */
-      note?: string
-      /** @default false */
-      on?: boolean
-      /** @default true */
-      outputJack?: boolean
-      seed?: number
-      size?: string
-      /** @default false */
-      tapTempo?: boolean
-      tempo?: number
-      textColor?: string
-      /** @default false */
-      ticks?: boolean | number
-      /** @default 'stomp' */
-      type?: string
+    BcStepperStep: DefineComponent<BcStepperStepProps>
+    BcStompBox: DefineComponent<BcStompBoxProps & {
       'onUpdate:on'?: (...args: any[]) => any
       'onUpdate:controls'?: (...args: any[]) => any
       'onUpdate:expression'?: (...args: any[]) => any
@@ -2840,255 +3754,28 @@ declare module 'vue' {
       onExpressionChange?: (...args: any[]) => any
       onHold?: (...args: any[]) => any
     }>
-    BcSvgIcon: DefineComponent<{
-      /** @default false */
-      block?: boolean
-      /** @default '#000000' */
-      color?: string
-      name: string
-      /** @default '24px' */
-      size?: string
-    }>
-    BcSwitcher: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      inert?: boolean
-      /** @default true */
-      block?: boolean
-      /** @default false */
-      checked?: boolean
-      name?: string
-      label?: string
-      /** @default 'normal' */
-      labelFontWeight?: string
-      /** @default 'sm' */
-      labelFontSize?: string
-      /** @default false */
-      labelTruncate?: boolean
-      /** @default false */
-      labelUppercase?: boolean
+    BcSvgIcon: DefineComponent<BcSvgIconProps>
+    BcSwitcher: DefineComponent<BcSwitcherProps & {
       'onUpdate:checked'?: (...args: any[]) => any
     }>
-    BcSystemBar: DefineComponent<{
-      /** @default 100 */
-      battery?: number
-      /** @default true */
-      buttons?: boolean
-      /** @default false */
-      buttonsInteractive?: boolean
-      /** @default false */
-      charging?: boolean
-      color?: string
-      height?: number | string
-      labels?: Record<string, any>
-      locale?: string
-      /** @default false */
-      maximized?: boolean
-      /** @default 'macos' */
-      platform?: string
-      /** @default 4 */
-      signal?: number
-      /** @default 'auto' */
-      theme?: string
-      time?: string
-      title?: string
-      /** @default 'solid' */
-      variant?: string
-      /** @default true */
-      wifi?: boolean
+    BcSystemBar: DefineComponent<BcSystemBarProps & {
       onClose?: (...args: any[]) => any
       onMinimize?: (...args: any[]) => any
       onMaximize?: (...args: any[]) => any
     }>
-    BcTableLayout: DefineComponent<{
-      /** @default true */
-      borderCollapse?: boolean
-      height?: string
-      /** @default false */
-      equalCells?: boolean
-      width?: string
-      yAlign?: string
-      xAlign?: string
-    }>
-    BcTableLayoutCell: DefineComponent<{
-      xAlign?: string
-      yAlign?: string
-      fullWidth?: boolean
-      width?: string
-    }>
-    BcTableLayoutRow: DefineComponent<{}>
-    BcTabs: DefineComponent<{
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      compact?: boolean
-      /** @default 0 */
-      defaultTab?: number
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      inert?: boolean
-      labels?: Record<string, any>
-      /** @default 'chevron-right' */
-      nextIcon?: string
-      /** @default 'chevron-left' */
-      previousIcon?: string
-      /** @default true */
-      scrollable?: boolean
-      /** @default 'sm' */
-      size?: string
-      /** @default false */
-      swipeable?: boolean
-      /** @default 'semibold' */
-      fontWeight?: string
-      /** @default true */
-      uppercase?: boolean
-      /** @default 'mdi' */
-      iconsProvider?: string
-      /** @default 'start' */
-      placement?: string
-      /** @default 3 */
-      selectedTabMarkerHeight?: number
-      tabPanelHeight?: string
-      /** @default 'max-content' */
-      tabsWidth?: string
-      /** @default false */
-      vertical?: boolean
-      /** @default 0 */
-      wrapBelow?: number
+    BcTableLayout: DefineComponent<BcTableLayoutProps>
+    BcTableLayoutCell: DefineComponent<BcTableLayoutCellProps>
+    BcTableLayoutRow: DefineComponent<BcTableLayoutRowProps>
+    BcTabs: DefineComponent<BcTabsProps & {
       'onUpdate:defaultTab'?: (...args: any[]) => any
     }>
-    BcTabsPanel: DefineComponent<{
-      disabled?: boolean
-      icon?: string
-      label?: string
-    }>
-    BcTerminal: DefineComponent<{
-      commands?: Record<string, any>
-      /** @default 'check' */
-      copiedIcon?: string
-      /** @default 'Copied' */
-      copiedLabel?: string
-      /** @default true */
-      copyable?: boolean
-      /** @default 'content-copy' */
-      copyIcon?: string
-      /** @default 'Copy commands' */
-      copyLabel?: string
-      /** @default 'md' */
-      elevation?: string
-      height?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      idlePrompt?: boolean
-      /** @default false */
-      interactive?: boolean
-      labels?: Record<string, any>
-      /** @default 400 */
-      lineDelay?: number
-      lines?: any[]
-      /** @default '$' */
-      prompt?: string
-      /** @default 'md' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      title?: string
-      /** @default true */
-      titleBar?: boolean
-      /** @default false */
-      typing?: boolean
-      /** @default 40 */
-      typingSpeed?: number
+    BcTabsPanel: DefineComponent<BcTabsPanelProps>
+    BcTerminal: DefineComponent<BcTerminalProps & {
       onCommand?: (...args: any[]) => any
       onCopy?: (...args: any[]) => any
       onTypingEnd?: (...args: any[]) => any
     }>
-    BcTextField: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default 'on' */
-      autocomplete?: string
-      /** @default false */
-      autofocus?: boolean
-      /** @default false */
-      autoResize?: boolean
-      /** @default true */
-      block?: boolean
-      /** @default 1 */
-      borderWidth?: number
-      /** @default false */
-      capsLockWarning?: boolean
-      /** @default false */
-      clearable?: boolean
-      cols?: number
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      error?: boolean
-      /** @default 'bc-text-field-error' */
-      errorCssClass?: string
-      hint?: string | number
-      /** @default 'middle' */
-      iconAlign?: string
-      /** @default 'apple-keyboard-caps' */
-      iconCapsLock?: string
-      /** @default 'close' */
-      iconClear?: string
-      /** @default 'default' */
-      iconCursor?: string
-      iconLeft?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default 'eye' */
-      iconReveal?: string
-      iconRight?: string
-      /** @default false */
-      inert?: boolean
-      label?: string | number
-      labels?: Record<string, any>
-      /** @default false */
-      labelsUppercase?: boolean
-      mask?: string | ((...args: any[]) => any)
-      maskPlaceholder?: string
-      maxLength?: number
-      minHeight?: string
-      minLength?: number
-      /** @default false */
-      multiline?: boolean
-      name?: string
-      pattern?: string
-      placeholder?: string
-      /** @default false */
-      readonly?: boolean
-      /** @default 'none' */
-      resize?: string
-      reveal?: boolean
-      /** @default 'sm' */
-      roundness?: string
-      rows?: number
-      /** @default 'sm' */
-      size?: string
-      /** @default false */
-      spellcheck?: boolean
-      strength?: (...args: any[]) => any
-      strengthColors?: any[]
-      /** @default false */
-      strengthMeter?: boolean
-      /** @default 'bc-text-field-touched' */
-      touchedCssClass?: string
-      /** @default 'text' */
-      type?: string
-      /** @default false */
-      unmaskedValue?: boolean
-      value?: string | number
-      width?: string
+    BcTextField: DefineComponent<BcTextFieldProps & {
       'onUpdate:value'?: (...args: any[]) => any
       onIconLeftClick?: (...args: any[]) => any
       onIconRightClick?: (...args: any[]) => any
@@ -3099,403 +3786,37 @@ declare module 'vue' {
       onMaskComplete?: (...args: any[]) => any
       onStrengthChange?: (...args: any[]) => any
     }>
-    BcTextFieldLabel: DefineComponent<{
-      text?: string | number
-      /** @default true */
-      truncate?: boolean
-    }>
-    BcTimeline: DefineComponent<{
-      /** @default 'primary' */
-      color?: string
-      /** @default 4 */
-      barWidth?: number
-      items?: any[]
-      /** @default false */
-      markerClickable?: boolean
-      /** @default 'sm' */
-      markerElevation?: string
-      markerRoundness?: string
-      padding?: any[]
-      paddingVertical?: any[]
-      /** @default true */
-      unselectable?: boolean
-      /** @default 'solid' */
-      variant?: string
-    }>
-    BcTimePicker: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default true */
-      block?: boolean
-      /** @default false */
-      clearable?: boolean
-      /** @default true */
-      closeOnSelect?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default true */
-      editable?: boolean
-      /** @default false */
-      error?: boolean
-      hint?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default false */
-      inert?: boolean
-      label?: string
-      /** @default false */
-      labelsUppercase?: boolean
-      locale?: string
-      name?: string
-      placeholder?: string
-      /** @default 'bottom-start' */
-      placement?: string
-      popoverProps?: Record<string, any>
-      /** @default false */
-      readonly?: boolean
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      textFieldProps?: Record<string, any>
-      /** @default 'solid' */
-      variant?: string
-      /** @default false */
-      visible?: boolean
-      /** @default null */
-      hour12?: boolean
-      /** @default 'clock-outline' */
-      icon?: string
-      labels?: Record<string, any>
-      max?: string
-      min?: string
-      /** @default 1 */
-      minuteStep?: number
-      /** @default 1 */
-      secondStep?: number
-      /** @default false */
-      seconds?: boolean
-      value?: string
-      /** @default 'clock' */
-      view?: string
-      width?: string
+    BcTextFieldLabel: DefineComponent<BcTextFieldLabelProps>
+    BcTimeline: DefineComponent<BcTimelineProps>
+    BcTimePicker: DefineComponent<BcTimePickerProps & {
       onChange?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
     }>
-    BcToolbar: DefineComponent<{
-      /** @default 'secondary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'md' */
-      elevation?: string
-      height?: string
-      /** @default false */
-      inert?: boolean
-      padding?: any[]
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'md' */
-      size?: string
-      /** @default 'solid' */
-      variant?: string
-    }>
-    BcToolbarActions: DefineComponent<{
-      /** @default 'right' */
-      xAlign?: string
-    }>
-    BcToolbarIcon: DefineComponent<{
-      /** @default '40px' */
-      width?: string
-      /** @default 'center' */
-      xAlign?: string
-    }>
-    BcToolbarTitle: DefineComponent<{
-      /** @default 'semibold' */
-      fontWeight?: string
-      /** @default 'w-full' */
-      width?: string
-      /** @default 'left' */
-      xAlign?: string
-    }>
-    BcTooltip: DefineComponent<{
-      /** @default false */
-      dismissible?: boolean
-      /** @default 'close-circle' */
-      dismissIcon?: any
-      /** @default 'secondary' */
-      color?: string
-      /** @default 'xl' */
-      elevation?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default 'top' */
-      placement?: string
-      /** @default true */
-      pointer?: boolean
-      /** @default 'sm' */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      /** @default 'solid' */
-      variant?: string
-      width?: string
-      /** @default 1300 */
-      zIndex?: number
-    }>
-    BcTour: DefineComponent<{
-      /** @default false */
-      allowInteraction?: boolean
-      /** @default true */
-      arrow?: boolean
-      /** @default true */
-      backdrop?: boolean
-      /** @default true */
-      closable?: boolean
-      /** @default false */
-      closeOnBackdrop?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default 'lg' */
-      elevation?: string
-      /** @default true */
-      keyboard?: boolean
-      labels?: Record<string, any>
-      /** @default 6 */
-      padding?: number
-      /** @default 'bottom' */
-      placement?: string
-      /** @default 8 */
-      radius?: number
-      /** @default 'md' */
-      roundness?: string
-      /** @default true */
-      showProgress?: boolean
-      /** @default 'sm' */
-      size?: string
-      /** @default 0 */
-      step?: number
-      steps?: any[]
-      /** @default '.bc-app' */
-      teleportTo?: string | boolean
-      /** @default 'solid' */
-      variant?: string
-      /** @default false */
-      visible?: boolean
-      /** @default '320px' */
-      width?: string
-      /** @default 1050 */
-      zIndex?: number
+    BcToolbar: DefineComponent<BcToolbarProps>
+    BcToolbarActions: DefineComponent<BcToolbarActionsProps>
+    BcToolbarIcon: DefineComponent<BcToolbarIconProps>
+    BcToolbarTitle: DefineComponent<BcToolbarTitleProps>
+    BcTooltip: DefineComponent<BcTooltipProps>
+    BcTour: DefineComponent<BcTourProps & {
       onFinish?: (...args: any[]) => any
       onSkip?: (...args: any[]) => any
       'onUpdate:step'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
     }>
-    BcTreeSelect: DefineComponent<{
-      rules?: any[]
-      /** @default 'blur' */
-      validateOn?: string
-      /** @default true */
-      block?: boolean
-      /** @default false */
-      clearable?: boolean
-      /** @default true */
-      closeOnSelect?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default false */
-      error?: boolean
-      /** @default false */
-      foldersSelectable?: boolean
-      hint?: string
-      /** @default 'chevron-down' */
-      icon?: string
-      iconLeft?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default 'magnify' */
-      iconSearch?: string
-      /** @default false */
-      inert?: boolean
-      items?: any[]
-      label?: string
-      labels?: Record<string, any>
-      /** @default false */
-      labelsUppercase?: boolean
-      loadChildren?: (...args: any[]) => any
-      /** @default 3 */
-      maxLabels?: number
-      /** @default false */
-      multiple?: boolean
-      name?: string
-      /** @default false */
-      openAll?: boolean
-      /** @default '320px' */
-      panelHeight?: string
-      /** @default ' › ' */
-      pathSeparator?: string
-      placeholder?: string
-      /** @default 'bottom-start' */
-      placement?: string
-      popoverProps?: Record<string, any>
-      /** @default false */
-      readonly?: boolean
-      /** @default 'sm' */
-      roundness?: string
-      /** @default false */
-      searchable?: boolean
-      /** @default 'leaf' */
-      selectionMode?: string
-      /** @default true */
-      showIcons?: boolean
-      /** @default false */
-      showPath?: boolean
-      /** @default 'sm' */
-      size?: string
-      textFieldProps?: Record<string, any>
-      treeviewProps?: Record<string, any>
-      value?: string | number | any[]
-      /** @default 'soft' */
-      variant?: string
-      /** @default false */
-      visible?: boolean
-      /** @default '300px' */
-      width?: string
+    BcTreeSelect: DefineComponent<BcTreeSelectProps & {
       onChange?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
     }>
-    BcTreeview: DefineComponent<{
-      /** @default true */
-      activatable?: boolean
-      /** @default true */
-      activatableFolders?: boolean
-      active?: string | number
-      /** @default false */
-      checkboxes?: boolean
-      /** @default 'checkbox-marked-outline' */
-      checkboxesIconChecked?: string
-      /** @default 'checkbox-intermediate' */
-      checkboxesIconIndeterminate?: string
-      /** @default 'checkbox-blank-outline' */
-      checkboxesIconUnchecked?: string
-      /** @default 'primary' */
-      color?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'chevron-right' */
-      iconExpand?: string
-      /** @default 'file' */
-      iconFile?: string
-      /** @default 'folder' */
-      iconFolderClosed?: string
-      /** @default 'folder-open' */
-      iconFolderOpen?: string
-      /** @default 'loading' */
-      iconLoading?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      /** @default '20px' */
-      indent?: string
-      /** @default false */
-      inert?: boolean
-      items?: any[] | Record<string, any>
-      labels?: Record<string, any>
-      loadChildren?: (...args: any[]) => any
-      /** @default false */
-      openAll?: boolean
-      /** @default true */
-      openOnClick?: boolean
-      opened?: any[]
-      /** @default 'md' */
-      roundness?: string
-      /** @default '' */
-      search?: string
-      selected?: any[]
-      /** @default 'leaf' */
-      selectionMode?: string
-      /** @default true */
-      showIconFile?: boolean
-      /** @default true */
-      showIcons?: boolean
-      /** @default 'sm' */
-      size?: string
-      /** @default 'soft' */
-      variant?: string
+    BcTreeview: DefineComponent<BcTreeviewProps & {
       'onUpdate:active'?: (...args: any[]) => any
       'onUpdate:opened'?: (...args: any[]) => any
       'onUpdate:selected'?: (...args: any[]) => any
       onItemClick?: (...args: any[]) => any
     }>
-    BcUpload: DefineComponent<{
-      /** @default true */
-      block?: boolean
-      /** @default true */
-      clearable?: boolean
-      /** @default 'primary' */
-      color?: string
-      /** @default 'danger' */
-      colorFileTooBig?: string
-      /** @default false */
-      disabled?: boolean
-      /** @default 'md' */
-      elevation?: string
-      /** @default '48px' */
-      fileListImageThumbnailSize?: string
-      fileListMaxHeight?: string
-      hint?: string
-      /** @default 'close-circle' */
-      iconClearable?: string
-      /** @default 'file' */
-      iconFile?: string
-      /** @default 'alert' */
-      iconFileTooBig?: string
-      iconLeft?: string
-      /** @default 'mdi' */
-      iconProvider?: string
-      iconRight?: string
-      /** @default false */
-      inert?: boolean
-      /** @default 'Choose File...' */
-      label?: string
-      labels?: Record<string, any>
-      /** @default false */
-      labelsUppercase?: boolean
-      /** @default 'normal' */
-      labelsFontWeight?: string
-      /** @default false */
-      loading?: boolean
-      maxFileSize?: number
-      /** @default 'File too big. Choose a smaller file' */
-      messageFileTooBig?: string
-      mimeTypes?: any[]
-      /** @default false */
-      multiple?: boolean
-      name?: string
-      /** @default "full" */
-      roundness?: string
-      /** @default 'sm' */
-      size?: string
-      sizes?: any[]
-      /** @default 'solid' */
-      variant?: string
-      width?: string
-    }>
-    BcVid: DefineComponent<{
-      src: string
-      /** @default 'Video' */
-      title?: string
-      /** @default 560 */
-      width?: number
-      /** @default 314 */
-      height?: number
-    }>
+    BcUpload: DefineComponent<BcUploadProps>
+    BcVid: DefineComponent<BcVidProps>
   }
 }
 
@@ -3535,6 +3856,7 @@ export declare const BcCollapsible: GlobalComponents['BcCollapsible']
 export declare const BcCollapsibleItem: GlobalComponents['BcCollapsibleItem']
 export declare const BcColorPicker: GlobalComponents['BcColorPicker']
 export declare const BcCommandPalette: GlobalComponents['BcCommandPalette']
+export declare const BcConfirmDialog: GlobalComponents['BcConfirmDialog']
 export declare const BcContainer: GlobalComponents['BcContainer']
 export declare const BcContextMenu: GlobalComponents['BcContextMenu']
 export declare const BcCopyBtn: GlobalComponents['BcCopyBtn']

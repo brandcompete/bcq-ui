@@ -9,7 +9,7 @@
           </span>
         </slot>
         <!-- the message is the status text; without one, screen readers hear labels.loading -->
-        <div v-if="message" :class="[`${baseCss}-message`, makeFontSize(messageSize), 'mt-2', 'px-2']" v-text="message" />
+        <div v-if="shownMessage" :class="[`${baseCss}-message`, makeFontSize(messageSize), 'mt-2', 'px-2']" v-text="shownMessage" />
         <span v-else :class="['sr-only']" v-text="currentLabels.loading" />
       </template>
     </bc-container>
@@ -44,7 +44,10 @@ export default {
     return {
       baseCss: this.componentBaseCss('loading-overlay'),
       // visible, after delay
-      shown: false
+      shown: false,
+      // with event-bus: the shows not hidden yet (bc-loading-overlay:show/hide, $bcq.loading()) and the last message
+      busCount: 0,
+      busMessage: null
     }
   },
   emits: [
@@ -52,7 +55,7 @@ export default {
     'shown'
   ],
   watch: {
-    visible () {
+    isVisible () {
       this.update()
     }
   },
@@ -60,8 +63,15 @@ export default {
     currentLabels () {
       return {
         ...DEFAULT_LABELS,
+        ...this.appDefault('labels'),
         ...this.labels
       }
+    },
+    isVisible () {
+      return this.visible || this.busCount > 0
+    },
+    shownMessage () {
+      return (this.busCount > 0 && this.busMessage) || this.message
     },
     // over one element instead of the viewport
     isContained () {
@@ -106,6 +116,10 @@ export default {
       type: Number,
       default: 0
     },
+    eventBus: {
+      type: Boolean,
+      default: false
+    },
     icon: {
       type: String,
       default: 'loading'
@@ -145,16 +159,37 @@ export default {
   mounted () {
     // the deferred teleport places the overlay after mounting
     this.$nextTick(() => this.update())
+    if (this.eventBus) {
+      const emitter = this.getEmitter()
+      emitter.on('bc-loading-overlay:show', this.onBusShow)
+      emitter.on('bc-loading-overlay:hide', this.onBusHide)
+    }
   },
   beforeUnmount () {
+    const emitter = this.getEmitter()
+    emitter.off('bc-loading-overlay:show', this.onBusShow)
+    emitter.off('bc-loading-overlay:hide', this.onBusHide)
     clearTimeout(this.delayTimer)
     this.release()
   },
   methods: {
+    // counted like the ajax bar's requests: every show needs a hide; { message } replaces the message prop meanwhile
+    onBusShow (options) {
+      this.busCount++
+      if (options && options.message) {
+        this.busMessage = options.message
+      }
+    },
+    onBusHide () {
+      this.busCount = Math.max(0, this.busCount - 1)
+      if (!this.busCount) {
+        this.busMessage = null
+      }
+    },
     // shows after delay (a quick load never flashes), hides at once
     update () {
       clearTimeout(this.delayTimer)
-      if (this.visible) {
+      if (this.isVisible) {
         if (this.shown) {
           return
         }

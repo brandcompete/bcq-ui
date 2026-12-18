@@ -1,3 +1,5 @@
 import BcTableLayout from './table-layout.vue'
+import { withAppDefaults } from '../../utils/defaults.js'
 
-export default BcTableLayout
+// the app's defaults (app.use(BcqUi, { defaults })) for its props; pure: dropped from bundles that don't use it
+export default /*#__PURE__*/ withAppDefaults(BcTableLayout)

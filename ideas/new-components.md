@@ -24,8 +24,7 @@ Noted on 2026-12-08.
 - **Shared validation follow-ups** (`src/bcq-ui/mixins/validation.js`): rules for
   the fields not covered yet (`<bc-rating>`, `<bc-slider>`, `<bc-range-slider>`, `<bc-knob>`, `<bc-upload>`,
   `<bc-color-picker>`); a visible "checking…" state for async rules (`ruleChecking` exists, nothing shows it); a
-  debounce for async rules with `validate-on="input"`; global default messages (with the global defaults idea in
-  `ideas/beyond-components.md`; today `rule-messages` on the form); `<bc-chip-input>` has no `validate()` method
+  debounce for async rules with `validate-on="input"`; `<bc-chip-input>` has no `validate()` method
   (its `validate` prop, which checks single chips, takes the name), only `resetValidation()` and the form's.
 
 `bc-editor`'s validation is under its follow-ups (4.4).

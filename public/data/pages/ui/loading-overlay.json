@@ -55,6 +55,7 @@
         "blur": ["Number", false, 0, "Backdrop blur of the content behind the overlay, in px"],
         "contained": ["Boolean", false, false, "Covers its parent element instead of the whole app: place the overlay inside the card, table or form it covers. A parent with <code>position: static</code> gets <code>position: relative</code> while the overlay is shown"],
         "delay": ["Number", false, 0, "Milliseconds before the overlay shows, so loads that finish sooner never flash it. Hiding is immediate"],
+        "event-bus": ["Boolean", false, false, "Listen to the <code>bc-loading-overlay:show</code>/<code>hide</code> events, which <a href='/api/messages-and-dialogs' v-link><code>$bcq.loading()</code></a> sends: give it to the one overlay over the whole app"],
         "icon": ["String", false, "'loading'", "Spinner <a href='/ui/icon' v-link>icon</a>"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ loading: 'Loading' }</code>, announced while it is visible and there is no <code>message</code>"],
@@ -71,7 +72,9 @@
       "events": {
         "shown": ["-", "Emitted when the overlay shows (after <code>delay</code>)"],
         "hidden": ["-", "Emitted when a shown overlay hides; not when <code>visible</code> went back to <code>false</code> within the <code>delay</code>"],
-        "default": ["Default" ,"Default JavaScript events"]
+        "default": ["Default" ,"Default JavaScript events"],
+        "bc-loading-overlay:show": ["Object", "<a href='/api/event-bus' v-link>Event bus</a>, listened to with <code>event-bus</code>: shows the overlay, with <code>{ message }</code> instead of the <code>message</code> prop; counted, so every show needs its hide"],
+        "bc-loading-overlay:hide": ["undefined", "<a href='/api/event-bus' v-link>Event bus</a>, listened to with <code>event-bus</code>: hides the overlay after the last show"]
       },
       "methods": {}
     }

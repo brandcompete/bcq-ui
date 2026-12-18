@@ -52,6 +52,7 @@ export default {
     currentLabels () {
       return {
         ...DEFAULT_LABELS,
+        ...this.appDefault('labels'),
         ...this.labels
       }
     },
@@ -62,7 +63,8 @@ export default {
       const offset = this.offset
       return [
         baseCss,
-        this.makeUiColorVariant(message ? message.color : 'primary', message ? message.variant : 'solid'),
+        // a message may give only one of them (e.g. { color: 'success' })
+        this.makeUiColorVariant((message && message.color) || 'primary', (message && message.variant) || 'solid'),
         this.makeElevation(this.elevation),
         this.makeFontSize(this.size),
         this.makeBorderRadius(this.roundness),

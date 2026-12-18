@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "pageTitle": "Theme Builder for Vue3",
+    "keywords": [
+      "theme", "theming", "createTheme", "applyTheme", "themeToCss", "brand color", "custom color", "colors", "palette", "contrast", "wcag", "accessibility", "design tokens", "dark theme", "white label"
+    ],
+    "links": [
+      "documentation",
+      "api"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/theme-builder.md",
+      "title": "theme-builder",
+      "language": "javascript",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/api/theme-builder.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
+    }]
+  },
+  "documentation": {
+    "theming": {
+      "props": {},
+      "slots": {},
+      "events": {},
+      "methods": {
+        "createTheme(colors, options)": ["Object", "The 18 CSS variables of each color (solid, soft, outline and ghost backgrounds, texts and outlines, light and dark), e.g. <code>createTheme({ primary: '#3366ff', brand: '#ff6a00' })</code>. A color is any CSS color, or <code>{ light, dark }</code> for both themes' solid colors. Names other than the <a href='/content/colors' v-link>built-in colors</a> are custom colors (lowercase letters, digits, dashes) for <code>color=\"brand\"</code>. Every text reaches <code>options.contrast</code> (4.5, WCAG AA) on its background; a solid color is used as given unless no text could, then moved as little as needed. <code>options.background</code>: <code>{ light, dark }</code>, the page backgrounds"],
+        "applyTheme(theme, target)": ["Function", "Sets a theme (or base colors) on <code>target</code>, by default the page's root element; custom colors' classes go into a <code>&lt;style&gt;</code>. Returns a function removing it all again. Popovers and dialogs render at the app's root, so a theme set on one element doesn't reach them"],
+        "themeToCss(theme, selector)": ["String", "The theme as CSS, <code>:root { ... }</code>, for your copy of <code>variables.css</code>, followed by the classes of the custom colors"],
+        "contrastRatio(a, b)": ["Number", "The WCAG contrast ratio of two CSS colors, 1 to 21"],
+        "app.use(BcqUi, { theme })": ["-", "<code>theme</code>: base colors or a <code>createTheme()</code> result, applied to the page at startup (also an option of <a href='/api/global-defaults' v-link>BcqDefaults</a>)"]
+      }
+    }
+  }
+}

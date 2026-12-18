@@ -145,6 +145,7 @@ export default {
         minutes: 'Minutes',
         seconds: 'Seconds',
         period: 'AM/PM',
+        ...this.appDefault('labels'),
         ...this.labels
       }
     },

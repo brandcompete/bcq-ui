@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "pageTitle": "Global Defaults for Vue3",
+    "keywords": [
+      "defaults", "global defaults", "app.use", "options", "locale", "translation", "i18n", "labels", "rule messages", "validation messages", "BcqDefaults", "configuration", "theme defaults"
+    ],
+    "links": [
+      "documentation",
+      "api"
+    ]
+  },
+  "config": {
+    "roundness": ["none", "xs", "sm", "md", "lg", "xl", "full"],
+    "sizes": ["xs", "sm", "md", "lg"],
+    "codeFiles": [{
+      "uri": "/code/global-defaults.md",
+      "title": "global-defaults",
+      "language": "javascript",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/code/global-defaults-auto-import.md",
+      "title": "global-defaults-auto-import",
+      "language": "javascript",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/api/global-defaults.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
+    }]
+  },
+  "documentation": {
+    "app.use(BcqUi, options)": {
+      "props": {
+        "locale": ["String", false, "", "The <code>locale</code> of every component that has one (<a href='/ui/calendar' v-link>calendar</a>, the date and time pickers, <a href='/forms/number-field' v-link>number field</a>, ...) unless its tag or <code>defaults</code> set one; without it, the browser's"],
+        "theme": ["Object", false, "", "Base colors (or a <code>createTheme()</code> result), applied to the page at startup: <code>{ primary: '#3366ff', brand: '#ff6a00' }</code>, see the <a href='/api/theme-builder' v-link>theme builder</a>"],
+        "rule-messages": ["Object", false, "", "<a href='/forms/text-field' v-link>Validation</a> messages by rule for every field (<code>required</code>, <code>email</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>minItems</code>, <code>maxItems</code>, <code>pattern</code>, <code>minStrength</code>, <code>invalid</code>), with <code>{name}</code> placeholders; an <a href='/forms/async-form' v-link>async form</a>'s <code>rule-messages</code> and a rule's own <code>message</code> still win"],
+        "defaults": ["Object", false, "", "Prop defaults by component, <code>{ BcBtn: { roundness: 'sm' }, 'bc-text-field': { clearable: true } }</code> (either name form, props camelCase or kebab-case), and <code>'*'</code> for every component that has the prop. Used wherever the tag doesn't set the prop, also for the components inside others (a date picker's calendar). <code>labels</code> are merged under a tag's own <code>labels</code>, so a tag can change one text and keep the rest. Function props can't get a default"]
+      },
+      "slots": {},
+      "events": {},
+      "methods": {
+        "BcqDefaults": ["Plugin", "A named export: the same options for an app without <code>app.use(BcqUi)</code> (auto-import), <code>app.use(BcqDefaults, options)</code>. Calling both merges the options"]
+      }
+    }
+  }
+}

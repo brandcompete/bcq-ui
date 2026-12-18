@@ -34,8 +34,3 @@ Status: **done** (3.26.0, 2026-12-18). Docs page: `/api/event-bus`, the first pa
   "listened to"/"emitted"), and the docs check requires them. Bus names are written out in the components (no
   names kept in `data`), so the check can read them. The snackbar, notification and speed dial now remove their
   listeners when unmounted.
-
-## Open
-
-- A typed `this.$bcq` API on top of the bus (`ideas/beyond-components.md`, section 1) would be the API category's next
-  page.

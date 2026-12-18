@@ -263,7 +263,8 @@ const TREADLE_DRAG_DISTANCE = 160
 const FINE_FACTOR = 10
 const TREADLE_TILT = 14
 
-// the library's colors; any other value is a CSS color
+// the library's colors; other names that aren't CSS colors are custom theme colors (createTheme()), anything else
+// is a CSS color
 const UI_COLORS = [
   'primary',
   'secondary',
@@ -411,6 +412,7 @@ export default {
     currentLabels () {
       return {
         ...DEFAULT_LABELS,
+        ...this.appDefault('labels'),
         ...this.labels
       }
     },
@@ -509,7 +511,8 @@ export default {
       return this.size || this.chain?.size || 'md'
     },
     isUiColor () {
-      return UI_COLORS.includes(this.color)
+      const isCssColor = typeof CSS !== 'undefined' && CSS.supports ? CSS.supports('color', this.color) : true
+      return UI_COLORS.includes(this.color) || !isCssColor
     },
     wearPattern () {
       const seed = this.seed ?? hash(`${this.name}|${this.model}|${this.color}`)

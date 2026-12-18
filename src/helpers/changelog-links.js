@@ -7,6 +7,11 @@ const NAME_PATTERN = /(?<![\w-])(bc|v)-[a-z0-9]+(?:-[a-z0-9]+)*(?![\w-])/g
 // tags whose text is never linked: code, links, preformatted text
 const SKIPPED_TAGS = ['a', 'code', 'pre']
 
+// components documented on a page of another name (the api pages), linked there while that page exists
+const OTHER_PAGES = {
+  'confirm-dialog': '/api/messages-and-dialogs'
+}
+
 // { 'range-slider': '/forms/range-slider', ... } for components, { ripple: '/directives/ripple', ... } for directives
 const makePageMaps = (paths) => {
   const components = {}
@@ -20,6 +25,11 @@ const makePageMaps = (paths) => {
       directives[name] = path
     } else if (['content', 'ui', 'forms'].includes(category) && !components[name]) {
       components[name] = path
+    }
+  })
+  Object.keys(OTHER_PAGES).forEach(name => {
+    if (!components[name] && paths.map(String).includes(OTHER_PAGES[name])) {
+      components[name] = OTHER_PAGES[name]
     }
   })
   return { components, directives }

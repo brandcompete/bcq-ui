@@ -1,3 +1,5 @@
 import BcNavigatorOnline from './navigator-online.vue'
+import { withAppDefaults } from '../../utils/defaults.js'
 
-export default BcNavigatorOnline
+// the app's defaults (app.use(BcqUi, { defaults })) for its props; pure: dropped from bundles that don't use it
+export default /*#__PURE__*/ withAppDefaults(BcNavigatorOnline)

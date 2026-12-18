@@ -3838,6 +3838,55 @@
           ]
         },
         {
+          "name": "BcConfirmDialog",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcConfirmDialog"
+          },
+          "description": "`this.$bcq` shows the app-wide components in one line: `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`, and the Promise-based `await confirm('Delete this file?')` and `await prompt({ title: 'Rename', value })`, which replace a hand-written dialog for every yes/no question or single value. It is a layer over the <a href=\"https://bcq-ui.brandcompete.com/api/event-bus/\">event bus</a>, so it needs the components on the page once, usually in `App.vue`: the <a href=\"https://bcq-ui.brandcompete.com/ui/snackbar/\">snackbar</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/notification/\">notification</a>, a <a href=\"https://bcq-ui.brandcompete.com/ui/loading-overlay/\">loading overlay</a> with `event-bus`, and `<bc-confirm-dialog>`, which answers the calls one at a time.",
+          "doc-url": "https://bcq-ui.brandcompete.com/api/messages-and-dialogs/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The title bar and confirm button color, unless a call has its own. One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code> of the calls' <code>icon</code>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults (so a partial object works, e.g. for translations): <code>{ confirm: 'OK', cancel: 'Cancel', confirmTitle: 'Confirm', promptTitle: 'Enter a value' }</code>; the titles name a dialog for screen readers when a call has no <code>title</code>"
+            },
+            {
+              "name": "max-width",
+              "type": "string",
+              "default": "'480px'",
+              "description": "CSS <code>max-width</code> of the dialog"
+            },
+            {
+              "name": "min-width",
+              "type": "string",
+              "default": "'320px'",
+              "description": "CSS <code>min-width</code> of the dialog, at most the screen's width"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "answer",
+                "description": "A call was answered: <code>{ type, value }</code>, <code>type</code> being <code>'confirm'</code> or <code>'prompt'</code>"
+              }
+            ]
+          }
+        },
+        {
           "name": "BcContainer",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -7329,6 +7378,12 @@
               "type": "number",
               "default": "0",
               "description": "Milliseconds before the overlay shows, so loads that finish sooner never flash it. Hiding is immediate"
+            },
+            {
+              "name": "event-bus",
+              "type": "boolean",
+              "default": "false",
+              "description": "Listen to the <code>bc-loading-overlay:show</code>/<code>hide</code> events, which <a href='https://bcq-ui.brandcompete.com/api/messages-and-dialogs/'><code>$bcq.loading()</code></a> sends: give it to the one overlay over the whole app"
             },
             {
               "name": "icon",

@@ -36,6 +36,20 @@ app.use(BcqUi)
   `event-bus.md`), which `app.use(BcqUi)` creates unless the app set one. Apps without `app.use(BcqUi)` create it
   themselves: `app.config.globalProperties.$emitter = createEmitter()` (`import { createEmitter } from
   '@martin.ivanov.brandcompete/bcq-ui'`).
+- `this.$bcq` (created by `app.use(BcqUi)`, else `createBcqApi(app)`) shows the app-wide components in one line:
+  `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`/`loading(false)`, `await confirm('Delete?')`
+  (true/false), `await prompt({ title, value })` (text or null). Each needs its component rendered once in `App.vue`:
+  `<bc-snackbar />`, `<bc-notification />`, `<bc-loading-overlay event-bus />`, `<bc-confirm-dialog />`
+  (`messages-and-dialogs.md`). Prefer `confirm()`/`prompt()` over writing a dialog for a yes/no question.
+- App-wide settings go to `app.use(BcqUi, { locale, ruleMessages, defaults: { '*': {...}, BcBtn: {...} } })` (or
+  `app.use(BcqDefaults, ...)` with auto-import) instead of repeating a prop on every tag; translated `labels` there are
+  merged under a tag's own (`global-defaults.md`).
+- Brand colors: `createTheme({ primary: '#3366ff', brand: '#ff6a00' })` generates every variable of a color with
+  readable text; apply it with `app.use(BcqUi, { theme })` or `applyTheme()`. New names (`brand`) work in every `color`
+  prop (`theme-builder.md`).
+- Dates are ISO strings (`'2026-12-18'`), times 24-hour strings (`'09:30'`). To show or read them as the pickers do,
+  import the helpers instead of a date library: `formatDate`, `parseDate`, `localeFormat`, `formatTime`, `parseTime`,
+  `toDate`, `toIso`, `addDays`, `addMonths`, `daysBetween`, `isoWeek` (`date-and-time-helpers.md`).
 - Smaller bundles: instead of `app.use(BcqUi)`, import components by name (`import { BcBtn, vTooltip } from
   '@martin.ivanov.brandcompete/bcq-ui'`) or let `unplugin-vue-components` import them with
   `BcqUiResolver()` from `@martin.ivanov.brandcompete/bcq-ui/resolver`.
@@ -203,4 +217,8 @@ app.use(BcqUi)
 
 ### API
 
+- [Date and Time Helpers](date-and-time-helpers.md) `date and time helpers`: The functions the date, time and date-time pickers use to read and show their values, exported for your own code, so a date in a table or a summary looks exactly like the one in…
 - [Event Bus](event-bus.md) `$emitter`: The event bus, `this.$emitter`, drives the library's app-wide components: you show a snackbar, a notification, a tooltip or a context menu by emitting an event, and dropdowns or…
+- [Global Defaults](global-defaults.md) `app.use(BcqUi, options)`: The options of `app.use(BcqUi, options)` set the app's defaults once instead of on every tag: a `locale` for every calendar, picker and number field, validation `ruleMessages`,…
+- [Messages and Dialogs](messages-and-dialogs.md) `$bcq`, `bc-confirm-dialog`: `this.$bcq` shows the app-wide components in one line: `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`, and the Promise-based `await confirm('Delete this file?')`…
+- [Theme Builder](theme-builder.md) `theming`: `createTheme()` turns a few base colors into the 18 CSS variables each color has in `variables.css` (solid, soft, outline and ghost, light and dark), computed in OKLCH so the…

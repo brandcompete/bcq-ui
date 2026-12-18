@@ -147,20 +147,23 @@ function readComponent (vueFile) {
 function render (components) {
   const quote = s => (/^[A-Za-z_$][\w$]*$/.test(s) ? s : `'${s}'`)
 
-  const blocks = components.map(c => {
+  // each component's props as an interface of its own (BcBtnProps), used for the component and for the app's defaults
+  const propInterfaces = components.map(c => {
     const lines = []
-
     c.props.forEach(p => {
-      if (p.default) lines.push(`      /** @default ${p.default} */`)
-      lines.push(`      ${quote(p.name)}${p.required ? '' : '?'}: ${p.type}`)
+      if (p.default) lines.push(`  /** @default ${p.default} */`)
+      lines.push(`  ${quote(p.name)}${p.required ? '' : '?'}: ${p.type}`)
     })
-    c.emits.forEach(e => {
-      lines.push(`      ${quote(handlerName(e))}?: (...args: any[]) => any`)
-    })
-
     return lines.length
-      ? `    ${c.name}: DefineComponent<{\n${lines.join('\n')}\n    }>`
-      : `    ${c.name}: DefineComponent<{}>`
+      ? `export interface ${c.name}Props {\n${lines.join('\n')}\n}`
+      : `export interface ${c.name}Props {}`
+  })
+
+  const blocks = components.map(c => {
+    const handlers = c.emits.map(e => `      ${quote(handlerName(e))}?: (...args: any[]) => any`)
+    return handlers.length
+      ? `    ${c.name}: DefineComponent<${c.name}Props & {\n${handlers.join('\n')}\n    }>`
+      : `    ${c.name}: DefineComponent<${c.name}Props>`
   })
 
   return [
@@ -168,6 +171,13 @@ function render (components) {
     '// Regenerate with: npm run bcq:types (also part of npm run build:bundle)',
     '',
     "import type { DefineComponent, Directive, GlobalComponents } from 'vue'",
+    '',
+    ...propInterfaces,
+    '',
+    '/** The app\'s defaults by component: app.use(BcqUi, { defaults: { BcBtn: { roundness: \'sm\' } } }) */',
+    'export interface BcqComponentDefaults {',
+    ...components.map(c => `  ${c.name}?: Partial<${c.name}Props>`),
+    '}',
     '',
     "declare module 'vue' {",
     '  export interface GlobalComponents {',

@@ -1,3 +1,5 @@
 import BcRadioGroup from './radio-group.vue'
+import { withAppDefaults } from '../../utils/defaults.js'
 
-export default BcRadioGroup
+// the app's defaults (app.use(BcqUi, { defaults })) for its props; pure: dropped from bundles that don't use it
+export default /*#__PURE__*/ withAppDefaults(BcRadioGroup)

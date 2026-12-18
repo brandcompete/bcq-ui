@@ -140,7 +140,11 @@ const PageBcShortcut = () => import('../pages/directives/shortcut.vue')
 const PageBcTooltipDirective = () => import('../pages/directives/tooltip.vue')
 
 // api
+const PageBcDateAndTimeHelpers = () => import('../pages/api/date-and-time-helpers.vue')
 const PageBcEventBus = () => import('../pages/api/event-bus.vue')
+const PageBcGlobalDefaults = () => import('../pages/api/global-defaults.vue')
+const PageBcMessagesAndDialogs = () => import('../pages/api/messages-and-dialogs.vue')
+const PageBcThemeBuilder = () => import('../pages/api/theme-builder.vue')
 
 // category pages
 import PageBcCategoryPage from '../pages/category.vue'
@@ -192,6 +196,31 @@ const routes = [{
   icon: 'apps',
   name: 'PageBcApp',
   meta: meta.app
+}, {
+  // also listed in getting started (as /content/app): the api routes further down are the ones the router matches
+  path: '/api/global-defaults',
+  component: PageBcGlobalDefaults,
+  render: true,
+  category: 'getting-started',
+  icon: 'tune-variant',
+  name: 'PageBcGlobalDefaults',
+  meta: meta.globalDefaults
+}, {
+  path: '/api/theme-builder',
+  component: PageBcThemeBuilder,
+  render: true,
+  category: 'getting-started',
+  icon: 'palette-outline',
+  name: 'PageBcThemeBuilder',
+  meta: meta.themeBuilder
+}, {
+  path: '/api/event-bus',
+  component: PageBcEventBus,
+  render: true,
+  category: 'getting-started',
+  icon: 'transit-connection-variant',
+  name: 'PageBcEventBus',
+  meta: meta.eventBus
 }, {
   path: '/getting-started/publishing',
   component: PageBcPublishing,
@@ -1241,6 +1270,14 @@ const routes = [{
   name: 'PageBcTooltipDirective',
   meta: meta.tooltipDirective
 }, {
+  path: '/api/date-and-time-helpers',
+  component: PageBcDateAndTimeHelpers,
+  render: true,
+  category: 'api',
+  icon: 'calendar-clock',
+  name: 'PageBcDateAndTimeHelpers',
+  meta: meta.dateAndTimeHelpers
+}, {
   path: '/api/event-bus',
   component: PageBcEventBus,
   render: true,
@@ -1248,6 +1285,30 @@ const routes = [{
   icon: 'transit-connection-variant',
   name: 'PageBcEventBus',
   meta: meta.eventBus
+}, {
+  path: '/api/global-defaults',
+  component: PageBcGlobalDefaults,
+  render: true,
+  category: 'api',
+  icon: 'tune-variant',
+  name: 'PageBcGlobalDefaults',
+  meta: meta.globalDefaults
+}, {
+  path: '/api/messages-and-dialogs',
+  component: PageBcMessagesAndDialogs,
+  render: true,
+  category: 'api',
+  icon: 'message-alert-outline',
+  name: 'PageBcMessagesAndDialogs',
+  meta: meta.messagesAndDialogs
+}, {
+  path: '/api/theme-builder',
+  component: PageBcThemeBuilder,
+  render: true,
+  category: 'api',
+  icon: 'palette-outline',
+  name: 'PageBcThemeBuilder',
+  meta: meta.themeBuilder
 }, {
   // moved from the ui category (3.23.0)
   path: '/ui/editor',

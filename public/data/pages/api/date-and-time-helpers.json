@@ -1,0 +1,46 @@
+{
+  "meta": {
+    "pageTitle": "Date and Time Helpers for Vue3",
+    "keywords": [
+      "date", "time", "formatDate", "parseDate", "formatTime", "parseTime", "localeFormat", "date format", "locale", "iso date", "week number", "date utilities", "no date library"
+    ],
+    "links": [
+      "documentation",
+      "api"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/date-and-time-helpers.md",
+      "title": "date-helpers",
+      "language": "javascript",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/api/date-and-time-helpers.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
+    }]
+  },
+  "documentation": {
+    "date and time helpers": {
+      "props": {},
+      "slots": {},
+      "events": {},
+      "methods": {
+        "localeFormat(locale)": ["String", "The locale's numeric date pattern, e.g. <code>'dd.MM.yyyy'</code> for <code>de-DE</code>, <code>'MM/dd/yyyy'</code> for <code>en-US</code>; without a locale, the browser's. The pickers' default <code>format</code>"],
+        "formatDate(iso, format)": ["String | null", "<code>'2026-12-18'</code> → <code>'18.12.2026'</code> with <code>'dd.MM.yyyy'</code> (tokens <code>yyyy</code>, <code>yy</code>, <code>MM</code>, <code>M</code>, <code>dd</code>, <code>d</code>); without a format, the browser locale's"],
+        "parseDate(text, format)": ["String | null", "Typed text in the format → an ISO date, or <code>null</code> when it isn't a real date; as lenient as the <a href='/forms/date-picker' v-link>date picker</a>'s field (single digits, two-digit years, spaces around separators)"],
+        "toDate(iso)": ["Date | null", "An ISO date → a <code>Date</code> at local midnight (<code>new Date('2026-12-18')</code> is UTC midnight, the day before in the Americas)"],
+        "toIso(date)": ["String | null", "A <code>Date</code> → its local date as an ISO string"],
+        "addDays(iso, days)": ["String | null", "The date <code>days</code> later (earlier when negative)"],
+        "addMonths(iso, months)": ["String | null", "The date <code>months</code> later, keeping the day where it can: <code>'2026-01-31'</code> + 1 = <code>'2026-02-28'</code>"],
+        "daysBetween(a, b)": ["Number | null", "Whole days from <code>a</code> to <code>b</code>, negative when <code>b</code> is earlier"],
+        "isoWeek(date)": ["Number | null", "The ISO 8601 week number of an ISO date or a <code>Date</code>"],
+        "formatTime(time, options)": ["String | null", "<code>'21:30'</code> → <code>'21:30'</code>, or <code>'9:30 PM'</code> where the locale has a 12-hour clock (its own AM/PM words and order). <code>options</code>: <code>{ locale, hour12, seconds }</code>"],
+        "parseTime(text, options)": ["String | null", "Typed text (<code>'9'</code>, <code>'930'</code>, <code>'9:30'</code>, <code>'9.30 pm'</code>, the locale's AM/PM words) → <code>'21:30'</code>, or <code>null</code>; as the <a href='/forms/time-picker' v-link>time picker</a>'s field. <code>options</code>: <code>{ locale, seconds }</code> (<code>seconds</code> keeps them: <code>'21:30:15'</code>)"]
+      }
+    }
+  }
+}

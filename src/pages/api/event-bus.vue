@@ -51,6 +51,8 @@ import props from '../../mixins/props.js'
 
 // the newest entries kept in the log
 const LOG_SIZE = 50
+// the event this.log() sends to the page console (src/mixins/methods.js)
+const PAGE_CONSOLE_EVENT = 'page-console:message'
 
 // the event's data on one line: elements, events and components by name, objects without loops
 function describe (data) {
@@ -137,6 +139,11 @@ export default {
       this.$emitter.on(this.listenedEvent, this.onCustomEvent)
     },
     onAnyEvent (type, data) {
+      // the page console's own event: logging it would log the log again, forever
+      if (type === PAGE_CONSOLE_EVENT) {
+        return
+      }
+      this.log(`@${type}`, 'this.$emitter', data === undefined ? null : data)
       this.eventCount++
       this.events = [{
         id: this.eventCount,

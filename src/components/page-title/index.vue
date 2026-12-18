@@ -62,7 +62,11 @@ const SOURCE_CATEGORIES = [
 
 // the API pages' source files
 const API_SOURCES = {
-  'event-bus': 'src/bcq-ui/utils/emitter.js'
+  'date-and-time-helpers': 'src/bcq-ui/utils/dates.js',
+  'event-bus': 'src/bcq-ui/utils/emitter.js',
+  'global-defaults': 'src/bcq-ui/utils/defaults.js',
+  'messages-and-dialogs': 'src/bcq-ui/utils/api.js',
+  'theme-builder': 'src/bcq-ui/utils/theme.js'
 }
 
 export default {

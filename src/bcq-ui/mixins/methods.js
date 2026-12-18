@@ -1,7 +1,20 @@
 import { appEmitter } from '../utils/emitter.js'
+import { SETTINGS_KEY, appDefault } from '../utils/defaults.js'
 
 const methods = {
+  // the app's settings (app.use(BcqUi, { locale, defaults })), null without any
+  inject: {
+    bcqSettings: {
+      from: SETTINGS_KEY,
+      default: null
+    }
+  },
   methods: {
+    // the app's default for one of this component's props (undefined without one); props the tag doesn't set get it
+    // anyway, this is for merging, e.g. the app's labels under the tag's own
+    appDefault (prop) {
+      return appDefault(this.bcqSettings, this.$options.name, prop)
+    },
     // the app's event bus (this.$emitter): the app's own, the one app.use(BcqUi) created, or (components imported
     // without the plugin) one created on first use; read on every call, see appEmitter()
     getEmitter () {
