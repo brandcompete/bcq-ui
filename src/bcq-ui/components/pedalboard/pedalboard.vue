@@ -101,6 +101,10 @@ const DEFAULT_LABELS = {
 const END_SIZE = 4.5
 const END_INSET = 3
 
+// a pedal's width with its two jacks, in em (the stomp box's --bc-stomp-box-width, 13em, plus 2 × (0.75em + 0.3125em)):
+// narrower boards scale the em base down so one fits (fitScale)
+const UNIT_WIDTH = 15.125
+
 // the cables, in units of the chain's font size (the pedals are sized in em too): width, how far a cable to the next
 // row runs out beside the row, and the radius of its corners
 const CABLE_WIDTH = 0.65
@@ -178,7 +182,10 @@ export default {
       // mirrors v-model:selected-slot: the selected empty slot's number (from 1), or null
       currentSelectedSlot: this.selectedSlot ?? null,
       // a pedal's size (px) and its enclosure's place in it, for the empty slots; until measured, a md pedal's
-      pedalSize: null
+      pedalSize: null,
+      // below 1 when the board is too narrow for one pedal and its padding at its size: the factor every size of the
+      // board and its pedals is scaled by (--bc-pedalboard-scale), so nothing gets squeezed
+      fitScale: 1
     }
   },
   emits: [
@@ -310,6 +317,9 @@ export default {
     componentStyle () {
       const style = {
         '--bc-pedalboard-cable': this.cableColor
+      }
+      if (this.fitScale < 1) {
+        style['--bc-pedalboard-scale'] = this.fitScale
       }
       const size = this.pedalSize
       if (this.columns > 0 && size) {
@@ -528,6 +538,7 @@ export default {
         width: round(origin.width),
         height: round(origin.height)
       }
+      this.measureFitScale()
       this.measurePedalSize()
       const paths = []
       const endPoints = {}
@@ -601,6 +612,25 @@ export default {
         [toX, to.y],
         [to.x, to.y]
       ], CORNER_RADIUS * unit)
+    },
+    // the scale at which the widest pedal and the board's padding fit into its width (the sizes at scale 1 are the
+    // measured ones divided by the current scale; the width doesn't depend on it, so this settles at once)
+    measureFitScale () {
+      const root = this.$el
+      const scale = this.fitScale
+      const rootStyle = getComputedStyle(root)
+      const padding = (parseFloat(rootStyle.paddingLeft) || 0) + (parseFloat(rootStyle.paddingRight) || 0)
+      const widest = Math.max(0, ...this.pedals.map(pedal => {
+        const element = pedal.element()
+        return element ? (parseFloat(getComputedStyle(element).fontSize) || 0) * UNIT_WIDTH : 0
+      }))
+      const needed = (widest + padding) / scale
+      const width = root.clientWidth
+      const fit = needed > 0 && width > 0 && width < needed ? Math.floor(width / needed * 1000) / 1000 : 1
+      if (fit !== scale) {
+        this.fitScale = fit
+        this.scheduleMeasure()
+      }
     },
     // the first pedal's size and its enclosure's place in it, for the empty slots (only written when it changed)
     measurePedalSize () {
@@ -1218,27 +1248,27 @@ export default {
 
 .bc-pedalboard.bc-pedalboard-xs
 {
-  font-size: 0.625rem;
+  font-size: calc(0.625rem * var(--bc-pedalboard-scale, 1));
 }
 
 .bc-pedalboard.bc-pedalboard-sm
 {
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--bc-pedalboard-scale, 1));
 }
 
 .bc-pedalboard.bc-pedalboard-md
 {
-  font-size: 1rem;
+  font-size: calc(1rem * var(--bc-pedalboard-scale, 1));
 }
 
 .bc-pedalboard.bc-pedalboard-lg
 {
-  font-size: 1.25rem;
+  font-size: calc(1.25rem * var(--bc-pedalboard-scale, 1));
 }
 
 .bc-pedalboard.bc-pedalboard-xl
 {
-  font-size: 1.5rem;
+  font-size: calc(1.5rem * var(--bc-pedalboard-scale, 1));
 }
 
 .bc-pedalboard .bc-pedalboard-cables

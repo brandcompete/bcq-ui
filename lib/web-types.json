@@ -8616,7 +8616,7 @@
               "name": "size",
               "type": "string",
               "default": "'md'",
-              "description": "<code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code> or <code>xl</code>: the size of the gaps and cables, and of the pedals without a <code>size</code> of their own"
+              "description": "<code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code> or <code>xl</code>: the size of the gaps and cables, and of the pedals without a <code>size</code> of their own; a board too narrow for one pedal scales everything down to fit"
             },
             {
               "name": "surface",

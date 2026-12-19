@@ -716,6 +716,9 @@ export default {
         focusSwitch: () => this.$refs.footswitch?.focus()
       }
       this.chain.registerPedal(this.registration)
+    } else {
+      // pedals live only inside a board: alone they get no cables, scaling or moving, and that isn't supported
+      console.warn('[bcq-ui] <bc-stomp-box> must be placed inside a <bc-pedalboard>')
     }
   },
   beforeUnmount () {
@@ -1015,27 +1018,27 @@ export default {
 
 .bc-stomp-box.bc-stomp-box-xs
 {
-  font-size: 0.625rem;
+  font-size: calc(0.625rem * var(--bc-pedalboard-scale, 1));
 }
 
 .bc-stomp-box.bc-stomp-box-sm
 {
-  font-size: 0.8rem;
+  font-size: calc(0.8rem * var(--bc-pedalboard-scale, 1));
 }
 
 .bc-stomp-box.bc-stomp-box-md
 {
-  font-size: 1rem;
+  font-size: calc(1rem * var(--bc-pedalboard-scale, 1));
 }
 
 .bc-stomp-box.bc-stomp-box-lg
 {
-  font-size: 1.25rem;
+  font-size: calc(1.25rem * var(--bc-pedalboard-scale, 1));
 }
 
 .bc-stomp-box.bc-stomp-box-xl
 {
-  font-size: 1.5rem;
+  font-size: calc(1.5rem * var(--bc-pedalboard-scale, 1));
 }
 
 .bc-app-theme-dark .bc-stomp-box
