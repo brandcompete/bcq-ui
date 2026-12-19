@@ -198,7 +198,7 @@ app.use(BcqUi)
 - [Text Field](text-field.md) `bc-text-field`: Our `bc-text-field component` is an HTML input/textarea on steroids, designed to handle almost any text-entry scenario with a single, consistent API.
 - [Time Picker](time-picker.md) `bc-time-picker`: The `time-picker` component is a text field that opens a clock face, or scrollable columns for hours, minutes and optionally seconds with `view="columns"`, in a popover, bound…
 - [Tree Select](tree-select.md) `bc-tree-select`: `Tree Select` is a form component for choosing from a hierarchy: a category, a location, a team member or a folder.
-- [Upload](upload.md) `bc-upload`: Our async file uploader is using the HTML5 Blobs and FileReader API.
+- [Upload](upload.md) `bc-upload`: The `upload` component picks files with a button or a drop zone they can be dragged onto (folders too) or pasted into, and lists them with image thumbnails or icons by type, as a…
 
 ### Directives
 

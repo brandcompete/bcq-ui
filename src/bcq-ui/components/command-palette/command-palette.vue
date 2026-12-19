@@ -1,7 +1,7 @@
 <template>
   <!-- rendered from the first opening on: the teleport target (inside .bc-app by default) surely exists by then -->
   <teleport v-if="rendered" :to="teleportTo || 'body'" :disabled="!teleportTo" defer>
-    <transition :name="baseCss">
+    <transition :name="baseCss" @before-leave="onOverlayLeave">
       <bc-container
         v-if="isVisible"
         v-scroll-lock
@@ -131,7 +131,7 @@ import BcDivider from '../divider/divider.vue'
 import BcIcon from '../icon/icon.vue'
 import BcKbd from '../kbd/kbd.vue'
 import BcTextField from '../text-field/text-field.vue'
-import ScrollLock from '../../directives/scroll-lock.js'
+import ScrollLock, { releaseScrollLock } from '../../directives/scroll-lock.js'
 
 const DEFAULT_LABELS = {
   dialog: 'Command palette',
@@ -455,6 +455,10 @@ export default {
     document.removeEventListener('keydown', this.onDocumentKeyDown)
   },
   methods: {
+    // the page is free as soon as the overlay starts closing, not when its leave transition ends
+    onOverlayLeave (element) {
+      releaseScrollLock(element)
+    },
     setVisible (value, emit = true) {
       if (value === this.isVisible) {
         return
@@ -723,6 +727,13 @@ export default {
 .bc-command-palette-leave-active
 {
   transition: opacity 0.15s ease;
+}
+
+/* closing: the overlay stays rendered while it fades out, but no longer catches clicks */
+.bc-command-palette-leave-active,
+.bc-command-palette-leave-active *
+{
+  pointer-events: none !important;
 }
 
 .bc-command-palette-enter-active .bc-command-palette-panel,

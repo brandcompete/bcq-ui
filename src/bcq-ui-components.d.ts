@@ -3284,8 +3284,14 @@ export interface BcTreeviewProps {
   variant?: string
 }
 export interface BcUploadProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default true */
+  autoUpload?: boolean
   /** @default true */
   block?: boolean
+  capture?: string
   /** @default true */
   clearable?: boolean
   /** @default 'primary' */
@@ -3293,15 +3299,29 @@ export interface BcUploadProps {
   /** @default 'danger' */
   colorFileTooBig?: string
   /** @default false */
+  directory?: boolean
+  /** @default false */
   disabled?: boolean
+  /** @default false */
+  dropZone?: boolean
+  /** @default '180px' */
+  dropZoneHeight?: string
   /** @default 'md' */
   elevation?: string
+  fileIcons?: Record<string, any>
   /** @default '48px' */
   fileListImageThumbnailSize?: string
+  /** @default 'list' */
+  fileListLayout?: string
   fileListMaxHeight?: string
+  /** @default '120px' */
+  fileTileSize?: string
+  files?: any[]
   hint?: string
   /** @default 'close-circle' */
   iconClearable?: string
+  /** @default 'cloud-upload-outline' */
+  iconDropZone?: string
   /** @default 'file' */
   iconFile?: string
   /** @default 'alert' */
@@ -3309,30 +3329,38 @@ export interface BcUploadProps {
   iconLeft?: string
   /** @default 'mdi' */
   iconProvider?: string
+  /** @default 'refresh' */
+  iconRetry?: string
   iconRight?: string
+  /** @default 0.85 */
+  imageQuality?: number
   /** @default false */
   inert?: boolean
   /** @default 'Choose File...' */
   label?: string
   labels?: Record<string, any>
-  /** @default false */
-  labelsUppercase?: boolean
   /** @default 'normal' */
   labelsFontWeight?: string
   /** @default false */
+  labelsUppercase?: boolean
+  /** @default false */
   loading?: boolean
   maxFileSize?: number
-  /** @default 'File too big. Choose a smaller file' */
+  maxFiles?: number
+  maxImageDimension?: number
   messageFileTooBig?: string
   mimeTypes?: any[]
   /** @default false */
   multiple?: boolean
   name?: string
-  /** @default "full" */
+  /** @default 3 */
+  parallelUploads?: number
+  /** @default 'full' */
   roundness?: string
   /** @default 'sm' */
   size?: string
   sizes?: any[]
+  upload?: (...args: any[]) => any
   /** @default 'solid' */
   variant?: string
   width?: string
@@ -3818,7 +3846,16 @@ declare module 'vue' {
       'onUpdate:selected'?: (...args: any[]) => any
       onItemClick?: (...args: any[]) => any
     }>
-    BcUpload: DefineComponent<BcUploadProps>
+    BcUpload: DefineComponent<BcUploadProps & {
+      'onUpdate:files'?: (...args: any[]) => any
+      onFiles?: (...args: any[]) => any
+      onClear?: (...args: any[]) => any
+      onReject?: (...args: any[]) => any
+      onUploadStart?: (...args: any[]) => any
+      onUploadSuccess?: (...args: any[]) => any
+      onUploadError?: (...args: any[]) => any
+      onUploadComplete?: (...args: any[]) => any
+    }>
     BcVid: DefineComponent<BcVidProps>
   }
 }

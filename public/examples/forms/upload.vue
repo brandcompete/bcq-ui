@@ -2,29 +2,35 @@
   <bc-container :class="['p-4']">
     <bc-grid>
       <bc-grid-col :span="12" :md="6" :class="['p-2']">
+        <!-- a drop zone uploading the photos as they are added: upload() stands in for a request -->
         <bc-upload
-          label="Choose images..."
-          hint="PNG, JPEG or GIF, up to 300 KB each"
+          v-model:files="photos"
+          label="Choose photos"
+          hint="Images up to 2 MB, at most six; large photos are scaled down first"
           icon-left="image"
-          :mime-types="['image/png', 'image/jpeg', 'image/gif']"
-          :max-file-size="300000"
+          drop-zone
           multiple
-          @files="onFiles"
-          @clear="onClear" />
-        <p :class="['mt-2', 'opacity-70']">{{ files.length ? files.map(file => file.name).join(', ') : 'No files selected' }}</p>
+          file-list-layout="grid"
+          :mime-types="['image/*']"
+          :max-file-size="2000000"
+          :max-files="6"
+          :max-image-dimension="1600"
+          :upload="upload"
+          @upload-complete="onComplete" />
+        <p :class="['mt-2', 'opacity-70']">{{ status }}</p>
       </bc-grid-col>
       <bc-grid-col :span="12" :md="6" :class="['p-2']">
         <bc-upload
+          v-model:files="cv"
           label="Upload your CV (PDF)"
           hint="Up to 1 MB"
           icon-left="file-pdf-box"
           color="discovery"
           variant="soft"
           roundness="sm"
-          :mime-types="['application/pdf']"
-          :max-file-size="1000000"
-          @files="onCv" />
-        <p :class="['mt-2', 'opacity-70']">{{ cv ? `${cv.name} (${Math.round(cv.size / 1024)} KB)` : 'No file selected' }}</p>
+          :mime-types="['.pdf']"
+          :max-file-size="1000000" />
+        <p :class="['mt-2', 'opacity-70']">{{ cv.length ? `${cv[0].name} (${Math.round(cv[0].size / 1024)} KB)` : 'No file selected' }}</p>
       </bc-grid-col>
       <bc-grid-col :span="12" :md="6" :class="['p-2']">
         <bc-upload label="Uploading..." color="success" loading />
@@ -40,20 +46,32 @@ export default {
   name: 'PageExample',
   data () {
     return {
-      files: [],
-      cv: null
+      photos: [],
+      cv: [],
+      status: 'Nothing uploaded yet'
     }
   },
   methods: {
-    // the events carry a FileList
-    onFiles (fileList) {
-      this.files = Array.from(fileList)
+    // send the file with fetch or axios in a real app; here the progress is made up
+    upload (file, { signal, onProgress }) {
+      return new Promise((resolve, reject) => {
+        let progress = 0
+        const timer = setInterval(() => {
+          progress = Math.min(1, progress + 0.1)
+          onProgress(progress)
+          if (progress === 1) {
+            clearInterval(timer)
+            resolve({ name: file.name })
+          }
+        }, 150)
+        signal.addEventListener('abort', () => {
+          clearInterval(timer)
+          reject(new Error('Cancelled'))
+        })
+      })
     },
-    onClear () {
-      this.files = []
-    },
-    onCv (fileList) {
-      this.cv = fileList.length ? fileList[0] : null
+    onComplete ({ uploaded, failed }) {
+      this.status = `Uploaded: ${uploaded.length}, failed: ${failed.length}`
     }
   }
 }

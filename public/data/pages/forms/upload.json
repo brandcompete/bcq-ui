@@ -38,6 +38,12 @@
     "labelsUppercase": false,
     "labelsFontWeight": "normal",
     "loading": false,
+    "dropZone": false,
+    "grid": false,
+    "simulateUploads": false,
+    "resizeImages": false,
+    "validationDescription": "The rules check the array of added files: <code>required</code>, then <code>minItems</code> and <code>maxItems</code> (which let an empty value through). Files of other types never reach the rules: <code>mime-types</code> keeps them out of the list.",
+    "validationCode": "/code/upload-validation.md",
     "showIconLeft": true,
     "showIconRight": false,
     "roundness": "full",
@@ -66,7 +72,8 @@
           "image/bmp",
           "image/svg+xml"
         ],
-        "maxFileSize": 300000
+        "maxFileSize": 300000,
+        "maxFiles": 6
       },
       {
         "label": "Browse for PDF File(s)...",
@@ -76,51 +83,87 @@
           "application/pdf",
           "application/x-pdf"
         ],
-        "maxFileSize": 1e+6
+        "maxFileSize": 1e+6,
+        "maxFiles": 3
       }
     ]
   },
   "documentation": {
     "bc-upload": {
       "props": {
+        "<code>v-model:</code>files": ["Array", false, "undefined", "The added files, an array of <code>File</code>s (files refused by a check stay out of it). Set it to list files or to <code>[]</code> to empty the list"],
+        "auto-upload": ["Boolean", false, true, "With <code>upload</code>: uploads added files right away; when off, <code>uploadAll()</code> starts them"],
         "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
-        "clearable": ["Boolean", false, true, "Allow users to remove single files or fully reset the <code>FileList</code>"],
+        "capture": ["String", false, "undefined", "The <code>capture</code> attribute for phones: <code>'environment'</code> (back camera) or <code>'user'</code> (front camera) opens the camera instead of the files"],
+        "clearable": ["Boolean", false, true, "Shows a button removing all files and a remove button per file (files that weren't added and uploads running can always be removed)"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
-        "color-file-too-big": ["String", false, "'danger'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
+        "color-file-too-big": ["String", false, "'danger'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the files that weren't added (too big, wrong type, too many) or whose upload failed"],
+        "directory": ["Boolean", false, false, "Chooses a whole folder and adds the files in it (each listed with its path); dropped folders are always read"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "drop-zone": ["Boolean", false, false, "Shows a dashed area to drag files onto, with the browse button inside (files can be dropped onto the button too, and pasted while the field has the focus)"],
+        "drop-zone-height": ["String", false, "'180px'", "The drop zone's <code>min-height</code>"],
         "elevation": ["String", false, "'md'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "file-icons": ["Object", false, "{}", "Icons by kind of file, merged over the defaults: <code>{ image: 'file-image', pdf: 'file-pdf-box', video: 'file-video', audio: 'file-music', archive: 'folder-zip', word: 'file-word', excel: 'file-excel', powerpoint: 'file-powerpoint', text: 'file-document', code: 'file-code' }</code>; other files get <code>icon-file</code>"],
         "file-list-image-thumbnail-size": ["String", false, "'48px'", "Size of the image thumbnail previews in the selected files list"],
+        "file-list-layout": ["String", false, "'list'", "<code>'list'</code>, or <code>'grid'</code>: tiles with the image itself or a big icon"],
         "file-list-max-height": ["String", false, "undefined", "Optional <code>max-height</code> of the file list"],
+        "file-tile-size": ["String", false, "'120px'", "The smallest width of a tile in the <code>grid</code> layout"],
         "hint": ["String", false, "undefined", "Optional component hint, rendered at the bottom"],
         "icon-clearable": ["String", false, "'close-circle'", "Clearable icon"],
+        "icon-drop-zone": ["String", false, "'cloud-upload-outline'", "The drop zone's icon"],
         "icon-file": ["String", false, "'file'", "Generic file icon for the file list if selected item is not of image type"],
-        "icon-file-too-big": ["String", false, "'alert'", "Generic alert icon for the file list if selected item is too big"],
+        "icon-file-too-big": ["String", false, "'alert'", "The icon of a file that wasn't added"],
         "icon-left": ["String", false, "undefined", "Optional left icon"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
+        "icon-retry": ["String", false, "'refresh'", "The icon of the button uploading a failed file again"],
         "icon-right": ["String", false, "undefined", "Optional right icon"],
+        "image-quality": ["Number", false, 0.85, "With <code>max-image-dimension</code>: the JPEG/WebP quality of the scaled images, from 0 to 1"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
-        "label": ["String", false, "'Choose File...'", "Component label"],
-        "labels": ["Object", false, "{}", "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ clear: 'Remove all files', remove: 'Remove {name}' }</code>, the names of the clear button and of each file's remove button"],
+        "label": ["String", false, "'Choose File...'", "The browse button's text"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults (so a partial object works, e.g. for translations): <code>{ clear: 'Remove all files', remove: 'Remove {name}', cancel: 'Cancel the upload of {name}', retry: 'Upload {name} again', progress: 'Uploading {name}', dropZone: 'Drag and drop files here, or paste them', dropActive: 'Drop the files to add them', tooBig: 'Too big: at most {max}', notAllowed: 'This type of file is not accepted', tooMany: 'Not added: at most {max} files', added: 'Files added: {count}', notAdded: 'Not added: {name}, {message}', uploading: 'Uploading…', uploaded: 'Uploaded', failed: 'Upload failed' }</code>"],
         "labels-font-weight": ["String", false, "'normal'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
         "labels-uppercase": ["Boolean", false, false, "Sets all of the component labels to uppercase"],
         "loading": ["Boolean", false, false, "Sets the component to <code>inert</code> and shows a loading indicator"],
-        "max-file-size": ["Number", false, "undefined", "Validates the selected file(s) by byte-size"],
-        "message-file-too-big": ["String", false, "'File too big. Choose a smaller file'", "Message if <code>max-file-size</code> was exceeded"],
-        "mime-types": ["Array", false, "[]", "Array of accepted mime-types"],
-        "multiple": ["Boolean", false, false, "Allows multiple file selection"],
-        "name": ["String", false, "undefined", "Optional HTML <code>name</code> attribute"],
+        "max-file-size": ["Number", false, "undefined", "The largest file in bytes; larger files aren't added (checked after <code>max-image-dimension</code> scaled the images)"],
+        "max-files": ["Number", false, "undefined", "With <code>multiple</code>: the most files the list takes; more aren't added"],
+        "max-image-dimension": ["Number", false, "undefined", "Scales JPEG, PNG and WebP images down in the browser before adding them, so their longer side is at most this many pixels"],
+        "message-file-too-big": ["String", false, "undefined", "Deprecated, use <code>labels.tooBig</code>: replaces the message of a file over <code>max-file-size</code>"],
+        "mime-types": ["Array", false, "[]", "The accepted types, as in the <code>accept</code> attribute: mime types (<code>'image/png'</code>), wildcards (<code>'image/*'</code>) or extensions (<code>'.pdf'</code>); other files aren't added"],
+        "multiple": ["Boolean", false, false, "Allows several files; each new choice adds to the list (the same file isn't added twice). Without it a new choice replaces the file"],
+        "name": ["String", false, "undefined", "The input's <code>name</code>: a plain form submit sends the listed files"],
+        "parallel-uploads": ["Number", false, 3, "With <code>upload</code>: how many files upload at the same time"],
         "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> options, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "rules": ["Array", false, "[]", "Validation rules for the array of added files, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>), objects (<code>{ minItems: 2, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "size": ["String", false, "'sm'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> <code>font-size</code> treatments"],
         "sizes": ["Array", false, "[ 'Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB' ]", "Byte-size units"],
+        "upload": ["Function", false, "undefined", "Uploads a file: <code>(file, { signal, onProgress }) =&gt; Promise</code>. The component never sends anything itself; call <code>onProgress(loaded, total)</code> (or with a fraction from 0 to 1) for the progress bar, which runs indeterminate otherwise, and stop when the <code>AbortSignal</code> aborts (the file was removed). A rejection marks the file failed (its <code>message</code> shown) with a retry button"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"],
         "width": ["String", false, "undefined", "Component CSS <code>width</code> in any supported unit"]
       },
-      "slots": {},
-      "events": {
-        "files": ["FileList", "Emitted on file(s) selection or file removal"],
-        "clear": ["Empty FileList", "Emitted on component reset"]
+      "slots": {
+        "drop-zone": ["The drop zone's content above the buttons, with <code>{ dragging, browse }</code>"],
+        "file": ["A file's text in the list or under its tile, with <code>{ file, name, size, status, progress, error, preview, remove, retry }</code>; <code>status</code> is <code>null</code>, <code>'queued'</code>, <code>'uploading'</code>, <code>'done'</code> or <code>'failed'</code>"]
       },
-      "methods": {}
+      "events": {
+        "update:files": ["Array", "Emitted on updating the <code>v-model:files</code>"],
+        "files": ["FileList", "Emitted with the added files whenever they change"],
+        "clear": ["Empty FileList", "Emitted when the list is emptied"],
+        "reject": ["Array", "Files that weren't added: <code>[{ file, reason, message }]</code>, <code>reason</code> being <code>'tooBig'</code>, <code>'notAllowed'</code> or <code>'tooMany'</code>"],
+        "upload-start": ["Object", "<code>{ file }</code>, when its upload starts"],
+        "upload-success": ["Object", "<code>{ file, response }</code>, <code>response</code> being what the <code>upload</code> Promise resolved to"],
+        "upload-error": ["Object", "<code>{ file, error }</code>, when the <code>upload</code> Promise rejected"],
+        "upload-complete": ["Object", "<code>{ uploaded, failed }</code> (arrays of files), when no upload is queued or running any more"]
+      },
+      "methods": {
+        "browse()": ["undefined", "Opens the file dialog"],
+        "clear()": ["undefined", "Removes every file, cancelling running uploads"],
+        "focus()": ["undefined", "Focuses the browse button"],
+        "getFiles()": ["Array", "A copy of the added files"],
+        "uploadAll()": ["undefined", "Uploads every file not uploaded yet, the failed ones included"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
+      }
     }
   }
 }

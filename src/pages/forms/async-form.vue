@@ -182,6 +182,10 @@
                   </template>
                   <bc-upload
                     v-if="field.input === 'upload'"
+                    v-model:files="field['model:files']"
+                    :name="field.name"
+                    :hint="field.hint"
+                    :rules="field.rules"
                     :label="field.label"
                     :color="field.color"
                     :mime-types="field.mimeTypes"
@@ -192,7 +196,7 @@
                   </bc-container>
                   <template v-if="modelKey(field)">
                     <bc-divider :class="['my-2']" />
-                    <code-chunk :class="['text-center', 'word-break-all']">v-{{ modelKey(field) }}: {{ JSON.stringify(field[modelKey(field)]) }}</code-chunk>
+                    <code-chunk :class="['text-center', 'word-break-all']">v-{{ modelKey(field) }}: {{ modelText(field) }}</code-chunk>
                   </template>
                 </bc-card-text>
               </bc-card>
@@ -276,6 +280,12 @@ export default {
     // the field's v-model key in the config, e.g. model:value or model:checked (the upload has none)
     modelKey (field) {
       return Object.keys(field).find(key => key.startsWith('model:')) || null
+    },
+    // files show their names (JSON.stringify gives {} for a File)
+    modelText (field) {
+      const key = this.modelKey(field)
+      const value = field[key]
+      return JSON.stringify(key === 'model:files' ? value.map(file => file.name) : value)
     },
     // the city field's suggestions: Open-Meteo's free geocoding API (no key needed)
     loadCities (query) {

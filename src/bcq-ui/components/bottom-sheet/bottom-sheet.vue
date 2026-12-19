@@ -1,7 +1,7 @@
 <template>
   <!-- rendered from the first opening on: the teleport target (inside .bc-app by default) surely exists by then -->
   <teleport v-if="rendered" :to="teleportTo || 'body'" :disabled="!teleportTo" defer>
-    <transition :name="`${baseCss}-backdrop`">
+    <transition :name="`${baseCss}-backdrop`" @before-leave="onOverlayLeave">
       <bc-container
         v-if="isVisible && modal"
         v-scroll-lock
@@ -77,7 +77,7 @@ import methods from '../../mixins/methods'
 import BcBtn from '../btn/btn.vue'
 import BcCard from '../card/card.vue'
 import BcContainer from '../container/container.vue'
-import ScrollLock from '../../directives/scroll-lock.js'
+import ScrollLock, { releaseScrollLock } from '../../directives/scroll-lock.js'
 
 const DEFAULT_LABELS = {
   dialog: 'Bottom sheet',
@@ -338,6 +338,10 @@ export default {
     window.removeEventListener('resize', this.onResize)
   },
   methods: {
+    // the page is free as soon as the overlay starts closing, not when its leave transition ends
+    onOverlayLeave (element) {
+      releaseScrollLock(element)
+    },
     // snap points: '50%' and '50vh' are shares of the viewport height, numbers and 'px' are pixels
     toPixels (point) {
       if (typeof point === 'number') {
@@ -707,6 +711,14 @@ export default {
 .bc-bottom-sheet-leave-active
 {
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* closing: the overlay stays rendered while it fades out, but no longer catches clicks */
+.bc-bottom-sheet-leave-active,
+.bc-bottom-sheet-leave-active *,
+.bc-bottom-sheet-backdrop-leave-active
+{
+  pointer-events: none !important;
 }
 
 .bc-bottom-sheet-enter-from,

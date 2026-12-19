@@ -13471,9 +13471,15 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcUpload"
           },
-          "description": "Our async file uploader is using the HTML5 <a href=\"https://developer.mozilla.org/en-US/docs/Web/API/Blob\" target=\"_blank\" rel=\"noopener\">Blobs</a> and <a href=\"https://developer.mozilla.org/en-US/docs/Web/API/FileReader\" target=\"_blank\" rel=\"noopener\">FileReader API</a>. Built on top of our <a href=\"https://bcq-ui.brandcompete.com/ui/btn/\">button</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/list/\">list</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icon</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/avatar/\">avatar</a> and <a href=\"https://bcq-ui.brandcompete.com/ui/card/\">card</a> components, it is fully customizable and offers plenty of options such as mime-type check, preview, multiple/single upload, <a rel=\"noopener\" href=\"https://www.gbmb.org/kb-to-bytes\" target=\"_blank\">max-filesize</a> and custom validation messages.",
+          "description": "The <code>upload</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">component</a> picks files with a button or a drop zone they can be dragged onto (folders too) or pasted into, and lists them with image thumbnails or icons by type, as a list or a grid. <code>v-model:files</code> holds the added files; <code>mime-types</code>, <code>max-file-size</code> and <code>max-files</code> keep others out with a message, and large photos can be scaled down first. Give it an <code>upload</code> function returning a Promise and it shows each file's progress, with cancel and retry; the component never sends anything itself. It takes the shared <a href=\"https://bcq-ui.brandcompete.com/forms/async-form/\">validation rules</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/forms/upload/",
           "props": [
+            {
+              "name": "auto-upload",
+              "type": "boolean",
+              "default": "true",
+              "description": "With <code>upload</code>: uploads added files right away; when off, <code>uploadAll()</code> starts them"
+            },
             {
               "name": "block",
               "type": "boolean",
@@ -13481,10 +13487,15 @@
               "description": "Render as <code>block</code> or <code>inline-block</code> level element"
             },
             {
+              "name": "capture",
+              "type": "string",
+              "description": "The <code>capture</code> attribute for phones: <code>'environment'</code> (back camera) or <code>'user'</code> (front camera) opens the camera instead of the files"
+            },
+            {
               "name": "clearable",
               "type": "boolean",
               "default": "true",
-              "description": "Allow users to remove single files or fully reset the <code>FileList</code>"
+              "description": "Shows a button removing all files and a remove button per file (files that weren't added and uploads running can always be removed)"
             },
             {
               "name": "color",
@@ -13496,7 +13507,13 @@
               "name": "color-file-too-big",
               "type": "string",
               "default": "'danger'",
-              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>"
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the files that weren't added (too big, wrong type, too many) or whose upload failed"
+            },
+            {
+              "name": "directory",
+              "type": "boolean",
+              "default": "false",
+              "description": "Chooses a whole folder and adds the files in it (each listed with its path); dropped folders are always read"
             },
             {
               "name": "disabled",
@@ -13505,10 +13522,28 @@
               "description": "Sets the component to disabled"
             },
             {
+              "name": "drop-zone",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a dashed area to drag files onto, with the browse button inside (files can be dropped onto the button too, and pasted while the field has the focus)"
+            },
+            {
+              "name": "drop-zone-height",
+              "type": "string",
+              "default": "'180px'",
+              "description": "The drop zone's <code>min-height</code>"
+            },
+            {
               "name": "elevation",
               "type": "string",
               "default": "'md'",
               "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+            },
+            {
+              "name": "file-icons",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Icons by kind of file, merged over the defaults: <code>{ image: 'file-image', pdf: 'file-pdf-box', video: 'file-video', audio: 'file-music', archive: 'folder-zip', word: 'file-word', excel: 'file-excel', powerpoint: 'file-powerpoint', text: 'file-document', code: 'file-code' }</code>; other files get <code>icon-file</code>"
             },
             {
               "name": "file-list-image-thumbnail-size",
@@ -13517,9 +13552,26 @@
               "description": "Size of the image thumbnail previews in the selected files list"
             },
             {
+              "name": "file-list-layout",
+              "type": "string",
+              "default": "'list'",
+              "description": "<code>'list'</code>, or <code>'grid'</code>: tiles with the image itself or a big icon"
+            },
+            {
               "name": "file-list-max-height",
               "type": "string",
               "description": "Optional <code>max-height</code> of the file list"
+            },
+            {
+              "name": "file-tile-size",
+              "type": "string",
+              "default": "'120px'",
+              "description": "The smallest width of a tile in the <code>grid</code> layout"
+            },
+            {
+              "name": "files",
+              "type": "any[]",
+              "description": "The added files, an array of <code>File</code>s (files refused by a check stay out of it). Set it to list files or to <code>[]</code> to empty the list"
             },
             {
               "name": "hint",
@@ -13533,6 +13585,12 @@
               "description": "Clearable icon"
             },
             {
+              "name": "icon-drop-zone",
+              "type": "string",
+              "default": "'cloud-upload-outline'",
+              "description": "The drop zone's icon"
+            },
+            {
               "name": "icon-file",
               "type": "string",
               "default": "'file'",
@@ -13542,7 +13600,7 @@
               "name": "icon-file-too-big",
               "type": "string",
               "default": "'alert'",
-              "description": "Generic alert icon for the file list if selected item is too big"
+              "description": "The icon of a file that wasn't added"
             },
             {
               "name": "icon-left",
@@ -13556,9 +13614,21 @@
               "description": "Component <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."
             },
             {
+              "name": "icon-retry",
+              "type": "string",
+              "default": "'refresh'",
+              "description": "The icon of the button uploading a failed file again"
+            },
+            {
               "name": "icon-right",
               "type": "string",
               "description": "Optional right icon"
+            },
+            {
+              "name": "image-quality",
+              "type": "number",
+              "default": "0.85",
+              "description": "With <code>max-image-dimension</code>: the JPEG/WebP quality of the scaled images, from 0 to 1"
             },
             {
               "name": "inert",
@@ -13570,13 +13640,13 @@
               "name": "label",
               "type": "string",
               "default": "'Choose File...'",
-              "description": "Component label"
+              "description": "The browse button's text"
             },
             {
               "name": "labels",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ clear: 'Remove all files', remove: 'Remove {name}' }</code>, the names of the clear button and of each file's remove button"
+              "description": "Texts, merged over the defaults (so a partial object works, e.g. for translations): <code>{ clear: 'Remove all files', remove: 'Remove {name}', cancel: 'Cancel the upload of {name}', retry: 'Upload {name} again', progress: 'Uploading {name}', dropZone: 'Drag and drop files here, or paste them', dropActive: 'Drop the files to add them', tooBig: 'Too big: at most {max}', notAllowed: 'This type of file is not accepted', tooMany: 'Not added: at most {max} files', added: 'Files added: {count}', notAdded: 'Not added: {name}, {message}', uploading: 'Uploading…', uploaded: 'Uploaded', failed: 'Upload failed' }</code>"
             },
             {
               "name": "labels-font-weight",
@@ -13599,36 +13669,57 @@
             {
               "name": "max-file-size",
               "type": "number",
-              "description": "Validates the selected file(s) by byte-size"
+              "description": "The largest file in bytes; larger files aren't added (checked after <code>max-image-dimension</code> scaled the images)"
+            },
+            {
+              "name": "max-files",
+              "type": "number",
+              "description": "With <code>multiple</code>: the most files the list takes; more aren't added"
+            },
+            {
+              "name": "max-image-dimension",
+              "type": "number",
+              "description": "Scales JPEG, PNG and WebP images down in the browser before adding them, so their longer side is at most this many pixels"
             },
             {
               "name": "message-file-too-big",
               "type": "string",
-              "default": "'File too big. Choose a smaller file'",
-              "description": "Message if <code>max-file-size</code> was exceeded"
+              "description": "Deprecated, use <code>labels.tooBig</code>: replaces the message of a file over <code>max-file-size</code>"
             },
             {
               "name": "mime-types",
               "type": "any[]",
               "default": "[]",
-              "description": "Array of accepted mime-types"
+              "description": "The accepted types, as in the <code>accept</code> attribute: mime types (<code>'image/png'</code>), wildcards (<code>'image/*'</code>) or extensions (<code>'.pdf'</code>); other files aren't added"
             },
             {
               "name": "multiple",
               "type": "boolean",
               "default": "false",
-              "description": "Allows multiple file selection"
+              "description": "Allows several files; each new choice adds to the list (the same file isn't added twice). Without it a new choice replaces the file"
             },
             {
               "name": "name",
               "type": "string",
-              "description": "Optional HTML <code>name</code> attribute"
+              "description": "The input's <code>name</code>: a plain form submit sends the listed files"
+            },
+            {
+              "name": "parallel-uploads",
+              "type": "number",
+              "default": "3",
+              "description": "With <code>upload</code>: how many files upload at the same time"
             },
             {
               "name": "roundness",
               "type": "string",
-              "default": "\"full\"",
+              "default": "'full'",
               "description": "One of the <code>border-radius</code> options, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the array of added files, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>), objects (<code>{ minItems: 2, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
             },
             {
               "name": "size",
@@ -13641,6 +13732,17 @@
               "type": "any[]",
               "default": "[ 'Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB' ]",
               "description": "Byte-size units"
+            },
+            {
+              "name": "upload",
+              "type": "(...args: any[]) => any",
+              "description": "Uploads a file: <code>(file, { signal, onProgress }) =&gt; Promise</code>. The component never sends anything itself; call <code>onProgress(loaded, total)</code> (or with a fraction from 0 to 1) for the progress bar, which runs indeterminate otherwise, and stop when the <code>AbortSignal</code> aborts (the file was removed). A rejection marks the file failed (its <code>message</code> shown) with a retry button"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
             },
             {
               "name": "variant",
@@ -13657,15 +13759,49 @@
           "js": {
             "events": [
               {
-                "name": "clear",
-                "description": "Emitted on component reset"
+                "name": "update:files",
+                "description": "Emitted on updating the <code>v-model:files</code>"
               },
               {
                 "name": "files",
-                "description": "Emitted on file(s) selection or file removal"
+                "description": "Emitted with the added files whenever they change"
+              },
+              {
+                "name": "clear",
+                "description": "Emitted when the list is emptied"
+              },
+              {
+                "name": "reject",
+                "description": "Files that weren't added: <code>[{ file, reason, message }]</code>, <code>reason</code> being <code>'tooBig'</code>, <code>'notAllowed'</code> or <code>'tooMany'</code>"
+              },
+              {
+                "name": "upload-start",
+                "description": "<code>{ file }</code>, when its upload starts"
+              },
+              {
+                "name": "upload-success",
+                "description": "<code>{ file, response }</code>, <code>response</code> being what the <code>upload</code> Promise resolved to"
+              },
+              {
+                "name": "upload-error",
+                "description": "<code>{ file, error }</code>, when the <code>upload</code> Promise rejected"
+              },
+              {
+                "name": "upload-complete",
+                "description": "<code>{ uploaded, failed }</code> (arrays of files), when no upload is queued or running any more"
               }
             ]
-          }
+          },
+          "slots": [
+            {
+              "name": "drop-zone",
+              "description": "The drop zone's content above the buttons, with <code>{ dragging, browse }</code>"
+            },
+            {
+              "name": "file",
+              "description": "A file's text in the list or under its tile, with <code>{ file, name, size, status, progress, error, preview, remove, retry }</code>; <code>status</code> is <code>null</code>, <code>'queued'</code>, <code>'uploading'</code>, <code>'done'</code> or <code>'failed'</code>"
+            }
+          ]
         },
         {
           "name": "BcVid",

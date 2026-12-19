@@ -5,7 +5,7 @@
   <!-- rendered from the first opening on: the teleport target (inside .bc-app by default) surely exists by then -->
   <teleport v-if="rendered" :to="teleportTo || 'body'" :disabled="!teleportTo" defer>
     <!-- dialog-below: on narrow screens the panel is a centered dialog over a backdrop; a press on it is an outside click -->
-    <transition :name="`${baseCss}-backdrop`">
+    <transition :name="`${baseCss}-backdrop`" @before-leave="onOverlayLeave">
       <bc-container
         v-if="isVisible && isDialog"
         v-scroll-lock
@@ -37,7 +37,7 @@
 import methods from '../../mixins/methods'
 import BcCard from '../card/card.vue'
 import BcContainer from '../container/container.vue'
-import ScrollLock from '../../directives/scroll-lock.js'
+import ScrollLock, { releaseScrollLock } from '../../directives/scroll-lock.js'
 
 const PLACEMENTS = [
   'top',
@@ -321,6 +321,10 @@ export default {
     clearTimeout(this.closeTimeout)
   },
   methods: {
+    // the page is free as soon as the overlay starts closing, not when its leave transition ends
+    onOverlayLeave (element) {
+      releaseScrollLock(element)
+    },
     open () {
       this.setVisible(true)
     },
@@ -677,6 +681,14 @@ export default {
 }
 
 .bc-popover-enter-active,
+/* closing: the overlay stays rendered while it fades out, but no longer catches clicks */
+.bc-popover-leave-active,
+.bc-popover-leave-active *,
+.bc-popover-backdrop-leave-active
+{
+  pointer-events: none !important;
+}
+
 .bc-popover-leave-active
 {
   transition: opacity .2s ease, transform .2s ease;

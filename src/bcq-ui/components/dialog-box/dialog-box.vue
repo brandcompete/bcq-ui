@@ -1,5 +1,5 @@
 <template>
-  <transition name="dialog-pop" :data-dialog-box-id="id">
+  <transition name="dialog-pop" :data-dialog-box-id="id" @before-leave="onOverlayLeave">
     <bc-container v-scroll-lock @click="persistent ? null : dismiss()" v-if="visible" :style="style" display="initial" :class="componentCssClasses">
       <bc-card
         ref="card"
@@ -54,7 +54,7 @@ import BcReactiveStyle from '../reactive-style/reactive-style.vue'
 import BcTableLayout from '../table-layout/table-layout.vue'
 import BcTableLayoutCell from '../table-layout-cell/table-layout-cell.vue'
 import BcTableLayoutRow from '../table-layout-row/table-layout-row.vue'
-import ScrollLock from '../../directives/scroll-lock.js'
+import ScrollLock, { releaseScrollLock } from '../../directives/scroll-lock.js'
 // @todo modal-inert should dispatch dismiss if not set to persistent
 
 import methods from '../../mixins/methods'
@@ -286,6 +286,10 @@ export default {
     }
   },
   methods: {
+    // the page is free as soon as the overlay starts closing, not when its leave transition ends
+    onOverlayLeave (element) {
+      releaseScrollLock(element)
+    },
     // a modal dialog takes the focus (the dialog itself, so screen readers start with its title)
     onOpened () {
       this.returnFocus = document.activeElement
@@ -436,6 +440,13 @@ export default {
 .bc-dialog-box .bc-dialog-box-title-bar-icon-cell
 {
   min-width: var(--icon-cell-width);
+}
+
+/* closing: the overlay stays rendered while it fades out, but no longer catches clicks */
+.bc-dialog-box.dialog-pop-leave-active,
+.bc-dialog-box.dialog-pop-leave-active *
+{
+  pointer-events: none !important;
 }
 
 .dialog-pop-enter > .bc-card,

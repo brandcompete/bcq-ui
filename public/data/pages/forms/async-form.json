@@ -255,6 +255,10 @@
       "photo": {
         "span": 12,
         "input": "upload",
+        "rules": [{ "required": true, "message": "Choose a photo" }],
+        "model:files": [],
+        "name": "photo",
+        "hint": "An image up to 300 KB",
         "label": "Choose Photo",
         "fileListImageThumbnailSize": "128px",
         "multiple": false,

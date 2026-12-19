@@ -22,7 +22,7 @@ Noted on 2026-12-08.
   the date picker passing a mask matching its `format` through `text-field-props`, a thin `v-mask` directive for plain
   `<input>`s over the same helpers if asked for.
 - **Shared validation follow-ups** (`src/bcq-ui/mixins/validation.js`): rules for
-  the fields not covered yet (`<bc-rating>`, `<bc-slider>`, `<bc-range-slider>`, `<bc-knob>`, `<bc-upload>`,
+  the fields not covered yet (`<bc-rating>`, `<bc-slider>`, `<bc-range-slider>`, `<bc-knob>`,
   `<bc-color-picker>`); a visible "checking…" state for async rules (`ruleChecking` exists, nothing shows it); a
   debounce for async rules with `validate-on="input"`; `<bc-chip-input>` has no `validate()` method
   (its `validate` prop, which checks single chips, takes the name), only `resetValidation()` and the form's.
