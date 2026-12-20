@@ -30,7 +30,7 @@ The `pedalboard` [component](https://bcq-ui.brandcompete.com/ui/) lines up guita
 | `signal-color` | String |  | '#e8f7ff' | Any CSS color, for the `signal-flow` pulses before the first pedal that is on |
 | `signal-flow` | Boolean |  | false | Pulses run along the cables in the signal's direction, after each pedal that is on in that pedal's color, so the chain shows which effects color the sound (still pulses under reduced motion) |
 | `size` | String |  | 'md' | `xs`, `sm`, `md`, `lg` or `xl`: the size of the gaps and cables, and of the pedals without a `size` of their own; a board too narrow for one pedal scales everything down to fit |
-| `surface` | String\|Boolean |  |  | Puts the pedals on a board: `slats` (an aluminium frame, dark carpet on slats; also `true`), `velcro` (one sheet, its color from `--bc-pedalboard-velcro`), `wood`, `perforated` (a steel plate with holes), `rails` (an open frame, the page showing between the rails), `flight-case`, `diamond-plate`, `stage` (a black floor with spike tape) or `rug`. Each sets the color of the slots and end icons to suit it |
+| `surface` | String\|Boolean |  |  | Puts the pedals on a board: `slats` (an aluminium frame, dark carpet on slats; also `true`), `velcro` (one sheet, its color from `--bc-pedalboard-velcro`), `wood`, `perforated` (a steel plate with holes), `rails` (an open frame, the page showing between the rails), `flight-case`, `diamond-plate`, `stage` (a black floor with spike tape) or `the-shining` (the hexagon carpet of the hotel in the film). Each sets the color of the slots and end icons to suit it |
 
 ### Events
 

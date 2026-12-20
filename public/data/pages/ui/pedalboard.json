@@ -28,7 +28,7 @@
     "outputJack": true,
     "disabled": false,
     "surface": ["none"],
-    "surfaces": ["none", "slats", "velcro", "wood", "perforated", "rails", "flight-case", "diamond-plate", "stage", "rug"],
+    "surfaces": ["none", "slats", "velcro", "wood", "perforated", "rails", "flight-case", "diamond-plate", "stage", "the-shining"],
     "emptySlots": [4],
     "emptySlotCounts": [0, 1, 2, 3, 4, 5, 6, 7, 8],
     "reorderable": true,
@@ -81,7 +81,7 @@
         "signal-color": ["String", false, "'#e8f7ff'", "Any CSS color, for the <code>signal-flow</code> pulses before the first pedal that is on"],
         "signal-flow": ["Boolean", false, false, "Pulses run along the cables in the signal's direction, after each pedal that is on in that pedal's color, so the chain shows which effects color the sound (still pulses under reduced motion)"],
         "size": ["String", false, "'md'", "<code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code> or <code>xl</code>: the size of the gaps and cables, and of the pedals without a <code>size</code> of their own; a board too narrow for one pedal scales everything down to fit"],
-        "surface": ["String|Boolean", false, null, "Puts the pedals on a board: <code>slats</code> (an aluminium frame, dark carpet on slats; also <code>true</code>), <code>velcro</code> (one sheet, its color from <code>--bc-pedalboard-velcro</code>), <code>wood</code>, <code>perforated</code> (a steel plate with holes), <code>rails</code> (an open frame, the page showing between the rails), <code>flight-case</code>, <code>diamond-plate</code>, <code>stage</code> (a black floor with spike tape) or <code>rug</code>. Each sets the color of the slots and end icons to suit it"]
+        "surface": ["String|Boolean", false, null, "Puts the pedals on a board: <code>slats</code> (an aluminium frame, dark carpet on slats; also <code>true</code>), <code>velcro</code> (one sheet, its color from <code>--bc-pedalboard-velcro</code>), <code>wood</code>, <code>perforated</code> (a steel plate with holes), <code>rails</code> (an open frame, the page showing between the rails), <code>flight-case</code>, <code>diamond-plate</code>, <code>stage</code> (a black floor with spike tape) or <code>the-shining</code> (the hexagon carpet of the hotel in the film). Each sets the color of the slots and end icons to suit it"]
       },
       "slots": {
         "default": ["The <code>&lt;bc-stomp-box&gt;</code>es, in signal order (the reading and Tab order too): the guitar goes into the first one, the last one goes to the amp"],
