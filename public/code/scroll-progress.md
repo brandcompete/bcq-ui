@@ -1,0 +1,15 @@
+<bc-scroll-progress
+  :color="String"
+  :content="String|Object"
+  :fixed="Boolean"
+  :height="Number"
+  :horizontal="Boolean"
+  :label="String"
+  :position="String"
+  :reversed="Boolean"
+  :roundness="String"
+  :scroll-target="String|Object"
+  :teleport-to="String|Boolean"
+  :track="Boolean"
+  :z-index="Number"
+  @progress="Function" />

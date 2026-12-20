@@ -2,7 +2,7 @@
   "meta": {
     "pageTitle": "Date and Time Helpers for Vue3",
     "keywords": [
-      "date", "time", "formatDate", "parseDate", "formatTime", "parseTime", "localeFormat", "date format", "locale", "iso date", "week number", "date utilities", "no date library"
+      "date", "time", "formatDate", "parseDate", "formatTime", "parseTime", "localeFormat", "date format", "locale", "iso date", "week number", "relative time", "formatRelativeTime", "time ago", "date utilities", "no date library"
     ],
     "links": [
       "documentation",
@@ -38,6 +38,7 @@
         "addMonths(iso, months)": ["String | null", "The date <code>months</code> later, keeping the day where it can: <code>'2026-01-31'</code> + 1 = <code>'2026-02-28'</code>"],
         "daysBetween(a, b)": ["Number | null", "Whole days from <code>a</code> to <code>b</code>, negative when <code>b</code> is earlier"],
         "isoWeek(date)": ["Number | null", "The ISO 8601 week number of an ISO date or a <code>Date</code>"],
+        "formatRelativeTime(value, options)": ["String | null", "\"3 minutes ago\", \"yesterday\", \"in 2 weeks\" (<code>Intl.RelativeTimeFormat</code>), as <a href='/ui/relative-time' v-link><code>&lt;bc-relative-time&gt;</code></a> shows it. <code>value</code>: a <code>Date</code>, a timestamp or a date string (an ISO date counts in days at least). <code>options</code>: <code>{ locale, now, numeric, formatStyle, minUnit, maxUnit, justNow }</code>, as the component's props"],
         "formatTime(time, options)": ["String | null", "<code>'21:30'</code> → <code>'21:30'</code>, or <code>'9:30 PM'</code> where the locale has a 12-hour clock (its own AM/PM words and order). <code>options</code>: <code>{ locale, hour12, seconds }</code>"],
         "parseTime(text, options)": ["String | null", "Typed text (<code>'9'</code>, <code>'930'</code>, <code>'9:30'</code>, <code>'9.30 pm'</code>, the locale's AM/PM words) → <code>'21:30'</code>, or <code>null</code>; as the <a href='/forms/time-picker' v-link>time picker</a>'s field. <code>options</code>: <code>{ locale, seconds }</code> (<code>seconds</code> keeps them: <code>'21:30:15'</code>)"]
       }

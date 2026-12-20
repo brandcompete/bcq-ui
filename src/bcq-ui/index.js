@@ -49,4 +49,4 @@ export { BcqDefaults } from './utils/defaults.js'
 // theming: the variables of colors, built-in or custom, from base colors
 export { applyTheme, contrastRatio, createTheme, themeToCss } from './utils/theme.js'
 // the pickers' date and time helpers
-export { addDays, addMonths, daysBetween, formatDate, formatTime, isoWeek, localeFormat, parseDate, parseTime, toDate, toIso } from './utils/dates.js'
+export { addDays, addMonths, daysBetween, formatDate, formatRelativeTime, formatTime, isoWeek, localeFormat, parseDate, parseTime, toDate, toIso } from './utils/dates.js'

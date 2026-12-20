@@ -219,6 +219,19 @@ export declare function addMonths (iso: string, months: number): string | null
 export declare function daysBetween (a: string, b: string): number | null
 /** The ISO 8601 week number */
 export declare function isoWeek (date: string | Date): number | null
+/** Unit names of formatRelativeTime() and <bc-relative-time> */
+export type RelativeTimeUnit = 'second' | 'minute' | 'hour' | 'day' | 'week' | 'month' | 'year'
+/** "3 minutes ago", "yesterday", "in 2 weeks" (Intl.RelativeTimeFormat), as <bc-relative-time> shows it; `null` for an invalid value */
+export declare function formatRelativeTime (value: string | number | Date, options?: {
+  locale?: string,
+  now?: string | number | Date,
+  numeric?: 'auto' | 'always',
+  formatStyle?: 'long' | 'short' | 'narrow',
+  minUnit?: RelativeTimeUnit,
+  maxUnit?: RelativeTimeUnit,
+  /** seconds shown as "now", default 45 */
+  justNow?: number
+}): string | null
 /** `'21:30'` → `'21:30'`, or `'9:30 PM'` where the locale has a 12-hour clock */
 export declare function formatTime (time: string, options?: { locale?: string, hour12?: boolean, seconds?: boolean }): string | null
 /** Typed text (`'9'`, `'930'`, `'9.30 pm'`, ...) → `'21:30'` (`'21:30:15'` with seconds), or `null` */

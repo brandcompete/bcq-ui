@@ -57,11 +57,7 @@
         "roundness": ["String", false, "'md'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"]
       },
       "slots": {
-        "default": ["The default Vue slot for rendering <code>bc-collapsible-item</code> sub-components"],
-        "top": ["Top slot (item slot)"],
-        "right": ["Right slot (header)"],
-        "bottom": ["Bottom slot (item slot)"],
-        "left": ["Left slot (header)"]
+        "default": ["The <code>bc-collapsible-item</code> sub-components"]
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
@@ -78,11 +74,11 @@
         "sub-label": ["String", false, "undefined", "Optional component header sub-label"]
       },
       "slots": {
-        "default": ["The default Vue slot"],
-        "top": ["Top slot (item slot)"],
-        "bottom": ["Bottom slot (item slot)"],
-        "left": [""],
-        "right": [""]
+        "default": ["The item's content, shown while it is expanded"],
+        "top": ["Content above the default slot, inside the expanded area"],
+        "bottom": ["Content below the default slot, inside the expanded area"],
+        "left": ["Content in the header, before the label (after the <code>icon</code>); clicks on it don't toggle the item, so it can hold its own controls"],
+        "right": ["Content in the header, after the label and before the expand icon, e.g. a <a href='/ui/badge' v-link>badge</a> or a button; clicks on it don't toggle the item"]
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"],

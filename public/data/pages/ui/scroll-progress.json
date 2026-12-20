@@ -1,0 +1,72 @@
+{
+  "meta": {
+    "pageTitle": "Scroll Progress for Vue3",
+    "keywords": [
+      "scroll progress",
+      "reading progress",
+      "reading indicator",
+      "progress bar",
+      "scroll indicator"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/scroll-progress.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/scroll-progress.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "roundnesses": [
+      "none",
+      "sm",
+      "md",
+      "full"
+    ],
+    "roundness": [
+      "none"
+    ],
+    "height": 4,
+    "track": true,
+    "reversed": false,
+    "pageProgress": true
+  },
+  "documentation": {
+    "bc-scroll-progress": {
+      "props": {
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a> (its solid shade; the track uses the soft one)"],
+        "content": ["String|Object", false, "undefined", "Measures only this element (a selector or an element), e.g. an article between an intro and comments: 0 while its top is below the top of the window (or <code>scroll-target</code>), 100 once its bottom is in view"],
+        "fixed": ["Boolean", false, true, "Fixed at the top or bottom of the window (<code>position</code>); <code>false</code> puts the bar in the flow, as wide as its container, e.g. above a scroll box or inside a sticky header"],
+        "height": ["Number", false, 3, "The bar's height in pixels"],
+        "horizontal": ["Boolean", false, false, "Follows sideways scrolling instead"],
+        "label": ["String", false, "undefined", "A name for screen readers, e.g. <code>'Reading progress'</code>: the bar becomes a <code>progressbar</code> with its value; without it the bar is decorative and hidden from them"],
+        "position": ["String", false, "'top'", "<code>top</code> or <code>bottom</code> of the window, with <code>fixed</code>"],
+        "reversed": ["Boolean", false, false, "Fills from right to left"],
+        "roundness": ["String", false, "'none'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "scroll-target": ["String|Object", false, "undefined", "The scroll container (a selector or an element); without it, the window"],
+        "teleport-to": ["String|Boolean", false, "'.bc-app'", "With <code>fixed</code>: CSS selector of the element the bar is moved into (with Vue's <a href='https://vuejs.org/guide/built-ins/teleport.html' target='_blank' rel='noopener'>Teleport</a>), so a parent with its own stacking context (a <code>z-index</code> or <code>transform</code>) can't put it under the rest of the page. <code>false</code> renders it in place"],
+        "track": ["Boolean", false, false, "Shows a faint line (the color's soft shade) under the whole width"],
+        "z-index": ["Number", false, 1390, "The CSS <code>z-index</code> with <code>fixed</code>, just below the <a href='/ui/ajax-bar' v-link>ajax bar</a>"]
+      },
+      "slots": {},
+      "events": {
+        "progress": ["Number", "Emitted when the progress changes by a whole percent, with the new value (0 to 100)"]
+      },
+      "methods": {}
+    }
+  }
+}

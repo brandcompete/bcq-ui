@@ -68,21 +68,26 @@ const PageBcEmpty = () => import('../pages/ui/empty.vue')
 const PageBcFab = () => import('../pages/ui/fab.vue')
 const PageBcFlag = () => import('../pages/ui/flag.vue')
 const PageBcIcon = () => import('../pages/ui/icon.vue')
+const PageBcImageCompare = () => import('../pages/ui/image-compare.vue')
 const PageBcKbd = () => import('../pages/ui/kbd.vue')
 const PageBcKpi = () => import('../pages/ui/kpi.vue')
 const PageBcLazyImage = () => import('../pages/ui/lazy-image.vue')
 const PageBcList = () => import('../pages/ui/list.vue')
 const PageBcLoadingOverlay = () => import('../pages/ui/loading-overlay.vue')
+const PageBcMarquee = () => import('../pages/ui/marquee.vue')
 const PageBcMeterGroup = () => import('../pages/ui/meter-group.vue')
 const PageBcMultilineEllipsis = () => import('../pages/ui/multiline-ellipsis.vue')
 const PageBcNotification = () => import('../pages/ui/notification.vue')
 const PageBcOrgChart = () => import('../pages/ui/org-chart.vue')
 const PageBcPager = () => import('../pages/ui/pager.vue')
+const PageBcParticles = () => import('../pages/ui/particles.vue')
 const PageBcPedalboard = () => import('../pages/ui/pedalboard.vue')
 const PageBcPopover = () => import('../pages/ui/popover.vue')
 const PageBcPricingTable = () => import('../pages/ui/pricing-table.vue')
 const PageBcProgressbar = () => import('../pages/ui/progressbar.vue')
 const PageBcPullToRefresh = () => import('../pages/ui/pull-to-refresh.vue')
+const PageBcRelativeTime = () => import('../pages/ui/relative-time.vue')
+const PageBcScrollProgress = () => import('../pages/ui/scroll-progress.vue')
 const PageBcSkeletonLoader = () => import('../pages/ui/skeleton-loader.vue')
 const PageBcSnackbar = () => import('../pages/ui/snackbar.vue')
 const PageBcSparklines = () => import('../pages/ui/sparklines.vue')
@@ -94,6 +99,7 @@ const PageBcSvgIcon = () => import('../pages/ui/svg-icon.vue')
 const PageBcSystemBar = () => import('../pages/ui/system-bar.vue')
 const PageBcTabs = () => import('../pages/ui/tabs.vue')
 const PageBcTerminal = () => import('../pages/ui/terminal.vue')
+const PageBcThemeToggle = () => import('../pages/ui/theme-toggle.vue')
 const PageBcTimeline = () => import('../pages/ui/timeline.vue')
 const PageBcToolbar = () => import('../pages/ui/toolbar.vue')
 const PageBcTooltip = () => import('../pages/ui/tooltip.vue')
@@ -702,6 +708,14 @@ const routes = [{
   name: 'PageBcIcon',
   meta: meta.icon
 }, {
+  path: '/ui/image-compare',
+  component: PageBcImageCompare,
+  render: true,
+  category: 'ui',
+  icon: 'compare',
+  name: 'PageBcImageCompare',
+  meta: meta.imageCompare
+}, {
   path: '/ui/kbd',
   component: PageBcKbd,
   render: true,
@@ -758,6 +772,14 @@ const routes = [{
   name: 'PageBcLoremIpsum',
   meta: meta.loremIpsum
 }, {
+  path: '/ui/marquee',
+  component: PageBcMarquee,
+  render: true,
+  category: 'ui',
+  icon: 'format-text-wrapping-overflow',
+  name: 'PageBcMarquee',
+  meta: meta.marquee
+}, {
   path: '/ui/meter-group',
   component: PageBcMeterGroup,
   render: true,
@@ -798,6 +820,14 @@ const routes = [{
   name: 'PageBcPager',
   meta: meta.pager
 }, {
+  path: '/ui/particles',
+  component: PageBcParticles,
+  render: true,
+  category: 'ui',
+  icon: 'atom',
+  name: 'PageBcParticles',
+  meta: meta.particles
+}, {
   path: '/ui/pedalboard',
   component: PageBcPedalboard,
   render: true,
@@ -837,6 +867,22 @@ const routes = [{
   icon: 'gesture-swipe-down',
   name: 'PageBcPullToRefresh',
   meta: meta.pullToRefresh
+}, {
+  path: '/ui/relative-time',
+  component: PageBcRelativeTime,
+  render: true,
+  category: 'ui',
+  icon: 'history',
+  name: 'PageBcRelativeTime',
+  meta: meta.relativeTime
+}, {
+  path: '/ui/scroll-progress',
+  component: PageBcScrollProgress,
+  render: true,
+  category: 'ui',
+  icon: 'progress-check',
+  name: 'PageBcScrollProgress',
+  meta: meta.scrollProgress
 }, {
   path: '/ui/skeleton-loader',
   component: PageBcSkeletonLoader,
@@ -933,6 +979,14 @@ const routes = [{
   icon: 'console',
   name: 'PageBcTerminal',
   meta: meta.terminal
+}, {
+  path: '/ui/theme-toggle',
+  component: PageBcThemeToggle,
+  render: true,
+  category: 'ui',
+  icon: 'brightness-6',
+  name: 'PageBcThemeToggle',
+  meta: meta.themeToggle
 }, {
   path: '/ui/timeline',
   component: PageBcTimeline,

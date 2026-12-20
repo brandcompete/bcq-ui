@@ -1,0 +1,97 @@
+{
+  "meta": {
+    "pageTitle": "Image Compare for Vue3",
+    "keywords": [
+      "image compare",
+      "before after",
+      "before and after slider",
+      "image comparison",
+      "comparison slider",
+      "image diff"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/image-compare.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/image-compare.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "photo": "/images/misc/stormy-weather-at-freshwater-bay.jpg",
+    "guitar": "/images/guitars/ibanez-s520wk/image-01.jpg",
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "solid"
+    ],
+    "roundnesses": [
+      "none",
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "roundness": [
+      "md"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "position": 50,
+    "vertical": false,
+    "followPointer": false,
+    "showLabels": true
+  },
+  "documentation": {
+    "bc-image-compare": {
+      "props": {
+        "<code>v-model:</code>position": ["Number", false, 50, "How much of the before image is shown, in percent from the left (from the top when <code>vertical</code>)"],
+        "after": ["String", false, "undefined", "The after image's URL; it sets the component's size unless <code>aspect-ratio</code> is given"],
+        "after-alt": ["String", false, "''", "The after image's alternative text"],
+        "aspect-ratio": ["String", false, "undefined", "A fixed shape, e.g. <code>'16/9'</code>: both images cover it (<code>object-fit: cover</code>); needed when the slots hold other content"],
+        "before": ["String", false, "undefined", "The before image's URL, shown over the after image up to the divider; it should have the same proportions"],
+        "before-alt": ["String", false, "''", "The before image's alternative text"],
+        "color": ["String", false, "'primary'", "The divider's and the handle's <a href='/content/colors' v-link>UI color</a>"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "follow-pointer": ["Boolean", false, false, "The divider follows the mouse without pressing; touch and pen still drag"],
+        "handle-icon": ["String", false, "undefined", "The handle's <a href='/ui/icon' v-link>icon</a>; without it, arrows matching the direction"],
+        "icon-provider": ["String", false, "'mdi'", "The icon font"],
+        "inert": ["Boolean", false, false, "Sets the component to inert"],
+        "labels": ["Object", false, "{}", "Texts merged over <code>{ slider: 'Comparison divider', before: 'Before', after: 'After' }</code>: <code>slider</code> names the handle for screen readers, <code>before</code>/<code>after</code> are the labels on the images (and the handle's value text)"],
+        "roundness": ["String", false, "'md'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "show-labels": ["Boolean", false, true, "Shows the before and after labels in the corners; each fades out while the divider covers it"],
+        "step": ["Number", false, 1, "Percent per arrow key; PageUp/PageDown move ten times as far, Home/End to the ends"],
+        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, for the divider and the handle"],
+        "vertical": ["Boolean", false, false, "The before image on top and the divider moving up and down"]
+      },
+      "slots": {
+        "after": ["Content instead of the after image (give the component an <code>aspect-ratio</code> for content without its own height); an <code>&lt;img&gt;</code> with the <code>bc-image-compare-image</code> class gets the built-in image styles"],
+        "before": ["Content instead of the before image, e.g. the same image through a CSS filter"],
+        "handle": ["The handle's content instead of the arrows icon"]
+      },
+      "events": {
+        "update:position": ["Number", "Emitted on updating the <code>v-model:position</code>, while dragging too"],
+        "change": ["Number", "Emitted with the new position when a drag ends, on every key press that moves the divider, and (with <code>follow-pointer</code>) when the mouse leaves"]
+      },
+      "methods": {}
+    }
+  }
+}

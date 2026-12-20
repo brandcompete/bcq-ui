@@ -3378,7 +3378,7 @@
           "slots": [
             {
               "name": "default",
-              "description": "The default Vue slot for rendering <code>bc-collapsible-item</code> sub-components"
+              "description": "The <code>bc-collapsible-item</code> sub-components"
             }
           ]
         },
@@ -3435,22 +3435,24 @@
           },
           "slots": [
             {
-              "name": "left"
+              "name": "left",
+              "description": "Content in the header, before the label (after the <code>icon</code>); clicks on it don't toggle the item, so it can hold its own controls"
             },
             {
-              "name": "right"
+              "name": "right",
+              "description": "Content in the header, after the label and before the expand icon, e.g. a <a href='https://bcq-ui.brandcompete.com/ui/badge/'>badge</a> or a button; clicks on it don't toggle the item"
             },
             {
               "name": "top",
-              "description": "Top slot (item slot)"
+              "description": "Content above the default slot, inside the expanded area"
             },
             {
               "name": "default",
-              "description": "The default Vue slot"
+              "description": "The item's content, shown while it is expanded"
             },
             {
               "name": "bottom",
-              "description": "Bottom slot (item slot)"
+              "description": "Content below the default slot, inside the expanded area"
             }
           ]
         },
@@ -6457,6 +6459,147 @@
           ]
         },
         {
+          "name": "BcImageCompare",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcImageCompare"
+          },
+          "description": "The <code>image-compare</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows two images on top of each other with a divider between them, for before and after photos, edits, redesigns or light and dark themes. Drag the divider or press anywhere to move it there; it can also follow the mouse, or run vertically. The handle is a slider for the keyboard and screen readers. Instead of images, the before and after slots take any content.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/image-compare/",
+          "props": [
+            {
+              "name": "after",
+              "type": "string",
+              "description": "The after image's URL; it sets the component's size unless <code>aspect-ratio</code> is given"
+            },
+            {
+              "name": "after-alt",
+              "type": "string",
+              "default": "''",
+              "description": "The after image's alternative text"
+            },
+            {
+              "name": "aspect-ratio",
+              "type": "string",
+              "description": "A fixed shape, e.g. <code>'16/9'</code>: both images cover it (<code>object-fit: cover</code>); needed when the slots hold other content"
+            },
+            {
+              "name": "before",
+              "type": "string",
+              "description": "The before image's URL, shown over the after image up to the divider; it should have the same proportions"
+            },
+            {
+              "name": "before-alt",
+              "type": "string",
+              "default": "''",
+              "description": "The before image's alternative text"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The divider's and the handle's <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a>"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "follow-pointer",
+              "type": "boolean",
+              "default": "false",
+              "description": "The divider follows the mouse without pressing; touch and pen still drag"
+            },
+            {
+              "name": "handle-icon",
+              "type": "string",
+              "description": "The handle's <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a>; without it, arrows matching the direction"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon font"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to inert"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over <code>{ slider: 'Comparison divider', before: 'Before', after: 'After' }</code>: <code>slider</code> names the handle for screen readers, <code>before</code>/<code>after</code> are the labels on the images (and the handle's value text)"
+            },
+            {
+              "name": "position",
+              "type": "number",
+              "default": "50",
+              "description": "How much of the before image is shown, in percent from the left (from the top when <code>vertical</code>)"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "show-labels",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the before and after labels in the corners; each fades out while the divider covers it"
+            },
+            {
+              "name": "step",
+              "type": "number",
+              "default": "1",
+              "description": "Percent per arrow key; PageUp/PageDown move ten times as far, Home/End to the ends"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, for the divider and the handle"
+            },
+            {
+              "name": "vertical",
+              "type": "boolean",
+              "default": "false",
+              "description": "The before image on top and the divider moving up and down"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:position",
+                "description": "Emitted on updating the <code>v-model:position</code>, while dragging too"
+              },
+              {
+                "name": "change",
+                "description": "Emitted with the new position when a drag ends, on every key press that moves the divider, and (with <code>follow-pointer</code>) when the mouse leaves"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "after",
+              "description": "Content instead of the after image (give the component an <code>aspect-ratio</code> for content without its own height); an <code>&lt;img&gt;</code> with the <code>bc-image-compare-image</code> class gets the built-in image styles"
+            },
+            {
+              "name": "before",
+              "description": "Content instead of the before image, e.g. the same image through a CSS filter"
+            },
+            {
+              "name": "handle",
+              "description": "The handle's content instead of the arrows icon"
+            }
+          ]
+        },
+        {
           "name": "BcKbd",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -7507,6 +7650,71 @@
           ]
         },
         {
+          "name": "BcMarquee",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcMarquee"
+          },
+          "description": "The <code>marquee</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> moves its content sideways (or up and down) in an endless loop, for logo clouds, tickers or rows of links. It repeats the content as often as needed, keeps the same speed for long and short content, fades out at the edges and pauses on hover. Keyboard users can still reach every link: while the focus is inside, the content stands still and scrolls. Under reduced motion it only scrolls.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/marquee/",
+          "props": [
+            {
+              "name": "fade",
+              "type": "boolean",
+              "default": "true",
+              "description": "Fades the content out at both edges"
+            },
+            {
+              "name": "fade-size",
+              "type": "string",
+              "default": "'8%'",
+              "description": "How long the fades at the edges are, any CSS length or percentage"
+            },
+            {
+              "name": "gap",
+              "type": "string",
+              "default": "'0.75rem'",
+              "description": "The space between the items, and between the end of the content and its next copy"
+            },
+            {
+              "name": "pause-on-hover",
+              "type": "boolean",
+              "default": "true",
+              "description": "Stops moving while the mouse is over it"
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "default": "false",
+              "description": "Stops moving"
+            },
+            {
+              "name": "reverse",
+              "type": "boolean",
+              "default": "false",
+              "description": "Moves right instead of left (down instead of up with <code>vertical</code>)"
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "default": "40",
+              "description": "Pixels per second, the same for long and short content"
+            },
+            {
+              "name": "vertical",
+              "type": "boolean",
+              "default": "false",
+              "description": "Moves up (or down): give the marquee a height"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "The content, its elements laid out in a row (a column when <code>vertical</code>). It is repeated as often as needed to fill the marquee; the copies are hidden from screen readers and inert"
+            }
+          ]
+        },
+        {
           "name": "BcMeterGroup",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -8491,6 +8699,97 @@
               }
             ]
           }
+        },
+        {
+          "name": "BcParticles",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcParticles"
+          },
+          "description": "The <code>particles</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is a decorative canvas of soft dots drifting out of an element, now and then a faster burst with a ring, as behind the logo on the <a href=\"https://bcq-ui.brandcompete.com/\">home page</a>. The colors can be any CSS colors or theme color names, weighted if you like. It can run all the time or only while <code>active</code>, e.g. while a button is hovered, and stops drawing when off screen, in hidden tabs, and under reduced motion.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/particles/",
+          "props": [
+            {
+              "name": "active",
+              "type": "boolean",
+              "default": "true",
+              "description": "Whether new particles appear. Switched on, it starts with a burst; switched off, the particles already out fade and the animation stops, e.g. for an effect only while something is hovered"
+            },
+            {
+              "name": "burst-interval",
+              "type": "any[]",
+              "default": "[3500, 7000]",
+              "description": "The pause between two bursts, a random number of milliseconds between the two values"
+            },
+            {
+              "name": "burst-size",
+              "type": "number",
+              "default": "8",
+              "description": "How many fast particles a burst sends out"
+            },
+            {
+              "name": "bursts",
+              "type": "boolean",
+              "default": "true",
+              "description": "Sends out a burst (fast particles and a ring) now and then while <code>active</code>"
+            },
+            {
+              "name": "colors",
+              "type": "any[]",
+              "default": "['#42d392', '#5f8bef']",
+              "description": "The particles' colors, one picked at random per particle: CSS colors, <a href='https://bcq-ui.brandcompete.com/content/colors/'>theme color</a> names (their solid shade in the current theme, also <a href='https://bcq-ui.brandcompete.com/api/theme-builder/'>custom colors</a>), or <code>{ color, weight }</code> objects to pick some colors more often"
+            },
+            {
+              "name": "fill",
+              "type": "boolean",
+              "default": "true",
+              "description": "Covers the positioned parent element (<code>position: absolute</code>, inset 0); <code>false</code> leaves the canvas's size to your own CSS"
+            },
+            {
+              "name": "life",
+              "type": "any[]",
+              "default": "[3.5, 7]",
+              "description": "How long a particle lives, a random number of seconds between the two values"
+            },
+            {
+              "name": "max-particles",
+              "type": "number",
+              "default": "90",
+              "description": "The most particles alive at once"
+            },
+            {
+              "name": "rate",
+              "type": "number",
+              "default": "14",
+              "description": "New particles per second while <code>active</code>"
+            },
+            {
+              "name": "ring-color",
+              "type": "string",
+              "description": "The color of the bursts' rings (a CSS color or theme color name); without it, a random particle color per ring"
+            },
+            {
+              "name": "rings",
+              "type": "boolean",
+              "default": "true",
+              "description": "Draws a growing ring with every burst"
+            },
+            {
+              "name": "source",
+              "type": [
+                "string",
+                "Record<string, any>",
+                "(...args: any[]) => any"
+              ],
+              "description": "Where the particles come from: an element, a selector, or a function returning an element (e.g. <code>() => $refs.logo</code>, as refs aren't set yet when the particles mount); without it, the center of the canvas"
+            },
+            {
+              "name": "spread",
+              "type": "number",
+              "default": "1",
+              "description": "How far the particles and rings go: their speed and the rings' size are multiplied by it, e.g. <code>0.4</code> for a small element"
+            }
+          ]
         },
         {
           "name": "BcPedalboard",
@@ -9811,6 +10110,203 @@
               "description": "The default Vue slot"
             }
           ]
+        },
+        {
+          "name": "BcRelativeTime",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcRelativeTime"
+          },
+          "description": "The <code>relative-time</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows a time relative to now: \"3 minutes ago\", \"yesterday\", \"in 2 weeks\", in any language the browser knows (<code>Intl.RelativeTimeFormat</code>, no date library). It moves on by itself as time passes, with one timer for the whole page, and shows the exact date on hover. It renders a <code>&lt;time&gt;</code> element with a machine-readable date. The same text is available in code as <a href=\"https://bcq-ui.brandcompete.com/api/date-and-time-helpers/\"><code>formatRelativeTime()</code></a>, e.g. for table cells.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/relative-time/",
+          "props": [
+            {
+              "name": "absolute-after-days",
+              "type": "number",
+              "description": "From this many days away on (past or future), shows the date itself, formatted with <code>date-format</code>, instead of the relative text"
+            },
+            {
+              "name": "date-format",
+              "type": "Record<string, any>",
+              "default": "{ dateStyle: 'medium', timeStyle: 'short' }",
+              "description": "<code>Intl.DateTimeFormat</code> options of the tooltip and the absolute text; for a value without a time only the date options are used"
+            },
+            {
+              "name": "format-style",
+              "type": "string",
+              "default": "'long'",
+              "description": "<code>long</code> (\"3 minutes ago\"), <code>short</code> (\"3 min. ago\") or <code>narrow</code> (\"3m ago\"); how short depends on the language"
+            },
+            {
+              "name": "just-now",
+              "type": "number",
+              "default": "45",
+              "description": "Seconds around the current time shown as \"now\"; <code>0</code> counts seconds"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "The language, e.g. <code>'de-DE'</code>; without it the app's <a href='https://bcq-ui.brandcompete.com/api/global-defaults/'>global</a> <code>locale</code>, else the browser's"
+            },
+            {
+              "name": "max-unit",
+              "type": "string",
+              "default": "'year'",
+              "description": "The largest unit used (<code>second</code>, <code>minute</code>, <code>hour</code>, <code>day</code>, <code>week</code>, <code>month</code>, <code>year</code>), e.g. <code>'day'</code> for \"400 days ago\""
+            },
+            {
+              "name": "min-unit",
+              "type": "string",
+              "default": "'second'",
+              "description": "The smallest unit used, e.g. <code>'day'</code> for \"today\" and \"yesterday\" instead of hours; a value without a time (<code>'2026-12-20'</code>) counts in days at least"
+            },
+            {
+              "name": "now",
+              "type": [
+                "string",
+                "number",
+                "Date"
+              ],
+              "description": "The time to count from; without it, the current time, kept up to date"
+            },
+            {
+              "name": "numeric",
+              "type": "string",
+              "default": "'auto'",
+              "description": "<code>auto</code> uses words where the language has them (\"yesterday\", \"next week\"), <code>always</code> numbers (\"1 day ago\", \"in 1 week\")"
+            },
+            {
+              "name": "refresh",
+              "type": "boolean",
+              "default": "true",
+              "description": "Moves the text on as time passes: every second while counting seconds, every 10 seconds for minutes, every minute for hours, else every 10 minutes (one timer for all relative times on the page)"
+            },
+            {
+              "name": "tooltip",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the exact date and time in the tooltip (<code>title</code>)"
+            },
+            {
+              "name": "value",
+              "type": [
+                "string",
+                "number",
+                "Date"
+              ],
+              "required": true,
+              "description": "The time: a <code>Date</code>, a timestamp in milliseconds, an ISO string with time (<code>'2026-12-20T09:30:00Z'</code>) or an ISO date (<code>'2026-12-20'</code>, a local date)"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "The content instead of the text, scoped with <code>{ text, date, absolute }</code> (the relative text, the value as a <code>Date</code>, the formatted date)"
+            }
+          ]
+        },
+        {
+          "name": "BcScrollProgress",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcScrollProgress"
+          },
+          "description": "The <code>scroll-progress</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is a thin bar showing how far a page has been read: the whole window, a scroll container, or only one element such as an article between its intro and the comments. It is fixed at the top or bottom of the window, or sits in the flow, e.g. inside a sticky header. It follows scrolling once per frame without re-rendering, reports whole percents, and is decorative unless given a label for screen readers.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/scroll-progress/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a> (its solid shade; the track uses the soft one)"
+            },
+            {
+              "name": "content",
+              "type": [
+                "string",
+                "Record<string, any>"
+              ],
+              "description": "Measures only this element (a selector or an element), e.g. an article between an intro and comments: 0 while its top is below the top of the window (or <code>scroll-target</code>), 100 once its bottom is in view"
+            },
+            {
+              "name": "fixed",
+              "type": "boolean",
+              "default": "true",
+              "description": "Fixed at the top or bottom of the window (<code>position</code>); <code>false</code> puts the bar in the flow, as wide as its container, e.g. above a scroll box or inside a sticky header"
+            },
+            {
+              "name": "height",
+              "type": "number",
+              "default": "3",
+              "description": "The bar's height in pixels"
+            },
+            {
+              "name": "horizontal",
+              "type": "boolean",
+              "default": "false",
+              "description": "Follows sideways scrolling instead"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "A name for screen readers, e.g. <code>'Reading progress'</code>: the bar becomes a <code>progressbar</code> with its value; without it the bar is decorative and hidden from them"
+            },
+            {
+              "name": "position",
+              "type": "string",
+              "default": "'top'",
+              "description": "<code>top</code> or <code>bottom</code> of the window, with <code>fixed</code>"
+            },
+            {
+              "name": "reversed",
+              "type": "boolean",
+              "default": "false",
+              "description": "Fills from right to left"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'none'",
+              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "scroll-target",
+              "type": [
+                "string",
+                "Record<string, any>"
+              ],
+              "description": "The scroll container (a selector or an element); without it, the window"
+            },
+            {
+              "name": "teleport-to",
+              "type": [
+                "string",
+                "boolean"
+              ],
+              "default": "'.bc-app'",
+              "description": "With <code>fixed</code>: CSS selector of the element the bar is moved into (with Vue's <a href='https://vuejs.org/guide/built-ins/teleport.html' target='_blank' rel='noopener'>Teleport</a>), so a parent with its own stacking context (a <code>z-index</code> or <code>transform</code>) can't put it under the rest of the page. <code>false</code> renders it in place"
+            },
+            {
+              "name": "track",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a faint line (the color's soft shade) under the whole width"
+            },
+            {
+              "name": "z-index",
+              "type": "number",
+              "default": "1390",
+              "description": "The CSS <code>z-index</code> with <code>fixed</code>, just below the <a href='https://bcq-ui.brandcompete.com/ui/ajax-bar/'>ajax bar</a>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "progress",
+                "description": "Emitted when the progress changes by a whole percent, with the new value (0 to 100)"
+              }
+            ]
+          }
         },
         {
           "name": "BcSegmentedControl",
@@ -12204,6 +12700,96 @@
               "default": "true"
             }
           ]
+        },
+        {
+          "name": "BcThemeToggle",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcThemeToggle"
+          },
+          "description": "The <code>theme-toggle</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is a button switching between the light and the dark theme, its sun turning into a moon. Bind it to <a href=\"https://bcq-ui.brandcompete.com/content/app/\"><code>&lt;bc-app&gt;</code></a>'s <code>dark</code>; it can also remember the choice in <code>localStorage</code>, follow the system setting until it is clicked, and let the new theme spread over the page in a circle from the button. It is a toggle button for screen readers, pressed while the dark theme is on.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/theme-toggle/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>"
+            },
+            {
+              "name": "dark",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the dark theme is on; bind it to <a href='https://bcq-ui.brandcompete.com/content/app/'><code>&lt;bc-app&gt;</code></a>'s <code>dark</code>"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'none'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+            },
+            {
+              "name": "follow-system",
+              "type": "boolean",
+              "default": "false",
+              "description": "Without a stored choice, starts with the system's light or dark setting and follows its changes until the toggle is clicked"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to inert"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "The button's name and tooltip, merged over <code>{ dark: 'Dark theme' }</code>; the button is pressed while the dark theme is on"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'full'",
+              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'md'",
+              "description": "<code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code> or <code>xl</code> (28 to 52px)"
+            },
+            {
+              "name": "storage-key",
+              "type": "string",
+              "description": "A <code>localStorage</code> key keeping the choice: read on mounting (emitting <code>update:dark</code> when it differs) and written on every click"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'ghost'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants"
+            },
+            {
+              "name": "view-transition",
+              "type": "boolean",
+              "default": "false",
+              "description": "The new theme spreads over the page in a circle from the button (View Transitions API); without browser support, and under reduced motion, it switches at once"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:dark",
+                "description": "Emitted on updating the <code>v-model:dark</code>"
+              }
+            ]
+          }
         },
         {
           "name": "BcTimeline",

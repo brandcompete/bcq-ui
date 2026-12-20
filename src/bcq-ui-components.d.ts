@@ -1596,6 +1596,39 @@ export interface BcIconProps {
   /** @default 'i' */
   tag?: string
 }
+export interface BcImageCompareProps {
+  after?: string
+  /** @default '' */
+  afterAlt?: string
+  aspectRatio?: string
+  before?: string
+  /** @default '' */
+  beforeAlt?: string
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  followPointer?: boolean
+  handleIcon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  labels?: Record<string, any>
+  /** @default 50 */
+  position?: number
+  /** @default 'md' */
+  roundness?: string
+  /** @default true */
+  showLabels?: boolean
+  /** @default 1 */
+  step?: number
+  /** @default 'solid' */
+  variant?: string
+  /** @default false */
+  vertical?: boolean
+}
 export interface BcKbdProps {
   /** @default 'primary' */
   color?: string
@@ -1842,6 +1875,24 @@ export interface BcLoremIpsumProps {
   fontSize?: string
   itemsMargin?: any[]
 }
+export interface BcMarqueeProps {
+  /** @default true */
+  fade?: boolean
+  /** @default '8%' */
+  fadeSize?: string
+  /** @default '0.75rem' */
+  gap?: string
+  /** @default true */
+  pauseOnHover?: boolean
+  /** @default false */
+  paused?: boolean
+  /** @default false */
+  reverse?: boolean
+  /** @default 40 */
+  speed?: number
+  /** @default false */
+  vertical?: boolean
+}
 export interface BcMeterGroupProps {
   clickable?: boolean
   /** @default '6px' */
@@ -2079,6 +2130,29 @@ export interface BcPagerProps {
   variant?: string
   /** @default 0 */
   visiblePages?: number
+}
+export interface BcParticlesProps {
+  /** @default true */
+  active?: boolean
+  burstInterval?: any[]
+  /** @default 8 */
+  burstSize?: number
+  /** @default true */
+  bursts?: boolean
+  colors?: any[]
+  /** @default true */
+  fill?: boolean
+  life?: any[]
+  /** @default 90 */
+  maxParticles?: number
+  /** @default 14 */
+  rate?: number
+  ringColor?: string
+  /** @default true */
+  rings?: boolean
+  source?: string | Record<string, any> | ((...args: any[]) => any)
+  /** @default 1 */
+  spread?: number
 }
 export interface BcPedalboardProps {
   /** @default '#1c1c1c' */
@@ -2388,6 +2462,52 @@ export interface BcRatingProps {
   value?: number
 }
 export interface BcReactiveStyleProps {}
+export interface BcRelativeTimeProps {
+  absoluteAfterDays?: number
+  dateFormat?: Record<string, any>
+  /** @default 'long' */
+  formatStyle?: string
+  /** @default 45 */
+  justNow?: number
+  locale?: string
+  /** @default 'year' */
+  maxUnit?: string
+  /** @default 'second' */
+  minUnit?: string
+  now?: string | number | Date
+  /** @default 'auto' */
+  numeric?: string
+  /** @default true */
+  refresh?: boolean
+  /** @default true */
+  tooltip?: boolean
+  value: string | number | Date
+}
+export interface BcScrollProgressProps {
+  /** @default 'primary' */
+  color?: string
+  content?: string | Record<string, any>
+  /** @default true */
+  fixed?: boolean
+  /** @default 3 */
+  height?: number
+  /** @default false */
+  horizontal?: boolean
+  label?: string
+  /** @default 'top' */
+  position?: string
+  /** @default false */
+  reversed?: boolean
+  /** @default 'none' */
+  roundness?: string
+  scrollTarget?: string | Record<string, any>
+  /** @default '.bc-app' */
+  teleportTo?: string | boolean
+  /** @default false */
+  track?: boolean
+  /** @default 1390 */
+  zIndex?: number
+}
 export interface BcSegmentedControlProps {
   rules?: any[]
   /** @default 'blur' */
@@ -2968,6 +3088,30 @@ export interface BcTextFieldLabelProps {
   /** @default true */
   truncate?: boolean
 }
+export interface BcThemeToggleProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  dark?: boolean
+  /** @default false */
+  disabled?: boolean
+  /** @default 'none' */
+  elevation?: string
+  /** @default false */
+  followSystem?: boolean
+  /** @default false */
+  inert?: boolean
+  labels?: Record<string, any>
+  /** @default 'full' */
+  roundness?: string
+  /** @default 'md' */
+  size?: string
+  storageKey?: string
+  /** @default 'ghost' */
+  variant?: string
+  /** @default false */
+  viewTransition?: boolean
+}
 export interface BcTimelineProps {
   /** @default 'primary' */
   color?: string
@@ -3430,6 +3574,7 @@ export interface BcqComponentDefaults {
   BcGridCol?: Partial<BcGridColProps>
   BcHeading?: Partial<BcHeadingProps>
   BcIcon?: Partial<BcIconProps>
+  BcImageCompare?: Partial<BcImageCompareProps>
   BcKbd?: Partial<BcKbdProps>
   BcKnob?: Partial<BcKnobProps>
   BcKpi?: Partial<BcKpiProps>
@@ -3443,6 +3588,7 @@ export interface BcqComponentDefaults {
   BcListItemIcon?: Partial<BcListItemIconProps>
   BcLoadingOverlay?: Partial<BcLoadingOverlayProps>
   BcLoremIpsum?: Partial<BcLoremIpsumProps>
+  BcMarquee?: Partial<BcMarqueeProps>
   BcMeterGroup?: Partial<BcMeterGroupProps>
   BcMeterGroupItem?: Partial<BcMeterGroupItemProps>
   BcMultilineEllipsis?: Partial<BcMultilineEllipsisProps>
@@ -3452,6 +3598,7 @@ export interface BcqComponentDefaults {
   BcOrgChart?: Partial<BcOrgChartProps>
   BcOtpInput?: Partial<BcOtpInputProps>
   BcPager?: Partial<BcPagerProps>
+  BcParticles?: Partial<BcParticlesProps>
   BcPedalboard?: Partial<BcPedalboardProps>
   BcPopover?: Partial<BcPopoverProps>
   BcPricingPlan?: Partial<BcPricingPlanProps>
@@ -3463,6 +3610,8 @@ export interface BcqComponentDefaults {
   BcRangeSlider?: Partial<BcRangeSliderProps>
   BcRating?: Partial<BcRatingProps>
   BcReactiveStyle?: Partial<BcReactiveStyleProps>
+  BcRelativeTime?: Partial<BcRelativeTimeProps>
+  BcScrollProgress?: Partial<BcScrollProgressProps>
   BcSegmentedControl?: Partial<BcSegmentedControlProps>
   BcSkeletonLoader?: Partial<BcSkeletonLoaderProps>
   BcSlider?: Partial<BcSliderProps>
@@ -3486,6 +3635,7 @@ export interface BcqComponentDefaults {
   BcTerminal?: Partial<BcTerminalProps>
   BcTextField?: Partial<BcTextFieldProps>
   BcTextFieldLabel?: Partial<BcTextFieldLabelProps>
+  BcThemeToggle?: Partial<BcThemeToggleProps>
   BcTimeline?: Partial<BcTimelineProps>
   BcTimePicker?: Partial<BcTimePickerProps>
   BcToolbar?: Partial<BcToolbarProps>
@@ -3654,6 +3804,10 @@ declare module 'vue' {
     BcGridCol: DefineComponent<BcGridColProps>
     BcHeading: DefineComponent<BcHeadingProps>
     BcIcon: DefineComponent<BcIconProps>
+    BcImageCompare: DefineComponent<BcImageCompareProps & {
+      'onUpdate:position'?: (...args: any[]) => any
+      onChange?: (...args: any[]) => any
+    }>
     BcKbd: DefineComponent<BcKbdProps>
     BcKnob: DefineComponent<BcKnobProps & {
       'onUpdate:value'?: (...args: any[]) => any
@@ -3673,6 +3827,7 @@ declare module 'vue' {
       onShown?: (...args: any[]) => any
     }>
     BcLoremIpsum: DefineComponent<BcLoremIpsumProps>
+    BcMarquee: DefineComponent<BcMarqueeProps>
     BcMeterGroup: DefineComponent<BcMeterGroupProps>
     BcMeterGroupItem: DefineComponent<BcMeterGroupItemProps & {
       onItemClick?: (...args: any[]) => any
@@ -3703,6 +3858,7 @@ declare module 'vue' {
     BcPager: DefineComponent<BcPagerProps & {
       'onUpdate:page'?: (...args: any[]) => any
     }>
+    BcParticles: DefineComponent<BcParticlesProps>
     BcPedalboard: DefineComponent<BcPedalboardProps & {
       onChange?: (...args: any[]) => any
       onClear?: (...args: any[]) => any
@@ -3747,6 +3903,10 @@ declare module 'vue' {
       'onUpdate:value'?: (...args: any[]) => any
     }>
     BcReactiveStyle: DefineComponent<BcReactiveStyleProps>
+    BcRelativeTime: DefineComponent<BcRelativeTimeProps>
+    BcScrollProgress: DefineComponent<BcScrollProgressProps & {
+      onProgress?: (...args: any[]) => any
+    }>
     BcSegmentedControl: DefineComponent<BcSegmentedControlProps & {
       onChange?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
@@ -3818,6 +3978,9 @@ declare module 'vue' {
       onStrengthChange?: (...args: any[]) => any
     }>
     BcTextFieldLabel: DefineComponent<BcTextFieldLabelProps>
+    BcThemeToggle: DefineComponent<BcThemeToggleProps & {
+      'onUpdate:dark'?: (...args: any[]) => any
+    }>
     BcTimeline: DefineComponent<BcTimelineProps>
     BcTimePicker: DefineComponent<BcTimePickerProps & {
       onChange?: (...args: any[]) => any
@@ -3914,6 +4077,7 @@ export declare const BcGrid: GlobalComponents['BcGrid']
 export declare const BcGridCol: GlobalComponents['BcGridCol']
 export declare const BcHeading: GlobalComponents['BcHeading']
 export declare const BcIcon: GlobalComponents['BcIcon']
+export declare const BcImageCompare: GlobalComponents['BcImageCompare']
 export declare const BcKbd: GlobalComponents['BcKbd']
 export declare const BcKnob: GlobalComponents['BcKnob']
 export declare const BcKpi: GlobalComponents['BcKpi']
@@ -3927,6 +4091,7 @@ export declare const BcListItemContentTitle: GlobalComponents['BcListItemContent
 export declare const BcListItemIcon: GlobalComponents['BcListItemIcon']
 export declare const BcLoadingOverlay: GlobalComponents['BcLoadingOverlay']
 export declare const BcLoremIpsum: GlobalComponents['BcLoremIpsum']
+export declare const BcMarquee: GlobalComponents['BcMarquee']
 export declare const BcMeterGroup: GlobalComponents['BcMeterGroup']
 export declare const BcMeterGroupItem: GlobalComponents['BcMeterGroupItem']
 export declare const BcMultilineEllipsis: GlobalComponents['BcMultilineEllipsis']
@@ -3936,6 +4101,7 @@ export declare const BcNumberField: GlobalComponents['BcNumberField']
 export declare const BcOrgChart: GlobalComponents['BcOrgChart']
 export declare const BcOtpInput: GlobalComponents['BcOtpInput']
 export declare const BcPager: GlobalComponents['BcPager']
+export declare const BcParticles: GlobalComponents['BcParticles']
 export declare const BcPedalboard: GlobalComponents['BcPedalboard']
 export declare const BcPopover: GlobalComponents['BcPopover']
 export declare const BcPricingPlan: GlobalComponents['BcPricingPlan']
@@ -3947,6 +4113,8 @@ export declare const BcRadioGroup: GlobalComponents['BcRadioGroup']
 export declare const BcRangeSlider: GlobalComponents['BcRangeSlider']
 export declare const BcRating: GlobalComponents['BcRating']
 export declare const BcReactiveStyle: GlobalComponents['BcReactiveStyle']
+export declare const BcRelativeTime: GlobalComponents['BcRelativeTime']
+export declare const BcScrollProgress: GlobalComponents['BcScrollProgress']
 export declare const BcSegmentedControl: GlobalComponents['BcSegmentedControl']
 export declare const BcSkeletonLoader: GlobalComponents['BcSkeletonLoader']
 export declare const BcSlider: GlobalComponents['BcSlider']
@@ -3970,6 +4138,7 @@ export declare const BcTabsPanel: GlobalComponents['BcTabsPanel']
 export declare const BcTerminal: GlobalComponents['BcTerminal']
 export declare const BcTextField: GlobalComponents['BcTextField']
 export declare const BcTextFieldLabel: GlobalComponents['BcTextFieldLabel']
+export declare const BcThemeToggle: GlobalComponents['BcThemeToggle']
 export declare const BcTimeline: GlobalComponents['BcTimeline']
 export declare const BcTimePicker: GlobalComponents['BcTimePicker']
 export declare const BcToolbar: GlobalComponents['BcToolbar']

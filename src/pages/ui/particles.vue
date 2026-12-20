@@ -1,0 +1,144 @@
+<template>
+  <bc-grid v-if="config">
+    <bc-grid-col :span="12" :class="['mb-4']">
+      <flat-card :margin="[]">
+        <toolbar :margin="[]" :divider="false">
+          <bc-container :class="['particles-demo-controls', 'px-1', 'pb-2']">
+            <bc-dropdown :icon="$icons.color" v-model:value="config.colorSet" label="colors" :items="mapToDropdownArray(colorSetNames)" :visible-items="colorSetNames.length" />
+            <bc-slider v-model:value="config.rate" :label="makeSliderLabel('rate', 'rate')" :min="0" :max="40" :step="1" />
+            <bc-slider v-model:value="config.spread" :label="makeSliderLabel('spread', 'spread')" :min="0.2" :max="2" :step="0.1" />
+            <bc-slider v-model:value="config.burstSize" :label="makeSliderLabel('burst-size', 'burstSize')" :min="0" :max="40" :step="1" />
+          </bc-container>
+          <bc-container :class="['px-1', 'pb-1', 'text-center']">
+            <bc-checkbox v-model:checked="config.active" label="active" :block="false" />
+            <bc-checkbox v-model:checked="config.bursts" label="bursts" :block="false" />
+            <bc-checkbox v-model:checked="config.rings" label="rings" :block="false" />
+          </bc-container>
+        </toolbar>
+        <div :class="['particles-demo-stage', 'relative', 'overflow-hidden', 'flex', 'align-items-center', 'justify-content-center', 'border-round-md']">
+          <bc-particles
+            ref="particles"
+            :active="config.active"
+            :bursts="config.bursts"
+            :burst-size="config.burstSize"
+            :colors="colorSets[config.colorSet[0]]"
+            :rate="config.rate"
+            :rings="config.rings"
+            :source="() => $refs.source"
+            :spread="config.spread" />
+          <span ref="source" :class="['particles-demo-source', 'relative', 'flex', 'align-items-center', 'justify-content-center', 'border-round-full']">
+            <bc-icon :name="$icons.particles" />
+          </span>
+        </div>
+        <bc-container :class="['text-center', 'pt-3']">
+          <bc-btn :icon-left="$icons.particles" variant="soft" @click="$refs.particles.burst()">burst()</bc-btn>
+        </bc-container>
+      </flat-card>
+    </bc-grid-col>
+    <bc-grid-col :span="12" :class="['mb-4']">
+      <flat-card :margin="[]">
+        <bc-heading :margin="['mx-2', 'mt-2']">{{ getLang.particlesOnHover }}</bc-heading>
+        <bc-grid :class="['py-3', 'px-1']">
+          <bc-grid-col v-for="item in hoverItems" :key="item.label" :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['mb-3', 'px-2']">
+            <div :class="['particles-demo-hover', 'relative', 'flex', 'align-items-center', 'justify-content-center', 'border-round-md']" @pointerenter="hovered = item.label" @pointerleave="hovered = null">
+              <bc-particles :active="hovered === item.label" :colors="item.colors" :spread="0.5" :rate="20" />
+              <bc-btn :variant="item.variant" :color="item.color" :class="['relative']">{{ item.label }}</bc-btn>
+            </div>
+          </bc-grid-col>
+        </bc-grid>
+      </flat-card>
+    </bc-grid-col>
+    <code-files :code-files="config.codeFiles" />
+  </bc-grid>
+</template>
+<script>
+import methods from '../../mixins/methods.js'
+import computed from '../../mixins/computed.js'
+import props from '../../mixins/props.js'
+
+export default {
+  name: 'PageBcParticles',
+  mixins: [
+    props,
+    methods,
+    computed
+  ],
+  data () {
+    return {
+      config: null,
+      hovered: null,
+      colorSets: {
+        brand: ['#42d392', '#5f8bef'],
+        'theme colors': ['success', 'info', 'discovery'],
+        weighted: [{ color: 'caution', weight: 4 }, { color: 'danger', weight: 1 }],
+        warm: ['#ff7a59', '#ffc145', '#ff4f81']
+      },
+      hoverItems: [
+        { label: 'Hover me', colors: ['#42d392', '#5f8bef'], color: 'primary', variant: 'solid' },
+        { label: 'Success', colors: ['success'], color: 'success', variant: 'soft' },
+        { label: 'Warm', colors: ['#ff7a59', '#ffc145'], color: 'caution', variant: 'outline' }
+      ]
+    }
+  },
+  computed: {
+    colorSetNames () {
+      return Object.keys(this.colorSets)
+    }
+  },
+  mounted () {
+    this.init()
+  },
+  methods: {
+    init () {
+      this.getPageMeta().then(data => {
+        this.config = data.config
+      })
+    }
+  }
+}
+</script>
+<style>
+.particles-demo-controls
+{
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+}
+
+@media (max-width: 992px)
+{
+  .particles-demo-controls
+  {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 576px)
+{
+  .particles-demo-controls
+  {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.particles-demo-stage
+{
+  height: 320px;
+  background: rgba(127, 127, 127, 0.06);
+}
+
+.particles-demo-source
+{
+  width: 72px;
+  height: 72px;
+  font-size: 36px;
+  background: rgba(127, 127, 127, 0.12);
+}
+
+.particles-demo-hover
+{
+  height: 160px;
+  background: rgba(127, 127, 127, 0.06);
+}
+</style>

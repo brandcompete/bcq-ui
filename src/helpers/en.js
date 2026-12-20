@@ -84,6 +84,17 @@ const en = {
   animation: 'Animation',
   copiedToClipboard: 'Copied to clipboard',
   copyBtnTextSources: 'Where the text comes from',
+  particlesOnHover: 'Only while hovered (active)',
+  marqueeRows: 'Rows, reversed and vertical',
+  themeToggleLooks: 'Sizes and variants (all switch this site)',
+  relativeTimeHint: 'Counted from when you opened this page: the texts move on while you watch; hover one for the exact date',
+  relativeTimeFeed: 'A live feed: post something and watch it age',
+  scrollProgressPage: 'this page (fixed at the bottom)',
+  imageCompareMore: 'Vertical, fixed proportions and any content',
+  scrollProgressArticle: 'A scrollable article',
+  scrollProgressContent: 'Only the article counts (content)',
+  scrollProgressIntro: 'An intro above the article: the bar starts once the article reaches the top, and is full when its end comes into view, before the comments.',
+  scrollProgressComment: index => `Comment ${index}: not part of the article, so the bar is already full here.`,
   twelveColumnGrid: '12 Column Grid',
   responsiveGrid: 'Responsive Grid (Resize the Viewport)',
   clickToViewRipple: 'Click to View Ripple',
@@ -367,7 +378,7 @@ const en = {
     marqueeLabel: 'All components and directives',
     tagline: 'A Vue 3 Component Library',
     intro (uiComponents, formComponents, directives) {
-      return `${uiComponents} accessible UI components, ${formComponents} form elements and ${directives} directives, utility CSS classes, light and dark themes, TypeScript types and a project scaffolder. Built and used every day at brandcompete, and this whole site runs on it.`
+      return `${uiComponents} accessible UI components, ${formComponents} form elements and ${directives} directives, utility CSS classes, light and dark themes, comprehensive API, helpers, TypeScript types and a project scaffolder. Built and used every day at brandcompete, and this whole site runs on it.`
     },
     getStarted: 'Get started',
     browseComponents: 'Browse components',
@@ -781,9 +792,7 @@ const en = {
   highlightLayoutSlot (slot) {
     return `Show the ${slot} of this page`
   },
-  setTheme (dark) {
-    return `Set ${dark ? 'light' : 'dark'} theme`
-  },
+  darkTheme: 'Dark theme',
   // a component's tag (bc-btn) as <bc-btn />, anything else (an API such as $emitter) as it is
   componentDocumentation (component) {
     const name = String(component)

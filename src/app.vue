@@ -15,7 +15,7 @@
               <bc-icon :name="$icons.npm" :class="['cursor-pointer', 'mr-2']" tag="a" aria-label="npm" :href="`https://www.npmjs.com/package/${getConfig.name}`" target="_blank" />
               <bc-icon :name="$icons.github" :class="['cursor-pointer', 'mr-2']" tag="a" aria-label="GitHub" :href="getConfig.repository.url.replace('.git', '')" target="_blank" />
               <bc-icon :name="$icons.search" :class="['cursor-pointer', 'mr-2']" role="button" tabindex="0" :aria-label="getLang.siteSearch.open" :title="siteSearchTitle" @click="siteSearchVisible = true" @keydown.enter="siteSearchVisible = true" @keydown.space.prevent="siteSearchVisible = true" />
-              <bc-icon :name="$icons[dark ? 'light' : 'dark']" :class="['cursor-pointer']" role="button" tabindex="0" :aria-label="getLang.setTheme(dark)" :title="getLang.setTheme(dark)" @click="toggleTheme" @keydown.enter="toggleTheme" @keydown.space.prevent="toggleTheme" />
+              <bc-theme-toggle :dark="dark" :labels="{ dark: getLang.darkTheme }" size="xs" color="primary" variant="ghost" view-transition :class="['site-theme-toggle', 'align-middle']" @update:dark="setDark" />
             </bc-table-layout-cell>
           </bc-table-layout-row>
         </bc-table-layout>
@@ -390,6 +390,12 @@ export default {
         this.floatingSidebars = false
       }
     },
+    // the header's bc-theme-toggle; toggleTheme() also stores the choice
+    setDark (dark) {
+      if (dark !== this.dark) {
+        this.toggleTheme()
+      }
+    },
     toggleTheme () {
       this.dark = !this.dark
       this.setLocalData(this.getLocalDataKeys.theme, this.dark)
@@ -427,6 +433,26 @@ export default {
 </script>
 
 <style>
+/* the header's theme toggle: no padding, as big as the other header icons (24px), so the gaps between them are their
+   8px margins; the negative margin moves the icons up to the sidebar toggle, leaving the same 8px there */
+.site-theme-toggle.bc-theme-toggle
+{
+  --bc-theme-toggle-size: 24px;
+  margin-right: -8px;
+}
+
+/* the home page hides the sidebar toggle: 8px from the edge, as the menu icon on the left */
+.site-home .site-theme-toggle.bc-theme-toggle
+{
+  margin-right: 0;
+}
+
+.site-theme-toggle.bc-theme-toggle .bc-theme-toggle-icon
+{
+  width: 24px;
+  height: 24px;
+}
+
 .skip-link:focus
 {
   background: var(--bg-primary-solid);

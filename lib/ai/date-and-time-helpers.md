@@ -19,6 +19,7 @@ The functions the [date](https://bcq-ui.brandcompete.com/forms/date-picker/), [t
 | `addMonths(iso, months)` | String \| null | The date `months` later, keeping the day where it can: `'2026-01-31'` + 1 = `'2026-02-28'` |
 | `daysBetween(a, b)` | Number \| null | Whole days from `a` to `b`, negative when `b` is earlier |
 | `isoWeek(date)` | Number \| null | The ISO 8601 week number of an ISO date or a `Date` |
+| `formatRelativeTime(value, options)` | String \| null | "3 minutes ago", "yesterday", "in 2 weeks" (`Intl.RelativeTimeFormat`), as [<bc-relative-time>](https://bcq-ui.brandcompete.com/ui/relative-time/) shows it. `value`: a `Date`, a timestamp or a date string (an ISO date counts in days at least). `options`: `{ locale, now, numeric, formatStyle, minUnit, maxUnit, justNow }`, as the component's props |
 | `formatTime(time, options)` | String \| null | `'21:30'` → `'21:30'`, or `'9:30 PM'` where the locale has a 12-hour clock (its own AM/PM words and order). `options`: `{ locale, hour12, seconds }` |
 | `parseTime(text, options)` | String \| null | Typed text (`'9'`, `'930'`, `'9:30'`, `'9.30 pm'`, the locale's AM/PM words) → `'21:30'`, or `null`; as the [time picker](https://bcq-ui.brandcompete.com/forms/time-picker/)'s field. `options`: `{ locale, seconds }` (`seconds` keeps them: `'21:30:15'`) |
 

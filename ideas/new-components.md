@@ -64,3 +64,38 @@ calls `insert(url)`); the styles are Normal, Heading 1-6, Quote and Code (no Tit
 - **Markdown-style typing**: `# ` becomes a heading, `- ` a list, `**bold**` bold; must not fire when unwanted
   (undoable, off in code blocks).
 - **Find and replace**: rarely needed in form-sized editors.
+
+## 5. Small components, proposed on 2026-12-20
+
+Small additions without new dependencies; names are suggestions. From the same list, `<bc-particles>`, `<bc-marquee>`,
+`<bc-theme-toggle>`, `<bc-relative-time>`, `<bc-scroll-progress>` and `<bc-image-compare>` are
+built (3.26.0).
+
+### Everyday app components
+
+- **`<bc-number-ticker>`**: a number counting up (or down) to its value, formatted with `Intl.NumberFormat`
+  (`format-options`, as `<bc-number-field>`), started when it scrolls into view; reduced motion shows the value at
+  once; screen readers get only the final value. The home page stats do this already; pairs with `<bc-kpi>`.
+- **`<bc-shortcut-input>`**: a field recording a key combination ("press keys…"), shown with `<bc-kbd>`,
+  `v-model:value` in the command palette's notation (`mod+shift+k`, `parseShortcut()`/`shortcutKeys()` from
+  `command-palette/search.js`); Escape cancels, Backspace clears; for settings pages.
+- **`<bc-status-dot>`**: a presence/health dot (online, away, busy, offline, or any color) with an optional pulse
+  (off under reduced motion) and an sr-only label; `<bc-avatar>` could take one in its corner.
+
+### Visual and media
+
+- **`<bc-activity-heatmap>`**: a GitHub-style grid of days colored by value (levels of a color's shades), with month
+  and weekday labels from `Intl`, a legend and tooltips; ISO dates as in the calendar (`calendar/dates.js`); a
+  `role="grid"` with a roving tabindex, or a table for screen readers.
+- **`<bc-qr-code>`**: an SVG QR code of a text or URL, the encoder written in the library (~300-400 lines: byte mode,
+  error correction levels, masks), `color`/`background`, a logo slot in the middle (with level H); `download()`
+  as SVG/PNG.
+- **`<bc-signature-pad>`**: a canvas to sign on with pointer events (smoothed strokes, pressure where available),
+  undo and clear, `v-model:value` as a data URL (or `toBlob()`), the validation mixin (`rules: ['required']`); a
+  form control, so keyboard users need an alternative (e.g. typing the name).
+
+### Fun
+
+- **`this.$bcq.confetti()`**: a one-off burst of confetti from an element or a point, e.g. after a form is sent,
+  through the event bus and one app-wide canvas (as the snackbar); could share the sprite code with
+  `<bc-particles>`; nothing under reduced motion.

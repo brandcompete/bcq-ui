@@ -1,0 +1,103 @@
+{
+  "meta": {
+    "pageTitle": "Marquee for Vue3",
+    "keywords": [
+      "marquee",
+      "ticker",
+      "scrolling text",
+      "logo cloud",
+      "infinite scroll",
+      "carousel"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/marquee.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/marquee.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "speed": 40,
+    "gap": [
+      "0.75rem"
+    ],
+    "gaps": [
+      "0",
+      "0.5rem",
+      "0.75rem",
+      "1.5rem",
+      "3rem"
+    ],
+    "fadeSize": [
+      "8%"
+    ],
+    "fadeSizes": [
+      "4%",
+      "8%",
+      "15%",
+      "64px"
+    ],
+    "reverse": false,
+    "paused": false,
+    "pauseOnHover": true,
+    "fade": true,
+    "technologies": [
+      "Vue 3",
+      "Vite",
+      "TypeScript",
+      "Pinia",
+      "Vue Router",
+      "Options API",
+      "Utility CSS",
+      "Dark theme",
+      "Accessibility",
+      "StackBlitz",
+      "Web types",
+      "Tree-shaking"
+    ],
+    "quotes": [{
+      "text": "We replaced three UI libraries with this one.",
+      "name": "A frontend lead"
+    }, {
+      "text": "The dark theme just works, in every component.",
+      "name": "A designer"
+    }, {
+      "text": "npm create becquerel and we were running in a minute.",
+      "name": "A backend developer"
+    }, {
+      "text": "Screen reader support we didn't have to think about.",
+      "name": "An accessibility tester"
+    }]
+  },
+  "documentation": {
+    "bc-marquee": {
+      "props": {
+        "fade": ["Boolean", false, true, "Fades the content out at both edges"],
+        "fade-size": ["String", false, "'8%'", "How long the fades at the edges are, any CSS length or percentage"],
+        "gap": ["String", false, "'0.75rem'", "The space between the items, and between the end of the content and its next copy"],
+        "pause-on-hover": ["Boolean", false, true, "Stops moving while the mouse is over it"],
+        "paused": ["Boolean", false, false, "Stops moving"],
+        "reverse": ["Boolean", false, false, "Moves right instead of left (down instead of up with <code>vertical</code>)"],
+        "speed": ["Number", false, 40, "Pixels per second, the same for long and short content"],
+        "vertical": ["Boolean", false, false, "Moves up (or down): give the marquee a height"]
+      },
+      "slots": {
+        "default": ["The content, its elements laid out in a row (a column when <code>vertical</code>). It is repeated as often as needed to fill the marquee; the copies are hidden from screen readers and inert"]
+      },
+      "events": {},
+      "methods": {}
+    }
+  }
+}

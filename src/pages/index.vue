@@ -5,7 +5,7 @@
     <section :class="[`${baseCss}-hero`, 'relative', 'overflow-hidden']">
       <span aria-hidden="true" :class="[`${baseCss}-hero-grid`, 'absolute']" />
       <span aria-hidden="true" :class="[`${baseCss}-hero-glow`, 'absolute']" />
-      <hero-particles :source="() => $refs.logo" :colors="particleColors" />
+      <bc-particles :source="() => $refs.logo" :colors="particleColors" />
       <bc-container :class="[`${baseCss}-wrap`, `${baseCss}-hero-content`, 'relative', 'text-center']">
         <!-- internal links: pageLink() gives to, the crawlable href (trailing slash) and v-link -->
         <router-link v-bind="pageLink('/getting-started/release-notes')" :class="[`${baseCss}-pill`, 'inline-flex', 'align-items-center', 'text-sm', 'font-semibold', 'mb-4']">
@@ -434,7 +434,6 @@ import props from '../mixins/props.js'
 import * as directives from '../bcq-ui/directives/index.js'
 import { linkComponentNames } from '../helpers/changelog-links.js'
 import { toTerminalLines } from '../helpers/terminal-lines.js'
-import HeroParticles from '../components/hero-particles/index.vue'
 import PageMarquee from '../components/page-marquee/index.vue'
 
 // the brand's green and blue; primary (black or white) and secondary (grey) keep them
@@ -490,7 +489,6 @@ const makeSeries = () => {
 export default {
   name: 'PageIndex',
   components: {
-    HeroParticles,
     PageMarquee
   },
   mixins: [

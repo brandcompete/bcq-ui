@@ -1,0 +1,94 @@
+{
+  "meta": {
+    "pageTitle": "Theme Toggle for Vue3",
+    "keywords": [
+      "theme toggle",
+      "dark mode",
+      "dark mode toggle",
+      "light dark switch",
+      "theme switcher",
+      "color scheme"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/theme-toggle.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/theme-toggle.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "variant": [
+      "ghost"
+    ],
+    "size": [
+      "lg"
+    ],
+    "sizes": [
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "roundnesses": [
+      "full",
+      "xl",
+      "lg",
+      "md",
+      "sm",
+      "none"
+    ],
+    "roundness": [
+      "full"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "viewTransition": true
+  },
+  "documentation": {
+    "bc-theme-toggle": {
+      "props": {
+        "<code>v-model:</code>dark": ["Boolean", false, false, "Whether the dark theme is on; bind it to <a href='/content/app' v-link><code>&lt;bc-app&gt;</code></a>'s <code>dark</code>"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "elevation": ["String", false, "'none'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "follow-system": ["Boolean", false, false, "Without a stored choice, starts with the system's light or dark setting and follows its changes until the toggle is clicked"],
+        "inert": ["Boolean", false, false, "Sets the component to inert"],
+        "labels": ["Object", false, "{}", "The button's name and tooltip, merged over <code>{ dark: 'Dark theme' }</code>; the button is pressed while the dark theme is on"],
+        "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "size": ["String", false, "'md'", "<code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code> or <code>xl</code> (28 to 52px)"],
+        "storage-key": ["String", false, "undefined", "A <code>localStorage</code> key keeping the choice: read on mounting (emitting <code>update:dark</code> when it differs) and written on every click"],
+        "variant": ["String", false, "'ghost'", "One of the <a href='/content/colors' v-link>UI color</a> variants"],
+        "view-transition": ["Boolean", false, false, "The new theme spreads over the page in a circle from the button (View Transitions API); without browser support, and under reduced motion, it switches at once"]
+      },
+      "slots": {},
+      "events": {
+        "update:dark": ["Boolean", "Emitted on updating the <code>v-model:dark</code>"]
+      },
+      "methods": {
+        "toggle()": ["undefined", "Switches the theme, as a click does"]
+      }
+    }
+  }
+}

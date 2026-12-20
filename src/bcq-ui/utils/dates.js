@@ -21,6 +21,7 @@ import {
   toParts,
   TIME
 } from '../components/time-picker/times.js'
+import { formatRelative, toDateValue } from '../components/relative-time/relative.js'
 
 const isIsoDate = value => typeof value === 'string' && ISO_DATE.test(value)
 
@@ -82,6 +83,28 @@ export function formatTime (time, options = {}) {
     ...info,
     hour12: options.hour12 !== undefined ? options.hour12 : info.hour12,
     seconds: !!options.seconds
+  })
+}
+
+// "3 minutes ago", "yesterday", "in 2 weeks" (Intl.RelativeTimeFormat), as <bc-relative-time> shows it; the value a Date,
+// a timestamp or a date string (an ISO date counts in days at least); options: locale, now (default: the current
+// time), numeric ('auto'/'always'), formatStyle ('long'/'short'/'narrow'), minUnit, maxUnit, justNow (seconds shown as
+// "now", default 45); null for an invalid value
+export function formatRelativeTime (value, options = {}) {
+  const date = toDateValue(value)
+  const now = options.now !== undefined && options.now !== null ? toDateValue(options.now) : new Date()
+  if (!date || !now) {
+    return null
+  }
+  const units = ['second', 'minute', 'hour', 'day', 'week', 'month', 'year']
+  const minUnit = options.minUnit || 'second'
+  return formatRelative(date, now, {
+    locale: options.locale,
+    numeric: options.numeric || 'auto',
+    formatStyle: options.formatStyle || 'long',
+    minUnit: isIsoDate(value) && units.indexOf(minUnit) < units.indexOf('day') ? 'day' : minUnit,
+    maxUnit: options.maxUnit || 'year',
+    justNow: options.justNow !== undefined ? options.justNow : 45
   })
 }
 

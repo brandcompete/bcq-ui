@@ -35,11 +35,7 @@ The `collapsible` is a lightweight container that may either stand alone or be c
 
 | Slot | Description |
 | --- | --- |
-| `default` | The default Vue slot for rendering `bc-collapsible-item` sub-components |
-| `top` | Top slot (item slot) |
-| `right` | Right slot (header) |
-| `bottom` | Bottom slot (item slot) |
-| `left` | Left slot (header) |
+| `default` | The `bc-collapsible-item` sub-components |
 
 ## `<bc-collapsible-item>`
 
@@ -68,11 +64,11 @@ The `collapsible` is a lightweight container that may either stand alone or be c
 
 | Slot | Description |
 | --- | --- |
-| `default` | The default Vue slot |
-| `top` | Top slot (item slot) |
-| `bottom` | Bottom slot (item slot) |
-| `left` |  |
-| `right` |  |
+| `default` | The item's content, shown while it is expanded |
+| `top` | Content above the default slot, inside the expanded area |
+| `bottom` | Content below the default slot, inside the expanded area |
+| `left` | Content in the header, before the label (after the `icon`); clicks on it don't toggle the item, so it can hold its own controls |
+| `right` | Content in the header, after the label and before the expand icon, e.g. a [badge](https://bcq-ui.brandcompete.com/ui/badge/) or a button; clicks on it don't toggle the item |
 
 ## Example
 

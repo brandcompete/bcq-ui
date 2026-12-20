@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "pageTitle": "Relative Time for Vue3",
+    "keywords": [
+      "relative time",
+      "time ago",
+      "timeago",
+      "from now",
+      "humanize date",
+      "Intl.RelativeTimeFormat"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/relative-time.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/relative-time.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "locale": [
+      "browser"
+    ],
+    "locales": [
+      "browser",
+      "en-US",
+      "de-DE",
+      "fr-FR",
+      "es-ES",
+      "ja-JP",
+      "ar-EG"
+    ],
+    "formatStyle": [
+      "long"
+    ],
+    "formatStyles": [
+      "long",
+      "short",
+      "narrow"
+    ],
+    "numeric": [
+      "auto"
+    ],
+    "numerics": [
+      "auto",
+      "always"
+    ],
+    "minUnit": [
+      "second"
+    ],
+    "maxUnit": [
+      "year"
+    ],
+    "units": [
+      "second",
+      "minute",
+      "hour",
+      "day",
+      "week",
+      "month",
+      "year"
+    ],
+    "absolute": false,
+    "justNowOff": false
+  },
+  "documentation": {
+    "bc-relative-time": {
+      "props": {
+        "absolute-after-days": ["Number", false, "undefined", "From this many days away on (past or future), shows the date itself, formatted with <code>date-format</code>, instead of the relative text"],
+        "date-format": ["Object", false, "{ dateStyle: 'medium', timeStyle: 'short' }", "<code>Intl.DateTimeFormat</code> options of the tooltip and the absolute text; for a value without a time only the date options are used"],
+        "format-style": ["String", false, "'long'", "<code>long</code> (\"3 minutes ago\"), <code>short</code> (\"3 min. ago\") or <code>narrow</code> (\"3m ago\"); how short depends on the language"],
+        "just-now": ["Number", false, 45, "Seconds around the current time shown as \"now\"; <code>0</code> counts seconds"],
+        "locale": ["String", false, "undefined", "The language, e.g. <code>'de-DE'</code>; without it the app's <a href='/api/global-defaults' v-link>global</a> <code>locale</code>, else the browser's"],
+        "max-unit": ["String", false, "'year'", "The largest unit used (<code>second</code>, <code>minute</code>, <code>hour</code>, <code>day</code>, <code>week</code>, <code>month</code>, <code>year</code>), e.g. <code>'day'</code> for \"400 days ago\""],
+        "min-unit": ["String", false, "'second'", "The smallest unit used, e.g. <code>'day'</code> for \"today\" and \"yesterday\" instead of hours; a value without a time (<code>'2026-12-20'</code>) counts in days at least"],
+        "now": ["String|Number|Date", false, "undefined", "The time to count from; without it, the current time, kept up to date"],
+        "numeric": ["String", false, "'auto'", "<code>auto</code> uses words where the language has them (\"yesterday\", \"next week\"), <code>always</code> numbers (\"1 day ago\", \"in 1 week\")"],
+        "refresh": ["Boolean", false, true, "Moves the text on as time passes: every second while counting seconds, every 10 seconds for minutes, every minute for hours, else every 10 minutes (one timer for all relative times on the page)"],
+        "tooltip": ["Boolean", false, true, "Shows the exact date and time in the tooltip (<code>title</code>)"],
+        "value": ["String|Number|Date", true, "undefined", "The time: a <code>Date</code>, a timestamp in milliseconds, an ISO string with time (<code>'2026-12-20T09:30:00Z'</code>) or an ISO date (<code>'2026-12-20'</code>, a local date)"]
+      },
+      "slots": {
+        "default": ["The content instead of the text, scoped with <code>{ text, date, absolute }</code> (the relative text, the value as a <code>Date</code>, the formatted date)"]
+      },
+      "events": {},
+      "methods": {}
+    }
+  }
+}

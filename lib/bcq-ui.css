@@ -9910,6 +9910,157 @@ to
   background-size: cover !important;
 }
 
+.bc-image-compare
+{
+  --bc-image-compare-handle-size: 40px;
+  --bc-image-compare-line-width: 2px;
+  isolation: isolate;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+}
+.bc-image-compare-vertical
+{
+  cursor: ns-resize;
+  touch-action: pan-x pinch-zoom;
+}
+.bc-image-compare .bc-image-compare-image
+{
+  width: 100%;
+  -webkit-user-drag: none;
+}
+
+/* the before layer covers the after image and is clipped at the divider */
+.bc-image-compare .bc-image-compare-before
+{
+  position: absolute;
+  inset: 0;
+}
+.bc-image-compare .bc-image-compare-before .bc-image-compare-image,
+.bc-image-compare-fixed-ratio .bc-image-compare-image
+{
+  height: 100%;
+  object-fit: cover;
+}
+.bc-image-compare-fixed-ratio .bc-image-compare-after
+{
+  position: absolute;
+  inset: 0;
+}
+.bc-image-compare-horizontal .bc-image-compare-before
+{
+  clip-path: inset(0 calc(100% - var(--bc-image-compare-position)) 0 0);
+}
+.bc-image-compare-vertical .bc-image-compare-before
+{
+  clip-path: inset(0 0 calc(100% - var(--bc-image-compare-position)) 0);
+}
+.bc-image-compare .bc-image-compare-divider,
+.bc-image-compare .bc-image-compare-handle
+{
+  position: absolute;
+  z-index: 2;
+}
+.bc-image-compare-horizontal .bc-image-compare-divider
+{
+  top: 0;
+  bottom: 0;
+  left: var(--bc-image-compare-position);
+  width: var(--bc-image-compare-line-width);
+  transform: translateX(-50%);
+}
+.bc-image-compare-vertical .bc-image-compare-divider
+{
+  left: 0;
+  right: 0;
+  top: var(--bc-image-compare-position);
+  height: var(--bc-image-compare-line-width);
+  transform: translateY(-50%);
+}
+.bc-image-compare .bc-image-compare-handle
+{
+  width: var(--bc-image-compare-handle-size);
+  height: var(--bc-image-compare-handle-size);
+  font-size: calc(var(--bc-image-compare-handle-size) * 0.5);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  outline: none;
+}
+.bc-image-compare-horizontal .bc-image-compare-handle
+{
+  top: 50%;
+  left: var(--bc-image-compare-position);
+}
+.bc-image-compare-vertical .bc-image-compare-handle
+{
+  left: 50%;
+  top: var(--bc-image-compare-position);
+}
+
+/* keyboard focus: a ring in white with a dark gap, readable on any photo */
+.bc-image-compare .bc-image-compare-handle:focus-visible
+{
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.6), 0 0 0 4px #fff;
+}
+
+/* a press elsewhere moves the divider there smoothly; dragging follows the pointer at once */
+.bc-image-compare-jumping .bc-image-compare-before
+{
+  transition: clip-path 0.25s ease-out;
+}
+.bc-image-compare-jumping .bc-image-compare-divider,
+.bc-image-compare-jumping .bc-image-compare-handle
+{
+  transition: left 0.25s ease-out, top 0.25s ease-out;
+}
+.bc-image-compare .bc-image-compare-label
+{
+  position: absolute;
+  z-index: 1;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.bc-image-compare-horizontal .bc-image-compare-label
+{
+  top: 12px;
+}
+.bc-image-compare-horizontal .bc-image-compare-label-before
+{
+  left: 12px;
+}
+.bc-image-compare-horizontal .bc-image-compare-label-after
+{
+  right: 12px;
+}
+.bc-image-compare-vertical .bc-image-compare-label
+{
+  left: 12px;
+}
+.bc-image-compare-vertical .bc-image-compare-label-before
+{
+  top: 12px;
+}
+.bc-image-compare-vertical .bc-image-compare-label-after
+{
+  bottom: 12px;
+}
+.bc-image-compare .bc-image-compare-label-covered
+{
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-image-compare-jumping .bc-image-compare-before,
+  .bc-image-compare-jumping .bc-image-compare-divider,
+  .bc-image-compare-jumping .bc-image-compare-handle
+  {
+    transition: none;
+}
+}
+
 .bc-knob
 {
   --bc-knob-fill: var(--bc-knob-fill-light);
@@ -10244,6 +10395,138 @@ to
 .bc-loading-overlay .bc-icon
 {
   font-size: inherit;
+}
+
+/* its size never depends on the content (which it repeats to fill it): horizontal ones take their container's width
+   (also as a grid or flex item), vertical ones the height they are given */
+.bc-marquee-horizontal
+{
+  contain: inline-size;
+}
+.bc-marquee-vertical
+{
+  overflow: hidden;
+}
+.bc-marquee-vertical .bc-marquee-viewport
+{
+  position: absolute;
+  inset: 0;
+}
+
+/* the padding keeps focus rings and small shadows of the items from being clipped */
+.bc-marquee .bc-marquee-viewport
+{
+  overflow: hidden;
+  height: 100%;
+  box-sizing: border-box;
+}
+.bc-marquee-horizontal .bc-marquee-viewport
+{
+  padding: 4px 0;
+}
+.bc-marquee-vertical .bc-marquee-viewport
+{
+  padding: 0 4px;
+}
+.bc-marquee-horizontal.bc-marquee-fade .bc-marquee-viewport
+{
+  mask-image: linear-gradient(90deg, transparent, #000 var(--bc-marquee-fade-size, 8%), #000 calc(100% - var(--bc-marquee-fade-size, 8%)), transparent);
+}
+.bc-marquee-vertical.bc-marquee-fade .bc-marquee-viewport
+{
+  mask-image: linear-gradient(180deg, transparent, #000 var(--bc-marquee-fade-size, 8%), #000 calc(100% - var(--bc-marquee-fade-size, 8%)), transparent);
+}
+.bc-marquee .bc-marquee-track,
+.bc-marquee .bc-marquee-content
+{
+  gap: var(--bc-marquee-gap, 0.75rem);
+  flex-shrink: 0;
+}
+.bc-marquee-horizontal .bc-marquee-track
+{
+  width: max-content;
+  animation: bc-marquee-move-x var(--bc-marquee-duration, 0s) linear infinite;
+}
+.bc-marquee-horizontal .bc-marquee-content
+{
+  align-items: center;
+}
+.bc-marquee-vertical .bc-marquee-track,
+.bc-marquee-vertical .bc-marquee-content
+{
+  flex-direction: column;
+}
+.bc-marquee-vertical .bc-marquee-track
+{
+  animation: bc-marquee-move-y var(--bc-marquee-duration, 0s) linear infinite;
+}
+.bc-marquee-reverse .bc-marquee-track
+{
+  animation-direction: reverse;
+}
+.bc-marquee-paused .bc-marquee-track,
+.bc-marquee-pause-on-hover:hover .bc-marquee-track
+{
+  animation-play-state: paused;
+}
+
+/* keyboard inside: still and scrollable */
+.bc-marquee-manual.bc-marquee-horizontal .bc-marquee-viewport
+{
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.bc-marquee-manual.bc-marquee-vertical .bc-marquee-viewport
+{
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.bc-marquee-manual .bc-marquee-track
+{
+  animation: none;
+}
+@keyframes bc-marquee-move-x
+{
+from
+  {
+    transform: translateX(0);
+}
+to
+  {
+    transform: translateX(calc(-1 * var(--bc-marquee-distance, 0px)));
+}
+}
+@keyframes bc-marquee-move-y
+{
+from
+  {
+    transform: translateY(0);
+}
+to
+  {
+    transform: translateY(calc(-1 * var(--bc-marquee-distance, 0px)));
+}
+}
+
+/* reduced motion: nothing moves, the content scrolls, no copies */
+@media (prefers-reduced-motion: reduce)
+{
+.bc-marquee-horizontal .bc-marquee-viewport
+  {
+    overflow-x: auto;
+}
+.bc-marquee-vertical .bc-marquee-viewport
+  {
+    overflow-y: auto;
+}
+.bc-marquee .bc-marquee-track
+  {
+    animation: none;
+}
+.bc-marquee .bc-marquee-copy
+  {
+    display: none;
+}
 }
 
 .bc-meter-group .bc-meter-group-item.col
@@ -10607,6 +10890,14 @@ to
 .bc-otp-input .bc-otp-input-error
 {
   color: var(--text-field-color-error);
+}
+
+.bc-particles.bc-particles-fill
+{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 /* the first pedal in the slot (the guitar's) is on the left (ltr) or, as on a real board seen from above, on the right
@@ -11314,6 +11605,31 @@ to
     width: 100%;
     opacity: 0;
 }
+}
+
+.bc-scroll-progress-fixed
+{
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+.bc-scroll-progress-fixed.bc-scroll-progress-top
+{
+  top: 0;
+}
+.bc-scroll-progress-fixed.bc-scroll-progress-bottom
+{
+  bottom: 0;
+}
+.bc-scroll-progress-inline
+{
+  position: relative;
+  width: 100%;
+}
+.bc-scroll-progress .bc-scroll-progress-bar
+{
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 .bc-segmented-control .bc-segmented-control-group-invalid
@@ -13197,6 +13513,98 @@ button.bc-stomp-box-grille:disabled
   {
     animation: none;
 }
+}
+
+.bc-theme-toggle
+{
+  --bc-theme-toggle-size: 36px;
+  width: var(--bc-theme-toggle-size);
+  height: var(--bc-theme-toggle-size);
+  padding: 0;
+  border: 0;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.bc-theme-toggle-xs
+{
+  --bc-theme-toggle-size: 28px;
+}
+.bc-theme-toggle-sm
+{
+  --bc-theme-toggle-size: 32px;
+}
+.bc-theme-toggle-lg
+{
+  --bc-theme-toggle-size: 44px;
+}
+.bc-theme-toggle-xl
+{
+  --bc-theme-toggle-size: 52px;
+}
+.bc-theme-toggle .bc-theme-toggle-icon
+{
+  width: 60%;
+  height: 60%;
+  overflow: visible;
+}
+
+/* keyboard focus: a ring as box-shadow, as bc-btn's */
+.bc-theme-toggle:focus-visible
+{
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-theme-light), 0 0 0 4px var(--text-theme-light);
+}
+.bc-app-theme-dark .bc-theme-toggle:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-dark), 0 0 0 4px var(--text-theme-dark);
+}
+
+/* sun: a small body with rays; moon: a big body with a bite out of it, no rays */
+.bc-theme-toggle .bc-theme-toggle-body,
+.bc-theme-toggle .bc-theme-toggle-cut,
+.bc-theme-toggle .bc-theme-toggle-rays
+{
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 0.5s cubic-bezier(0.5, 1.4, 0.4, 1), opacity 0.3s ease;
+}
+.bc-theme-toggle .bc-theme-toggle-body
+{
+  transform: scale(0.55);
+}
+.bc-theme-toggle .bc-theme-toggle-rays
+{
+  transform: rotate(0deg) scale(1);
+}
+.bc-theme-toggle.bc-theme-toggle-dark .bc-theme-toggle-body
+{
+  transform: scale(1);
+}
+.bc-theme-toggle.bc-theme-toggle-dark .bc-theme-toggle-cut
+{
+  transform: translateX(-7px);
+}
+.bc-theme-toggle.bc-theme-toggle-dark .bc-theme-toggle-rays
+{
+  transform: rotate(90deg) scale(0.4);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-theme-toggle .bc-theme-toggle-body,
+  .bc-theme-toggle .bc-theme-toggle-cut,
+  .bc-theme-toggle .bc-theme-toggle-rays
+  {
+    transition: none;
+}
+}
+
+/* the circle reveal replaces the browser's cross-fade, only for the toggle's own transition */
+.bc-theme-toggle-transition::view-transition-old(root),
+.bc-theme-toggle-transition::view-transition-new(root)
+{
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 .bc-timeline .bc-timeline-bar,

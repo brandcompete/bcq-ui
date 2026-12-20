@@ -315,6 +315,9 @@ function findSection (text, tag, section) {
   return block && scanObject(text, block.valueStart).entries.find(entry => entry.key === section)
 }
 
+// exported components used only inside other components (no docs page of their own): not reported without a docs block
+const INTERNAL_COMPONENTS = ['bc-text-field-label']
+
 // the sections every docs block has, in this order
 const SECTIONS = ['props', 'slots', 'events', 'methods']
 
@@ -439,8 +442,11 @@ function applyFixes (results) {
 
 function check () {
   const docs = readDocs()
-  const components = installedComponents().map(c => readComponent(c.vueFile))
-  const tags = components.map(component => component.tag)
+  const all = installedComponents().map(c => readComponent(c.vueFile))
+  const tags = all.map(component => component.tag)
+  const isSkipped = component => INTERNAL_COMPONENTS.includes(component.tag) && !(docs[component.tag] || []).length
+  const internal = all.filter(isSkipped)
+  const components = all.filter(component => !isSkipped(component))
   const results = components.map(component => {
     const entries = docs[component.tag] || []
     if (!entries.length) {
@@ -450,10 +456,10 @@ function check () {
     return { component, file: entries[0].file, issues: issues.concat(compare(component, entries[0].block)) }
   })
   const unknown = Object.keys(docs).filter(tag => tag.startsWith('bc-') && !tags.includes(tag))
-  return { docs, components, results, unknown }
+  return { docs, components, results, unknown, internal }
 }
 
-function report ({ docs, components, results, unknown }) {
+function report ({ docs, components, results, unknown, internal }) {
   results
     .slice()
     .sort((a, b) => String(a.file || '~').localeCompare(String(b.file || '~')) || a.component.tag.localeCompare(b.component.tag))
@@ -474,7 +480,7 @@ function report ({ docs, components, results, unknown }) {
   const failing = results.filter(result => result.issues.length).length
   const undocumented = results.filter(result => !result.file).length
   console.log('')
-  console.log(`${components.length} components: ${components.length - failing} match their docs, ${failing - undocumented} with differences, ${undocumented} without docs${unknown.length ? `, ${unknown.length} docs block(s) for unknown components` : ''}`)
+  console.log(`${components.length} components: ${components.length - failing} match their docs, ${failing - undocumented} with differences, ${undocumented} without docs${unknown.length ? `, ${unknown.length} docs block(s) for unknown components` : ''}${internal.length ? `; internal, not checked: ${internal.map(component => `<${component.tag}>`).join(', ')}` : ''}`)
 }
 
 const countFixes = results => results.reduce((sum, result) => sum + result.issues.filter(item => item.fix).length, 0)

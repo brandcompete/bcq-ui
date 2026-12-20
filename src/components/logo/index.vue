@@ -2,7 +2,7 @@
   <bc-container tag="router-link" to="/" :class="componentCssClasses">
     <!-- just for fun: the home page's particles, only while the logo is hovered -->
     <span v-if="particles" :class="[`${baseCss}-particles`, 'absolute']">
-      <hero-particles :active="hovered" :source="() => $refs.image" :spread="0.4" />
+      <bc-particles :active="hovered" :source="() => $refs.image" :spread="0.4" />
     </span>
     <span :class="[`${baseCss}-mark`, 'relative', 'block', 'm-auto', 'mt-2', 'mb-4']" :style="style" @pointerenter="hovered = true" @pointerleave="hovered = false">
       <img ref="image" src="/images/icons/logo.svg" :alt="getConfig.appName" :class="[`${baseCss}-image`, 'relative', 'block']" />
@@ -14,13 +14,9 @@
 <script>
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
-import HeroParticles from '../hero-particles/index.vue'
 
 export default {
   name: 'Logo',
-  components: {
-    HeroParticles
-  },
   mixins: [
     methods,
     computed
