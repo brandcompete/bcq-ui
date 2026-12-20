@@ -87,6 +87,36 @@
                     clearable
                     :label="getLang[name]"
                     :rules="field.rules" />
+                  <bc-date-time-picker
+                    v-if="field.input === 'date-time-picker'"
+                    v-model:value="field['model:value']"
+                    clearable
+                    :name="name"
+                    :label="getLang[name]"
+                    :rules="field.rules" />
+                  <bc-knob
+                    v-if="field.input === 'knob'"
+                    v-model:value="field['model:value']"
+                    :name="name"
+                    color="discovery"
+                    size="sm"
+                    :value-template="value => `${value}%`"
+                    :label="getLang[name]" />
+                  <bc-shortcut-input
+                    v-if="field.input === 'shortcut-input'"
+                    v-model:value="field['model:value']"
+                    block
+                    require-modifier
+                    :name="name"
+                    :label="getLang[name]"
+                    :rules="field.rules" />
+                  <bc-signature-pad
+                    v-if="field.input === 'signature-pad'"
+                    v-model:value="field['model:value']"
+                    :name="name"
+                    :label="getLang[name]"
+                    height="160px"
+                    :rules="field.rules" />
                   <bc-editor
                     v-if="field.input === 'editor'"
                     v-model:value="field['model:value']"
@@ -272,7 +302,7 @@ export default {
     // the rating and the switcher are small: centered in the space above the v-model, both ways; the checkbox vertically
     fieldCssClasses (field) {
       const classes = ['flex-grow-1']
-      if (['rating', 'switcher'].includes(field.input)) {
+      if (['rating', 'switcher', 'knob'].includes(field.input)) {
         return classes.concat(['flex', 'align-items-center', 'justify-content-center'])
       }
       return field.input === 'checkbox' ? classes.concat(['flex', 'align-items-center']) : classes
@@ -281,10 +311,13 @@ export default {
     modelKey (field) {
       return Object.keys(field).find(key => key.startsWith('model:')) || null
     },
-    // files show their names (JSON.stringify gives {} for a File)
+    // files show their names (JSON.stringify gives {} for a File), a signature's data URL only its start and size
     modelText (field) {
       const key = this.modelKey(field)
       const value = field[key]
+      if (field.input === 'signature-pad' && value) {
+        return `"${value.slice(0, 22)}…" (${Math.round(value.length / 1024)} KB)`
+      }
       return JSON.stringify(key === 'model:files' ? value.map(file => file.name) : value)
     },
     // the city field's suggestions: Open-Meteo's free geocoding API (no key needed)

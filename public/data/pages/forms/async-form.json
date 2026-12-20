@@ -357,6 +357,29 @@
         "months": 2,
         "span": 12
       },
+      "interviewSlot": {
+        "rules": ["required"],
+        "input": "date-time-picker",
+        "model:value": "",
+        "span": 4
+      },
+      "callVolume": {
+        "input": "knob",
+        "model:value": 60,
+        "span": 4
+      },
+      "pushToTalk": {
+        "rules": [{ "required": true, "message": "Record a shortcut for push to talk" }],
+        "input": "shortcut-input",
+        "model:value": "alt+space",
+        "span": 4
+      },
+      "signature": {
+        "rules": [{ "required": true, "message": "Please sign (or type your name)" }],
+        "input": "signature-pad",
+        "model:value": null,
+        "span": 12
+      },
       "contactMethod": {
         "input": "btn-group",
         "model:selection": [
