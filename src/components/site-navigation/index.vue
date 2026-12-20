@@ -3,7 +3,7 @@
 <!--    <bc-container :class="['mb-2', `${baseCss}-search-field`]">-->
 <!--      <bc-text-field clearable :icon-left="$icons.search" :placeholder="getLang.search" v-model:value="search" size="sm" @focusin="showSearchResults" @focusout="hideSearchResults" />-->
 <!--    </bc-container>-->
-    <bc-container :class="[`${baseCss}-search-results`, 'overflow-auto']">
+    <bc-container ref="scroller" :class="[`${baseCss}-search-results`, 'overflow-auto']" @scroll.passive="updateFade">
       <bc-container v-for="(items, category) in categories" v-if="!searchFocused">
         <bc-container>
           <bc-heading tag="router-link" :to="`/${category}/`" :href="`/${category}/`" :class="['opacity-70', 'cursor-pointer']" :margin="['mb-2']" :padding="['pb-2']" font-size="sm">{{ getLang[category] }}</bc-heading>
@@ -57,6 +57,9 @@ import CopyrightNotice from '@/components/copyright-notice/index.vue'
 import { PageStore } from '../../stores/page.js'
 import stackBlitz from '../../helpers/stackblitz.js'
 
+// px of the list's fade at an edge with more to scroll (as the home page marquee's, vertical)
+const FADE_SIZE = 48
+
 export default {
   name: 'SiteNavigation',
   components: {
@@ -96,9 +99,17 @@ export default {
     this.init()
     // the site search (command palette) asks for the picked page's item, as a page load does
     this.$emitter.on('site-navigation:show-route', this.scrollToRoute)
+    // the fades follow the list's height (window resized); new content comes through updated()
+    this.resizeObserver = new ResizeObserver(() => this.updateFade())
+    this.resizeObserver.observe(this.$refs.scroller.$el)
+    this.updateFade()
+  },
+  updated () {
+    this.updateFade()
   },
   beforeUnmount () {
     this.$emitter.off('site-navigation:show-route', this.scrollToRoute)
+    this.resizeObserver.disconnect()
   },
   computed: {
     // the codeFiles entry with "stackblitz": true of the current page; the store still holds the previous page's
@@ -170,6 +181,17 @@ export default {
     getRouterLinkNode (path = this.$route.path) {
       return `[data-route-path="${this.makeDataRoutePathAttribute({path: path.replace(/\/$/, '')})}"]`
     },
+    // a fade only where there is more to scroll, growing with the distance left (no jump at the ends); set on the
+    // element, not as a reactive style, which would re-render the list on every scroll
+    updateFade () {
+      const scroller = this.$refs.scroller && this.$refs.scroller.$el
+      if (!scroller) {
+        return
+      }
+      const rest = scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop
+      scroller.style.setProperty('--site-navigation-fade-top', `${Math.max(0, Math.min(scroller.scrollTop, FADE_SIZE))}px`)
+      scroller.style.setProperty('--site-navigation-fade-bottom', `${Math.max(0, Math.min(rest, FADE_SIZE))}px`)
+    },
     showSearchResults () {
       this.searchFocused = true
     },
@@ -192,6 +214,7 @@ export default {
 .site-navigation .site-navigation-search-results
 {
   height: calc(100dvh - 229px);
+  mask-image: linear-gradient(180deg, transparent, #000 var(--site-navigation-fade-top, 0px), #000 calc(100% - var(--site-navigation-fade-bottom, 0px)), transparent);
 }
 
 @media screen and (max-width: 880px)

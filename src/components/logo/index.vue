@@ -1,7 +1,11 @@
 <template>
-  <bc-container tag="router-link" to="/" :title="getConfig.appName" :class="componentCssClasses">
-    <span :class="[`${baseCss}-mark`, 'relative', 'block', 'm-auto', 'mt-2', 'mb-4']" :style="style">
-      <img src="/images/icons/logo.svg" :alt="getConfig.appName" :class="[`${baseCss}-image`, 'block']" />
+  <bc-container tag="router-link" to="/" :class="componentCssClasses">
+    <!-- just for fun: the home page's particles, only while the logo is hovered -->
+    <span v-if="particles" :class="[`${baseCss}-particles`, 'absolute']">
+      <hero-particles :active="hovered" :source="() => $refs.image" :spread="0.4" />
+    </span>
+    <span :class="[`${baseCss}-mark`, 'relative', 'block', 'm-auto', 'mt-2', 'mb-4']" :style="style" @pointerenter="hovered = true" @pointerleave="hovered = false">
+      <img ref="image" src="/images/icons/logo.svg" :alt="getConfig.appName" :class="[`${baseCss}-image`, 'relative', 'block']" />
       <!-- the library version (package.json), as a release tag at the V's bottom right -->
       <span v-if="showVersion" :class="[`${baseCss}-version`, 'absolute', 'font-bold', 'border-round-full', 'white-space-nowrap']">{{ getConfig.version }}</span>
     </span>
@@ -10,9 +14,13 @@
 <script>
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
+import HeroParticles from '../hero-particles/index.vue'
 
 export default {
   name: 'Logo',
+  components: {
+    HeroParticles
+  },
   mixins: [
     methods,
     computed
@@ -20,9 +28,14 @@ export default {
   data () {
     return {
       baseCss: 'logo',
+      hovered: false
     }
   },
   props: {
+    particles: {
+      type: Boolean,
+      default: true
+    },
     showVersion: {
       type: Boolean,
       default: true
@@ -56,14 +69,24 @@ export default {
         'm-auto',
         // 'mb-3',
         'select-none',
-          'block'
-        // 'relative'
+        'block',
+        'relative'
       ]
     }
   }
 }
 </script>
 <style>
+/* the logo's width (no sideways overflow in the scrolling sidebar), room above and below */
+.logo .logo-particles
+{
+  top: -48px;
+  bottom: -48px;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
 .logo .logo-image
 {
   width: 100%;

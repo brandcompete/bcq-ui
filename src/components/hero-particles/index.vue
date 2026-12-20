@@ -17,6 +17,11 @@ const random = ([min, max]) => min + Math.random() * (max - min)
 export default {
   name: 'HeroParticles',
   props: {
+    // false: no new particles (the sidebar logo turns it on while hovered)
+    active: {
+      type: Boolean,
+      default: true
+    },
     // the element the particles come out of
     source: {
       type: Function,
@@ -28,11 +33,24 @@ export default {
       default () {
         return ['#42d392', '#5f8bef']
       }
+    },
+    // how far the particles and rings go, 1 for the hero
+    spread: {
+      type: Number,
+      default: 1
     }
   },
   watch: {
     colors () {
       this.makeSprites()
+    },
+    // switched on: a decay right away; switched off: the particles already out fade, then the animation stops
+    active (value) {
+      if (value && this.sprites) {
+        this.decay()
+        this.nextDecay = performance.now() + random(DECAY_INTERVAL)
+      }
+      this.toggle()
     }
   },
   mounted () {
@@ -69,7 +87,8 @@ export default {
   },
   methods: {
     toggle () {
-      const run = this.visible && !document.hidden && !this.reduced.matches
+      const alive = this.active || this.particles.length > 0 || this.rings.length > 0
+      const run = alive && this.visible && !document.hidden && !this.reduced.matches
       if (run && !this.frame) {
         this.lastTime = performance.now()
         this.frame = requestAnimationFrame(this.tick)
@@ -136,7 +155,7 @@ export default {
         return
       }
       const angle = Math.random() * Math.PI * 2
-      const speed = random(SPEED) * speedFactor
+      const speed = random(SPEED) * speedFactor * this.spread
       const start = this.origin.radius * (0.4 + Math.random() * 0.6)
       this.particles.push({
         x: this.origin.x + Math.cos(angle) * start,
@@ -159,16 +178,18 @@ export default {
     tick (time) {
       const delta = Math.min((time - this.lastTime) / 1000, 0.05)
       this.lastTime = time
-      this.spawnCarry += delta * SPAWN_RATE
-      while (this.spawnCarry >= 1) {
-        this.spawn()
-        this.spawnCarry -= 1
-      }
-      if (time >= this.nextDecay) {
-        if (this.nextDecay) {
-          this.decay()
+      if (this.active) {
+        this.spawnCarry += delta * SPAWN_RATE
+        while (this.spawnCarry >= 1) {
+          this.spawn()
+          this.spawnCarry -= 1
         }
-        this.nextDecay = time + random(DECAY_INTERVAL)
+        if (time >= this.nextDecay) {
+          if (this.nextDecay) {
+            this.decay()
+          }
+          this.nextDecay = time + random(DECAY_INTERVAL)
+        }
       }
       this.particles = this.particles.filter(particle => {
         particle.age += delta
@@ -186,6 +207,11 @@ export default {
         return ring.age < ring.life
       })
       this.draw()
+      // switched off and everything faded: stop until switched on again
+      if (!this.active && !this.particles.length && !this.rings.length) {
+        this.frame = null
+        return
+      }
       this.frame = requestAnimationFrame(this.tick)
     },
     draw () {
@@ -205,7 +231,7 @@ export default {
         context.strokeStyle = ring.color
         context.lineWidth = 1.5
         context.beginPath()
-        context.arc(this.origin.x, this.origin.y, this.origin.radius + progress * 220, 0, Math.PI * 2)
+        context.arc(this.origin.x, this.origin.y, this.origin.radius + progress * 220 * this.spread, 0, Math.PI * 2)
         context.stroke()
       })
       this.particles.forEach(particle => {
