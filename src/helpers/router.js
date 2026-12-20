@@ -1113,6 +1113,7 @@ const routes = [{
   name: 'PageBcChipInput',
   meta: meta.chipInput
 }, {
+  // deliberately listed twice: under ui (above) and here under forms, so the page shows in both categories
   path: '/ui/color-picker',
   component: PageBcColorPicker,
   render: true,

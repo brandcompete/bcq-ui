@@ -7,9 +7,9 @@
         <flat-card>
           <bc-grid>
             <bc-grid-col :class="['p-1']" :xl="field.span" :lg="field.span" :sm="12" :xs="12" :md="field.span" v-for="(field, name) in config.formData" :key="name">
-              <bc-card elevation="none" :class="['h-full']">
-                <!-- the field fills the card above its v-model -->
-                <bc-card-text :class="['h-full', 'flex', 'flex-column']">
+              <bc-card elevation="none" :class="['h-full', 'flex', 'flex-column']">
+                <!-- the field fills the card above its v-model and the link to its component's page -->
+                <bc-card-text :class="['flex-grow-1', 'flex', 'flex-column']">
                   <bc-container :class="fieldCssClasses(field)">
                   <bc-text-field
                     v-if="field.input === 'text'"
@@ -229,6 +229,12 @@
                     <code-chunk :class="['text-center', 'word-break-all']">v-{{ modelKey(field) }}: {{ modelText(field) }}</code-chunk>
                   </template>
                 </bc-card-text>
+                <template v-if="componentPage(field)">
+                  <bc-divider />
+                  <bc-card-actions x-align="center">
+                    <router-link v-bind="pageLink(componentPage(field).path)" :class="['page-link']">&lt;{{ componentPage(field).tag }}&gt;</router-link>
+                  </bc-card-actions>
+                </template>
               </bc-card>
             </bc-grid-col>
           </bc-grid>
@@ -306,6 +312,21 @@ export default {
         return classes.concat(['flex', 'align-items-center', 'justify-content-center'])
       }
       return field.input === 'checkbox' ? classes.concat(['flex', 'align-items-center']) : classes
+    },
+    // the docs page of the field's component, e.g. { tag: 'bc-knob', path: '/forms/knob' }; route metadata only
+    componentPage (field) {
+      const name = field.input === 'text' ? 'text-field' : field.input
+      const route = this.$router.options.routes.find(item => item.path.endsWith(`/${name}`) && item.render)
+      return route ? { tag: `bc-${name}`, path: route.path } : null
+    },
+    // an internal link: the route for vue-router, the page url (with the trailing slash nginx serves) for crawlers and
+    // new tabs, and v-link for the site's link handling
+    pageLink (path) {
+      return {
+        to: path,
+        href: `${path}${this.getConfig.addTrailingSlashToUrl ? '/' : ''}`,
+        'v-link': ''
+      }
     },
     // the field's v-model key in the config, e.g. model:value or model:checked (the upload has none)
     modelKey (field) {

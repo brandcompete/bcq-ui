@@ -47,6 +47,7 @@
               <bc-reactive-style>
               .page-description a,
               .page-description code,
+              a.page-link,
               .ui-colors .section-md a,
               .ui-colors .section-md code,
               .color-swatches .section-md a,
@@ -56,7 +57,8 @@
                 color: {{ getConfig.homePageGradient[dark ? 0 : 1] }};
                 text-decoration: none;
               }
-              .page-description a:hover
+              .page-description a:hover,
+              a.page-link:hover
               {
                 text-decoration: underline;
               }
