@@ -93,6 +93,8 @@ const en = {
   imageCompareMore: 'Vertical, fixed proportions and any content',
   particlesConfetti: 'Confetti: mode="confetti" bursting on its own, and $bcq.confetti() over the window',
   statusDotInContext: 'On avatars, in lists and for services',
+  numberTickerNewValue: 'New value',
+  numberTickerStats: 'Stats, also in other languages',
   activityHeatmapMore: 'A date range, thresholds and a custom text',
   scrollProgressArticle: 'A scrollable article',
   scrollProgressContent: 'Only the article counts (content)',

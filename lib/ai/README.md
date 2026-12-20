@@ -1,6 +1,6 @@
 # Becquerel UI 3.26.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 129 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 130 components
 (`<bc-*>`), 12 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -153,6 +153,7 @@ app.use(BcqUi)
 - [Meter Group](meter-group.md) `bc-meter-group`, `bc-meter-group-item`: Our `meter-group` component displays scalar measurements within a known range.
 - [Multiline Ellipsis](multiline-ellipsis.md) `bc-multiline-ellipsis`: A useful component for achieving multiline ellipsis (...) for long text with an option to set root element `tag` and `line-clamp` number.
 - [Notification](notification.md) `bc-notification`: Notifications provide short, timely, and relevant information about your app, sent from anywhere through the event bus.
+- [Number Ticker](number-ticker.md) `bc-number-ticker`: The `number-ticker` component animates a number to its value when it scrolls into view: counting up or down, or rolling each digit like an odometer.
 - [Org Chart](org-chart.md) `bc-org-chart`: The `org-chart` component draws a hierarchy, such as a company's reporting lines, as boxes joined by lines, top down or left to right.
 - [Pager](pager.md) `bc-pager`: The `pager` component is used to separate long sets of data so that it is easier for a user to consume information.
 - [Particles](particles.md) `bc-particles`, `$bcq`, `bc-confetti`: The `particles` component is a decorative canvas of soft dots drifting out of an element, now and then a faster burst with a ring, as behind the logo on the home page.

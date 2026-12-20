@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "pageTitle": "Number Ticker for Vue3",
+    "keywords": [
+      "number ticker",
+      "count up",
+      "counter animation",
+      "animated number",
+      "odometer",
+      "rolling digits",
+      "stats"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/number-ticker.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/number-ticker.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "mode": [
+      "count"
+    ],
+    "easing": [
+      "ease-out"
+    ],
+    "format": [
+      "plain"
+    ],
+    "formats": {
+      "plain": { "value": 12480, "options": {} },
+      "currency": { "value": 48250.75, "decimals": 2, "options": { "style": "currency", "currency": "EUR" } },
+      "percent": { "value": 0.9998, "decimals": 4, "options": { "style": "percent", "minimumFractionDigits": 2 } },
+      "compact": { "value": 1250000, "options": { "notation": "compact", "maximumFractionDigits": 1 } }
+    },
+    "duration": 1500,
+    "stats": [{
+      "label": "Active users",
+      "value": 12480,
+      "note": "count"
+    }, {
+      "label": "Downloads",
+      "value": 1048576,
+      "mode": "roll",
+      "note": "mode=\"roll\""
+    }, {
+      "label": "Uptime",
+      "value": 99.98,
+      "suffix": " %",
+      "delay": 200,
+      "note": "suffix, decimals kept"
+    }, {
+      "label": "Umsatz",
+      "value": 1234567.89,
+      "locale": "de-DE",
+      "options": { "style": "currency", "currency": "EUR" },
+      "delay": 400,
+      "note": "locale de-DE, currency"
+    }, {
+      "label": "المستخدمون",
+      "value": 98765,
+      "locale": "ar-EG",
+      "mode": "roll",
+      "delay": 600,
+      "note": "locale ar-EG, roll"
+    }]
+  },
+  "documentation": {
+    "bc-number-ticker": {
+      "props": {
+        "value": ["Number", true, "undefined", "The number to count or roll to; a new value animates from the number shown"],
+        "delay": ["Number", false, 0, "Milliseconds to wait before it starts, e.g. to stagger a row of stats"],
+        "duration": ["Number", false, 1500, "Milliseconds of the animation"],
+        "easing": ["String|Function", false, "'ease-out'", "<code>count</code>: <code>linear</code>, <code>ease-out</code>, <code>ease-in-out</code>, or a function <code>t =&gt; eased t</code> (both from 0 to 1)"],
+        "format-options": ["Object", false, "{}", "<code>Intl.NumberFormat</code> options, e.g. <code>{ style: 'currency', currency: 'EUR' }</code>, <code>{ style: 'percent' }</code> or <code>{ notation: 'compact' }</code>; without fraction digits, every step has the value's own decimals"],
+        "from": ["Number", false, 0, "Where the first animation starts"],
+        "locale": ["String", false, "undefined", "The number's language (separators, digits); the browser's by default"],
+        "mode": ["String", false, "'count'", "<code>count</code>: the number counts up or down; <code>roll</code>: each digit rolls in its own column, like an odometer"],
+        "prefix": ["String", false, "''", "Text before the number"],
+        "start-on-view": ["Boolean", false, true, "Starts when half of it scrolls into view (once); <code>false</code>: right away"],
+        "suffix": ["String", false, "''", "Text after the number"],
+        "tabular-nums": ["Boolean", false, true, "Digits of one width (<code>font-variant-numeric: tabular-nums</code>), so the number doesn't wobble while it changes"]
+      },
+      "slots": {},
+      "events": {
+        "finish": ["Number", "Emitted with the value when an animation has ended (at once under reduced motion)"]
+      },
+      "methods": {
+        "start()": ["undefined", "Runs the animation again, from <code>from</code> to the value"]
+      }
+    }
+  }
+}

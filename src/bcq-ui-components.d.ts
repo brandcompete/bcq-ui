@@ -2043,6 +2043,29 @@ export interface BcNumberFieldProps {
   /** @default 'left' */
   xAlign?: string
 }
+export interface BcNumberTickerProps {
+  /** @default 1500 */
+  duration?: number
+  /** @default 0 */
+  delay?: number
+  /** @default 'ease-out' */
+  easing?: string | ((...args: any[]) => any)
+  formatOptions?: Record<string, any>
+  /** @default 0 */
+  from?: number
+  locale?: string
+  /** @default 'count' */
+  mode?: string
+  /** @default '' */
+  prefix?: string
+  /** @default true */
+  startOnView?: boolean
+  /** @default '' */
+  suffix?: string
+  /** @default true */
+  tabularNums?: boolean
+  value: number
+}
 export interface BcOrgChartProps {
   /** @default '40px' */
   avatarSize?: string
@@ -3677,6 +3700,7 @@ export interface BcqComponentDefaults {
   BcNavigatorOnline?: Partial<BcNavigatorOnlineProps>
   BcNotification?: Partial<BcNotificationProps>
   BcNumberField?: Partial<BcNumberFieldProps>
+  BcNumberTicker?: Partial<BcNumberTickerProps>
   BcOrgChart?: Partial<BcOrgChartProps>
   BcOtpInput?: Partial<BcOtpInputProps>
   BcPager?: Partial<BcPagerProps>
@@ -3928,6 +3952,9 @@ declare module 'vue' {
     BcNumberField: DefineComponent<BcNumberFieldProps & {
       'onUpdate:value'?: (...args: any[]) => any
       onChange?: (...args: any[]) => any
+    }>
+    BcNumberTicker: DefineComponent<BcNumberTickerProps & {
+      onFinish?: (...args: any[]) => any
     }>
     BcOrgChart: DefineComponent<BcOrgChartProps & {
       'onUpdate:collapsed'?: (...args: any[]) => any
@@ -4189,6 +4216,7 @@ export declare const BcMultilineEllipsis: GlobalComponents['BcMultilineEllipsis'
 export declare const BcNavigatorOnline: GlobalComponents['BcNavigatorOnline']
 export declare const BcNotification: GlobalComponents['BcNotification']
 export declare const BcNumberField: GlobalComponents['BcNumberField']
+export declare const BcNumberTicker: GlobalComponents['BcNumberTicker']
 export declare const BcOrgChart: GlobalComponents['BcOrgChart']
 export declare const BcOtpInput: GlobalComponents['BcOtpInput']
 export declare const BcPager: GlobalComponents['BcPager']

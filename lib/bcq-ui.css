@@ -10886,6 +10886,45 @@ to
   cursor: default;
 }
 
+.bc-number-ticker-tabular
+{
+  font-variant-numeric: tabular-nums;
+}
+.bc-number-ticker-roll .bc-number-ticker-visible
+{
+  display: inline-flex;
+  white-space: pre;
+  line-height: 1.2;
+}
+
+/* a digit's column shows one line of its strip of ten */
+.bc-number-ticker .bc-number-ticker-column
+{
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.bc-number-ticker .bc-number-ticker-strip
+{
+  display: flex;
+  flex-direction: column;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bc-number-ticker .bc-number-ticker-digit
+{
+  height: 1.2em;
+  text-align: center;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-number-ticker .bc-number-ticker-strip
+  {
+    transition: none;
+}
+}
+
 .bc-org-chart
 {
   position: relative;

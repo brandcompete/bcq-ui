@@ -8374,6 +8374,99 @@
           }
         },
         {
+          "name": "BcNumberTicker",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcNumberTicker"
+          },
+          "description": "The <code>number-ticker</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> animates a number to its value when it scrolls into view: counting up or down, or rolling each digit like an odometer. It is formatted with <code>Intl.NumberFormat</code>, so currencies, percentages, compact numbers and other languages work, and a new value animates from the one shown. Screen readers only get the final value, and reduced motion shows it at once. It pairs well with the <a href=\"https://bcq-ui.brandcompete.com/ui/kpi/\">KPI</a> component.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/number-ticker/",
+          "props": [
+            {
+              "name": "delay",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait before it starts, e.g. to stagger a row of stats"
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "default": "1500",
+              "description": "Milliseconds of the animation"
+            },
+            {
+              "name": "easing",
+              "type": [
+                "string",
+                "(...args: any[]) => any"
+              ],
+              "default": "'ease-out'",
+              "description": "<code>count</code>: <code>linear</code>, <code>ease-out</code>, <code>ease-in-out</code>, or a function <code>t =&gt; eased t</code> (both from 0 to 1)"
+            },
+            {
+              "name": "format-options",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "<code>Intl.NumberFormat</code> options, e.g. <code>{ style: 'currency', currency: 'EUR' }</code>, <code>{ style: 'percent' }</code> or <code>{ notation: 'compact' }</code>; without fraction digits, every step has the value's own decimals"
+            },
+            {
+              "name": "from",
+              "type": "number",
+              "default": "0",
+              "description": "Where the first animation starts"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "The number's language (separators, digits); the browser's by default"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "default": "'count'",
+              "description": "<code>count</code>: the number counts up or down; <code>roll</code>: each digit rolls in its own column, like an odometer"
+            },
+            {
+              "name": "prefix",
+              "type": "string",
+              "default": "''",
+              "description": "Text before the number"
+            },
+            {
+              "name": "start-on-view",
+              "type": "boolean",
+              "default": "true",
+              "description": "Starts when half of it scrolls into view (once); <code>false</code>: right away"
+            },
+            {
+              "name": "suffix",
+              "type": "string",
+              "default": "''",
+              "description": "Text after the number"
+            },
+            {
+              "name": "tabular-nums",
+              "type": "boolean",
+              "default": "true",
+              "description": "Digits of one width (<code>font-variant-numeric: tabular-nums</code>), so the number doesn't wobble while it changes"
+            },
+            {
+              "name": "value",
+              "type": "number",
+              "required": true,
+              "description": "The number to count or roll to; a new value animates from the number shown"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "finish",
+                "description": "Emitted with the value when an animation has ended (at once under reduced motion)"
+              }
+            ]
+          }
+        },
+        {
           "name": "BcOrgChart",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

@@ -79,6 +79,7 @@ const PageBcMarquee = () => import('../pages/ui/marquee.vue')
 const PageBcMeterGroup = () => import('../pages/ui/meter-group.vue')
 const PageBcMultilineEllipsis = () => import('../pages/ui/multiline-ellipsis.vue')
 const PageBcNotification = () => import('../pages/ui/notification.vue')
+const PageBcNumberTicker = () => import('../pages/ui/number-ticker.vue')
 const PageBcOrgChart = () => import('../pages/ui/org-chart.vue')
 const PageBcPager = () => import('../pages/ui/pager.vue')
 const PageBcParticles = () => import('../pages/ui/particles.vue')
@@ -813,6 +814,14 @@ const routes = [{
   icon: 'message-badge-outline',
   name: 'PageBcNotification',
   meta: meta.notification
+}, {
+  path: '/ui/number-ticker',
+  component: PageBcNumberTicker,
+  render: true,
+  category: 'ui',
+  icon: 'counter',
+  name: 'PageBcNumberTicker',
+  meta: meta.numberTicker
 }, {
   path: '/ui/org-chart',
   component: PageBcOrgChart,
