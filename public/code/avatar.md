@@ -7,6 +7,8 @@
   :font-width="String"
   :size="String"
   :src="String"
+  :status="String"
+  :status-props="Object"
   :tile="Boolean"
   :variant="Boolean">
   <slot />

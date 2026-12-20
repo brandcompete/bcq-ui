@@ -32,6 +32,7 @@ const icons = {
   chevronDown: 'chevron-down',
   chevronLeft: 'chevron-left',
   size: 'arrow-split-horizontal',
+  status: 'circle-medium',
   thickness: 'format-line-weight',
   platform: 'monitor-cellphone',
   signal: 'signal-cellular-3',

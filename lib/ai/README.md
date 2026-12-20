@@ -1,6 +1,6 @@
 # Becquerel UI 3.26.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 128 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 129 components
 (`<bc-*>`), 12 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -169,6 +169,7 @@ app.use(BcqUi)
 - [Speed Dial](speed-dial.md) `bc-speed-dial`: `Speed Dial` is a compact UI component that reveals a set of related actions when triggered, typically by a floating button.
 - [Split Button](split-btn.md) `bc-split-btn`: Our `split-button` is a Vue component that combines a primary action button with a secondary dropdown trigger.
 - [Splitter](splitter.md) `bc-splitter`, `bc-splitter-pane`: The `splitter` component shows panes side by side, or stacked with `horizontal`, with gutters between them that resize the panes by dragging or with the arrow keys.
+- [Status Dot](status-dot.md) `bc-status-dot`: The `status-dot` component is a small dot for presence or health: online, away, busy and offline, each with its own color and shape (busy has a bar, offline is hollow), or…
 - [Stepper](stepper.md) `bc-stepper`, `bc-stepper-step`: The `stepper` component guides users through a process one step at a time: sign-ups, checkouts, setup wizards or long forms split into parts.
 - [SVG Icon](svg-icon.md) `bc-svg-icon`: Our `svg-icon` is a lightweight component designed to render icons from SVG sprites efficiently.
 - [System Bar](system-bar.md) `bc-system-bar`: The `system-bar` component draws the chrome of a window or a phone for mockups, screenshots and prototypes: the macOS window bar with its traffic lights, a Windows title bar with…

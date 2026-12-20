@@ -18,6 +18,7 @@
             </bc-grid-col>
             <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
               <bc-checkbox @update:checked="updateKey" v-model:checked="config.tile" label="tile" :block="false" />
+              <bc-checkbox v-model:checked="config.status" label="status" :block="false" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>
@@ -26,7 +27,7 @@
             <bc-card elevation="none">
               <bc-card-text>
                 <bc-avatar-group :key="key" :limit-color="config.color[0]" :limit-variant="config.variant[0]" :limit-tile="config.tile" :gap="config.gap" :limit="config.limit">
-                  <bc-avatar :tile="config.tile" :color="config.color[0]" :variant="config.variant[0]" v-for="item in group.items" :icon="item.icon" :src="item.src">{{ item.label }}</bc-avatar>
+                  <bc-avatar :tile="config.tile" :color="config.color[0]" :variant="config.variant[0]" v-for="(item, index) in group.items" :icon="item.icon" :src="item.src" :status="config.status ? statuses[index % statuses.length] : null">{{ item.label }}</bc-avatar>
                 </bc-avatar-group>
               </bc-card-text>
             </bc-card>
@@ -52,7 +53,8 @@ export default {
   data () {
     return {
       key: 0,
-      config: null
+      config: null,
+      statuses: ['online', 'away', 'busy', 'offline']
     }
   },
   mounted () {

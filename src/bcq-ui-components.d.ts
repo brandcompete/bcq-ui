@@ -224,6 +224,8 @@ export interface BcAvatarProps {
   /** @default '48px' */
   size?: string
   src?: string
+  status?: string
+  statusProps?: Record<string, any>
   /** @default false */
   tile?: boolean
   /** @default 'outline' */
@@ -2793,6 +2795,26 @@ export interface BcSplitterPaneProps {
   min?: number
   size?: number
 }
+export interface BcStatusDotProps {
+  color?: string
+  /** @default 'sm' */
+  fontSize?: string
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  pulse?: boolean
+  /** @default false */
+  ring?: boolean
+  ringColor?: string
+  /** @default false */
+  showLabel?: boolean
+  /** @default 'sm' */
+  size?: string
+  /** @default 'online' */
+  status?: string
+  /** @default true */
+  tooltip?: boolean
+}
 export interface BcStepperProps {
   /** @default true */
   actions?: boolean
@@ -3681,6 +3703,7 @@ export interface BcqComponentDefaults {
   BcSplitBtn?: Partial<BcSplitBtnProps>
   BcSplitter?: Partial<BcSplitterProps>
   BcSplitterPane?: Partial<BcSplitterPaneProps>
+  BcStatusDot?: Partial<BcStatusDotProps>
   BcStepper?: Partial<BcStepperProps>
   BcStepperStep?: Partial<BcStepperStepProps>
   BcStompBox?: Partial<BcStompBoxProps>
@@ -3995,6 +4018,7 @@ declare module 'vue' {
       'onUpdate:sizes'?: (...args: any[]) => any
     }>
     BcSplitterPane: DefineComponent<BcSplitterPaneProps>
+    BcStatusDot: DefineComponent<BcStatusDotProps>
     BcStepper: DefineComponent<BcStepperProps & {
       onComplete?: (...args: any[]) => any
       'onUpdate:step'?: (...args: any[]) => any
@@ -4191,6 +4215,7 @@ export declare const BcSpeedDial: GlobalComponents['BcSpeedDial']
 export declare const BcSplitBtn: GlobalComponents['BcSplitBtn']
 export declare const BcSplitter: GlobalComponents['BcSplitter']
 export declare const BcSplitterPane: GlobalComponents['BcSplitterPane']
+export declare const BcStatusDot: GlobalComponents['BcStatusDot']
 export declare const BcStepper: GlobalComponents['BcStepper']
 export declare const BcStepperStep: GlobalComponents['BcStepperStep']
 export declare const BcStompBox: GlobalComponents['BcStompBox']

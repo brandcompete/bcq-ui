@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/avatar-group/
 
-Avatar groups stack [avatars](https://bcq-ui.brandcompete.com/ui/avatar/) together with overlapping edges and different configuration props.
+Avatar groups stack [avatars](https://bcq-ui.brandcompete.com/ui/avatar/) together with overlapping edges and different configuration props. Avatars with a `status` keep their [status dot](https://bcq-ui.brandcompete.com/ui/status-dot/) in the stack.
 
 ## `<bc-avatar-group>`
 

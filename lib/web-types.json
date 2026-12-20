@@ -892,7 +892,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcAvatar"
           },
-          "description": "The <code>avatar</code> component renders either text or image within a circular or tiled container. Internally, if the <code>src</code> prop is set, <code>avatar</code> is using our <a href=\"https://bcq-ui.brandcompete.com/ui/lazy-image/\">lazy-image</a> component. If you are looking for a way to stack avatars, check our <a href=\"https://bcq-ui.brandcompete.com/ui/avatar-group/\">avatar-group</a> component.",
+          "description": "The <code>avatar</code> component renders either text or image within a circular or tiled container. Internally, if the <code>src</code> prop is set, <code>avatar</code> is using our <a href=\"https://bcq-ui.brandcompete.com/ui/lazy-image/\">lazy-image</a> component. The <code>status</code> prop adds a <a href=\"https://bcq-ui.brandcompete.com/ui/status-dot/\">status dot</a> in the corner, e.g. online or busy. If you are looking for a way to stack avatars, check our <a href=\"https://bcq-ui.brandcompete.com/ui/avatar-group/\">avatar-group</a> component.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/avatar/",
           "props": [
             {
@@ -953,6 +953,17 @@
               "description": "Image <code>src</code> if it is an image avatar"
             },
             {
+              "name": "status",
+              "type": "string",
+              "description": "A <a href='https://bcq-ui.brandcompete.com/ui/status-dot/'>status dot</a> in the corner (on the circle's edge, or the square's corner with <code>tile</code>), a quarter of the avatar's size: <code>online</code>, <code>away</code>, <code>busy</code>, <code>offline</code> or a status of your own (give it a <code>color</code> and a <code>label</code> in <code>status-props</code>); screen readers hear its label"
+            },
+            {
+              "name": "status-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "More props for the status dot, e.g. <code>{ pulse: true, label: 'Available' }</code>"
+            },
+            {
               "name": "tile",
               "type": "boolean",
               "default": "false",
@@ -978,7 +989,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcAvatarGroup"
           },
-          "description": "Avatar groups stack <a href=\"https://bcq-ui.brandcompete.com/ui/avatar/\">avatars</a> together with overlapping edges and different configuration props.",
+          "description": "Avatar groups stack <a href=\"https://bcq-ui.brandcompete.com/ui/avatar/\">avatars</a> together with overlapping edges and different configuration props. Avatars with a <code>status</code> keep their <a href=\"https://bcq-ui.brandcompete.com/ui/status-dot/\">status dot</a> in the stack.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/avatar-group/",
           "props": [
             {
@@ -11428,6 +11439,86 @@
             {
               "name": "default",
               "description": "The pane's content; it scrolls when it doesn't fit"
+            }
+          ]
+        },
+        {
+          "name": "BcStatusDot",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcStatusDot"
+          },
+          "description": "The <code>status-dot</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is a small dot for presence or health: online, away, busy and offline, each with its own color and shape (busy has a bar, offline is hollow), or statuses of your own with any color and label. It can pulse, show its label as text, and sit in the corner of an <a href=\"https://bcq-ui.brandcompete.com/ui/avatar/\">avatar</a> with the avatar's <code>status</code> prop, also inside an <a href=\"https://bcq-ui.brandcompete.com/ui/avatar-group/\">avatar group</a>. Screen readers hear the label.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/status-dot/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "description": "A <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> name or any CSS color, instead of the status's own (online success, away caution, busy danger, offline secondary)"
+            },
+            {
+              "name": "font-size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "The visible text's size (with <code>show-label</code> or the slot), one of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font sizes"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "What screen readers hear and the visible text shows; without it, the status's text from <code>labels</code>, else the status's name"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "The built-in statuses' texts, merged over <code>{ online: 'Online', away: 'Away', busy: 'Busy', offline: 'Offline' }</code>, e.g. for translations"
+            },
+            {
+              "name": "pulse",
+              "type": "boolean",
+              "default": "false",
+              "description": "A ring spreading out from the dot, e.g. for a live or a failing state; off under reduced motion"
+            },
+            {
+              "name": "ring",
+              "type": "boolean",
+              "default": "false",
+              "description": "A gap around the dot in the background color (the page's, on a <a href='https://bcq-ui.brandcompete.com/ui/card/'>card</a> the card's), for a dot over an avatar or an image"
+            },
+            {
+              "name": "ring-color",
+              "type": "string",
+              "description": "The ring's color, when the dot is on another background"
+            },
+            {
+              "name": "show-label",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the label next to the dot"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "<code>xs</code> (6px), <code>sm</code> (8px), <code>md</code> (10px), <code>lg</code> (12px), <code>xl</code> (16px) or any CSS length"
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "default": "'online'",
+              "description": "<code>online</code>, <code>away</code>, <code>busy</code> (a bar across), <code>offline</code> (hollow), or a name of your own, given a <code>color</code> and a <code>label</code>; the shapes don't rely on the colors alone"
+            },
+            {
+              "name": "tooltip",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the label as the dot's <code>title</code> when there is no visible text"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "A visible text instead of the label (the dot is then decorative: screen readers read the text)"
             }
           ]
         },

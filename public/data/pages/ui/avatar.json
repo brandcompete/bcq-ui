@@ -26,6 +26,17 @@
       "margin": ["mb-4"]
     }],
     "tile": false,
+    "statuses": [
+      "none",
+      "online",
+      "away",
+      "busy",
+      "offline"
+    ],
+    "status": [
+      "online"
+    ],
+    "statusPulse": false,
     "color": [
       "secondary"
     ],
@@ -119,6 +130,8 @@
         "icon-provider": ["String", false, "undefined", "<a href='/ui/icon' v-link>Icon</a> <code>provider</code> if it is an icon avatar"],
         "size": ["String", false, "'48px'", "Component <code>width</code> and <code>height</code>"],
         "src": ["String", false, "undefined", "Image <code>src</code> if it is an image avatar"],
+        "status": ["String", false, "undefined", "A <a href='/ui/status-dot' v-link>status dot</a> in the corner (on the circle's edge, or the square's corner with <code>tile</code>), a quarter of the avatar's size: <code>online</code>, <code>away</code>, <code>busy</code>, <code>offline</code> or a status of your own (give it a <code>color</code> and a <code>label</code> in <code>status-props</code>); screen readers hear its label"],
+        "status-props": ["Object", false, "{}", "More props for the status dot, e.g. <code>{ pulse: true, label: 'Available' }</code>"],
         "tile": ["Boolean", false, false, "Renders a square or as circle"],
         "variant": ["String", false, "'outline'", "One of the <a href='/content/colors' v-link>UI color</a> variants"]
       },

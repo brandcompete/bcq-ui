@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/avatar/
 
-The `avatar` component renders either text or image within a circular or tiled container. Internally, if the `src` prop is set, `avatar` is using our [lazy-image](https://bcq-ui.brandcompete.com/ui/lazy-image/) component. If you are looking for a way to stack avatars, check our [avatar-group](https://bcq-ui.brandcompete.com/ui/avatar-group/) component.
+The `avatar` component renders either text or image within a circular or tiled container. Internally, if the `src` prop is set, `avatar` is using our [lazy-image](https://bcq-ui.brandcompete.com/ui/lazy-image/) component. The `status` prop adds a [status dot](https://bcq-ui.brandcompete.com/ui/status-dot/) in the corner, e.g. online or busy. If you are looking for a way to stack avatars, check our [avatar-group](https://bcq-ui.brandcompete.com/ui/avatar-group/) component.
 
 ## `<bc-avatar>`
 
@@ -20,6 +20,8 @@ The `avatar` component renders either text or image within a circular or tiled c
 | `icon-provider` | String |  | undefined | [Icon](https://bcq-ui.brandcompete.com/ui/icon/) `provider` if it is an icon avatar |
 | `size` | String |  | '48px' | Component `width` and `height` |
 | `src` | String |  | undefined | Image `src` if it is an image avatar |
+| `status` | String |  | undefined | A [status dot](https://bcq-ui.brandcompete.com/ui/status-dot/) in the corner (on the circle's edge, or the square's corner with `tile`), a quarter of the avatar's size: `online`, `away`, `busy`, `offline` or a status of your own (give it a `color` and a `label` in `status-props`); screen readers hear its label |
+| `status-props` | Object |  | {} | More props for the status dot, e.g. `{ pulse: true, label: 'Available' }` |
 | `tile` | Boolean |  | false | Renders a square or as circle |
 | `variant` | String |  | 'outline' | One of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants |
 

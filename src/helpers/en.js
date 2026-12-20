@@ -92,6 +92,7 @@ const en = {
   scrollProgressPage: 'this page (fixed at the bottom)',
   imageCompareMore: 'Vertical, fixed proportions and any content',
   particlesConfetti: 'Confetti: mode="confetti" bursting on its own, and $bcq.confetti() over the window',
+  statusDotInContext: 'On avatars, in lists and for services',
   activityHeatmapMore: 'A date range, thresholds and a custom text',
   scrollProgressArticle: 'A scrollable article',
   scrollProgressContent: 'Only the article counts (content)',

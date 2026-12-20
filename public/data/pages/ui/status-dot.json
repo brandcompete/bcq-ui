@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "pageTitle": "Status Dot for Vue3",
+    "keywords": [
+      "status dot",
+      "presence indicator",
+      "online status",
+      "availability",
+      "health indicator",
+      "status badge",
+      "avatar status"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/status-dot.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/status-dot.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "statuses": [
+      "online",
+      "away",
+      "busy",
+      "offline"
+    ],
+    "color": [
+      "status"
+    ],
+    "sizes": [
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl",
+      "24px"
+    ],
+    "size": [
+      "lg"
+    ],
+    "pulse": false,
+    "ring": false,
+    "showLabel": true,
+    "people": [{
+      "name": "Ada",
+      "status": "online",
+      "src": "/images/guitars/strandberg-boden-prog-7/image-01.jpg"
+    }, {
+      "name": "Grace",
+      "status": "away",
+      "src": "/images/guitars/aurellia-egotalker-iv/image-01.jpg"
+    }, {
+      "name": "Linus",
+      "status": "busy"
+    }, {
+      "name": "Margaret",
+      "status": "offline",
+      "src": "/images/guitars/aurellia-egotalker-iii/image-01.jpg"
+    }, {
+      "name": "Tim",
+      "status": "online"
+    }],
+    "services": [{
+      "name": "API",
+      "status": "operational",
+      "color": "success",
+      "label": "Operational"
+    }, {
+      "name": "Database",
+      "status": "operational",
+      "color": "success",
+      "label": "Operational"
+    }, {
+      "name": "Search",
+      "status": "degraded",
+      "color": "caution",
+      "label": "Degraded performance"
+    }, {
+      "name": "Email delivery",
+      "status": "outage",
+      "color": "danger",
+      "label": "Outage"
+    }, {
+      "name": "Backups",
+      "status": "maintenance",
+      "color": "info",
+      "label": "Maintenance"
+    }]
+  },
+  "documentation": {
+    "bc-status-dot": {
+      "props": {
+        "color": ["String", false, "undefined", "A <a href='/content/colors' v-link>UI color</a> name or any CSS color, instead of the status's own (online success, away caution, busy danger, offline secondary)"],
+        "font-size": ["String", false, "'sm'", "The visible text's size (with <code>show-label</code> or the slot), one of the <a href='/content/typography' v-link>typography</a> font sizes"],
+        "label": ["String", false, "undefined", "What screen readers hear and the visible text shows; without it, the status's text from <code>labels</code>, else the status's name"],
+        "labels": ["Object", false, "{}", "The built-in statuses' texts, merged over <code>{ online: 'Online', away: 'Away', busy: 'Busy', offline: 'Offline' }</code>, e.g. for translations"],
+        "pulse": ["Boolean", false, false, "A ring spreading out from the dot, e.g. for a live or a failing state; off under reduced motion"],
+        "ring": ["Boolean", false, false, "A gap around the dot in the background color (the page's, on a <a href='/ui/card' v-link>card</a> the card's), for a dot over an avatar or an image"],
+        "ring-color": ["String", false, "undefined", "The ring's color, when the dot is on another background"],
+        "show-label": ["Boolean", false, false, "Shows the label next to the dot"],
+        "size": ["String", false, "'sm'", "<code>xs</code> (6px), <code>sm</code> (8px), <code>md</code> (10px), <code>lg</code> (12px), <code>xl</code> (16px) or any CSS length"],
+        "status": ["String", false, "'online'", "<code>online</code>, <code>away</code>, <code>busy</code> (a bar across), <code>offline</code> (hollow), or a name of your own, given a <code>color</code> and a <code>label</code>; the shapes don't rely on the colors alone"],
+        "tooltip": ["Boolean", false, true, "Shows the label as the dot's <code>title</code> when there is no visible text"]
+      },
+      "slots": {
+        "default": ["A visible text instead of the label (the dot is then decorative: screen readers read the text)"]
+      },
+      "events": {},
+      "methods": {}
+    }
+  }
+}

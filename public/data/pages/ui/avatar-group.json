@@ -26,6 +26,7 @@
       "margin": []
     }],
     "tile": false,
+    "status": false,
     "gap": -12,
     "gapsMin": -24,
     "gapsMax": 12,

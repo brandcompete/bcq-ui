@@ -11,8 +11,12 @@
             <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['px-1', 'pb-2']">
               <bc-dropdown label="variant" :icon="$icons.variant" v-model:value="config.variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :class="['p-1', 'align-content-center', 'text-center']">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['px-1', 'pb-2']">
+              <bc-dropdown label="status" :icon="$icons.status" v-model:value="config.status" :visible-items="config.statuses.length" :items="mapToDropdownArray(config.statuses)" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1', 'align-content-center', 'text-center']">
               <bc-checkbox v-model:checked="config.tile" label="tile" :block="false" />
+              <bc-checkbox v-model:checked="config.statusPulse" label="status-props: { pulse }" :block="false" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>
@@ -20,7 +24,7 @@
           <bc-grid-col v-for="avatar in config.avatars" :xl="4" :lg="4" :md="6" :sm="12" :xs="12" :class="['text-center', 'p-1']">
             <bc-card elevation="none">
               <bc-card-text :padding="['p-2']">
-                <bc-avatar :font-size="avatar.fontSize" :tile="config.tile" :size="avatar.size" :icon="avatar.icon" :src="src(avatar.src)" :color="config.color[0]" :variant="config.variant[0]">
+                <bc-avatar :font-size="avatar.fontSize" :tile="config.tile" :size="avatar.size" :icon="avatar.icon" :src="src(avatar.src)" :color="config.color[0]" :variant="config.variant[0]" :status="currentStatus" :status-props="{ pulse: config.statusPulse }">
                   <template v-if="avatar.text">{{ avatar.text }}</template>
                 </bc-avatar>
               </bc-card-text>
@@ -37,6 +41,8 @@
                 <code-chunk>color: {{ config.color[0] }}</code-chunk>
                 <bc-divider :class="['my-1']" />
                 <code-chunk>variant: {{ config.variant[0] }}</code-chunk>
+                <bc-divider :class="['my-1']" />
+                <code-chunk>status: {{ currentStatus || 'null' }}</code-chunk>
               </bc-card-text>
             </bc-card>
           </bc-grid-col>
@@ -60,6 +66,11 @@ export default {
   data () {
     return {
       config: null
+    }
+  },
+  computed: {
+    currentStatus () {
+      return this.config.status[0] === 'none' ? null : this.config.status[0]
     }
   },
   mounted () {
