@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "pageTitle": "Signature Pad for Vue3",
+    "keywords": [
+      "signature pad",
+      "e-signature",
+      "sign",
+      "draw signature",
+      "canvas drawing",
+      "handwriting",
+      "consent form"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "validationDescription": "The pad checks its <code>rules</code> on focus out and again on every change, and the form checks every field on submitting. Both the name and the signature are <code>required</code>; a typed name counts as a signature too.",
+    "validationCode": "/code/signature-pad-validation.md",
+    "codeFiles": [{
+      "uri": "/code/signature-pad.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/signature-pad.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "penColor": [
+      "#1d2b53"
+    ],
+    "penColors": [
+      "#1d2b53",
+      "black",
+      "royalblue",
+      "primary",
+      "danger",
+      "info"
+    ],
+    "format": [
+      "png"
+    ],
+    "state": [
+      "editable"
+    ],
+    "states": [
+      "editable",
+      "disabled",
+      "inert",
+      "readonly"
+    ],
+    "minWidth": 1,
+    "maxWidth": 3.5,
+    "allowTyped": true,
+    "baseline": true
+  },
+  "documentation": {
+    "bc-signature-pad": {
+      "props": {
+        "v-model:value": ["String", false, "undefined", "The signature as a data URL in <code>format</code> (<code>null</code> while empty), emitted when a stroke ends, on undo, clear and typing; a data URL or image URL set from outside is shown on the pad, and new strokes go on top of it"],
+        "v-model:mode": ["String", false, "'draw'", "<code>draw</code> on the pad, or <code>type</code> the name, drawn in <code>typed-font</code> (the keyboard users' way to sign)"],
+        "allow-typed": ["Boolean", false, true, "Shows the button switching between drawing and typing"],
+        "baseline": ["Boolean", false, true, "Shows the line to sign on (not exported)"],
+        "block": ["Boolean", false, true, "Takes the whole width"],
+        "border-width": ["Number", false, 1, "The pad's border width in px"],
+        "color": ["String", false, "'secondary'", "The buttons' color"],
+        "disabled": ["Boolean", false, false, "Disables the pad"],
+        "error": ["Boolean", false, false, "Shows the pad in the error state"],
+        "export-background": ["String", false, "undefined", "The exported image's background (a CSS or theme color); transparent by default, white for <code>jpeg</code>"],
+        "export-scale": ["Number", false, 2, "The exported image's pixels against the pad's size, so it stays sharp on high-density screens and in print"],
+        "format": ["String", false, "'png'", "The value's format: <code>png</code>, <code>svg</code> (the strokes as paths) or <code>jpeg</code>"],
+        "height": ["String", false, "'180px'", "The pad's height"],
+        "hint": ["String", false, "undefined", "A hint below the pad (replaced by a rule's message)"],
+        "icon-clear": ["String", false, "'eraser'", "The clear button's icon"],
+        "icon-draw": ["String", false, "'draw'", "The icon of the button switching to drawing"],
+        "icon-provider": ["String", false, "'mdi'", "The icon font"],
+        "icon-type": ["String", false, "'keyboard-outline'", "The icon of the button switching to typing"],
+        "icon-undo": ["String", false, "'undo'", "The undo button's icon"],
+        "inert": ["Boolean", false, false, "Makes the pad inert"],
+        "label": ["String", false, "undefined", "The label above the pad, also its name for screen readers"],
+        "labels": ["Object", false, "{}", "The built-in texts, merged over the defaults: <code>{ clear: 'Clear signature', drawInstead: 'Draw instead', empty: 'Not signed yet', pad: 'Signature', placeholder: 'Sign here', signed: 'Signed', typedName: 'Type your name', typeInstead: 'Type instead', undo: 'Undo the last stroke' }</code>"],
+        "labels-uppercase": ["Boolean", false, false, "Uppercase label and hint"],
+        "max-width": ["Number", false, 3.5, "The widest ink in px (slow strokes, or a pen pressed hard)"],
+        "min-width": ["Number", false, 1, "The thinnest ink in px (fast strokes, or a pen pressed lightly)"],
+        "name": ["String", false, "undefined", "Adds a hidden input with the value for a native form submit"],
+        "paper-color": ["String", false, "undefined", "The pad's background (a CSS color); a light paper in both themes by default"],
+        "pen-color": ["String", false, "'#1d2b53'", "The ink: a CSS color or a theme color name (a dark blue ink by default)"],
+        "placeholder": ["String", false, "undefined", "The prompt on the empty pad (else <code>labels.placeholder</code>)"],
+        "readonly": ["Boolean", false, false, "Shows the signature without drawing or buttons"],
+        "roundness": ["String", false, "'sm'", "The pad's corner roundness"],
+        "rules": ["Array", false, "[]", "Validation rules, as in the <a href=\"/forms/async-form\" v-link>async form</a>, e.g. <code>['required']</code>"],
+        "typed-font": ["String", false, "'\"Segoe Script\", \"Bradley Hand\", \"Brush Script MT\", \"Snell Roundhand\", cursive'", "The font of a typed name (a handwriting font from the system by default)"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>blur</code>, <code>input</code> or <code>submit</code>"],
+        "width": ["String", false, "undefined", "The pad's width (with <code>block</code> false)"]
+      },
+      "slots": {},
+      "events": {
+        "begin": ["", "Emitted when a stroke starts"],
+        "change": ["String|null", "Emitted with the new value after a stroke, undo, clear or typing"],
+        "end": ["", "Emitted when a stroke ends"],
+        "update:mode": ["String", "Emitted on updating the <code>v-model:mode</code>"],
+        "update:value": ["String|null", "Emitted on updating the <code>v-model:value</code>"]
+      },
+      "methods": {
+        "clear()": ["undefined", "Empties the pad and the typed name"],
+        "focus()": ["undefined", "Focuses the typed name's field, else the mode button"],
+        "setMode(mode)": ["undefined", "Switches to <code>draw</code> or <code>type</code>"],
+        "toBlob(format)": ["Promise", "The signature as a Blob in <code>format</code> (or the given one), <code>null</code> while empty, e.g. for an upload"],
+        "toDataURL(format)": ["String", "The signature as a data URL in <code>format</code> (or the given one), <code>null</code> while empty"],
+        "toSVG()": ["String", "The signature as svg markup"],
+        "undo()": ["undefined", "Removes the last stroke"],
+        "validate()": ["Promise", "Checks the rules and shows the first failed rule's message; resolves to whether the value is valid"]
+      }
+    }
+  }
+}

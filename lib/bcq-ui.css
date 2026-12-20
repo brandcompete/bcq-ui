@@ -12011,6 +12011,80 @@ to
   color: var(--text-field-color-error);
 }
 
+/* a light paper in both themes: the ink reads as on a document, and exports look the same */
+.bc-signature-pad .bc-signature-pad-frame
+{
+  background: var(--bc-signature-pad-paper, rgb(253, 252, 248));
+  border-style: solid;
+  border-color: var(--text-field-color-light);
+  color: rgb(60, 60, 60);
+}
+.bc-app-theme-dark .bc-signature-pad .bc-signature-pad-frame
+{
+  background: var(--bc-signature-pad-paper, rgb(240, 238, 230));
+  border-color: var(--text-field-color-dark);
+}
+.bc-signature-pad .bc-signature-pad-drawable
+{
+  cursor: crosshair;
+}
+
+/* the canvas takes every touch: a stroke never scrolls the page */
+.bc-signature-pad .bc-signature-pad-canvas
+{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  z-index: 1;
+}
+.bc-signature-pad .bc-signature-pad-guide
+{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.bc-signature-pad .bc-signature-pad-placeholder
+{
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  text-align: center;
+  opacity: 0.45;
+}
+.bc-signature-pad .bc-signature-pad-baseline
+{
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 26%;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.35;
+}
+.bc-signature-pad .bc-signature-pad-cross
+{
+  position: absolute;
+  left: 0;
+  bottom: 2px;
+  font-size: 1.25em;
+  line-height: 1;
+}
+.bc-signature-pad .bc-signature-pad-typed
+{
+  flex: 1 1 200px;
+}
+.bc-signature-pad .bc-signature-pad-frame.bc-signature-pad-invalid
+{
+  border-color: var(--text-field-color-error);
+}
+.bc-signature-pad .bc-signature-pad-invalid-text
+{
+  color: var(--text-field-color-error);
+}
+
 /* the dismiss button: only the icon shows */
 .bc-snackbar .bc-snackbar-dismiss
 {

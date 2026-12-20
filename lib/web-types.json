@@ -10977,6 +10977,243 @@
           }
         },
         {
+          "name": "BcSignaturePad",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcSignaturePad"
+          },
+          "description": "The <code>signature-pad</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">form component</a> is a pad to sign on with a mouse, a finger or a pen: the ink is smoothed, thins out on fast strokes and follows a pen's pressure. Undo and clear are built in, and keyboard users can type their name instead, drawn in a handwriting font. The value is the signature as a PNG, SVG or JPEG data URL, <code>toBlob()</code> gives a file for uploads, and validation rules such as <code>required</code> work as in the other form fields.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/signature-pad/",
+          "props": [
+            {
+              "name": "allow-typed",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the button switching between drawing and typing"
+            },
+            {
+              "name": "baseline",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the line to sign on (not exported)"
+            },
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "true",
+              "description": "Takes the whole width"
+            },
+            {
+              "name": "border-width",
+              "type": "number",
+              "default": "1",
+              "description": "The pad's border width in px"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'secondary'",
+              "description": "The buttons' color"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the pad"
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the pad in the error state"
+            },
+            {
+              "name": "export-background",
+              "type": "string",
+              "description": "The exported image's background (a CSS or theme color); transparent by default, white for <code>jpeg</code>"
+            },
+            {
+              "name": "export-scale",
+              "type": "number",
+              "default": "2",
+              "description": "The exported image's pixels against the pad's size, so it stays sharp on high-density screens and in print"
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "default": "'png'",
+              "description": "The value's format: <code>png</code>, <code>svg</code> (the strokes as paths) or <code>jpeg</code>"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "default": "'180px'",
+              "description": "The pad's height"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "A hint below the pad (replaced by a rule's message)"
+            },
+            {
+              "name": "icon-clear",
+              "type": "string",
+              "default": "'eraser'",
+              "description": "The clear button's icon"
+            },
+            {
+              "name": "icon-draw",
+              "type": "string",
+              "default": "'draw'",
+              "description": "The icon of the button switching to drawing"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon font"
+            },
+            {
+              "name": "icon-type",
+              "type": "string",
+              "default": "'keyboard-outline'",
+              "description": "The icon of the button switching to typing"
+            },
+            {
+              "name": "icon-undo",
+              "type": "string",
+              "default": "'undo'",
+              "description": "The undo button's icon"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the pad inert"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The label above the pad, also its name for screen readers"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "The built-in texts, merged over the defaults: <code>{ clear: 'Clear signature', drawInstead: 'Draw instead', empty: 'Not signed yet', pad: 'Signature', placeholder: 'Sign here', signed: 'Signed', typedName: 'Type your name', typeInstead: 'Type instead', undo: 'Undo the last stroke' }</code>"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Uppercase label and hint"
+            },
+            {
+              "name": "max-width",
+              "type": "number",
+              "default": "3.5",
+              "description": "The widest ink in px (slow strokes, or a pen pressed hard)"
+            },
+            {
+              "name": "min-width",
+              "type": "number",
+              "default": "1",
+              "description": "The thinnest ink in px (fast strokes, or a pen pressed lightly)"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "default": "'draw'",
+              "description": "<code>draw</code> on the pad, or <code>type</code> the name, drawn in <code>typed-font</code> (the keyboard users' way to sign)"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Adds a hidden input with the value for a native form submit"
+            },
+            {
+              "name": "paper-color",
+              "type": "string",
+              "description": "The pad's background (a CSS color); a light paper in both themes by default"
+            },
+            {
+              "name": "pen-color",
+              "type": "string",
+              "default": "'#1d2b53'",
+              "description": "The ink: a CSS color or a theme color name (a dark blue ink by default)"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "description": "The prompt on the empty pad (else <code>labels.placeholder</code>)"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the signature without drawing or buttons"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'sm'",
+              "description": "The pad's corner roundness"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules, as in the <a href=\"https://bcq-ui.brandcompete.com/forms/async-form/\">async form</a>, e.g. <code>['required']</code>"
+            },
+            {
+              "name": "typed-font",
+              "type": "string",
+              "default": "'\"Segoe Script\", \"Bradley Hand\", \"Brush Script MT\", \"Snell Roundhand\", cursive'",
+              "description": "The font of a typed name (a handwriting font from the system by default)"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>blur</code>, <code>input</code> or <code>submit</code>"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "description": "The signature as a data URL in <code>format</code> (<code>null</code> while empty), emitted when a stroke ends, on undo, clear and typing; a data URL or image URL set from outside is shown on the pad, and new strokes go on top of it"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "description": "The pad's width (with <code>block</code> false)"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "begin",
+                "description": "Emitted when a stroke starts"
+              },
+              {
+                "name": "change",
+                "description": "Emitted with the new value after a stroke, undo, clear or typing"
+              },
+              {
+                "name": "end",
+                "description": "Emitted when a stroke ends"
+              },
+              {
+                "name": "update:mode",
+                "description": "Emitted on updating the <code>v-model:mode</code>"
+              },
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>"
+              }
+            ]
+          }
+        },
+        {
           "name": "BcSkeletonLoader",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

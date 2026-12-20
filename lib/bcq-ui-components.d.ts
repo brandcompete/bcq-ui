@@ -2681,6 +2681,68 @@ export interface BcShortcutInputProps {
   variant?: string
   width?: string
 }
+export interface BcSignaturePadProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default true */
+  allowTyped?: boolean
+  /** @default true */
+  baseline?: boolean
+  /** @default true */
+  block?: boolean
+  /** @default 1 */
+  borderWidth?: number
+  /** @default 'secondary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  error?: boolean
+  exportBackground?: string
+  /** @default 2 */
+  exportScale?: number
+  /** @default 'png' */
+  format?: string
+  /** @default '180px' */
+  height?: string
+  hint?: string
+  /** @default 'eraser' */
+  iconClear?: string
+  /** @default 'draw' */
+  iconDraw?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'keyboard-outline' */
+  iconType?: string
+  /** @default 'undo' */
+  iconUndo?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  /** @default 3.5 */
+  maxWidth?: number
+  /** @default 1 */
+  minWidth?: number
+  /** @default 'draw' */
+  mode?: string
+  name?: string
+  paperColor?: string
+  /** @default '#1d2b53' */
+  penColor?: string
+  placeholder?: string
+  /** @default false */
+  readonly?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default '"Segoe Script", "Bradley Hand", "Brush Script MT", "Snell Roundhand", cursive' */
+  typedFont?: string
+  value?: string
+  width?: string
+}
 export interface BcSkeletonLoaderProps {
   /** @default 'pulse' */
   animation?: string
@@ -3771,6 +3833,7 @@ export interface BcqComponentDefaults {
   BcScrollProgress?: Partial<BcScrollProgressProps>
   BcSegmentedControl?: Partial<BcSegmentedControlProps>
   BcShortcutInput?: Partial<BcShortcutInputProps>
+  BcSignaturePad?: Partial<BcSignaturePadProps>
   BcSkeletonLoader?: Partial<BcSkeletonLoaderProps>
   BcSlider?: Partial<BcSliderProps>
   BcSnackbar?: Partial<BcSnackbarProps>
@@ -4083,6 +4146,13 @@ declare module 'vue' {
       onRecord?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
     }>
+    BcSignaturePad: DefineComponent<BcSignaturePadProps & {
+      onBegin?: (...args: any[]) => any
+      onChange?: (...args: any[]) => any
+      onEnd?: (...args: any[]) => any
+      'onUpdate:mode'?: (...args: any[]) => any
+      'onUpdate:value'?: (...args: any[]) => any
+    }>
     BcSkeletonLoader: DefineComponent<BcSkeletonLoaderProps>
     BcSlider: DefineComponent<BcSliderProps & {
       'onUpdate:value'?: (...args: any[]) => any
@@ -4293,6 +4363,7 @@ export declare const BcRelativeTime: GlobalComponents['BcRelativeTime']
 export declare const BcScrollProgress: GlobalComponents['BcScrollProgress']
 export declare const BcSegmentedControl: GlobalComponents['BcSegmentedControl']
 export declare const BcShortcutInput: GlobalComponents['BcShortcutInput']
+export declare const BcSignaturePad: GlobalComponents['BcSignaturePad']
 export declare const BcSkeletonLoader: GlobalComponents['BcSkeletonLoader']
 export declare const BcSlider: GlobalComponents['BcSlider']
 export declare const BcSnackbar: GlobalComponents['BcSnackbar']

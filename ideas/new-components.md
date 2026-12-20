@@ -69,7 +69,7 @@ calls `insert(url)`); the styles are Normal, Heading 1-6, Quote and Code (no Tit
 
 Small additions without new dependencies; names are suggestions. From the same list, `<bc-particles>`, `<bc-marquee>`,
 `<bc-theme-toggle>`, `<bc-relative-time>`, `<bc-scroll-progress>`, `<bc-image-compare>` and
-`<bc-activity-heatmap>`, `<bc-number-ticker>`, `<bc-shortcut-input>` and `<bc-status-dot>` (also `<bc-avatar status>`) are
+`<bc-activity-heatmap>`, `<bc-number-ticker>`, `<bc-shortcut-input>`, `<bc-signature-pad>` and `<bc-status-dot>` (also `<bc-avatar status>`) are
 built (3.26.0), and `this.$bcq.confetti()` (`<bc-confetti>`, on
 `<bc-particles mode="confetti">`).
 
@@ -78,6 +78,3 @@ built (3.26.0), and `this.$bcq.confetti()` (`<bc-confetti>`, on
 - **`<bc-qr-code>`**: an SVG QR code of a text or URL, the encoder written in the library (~300-400 lines: byte mode,
   error correction levels, masks), `color`/`background`, a logo slot in the middle (with level H); `download()`
   as SVG/PNG.
-- **`<bc-signature-pad>`**: a canvas to sign on with pointer events (smoothed strokes, pressure where available),
-  undo and clear, `v-model:value` as a data URL (or `toBlob()`), the validation mixin (`rules: ['required']`); a
-  form control, so keyboard users need an alternative (e.g. typing the name).

@@ -128,6 +128,7 @@ const PageBcRangeSlider = () => import('../pages/forms/range-slider.vue')
 const PageBcRating = () => import('../pages/forms/rating.vue')
 const PageBcSegmentedControl = () => import('../pages/forms/segmented-control.vue')
 const PageBcShortcutInput = () => import('../pages/forms/shortcut-input.vue')
+const PageBcSignaturePad = () => import('../pages/forms/signature-pad.vue')
 const PageBcSlider = () => import('../pages/forms/slider.vue')
 const PageBcSwitcher = () => import('../pages/forms/switcher.vue')
 const PageBcTextField = () => import('../pages/forms/text-field.vue')
@@ -1215,6 +1216,14 @@ const routes = [{
   icon: 'keyboard-outline',
   name: 'PageBcShortcutInput',
   meta: meta.shortcutInput
+}, {
+  path: '/forms/signature-pad',
+  component: PageBcSignaturePad,
+  render: true,
+  category: 'forms',
+  icon: 'draw',
+  name: 'PageBcSignaturePad',
+  meta: meta.signaturePad
 }, {
   path: '/forms/slider',
   component: PageBcSlider,

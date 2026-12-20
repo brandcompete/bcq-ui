@@ -1,6 +1,6 @@
 # Becquerel UI 3.26.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 131 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 132 components
 (`<bc-*>`), 12 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -203,6 +203,7 @@ app.use(BcqUi)
 - [Rating](rating.md) `bc-rating`: The rating component is a specialized but crucial piece in building user widgets.
 - [Segmented Control](segmented-control.md) `bc-segmented-control`: `Segmented Control` is a form component for choosing one of a few options shown side by side: a time range, a view, an alignment or a plan.
 - [Shortcut Input](shortcut-input.md) `bc-shortcut-input`: The `shortcut-input` form component records a key combination for keyboard settings: click the field (or press Enter on it) and press the keys, which are shown as keys while they…
+- [Signature Pad](signature-pad.md) `bc-signature-pad`: The `signature-pad` form component is a pad to sign on with a mouse, a finger or a pen: the ink is smoothed, thins out on fast strokes and follows a pen's pressure.
 - [Slider](slider.md) `bc-slider`: The `slider` component is regarded as a better visualization of the number input.
 - [Switcher](switcher.md) `bc-switcher`: The `switcher` is an on/off selection control component, similar to the checkbox, allowing users to toggle a single option.
 - [Text Field](text-field.md) `bc-text-field`: Our `bc-text-field component` is an HTML input/textarea on steroids, designed to handle almost any text-entry scenario with a single, consistent API.
