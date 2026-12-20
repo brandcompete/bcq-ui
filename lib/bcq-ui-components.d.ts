@@ -10,6 +10,48 @@
 
 import type { DefineComponent, Directive, GlobalComponents } from 'vue'
 
+export interface BcActivityHeatmapProps {
+  /** @default 'success' */
+  color?: string
+  /** @default 12 */
+  cellSize?: number
+  dateFormat?: Record<string, any>
+  /** @default false */
+  disabled?: boolean
+  end?: string | Date
+  /** @default 0 */
+  firstDayOfWeek?: number
+  formatValue?: (...args: any[]) => any
+  /** @default 3 */
+  gap?: number
+  /** @default false */
+  inert?: boolean
+  /** @default 'date' */
+  itemDate?: string
+  /** @default 'value' */
+  itemValue?: string
+  labels?: Record<string, any>
+  /** @default 5 */
+  levels?: number
+  locale?: string
+  max?: number
+  /** @default 'sm' */
+  roundness?: string
+  /** @default false */
+  selectable?: boolean
+  selected?: string
+  /** @default true */
+  showLegend?: boolean
+  /** @default true */
+  showMonthLabels?: boolean
+  /** @default true */
+  showWeekdayLabels?: boolean
+  start?: string | Date
+  thresholds?: any[]
+  /** @default true */
+  tooltip?: boolean
+  values?: any[] | Record<string, any>
+}
 export interface BcAjaxBarProps {
   /** @default 'primary' */
   color?: string
@@ -3528,6 +3570,7 @@ export interface BcVidProps {
 
 /** The app's defaults by component: app.use(BcqUi, { defaults: { BcBtn: { roundness: 'sm' } } }) */
 export interface BcqComponentDefaults {
+  BcActivityHeatmap?: Partial<BcActivityHeatmapProps>
   BcAjaxBar?: Partial<BcAjaxBarProps>
   BcAlert?: Partial<BcAlertProps>
   BcAmbientImage?: Partial<BcAmbientImageProps>
@@ -3659,6 +3702,10 @@ export interface BcqComponentDefaults {
 
 declare module 'vue' {
   export interface GlobalComponents {
+    BcActivityHeatmap: DefineComponent<BcActivityHeatmapProps & {
+      'onUpdate:selected'?: (...args: any[]) => any
+      onSelect?: (...args: any[]) => any
+    }>
     BcAjaxBar: DefineComponent<BcAjaxBarProps & {
       onStart?: (...args: any[]) => any
       onStop?: (...args: any[]) => any
@@ -4031,6 +4078,7 @@ declare module 'vue' {
 }
 
 // the named exports: import { BcBtn, vTooltip } from the package
+export declare const BcActivityHeatmap: GlobalComponents['BcActivityHeatmap']
 export declare const BcAjaxBar: GlobalComponents['BcAjaxBar']
 export declare const BcAlert: GlobalComponents['BcAlert']
 export declare const BcAmbientImage: GlobalComponents['BcAmbientImage']

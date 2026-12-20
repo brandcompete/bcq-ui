@@ -1,0 +1,96 @@
+{
+  "meta": {
+    "pageTitle": "Activity Heatmap for Vue3",
+    "keywords": [
+      "activity heatmap",
+      "contribution graph",
+      "calendar heatmap",
+      "heatmap",
+      "activity calendar",
+      "streak"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/activity-heatmap.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/activity-heatmap.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "success"
+    ],
+    "roundnesses": [
+      "none",
+      "xs",
+      "sm",
+      "md",
+      "full"
+    ],
+    "roundness": [
+      "sm"
+    ],
+    "firstDayOfWeek": [
+      "0"
+    ],
+    "levels": 5,
+    "cellSize": 12,
+    "showMonthLabels": true,
+    "showWeekdayLabels": true,
+    "showLegend": true,
+    "selectable": true
+  },
+  "documentation": {
+    "bc-activity-heatmap": {
+      "props": {
+        "<code>v-model:</code>selected": ["String", false, "undefined", "The selected date (ISO, <code>'2026-12-20'</code>), with <code>selectable</code>"],
+        "cell-size": ["Number", false, 12, "A day's size in pixels"],
+        "color": ["String", false, "'success'", "A <a href='/content/colors' v-link>UI color</a> (both themes' solid shades) or any CSS color; the levels are mixed from it and the empty color"],
+        "date-format": ["Object", false, "{ dateStyle: 'medium' }", "<code>Intl.DateTimeFormat</code> options for the dates in the cells' names and tooltips"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "end": ["String|Date", false, "undefined", "The last day shown (ISO date or <code>Date</code>); today by default"],
+        "first-day-of-week": ["Number", false, 0, "The first row: 0 Sunday, 1 Monday ... 6 Saturday"],
+        "format-value": ["Function", false, "undefined", "<code>(value, date, formattedDate) =&gt; text</code> for the cells' names and tooltips, instead of <code>labels.cell</code> (e.g. for plurals)"],
+        "gap": ["Number", false, 3, "The space between the days in pixels"],
+        "inert": ["Boolean", false, false, "Sets the component to inert"],
+        "item-date": ["String", false, "'date'", "The date's field name in the objects of a <code>values</code> array"],
+        "item-value": ["String", false, "'value'", "The value's field name in the objects of a <code>values</code> array"],
+        "labels": ["Object", false, "{}", "Texts merged over <code>{ grid: 'Activity', cell: '{value} on {date}', less: 'Less', more: 'More' }</code>: <code>grid</code> names the grid for screen readers, <code>cell</code> is each day's name and tooltip, <code>less</code>/<code>more</code> the legend's ends"],
+        "levels": ["Number", false, 5, "How many colors, the empty one included (2 to 10); the values are spread over them up to <code>max</code>"],
+        "locale": ["String", false, "undefined", "The language of the month and weekday names, dates and numbers; the browser's by default"],
+        "max": ["Number", false, "undefined", "The value of the darkest color; the highest value shown by default"],
+        "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes for the days, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "selectable": ["Boolean", false, false, "A clicked day (or Enter/Space) becomes the selected one, marked with a ring"],
+        "show-legend": ["Boolean", false, true, "Shows the colors from less to more below the grid"],
+        "show-month-labels": ["Boolean", false, true, "Shows the month names above the weeks they start in"],
+        "show-weekday-labels": ["Boolean", false, true, "Shows every other weekday's name before the rows"],
+        "start": ["String|Date", false, "undefined", "The first day shown (ISO date or <code>Date</code>); a year before <code>end</code> by default"],
+        "thresholds": ["Array", false, "undefined", "The lowest value of each level from 1 on, e.g. <code>[1, 5, 10, 20]</code>; replaces <code>levels</code> and <code>max</code>"],
+        "tooltip": ["Boolean", false, true, "Shows a day's text on hover and keyboard focus, through the app's <a href='/ui/tooltip' v-link>bc-tooltip</a> when there is one, else as the cell's <code>title</code>"],
+        "values": ["Array|Object", false, "[]", "The data: an array of <code>{ date, value }</code> objects (see <code>item-date</code>/<code>item-value</code>; values of one day are added up) or an object <code>{ '2026-12-20': 4 }</code>. Dates are ISO dates (a date-time keeps its date as written), <code>Date</code> objects or timestamps"]
+      },
+      "slots": {
+        "summary": ["Text left of the legend, e.g. a total; scope: <code>{ total, days, max }</code> (the sum, the days with a value and the highest value shown)"]
+      },
+      "events": {
+        "update:selected": ["String", "Emitted on updating the <code>v-model:selected</code>"],
+        "select": ["Object", "Emitted with <code>{ date, value }</code> when a day is clicked or chosen with Enter/Space, also without <code>selectable</code>"],
+        "bc-tooltip:show": ["Object", "<a href='/api/event-bus' v-link>Event bus</a>, emitted with <code>{ target, content, placement, size }</code> to show a day's tooltip, when a <code>bc-tooltip</code> listens"],
+        "bc-tooltip:hide": ["undefined", "<a href='/api/event-bus' v-link>Event bus</a>, emitted to hide it again"]
+      },
+      "methods": {}
+    }
+  }
+}

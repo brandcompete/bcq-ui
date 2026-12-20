@@ -6260,6 +6260,133 @@ body
 }
 
 
+.bc-activity-heatmap
+{
+  --bc-activity-heatmap-empty: rgba(0, 0, 0, 0.08);
+  --bc-activity-heatmap-color: var(--bc-activity-heatmap-color-light);
+  display: inline-block;
+}
+.bc-app-theme-dark .bc-activity-heatmap
+{
+  --bc-activity-heatmap-empty: rgba(255, 255, 255, 0.08);
+  --bc-activity-heatmap-color: var(--bc-activity-heatmap-color-dark);
+}
+
+/* wider than the room: it scrolls (to the newest days first) */
+.bc-activity-heatmap .bc-activity-heatmap-scroller
+{
+  overflow-x: auto;
+}
+.bc-activity-heatmap .bc-activity-heatmap-table
+{
+  border-collapse: separate;
+  /* the spacing also around the grid: room for the focus ring */
+  border-spacing: var(--bc-activity-heatmap-gap);
+}
+.bc-activity-heatmap .bc-activity-heatmap-cell
+{
+  width: var(--bc-activity-heatmap-cell-size);
+  height: var(--bc-activity-heatmap-cell-size);
+  padding: 0;
+  outline: none;
+}
+.bc-activity-heatmap .bc-activity-heatmap-day
+{
+  display: block;
+  width: var(--bc-activity-heatmap-cell-size);
+  height: var(--bc-activity-heatmap-cell-size);
+  box-sizing: border-box;
+  background: var(--bc-activity-heatmap-empty);
+}
+.bc-activity-heatmap .bc-activity-heatmap-legend .bc-activity-heatmap-day
+{
+  margin: 0 calc(var(--bc-activity-heatmap-gap) / 2);
+}
+.bc-activity-heatmap .bc-activity-heatmap-level-1
+{
+  background: color-mix(in srgb, var(--bc-activity-heatmap-color) var(--bc-activity-heatmap-share-1), var(--bc-activity-heatmap-empty));
+}
+.bc-activity-heatmap .bc-activity-heatmap-level-2
+{
+  background: color-mix(in srgb, var(--bc-activity-heatmap-color) var(--bc-activity-heatmap-share-2), var(--bc-activity-heatmap-empty));
+}
+.bc-activity-heatmap .bc-activity-heatmap-level-3
+{
+  background: color-mix(in srgb, var(--bc-activity-heatmap-color) var(--bc-activity-heatmap-share-3), var(--bc-activity-heatmap-empty));
+}
+.bc-activity-heatmap .bc-activity-heatmap-level-4
+{
+  background: color-mix(in srgb, var(--bc-activity-heatmap-color) var(--bc-activity-heatmap-share-4), var(--bc-activity-heatmap-empty));
+}
+.bc-activity-heatmap .bc-activity-heatmap-level-5
+{
+  background: color-mix(in srgb, var(--bc-activity-heatmap-color) var(--bc-activity-heatmap-share-5), var(--bc-activity-heatmap-empty));
+}
+.bc-activity-heatmap .bc-activity-heatmap-level-6
+{
+  background: color-mix(in srgb, var(--bc-activity-heatmap-color) var(--bc-activity-heatmap-share-6), var(--bc-activity-heatmap-empty));
+}
+.bc-activity-heatmap .bc-activity-heatmap-level-7
+{
+  background: color-mix(in srgb, var(--bc-activity-heatmap-color) var(--bc-activity-heatmap-share-7), var(--bc-activity-heatmap-empty));
+}
+.bc-activity-heatmap .bc-activity-heatmap-level-8
+{
+  background: color-mix(in srgb, var(--bc-activity-heatmap-color) var(--bc-activity-heatmap-share-8), var(--bc-activity-heatmap-empty));
+}
+.bc-activity-heatmap .bc-activity-heatmap-level-9
+{
+  background: color-mix(in srgb, var(--bc-activity-heatmap-color) var(--bc-activity-heatmap-share-9), var(--bc-activity-heatmap-empty));
+}
+.bc-activity-heatmap-selectable .bc-activity-heatmap-cell[data-date]
+{
+  cursor: pointer;
+}
+.bc-activity-heatmap .bc-activity-heatmap-day-selected
+{
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+/* keyboard focus: a ring in the text color with a gap */
+.bc-activity-heatmap .bc-activity-heatmap-cell:focus-visible .bc-activity-heatmap-day
+{
+  box-shadow: 0 0 0 1px var(--bc-activity-heatmap-focus-gap, #fff), 0 0 0 3px currentColor;
+}
+.bc-app-theme-dark .bc-activity-heatmap .bc-activity-heatmap-cell:focus-visible .bc-activity-heatmap-day
+{
+  --bc-activity-heatmap-focus-gap: #000;
+}
+.bc-activity-heatmap .bc-activity-heatmap-month,
+.bc-activity-heatmap .bc-activity-heatmap-weekday,
+.bc-activity-heatmap .bc-activity-heatmap-footer
+{
+  opacity: 0.7;
+}
+.bc-activity-heatmap .bc-activity-heatmap-month
+{
+  height: 1.2em;
+  padding: 0;
+  text-align: left;
+  vertical-align: bottom;
+  position: relative;
+}
+
+/* the name may be wider than its week: it runs over the next columns */
+.bc-activity-heatmap .bc-activity-heatmap-month-text
+{
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  white-space: nowrap;
+}
+.bc-activity-heatmap .bc-activity-heatmap-weekday
+{
+  padding: 0 4px 0 0;
+  text-align: left;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 .bc-ajax-bar
 {
   left: 0;

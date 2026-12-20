@@ -1,4 +1,5 @@
 export { default as BcApp } from './app'
+export { default as BcActivityHeatmap } from './activity-heatmap'
 export { default as BcAjaxBar } from './ajax-bar'
 export { default as BcAlert } from './alert'
 export { default as BcAmbientImage } from './ambient-image'

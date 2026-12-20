@@ -1,0 +1,32 @@
+<bc-activity-heatmap
+  v-model:selected="String"
+  :cell-size="Number"
+  :color="String"
+  :date-format="Object"
+  :disabled="Boolean"
+  :end="String|Date"
+  :first-day-of-week="Number"
+  :format-value="Function"
+  :gap="Number"
+  :inert="Boolean"
+  :item-date="String"
+  :item-value="String"
+  :labels="Object"
+  :levels="Number"
+  :locale="String"
+  :max="Number"
+  :roundness="String"
+  :selectable="Boolean"
+  :show-legend="Boolean"
+  :show-month-labels="Boolean"
+  :show-weekday-labels="Boolean"
+  :start="String|Date"
+  :thresholds="Array"
+  :tooltip="Boolean"
+  :values="Array|Object"
+  @update:selected="Function"
+  @select="Function">
+  <template v-slot:summary="{ total, days, max }">
+    <!-- text left of the legend -->
+  </template>
+</bc-activity-heatmap>

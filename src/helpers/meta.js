@@ -28,6 +28,7 @@ export { meta as theme } from '../../public/data/pages/content/theme.json'
 export { meta as typography } from '../../public/data/pages/content/typography.json'
 export { meta as utilityCssClasses } from '../../public/data/pages/content/utility-css-classes.json'
 
+export { meta as activityHeatmap } from '../../public/data/pages/ui/activity-heatmap.json'
 export { meta as ajaxBar } from '../../public/data/pages/ui/ajax-bar.json'
 export { meta as alert } from '../../public/data/pages/ui/alert.json'
 export { meta as ambientImage } from '../../public/data/pages/ui/ambient-image.json'

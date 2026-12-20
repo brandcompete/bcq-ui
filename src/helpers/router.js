@@ -38,6 +38,7 @@ const PageBcUtilityCssClasses = () => import('../pages/content/utility-css-class
 const PageBcTheme = () => import('../pages/content/theme.vue')
 
 // ui
+const PageBcActivityHeatmap = () => import('../pages/ui/activity-heatmap.vue')
 const PageBcAjaxBar = () => import('../pages/ui/ajax-bar.vue')
 const PageBcAlert = () => import('../pages/ui/alert.vue')
 const PageBcAmbientImage = () => import('../pages/ui/ambient-image.vue')
@@ -427,6 +428,14 @@ const routes = [{
   icon: 'dots-horizontal-circle-outline',
   name: 'PageBcMultilineEllipsis',
   meta: meta.multilineEllipsis
+}, {
+  path: '/ui/activity-heatmap',
+  component: PageBcActivityHeatmap,
+  render: true,
+  category: 'ui',
+  icon: 'calendar-month',
+  name: 'PageBcActivityHeatmap',
+  meta: meta.activityHeatmap
 }, {
   path: '/ui/ajax-bar',
   component: PageBcAjaxBar,

@@ -1,6 +1,6 @@
 # Becquerel UI 3.26.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 125 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 126 components
 (`<bc-*>`), 12 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -112,6 +112,7 @@ app.use(BcqUi)
 
 ### UI components
 
+- [Activity Heatmap](activity-heatmap.md) `bc-activity-heatmap`: The `activity-heatmap` component shows a value per day as a grid of colored squares, one column per week, like a contribution graph: commits, workouts, practice time or sales.
 - [Ajax Bar](ajax-bar.md) `bc-ajax-bar`: The `ajax-bar` component is a thin line at the top or bottom of the page that shows activity while requests run, as on YouTube or GitHub.
 - [Alert](alert.md) `bc-alert`: The `alert` component is used to convey important information to the user through the use contextual color and variant, similar to our empty and banner components, but more…
 - [Ambient Image](ambient-image.md) `bc-ambient-image`: Our `ambient-image` is a component that can be used to add colored shadows to images.

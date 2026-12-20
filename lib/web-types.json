@@ -9,6 +9,187 @@
     "html": {
       "vue-components": [
         {
+          "name": "BcActivityHeatmap",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcActivityHeatmap"
+          },
+          "description": "The <code>activity-heatmap</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows a value per day as a grid of colored squares, one column per week, like a contribution graph: commits, workouts, practice time or sales. The levels are mixed from one theme or CSS color, spread up to the highest value or set by thresholds, with month and weekday names in any language, a legend and tooltips. Any date range works, and the grid is a keyboard-navigable table whose days screen readers hear with their values.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/activity-heatmap/",
+          "props": [
+            {
+              "name": "cell-size",
+              "type": "number",
+              "default": "12",
+              "description": "A day's size in pixels"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'success'",
+              "description": "A <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> (both themes' solid shades) or any CSS color; the levels are mixed from it and the empty color"
+            },
+            {
+              "name": "date-format",
+              "type": "Record<string, any>",
+              "default": "{ dateStyle: 'medium' }",
+              "description": "<code>Intl.DateTimeFormat</code> options for the dates in the cells' names and tooltips"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "end",
+              "type": [
+                "string",
+                "Date"
+              ],
+              "description": "The last day shown (ISO date or <code>Date</code>); today by default"
+            },
+            {
+              "name": "first-day-of-week",
+              "type": "number",
+              "default": "0",
+              "description": "The first row: 0 Sunday, 1 Monday ... 6 Saturday"
+            },
+            {
+              "name": "format-value",
+              "type": "(...args: any[]) => any",
+              "description": "<code>(value, date, formattedDate) =&gt; text</code> for the cells' names and tooltips, instead of <code>labels.cell</code> (e.g. for plurals)"
+            },
+            {
+              "name": "gap",
+              "type": "number",
+              "default": "3",
+              "description": "The space between the days in pixels"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to inert"
+            },
+            {
+              "name": "item-date",
+              "type": "string",
+              "default": "'date'",
+              "description": "The date's field name in the objects of a <code>values</code> array"
+            },
+            {
+              "name": "item-value",
+              "type": "string",
+              "default": "'value'",
+              "description": "The value's field name in the objects of a <code>values</code> array"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over <code>{ grid: 'Activity', cell: '{value} on {date}', less: 'Less', more: 'More' }</code>: <code>grid</code> names the grid for screen readers, <code>cell</code> is each day's name and tooltip, <code>less</code>/<code>more</code> the legend's ends"
+            },
+            {
+              "name": "levels",
+              "type": "number",
+              "default": "5",
+              "description": "How many colors, the empty one included (2 to 10); the values are spread over them up to <code>max</code>"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "The language of the month and weekday names, dates and numbers; the browser's by default"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "description": "The value of the darkest color; the highest value shown by default"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'sm'",
+              "description": "One of the <code>border-radius</code> CSS classes for the days, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "selectable",
+              "type": "boolean",
+              "default": "false",
+              "description": "A clicked day (or Enter/Space) becomes the selected one, marked with a ring"
+            },
+            {
+              "name": "selected",
+              "type": "string",
+              "description": "The selected date (ISO, <code>'2026-12-20'</code>), with <code>selectable</code>"
+            },
+            {
+              "name": "show-legend",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the colors from less to more below the grid"
+            },
+            {
+              "name": "show-month-labels",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the month names above the weeks they start in"
+            },
+            {
+              "name": "show-weekday-labels",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows every other weekday's name before the rows"
+            },
+            {
+              "name": "start",
+              "type": [
+                "string",
+                "Date"
+              ],
+              "description": "The first day shown (ISO date or <code>Date</code>); a year before <code>end</code> by default"
+            },
+            {
+              "name": "thresholds",
+              "type": "any[]",
+              "description": "The lowest value of each level from 1 on, e.g. <code>[1, 5, 10, 20]</code>; replaces <code>levels</code> and <code>max</code>"
+            },
+            {
+              "name": "tooltip",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows a day's text on hover and keyboard focus, through the app's <a href='https://bcq-ui.brandcompete.com/ui/tooltip/'>bc-tooltip</a> when there is one, else as the cell's <code>title</code>"
+            },
+            {
+              "name": "values",
+              "type": [
+                "any[]",
+                "Record<string, any>"
+              ],
+              "default": "[]",
+              "description": "The data: an array of <code>{ date, value }</code> objects (see <code>item-date</code>/<code>item-value</code>; values of one day are added up) or an object <code>{ '2026-12-20': 4 }</code>. Dates are ISO dates (a date-time keeps its date as written), <code>Date</code> objects or timestamps"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:selected",
+                "description": "Emitted on updating the <code>v-model:selected</code>"
+              },
+              {
+                "name": "select",
+                "description": "Emitted with <code>{ date, value }</code> when a day is clicked or chosen with Enter/Space, also without <code>selectable</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "summary",
+              "description": "Text left of the legend, e.g. a total; scope: <code>{ total, days, max }</code> (the sum, the days with a value and the highest value shown)"
+            }
+          ]
+        },
+        {
           "name": "BcAjaxBar",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

@@ -28,6 +28,7 @@
   "/content/navigator-online",
 
   "/ui",
+  "/ui/activity-heatmap",
   "/ui/ajax-bar",
   "/ui/alert",
   "/ui/ambient-image",

@@ -91,6 +91,7 @@ const en = {
   relativeTimeFeed: 'A live feed: post something and watch it age',
   scrollProgressPage: 'this page (fixed at the bottom)',
   imageCompareMore: 'Vertical, fixed proportions and any content',
+  activityHeatmapMore: 'A date range, thresholds and a custom text',
   scrollProgressArticle: 'A scrollable article',
   scrollProgressContent: 'Only the article counts (content)',
   scrollProgressIntro: 'An intro above the article: the bar starts once the article reaches the top, and is full when its end comes into view, before the comments.',
