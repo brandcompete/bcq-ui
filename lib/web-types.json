@@ -10806,6 +10806,177 @@
           }
         },
         {
+          "name": "BcShortcutInput",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcShortcutInput"
+          },
+          "description": "The <code>shortcut-input</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">form component</a> records a key combination for keyboard settings: click the field (or press Enter on it) and press the keys, which are shown as <a href=\"https://bcq-ui.brandcompete.com/ui/kbd/\">keys</a> while they are held. The value uses the <a href=\"https://bcq-ui.brandcompete.com/ui/command-palette/\">command palette</a>'s notation, such as <code>mod+shift+k</code>, where <code>mod</code> is ⌘ on macOS and Ctrl elsewhere. Escape cancels, Backspace clears, screen readers hear the shortcut in words, and validation rules can refuse shortcuts that are taken. Shortcuts the browser keeps for itself can't be recorded.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/shortcut-input/",
+          "props": [
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "false",
+              "description": "Takes the whole width"
+            },
+            {
+              "name": "border-width",
+              "type": "number",
+              "default": "1",
+              "description": "The field's border width in px"
+            },
+            {
+              "name": "clearable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows a clear button, and Backspace or Delete while recording empties the value"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'secondary'",
+              "description": "The keys' color"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the field"
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the field in the error state"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "A hint below the field (replaced by a rule's message)"
+            },
+            {
+              "name": "icon-clear",
+              "type": "string",
+              "default": "'close'",
+              "description": "The clear button's icon"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon font of <code>icon-clear</code>"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the field inert"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The label above the field, also its name for screen readers"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "The built-in texts, merged over the defaults: <code>{ clear: 'Clear shortcut', empty: 'Not set', field: 'Keyboard shortcut', more: '…', needsModifier: 'Add Ctrl, Alt or ⌘', placeholder: 'Click to record', recording: 'Press the keys…', recordingStatus: 'Recording. Press the keys, Escape to cancel.' }</code>; <code>field</code> names a field without a <code>label</code>"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Uppercase label and hint"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Adds a hidden input with the value for a native form submit"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "description": "The text while empty (else <code>labels.placeholder</code>, or <code>labels.empty</code> when read-only)"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the shortcut without recording"
+            },
+            {
+              "name": "require-modifier",
+              "type": "boolean",
+              "default": "false",
+              "description": "Accepts only shortcuts with Ctrl, Alt or ⌘ (function keys excepted), so a plain key never takes typing away"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'sm'",
+              "description": "The field's corner roundness"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules, as in the <a href=\"https://bcq-ui.brandcompete.com/forms/async-form/\">async form</a>: <code>'required'</code>, objects or functions of the value (e.g. refusing a shortcut that is taken)"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "The font size"
+            },
+            {
+              "name": "use-mod",
+              "type": "boolean",
+              "default": "true",
+              "description": "Writes ⌘ on macOS and Ctrl elsewhere as <code>mod</code>, so one value works on both; <code>false</code> records <code>meta</code> and <code>ctrl</code> as pressed"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>blur</code>, <code>input</code> or <code>submit</code>"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "description": "The shortcut in the <a href=\"https://bcq-ui.brandcompete.com/ui/command-palette/\">command palette</a>'s notation: modifiers and the key joined by <code>+</code>, e.g. <code>mod+shift+k</code> (<code>mod</code> is ⌘ on macOS and Ctrl elsewhere), <code>alt+f4</code>, <code>f1</code>; <code>null</code> when cleared"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'soft'",
+              "description": "The keys' variant (outline while recording)"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "description": "The field's width, e.g. <code>220px</code>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "change",
+                "description": "Emitted with the new shortcut when one is recorded or cleared"
+              },
+              {
+                "name": "record",
+                "description": "Emitted when recording starts (<code>true</code>) and ends (<code>false</code>), e.g. to pause the app's own shortcuts meanwhile"
+              },
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>"
+              }
+            ]
+          }
+        },
+        {
           "name": "BcSkeletonLoader",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

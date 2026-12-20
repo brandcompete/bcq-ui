@@ -11947,6 +11947,70 @@ to
   color: var(--text-field-color-error);
 }
 
+.bc-shortcut-input .bc-shortcut-input-wrapper
+{
+  border-style: solid;
+  border-color: var(--text-field-color-light);
+  color: var(--text-field-color-light);
+  min-height: 2.25em;
+  transition: box-shadow 0.15s ease;
+}
+.bc-app-theme-dark .bc-shortcut-input .bc-shortcut-input-wrapper
+{
+  border-color: var(--text-field-color-dark);
+  color: var(--text-field-color-dark);
+}
+
+/* the field is a reset button filling the box; the focus ring goes around the box */
+.bc-shortcut-input .bc-shortcut-input-field
+{
+  min-height: 2.25em;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+.bc-shortcut-input .bc-shortcut-input-wrapper:has(.bc-shortcut-input-field:focus-visible),
+.bc-shortcut-input .bc-shortcut-input-wrapper.bc-shortcut-input-recording
+{
+  box-shadow: 0 0 0 2px currentColor;
+}
+.bc-shortcut-input .bc-shortcut-input-clear
+{
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.6;
+  line-height: 1;
+}
+.bc-shortcut-input .bc-shortcut-input-clear:hover,
+.bc-shortcut-input .bc-shortcut-input-clear:focus-visible
+{
+  opacity: 1;
+}
+.bc-shortcut-input .bc-shortcut-input-clear:focus-visible
+{
+  box-shadow: 0 0 0 2px currentColor;
+  border-radius: 4px;
+}
+
+/* bc-kbd is square (an inline aspect-ratio): keys such as Ctrl or Esc need their width */
+.bc-shortcut-input .bc-shortcut-input-kbd
+{
+  aspect-ratio: auto !important;
+  min-width: 1.8em;
+  font-size: 1em;
+  line-height: 1.5;
+}
+.bc-shortcut-input .bc-shortcut-input-wrapper.bc-shortcut-input-invalid,
+.bc-shortcut-input .bc-shortcut-input-invalid-text
+{
+  border-color: var(--text-field-color-error);
+  color: var(--text-field-color-error);
+}
+
 /* the dismiss button: only the icon shows */
 .bc-snackbar .bc-snackbar-dismiss
 {

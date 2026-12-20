@@ -116,6 +116,7 @@ export { meta as radioGroup } from '../../public/data/pages/forms/radio-group.js
 export { meta as rangeSlider } from '../../public/data/pages/forms/range-slider.json'
 export { meta as rating } from '../../public/data/pages/forms/rating.json'
 export { meta as segmentedControl } from '../../public/data/pages/forms/segmented-control.json'
+export { meta as shortcutInput } from '../../public/data/pages/forms/shortcut-input.json'
 export { meta as slider } from '../../public/data/pages/forms/slider.json'
 export { meta as switcher } from '../../public/data/pages/forms/switcher.json'
 export { meta as textField } from '../../public/data/pages/forms/text-field.json'

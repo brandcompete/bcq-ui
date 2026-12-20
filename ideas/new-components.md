@@ -69,14 +69,9 @@ calls `insert(url)`); the styles are Normal, Heading 1-6, Quote and Code (no Tit
 
 Small additions without new dependencies; names are suggestions. From the same list, `<bc-particles>`, `<bc-marquee>`,
 `<bc-theme-toggle>`, `<bc-relative-time>`, `<bc-scroll-progress>`, `<bc-image-compare>` and
-`<bc-activity-heatmap>`, `<bc-number-ticker>` and `<bc-status-dot>` (also `<bc-avatar status>`) are built (3.26.0), and `this.$bcq.confetti()` (`<bc-confetti>`, on
+`<bc-activity-heatmap>`, `<bc-number-ticker>`, `<bc-shortcut-input>` and `<bc-status-dot>` (also `<bc-avatar status>`) are
+built (3.26.0), and `this.$bcq.confetti()` (`<bc-confetti>`, on
 `<bc-particles mode="confetti">`).
-
-### Everyday app components
-
-- **`<bc-shortcut-input>`**: a field recording a key combination ("press keys…"), shown with `<bc-kbd>`,
-  `v-model:value` in the command palette's notation (`mod+shift+k`, `parseShortcut()`/`shortcutKeys()` from
-  `command-palette/search.js`); Escape cancels, Backspace clears; for settings pages.
 
 ### Visual and media
 
@@ -86,6 +81,3 @@ Small additions without new dependencies; names are suggestions. From the same l
 - **`<bc-signature-pad>`**: a canvas to sign on with pointer events (smoothed strokes, pressure where available),
   undo and clear, `v-model:value` as a data URL (or `toBlob()`), the validation mixin (`rules: ['required']`); a
   form control, so keyboard users need an alternative (e.g. typing the name).
-
-### Fun
-

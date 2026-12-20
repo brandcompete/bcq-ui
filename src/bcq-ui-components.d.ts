@@ -2630,6 +2630,50 @@ export interface BcSegmentedControlProps {
   variant?: string
   width?: string
 }
+export interface BcShortcutInputProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default false */
+  block?: boolean
+  /** @default 1 */
+  borderWidth?: number
+  /** @default true */
+  clearable?: boolean
+  /** @default 'secondary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  error?: boolean
+  hint?: string
+  /** @default 'close' */
+  iconClear?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  name?: string
+  placeholder?: string
+  /** @default false */
+  readonly?: boolean
+  /** @default false */
+  requireModifier?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default true */
+  useMod?: boolean
+  value?: string
+  /** @default 'soft' */
+  variant?: string
+  width?: string
+}
 export interface BcSkeletonLoaderProps {
   /** @default 'pulse' */
   animation?: string
@@ -3719,6 +3763,7 @@ export interface BcqComponentDefaults {
   BcRelativeTime?: Partial<BcRelativeTimeProps>
   BcScrollProgress?: Partial<BcScrollProgressProps>
   BcSegmentedControl?: Partial<BcSegmentedControlProps>
+  BcShortcutInput?: Partial<BcShortcutInputProps>
   BcSkeletonLoader?: Partial<BcSkeletonLoaderProps>
   BcSlider?: Partial<BcSliderProps>
   BcSnackbar?: Partial<BcSnackbarProps>
@@ -4026,6 +4071,11 @@ declare module 'vue' {
       onChange?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
     }>
+    BcShortcutInput: DefineComponent<BcShortcutInputProps & {
+      onChange?: (...args: any[]) => any
+      onRecord?: (...args: any[]) => any
+      'onUpdate:value'?: (...args: any[]) => any
+    }>
     BcSkeletonLoader: DefineComponent<BcSkeletonLoaderProps>
     BcSlider: DefineComponent<BcSliderProps & {
       'onUpdate:value'?: (...args: any[]) => any
@@ -4235,6 +4285,7 @@ export declare const BcReactiveStyle: GlobalComponents['BcReactiveStyle']
 export declare const BcRelativeTime: GlobalComponents['BcRelativeTime']
 export declare const BcScrollProgress: GlobalComponents['BcScrollProgress']
 export declare const BcSegmentedControl: GlobalComponents['BcSegmentedControl']
+export declare const BcShortcutInput: GlobalComponents['BcShortcutInput']
 export declare const BcSkeletonLoader: GlobalComponents['BcSkeletonLoader']
 export declare const BcSlider: GlobalComponents['BcSlider']
 export declare const BcSnackbar: GlobalComponents['BcSnackbar']

@@ -104,6 +104,9 @@ export const toSegments = (label, marks) => {
 
 const IS_MAC = typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent || '')
 
+// whether shortcuts are shown and named the macOS way (⌘ for mod)
+export const isMacPlatform = () => IS_MAC
+
 const MODIFIERS = ['mod', 'ctrl', 'meta', 'alt', 'shift']
 
 // 'mod+shift+p' -> { key: 'p', ctrl, meta, alt, shift }; mod is ⌘ on macOS and Ctrl elsewhere

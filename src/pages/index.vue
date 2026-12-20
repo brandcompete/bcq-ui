@@ -24,9 +24,13 @@
         </bc-container>
         <bc-terminal :title="getLang.homePage.createProject" :lines="terminalLines" typing :class="[`${baseCss}-terminal`, 'm-auto', 'text-left']" />
         <dl :class="[`${baseCss}-stats`, 'm-auto', 'mt-5', 'mb-0']">
-          <bc-container v-for="stat in stats" :key="stat.label" :class="[`${baseCss}-stat`]">
+          <bc-container v-for="(stat, index) in stats" :key="stat.label" :class="[`${baseCss}-stat`]">
             <dt :class="['text-xs', 'uppercase', 'opacity-70']">{{ stat.label }}</dt>
-            <dd :class="[`${baseCss}-stat-value`, 'font-bold', 'm-0']">{{ stat.value }}</dd>
+            <!-- the counts roll in one after the other -->
+            <dd :class="[`${baseCss}-stat-value`, 'font-bold', 'm-0']">
+              <bc-number-ticker v-if="typeof stat.value === 'number'" :value="stat.value" mode="roll" :duration="1800" :delay="index * 150" />
+              <template v-else>{{ stat.value }}</template>
+            </dd>
           </bc-container>
         </dl>
       </bc-container>
@@ -1084,6 +1088,23 @@ export default {
   background-clip: text;
   color: transparent;
   font-size: 1.75rem;
+}
+
+/* the rolling digits move in their own layers, which the value's text clip doesn't reach: each digit strip gets the
+   gradient itself, once per digit (a strip is ten digits tall) */
+.home .home-stat-value .bc-number-ticker-strip,
+.home .home-stat-value .bc-number-ticker-char
+{
+  background: var(--home-gradient);
+  background-size: 100% 10%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home .home-stat-value .bc-number-ticker-char
+{
+  background-size: 100% 100%;
 }
 
 /* sections */

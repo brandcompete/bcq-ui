@@ -127,6 +127,7 @@ const PageBcRadioGroup = () => import('../pages/forms/radio-group.vue')
 const PageBcRangeSlider = () => import('../pages/forms/range-slider.vue')
 const PageBcRating = () => import('../pages/forms/rating.vue')
 const PageBcSegmentedControl = () => import('../pages/forms/segmented-control.vue')
+const PageBcShortcutInput = () => import('../pages/forms/shortcut-input.vue')
 const PageBcSlider = () => import('../pages/forms/slider.vue')
 const PageBcSwitcher = () => import('../pages/forms/switcher.vue')
 const PageBcTextField = () => import('../pages/forms/text-field.vue')
@@ -1206,6 +1207,14 @@ const routes = [{
   icon: 'toggle-switch-variant-off',
   name: 'PageBcSegmentedControl',
   meta: meta.segmentedControl
+}, {
+  path: '/forms/shortcut-input',
+  component: PageBcShortcutInput,
+  render: true,
+  category: 'forms',
+  icon: 'keyboard-outline',
+  name: 'PageBcShortcutInput',
+  meta: meta.shortcutInput
 }, {
   path: '/forms/slider',
   component: PageBcSlider,

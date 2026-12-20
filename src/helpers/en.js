@@ -93,6 +93,7 @@ const en = {
   imageCompareMore: 'Vertical, fixed proportions and any content',
   particlesConfetti: 'Confetti: mode="confetti" bursting on its own, and $bcq.confetti() over the window',
   statusDotInContext: 'On avatars, in lists and for services',
+  shortcutInputTry: 'Click a field (or press Enter on it) and press a key combination: Escape cancels, Backspace clears. The recorded shortcuts work on this page: press one and its row lights up.',
   numberTickerNewValue: 'New value',
   numberTickerStats: 'Stats, also in other languages',
   activityHeatmapMore: 'A date range, thresholds and a custom text',

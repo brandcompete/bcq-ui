@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "pageTitle": "Shortcut Input for Vue3",
+    "keywords": [
+      "shortcut input",
+      "hotkey input",
+      "keybinding",
+      "key combination",
+      "keyboard shortcut recorder",
+      "hotkey recorder",
+      "keyboard settings"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "validationDescription": "Every field checks its <code>rules</code> on focus out and again on every change, and the form checks them all on submitting. Search is <code>required</code>; Save needs a modifier (<code>require-modifier</code>) and a rule function refuses a shortcut that is already taken.",
+    "validationCode": "/code/shortcut-input-validation.md",
+    "codeFiles": [{
+      "uri": "/code/shortcut-input.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/shortcut-input.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "secondary"
+    ],
+    "variant": [
+      "soft"
+    ],
+    "size": [
+      "sm"
+    ],
+    "sizes": [
+      "xs",
+      "sm",
+      "md",
+      "lg"
+    ],
+    "state": [
+      "editable"
+    ],
+    "states": [
+      "editable",
+      "disabled",
+      "inert",
+      "readonly"
+    ],
+    "clearable": true,
+    "requireModifier": false,
+    "useMod": true,
+    "commands": [{
+      "name": "palette",
+      "label": "Open the command palette",
+      "shortcut": "mod+shift+p"
+    }, {
+      "name": "sidebar",
+      "label": "Toggle the sidebar",
+      "shortcut": "mod+b"
+    }, {
+      "name": "theme",
+      "label": "Switch the theme",
+      "shortcut": "alt+t"
+    }, {
+      "name": "help",
+      "label": "Show help",
+      "shortcut": "f1"
+    }, {
+      "name": "zen",
+      "label": "Zen mode",
+      "shortcut": null
+    }]
+  },
+  "documentation": {
+    "bc-shortcut-input": {
+      "props": {
+        "v-model:value": ["String", false, "undefined", "The shortcut in the <a href=\"/ui/command-palette\" v-link>command palette</a>'s notation: modifiers and the key joined by <code>+</code>, e.g. <code>mod+shift+k</code> (<code>mod</code> is ⌘ on macOS and Ctrl elsewhere), <code>alt+f4</code>, <code>f1</code>; <code>null</code> when cleared"],
+        "block": ["Boolean", false, false, "Takes the whole width"],
+        "border-width": ["Number", false, 1, "The field's border width in px"],
+        "clearable": ["Boolean", false, true, "Shows a clear button, and Backspace or Delete while recording empties the value"],
+        "color": ["String", false, "'secondary'", "The keys' color"],
+        "disabled": ["Boolean", false, false, "Disables the field"],
+        "error": ["Boolean", false, false, "Shows the field in the error state"],
+        "hint": ["String", false, "undefined", "A hint below the field (replaced by a rule's message)"],
+        "icon-clear": ["String", false, "'close'", "The clear button's icon"],
+        "icon-provider": ["String", false, "'mdi'", "The icon font of <code>icon-clear</code>"],
+        "inert": ["Boolean", false, false, "Makes the field inert"],
+        "label": ["String", false, "undefined", "The label above the field, also its name for screen readers"],
+        "labels": ["Object", false, "{}", "The built-in texts, merged over the defaults: <code>{ clear: 'Clear shortcut', empty: 'Not set', field: 'Keyboard shortcut', more: '…', needsModifier: 'Add Ctrl, Alt or ⌘', placeholder: 'Click to record', recording: 'Press the keys…', recordingStatus: 'Recording. Press the keys, Escape to cancel.' }</code>; <code>field</code> names a field without a <code>label</code>"],
+        "labels-uppercase": ["Boolean", false, false, "Uppercase label and hint"],
+        "name": ["String", false, "undefined", "Adds a hidden input with the value for a native form submit"],
+        "placeholder": ["String", false, "undefined", "The text while empty (else <code>labels.placeholder</code>, or <code>labels.empty</code> when read-only)"],
+        "readonly": ["Boolean", false, false, "Shows the shortcut without recording"],
+        "require-modifier": ["Boolean", false, false, "Accepts only shortcuts with Ctrl, Alt or ⌘ (function keys excepted), so a plain key never takes typing away"],
+        "roundness": ["String", false, "'sm'", "The field's corner roundness"],
+        "rules": ["Array", false, "[]", "Validation rules, as in the <a href=\"/forms/async-form\" v-link>async form</a>: <code>'required'</code>, objects or functions of the value (e.g. refusing a shortcut that is taken)"],
+        "size": ["String", false, "'sm'", "The font size"],
+        "use-mod": ["Boolean", false, true, "Writes ⌘ on macOS and Ctrl elsewhere as <code>mod</code>, so one value works on both; <code>false</code> records <code>meta</code> and <code>ctrl</code> as pressed"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>blur</code>, <code>input</code> or <code>submit</code>"],
+        "variant": ["String", false, "'soft'", "The keys' variant (outline while recording)"],
+        "width": ["String", false, "undefined", "The field's width, e.g. <code>220px</code>"]
+      },
+      "slots": {},
+      "events": {
+        "change": ["String|null", "Emitted with the new shortcut when one is recorded or cleared"],
+        "record": ["Boolean", "Emitted when recording starts (<code>true</code>) and ends (<code>false</code>), e.g. to pause the app's own shortcuts meanwhile"],
+        "update:value": ["String|null", "Emitted on updating the <code>v-model:value</code>"]
+      },
+      "methods": {
+        "start()": ["undefined", "Focuses the field and starts recording"],
+        "cancel()": ["undefined", "Stops recording, keeping the value"],
+        "clear()": ["undefined", "Empties the value"],
+        "focus()": ["undefined", "Focuses the field"],
+        "validate()": ["Promise", "Checks the rules and shows the first failed rule's message; resolves to whether the value is valid"]
+      }
+    }
+  }
+}
