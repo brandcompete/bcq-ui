@@ -23,7 +23,7 @@ The `marquee` [component](https://bcq-ui.brandcompete.com/ui/) moves its content
 
 | Slot | Description |
 | --- | --- |
-| `default` | The content, its elements laid out in a row (a column when `vertical`). It is repeated as often as needed to fill the marquee; the copies are hidden from screen readers and inert |
+| `default` | The content, its elements laid out in a row (a column when `vertical`). It is repeated as often as needed to fill the marquee; the copies are hidden from screen readers and their links and buttons are no Tab stops, but they can be clicked |
 
 ## Example
 

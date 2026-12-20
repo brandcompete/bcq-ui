@@ -1,11 +1,12 @@
 <template>
   <!-- the slot drifts sideways (or up/down) in a loop. Paused on hover and while the keyboard is inside (then the
        content stands still and scrolls, so the focused element can be shown); under reduced motion it only scrolls.
-       The copies after the first only close the loop: hidden from screen readers and inert -->
+       The copies after the first only close the loop: hidden from screen readers and out of the Tab order, but not
+       inert, since they are what is on screen much of the time and must take clicks (a press doesn't focus them) -->
   <div :class="componentCssClasses" :style="componentStyle" @focusin="onFocusIn" @focusout="onFocusOut">
     <div ref="viewport" :class="[`${baseCss}-viewport`]">
       <div ref="track" :class="[`${baseCss}-track`, 'flex']">
-        <div v-for="copy in copies" :key="copy" :ref="copy === 1 ? 'content' : null" :aria-hidden="copy > 1 ? 'true' : null" :inert="copy > 1 ? true : null" :class="[`${baseCss}-content`, 'flex', copy > 1 ? `${baseCss}-copy` : null]">
+        <div v-for="copy in copies" :key="copy" @mousedown="copy > 1 ? $event.preventDefault() : null" :ref="copy === 1 ? 'content' : null" :aria-hidden="copy > 1 ? 'true' : null" :class="[`${baseCss}-content`, 'flex', copy > 1 ? `${baseCss}-copy` : null]">
           <slot />
         </div>
       </div>
@@ -17,6 +18,7 @@ import methods from '../../mixins/methods'
 
 // a safety cap, e.g. for a viewport that has no size of its own yet
 const MAX_COPIES = 50
+const FOCUSABLE = 'a[href], button, input, select, textarea, summary, iframe, [tabindex], [contenteditable]:not([contenteditable="false"])'
 
 // every bc-* component and directive the template uses is registered locally, so the component also works when
 // imported on its own (without app.use(BcqUi)) and bundlers can leave out the components an app doesn't use
@@ -102,14 +104,30 @@ export default {
     this.resizeObserver.observe(this.$refs.viewport)
     this.observeContent()
     this.measure()
+    // the copies' content may change without this component re-rendering (components in the slot)
+    this.mutationObserver = new MutationObserver(() => this.untabCopies())
+    this.mutationObserver.observe(this.$refs.track, { childList: true, subtree: true })
+    this.untabCopies()
   },
   updated () {
     this.observeContent()
+    this.untabCopies()
   },
   beforeUnmount () {
     this.resizeObserver.disconnect()
+    this.mutationObserver.disconnect()
   },
   methods: {
+    // the copies' links and buttons stay clickable but are no Tab stops (the first copy has them all)
+    untabCopies () {
+      this.$refs.track.querySelectorAll(`.${this.baseCss}-copy`).forEach(copy => {
+        copy.querySelectorAll(FOCUSABLE).forEach(element => {
+          if (element.getAttribute('tabindex') !== '-1') {
+            element.setAttribute('tabindex', '-1')
+          }
+        })
+      })
+    },
     contentElement () {
       const content = this.$refs.content
       return Array.isArray(content) ? content[0] : content
@@ -138,6 +156,10 @@ export default {
     },
     // the content keeps its place: the animation's offset becomes the scroll position
     onFocusIn ($event) {
+      // only keyboard focus stops it (a clicked button keeps the focus, the marquee should run on)
+      if (!$event.target.matches(':focus-visible')) {
+        return
+      }
       if (this.manual) {
         this.reveal($event.target)
         return

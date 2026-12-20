@@ -94,7 +94,7 @@
         "vertical": ["Boolean", false, false, "Moves up (or down): give the marquee a height"]
       },
       "slots": {
-        "default": ["The content, its elements laid out in a row (a column when <code>vertical</code>). It is repeated as often as needed to fill the marquee; the copies are hidden from screen readers and inert"]
+        "default": ["The content, its elements laid out in a row (a column when <code>vertical</code>). It is repeated as often as needed to fill the marquee; the copies are hidden from screen readers and their links and buttons are no Tab stops, but they can be clicked"]
       },
       "events": {},
       "methods": {}
