@@ -2,7 +2,7 @@
   "meta": {
     "pageTitle": "Messages and Dialogs for Vue3",
     "keywords": [
-      "$bcq", "this.$bcq", "alert", "confirm", "prompt", "confirm dialog", "await confirm", "snackbar", "notify", "notification", "loading", "loading overlay", "window.alert", "window.confirm", "window.prompt", "macos", "macos alert"
+      "$bcq", "this.$bcq", "alert", "confirm", "prompt", "confirm dialog", "await confirm", "snackbar", "notify", "notification", "loading", "loading overlay", "confetti", "window.alert", "window.confirm", "window.prompt", "macos", "macos alert"
     ],
     "links": [
       "documentation",
@@ -37,6 +37,7 @@
         "snackbar(message, options)": ["undefined", "Shows the message in the <a href='/ui/snackbar' v-link>snackbar</a>; <code>options</code>: <code>{ autoCloseDelay, color, variant }</code> (without <code>autoCloseDelay</code> it stays until dismissed)"],
         "notify(notification)": ["undefined", "Adds a <a href='/ui/notification' v-link>notification</a>: <code>{ title, text, icon, dismissible, autoCloseDelay, color, variant, click }</code>, or a string as its text"],
         "loading(visible, options)": ["undefined", "<code>loading()</code> / <code>loading(true, { message })</code> shows the <a href='/ui/loading-overlay' v-link>loading overlay</a> that has <code>event-bus</code>, <code>loading(false)</code> hides it. Counted: every show needs its hide"],
+        "confetti(options)": ["undefined", "Pops confetti over the window with the app's <a href='/ui/particles' v-link>bc-confetti</a>: <code>options</code> <code>{ source, colors, count, spread }</code>, <code>source</code> an element, a selector, a pointer event (e.g. <code>confetti({ source: $event })</code> in a click handler) or a viewport point <code>{ x, y }</code>; without one, the window's center. Nothing under reduced motion"],
         "alert(options)": ["Promise<undefined>", "Opens the confirm dialog with one button: resolves once it is closed (OK, Escape, the close button, a route change). <code>options</code>: <code>{ title, message, icon, confirmLabel, color, appearance }</code>, or a string as the message"],
         "confirm(options)": ["Promise<Boolean>", "Opens the confirm dialog: <code>true</code> when confirmed, <code>false</code> when cancelled (Cancel, Escape, the close button, a route change). <code>options</code>: those of <code>alert()</code> plus <code>cancelLabel</code>, or a string as the message"],
         "prompt(options)": ["Promise<String | null>", "Opens the confirm dialog with a <a href='/forms/text-field' v-link>text field</a>: its text when confirmed, <code>null</code> when cancelled. <code>options</code>: those of <code>confirm()</code> plus <code>{ value, label, placeholder, hint, inputType, rules, maxLength }</code>; <code>rules</code> are checked before it closes"],

@@ -5,7 +5,8 @@ const LISTENERS = {
   'bc-snackbar:message': '<bc-snackbar>',
   'bc-notification': '<bc-notification>',
   'bc-loading-overlay:show': '<bc-loading-overlay event-bus>',
-  'bc-confirm-dialog:open': '<bc-confirm-dialog>'
+  'bc-confirm-dialog:open': '<bc-confirm-dialog>',
+  'bc-confetti:burst': '<bc-confetti>'
 }
 
 // a string is the message itself
@@ -53,6 +54,12 @@ export function createBcqApi (app) {
       } else {
         bus().emit('bc-loading-overlay:hide')
       }
+    },
+    // confetti() from the window's center, confetti({ source, colors, count, spread }): source an element, a selector,
+    // a pointer event or a viewport point { x, y }
+    confetti (options = {}) {
+      isHeard('bc-confetti:burst')
+      bus().emit('bc-confetti:burst', { ...(options || {}) })
     },
     // await alert({ title, message, confirmLabel, color, icon, appearance }) or alert('Saved'): resolves once closed
     alert (options) {

@@ -9,10 +9,11 @@
       <template v-slot:sidebar-right-controls><!-- right sidebar controls --></template>
       <template v-slot:footer><!-- footer --></template>
     </bc-layout>
-    <!-- app-wide components: they show what this.$bcq asks for (snackbar(), notify(), loading(), alert(), confirm(), prompt()) -->
+    <!-- app-wide components: they show what this.$bcq asks for (snackbar(), notify(), loading(), confetti(), alert(), confirm(), prompt()) -->
     <bc-snackbar />
     <bc-notification />
     <bc-loading-overlay event-bus />
+    <bc-confetti />
     <bc-confirm-dialog />
   </bc-app>
 </template>

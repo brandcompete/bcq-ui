@@ -21,6 +21,7 @@ Apps that set up a `mitt()` bus before 3.26.0 keep it: it has the same API, so t
 | `bc-ajax-bar:stop` | undefined | A request finished: after the last one the ajax bar completes |
 | `bc-loading-overlay:show` | Object | Shows the [loading overlay](https://bcq-ui.brandcompete.com/ui/loading-overlay/) that has `event-bus`, with an optional `{ message }`; counted, every show needs its hide. Sent by [$bcq.loading()](https://bcq-ui.brandcompete.com/api/messages-and-dialogs/) |
 | `bc-loading-overlay:hide` | undefined | Hides the loading overlay after the last show |
+| `bc-confetti:burst` | Object | Pops confetti from the app's [<bc-confetti>](https://bcq-ui.brandcompete.com/ui/particles/): `{ source, colors, count, spread }`, sent by [$bcq.confetti()](https://bcq-ui.brandcompete.com/api/messages-and-dialogs/) |
 | `bc-confirm-dialog:open` | Object | Opens the `<bc-confirm-dialog>`: `{ type, resolve, ...options }`, sent by [$bcq.alert()/confirm()/prompt()](https://bcq-ui.brandcompete.com/api/messages-and-dialogs/), which wait for the answer |
 | `bc-collapsible:expand-all` | undefined | Opens every [collapsible](https://bcq-ui.brandcompete.com/ui/collapsible/) item |
 | `bc-collapsible:collapse-all` | undefined | Closes every collapsible item |

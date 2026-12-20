@@ -91,6 +91,7 @@ const en = {
   relativeTimeFeed: 'A live feed: post something and watch it age',
   scrollProgressPage: 'this page (fixed at the bottom)',
   imageCompareMore: 'Vertical, fixed proportions and any content',
+  particlesConfetti: 'Confetti: mode="confetti" bursting on its own, and $bcq.confetti() over the window',
   activityHeatmapMore: 'A date range, thresholds and a custom text',
   scrollProgressArticle: 'A scrollable article',
   scrollProgressContent: 'Only the article counts (content)',

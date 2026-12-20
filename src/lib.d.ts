@@ -113,6 +113,17 @@ export interface Emitter {
 export declare function createEmitter (all?: Map<EventType, Array<Handler | WildcardHandler>>): Emitter
 
 /** Options of `$bcq.snackbar()` (the snackbar's message object without the message) */
+export interface BcqConfettiOptions {
+  /** Where the confetti comes from: an element, a selector, a pointer event (its point) or a viewport point */
+  source?: Element | string | MouseEvent | PointerEvent | { x: number, y: number }
+  /** CSS colors or theme color names, or `{ color, weight }` objects; instead of the component's `colors` */
+  colors?: Array<string | { color: string, weight?: number }>
+  /** Pieces in this burst; instead of the component's `count` */
+  count?: number
+  /** How far they fly; instead of the component's `spread` */
+  spread?: number
+}
+
 export interface BcqSnackbarOptions {
   /** Milliseconds until it closes itself; `null` keeps it until dismissed */
   autoCloseDelay?: number | null
@@ -177,6 +188,8 @@ export interface BcqApi {
   notify (notification: BcqNotification | string): void
   /** Shows (`true`, the default) or hides the `<bc-loading-overlay event-bus>`; counted: every show needs a hide */
   loading (visible?: boolean, options?: { message?: string }): void
+  /** Pops confetti over the window with `<bc-confetti>`, from the source or the window's center (nothing under reduced motion) */
+  confetti (options?: BcqConfettiOptions): void
   /** Tells in `<bc-confirm-dialog>`, with one OK button: resolves once closed; a string is the message */
   alert (options: BcqAlertOptions | string): Promise<void>
   /** Asks in `<bc-confirm-dialog>`: `true` when confirmed, `false` when cancelled; a string is the message */

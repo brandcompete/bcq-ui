@@ -4,6 +4,7 @@
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
           <bc-container :class="['particles-demo-controls', 'px-1', 'pb-2']">
+            <bc-dropdown :icon="$icons.particles" v-model:value="config.mode" label="mode" :items="mapToDropdownArray(['glow', 'confetti'])" :visible-items="2" />
             <bc-dropdown :icon="$icons.color" v-model:value="config.colorSet" label="colors" :items="mapToDropdownArray(colorSetNames)" :visible-items="colorSetNames.length" />
             <bc-slider v-model:value="config.rate" :label="makeSliderLabel('rate', 'rate')" :min="0" :max="40" :step="1" />
             <bc-slider v-model:value="config.spread" :label="makeSliderLabel('spread', 'spread')" :min="0.2" :max="2" :step="0.1" />
@@ -22,13 +23,12 @@
             :bursts="config.bursts"
             :burst-size="config.burstSize"
             :colors="colorSets[config.colorSet[0]]"
+            :mode="config.mode[0]"
             :rate="config.rate"
             :rings="config.rings"
             :source="() => $refs.source"
             :spread="config.spread" />
-          <span ref="source" :class="['particles-demo-source', 'relative', 'flex', 'align-items-center', 'justify-content-center', 'border-round-full']">
-            <bc-icon :name="$icons.particles" />
-          </span>
+          <img ref="source" src="/images/icons/logo.svg" :alt="getConfig.appName" draggable="false" :class="['particles-demo-source', 'relative', 'block']" />
         </div>
         <bc-container :class="['text-center', 'pt-3']">
           <bc-btn :icon-left="$icons.particles" variant="soft" @click="$refs.particles.burst()">burst()</bc-btn>
@@ -46,6 +46,19 @@
             </div>
           </bc-grid-col>
         </bc-grid>
+      </flat-card>
+    </bc-grid-col>
+    <bc-grid-col :span="12" :class="['mb-4']">
+      <flat-card :margin="[]">
+        <bc-heading :margin="['mx-2', 'mt-2']">{{ getLang.particlesConfetti }}</bc-heading>
+        <div :class="['particles-demo-confetti', 'relative', 'overflow-hidden', 'flex', 'align-items-center', 'justify-content-center', 'border-round-md', 'm-3']">
+          <!-- automatic: no steady stream (rate 0), only the bursts every 2.5 to 4 seconds while on screen -->
+          <bc-particles mode="confetti" :rate="0" :burst-interval="[2500, 4000]" :burst-size="60" :spread="0.55" :max-particles="240" :colors="confettiColors" :source="() => $refs.celebrate" />
+          <!-- the button: $bcq.confetti() over the whole window, from the click -->
+          <span ref="celebrate" :class="['relative']">
+            <bc-btn color="success" :icon-left="$icons.particles" @click="$bcq.confetti({ source: $event })">$bcq.confetti()</bc-btn>
+          </span>
+        </div>
       </flat-card>
     </bc-grid-col>
     <code-files :code-files="config.codeFiles" />
@@ -67,6 +80,7 @@ export default {
     return {
       config: null,
       hovered: null,
+      confettiColors: ['#42d392', '#5f8bef', '#ffc145', '#ff4f81', { color: '#ff7a59', weight: 0.5 }],
       colorSets: {
         brand: ['#42d392', '#5f8bef'],
         'theme colors': ['success', 'info', 'discovery'],
@@ -102,7 +116,7 @@ export default {
 {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: end;
 }
 
@@ -130,10 +144,15 @@ export default {
 
 .particles-demo-source
 {
-  width: 72px;
-  height: 72px;
-  font-size: 36px;
-  background: rgba(127, 127, 127, 0.12);
+  width: 96px;
+  height: 96px;
+  filter: drop-shadow(0 8px 24px rgba(66, 211, 146, 0.4));
+}
+
+.particles-demo-confetti
+{
+  height: 320px;
+  background: rgba(127, 127, 127, 0.06);
 }
 
 .particles-demo-hover

@@ -42,6 +42,7 @@
         "bc-ajax-bar:stop": ["undefined", "A request finished: after the last one the ajax bar completes"],
         "bc-loading-overlay:show": ["Object", "Shows the <a href='/ui/loading-overlay' v-link>loading overlay</a> that has <code>event-bus</code>, with an optional <code>{ message }</code>; counted, every show needs its hide. Sent by <a href='/api/messages-and-dialogs' v-link><code>$bcq.loading()</code></a>"],
         "bc-loading-overlay:hide": ["undefined", "Hides the loading overlay after the last show"],
+        "bc-confetti:burst": ["Object", "Pops confetti from the app's <a href='/ui/particles' v-link><code>&lt;bc-confetti&gt;</code></a>: <code>{ source, colors, count, spread }</code>, sent by <a href='/api/messages-and-dialogs' v-link><code>$bcq.confetti()</code></a>"],
         "bc-confirm-dialog:open": ["Object", "Opens the <code>&lt;bc-confirm-dialog&gt;</code>: <code>{ type, resolve, ...options }</code>, sent by <a href='/api/messages-and-dialogs' v-link><code>$bcq.alert()</code>/<code>confirm()</code>/<code>prompt()</code></a>, which wait for the answer"],
         "bc-collapsible:expand-all": ["undefined", "Opens every <a href='/ui/collapsible' v-link>collapsible</a> item"],
         "bc-collapsible:collapse-all": ["undefined", "Closes every collapsible item"],

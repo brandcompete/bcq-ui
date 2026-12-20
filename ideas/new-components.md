@@ -69,7 +69,8 @@ calls `insert(url)`); the styles are Normal, Heading 1-6, Quote and Code (no Tit
 
 Small additions without new dependencies; names are suggestions. From the same list, `<bc-particles>`, `<bc-marquee>`,
 `<bc-theme-toggle>`, `<bc-relative-time>`, `<bc-scroll-progress>`, `<bc-image-compare>` and
-`<bc-activity-heatmap>` are built (3.26.0).
+`<bc-activity-heatmap>` are built (3.26.0), and `this.$bcq.confetti()` (`<bc-confetti>`, on
+`<bc-particles mode="confetti">`).
 
 ### Everyday app components
 
@@ -93,6 +94,3 @@ Small additions without new dependencies; names are suggestions. From the same l
 
 ### Fun
 
-- **`this.$bcq.confetti()`**: a one-off burst of confetti from an element or a point, e.g. after a form is sent,
-  through the event bus and one app-wide canvas (as the snackbar); could share the sprite code with
-  `<bc-particles>`; nothing under reduced motion.

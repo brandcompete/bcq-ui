@@ -8384,6 +8384,20 @@ body
   transform: translateX(-50%) scale(0.97);
 }
 
+.bc-particles.bc-particles-fill
+{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bc-confetti
+{
+  position: fixed;
+  inset: 0;
+}
+
 /* the dismiss button: only the icon shows */
 .bc-dialog-box .bc-dialog-box-dismiss
 {
@@ -11017,14 +11031,6 @@ to
 .bc-otp-input .bc-otp-input-error
 {
   color: var(--text-field-color-error);
-}
-
-.bc-particles.bc-particles-fill
-{
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
 }
 
 /* the first pedal in the slot (the guitar's) is on the left (ltr) or, as on a real board seen from above, on the right

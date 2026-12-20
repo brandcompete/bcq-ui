@@ -9,7 +9,8 @@ const SKIPPED_TAGS = ['a', 'code', 'pre']
 
 // components documented on a page of another name (the api pages), linked there while that page exists
 const OTHER_PAGES = {
-  'confirm-dialog': '/api/messages-and-dialogs'
+  'confirm-dialog': '/api/messages-and-dialogs',
+  confetti: '/ui/particles'
 }
 
 // { 'range-slider': '/forms/range-slider', ... } for components, { ripple: '/directives/ripple', ... } for directives

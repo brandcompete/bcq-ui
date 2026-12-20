@@ -995,6 +995,20 @@ export interface BcCommandPaletteProps {
   /** @default 1200 */
   zIndex?: number
 }
+export interface BcConfettiProps {
+  colors?: any[]
+  /** @default 80 */
+  count?: number
+  /** @default true */
+  eventBus?: boolean
+  life?: any[]
+  /** @default 400 */
+  maxParticles?: number
+  /** @default 1 */
+  spread?: number
+  /** @default 1500 */
+  zIndex?: number
+}
 export interface BcConfirmDialogProps {
   /** @default 'default' */
   appearance?: string
@@ -2194,6 +2208,8 @@ export interface BcParticlesProps {
   life?: any[]
   /** @default 90 */
   maxParticles?: number
+  /** @default 'glow' */
+  mode?: string
   /** @default 14 */
   rate?: number
   ringColor?: string
@@ -3606,6 +3622,7 @@ export interface BcqComponentDefaults {
   BcCollapsibleItem?: Partial<BcCollapsibleItemProps>
   BcColorPicker?: Partial<BcColorPickerProps>
   BcCommandPalette?: Partial<BcCommandPaletteProps>
+  BcConfetti?: Partial<BcConfettiProps>
   BcConfirmDialog?: Partial<BcConfirmDialogProps>
   BcContainer?: Partial<BcContainerProps>
   BcContextMenu?: Partial<BcContextMenuProps>
@@ -3797,6 +3814,7 @@ declare module 'vue' {
       'onUpdate:query'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
     }>
+    BcConfetti: DefineComponent<BcConfettiProps>
     BcConfirmDialog: DefineComponent<BcConfirmDialogProps & {
       onAnswer?: (...args: any[]) => any
     }>
@@ -4114,6 +4132,7 @@ export declare const BcCollapsible: GlobalComponents['BcCollapsible']
 export declare const BcCollapsibleItem: GlobalComponents['BcCollapsibleItem']
 export declare const BcColorPicker: GlobalComponents['BcColorPicker']
 export declare const BcCommandPalette: GlobalComponents['BcCommandPalette']
+export declare const BcConfetti: GlobalComponents['BcConfetti']
 export declare const BcConfirmDialog: GlobalComponents['BcConfirmDialog']
 export declare const BcContainer: GlobalComponents['BcContainer']
 export declare const BcContextMenu: GlobalComponents['BcContextMenu']

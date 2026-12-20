@@ -1,6 +1,6 @@
 # Becquerel UI 3.26.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 126 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 128 components
 (`<bc-*>`), 12 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -37,9 +37,9 @@ app.use(BcqUi)
   themselves: `app.config.globalProperties.$emitter = createEmitter()` (`import { createEmitter } from
   '@martin.ivanov.brandcompete/bcq-ui'`).
 - `this.$bcq` (created by `app.use(BcqUi)`, else `createBcqApi(app)`) shows the app-wide components in one line:
-  `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`/`loading(false)`, `await alert('Saved')`, `await confirm('Delete?')`
+  `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`/`loading(false)`, `confetti({ source: $event })`, `await alert('Saved')`, `await confirm('Delete?')`
   (true/false), `await prompt({ title, value })` (text or null). Each needs its component rendered once in `App.vue`:
-  `<bc-snackbar />`, `<bc-notification />`, `<bc-loading-overlay event-bus />`, `<bc-confirm-dialog />`
+  `<bc-snackbar />`, `<bc-notification />`, `<bc-loading-overlay event-bus />`, `<bc-confetti />`, `<bc-confirm-dialog />`
   (`messages-and-dialogs.md`). Prefer `alert()`/`confirm()`/`prompt()` over writing a dialog for a message, a yes/no question or a single value.
 - App-wide settings go to `app.use(BcqUi, { locale, ruleMessages, defaults: { '*': {...}, BcBtn: {...} } })` (or
   `app.use(BcqDefaults, ...)` with auto-import) instead of repeating a prop on every tag; translated `labels` there are
@@ -155,7 +155,7 @@ app.use(BcqUi)
 - [Notification](notification.md) `bc-notification`: Notifications provide short, timely, and relevant information about your app, sent from anywhere through the event bus.
 - [Org Chart](org-chart.md) `bc-org-chart`: The `org-chart` component draws a hierarchy, such as a company's reporting lines, as boxes joined by lines, top down or left to right.
 - [Pager](pager.md) `bc-pager`: The `pager` component is used to separate long sets of data so that it is easier for a user to consume information.
-- [Particles](particles.md) `bc-particles`: The `particles` component is a decorative canvas of soft dots drifting out of an element, now and then a faster burst with a ring, as behind the logo on the home page.
+- [Particles](particles.md) `bc-particles`, `$bcq`, `bc-confetti`: The `particles` component is a decorative canvas of soft dots drifting out of an element, now and then a faster burst with a ring, as behind the logo on the home page.
 - [Pedalboard](pedalboard.md) `bc-pedalboard`, `bc-stomp-box`: The `pedalboard` component lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to…
 - [Popover](popover.md) `bc-popover`: The `popover` component is a floating panel anchored to another element, for real content: text, forms, lists or pickers.
 - [Pricing Table](pricing-table.md) `bc-pricing-table`, `bc-pricing-plan`: The `pricing-table` component compares plans side by side, as on a pricing page, and lets one of them stand out as the most popular.
@@ -227,5 +227,5 @@ app.use(BcqUi)
 - [Date and Time Helpers](date-and-time-helpers.md) `date and time helpers`: The functions the date, time and date-time pickers use to read and show their values, exported for your own code, so a date in a table or a summary looks exactly like the one in…
 - [Event Bus](event-bus.md) `$emitter`: The event bus, `this.$emitter`, drives the library's app-wide components: you show a snackbar, a notification, a tooltip or a context menu by emitting an event, and dropdowns or…
 - [Global Defaults](global-defaults.md) `app.use(BcqUi, options)`: The options of `app.use(BcqUi, options)` set the app's defaults once instead of on every tag: a `locale` for every calendar, picker and number field, validation `ruleMessages`,…
-- [Messages and Dialogs](messages-and-dialogs.md) `$bcq`, `bc-confirm-dialog`: `this.$bcq` shows the app-wide components in one line: `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`, and the Promise-based `await alert('Saved')`, `await…
+- [Messages and Dialogs](messages-and-dialogs.md) `$bcq`, `bc-confirm-dialog`: `this.$bcq` shows the app-wide components in one line: `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`, `confetti()`, and the Promise-based `await…
 - [Theme Builder](theme-builder.md) `theming`: `createTheme()` turns a few base colors into the 18 CSS variables each color has in `variables.css` (solid, soft, outline and ghost, light and dark), computed in OKLCH so the…

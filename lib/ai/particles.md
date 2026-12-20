@@ -1,4 +1,4 @@
-# Particles (`bc-particles`)
+# Particles (`bc-particles`, `$bcq`, `bc-confetti`)
 
 Docs: https://bcq-ui.brandcompete.com/ui/particles/
 
@@ -17,18 +17,53 @@ The `particles` [component](https://bcq-ui.brandcompete.com/ui/) is a decorative
 | `colors` | Array |  | ['#42d392', '#5f8bef'] | The particles' colors, one picked at random per particle: CSS colors, [theme color](https://bcq-ui.brandcompete.com/content/colors/) names (their solid shade in the current theme, also [custom colors](https://bcq-ui.brandcompete.com/api/theme-builder/)), or `{ color, weight }` objects to pick some colors more often |
 | `fill` | Boolean |  | true | Covers the positioned parent element (`position: absolute`, inset 0); `false` leaves the canvas's size to your own CSS |
 | `life` | Array |  | [3.5, 7] | How long a particle lives, a random number of seconds between the two values |
-| `max-particles` | Number |  | 90 | The most particles alive at once |
+| `max-particles` | Number |  | 90 | The most particles alive at once (raise it for big confetti bursts) |
+| `mode` | String |  | 'glow' | `glow`: soft dots drifting out, bursts with rings; `confetti`: paper pieces in solid colors shooting up from the source, then falling, swaying and tumbling (no rings; `burst()` pops a handful, with `active` they keep coming) |
 | `rate` | Number |  | 14 | New particles per second while `active` |
 | `ring-color` | String |  | undefined | The color of the bursts' rings (a CSS color or theme color name); without it, a random particle color per ring |
 | `rings` | Boolean |  | true | Draws a growing ring with every burst |
-| `source` | String\|Object\|Function |  | undefined | Where the particles come from: an element, a selector, or a function returning an element (e.g. `() => $refs.logo`, as refs aren't set yet when the particles mount); without it, the center of the canvas |
+| `source` | String\|Object\|Function |  | undefined | Where the particles come from: an element, a selector, a viewport point `{ x, y }`, or a function returning one of these (e.g. `() => $refs.logo`, as refs aren't set yet when the particles mount); without it, the center of the canvas |
 | `spread` | Number |  | 1 | How far the particles and rings go: their speed and the rings' size are multiplied by it, e.g. `0.4` for a small element |
 
 ### Methods (through a template ref)
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `burst()` | undefined | Sends out a burst now, also while not `active` |
+| `burst()` | undefined | Sends out a burst now, also while not `active`; the source's position is measured again first |
+
+## `$bcq`
+
+### Methods
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `confetti(options)` | undefined | `this.$bcq.confetti()`: pops confetti over the window with the app's `<bc-confetti />` (rendered once, e.g. in `App.vue`), the same as its `burst(options)`; e.g. `this.$bcq.confetti({ source: $event })` in a click handler. More one-line calls on [Messages and Dialogs](https://bcq-ui.brandcompete.com/api/messages-and-dialogs/) |
+
+## `<bc-confetti>`
+
+### Props
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `colors` | Array |  | ['#42d392', '#5f8bef', '#ffc145', '#ff4f81', '#ff7a59'] | The confetti's colors, as the particles' `colors`; a burst's own `colors` replace them |
+| `count` | Number |  | 80 | Pieces per burst; a burst's own `count` replaces it |
+| `event-bus` | Boolean |  | true | Whether [$bcq.confetti()](https://bcq-ui.brandcompete.com/api/messages-and-dialogs/) and the `bc-confetti:burst` event reach it |
+| `life` | Array |  | [2.5, 4.5] | How long a piece lives, a random number of seconds between the two values |
+| `max-particles` | Number |  | 400 | The most pieces at once |
+| `spread` | Number |  | 1 | How far the pieces fly; a burst's own `spread` replaces it |
+| `z-index` | Number |  | 1500 | Above dialogs, popovers and the loading overlay |
+
+### Events
+
+| Event | Payload | Description |
+| --- | --- | --- |
+| `bc-confetti:burst` | Object | [Event bus](https://bcq-ui.brandcompete.com/api/event-bus/), listened to (with `event-bus`): the same as `burst()`, sent by [$bcq.confetti()](https://bcq-ui.brandcompete.com/api/messages-and-dialogs/) |
+
+### Methods (through a template ref)
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `burst(options)` | undefined | Pops confetti over the window: `options` `{ source, colors, count, spread }`, `source` an element, a selector, a pointer event (its point) or a viewport point `{ x, y }`; without one, the window's center. Nothing under reduced motion |
 
 ## Example
 

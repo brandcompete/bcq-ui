@@ -2,6 +2,7 @@
   "meta": {
     "pageTitle": "Particles for Vue3",
     "keywords": [
+      "$bcq.confetti",
       "particles",
       "particle effect",
       "canvas animation",
@@ -29,6 +30,9 @@
       "stackblitz": true,
       "margin": []
     }],
+    "mode": [
+      "glow"
+    ],
     "colorSet": [
       "brand"
     ],
@@ -49,17 +53,44 @@
         "colors": ["Array", false, "['#42d392', '#5f8bef']", "The particles' colors, one picked at random per particle: CSS colors, <a href='/content/colors' v-link>theme color</a> names (their solid shade in the current theme, also <a href='/api/theme-builder' v-link>custom colors</a>), or <code>{ color, weight }</code> objects to pick some colors more often"],
         "fill": ["Boolean", false, true, "Covers the positioned parent element (<code>position: absolute</code>, inset 0); <code>false</code> leaves the canvas's size to your own CSS"],
         "life": ["Array", false, "[3.5, 7]", "How long a particle lives, a random number of seconds between the two values"],
-        "max-particles": ["Number", false, 90, "The most particles alive at once"],
+        "max-particles": ["Number", false, 90, "The most particles alive at once (raise it for big confetti bursts)"],
+        "mode": ["String", false, "'glow'", "<code>glow</code>: soft dots drifting out, bursts with rings; <code>confetti</code>: paper pieces in solid colors shooting up from the source, then falling, swaying and tumbling (no rings; <code>burst()</code> pops a handful, with <code>active</code> they keep coming)"],
         "rate": ["Number", false, 14, "New particles per second while <code>active</code>"],
         "ring-color": ["String", false, "undefined", "The color of the bursts' rings (a CSS color or theme color name); without it, a random particle color per ring"],
         "rings": ["Boolean", false, true, "Draws a growing ring with every burst"],
-        "source": ["String|Object|Function", false, "undefined", "Where the particles come from: an element, a selector, or a function returning an element (e.g. <code>() => $refs.logo</code>, as refs aren't set yet when the particles mount); without it, the center of the canvas"],
+        "source": ["String|Object|Function", false, "undefined", "Where the particles come from: an element, a selector, a viewport point <code>{ x, y }</code>, or a function returning one of these (e.g. <code>() => $refs.logo</code>, as refs aren't set yet when the particles mount); without it, the center of the canvas"],
         "spread": ["Number", false, 1, "How far the particles and rings go: their speed and the rings' size are multiplied by it, e.g. <code>0.4</code> for a small element"]
       },
       "slots": {},
       "events": {},
       "methods": {
-        "burst()": ["undefined", "Sends out a burst now, also while not <code>active</code>"]
+        "burst()": ["undefined", "Sends out a burst now, also while not <code>active</code>; the source's position is measured again first"]
+      }
+    },
+    "$bcq": {
+      "props": {},
+      "slots": {},
+      "events": {},
+      "methods": {
+        "confetti(options)": ["undefined", "<code>this.$bcq.confetti()</code>: pops confetti over the window with the app's <code>&lt;bc-confetti /&gt;</code> (rendered once, e.g. in <code>App.vue</code>), the same as its <code>burst(options)</code>; e.g. <code>this.$bcq.confetti({ source: $event })</code> in a click handler. More one-line calls on <a href='/api/messages-and-dialogs' v-link>Messages and Dialogs</a>"]
+      }
+    },
+    "bc-confetti": {
+      "props": {
+        "colors": ["Array", false, "['#42d392', '#5f8bef', '#ffc145', '#ff4f81', '#ff7a59']", "The confetti's colors, as the particles' <code>colors</code>; a burst's own <code>colors</code> replace them"],
+        "count": ["Number", false, 80, "Pieces per burst; a burst's own <code>count</code> replaces it"],
+        "event-bus": ["Boolean", false, true, "Whether <a href='/api/messages-and-dialogs' v-link><code>$bcq.confetti()</code></a> and the <code>bc-confetti:burst</code> event reach it"],
+        "life": ["Array", false, "[2.5, 4.5]", "How long a piece lives, a random number of seconds between the two values"],
+        "max-particles": ["Number", false, 400, "The most pieces at once"],
+        "spread": ["Number", false, 1, "How far the pieces fly; a burst's own <code>spread</code> replaces it"],
+        "z-index": ["Number", false, 1500, "Above dialogs, popovers and the loading overlay"]
+      },
+      "slots": {},
+      "events": {
+        "bc-confetti:burst": ["Object", "<a href='/api/event-bus' v-link>Event bus</a>, listened to (with <code>event-bus</code>): the same as <code>burst()</code>, sent by <a href='/api/messages-and-dialogs' v-link><code>$bcq.confetti()</code></a>"]
+      },
+      "methods": {
+        "burst(options)": ["undefined", "Pops confetti over the window: <code>options</code> <code>{ source, colors, count, spread }</code>, <code>source</code> an element, a selector, a pointer event (its point) or a viewport point <code>{ x, y }</code>; without one, the window's center. Nothing under reduced motion"]
       }
     }
   }

@@ -110,6 +110,7 @@
     <bc-tooltip />
     <bc-loading-overlay :visible="loadingOverlay" event-bus />
     <bc-confirm-dialog />
+    <bc-confetti />
     <bc-context-menu />
     <bc-svg-icon-sprite :color="dark ? '#fff' : '#000'" />
     <bc-navigator-online />

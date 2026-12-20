@@ -8,6 +8,7 @@
   :fill="Boolean"
   :life="Array"
   :max-particles="Number"
+  :mode="String"
   :rate="Number"
   :ring-color="String"
   :rings="Boolean"
