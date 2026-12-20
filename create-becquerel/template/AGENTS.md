@@ -17,10 +17,18 @@ The rules that are easiest to get wrong:
 - Styling uses the library's utility classes (`p-2`, `flex`, `text-sm`; listed in `lib/ai/utility-css-classes.md`),
   not Tailwind. Theme colors and fonts are CSS variables in `src/styles/variables.css`.
 - The app is wrapped in `<bc-app>` and laid out with `<bc-layout>` (`src/App.vue`); `src/main.js` installs the
-  library (which creates the `this.$emitter` event bus) and `RecycleScroller`. Keep that setup.
+  library with `app.use(BcqUi)` (which creates the `this.$emitter` event bus and `this.$bcq`) and registers
+  `RecycleScroller`. Keep that setup.
+- `src/App.vue` renders the app-wide components after the layout (`<bc-snackbar>`, `<bc-notification>`,
+  `<bc-loading-overlay event-bus>`, `<bc-confirm-dialog>`): `this.$bcq.snackbar()`, `confirm()` and the others need
+  them, so keep them there and don't render them again in pages.
 
 ## This project
 
 - `npm run dev` starts the dev server, `npm run build` builds into `dist/`.
-- Pages live in `src/pages/`; `src/pages/hello-world.vue` is the starter page. With vue-router the routes are in
-  `src/router/index.js`, with Pinia the stores in `src/stores/`.
+- Components use the Options API, like the starter files; match the existing code.
+- Pages live in `src/pages/`; `src/pages/hello-world.vue` is the starter page, rendered in the main slot of
+  `<bc-layout>` in `src/App.vue`.
+<!-- project notes -->
+- Theme variables are in `src/styles/variables.css`; dark or light is the `dark` data property
+  of `src/App.vue`, bound to `<bc-app :dark>`.

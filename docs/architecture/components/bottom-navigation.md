@@ -1,0 +1,5 @@
+# `<bc-bottom-navigation>`
+
+Notes for working on this part of the code. The general rules are in `AGENTS.md` at the repository root.
+
+`<bc-bottom-navigation>` (ui) renders `items` (`{ value, label, icon, activeIcon, badge, disabled, to, href, target }`) as buttons, or as `<a>` for `href`/`to` items, in a `<nav>`. `activeIndex`: the item with the `v-model:value`, else (vue-router installed, `use-router`) the item whose resolved `to` is the current route path or its longest prefix; the router is read from `this.$.appContext.config.globalProperties.$router` (as `<bc-breadcrumbs-item>`, `this.$router` warns without it) and `to` clicks are `router.push()`ed unless modified (new tab) or `target` is set. `select` fires on every click (also the active item), `update:value` only on changes. Badges are `<bc-badge>` around the icon (`badge: true` a dot), the active indicator a pill with the `color`/`variant` classes. Not `fixed`, it is in the flow with `flex-shrink: 0` (the bottom of a flex column); `hide-on-scroll` follows the window or `scroll-target` and translates the bar out (in the flow also a negative `margin-bottom`), focus brings it back.

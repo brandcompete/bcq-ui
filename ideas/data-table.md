@@ -1,6 +1,6 @@
 # Idea: upcoming `<bc-data-table>` features
 
-Status: **ideas, nothing started**. Next: server-side mode. How the table works today: the `<bc-data-table>` notes in `CLAUDE.md`.
+Status: **ideas, nothing started**. Next: server-side mode. How the table works today: the `<bc-data-table>` notes in `docs/architecture/components/data-table.md`.
 
 Things to keep in mind for every feature below:
 

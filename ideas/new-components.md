@@ -5,7 +5,7 @@ release notes list them).
 
 Picked to fill the gaps users notice first. Most of these can be assembled from existing components.
 
-All of them follow the usual conventions (see `CLAUDE.md`): options API, `v-model:<prop>` + `update:<prop>`,
+All of them follow the usual conventions (see `AGENTS.md`): options API, `v-model:<prop>` + `update:<prop>`,
 the common props (`color: 'primary'`, `variant`, `size`, `roundness`, `elevation`, `disabled`, `inert`,
 `iconProvider: 'mdi'`), `bc-*` CSS classes from `componentCssClasses`. New components start with `npm run bcq:create`;
 `npm run bcq:docs-check` keeps their docs tables in sync once the props settle.
@@ -18,7 +18,7 @@ Nothing open: the copy button, the terminal's interactive mode and swipeable tab
 
 Noted on 2026-12-08.
 
-- **Input mask follow-ups** (the `mask` prop of `<bc-text-field>`, see `CLAUDE.md`): case transforms (e.g. uppercase IBAN letters),
+- **Input mask follow-ups** (the `mask` prop of `<bc-text-field>`, see `docs/architecture/components/text-field.md`): case transforms (e.g. uppercase IBAN letters),
   the date picker passing a mask matching its `format` through `text-field-props`, a thin `v-mask` directive for plain
   `<input>`s over the same helpers if asked for.
 - **Shared validation follow-ups** (`src/bcq-ui/mixins/validation.js`): rules for

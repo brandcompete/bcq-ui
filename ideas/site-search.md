@@ -2,7 +2,7 @@
 
 Status: **done** (2026-12-07). One `<bc-command-palette>` in `src/App.vue` is the site's search on every page
 (⌘K / Ctrl+K, or the magnifier icon in the header after the GitHub icon, its title showing the shortcut). How it is
-built: see "Site search" in `CLAUDE.md`.
+built: see "Site search" in `docs/architecture/docs-site.md`.
 
 Actions (toggle the theme, copy the page URL, scroll to the top) were tried and dropped: not needed.
 

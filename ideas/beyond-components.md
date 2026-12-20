@@ -1,7 +1,7 @@
 # Idea: library features beyond components
 
 Status: **ideas** (notes from 2026-12-07), roughly ordered by value. Done and removed from here: `this.$bcq`, global
-defaults, theming (`createTheme()`), the event bus, importable components with auto-import, the date/time helpers (all documented in CLAUDE.md
+defaults, theming (`createTheme()`), the event bus, importable components with auto-import, the date/time helpers (all documented in AGENTS.md and `docs/architecture/`
 and on the docs site's API pages).
 
 ## 1. Tests
@@ -9,7 +9,7 @@ and on the docs site's API pages).
 There is no test suite. The calendar, pickers and command palette were checked with throwaway Node scripts only.
 Vitest + `@vue/test-utils`, starting with the date/time helpers (`calendar/dates.js`, `time-picker/times.js`,
 `command-palette/search.js`) and the keyboard handling of the pickers and the palette. Not a user-facing feature, but it
-protects every release. Needs an `npm test` script and a mention in CLAUDE.md ("there is no test suite" changes).
+protects every release. Needs an `npm test` script and a mention in AGENTS.md ("there is no test suite" changes).
 
 ## 2. SSR and Nuxt support
 

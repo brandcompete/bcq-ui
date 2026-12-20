@@ -25,11 +25,21 @@ const OVERLAYS_DIR = fileURLToPath(new URL('./overlays', import.meta.url))
 // then the CLI removes them (see ANCHOR_LINES).
 const INSTALLED_ANCHOR = '<!-- installed options -->'
 const EXAMPLES_ANCHOR = '<!-- examples -->'
-const ANCHOR_LINES = { 'src/pages/hello-world.vue': [INSTALLED_ANCHOR, EXAMPLES_ANCHOR] }
+// anchor comment in template/AGENTS.md: features add their notes for AI coding assistants before it
+const PROJECT_NOTES_ANCHOR = '<!-- project notes -->'
+const ANCHOR_LINES = {
+  'src/pages/hello-world.vue': [INSTALLED_ANCHOR, EXAMPLES_ANCHOR],
+  'AGENTS.md': [PROJECT_NOTES_ANCHOR]
+}
 
 // edit that adds a line to the "What's installed" list of hello-world.vue
 function installedLine (html) {
   return [INSTALLED_ANCHOR, `<li>${html}</li>\n      ${INSTALLED_ANCHOR}`]
+}
+
+// edit that adds a bullet to the "This project" list of AGENTS.md (markdown, lines wrapped by the caller)
+function agentsLine (markdown) {
+  return [PROJECT_NOTES_ANCHOR, `- ${markdown}\n${PROJECT_NOTES_ANCHOR}`]
 }
 
 const FEATURES = [
@@ -51,6 +61,10 @@ const FEATURES = [
       ],
       'src/pages/hello-world.vue': [
         installedLine('<span :class="[\'font-semibold\']">vue-router</span>: this page is the <code>/</code> route, add more pages in <code>src/pages/</code> and register them in <code>src/router/index.js</code>')
+      ],
+      'AGENTS.md': [
+        ['the starter page, rendered in the main slot of\n  `<bc-layout>` in `src/App.vue`.', 'the starter page (route `/`). vue-router renders\n  the current page in the main slot of `<bc-layout>` (`<router-view />` in `src/App.vue`).'],
+        agentsLine('Routes are in `src/router/index.js`: register every new page there and link with `<router-link>` or\n  `this.$router.push()`.')
       ]
     }
   },
@@ -85,6 +99,9 @@ const FEATURES = [
       ],
       'src/pages/hello-world.vue': [
         installedLine('<span :class="[\'font-semibold\']">axios</span> + <span :class="[\'font-semibold\']">vue-axios</span>: make HTTP requests with <code>this.axios</code> or <code>this.$http</code> in any component')
+      ],
+      'AGENTS.md': [
+        agentsLine('HTTP requests: `this.axios` or `this.$http` (axios + vue-axios, installed in `src/main.js`). Becquerel UI\n  components never fetch anything themselves: load the data and pass it in (props such as `items`, or the\n  Promise-returning ones such as `load-items`).')
       ]
     }
   },
@@ -103,7 +120,10 @@ const FEATURES = [
         installedLine('<span :class="[\'font-semibold\']">Pinia</span>: stores in <code>src/stores/</code>, see the counter example below'),
         [EXAMPLES_ANCHOR, `<pinia-counter />\n    ${EXAMPLES_ANCHOR}`],
         ['<script>\n', "<script>\nimport PiniaCounter from '../components/pinia-counter.vue'\n\n"],
-        ["  name: 'PageHelloWorld'\n", "  name: 'PageHelloWorld',\n  components: {\n    PiniaCounter\n  }\n"]
+        ["  name: 'PageHelloWorld',\n", "  name: 'PageHelloWorld',\n  components: {\n    PiniaCounter\n  },\n"]
+      ],
+      'AGENTS.md': [
+        agentsLine('State shared between pages goes into Pinia stores in `src/stores/` (`src/stores/counter.js` is an example,\n  used by `src/components/pinia-counter.vue`).')
       ]
     }
   },
@@ -127,6 +147,9 @@ const FEATURES = [
       ],
       'src/pages/hello-world.vue': [
         installedLine('<span :class="[\'font-semibold\']">auto-import</span>: the Becquerel UI components and directives your templates use are imported at build time, nothing else ends up in the bundle')
+      ],
+      'AGENTS.md': [
+        ['`src/main.js` installs the\n  library with `app.use(BcqUi)` (which creates the `this.$emitter` event bus and `this.$bcq`) and registers\n  `RecycleScroller`. Keep that setup.', '`src/main.js` creates the\n  `this.$emitter` event bus and `this.$bcq` and registers `RecycleScroller`. There is no `app.use(BcqUi)`:\n  `unplugin-vue-components` (`vite.config.js`) imports the `<bc-*>` components and `v-*` directives templates use,\n  so use them without importing or registering them. App-wide settings go to `app.use(BcqDefaults, ...)`. Keep that\n  setup.']
       ]
     }
   }
@@ -195,7 +218,8 @@ function detectPackageManager () {
 function commandsFor (pm) {
   return {
     install: pm === 'yarn' ? 'yarn' : `${pm} install`,
-    dev: pm === 'npm' ? 'npm run dev' : `${pm} dev`
+    dev: pm === 'npm' ? 'npm run dev' : `${pm} dev`,
+    build: pm === 'npm' ? 'npm run build' : `${pm} build`
   }
 }
 
@@ -346,6 +370,10 @@ function convertToTypeScript (root, pkg) {
   applyEdits(root, {
     'src/pages/hello-world.vue': [
       installedLine('<span :class="[\'font-semibold\']">TypeScript</span>: types are checked by <code>vue-tsc</code> when you build, settings in <code>tsconfig.json</code>')
+    ],
+    'AGENTS.md': [
+      ['- Components use the Options API, like the starter files;', '- Components use the Options API in `<script lang="ts">` with `defineComponent()`, like the starter files;'],
+      agentsLine('TypeScript: the build runs `vue-tsc --noEmit` first, so type errors fail it. `this.$emitter` is typed in\n  `src/env.d.ts`; settings are in `tsconfig.json`.')
     ]
   }, 'TypeScript')
 
@@ -508,6 +536,9 @@ async function main () {
     ],
     'index.html': [
       ['<title>Becquerel App</title>', `<title>${projectName}</title>`]
+    ],
+    'AGENTS.md': [
+      ['`npm run dev` starts the dev server, `npm run build` builds', `\`${commands.dev}\` starts the dev server, \`${commands.build}\` builds`]
     ]
   }, 'Project name and theme')
   for (const feature of features) {

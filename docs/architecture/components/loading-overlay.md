@@ -1,0 +1,5 @@
+# `<bc-loading-overlay>`
+
+Notes for working on this part of the code. The general rules are in `AGENTS.md` at the repository root.
+
+`<bc-loading-overlay>` (ui): over the whole app (`fixed`, one instance in `App.vue`, z-index 1100) or, with `contained`, over its parent element (`absolute`, inset 0, z-index 10, `border-radius: inherit`); `target` (selector or element) teleports it into that element (`<teleport defer>`, so the root is a teleport: `inheritAttrs: false`, `$attrs` on the overlay) and implies contained. `visible` becomes `shown` after `delay` (hiding is immediate; `shown`/`hidden` events). While a contained overlay is shown, `cover()` gives a static covered element `position: relative` and makes its other children `inert` + `aria-busy` (not the element itself: the overlay's `role="status"` inside it would be silenced), `release()` restores all of it (also on unmount). The status is always rendered; its text is `message` (visible) or the sr-only `labels.loading`; the default slot replaces the spinning icon.

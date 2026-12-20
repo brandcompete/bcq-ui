@@ -1,6 +1,6 @@
 # Idea: `npm|pnpm|yarn|bun create becquerel` project scaffolder
 
-Status: **published** (latest 1.2.8; the template is on `bcq-ui ^3.11.0`). How it works: `CLAUDE.md` and
+Status: **published** (latest 1.2.8; the template is on `bcq-ui ^3.11.0`). How it works: `create-becquerel/AGENTS.md` and
 `create-becquerel/README.md`. This file keeps the background, the planned features and what is still open; the
 history of what was built is in git.
 
@@ -69,7 +69,7 @@ Add an "Initialize a git repository?" question, default yes, with `--git` / `--n
 - Run it after the dependency install; the template's `.gitignore` already excludes `node_modules` and `dist`.
 - If `git init` fails, show a warning and continue; the project itself is fine.
 - Update `--help`, `create-becquerel/README.md`, the root README ("Creating a new project with BCQ" options and
-  "How the create CLI works") and CLAUDE.md.
+  "How the create CLI works") and `create-becquerel/AGENTS.md`.
 
 ## Planned: Options API or Composition API (not built yet, 2026-12-03)
 Add an "API style:" select prompt (Options API / Composition API) with `--options-api` / `--composition-api` flags
@@ -108,7 +108,7 @@ Open questions:
 
 Testing: every option combination (router, axios, Pinia, JS/TS) × both API styles: install, type check (TS), build,
 headless render with no console errors, Pinia counter working. Update `--help`, `create-becquerel/README.md`, the root
-README and CLAUDE.md.
+README and `create-becquerel/AGENTS.md`.
 
 ## Planned: an agent skill for bcq-ui apps (not built yet, 2026-12-16)
 

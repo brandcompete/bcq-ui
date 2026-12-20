@@ -1,0 +1,5 @@
+# `<bc-copy-btn>`
+
+Notes for working on this part of the code. The general rules are in `AGENTS.md` at the repository root.
+
+`<bc-copy-btn>` (ui) is a `<bc-btn>` (icon-only, named by `labels.copy`, unless it has a `label` or default slot) in an inline-block wrapper that also holds an sr-only `role="status"` announcing `labels.copied`/`failed` (emptied first, so a repeated copy is announced again). The text comes from `text` (a string, or a function called on each click that may return a Promise), else the `target` selector's value (input/textarea/select) or `textContent`. `state` (`idle`/`copied`/`failed`) swaps the icon, color (`copied-color`/`failed-color`), visible label and tooltip for `copied-duration` ms. The clipboard helper is `copy-btn/clipboard.js` (`copyText(text, container)`: the Clipboard API in secure contexts, else (or when it rejects) a selected textarea + `execCommand('copy')`, the textarea put inside the component so a dialog's focus trap doesn't interfere); `<bc-terminal>`'s copy button uses it too. The docs site's code cards (`src/components/syntax-highlight`) use `<bc-copy-btn>`.

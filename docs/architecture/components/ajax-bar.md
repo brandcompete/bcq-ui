@@ -1,0 +1,5 @@
+# `<bc-ajax-bar>`
+
+Notes for working on this part of the code. The general rules are in `AGENTS.md` at the repository root.
+
+`<bc-ajax-bar>` (ui) is one instance in the app (`src/App.vue`), like `<bc-tooltip>`: `start()`/`stop()` count running requests (`count`), also through the `bc-ajax-bar:start`/`stop` event-bus events (off with `event-bus: false`); the first start emits `start` and shows the bar after `skip-delay` (`showTimer`; finishing earlier never shows it), then `trickle()` moves it every `speed` ms by an ever smaller share of what is left to `TRICKLE_LIMIT`; the last stop runs `finish()` (100%, then the fade, then `reset()` back to 0 without a transition, `instant`), a start meanwhile starts over. `increment()`/`set()` show it at once, `done()` finishes whatever runs. The progress is a `scaleX` (no relayout); `fixed: false` makes it `absolute` in its positioned ancestor. Decorative (`aria-hidden`). The docs site drives it in `src/main.js` (`addAjaxBar()`, `config.showAjaxBarInHttpRequests`): axios request/response interceptors (only the response handlers stop it, rejected requests pass through them too) and router `beforeEach`/`afterEach`/`onError`.

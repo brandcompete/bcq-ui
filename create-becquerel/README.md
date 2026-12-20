@@ -44,7 +44,8 @@ The dependencies are installed with the package manager you ran the command with
   `confirm()` and shows the Pinia example if chosen. After the layout, the app-wide components `this.$bcq` talks to:
   `<bc-snackbar>`, `<bc-notification>`, `<bc-loading-overlay event-bus>` and `<bc-confirm-dialog>`.
 - `AGENTS.md` for AI coding assistants, pointing them at the reference shipped in the library
-  (`node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/ai/`), and a `CLAUDE.md` for Claude Code importing
+  (`node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/ai/`) and describing the project as created (the chosen
+  options, TypeScript, the package manager's commands), and a `CLAUDE.md` for Claude Code importing
   `AGENTS.md` and the reference's `README.md`, so both are loaded at the start of every session.
 
 ## Development (in the bcq-ui repository)

@@ -1,0 +1,5 @@
+# `<bc-number-ticker>`
+
+Notes for working on this part of the code. The general rules are in `AGENTS.md` at the repository root.
+
+`<bc-number-ticker>` (ui): the visible number is `aria-hidden`, an sr-only span has the final value (`finalText`). `formatter` is `Intl.NumberFormat` with `format-options`, fixed to the value's own decimals (`decimalsOf()`) unless the options set fraction digits, so the steps don't jitter. Started once by an IntersectionObserver (half in view; `start-on-view: false` at once), after `delay`; a changed `value` animates from what is shown. `count`: a requestAnimationFrame loop over `shown` with `EASINGS` (or a function). `roll`: the text in `rollText`, its digits as columns (`rollParts`, keyed by their place from the right) holding a strip of the locale's ten digits (`localeDigits`) moved by `translateY` with a CSS transition; `animateTo()` first lays out the target's shape with the current digits (`alignDigits()`, missing ones 0) without a transition, forces a layout, then sets the target with one, so new columns roll too. Reduced motion: the value at once. `finish` after each animation.

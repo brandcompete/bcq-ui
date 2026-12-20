@@ -1,0 +1,5 @@
+# `<bc-theme-toggle>`
+
+Notes for working on this part of the code. The general rules are in `AGENTS.md` at the repository root.
+
+`<bc-theme-toggle>` (ui) is its own `<button aria-pressed>` (not a `<bc-btn>`: its icon-only layout expects an icon font), named by `labels.dark`, with an inline svg: the sun body (scaled), a cut-out circle in a `<mask>` (on a wrapping group, so it doesn't scale with the body) sliding in for the crescent, and the rays turning away. `currentDark` mirrors `v-model:dark`; `storage-key` (localStorage, read in `mounted`) and `follow-system` (until `chosen`) emit `update:dark` themselves. `view-transition`: the emit happens inside `document.startViewTransition()` (the callback returns `$nextTick()`, so the parent has re-rendered), then a `clip-path` circle from the button is animated on `::view-transition-new(root)`; the browser's cross-fade is turned off only while `<html>` has `TRANSITION_CLASS`. The docs page drives the site's theme through the `theme:toggle` bus event and reads it back from `.bc-app`'s class (MutationObserver).

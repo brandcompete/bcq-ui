@@ -1,0 +1,5 @@
+# `<bc-scroll-progress>`
+
+Notes for working on this part of the code. The general rules are in `AGENTS.md` at the repository root.
+
+`<bc-scroll-progress>` (ui): a bar scaled with `scaleX`, set on the element in `applyValue()` (also after a re-render, `updated()`), measured once per animation frame (`scheduleMeasure()`) on scroll of the window or `scroll-target`, window resizes and a ResizeObserver on the scrolled content (`body`, the container's first child, or `content`); only the whole `percent` is reactive (`aria-valuenow`, the `progress` event). `progress()`: `scrollTop / (scrollHeight - clientHeight)` (Left/Width with `horizontal`), or with `content` the element's position against the window or container (0 when its start reaches the top, 1 when its end is in view; an element shorter than the view counts as read once its start has passed). The root is a teleport (`inheritAttrs: false`), into `teleport-to` (`.bc-app`) only when `fixed`, because a fixed bar inside a parent with its own stacking context or a transform is covered or misplaced; `fixed: false` is a block in the flow. Decorative (`aria-hidden`) unless it has a `label` (`role="progressbar"`).

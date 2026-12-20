@@ -1,0 +1,5 @@
+# `<bc-circular-progress>`
+
+Notes for working on this part of the code. The general rules are in `AGENTS.md` at the repository root.
+
+`<bc-circular-progress>` (ui) is an svg ring (viewBox 100, `thickness` in those units, so it keeps its proportions at every `size`/`diameter`, `--bc-circular-progress-diameter`): a track circle and a progress circle with `pathLength="100"` and `stroke-dasharray` (not an arc path like `<bc-knob>`'s, so value changes animate with a CSS transition), turned by `rotate` - 90 (a circle's stroke starts at 3 o'clock), `reversed` mirrored. Colors through `--bc-circular-progress-line-light/-dark` from `progress-color` (`'current'` = `currentColor` with a faint track, for buttons) and `--bc-circular-progress-track-light/-dark` from `track-color` (soft shade; else the progressbar's track variables). `indeterminate` turns the ring (the middle counter-turned) and animates the dash; reduced motion: no transition, indeterminate a still quarter arc pulsing. The `role="progressbar"` is the ring (`aria-valuenow` only when determinate), named by `label` (shown below) or `labels.progress`.

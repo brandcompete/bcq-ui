@@ -1,7 +1,7 @@
 # Idea: accessibility and mobile follow-ups
 
 Status: **open** (notes from 2026-12-11, after 3.13.2). 3.13.2 brought keyboard support and screen reader semantics
-to the library (see the Accessibility section of CLAUDE.md) and a skip link, a keyboard theme toggle and focus on the
+to the library (see the Accessibility section of AGENTS.md) and a skip link, a keyboard theme toggle and focus on the
 page heading after navigating to the docs site. An axe-core run over all docs pages (WCAG 2.1 AA + best practices)
 left the items below; none of them blocks anyone, so they wait for a later version. Roughly ordered by value.
 

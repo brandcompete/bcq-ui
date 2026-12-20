@@ -1,0 +1,5 @@
+# `<bc-system-bar>`
+
+Notes for working on this part of the code. The general rules are in `AGENTS.md` at the repository root.
+
+`<bc-system-bar>` (ui) is display only: a three-column grid (`-start`, `-middle`, `-end`, the middle `auto` so a title or a camera cutout stays centered) whose parts depend on `platform` (`macos` traffic lights, `windows` caption buttons, `ios`/`android` time and indicators; the default slot replaces the title, on windows in the start column). Colors are `--bc-system-bar-background/-text` per platform, dark under `theme="dark"` or `auto` inside `.bc-app-theme-dark`; a `color` swaps them for the `bg-<color>-<variant>` classes (the `-plain` class is then dropped). The iOS signal and battery are CSS, everything else MDI icons (always provider `mdi`, a library dependency). Without `time` the clock is `now`, refreshed at every full minute (`scheduleClock()`), formatted by `Intl` without the AM/PM part. The built-in parts are `aria-hidden`; with `buttons-interactive` the window buttons are real `<button>`s named from `labels` emitting `close`/`minimize`/`maximize`. `null` for `signal`/`battery` hides them.

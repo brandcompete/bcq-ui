@@ -1,0 +1,5 @@
+# `<bc-status-dot>`, `<bc-avatar>` status
+
+Notes for working on this part of the code. The general rules are in `AGENTS.md` at the repository root.
+
+`<bc-status-dot>` (ui): a dot (`--bc-status-dot-size`, named sizes in `SIZES` or any length) colored per status (`STATUS_COLORS`, theme colors through `--bc-status-dot-color-light/-dark`, or a CSS color); busy gets a bar (`::before`), offline is hollow, so the shapes don't rely on color. With a visible text (`show-label`, the slot) the dot is decorative, else the root is `role="img"` named by the label (`label`, else `labels[status]`). `ring` is a `box-shadow` in `--bc-status-dot-ring`: `ring-color`, else the theme background, inside a `.bc-card` the card's. `<bc-avatar>`'s `status` renders one in its root (sized `max(8px, 25%)`, centered on the circle's edge at 14.6% from the corner, `tile` at the corner, `status-props` bound over it); the root then drops `overflow-hidden` (its `.bc-lazy-image` is rounded and clipped itself) instead of getting a wrapper, so `<bc-avatar-group>`'s `:scope > .bc-avatar` selectors still work; in a group the dot has `z-index: 1` over the next avatar.
