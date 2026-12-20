@@ -2,7 +2,6 @@
 app.use(BcqUi)
 
 // a bus of your own: set it before app.use(BcqUi), the library then uses it
-// (a mitt() instance works too: the same API)
 import { createEmitter } from '@martin.ivanov.brandcompete/bcq-ui'
 app.config.globalProperties.$emitter = createEmitter()
 app.use(BcqUi)
@@ -19,3 +18,5 @@ declare module 'vue' {
     $emitter: Emitter
   }
 }
+
+// note: a mitt() instance set up before 3.26.0 keeps working in place of createEmitter() (the same API)

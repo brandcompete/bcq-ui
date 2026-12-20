@@ -10,7 +10,7 @@
     <bc-terminal title="Options" :lines="terminals.cliOptions" :class="['mb-4']" />
     <bc-heading font-size="xl" font-weight="normal" :margin="['mb-4']">Manual Installation</bc-heading>
     <p :class="['mb-4', 'text-sm']">You can also install Becquerel UI and its dependencies manually.</p>
-    <bc-terminal title="Install BCQ, VirtualScroller, Mitt and the MDI Icon Font" :lines="terminals.manual" :class="['mb-4']" />
+    <bc-terminal title="Install BCQ, VirtualScroller and the MDI Icon Font" :lines="terminals.manual" :class="['mb-4']" />
     <syntax-highlight title="ES6: Add to your main.js" url="/code/bcq-ui-main-js.md" language="javascript" />
     <syntax-highlight title="TypeScript: add to your main.ts instead of main.js" url="/code/bcq-ui-main-ts.md" language="typescript" />
     <syntax-highlight title="TypeScript: create src/bcq-ui-env.d.ts (types this.$emitter)" url="/code/bcq-ui-env-d-ts.md" language="typescript" />

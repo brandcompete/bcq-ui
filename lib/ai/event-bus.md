@@ -2,7 +2,9 @@
 
 Docs: https://bcq-ui.brandcompete.com/api/event-bus/
 
-The event bus, `this.$emitter`, drives the library's app-wide components: you show a [snackbar](https://bcq-ui.brandcompete.com/ui/snackbar/), a [notification](https://bcq-ui.brandcompete.com/ui/notification/), a [tooltip](https://bcq-ui.brandcompete.com/ui/tooltip/) or a [context menu](https://bcq-ui.brandcompete.com/ui/context-menu/) by emitting an event, and dropdowns or split buttons tell each other to close over it. `app.use(BcqUi)` creates it unless your app has set one, so mitt is no longer needed (a `mitt()` bus keeps working). It is yours too: `on`, `off`, `emit` and the `'*'` wildcard, the same API as mitt.
+The event bus, `this.$emitter`, drives the library's app-wide components: you show a [snackbar](https://bcq-ui.brandcompete.com/ui/snackbar/), a [notification](https://bcq-ui.brandcompete.com/ui/notification/), a [tooltip](https://bcq-ui.brandcompete.com/ui/tooltip/) or a [context menu](https://bcq-ui.brandcompete.com/ui/context-menu/) by emitting an event, and dropdowns or split buttons tell each other to close over it. `app.use(BcqUi)` creates it unless your app has set one. It is yours too: `on`, `off`, `emit` and the `'*'` wildcard.
+
+Apps that set up a `mitt()` bus before 3.26.0 keep it: it has the same API, so the library uses it.
 
 ## `$emitter`
 

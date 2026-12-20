@@ -85,7 +85,9 @@ export type Handler<T = any> = (event: T) => void
 export type WildcardHandler = (type: EventType, event?: any) => void
 
 /**
- * The event bus (`this.$emitter`), compatible with mitt: the same `on`, `off`, `emit` and `all`.
+ * The event bus (`this.$emitter`): `on`, `off`, `emit` and `all`.
+ *
+ * Note: it has mitt's API, so a mitt() instance can stand in for it.
  */
 export interface Emitter {
   /** The handlers by event type */

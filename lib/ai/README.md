@@ -32,7 +32,7 @@ app.use(BcqUi)
 - `variables.css` (theme colors, fonts) is copied from `node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/variables.css`
   into the project, customized there, and imported **before** `style.css`.
 - The library needs the global `RecycleScroller` component (used by `<bc-dropdown>` and `<bc-data-table>`).
-- Its components talk over an event bus, `this.$emitter` (`on`, `off`, `emit`, mitt-compatible; the event names are in
+- Its components talk over an event bus, `this.$emitter` (`on`, `off`, `emit`; the event names are in
   `event-bus.md`), which `app.use(BcqUi)` creates unless the app set one. Apps without `app.use(BcqUi)` create it
   themselves: `app.config.globalProperties.$emitter = createEmitter()` (`import { createEmitter } from
   '@martin.ivanov.brandcompete/bcq-ui'`).
