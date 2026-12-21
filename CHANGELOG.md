@@ -13,6 +13,7 @@
 * bc-rating: name sends the value with a native form submit (a hidden input)
 * bc-chip-input: validateField() checks its rules from code (its validate prop already has the name validate)
 * bc-async-form: the invalid event no longer gives the color picker's label as true
+* create-becquerel 1.6.0: a new layout step (--layout) picks the header, left and right sidebars and footer of the app, or no bc-layout at all, so new projects no longer start with empty sidebars and footer; the project configurator includes it
 
 ## [3.27.0] - 2026-12-21
 
