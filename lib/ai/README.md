@@ -1,6 +1,6 @@
 # Becquerel UI 3.27.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 133 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 134 components
 (`<bc-*>`), 12 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -162,6 +162,7 @@ app.use(BcqUi)
 - [Pricing Table](pricing-table.md) `bc-pricing-table`, `bc-pricing-plan`: The `pricing-table` component compares plans side by side, as on a pricing page, and lets one of them stand out as the most popular.
 - [Progressbar](progressbar.md) `bc-progressbar`: The `progressbar` component is used to convey data visually to users.
 - [Pull to Refresh](pull-to-refresh.md) `bc-pull-to-refresh`: The `pull-to-refresh` component reloads its content when the user pulls it down at the top, as in mobile apps.
+- [QR Code](qr-code.md) `bc-qr-code`: The `qr-code` UI component draws a QR code of a text, a URL, a Wi-Fi login or a phone number as a sharp SVG at any size.
 - [Relative Time](relative-time.md) `bc-relative-time`: The `relative-time` component shows a time relative to now: "3 minutes ago", "yesterday", "in 2 weeks", in any language the browser knows (`Intl.RelativeTimeFormat`, no date…
 - [Scroll Progress](scroll-progress.md) `bc-scroll-progress`: The `scroll-progress` component is a thin bar showing how far a page has been read: the whole window, a scroll container, or only one element such as an article between its intro…
 - [Skeleton Loader](skeleton-loader.md) `bc-skeleton-loader`: Loader showing skeleton view while data is being loaded to improve UX.

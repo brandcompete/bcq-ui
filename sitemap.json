@@ -78,6 +78,7 @@
   "/ui/pricing-table",
   "/ui/progressbar",
   "/ui/pull-to-refresh",
+  "/ui/qr-code",
   "/ui/relative-time",
   "/ui/scroll-progress",
   "/ui/skeleton-loader",

@@ -3,6 +3,7 @@
 * bc-pedalboard-split: new component, parallel paths inside bc-pedalboard: an A/B/Y box sends the signal through two rows of pedals (v-model:mode) and a merge box mixes them again (v-model:mix); splits nest, paths wrap, and pedals and splits can be moved, removed and dragged in anywhere
 * bc-pedalboard: unpluggable cables (v-model:unplugged): a click on a cable or its plug pulls it out (with a tooltip saying so), disabling the units after it; the reorder, remove and insert events say which list (fromList, toList, list), and units the app renders through a component of its own are followed too
 * bc-stomp-box: image paints a pedal's enclosure with artwork (a URL or CSS image, color as the fallback); the 4x12 cabinet stands straight, its upper speakers no longer slanted
+* bc-qr-code: new component, a sharp SVG QR code of a text, URL, Wi-Fi login or phone number, encoded by the library itself (no dependency); four error correction levels, square, rounded or dotted modules in any color, a logo image or slot in the middle, and download(), toBlob(), toDataURL() and toSVG() for PNG and SVG files
 
 ## [3.26.0] - 2026-12-18
 

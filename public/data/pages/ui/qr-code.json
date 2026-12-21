@@ -1,0 +1,122 @@
+{
+  "meta": {
+    "pageTitle": "QR Code for Vue3",
+    "tags": ["media", "data"],
+    "keywords": [
+      "qr code",
+      "qr code generator",
+      "qrcode",
+      "barcode",
+      "svg qr code",
+      "qr code with logo"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/qr-code.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/qr-code.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "colors": [
+      "primary",
+      "info",
+      "discovery",
+      "success",
+      "danger",
+      "#1d2b53"
+    ],
+    "shape": [
+      "square"
+    ],
+    "shapes": [
+      "square",
+      "rounded",
+      "dots"
+    ],
+    "level": [
+      "auto"
+    ],
+    "levels": [
+      "auto",
+      "L",
+      "M",
+      "Q",
+      "H"
+    ],
+    "text": "https://bcq-ui.brandcompete.com/ui/qr-code",
+    "quietZone": 4,
+    "logoSize": 0.2,
+    "withLogo": false,
+    "logo": "/images/icons/logo.svg",
+    "examples": [{
+      "caption": "shape=\"dots\", color=\"discovery\"",
+      "value": "https://github.com",
+      "color": "discovery",
+      "shape": "dots"
+    }, {
+      "caption": "Wi-Fi login, shape=\"rounded\"",
+      "value": "WIFI:T:WPA;S:Office;P:correct-horse-battery;;",
+      "color": "info",
+      "shape": "rounded"
+    }, {
+      "caption": "a logo slot (level H)",
+      "value": "mailto:hello@example.com?subject=Hello",
+      "color": "primary",
+      "shape": "rounded",
+      "icon": "email-outline"
+    }, {
+      "caption": "a phone number, background=\"#fff3d6\"",
+      "value": "tel:+49301234567",
+      "color": "#5a3b00",
+      "background": "#fff3d6",
+      "shape": "square"
+    }]
+  },
+  "documentation": {
+    "bc-qr-code": {
+      "props": {
+        "background": ["String", false, "'white'", "The background: a CSS color, a theme color name or <code>transparent</code>"],
+        "color": ["String", false, "'primary'", "The modules' color: a CSS color or a theme color name (its light theme value in both themes: scanners need dark modules on a light background)"],
+        "labels": ["Object", false, "{}", "The built-in texts, merged over the defaults: <code>{ code: 'QR code' }</code>; the code's name for screen readers is this text and the <code>value</code>"],
+        "level": ["String", false, "undefined", "The lowest error correction level: <code>L</code> (7%), <code>M</code> (15%), <code>Q</code> (25%) or <code>H</code> (30% of the code can be damaged); <code>M</code> by default, <code>H</code> with a logo. It is raised as long as the code keeps its size"],
+        "logo": ["String", false, "undefined", "An image URL shown in the middle; the modules under it are left out. Part of the exports (from another origin it needs CORS headers for PNG)"],
+        "logo-size": ["Number", false, 0.2, "The logo's share of the code's width, at most 0.3; the code gets as many modules as it needs to stay readable around the logo"],
+        "quiet-zone": ["Number", false, 4, "The empty margin around the code, in modules; scanners need 4 on a busy background"],
+        "roundness": ["String", false, "'none'", "The corner roundness"],
+        "shape": ["String", false, "'square'", "The modules' shape: <code>square</code>, <code>rounded</code> or <code>dots</code> (the finder patterns are rounded squares then; dots read a little less reliably in small printed codes)"],
+        "size": ["String", false, "'160px'", "The width and height"],
+        "value": ["String", false, "''", "The text to encode: a URL, a Wi-Fi login, a phone number, any text (UTF-8, up to 2953 bytes)"],
+        "version": ["Number", false, "undefined", "The smallest version (1 to 40, the code's size: 21 modules for 1, 4 more per version); the one the text (and a logo) needs by default"]
+      },
+      "slots": {
+        "logo": ["Content in the middle instead of the <code>logo</code> image, e.g. an icon (not part of the exports)"]
+      },
+      "events": {
+        "encoded": ["Object", "Emitted for every new code: <code>{ version, level, modules, mask }</code>, <code>modules</code> being the width in modules"],
+        "error": ["RangeError", "Emitted when the text is too long for a QR code (nothing is drawn then)"]
+      },
+      "methods": {
+        "download(fileName, format, exportSize)": ["Promise", "Saves the code as a file: <code>png</code> (the default) of <code>exportSize</code> px (1024) or <code>svg</code>"],
+        "toBlob(format, exportSize)": ["Promise", "The code as a Blob: <code>png</code> (the default) or <code>svg</code>, e.g. for an upload"],
+        "toDataURL(format, exportSize)": ["Promise", "The code as a data URL: <code>png</code> (the default) or <code>svg</code>"],
+        "toSVG()": ["String", "The code as svg markup"]
+      }
+    }
+  }
+}

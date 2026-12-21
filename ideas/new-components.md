@@ -10,10 +10,6 @@ the common props (`color: 'primary'`, `variant`, `size`, `roundness`, `elevation
 `iconProvider: 'mdi'`), `bc-*` CSS classes from `componentCssClasses`. New components start with `npm run bcq:create`;
 `npm run bcq:docs-check` keeps their docs tables in sync once the props settle.
 
-## 1. Smaller additions
-
-Nothing open: the copy button, the terminal's interactive mode and swipeable tabs are done (2026-12-15).
-
 ## 2. Form components
 
 Noted on 2026-12-08.
@@ -64,9 +60,3 @@ calls `insert(url)`); the styles are Normal, Heading 1-6, Quote and Code (no Tit
 - **Markdown-style typing**: `# ` becomes a heading, `- ` a list, `**bold**` bold; must not fire when unwanted
   (undoable, off in code blocks).
 - **Find and replace**: rarely needed in form-sized editors.
-
-### Visual and media
-
-- **`<bc-qr-code>`**: an SVG QR code of a text or URL, the encoder written in the library (~300-400 lines: byte mode,
-  error correction levels, masks), `color`/`background`, a logo slot in the middle (with level H); `download()`
-  as SVG/PNG.

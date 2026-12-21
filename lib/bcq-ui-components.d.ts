@@ -2466,6 +2466,28 @@ export interface BcPullToRefreshProps {
   /** @default false */
   refreshing?: boolean
 }
+export interface BcQrCodeProps {
+  /** @default 'white' */
+  background?: string
+  /** @default 'primary' */
+  color?: string
+  labels?: Record<string, any>
+  level?: string
+  logo?: string
+  /** @default 0.2 */
+  logoSize?: number
+  /** @default 4 */
+  quietZone?: number
+  /** @default 'none' */
+  roundness?: string
+  /** @default 'square' */
+  shape?: string
+  /** @default '160px' */
+  size?: string
+  /** @default '' */
+  value?: string
+  version?: number
+}
 export interface BcRadioProps {
   label?: string
   /** @default false */
@@ -3846,6 +3868,7 @@ export interface BcqComponentDefaults {
   BcPricingTable?: Partial<BcPricingTableProps>
   BcProgressbar?: Partial<BcProgressbarProps>
   BcPullToRefresh?: Partial<BcPullToRefreshProps>
+  BcQrCode?: Partial<BcQrCodeProps>
   BcRadio?: Partial<BcRadioProps>
   BcRadioGroup?: Partial<BcRadioGroupProps>
   BcRangeSlider?: Partial<BcRangeSliderProps>
@@ -4147,6 +4170,10 @@ declare module 'vue' {
       onRefresh?: (...args: any[]) => any
       'onUpdate:refreshing'?: (...args: any[]) => any
     }>
+    BcQrCode: DefineComponent<BcQrCodeProps & {
+      onEncoded?: (...args: any[]) => any
+      onError?: (...args: any[]) => any
+    }>
     BcRadio: DefineComponent<BcRadioProps & {
       'onUpdate:value'?: (...args: any[]) => any
     }>
@@ -4382,6 +4409,7 @@ export declare const BcPricingPlan: GlobalComponents['BcPricingPlan']
 export declare const BcPricingTable: GlobalComponents['BcPricingTable']
 export declare const BcProgressbar: GlobalComponents['BcProgressbar']
 export declare const BcPullToRefresh: GlobalComponents['BcPullToRefresh']
+export declare const BcQrCode: GlobalComponents['BcQrCode']
 export declare const BcRadio: GlobalComponents['BcRadio']
 export declare const BcRadioGroup: GlobalComponents['BcRadioGroup']
 export declare const BcRangeSlider: GlobalComponents['BcRangeSlider']

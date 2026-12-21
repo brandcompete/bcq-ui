@@ -10112,6 +10112,104 @@
           ]
         },
         {
+          "name": "BcQrCode",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcQrCode"
+          },
+          "description": "The <code>qr-code</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">UI component</a> draws a QR code of a text, a URL, a Wi-Fi login or a phone number as a sharp SVG at any size. The encoder is part of the library, with no dependencies: it picks the smallest code for the text and the best mask, with four error correction levels. Square, rounded or dotted modules come in any color, a logo or an icon can sit in the middle, and <code>download()</code> saves the code as a PNG or SVG file.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/qr-code/",
+          "props": [
+            {
+              "name": "background",
+              "type": "string",
+              "default": "'white'",
+              "description": "The background: a CSS color, a theme color name or <code>transparent</code>"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The modules' color: a CSS color or a theme color name (its light theme value in both themes: scanners need dark modules on a light background)"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "The built-in texts, merged over the defaults: <code>{ code: 'QR code' }</code>; the code's name for screen readers is this text and the <code>value</code>"
+            },
+            {
+              "name": "level",
+              "type": "string",
+              "description": "The lowest error correction level: <code>L</code> (7%), <code>M</code> (15%), <code>Q</code> (25%) or <code>H</code> (30% of the code can be damaged); <code>M</code> by default, <code>H</code> with a logo. It is raised as long as the code keeps its size"
+            },
+            {
+              "name": "logo",
+              "type": "string",
+              "description": "An image URL shown in the middle; the modules under it are left out. Part of the exports (from another origin it needs CORS headers for PNG)"
+            },
+            {
+              "name": "logo-size",
+              "type": "number",
+              "default": "0.2",
+              "description": "The logo's share of the code's width, at most 0.3; the code gets as many modules as it needs to stay readable around the logo"
+            },
+            {
+              "name": "quiet-zone",
+              "type": "number",
+              "default": "4",
+              "description": "The empty margin around the code, in modules; scanners need 4 on a busy background"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'none'",
+              "description": "The corner roundness"
+            },
+            {
+              "name": "shape",
+              "type": "string",
+              "default": "'square'",
+              "description": "The modules' shape: <code>square</code>, <code>rounded</code> or <code>dots</code> (the finder patterns are rounded squares then; dots read a little less reliably in small printed codes)"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'160px'",
+              "description": "The width and height"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "default": "''",
+              "description": "The text to encode: a URL, a Wi-Fi login, a phone number, any text (UTF-8, up to 2953 bytes)"
+            },
+            {
+              "name": "version",
+              "type": "number",
+              "description": "The smallest version (1 to 40, the code's size: 21 modules for 1, 4 more per version); the one the text (and a logo) needs by default"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "encoded",
+                "description": "Emitted for every new code: <code>{ version, level, modules, mask }</code>, <code>modules</code> being the width in modules"
+              },
+              {
+                "name": "error",
+                "description": "Emitted when the text is too long for a QR code (nothing is drawn then)"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "logo",
+              "description": "Content in the middle instead of the <code>logo</code> image, e.g. an icon (not part of the exports)"
+            }
+          ]
+        },
+        {
           "name": "BcRadio",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

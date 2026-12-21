@@ -88,6 +88,7 @@ const PageBcPopover = () => import('../pages/ui/popover.vue')
 const PageBcPricingTable = () => import('../pages/ui/pricing-table.vue')
 const PageBcProgressbar = () => import('../pages/ui/progressbar.vue')
 const PageBcPullToRefresh = () => import('../pages/ui/pull-to-refresh.vue')
+const PageBcQrCode = () => import('../pages/ui/qr-code.vue')
 const PageBcRelativeTime = () => import('../pages/ui/relative-time.vue')
 const PageBcScrollProgress = () => import('../pages/ui/scroll-progress.vue')
 const PageBcSkeletonLoader = () => import('../pages/ui/skeleton-loader.vue')
@@ -888,6 +889,14 @@ const routes = [{
   icon: 'gesture-swipe-down',
   name: 'PageBcPullToRefresh',
   meta: meta.pullToRefresh
+}, {
+  path: '/ui/qr-code',
+  component: PageBcQrCode,
+  render: true,
+  category: 'ui',
+  icon: 'qrcode',
+  name: 'PageBcQrCode',
+  meta: meta.qrCode
 }, {
   path: '/ui/relative-time',
   component: PageBcRelativeTime,

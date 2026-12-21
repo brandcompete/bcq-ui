@@ -12088,6 +12088,17 @@ to
 }
 }
 
+.bc-qr-code .bc-qr-code-svg
+{
+  width: 100%;
+  height: 100%;
+}
+.bc-qr-code .bc-qr-code-logo > *
+{
+  max-width: 100%;
+  max-height: 100%;
+}
+
 /* the visually hidden input is placed inside the label (focusing it mustn't scroll elsewhere) */
 .bc-radio label
 {
