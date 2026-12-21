@@ -3,6 +3,7 @@
   v-model:empty-slots="Number"
   v-model:gaps="Array"
   v-model:selected-slot="Number"
+  v-model:unplugged="Array"
   cable-color="String"
   :cable-colors="Array"
   :cables="Boolean"
@@ -26,7 +27,8 @@
   signal-color="String"
   :signal-flow="Boolean"
   size="String"
-  :surface="Boolean">
+  :surface="Boolean"
+  :unpluggable="Boolean">
   <bc-stomp-box
     v-model:on="Boolean"
     v-model:controls="Array"
@@ -36,6 +38,7 @@
     @hold="Function"
     aspect-ratio="String"
     :battle-worn="Boolean"
+    image="String"
     :cents="Number"
     color="String"
     direction="String"
@@ -61,4 +64,21 @@
     v-model:expression="Number"
     @expression-change="Function"
     name="String" />
+  <bc-pedalboard-split
+    v-model:mode="String"
+    v-model:mix="Number"
+    color="String"
+    :disabled="Boolean"
+    :labels="Object"
+    led-color="String"
+    model="String"
+    name="String"
+    text-color="String">
+    <template #a>
+      the pedals of path A
+    </template>
+    <template #b>
+      the pedals of path B
+    </template>
+  </bc-pedalboard-split>
 </bc-pedalboard>

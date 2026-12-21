@@ -3,7 +3,7 @@
 Open ideas for `<bc-pedalboard>` and `<bc-stomp-box>` (docs page `/ui/pedalboard`). Done so far: control types,
 footswitch modes, tap tempo, reordering, signal flow, cable colors, surface, amp head, 4x12 cabinet, tuner (display
 only), controls dialogs, input/output icons, knob ticks, pedal info in the events, removing and inserting by dragging,
-numbered slots, the board-level `change` event.
+numbered slots, the board-level `change` event, parallel paths (`<bc-pedalboard-split>`), a straight 4x12.
 
 ## Fixes and checks
 
@@ -15,9 +15,10 @@ numbered slots, the board-level `change` event.
 
 ## Board
 
-- Parallel paths: a split (A/B box) sending the signal into two rows that merge again, or an amp's effects loop
-  (pedals between the amp's send and return). The biggest one: the cables stop being one chain.
-- Unplugging a cable: a click pulls it out, skipping what follows or bypassing one pedal; `v-model:patched` as the list
+- Split follow-ups (`<bc-pedalboard-split>` is done: nesting, wrapping paths, moving, removing and inserting into
+  paths): live make-room previews instead of the marker bar; empty slots inside paths; an amp's effects loop (pedals
+  between the amp's send and return), which the link list could carry.
+- Unplugging follow-ups (`unpluggable`, `v-model:unplugged` are done): a cable bypassing one pedal (re-patched around it), dragging a loose plug into another jack.
   of connections.
 - Signal level: `signal-flow` pulses brighter/faster after a boost or overdrive, quieter after a gate, from a level the
   app passes per pedal.

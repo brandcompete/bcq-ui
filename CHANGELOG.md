@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.27.0] - 2026-12-21
+
+* bc-pedalboard-split: new component, parallel paths inside bc-pedalboard: an A/B/Y box sends the signal through two rows of pedals (v-model:mode) and a merge box mixes them again (v-model:mix); splits nest, paths wrap, and pedals and splits can be moved, removed and dragged in anywhere
+* bc-pedalboard: unpluggable cables (v-model:unplugged): a click on a cable or its plug pulls it out (with a tooltip saying so), disabling the units after it; the reorder, remove and insert events say which list (fromList, toList, list), and units the app renders through a component of its own are followed too
+* bc-stomp-box: image paints a pedal's enclosure with artwork (a URL or CSS image, color as the fallback); the 4x12 cabinet stands straight, its upper speakers no longer slanted
+
 ## [3.26.0] - 2026-12-18
 
 * bc-pedalboard: new component, a board of guitar effect pedals, amps and cabinets (bc-stomp-box) joined by patch cables, with input and output buttons and the signal flowing; pedals have knobs, selectors, toggles or faders, footswitches, tap tempo, expression treadles or a tuner screen, and can be moved, dragged in from a palette of your own or off into a remove zone, with numbered empty slots, on one of nine board surfaces (slats, velcro, wood, perforated, rails, flight case, diamond plate, stage, the-shining), scaled down to fit narrow screens; one change event carries every pedal event

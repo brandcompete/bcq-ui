@@ -33,7 +33,8 @@
     "emptySlotCounts": [0, 1, 2, 3, 4, 5, 6, 7, 8],
     "reorderable": true,
     "removable": true,
-    "signalFlow": false,
+    "signalFlow": true,
+    "unpluggable": true,
     "cables": true,
     "endCables": true,
     "size": ["xs"],
@@ -43,6 +44,17 @@
     "color": "#2f9e44",
     "ledColor": "#ff3b1f",
     "cableColor": "#1c1c1c",
+    "splitSize": ["xs"],
+    "splitDirection": ["ltr"],
+    "splitSignalFlow": true,
+    "splitReorderable": true,
+    "splitRemovable": true,
+    "splitEmptySlots": [1],
+    "splitDisabled": false,
+    "splitUnpluggable": true,
+    "artImages": true,
+    "artBattleWorn": false,
+    "artSignalFlow": true,
     "codeFiles": [{
       "uri": "/code/pedalboard.md",
       "title": "component-tags",
@@ -72,38 +84,65 @@
         "end-cables": ["Boolean", false, true, "Also draws the cables at the ends: into the first pedal's input from the <code>input-icon</code> and out of the last pedal's output to the <code>output-icon</code>"],
         "icon-provider": ["String", false, "'mdi'", "The icon font of <code>input-icon</code> and <code>output-icon</code>"],
         "input-icon": ["String", false, "'guitar-electric'", "The source at the start of the chain, a button (<code>input-click</code>) where the lead cable into the first pedal starts; empty for none"],
-        "labels": ["Object", false, "{}", "Texts merged over the defaults: <code>{ chain: 'Effect chain', input: 'Input', output: 'Output', remove: 'Drop here to remove', slot: 'Empty slot {number}' }</code> (the group's, the input/output buttons' and the selectable slots' names, the remove zone's text)"],
+        "labels": ["Object", false, "{}", "Texts merged over the defaults: <code>{ cable: 'Cable into {name}', cables: 'Cables', chain: 'Effect chain', input: 'Input', output: 'Output', outputCable: 'Cable to the output', plugTip: '{cable}: click to plug it in', remove: 'Drop here to remove', slot: 'Empty slot {number}', unplugTip: '{cable}: click to pull it out' }</code> (the group's, the input/output buttons' and the selectable slots' names, the remove zone's text; with <code>unpluggable</code>, the cables' and their group's names and the tooltips)"],
         "output-icon": ["String", false, "'speaker-multiple'", "The destination at the end of the chain, a button (<code>output-click</code>) where the lead cable out of the last pedal ends; empty for none"],
-        "removable": ["Boolean", false, false, "With <code>reorderable</code>, a red zone across the bottom of the screen appears while a pedal is dragged: dropping it there (or Delete on its footswitch) emits <code>remove</code>, and the app removes the pedal from its array; an empty slot stays in its place"],
+        "removable": ["Boolean", false, false, "With <code>reorderable</code>, a red zone across the bottom of the screen appears while a pedal is dragged: dropping it there (or Delete on its footswitch) emits <code>remove</code>, and the app removes the pedal from its array; in the chain an empty slot stays in its place, in a split's path the others close up. A <code>&lt;bc-pedalboard-split&gt;</code> goes with its paths (Delete on one of its footswitches)"],
         "remove-icon": ["String", false, "'delete-outline'", "The icon of the remove zone (<code>icon-provider</code>)"],
-        "reorderable": ["Boolean", false, false, "The pedals can be dragged by their enclosure to another place in the chain (a dashed outline shows where it will land, the other pedals make room), or moved with Alt + the arrow keys on their footswitch; the chain emits <code>reorder</code>, and the app moves the pedal in its array. Dropped on an empty slot, the pedal takes that place and leaves its own empty"],
+        "reorderable": ["Boolean", false, false, "The pedals can be dragged by their enclosure to another place in the chain (a dashed outline shows where it will land, the other pedals make room), or moved with Alt + the arrow keys on their footswitch; the chain emits <code>reorder</code>, and the app moves the pedal in its array. Dropped on an empty slot, the pedal takes that place and leaves its own empty. With a <code>&lt;bc-pedalboard-split&gt;</code>, a bar shows where it will go: a pedal can also go into a path, to the other path or out of it (Alt + up or down on its footswitch changes the path), and a split is dragged by its boxes, also into another split's path"],
         "selectable-slots": ["Boolean", false, false, "A click (or Enter/Space) on an empty slot selects it, again deselects it (<code>v-model:selected-slot</code>); <code>insertPedal()</code> fills the selected slot first, e.g. from a click on a palette of spare pedals"],
         "signal-color": ["String", false, "'#e8f7ff'", "Any CSS color, for the <code>signal-flow</code> pulses before the first pedal that is on"],
         "signal-flow": ["Boolean", false, false, "Pulses run along the cables in the signal's direction, after each pedal that is on in that pedal's color, so the chain shows which effects color the sound (still pulses under reduced motion)"],
         "size": ["String", false, "'md'", "<code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code> or <code>xl</code>: the size of the gaps and cables, and of the pedals without a <code>size</code> of their own; a board too narrow for one pedal scales everything down to fit"],
-        "surface": ["String|Boolean", false, null, "Puts the pedals on a board: <code>slats</code> (an aluminium frame, dark carpet on slats; also <code>true</code>), <code>velcro</code> (one sheet, its color from <code>--bc-pedalboard-velcro</code>), <code>wood</code>, <code>perforated</code> (a steel plate with holes), <code>rails</code> (an open frame, the page showing between the rails), <code>flight-case</code>, <code>diamond-plate</code>, <code>stage</code> (a black floor with spike tape) or <code>the-shining</code> (the hexagon carpet of the hotel in the film). Each sets the color of the slots and end icons to suit it"]
+        "surface": ["String|Boolean", false, null, "Puts the pedals on a board: <code>slats</code> (an aluminium frame, dark carpet on slats; also <code>true</code>), <code>velcro</code> (one sheet, its color from <code>--bc-pedalboard-velcro</code>), <code>wood</code>, <code>perforated</code> (a steel plate with holes), <code>rails</code> (an open frame, the page showing between the rails), <code>flight-case</code>, <code>diamond-plate</code>, <code>stage</code> (a black floor with spike tape) or <code>the-shining</code> (the hexagon carpet of the hotel in the film). Each sets the color of the slots and end icons to suit it"],
+        "unpluggable": ["Boolean", false, false, "A click on a cable, or on its plug in the jack it goes into, pulls it out (it hangs from the jack it comes from), and a click on it or on the empty jack plugs it in again; a tooltip says so (the app's <code>&lt;bc-tooltip&gt;</code>, else a native title); no signal gets past it, so the units after it are disabled and gray (they can still be moved) until a split's other path brings the signal back. For the keyboard, the cables are one Tab stop (switches, arrows between them, Space or Enter)"],
+        "<code>v-model:</code>unplugged": ["Array", false, "[]", "The cables pulled out, each named by the jack it went into: the unit's <code>name</code> (else its <code>model</code>) for its input, <code>'name:port'</code> for a split's other jacks (<code>return-a</code>, <code>return-b</code>), <code>'output'</code> for the cable to the output; the name stays with the unit when it moves"]
       },
       "slots": {
-        "default": ["The <code>&lt;bc-stomp-box&gt;</code>es, in signal order (the reading and Tab order too): the guitar goes into the first one, the last one goes to the amp"],
+        "default": ["The <code>&lt;bc-stomp-box&gt;</code>es, in signal order (the reading and Tab order too): the guitar goes into the first one, the last one goes to the amp; a <code>&lt;bc-pedalboard-split&gt;</code> among them sends the signal through two paths of pedals and mixes them again"],
         "empty": ["The content of each empty slot, with <code>{ index, number, selected, insert }</code>: <code>index</code> is where a pedal put there goes in the signal order, <code>number</code> the slot's place on the board (from 1), <code>selected</code> whether it is the selected slot, <code>insert(data)</code> fills it (the chain emits <code>insert</code> with the data); without it the empty slots are hidden from screen readers"]
       },
       "events": {
         "clear": ["Object", "<code>{ pedals: [{ name, model }] }</code>: <code>removeAll()</code> took every pedal off the board; the app empties its array"],
-        "change": ["Object", "<code>{ type, index, pedal: { name, model }, ... }</code>: every event of the pedals, repeated by the chain, with the pedal's index in the signal order. <code>type</code> is <code>on</code>, <code>expression</code>, <code>tempo</code> (with <code>value</code>), <code>control-input</code>, <code>control-change</code> (with <code>name</code> and <code>value</code>), <code>expression-change</code> (with <code>value</code>) or <code>hold</code>"],
+        "change": ["Object", "<code>{ type, index, pedal: { name, model }, ... }</code>: every event of the pedals, repeated by the chain, with the pedal's index in the signal order (and <code>list</code>, as in <code>reorder</code>, for a pedal in a split's path). <code>type</code> is <code>on</code>, <code>expression</code>, <code>tempo</code> (with <code>value</code>), <code>control-input</code>, <code>control-change</code> (with <code>name</code> and <code>value</code>), <code>expression-change</code> (with <code>value</code>) or <code>hold</code>"],
         "input-click": ["MouseEvent", "The <code>input-icon</code> was clicked"],
-        "insert": ["Object", "<code>{ index, data }</code>: a new pedal was dragged in (<code>startInsert()</code>), added with <code>insertPedal()</code> or through an empty slot's <code>insert()</code>; the app puts its pedal made from <code>data</code> at <code>index</code> in its array"],
+        "insert": ["Object", "<code>{ index, list, data }</code>: a new pedal was dragged in (<code>startInsert()</code>; with a <code>&lt;bc-pedalboard-split&gt;</code> also into a path), added with <code>insertPedal()</code> or through an empty slot's <code>insert()</code>; the app puts its pedal made from <code>data</code> at <code>index</code> in that list (<code>[]</code>: its array; see <code>reorder</code>)"],
         "output-click": ["MouseEvent", "The <code>output-icon</code> was clicked"],
-        "remove": ["Object", "<code>{ index, pedal: { name, model } }</code>: a pedal was dropped on the remove zone or Delete was pressed on its footswitch (<code>removable</code>); the app removes it from its array"],
-        "reorder": ["Object", "<code>{ from, to, order }</code>, emitted when a pedal was dropped at another place, moved into an empty slot or moved with the keyboard: <code>from</code> and <code>to</code> are the moved pedal's old and new index in signal order, <code>order</code> every pedal's old index in the new order, so the app can replace its array, e.g. <code>pedals = order.map(index =&gt; pedals[index])</code> (or move the one item: <code>pedals.splice(to, 0, pedals.splice(from, 1)[0])</code>)"],
+        "remove": ["Object", "<code>{ index, list, pedal: { name, model } }</code>: a pedal (or a split) was dropped on the remove zone or Delete was pressed on its footswitch (<code>removable</code>); the app removes it from that list (<code>[]</code>: its array; see <code>reorder</code>)"],
+        "reorder": ["Object", "<code>{ from, to, fromList, toList, order }</code>, emitted when a pedal was dropped at another place, moved into an empty slot or moved with the keyboard: <code>from</code> and <code>to</code> are the moved pedal's old and new index in signal order, <code>order</code> every pedal's old index in the new order, so the app can replace its array, e.g. <code>pedals = order.map(index =&gt; pedals[index])</code> (or move the one item: <code>pedals.splice(to, 0, pedals.splice(from, 1)[0])</code>). The lists matter with a <code>&lt;bc-pedalboard-split&gt;</code> (a split is one item of its list): <code>[]</code> is the chain, each <code>{ split, path }</code> steps into path <code>a</code> or <code>b</code> of the split at index <code>split</code>, so with a split item holding its paths the app finds a list with <code>list.reduce((items, step) =&gt; items[step.split][step.path], pedals)</code>; take both lists first, then move the item. <code>order</code> only comes when both are the same list"],
         "update:empty-slots": ["Number", "Emitted on updating the <code>v-model:empty-slots</code>"],
         "update:gaps": ["Array", "Emitted on updating the <code>v-model:gaps</code>"],
-        "update:selected-slot": ["Number", "Emitted on updating the <code>v-model:selected-slot</code>"]
+        "update:selected-slot": ["Number", "Emitted on updating the <code>v-model:selected-slot</code>"],
+        "update:unplugged": ["Array", "Emitted on updating the <code>v-model:unplugged</code>"],
+        "bc-tooltip:show": ["Object", "<a href='/api/event-bus' v-link>Event bus</a>, emitted with <code>{ target, content, placement, size }</code> to show what a click on a cable or a jack does (<code>unpluggable</code>), when a <code>bc-tooltip</code> listens"],
+        "bc-tooltip:hide": ["undefined", "<a href='/api/event-bus' v-link>Event bus</a>, emitted to hide it again"]
       },
       "methods": {
         "startInsert($event, data)": ["-", "Call it on a <code>pointerdown</code> on an element outside the chain (e.g. a palette of pedals; give it <code>touch-action: none</code>): a copy of the element follows the pointer, dropped into an empty slot or between two pedals (the others make room) it emits <code>insert</code> with <code>data</code>; the click that ends the drag doesn't reach the element"],
         "removeAll()": ["-", "Takes every pedal off the board: their places stay as empty slots (<code>empty-slots</code> grows, the gaps clear) and the chain emits <code>clear</code>"],
         "insertPedal(data, number)": ["-", "Emits <code>insert</code> for a new pedal: into the empty slot with that <code>number</code>, without it the selected slot (<code>selectable-slots</code>), else the first empty slot, else after the last pedal; e.g. for the click on a palette item"]
       }
+    },
+    "bc-pedalboard-split": {
+      "props": {
+        "<code>v-model:</code>mix": ["Number", false, 5, "The merge box's mix knob, 0 (only path A) to 10 (only path B); the board only shows it, mixing the sound is the app's job"],
+        "<code>v-model:</code>mode": ["String", false, "'both'", "Which paths the signal runs through: <code>a</code>, <code>b</code> or <code>both</code>; the footswitches turn a path on or off (turning off the only one that is on switches to the other), a muted path is dimmed and its cables carry no <code>signal-flow</code>"],
+        "color": ["String", false, "'#3a3f47'", "Any CSS color, for the split and merge boxes"],
+        "disabled": ["Boolean", false, false, "The footswitches and the mix knob can't be used"],
+        "labels": ["Object", false, "{}", "Texts merged over the defaults: <code>{ split: 'A/B/Y', merge: 'Mix', mix: 'Mix', group: 'Parallel paths', path: 'Path {path}' }</code> (<code>split</code> is printed on the split box without a <code>name</code>, <code>group</code> names the group for screen readers, <code>path</code> the paths and their footswitches)"],
+        "led-color": ["String", false, "'#3ddc84'", "Any CSS color, for the paths' LEDs"],
+        "model": ["String", false, "undefined", "The model, in the <code>change</code> events' <code>pedal</code>"],
+        "name": ["String", false, "undefined", "Printed on the split box and naming the group for screen readers, instead of <code>labels.split</code> and <code>labels.group</code>"],
+        "text-color": ["String", false, "'#f2f2f2'", "Any CSS color, for the boxes' lettering"]
+      },
+      "slots": {
+        "a": ["The units of path A in signal order: <code>&lt;bc-stomp-box&gt;</code>es and <code>&lt;bc-pedalboard-split&gt;</code>s (splits nest), in a row that wraps where there is no room (the board scales down only when one unit and the boxes don't fit)"],
+        "b": ["The units of path B, in the row below"]
+      },
+      "events": {
+        "update:mix": ["Number", "Emitted on updating the <code>v-model:mix</code>"],
+        "update:mode": ["String", "Emitted on updating the <code>v-model:mode</code>"]
+      },
+      "methods": {}
     },
     "bc-stomp-box": {
       "props": {
@@ -118,6 +157,7 @@
         "direction": ["String", false, "undefined", "<code>ltr</code> (input jack on the left, output on the right) or <code>rtl</code> (the other way round, as on real pedals); inside a <code>&lt;bc-pedalboard&gt;</code> the chain's direction, else <code>ltr</code>"],
         "disabled": ["Boolean", false, false, "The footswitch, knobs and treadle can't be used"],
         "footswitch": ["String", false, "'latch'", "<code>latch</code>: a press turns the effect on or off; <code>momentary</code>: it is on only while the footswitch is held (a boost or a kill switch). A long press emits <code>hold</code> instead of switching"],
+        "image": ["String", false, "undefined", "Artwork on the enclosure: an image URL or any CSS image (<code>url()</code>, a gradient), covering it under the enclosure's shading; <code>color</code> shows while it loads and colors the <code>signal-flow</code> pulses, and the lettering gets a shadow; <code>battle-worn</code> wears the artwork too. Pedals only, not an amp or a cabinet"],
         "inert": ["Boolean", false, false, "Makes the pedal inert"],
         "input-jack": ["Boolean", false, true, "Shows the input jack, on the side the signal comes from (see <code>direction</code>)"],
         "knob-props": ["Object", false, "{}", "Props for every <a href='/forms/knob' v-link>knob</a>, merged over the pedal's defaults (<code>appearance: 'cap'</code>, <code>size: 'xs'</code>, 0 to 10 in steps of 0.1), e.g. <code>{ capColor: '#eee', showTicks: true }</code>"],
@@ -132,7 +172,7 @@
         "tap-tempo": ["Boolean", false, false, "Adds a small tap switch next to the footswitch: its taps set <code>v-model:tempo</code> (the average of the last intervals), announced to screen readers"],
         "text-color": ["String", false, "undefined", "Any CSS color, for the lettering, instead of the one that comes with <code>color</code>"],
         "ticks": ["Boolean|Number", false, false, "Ticks around the knobs (not the selectors), printed in the lettering color: <code>true</code> for every tenth of the range, a number for that many steps; a control's own <code>ticks</code> overrides it"],
-        "type": ["String", false, "'stomp'", "<code>stomp</code>, <code>expression</code> (a wah, volume or pitch pedal: a rocking treadle carrying the name), <code>amp</code> (a head: as wide as a pedal but short (<code>13/8</code>), black tolex with a handle, metal corners and a strip of its faceplate in the <code>color</code>), <code>cabinet</code> (a slanted 4x12, square (<code>1/1</code>)); both are centered in their row and have no label: their front opens a dialog with the logo plate, the <code>controls</code> (an IR loader's on a cabinet) and, on an amp, the pilot jewel and power switch for <code>v-model:on</code> or <code>tuner</code> (a screen showing <code>note</code> and <code>cents</code> while on). All have the same size"]
+        "type": ["String", false, "'stomp'", "<code>stomp</code>, <code>expression</code> (a wah, volume or pitch pedal: a rocking treadle carrying the name), <code>amp</code> (a head: as wide as a pedal but short (<code>13/8</code>), black tolex with a handle, metal corners and a strip of its faceplate in the <code>color</code>), <code>cabinet</code> (a straight 4x12, square (<code>1/1</code>)); both are centered in their row and have no label: their front opens a dialog with the logo plate, the <code>controls</code> (an IR loader's on a cabinet) and, on an amp, the pilot jewel and power switch for <code>v-model:on</code> or <code>tuner</code> (a screen showing <code>note</code> and <code>cents</code> while on). All have the same size"]
       },
       "slots": {
         "default": ["Replaces the name and model, e.g. with a logo or artwork"]

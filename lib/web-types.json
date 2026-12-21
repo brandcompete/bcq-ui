@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.26.0",
+  "version": "3.27.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -9141,7 +9141,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcPedalboard"
           },
-          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog, and <code>battle-worn</code> pedals have chipped paint and scratches.",
+          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots, and a <code>&lt;bc-pedalboard-split&gt;</code> runs the signal through two parallel paths. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog, and <code>battle-worn</code> pedals have chipped paint and scratches.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/pedalboard/",
           "props": [
             {
@@ -9206,7 +9206,7 @@
               "name": "labels",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "Texts merged over the defaults: <code>{ chain: 'Effect chain', input: 'Input', output: 'Output', remove: 'Drop here to remove', slot: 'Empty slot {number}' }</code> (the group's, the input/output buttons' and the selectable slots' names, the remove zone's text)"
+              "description": "Texts merged over the defaults: <code>{ cable: 'Cable into {name}', cables: 'Cables', chain: 'Effect chain', input: 'Input', output: 'Output', outputCable: 'Cable to the output', plugTip: '{cable}: click to plug it in', remove: 'Drop here to remove', slot: 'Empty slot {number}', unplugTip: '{cable}: click to pull it out' }</code> (the group's, the input/output buttons' and the selectable slots' names, the remove zone's text; with <code>unpluggable</code>, the cables' and their group's names and the tooltips)"
             },
             {
               "name": "output-icon",
@@ -9218,7 +9218,7 @@
               "name": "removable",
               "type": "boolean",
               "default": "false",
-              "description": "With <code>reorderable</code>, a red zone across the bottom of the screen appears while a pedal is dragged: dropping it there (or Delete on its footswitch) emits <code>remove</code>, and the app removes the pedal from its array; an empty slot stays in its place"
+              "description": "With <code>reorderable</code>, a red zone across the bottom of the screen appears while a pedal is dragged: dropping it there (or Delete on its footswitch) emits <code>remove</code>, and the app removes the pedal from its array; in the chain an empty slot stays in its place, in a split's path the others close up. A <code>&lt;bc-pedalboard-split&gt;</code> goes with its paths (Delete on one of its footswitches)"
             },
             {
               "name": "remove-icon",
@@ -9230,7 +9230,7 @@
               "name": "reorderable",
               "type": "boolean",
               "default": "false",
-              "description": "The pedals can be dragged by their enclosure to another place in the chain (a dashed outline shows where it will land, the other pedals make room), or moved with Alt + the arrow keys on their footswitch; the chain emits <code>reorder</code>, and the app moves the pedal in its array. Dropped on an empty slot, the pedal takes that place and leaves its own empty"
+              "description": "The pedals can be dragged by their enclosure to another place in the chain (a dashed outline shows where it will land, the other pedals make room), or moved with Alt + the arrow keys on their footswitch; the chain emits <code>reorder</code>, and the app moves the pedal in its array. Dropped on an empty slot, the pedal takes that place and leaves its own empty. With a <code>&lt;bc-pedalboard-split&gt;</code>, a bar shows where it will go: a pedal can also go into a path, to the other path or out of it (Alt + up or down on its footswitch changes the path), and a split is dragged by its boxes, also into another split's path"
             },
             {
               "name": "selectable-slots",
@@ -9269,13 +9269,25 @@
               ],
               "default": "null",
               "description": "Puts the pedals on a board: <code>slats</code> (an aluminium frame, dark carpet on slats; also <code>true</code>), <code>velcro</code> (one sheet, its color from <code>--bc-pedalboard-velcro</code>), <code>wood</code>, <code>perforated</code> (a steel plate with holes), <code>rails</code> (an open frame, the page showing between the rails), <code>flight-case</code>, <code>diamond-plate</code>, <code>stage</code> (a black floor with spike tape) or <code>the-shining</code> (the hexagon carpet of the hotel in the film). Each sets the color of the slots and end icons to suit it"
+            },
+            {
+              "name": "unpluggable",
+              "type": "boolean",
+              "default": "false",
+              "description": "A click on a cable, or on its plug in the jack it goes into, pulls it out (it hangs from the jack it comes from), and a click on it or on the empty jack plugs it in again; a tooltip says so (the app's <code>&lt;bc-tooltip&gt;</code>, else a native title); no signal gets past it, so the units after it are disabled and gray (they can still be moved) until a split's other path brings the signal back. For the keyboard, the cables are one Tab stop (switches, arrows between them, Space or Enter)"
+            },
+            {
+              "name": "unplugged",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The cables pulled out, each named by the jack it went into: the unit's <code>name</code> (else its <code>model</code>) for its input, <code>'name:port'</code> for a split's other jacks (<code>return-a</code>, <code>return-b</code>), <code>'output'</code> for the cable to the output; the name stays with the unit when it moves"
             }
           ],
           "js": {
             "events": [
               {
                 "name": "change",
-                "description": "<code>{ type, index, pedal: { name, model }, ... }</code>: every event of the pedals, repeated by the chain, with the pedal's index in the signal order. <code>type</code> is <code>on</code>, <code>expression</code>, <code>tempo</code> (with <code>value</code>), <code>control-input</code>, <code>control-change</code> (with <code>name</code> and <code>value</code>), <code>expression-change</code> (with <code>value</code>) or <code>hold</code>"
+                "description": "<code>{ type, index, pedal: { name, model }, ... }</code>: every event of the pedals, repeated by the chain, with the pedal's index in the signal order (and <code>list</code>, as in <code>reorder</code>, for a pedal in a split's path). <code>type</code> is <code>on</code>, <code>expression</code>, <code>tempo</code> (with <code>value</code>), <code>control-input</code>, <code>control-change</code> (with <code>name</code> and <code>value</code>), <code>expression-change</code> (with <code>value</code>) or <code>hold</code>"
               },
               {
                 "name": "clear",
@@ -9287,7 +9299,7 @@
               },
               {
                 "name": "insert",
-                "description": "<code>{ index, data }</code>: a new pedal was dragged in (<code>startInsert()</code>), added with <code>insertPedal()</code> or through an empty slot's <code>insert()</code>; the app puts its pedal made from <code>data</code> at <code>index</code> in its array"
+                "description": "<code>{ index, list, data }</code>: a new pedal was dragged in (<code>startInsert()</code>; with a <code>&lt;bc-pedalboard-split&gt;</code> also into a path), added with <code>insertPedal()</code> or through an empty slot's <code>insert()</code>; the app puts its pedal made from <code>data</code> at <code>index</code> in that list (<code>[]</code>: its array; see <code>reorder</code>)"
               },
               {
                 "name": "output-click",
@@ -9295,11 +9307,11 @@
               },
               {
                 "name": "remove",
-                "description": "<code>{ index, pedal: { name, model } }</code>: a pedal was dropped on the remove zone or Delete was pressed on its footswitch (<code>removable</code>); the app removes it from its array"
+                "description": "<code>{ index, list, pedal: { name, model } }</code>: a pedal (or a split) was dropped on the remove zone or Delete was pressed on its footswitch (<code>removable</code>); the app removes it from that list (<code>[]</code>: its array; see <code>reorder</code>)"
               },
               {
                 "name": "reorder",
-                "description": "<code>{ from, to, order }</code>, emitted when a pedal was dropped at another place, moved into an empty slot or moved with the keyboard: <code>from</code> and <code>to</code> are the moved pedal's old and new index in signal order, <code>order</code> every pedal's old index in the new order, so the app can replace its array, e.g. <code>pedals = order.map(index =&gt; pedals[index])</code> (or move the one item: <code>pedals.splice(to, 0, pedals.splice(from, 1)[0])</code>)"
+                "description": "<code>{ from, to, fromList, toList, order }</code>, emitted when a pedal was dropped at another place, moved into an empty slot or moved with the keyboard: <code>from</code> and <code>to</code> are the moved pedal's old and new index in signal order, <code>order</code> every pedal's old index in the new order, so the app can replace its array, e.g. <code>pedals = order.map(index =&gt; pedals[index])</code> (or move the one item: <code>pedals.splice(to, 0, pedals.splice(from, 1)[0])</code>). The lists matter with a <code>&lt;bc-pedalboard-split&gt;</code> (a split is one item of its list): <code>[]</code> is the chain, each <code>{ split, path }</code> steps into path <code>a</code> or <code>b</code> of the split at index <code>split</code>, so with a split item holding its paths the app finds a list with <code>list.reduce((items, step) =&gt; items[step.split][step.path], pedals)</code>; take both lists first, then move the item. <code>order</code> only comes when both are the same list"
               },
               {
                 "name": "update:empty-slots",
@@ -9312,19 +9324,98 @@
               {
                 "name": "update:selected-slot",
                 "description": "Emitted on updating the <code>v-model:selected-slot</code>"
+              },
+              {
+                "name": "update:unplugged",
+                "description": "Emitted on updating the <code>v-model:unplugged</code>"
               }
             ]
           },
           "slots": [
             {
               "name": "default",
-              "description": "The <code>&lt;bc-stomp-box&gt;</code>es, in signal order (the reading and Tab order too): the guitar goes into the first one, the last one goes to the amp"
+              "description": "The <code>&lt;bc-stomp-box&gt;</code>es, in signal order (the reading and Tab order too): the guitar goes into the first one, the last one goes to the amp; a <code>&lt;bc-pedalboard-split&gt;</code> among them sends the signal through two paths of pedals and mixes them again"
             },
             {
               "name": "empty",
               "description": "The content of each empty slot, with <code>{ index, number, selected, insert }</code>: <code>index</code> is where a pedal put there goes in the signal order, <code>number</code> the slot's place on the board (from 1), <code>selected</code> whether it is the selected slot, <code>insert(data)</code> fills it (the chain emits <code>insert</code> with the data); without it the empty slots are hidden from screen readers"
             }
           ]
+        },
+        {
+          "name": "BcPedalboardSplit",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcPedalboardSplit"
+          },
+          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots, and a <code>&lt;bc-pedalboard-split&gt;</code> runs the signal through two parallel paths. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog, and <code>battle-worn</code> pedals have chipped paint and scratches.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/pedalboard/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'#3a3f47'",
+              "description": "Any CSS color, for the split and merge boxes"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "The footswitches and the mix knob can't be used"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over the defaults: <code>{ split: 'A/B/Y', merge: 'Mix', mix: 'Mix', group: 'Parallel paths', path: 'Path {path}' }</code> (<code>split</code> is printed on the split box without a <code>name</code>, <code>group</code> names the group for screen readers, <code>path</code> the paths and their footswitches)"
+            },
+            {
+              "name": "led-color",
+              "type": "string",
+              "default": "'#3ddc84'",
+              "description": "Any CSS color, for the paths' LEDs"
+            },
+            {
+              "name": "mix",
+              "type": "number",
+              "default": "5",
+              "description": "The merge box's mix knob, 0 (only path A) to 10 (only path B); the board only shows it, mixing the sound is the app's job"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "default": "'both'",
+              "description": "Which paths the signal runs through: <code>a</code>, <code>b</code> or <code>both</code>; the footswitches turn a path on or off (turning off the only one that is on switches to the other), a muted path is dimmed and its cables carry no <code>signal-flow</code>"
+            },
+            {
+              "name": "model",
+              "type": "string",
+              "description": "The model, in the <code>change</code> events' <code>pedal</code>"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Printed on the split box and naming the group for screen readers, instead of <code>labels.split</code> and <code>labels.group</code>"
+            },
+            {
+              "name": "text-color",
+              "type": "string",
+              "default": "'#f2f2f2'",
+              "description": "Any CSS color, for the boxes' lettering"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:mix",
+                "description": "Emitted on updating the <code>v-model:mix</code>"
+              },
+              {
+                "name": "update:mode",
+                "description": "Emitted on updating the <code>v-model:mode</code>"
+              }
+            ]
+          }
         },
         {
           "name": "BcPopover",
@@ -12264,7 +12355,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcStompBox"
           },
-          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog, and <code>battle-worn</code> pedals have chipped paint and scratches.",
+          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots, and a <code>&lt;bc-pedalboard-split&gt;</code> runs the signal through two parallel paths. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog, and <code>battle-worn</code> pedals have chipped paint and scratches.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/pedalboard/",
           "props": [
             {
@@ -12318,6 +12409,11 @@
               "type": "string",
               "default": "'latch'",
               "description": "<code>latch</code>: a press turns the effect on or off; <code>momentary</code>: it is on only while the footswitch is held (a boost or a kill switch). A long press emits <code>hold</code> instead of switching"
+            },
+            {
+              "name": "image",
+              "type": "string",
+              "description": "Artwork on the enclosure: an image URL or any CSS image (<code>url()</code>, a gradient), covering it under the enclosure's shading; <code>color</code> shows while it loads and colors the <code>signal-flow</code> pulses, and the lettering gets a shadow; <code>battle-worn</code> wears the artwork too. Pedals only, not an amp or a cabinet"
             },
             {
               "name": "inert",
@@ -12416,7 +12512,7 @@
               "name": "type",
               "type": "string",
               "default": "'stomp'",
-              "description": "<code>stomp</code>, <code>expression</code> (a wah, volume or pitch pedal: a rocking treadle carrying the name), <code>amp</code> (a head: as wide as a pedal but short (<code>13/8</code>), black tolex with a handle, metal corners and a strip of its faceplate in the <code>color</code>), <code>cabinet</code> (a slanted 4x12, square (<code>1/1</code>)); both are centered in their row and have no label: their front opens a dialog with the logo plate, the <code>controls</code> (an IR loader's on a cabinet) and, on an amp, the pilot jewel and power switch for <code>v-model:on</code> or <code>tuner</code> (a screen showing <code>note</code> and <code>cents</code> while on). All have the same size"
+              "description": "<code>stomp</code>, <code>expression</code> (a wah, volume or pitch pedal: a rocking treadle carrying the name), <code>amp</code> (a head: as wide as a pedal but short (<code>13/8</code>), black tolex with a handle, metal corners and a strip of its faceplate in the <code>color</code>), <code>cabinet</code> (a straight 4x12, square (<code>1/1</code>)); both are centered in their row and have no label: their front opens a dialog with the logo plate, the <code>controls</code> (an IR loader's on a cabinet) and, on an amp, the pilot jewel and power switch for <code>v-model:on</code> or <code>tuner</code> (a screen showing <code>note</code> and <code>cents</code> while on). All have the same size"
             }
           ],
           "js": {

@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.26.0
+ * Becquerel UI for Vue3 v3.27.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -11272,6 +11272,48 @@ to
   filter: drop-shadow(0 0.15em 0.15em rgba(0, 0, 0, 0.35));
 }
 
+/* unpluggable: the cables take clicks (the svg doesn't, so the board's other parts stay clickable around them) */
+.bc-pedalboard .bc-pedalboard-cable-hit
+{
+  fill: none;
+  stroke: transparent;
+  pointer-events: stroke;
+  cursor: pointer;
+  outline: none;
+}
+.bc-pedalboard .bc-pedalboard-tip-anchor
+{
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+.bc-pedalboard .bc-pedalboard-cable-hit:hover
+{
+  stroke: rgba(255, 255, 255, 0.08);
+}
+.bc-pedalboard .bc-pedalboard-cable-hit:focus-visible
+{
+  stroke: rgba(255, 255, 255, 0.28);
+}
+
+/* an unplugged cable's loose plug: a metal sleeve and tip like the jacks' plugs */
+.bc-pedalboard .bc-pedalboard-loose-plug rect
+{
+  fill: #2b2b2b;
+  stroke: rgba(0, 0, 0, 0.4);
+  stroke-width: 0.5;
+}
+.bc-pedalboard .bc-pedalboard-loose-plug .bc-pedalboard-loose-plug-tip
+{
+  fill: #c9c9c4;
+}
+
+/* a cable in a muted path of a split: no signal runs in it */
+.bc-pedalboard .bc-pedalboard-cable-muted
+{
+  opacity: 0.45;
+}
+
 /* signal-flow: the pulses move one period (dash + gap) per beat along the path's direction */
 .bc-pedalboard .bc-pedalboard-cable-flow
 {
@@ -11406,8 +11448,20 @@ to
   transition: left 0.2s ease, top 0.2s ease;
 }
 
+/* reorderable with a split: the bar where the dragged unit will go */
+.bc-pedalboard .bc-pedalboard-drop-marker
+{
+  width: 0.35em;
+  margin-left: -0.175em;
+  border-radius: 0.175em;
+  background: color-mix(in srgb, currentColor 70%, transparent);
+  box-shadow: 0 0 0.6em color-mix(in srgb, currentColor 40%, transparent);
+  pointer-events: none;
+}
+
 /* touches on an enclosure drag sideways; vertical moves still scroll the page */
-.bc-pedalboard.bc-pedalboard-reorderable .bc-stomp-box-body
+.bc-pedalboard.bc-pedalboard-reorderable .bc-stomp-box-body,
+.bc-pedalboard.bc-pedalboard-reorderable .bc-pedalboard-split-unit
 {
   touch-action: pan-y;
 }
@@ -11600,6 +11654,278 @@ to
   fill: none;
   stroke: rgba(255, 255, 255, 0.22);
   stroke-linecap: round;
+}
+
+/* the split box, the two paths and the merge box in one row; the boxes centered between the paths. As wide as its
+   paths on one line, narrower where there is no room (the paths wrap), but never narrower than its boxes and its widest
+   unit (the board scales down instead) */
+.bc-pedalboard-split
+{
+  flex: 0 1 auto;
+  max-width: 100%;
+  gap: 3.5em;
+}
+.bc-pedalboard-split.bc-pedalboard-split-rtl,
+.bc-pedalboard-split.bc-pedalboard-split-rtl .bc-pedalboard-split-path
+{
+  flex-direction: row-reverse;
+}
+
+/* each path a wrapping row (its lines as far apart as the board's rows), at least as high as a pedal, even an empty
+   one (its cable runs straight through) */
+.bc-pedalboard-split .bc-pedalboard-split-paths
+{
+  flex: 1 1 auto;
+}
+.bc-pedalboard-split .bc-pedalboard-split-path
+{
+  box-sizing: content-box;
+  flex-wrap: wrap;
+  align-content: center;
+  gap: 2em 3.5em;
+  min-width: 6em;
+  min-height: 22.75em;
+  padding: 1em 0;
+  transition: opacity 0.2s, filter 0.2s;
+}
+.bc-pedalboard-split .bc-pedalboard-split-path.bc-pedalboard-split-path-off
+{
+  opacity: 0.5;
+  filter: grayscale(0.5);
+}
+
+/* a reorderable board: the split is dragged by its boxes */
+.bc-pedalboard-reorderable .bc-pedalboard-split .bc-pedalboard-split-unit
+{
+  cursor: grab;
+}
+
+/* the two boxes: small metal enclosures */
+.bc-pedalboard-split .bc-pedalboard-split-unit
+{
+  flex: none;
+  gap: 0.6em;
+  width: 8em;
+  height: 13em;
+  margin: 0 1.0625em;
+  border-radius: 0.6em;
+  color: var(--bc-pedalboard-split-text);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 25%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0.25)),
+    var(--bc-pedalboard-split-color);
+  box-shadow: inset 0 0 0 0.0625em rgba(0, 0, 0, 0.25), inset 0 0.125em 0 rgba(255, 255, 255, 0.35), 0 0.625em 1.375em rgba(0, 0, 0, 0.35), 0 0.125em 0.25em rgba(0, 0, 0, 0.3);
+}
+.bc-pedalboard-split .bc-pedalboard-split-name
+{
+  font-size: 0.95em;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.bc-pedalboard-split .bc-pedalboard-split-switches
+{
+  gap: 0.9em;
+}
+.bc-pedalboard-split .bc-pedalboard-split-channel
+{
+  gap: 0.45em;
+}
+.bc-pedalboard-split .bc-pedalboard-split-led
+{
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--bc-pedalboard-split-led), black 45%), color-mix(in srgb, var(--bc-pedalboard-split-led), black 80%) 70%);
+  box-shadow: 0 0 0 0.11em rgba(0, 0, 0, 0.35);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.bc-pedalboard-split .bc-pedalboard-split-led.bc-pedalboard-split-led-on
+{
+  background: radial-gradient(circle at 40% 35%, color-mix(in srgb, var(--bc-pedalboard-split-led), white 75%), var(--bc-pedalboard-split-led) 40%, color-mix(in srgb, var(--bc-pedalboard-split-led), black 40%) 80%);
+  box-shadow: 0 0 0 0.11em rgba(0, 0, 0, 0.35), 0 0 0.55em 0.15em color-mix(in srgb, var(--bc-pedalboard-split-led) 75%, transparent);
+}
+
+/* a small chrome footswitch, pressed in while its path is on */
+.bc-pedalboard-split .bc-pedalboard-split-switch
+{
+  position: relative;
+  width: 2.5em;
+  height: 2.5em;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.55) 0 62%, rgba(0, 0, 0, 0.15) 70%, transparent 74%);
+  cursor: pointer;
+}
+.bc-pedalboard-split .bc-pedalboard-split-switch:disabled
+{
+  cursor: default;
+}
+.bc-pedalboard-split .bc-pedalboard-split-switch-cap
+{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.6em;
+  height: 1.6em;
+  margin: -0.8em 0 0 -0.8em;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 36%, rgba(255, 255, 255, 0.95) 0 10%, rgba(255, 255, 255, 0) 38%),
+    radial-gradient(circle at 50% 50%, #e9e9e9 0 52%, #b9b9b9 70%, #8e8e8e 86%, #6a6a6a 100%);
+  box-shadow:
+    inset 0 0.1em 0.05em rgba(255, 255, 255, 0.9),
+    inset 0 -0.15em 0.15em rgba(0, 0, 0, 0.35),
+    0 0.15em 0 #5e5e5e,
+    0 0.25em 0.25em rgba(0, 0, 0, 0.45);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.bc-pedalboard-split .bc-pedalboard-split-switch-on .bc-pedalboard-split-switch-cap
+{
+  transform: translateY(0.1em);
+  box-shadow:
+    inset 0 0.1em 0.05em rgba(255, 255, 255, 0.75),
+    inset 0 -0.1em 0.15em rgba(0, 0, 0, 0.4),
+    0 0.05em 0 #5e5e5e,
+    0 0.1em 0.1em rgba(0, 0, 0, 0.45);
+}
+.bc-pedalboard-split .bc-pedalboard-split-switch:focus-visible
+{
+  box-shadow: 0 0 0 0.15em var(--bc-pedalboard-split-text);
+}
+.bc-pedalboard-split .bc-pedalboard-split-switch-label
+{
+  font-size: 0.7em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* the mix knob, engraved in the box's lettering color, A and B at its ends */
+.bc-pedalboard-split .bc-pedalboard-split-unit .bc-knob
+{
+  --bc-knob-diameter: 3.2em;
+  width: var(--bc-knob-diameter);
+}
+.bc-pedalboard-split .bc-pedalboard-split-unit .bc-knob .bc-knob-label
+{
+  display: none;
+}
+.bc-pedalboard-split .bc-pedalboard-split-unit .bc-knob .bc-knob-dial:focus-visible
+{
+  box-shadow: 0 0 0 0.125em var(--bc-pedalboard-split-text);
+}
+.bc-pedalboard-split .bc-pedalboard-split-mix-ends
+{
+  width: 4.6em;
+  margin-top: -0.9em;
+  font-size: 0.7em;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+/* the jacks on the boxes' sides, as on the pedals: a threaded barrel out of a nut */
+.bc-pedalboard-split .bc-pedalboard-split-jack
+{
+  position: absolute;
+  width: 0.75em;
+  height: 1.125em;
+  margin-top: -0.5625em;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.25) 0 0.0625em, transparent 0.0625em 0.1875em),
+    linear-gradient(180deg, #f4f4f4, #a8a8a8 45%, #5c5c5c);
+  box-shadow: 0 0.1875em 0.25em rgba(0, 0, 0, 0.35);
+}
+.bc-pedalboard-split .bc-pedalboard-split-jack::after
+{
+  content: '';
+  position: absolute;
+  top: -0.3125em;
+  bottom: -0.3125em;
+  width: 0.3125em;
+  border-radius: 0.0625em;
+  background: linear-gradient(180deg, #e0e0e0, #9a9a9a 30%, #c8c8c8 55%, #5a5a5a);
+  box-shadow: 0 0.1875em 0.25em rgba(0, 0, 0, 0.35);
+}
+.bc-pedalboard-split .bc-pedalboard-split-jack-left
+{
+  right: calc(100% + 0.3125em);
+  border-radius: 0.1875em 0 0 0.1875em;
+}
+.bc-pedalboard-split .bc-pedalboard-split-jack-left::after
+{
+  left: 100%;
+}
+.bc-pedalboard-split .bc-pedalboard-split-jack-right
+{
+  left: calc(100% + 0.3125em);
+  border-radius: 0 0.1875em 0.1875em 0;
+}
+.bc-pedalboard-split .bc-pedalboard-split-jack-right::after
+{
+  right: 100%;
+}
+
+/* a plugged cable's plug (the board draws the cable from its outer end) */
+/* the cables behind the split (in the board's svg) take clicks when unpluggable: only the boxes and the units in the
+   paths take the pointer, not the split's own area around them */
+.bc-pedalboard-split
+{
+  pointer-events: none;
+}
+.bc-pedalboard-split .bc-pedalboard-split-unit,
+.bc-pedalboard-split .bc-pedalboard-split-path > :not(.bc-pedalboard-split)
+{
+  pointer-events: auto;
+}
+
+/* silent or disabled: the boxes faded and gray (the units in the paths do it themselves) */
+.bc-pedalboard-split.bc-pedalboard-split-silent > .bc-pedalboard-split-unit,
+.bc-pedalboard-split.bc-pedalboard-split-disabled > .bc-pedalboard-split-unit
+{
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+.bc-pedalboard-split .bc-pedalboard-split-plug-pulled
+{
+  visibility: hidden;
+}
+.bc-pedalboard-split .bc-pedalboard-split-jack-unpluggable
+{
+  cursor: pointer;
+}
+.bc-pedalboard-split .bc-pedalboard-split-plug
+{
+  position: absolute;
+  top: 50%;
+  width: 1.4em;
+  height: 0.85em;
+  margin-top: -0.425em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.3)),
+    #222;
+  box-shadow: 0 0.15em 0.25em rgba(0, 0, 0, 0.4);
+}
+.bc-pedalboard-split .bc-pedalboard-split-jack-left .bc-pedalboard-split-plug
+{
+  right: 100%;
+  border-radius: 0.35em 0.15em 0.15em 0.35em;
+  border-right: 0.2em solid #c9c9c9;
+}
+.bc-pedalboard-split .bc-pedalboard-split-jack-right .bc-pedalboard-split-plug
+{
+  left: 100%;
+  border-radius: 0.15em 0.35em 0.35em 0.15em;
+  border-left: 0.2em solid #c9c9c9;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-pedalboard-split .bc-pedalboard-split-path,
+  .bc-pedalboard-split .bc-pedalboard-split-led,
+  .bc-pedalboard-split .bc-pedalboard-split-switch-cap
+  {
+    transition: none;
+}
 }
 
 .bc-pricing-plan
@@ -12583,6 +12909,20 @@ to
     linear-gradient(180deg, #2c2c2c, #151515);
 }
 
+/* image: the artwork under the enclosure's shading, covering it, over the color (shown while it loads); the lettering
+   gets a shadow, so it stays readable on busy artwork */
+.bc-stomp-box .bc-stomp-box-body.bc-stomp-box-body-image
+{
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0.22)),
+    var(--bc-stomp-box-image) center / cover no-repeat,
+    var(--bc-stomp-box-color);
+}
+.bc-stomp-box .bc-stomp-box-body.bc-stomp-box-body-image :is(.bc-stomp-box-name, .bc-stomp-box-caption, .bc-stomp-box-jack-label, .bc-knob-label, .bc-text-field-label)
+{
+  text-shadow: 0 0.05em 0.15em rgba(0, 0, 0, 0.85), 0 0 0.5em rgba(0, 0, 0, 0.5);
+}
+
 /* an amp head: as wide as a pedal but short, centered in its row (the jacks of every unit are at its middle, so the
    cables stay level), with a handle and metal corners and its logo plate in the middle */
 .bc-stomp-box.bc-stomp-box-head,
@@ -12742,6 +13082,28 @@ button.bc-stomp-box-grille
 {
   cursor: pointer;
 }
+
+/* silent: no signal gets here (unplugged before it); dimmed and gray like disabled, but it still takes the pointer, so
+   it can be dragged */
+.bc-stomp-box.bc-stomp-box-silent
+{
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+/* disabled: gray as well as faded (the utility class only fades) */
+.bc-stomp-box.disabled
+{
+  filter: grayscale(1);
+}
+.bc-stomp-box .bc-stomp-box-plug-pulled
+{
+  visibility: hidden;
+}
+.bc-stomp-box .bc-stomp-box-jack-unpluggable
+{
+  cursor: pointer;
+}
 button.bc-stomp-box-grille:disabled
 {
   cursor: default;
@@ -12764,7 +13126,7 @@ button.bc-stomp-box-grille:disabled
 }
 
 /* the cabinet's speaker, showing through the cloth */
-/* a 4x12's two baffles: the upper one angled back (narrower at its top, foreshortened, in shade), a crease between */
+/* a 4x12's two baffles, one above the other, both facing straight out */
 .bc-stomp-box .bc-stomp-box-baffle
 {
   display: flex;
@@ -12772,21 +13134,6 @@ button.bc-stomp-box-grille:disabled
   justify-content: space-evenly;
   width: 100%;
   flex: 1 1 0;
-}
-.bc-stomp-box .bc-stomp-box-baffle-top
-{
-  flex-grow: 0.85;
-  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.08));
-  box-shadow: inset 0 -0.12em 0 rgba(0, 0, 0, 0.5);
-}
-.bc-stomp-box .bc-stomp-box-baffle-top .bc-stomp-box-speaker
-{
-  transform: scaleY(0.82);
-}
-.bc-stomp-box .bc-stomp-box-baffle-bottom
-{
-  border-top: 0.08em solid rgba(255, 255, 255, 0.12);
 }
 .bc-stomp-box .bc-stomp-box-speaker
 {
@@ -12906,6 +13253,19 @@ button.bc-stomp-box-grille:disabled
     radial-gradient(ellipse 30% 20% at 0% 100%, rgba(40, 30, 20, 0.25), transparent 70%),
     radial-gradient(ellipse 30% 20% at 100% 100%, rgba(40, 30, 20, 0.2), transparent 70%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0.22)),
+    var(--bc-stomp-box-color);
+}
+
+/* battle-worn artwork: the same boot wear and grime over the image (the chips, scratches and rubbed edges of ::before
+   and ::after lie on it anyway) */
+.bc-stomp-box .bc-stomp-box-body.bc-stomp-box-worn.bc-stomp-box-body-image
+{
+  background:
+    radial-gradient(ellipse 38% 16% at 50% 84%, rgba(60, 50, 40, 0.28), rgba(200, 200, 190, 0.18) 55%, transparent 75%),
+    radial-gradient(ellipse 30% 20% at 0% 100%, rgba(40, 30, 20, 0.25), transparent 70%),
+    radial-gradient(ellipse 30% 20% at 100% 100%, rgba(40, 30, 20, 0.2), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0.22)),
+    var(--bc-stomp-box-image) center / cover no-repeat,
     var(--bc-stomp-box-color);
 }
 

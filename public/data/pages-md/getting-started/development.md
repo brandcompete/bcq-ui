@@ -35,7 +35,7 @@ The repository holds three things: the component library in <code>src/bcq-ui/</c
 - <code>resolver.js</code> and <code>resolver.d.ts</code>: the resolver for <code>unplugin-vue-components</code>, so apps import only the components and directives their templates use (<code>npm run bcq:resolver</code>)
 - <code>ai/</code>: the reference for AI coding assistants (<code>npm run bcq:ai-docs</code>)
 
-Before building, it checks the components' local registrations (<code>npm run bcq:registrations</code>) and stops if one is missing.
+Before building, it checks the components' local registrations (<code>npm run bcq:registrations</code>) and stops if one is missing. Last, it brings the <code>create becquerel</code> project template in <code>create-becquerel/template/</code> in line with the library: its Becquerel UI version and its copy of <code>variables.css</code>.
 
 Every file in <code>lib/</code> starts with a header holding the library name, version and license, taken from <code>package.json</code>, so rebuild after changing the version.
 ## Tools

@@ -2275,6 +2275,26 @@ export interface BcPedalboardProps {
   size?: string
   /** @default null */
   surface?: string | boolean
+  /** @default false */
+  unpluggable?: boolean
+  unplugged?: any[]
+}
+export interface BcPedalboardSplitProps {
+  /** @default '#3a3f47' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  labels?: Record<string, any>
+  /** @default '#3ddc84' */
+  ledColor?: string
+  /** @default 5 */
+  mix?: number
+  /** @default 'both' */
+  mode?: string
+  model?: string
+  name?: string
+  /** @default '#f2f2f2' */
+  textColor?: string
 }
 export interface BcPopoverProps {
   anchor?: any
@@ -3023,6 +3043,7 @@ export interface BcStompBoxProps {
   expression?: number
   /** @default 'latch' */
   footswitch?: string
+  image?: string
   /** @default false */
   inert?: boolean
   /** @default true */
@@ -3812,6 +3833,7 @@ export interface BcqComponentDefaults {
   BcPager?: Partial<BcPagerProps>
   BcParticles?: Partial<BcParticlesProps>
   BcPedalboard?: Partial<BcPedalboardProps>
+  BcPedalboardSplit?: Partial<BcPedalboardSplitProps>
   BcPopover?: Partial<BcPopoverProps>
   BcPricingPlan?: Partial<BcPricingPlanProps>
   BcPricingTable?: Partial<BcPricingTableProps>
@@ -4093,6 +4115,11 @@ declare module 'vue' {
       'onUpdate:emptySlots'?: (...args: any[]) => any
       'onUpdate:gaps'?: (...args: any[]) => any
       'onUpdate:selectedSlot'?: (...args: any[]) => any
+      'onUpdate:unplugged'?: (...args: any[]) => any
+    }>
+    BcPedalboardSplit: DefineComponent<BcPedalboardSplitProps & {
+      'onUpdate:mix'?: (...args: any[]) => any
+      'onUpdate:mode'?: (...args: any[]) => any
     }>
     BcPopover: DefineComponent<BcPopoverProps & {
       'onUpdate:visible'?: (...args: any[]) => any
@@ -4342,6 +4369,7 @@ export declare const BcOtpInput: GlobalComponents['BcOtpInput']
 export declare const BcPager: GlobalComponents['BcPager']
 export declare const BcParticles: GlobalComponents['BcParticles']
 export declare const BcPedalboard: GlobalComponents['BcPedalboard']
+export declare const BcPedalboardSplit: GlobalComponents['BcPedalboardSplit']
 export declare const BcPopover: GlobalComponents['BcPopover']
 export declare const BcPricingPlan: GlobalComponents['BcPricingPlan']
 export declare const BcPricingTable: GlobalComponents['BcPricingTable']

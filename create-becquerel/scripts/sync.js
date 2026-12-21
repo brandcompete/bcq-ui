@@ -1,7 +1,8 @@
 // Syncs the template with the Becquerel UI library in this repository:
 // - sets the @martin.ivanov.brandcompete/bcq-ui version in template/package.json to ^<library version>
 // - copies lib/variables.css to template/src/styles/variables.css
-// Runs automatically before `npm publish` (prepublishOnly); run it manually with `npm run sync`.
+// Runs automatically at the end of the library's `npm run build:bundle` (so the release commit has it) and before
+// this package's `npm publish` (prepublishOnly); run it manually with `npm run sync`.
 import { readFileSync, writeFileSync, copyFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'

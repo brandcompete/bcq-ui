@@ -8,8 +8,12 @@
     :style="componentStyle">
     <!-- the jacks on the sides: with direction ltr the input on the left and the output on the right, with rtl the other
          way round (as on real pedals, seen from above) -->
-    <span v-if="hasJack(sides.left)" :class="[`${baseCss}-jack`, `${baseCss}-jack-left`]" aria-hidden="true">
-      <span v-if="isPlugged(sides.left)" :ref="`${sides.left}Plug`" :class="[`${baseCss}-plug`]" />
+    <span v-if="hasJack(sides.left)" :class="[`${baseCss}-jack`, `${baseCss}-jack-left`, isPlugTarget(sides.left) ? `${baseCss}-jack-unpluggable` : null]" :title="jackTitle(sides.left)"
+      aria-hidden="true"
+      @click="togglePlug(sides.left)"
+      @pointerenter="showPlugTip(sides.left, $event)"
+      @pointerleave="hidePlugTip">
+      <span v-if="isPlugged(sides.left)" :ref="`${sides.left}Plug`" :class="[`${baseCss}-plug`, isPulled(sides.left) ? `${baseCss}-plug-pulled` : null]" />
     </span>
     <div v-aspect-ratio="currentAspectRatio" :class="bodyCssClasses" @pointerdown="onBodyPointerDown">
       <span v-for="screw in SCREWS" :key="screw" :class="[`${baseCss}-screw`, `${baseCss}-screw-${screw}`]" aria-hidden="true" />
@@ -39,7 +43,7 @@
           :defaults="KNOB_DEFAULTS"
           :knob-props="knobProps"
           :ticks="ticks"
-          :disabled="disabled || !!control.disabled"
+          :disabled="currentDisabled || !!control.disabled"
           :value="currentValues[controlKey(control, index)]"
           @input="onControlInput(control, index, $event)"
           @change="onControlChange(control, index, $event)" />
@@ -53,14 +57,14 @@
         v-if="isExpression"
         ref="treadle"
         role="slider"
-        :tabindex="disabled || inert ? null : 0"
+        :tabindex="currentDisabled || inert ? null : 0"
         :aria-label="treadleLabel"
         aria-orientation="vertical"
         aria-valuemin="0"
         aria-valuemax="100"
         :aria-valuenow="currentExpression"
         :aria-valuetext="`${currentExpression}%`"
-        :aria-disabled="disabled ? 'true' : null"
+        :aria-disabled="currentDisabled ? 'true' : null"
         :aria-haspopup="hasDialog ? 'dialog' : null"
         :aria-keyshortcuts="hasDialog ? 'Enter' : null"
         data-no-swipe=""
@@ -90,7 +94,7 @@
           :aria-haspopup="hasDialog ? 'dialog' : null"
           :aria-label="hasDialog ? dialogLabel : null"
           :aria-keyshortcuts="hasDialog && chain ? chain.pedalShortcuts : null"
-          :disabled="hasDialog && disabled ? true : null"
+          :disabled="hasDialog && currentDisabled ? true : null"
           :class="[`${baseCss}-grille`, `${baseCss}-head-front`, 'relative', 'w-full']"
           @click="hasDialog ? openDialog() : null"
           @keydown="moveByKey">
@@ -106,11 +110,11 @@
           :aria-haspopup="hasDialog ? 'dialog' : null"
           :aria-label="hasDialog ? dialogLabel : null"
           :aria-keyshortcuts="hasDialog && chain ? chain.pedalShortcuts : null"
-          :disabled="hasDialog && disabled ? true : null"
+          :disabled="hasDialog && currentDisabled ? true : null"
           :class="[`${baseCss}-grille`, 'relative', 'w-full']"
           @click="hasDialog ? openDialog() : null"
           @keydown="moveByKey">
-          <!-- a slanted 4x12: the upper baffle angled back, two speakers on each baffle -->
+          <!-- a straight 4x12: two speakers on each of its two baffles -->
           <span v-for="baffle in ['top', 'bottom']" :key="baffle" :class="[`${baseCss}-baffle`, `${baseCss}-baffle-${baffle}`]" aria-hidden="true">
             <span v-for="speaker in 2" :key="speaker" :class="[`${baseCss}-speaker`]" />
           </span>
@@ -123,7 +127,7 @@
         :type="hasDialog ? 'button' : null"
         :aria-haspopup="hasDialog ? 'dialog' : null"
         :aria-label="hasDialog ? dialogLabel : null"
-        :disabled="hasDialog && disabled ? true : null"
+        :disabled="hasDialog && currentDisabled ? true : null"
         :class="[`${baseCss}-title`, hasDialog ? `${baseCss}-title-button` : null]"
         @click="hasDialog ? openDialog() : null">
         <slot>
@@ -140,7 +144,7 @@
             type="button"
             :class="[`${baseCss}-switch`, `${baseCss}-switch-tap`]"
             :aria-label="tapLabel"
-            :disabled="disabled"
+            :disabled="currentDisabled"
             @click="tap">
             <span :class="[`${baseCss}-switch-nut`]" aria-hidden="true" />
             <span :class="[`${baseCss}-switch-cap`]" aria-hidden="true" />
@@ -153,7 +157,7 @@
           :aria-pressed="currentOn ? 'true' : 'false'"
           :aria-label="switchLabel"
           :aria-keyshortcuts="chain ? chain.pedalShortcuts : null"
-          :disabled="disabled"
+          :disabled="currentDisabled"
           @click="onSwitchClick"
           @pointerdown="onSwitchDown"
           @pointerup="onSwitchUp"
@@ -167,8 +171,12 @@
       </div>
       <span v-if="tapTempo" role="status" :class="['sr-only']" v-text="tempoStatus" />
     </div>
-    <span v-if="hasJack(sides.right)" :class="[`${baseCss}-jack`, `${baseCss}-jack-right`]" aria-hidden="true">
-      <span v-if="isPlugged(sides.right)" :ref="`${sides.right}Plug`" :class="[`${baseCss}-plug`]" />
+    <span v-if="hasJack(sides.right)" :class="[`${baseCss}-jack`, `${baseCss}-jack-right`, isPlugTarget(sides.right) ? `${baseCss}-jack-unpluggable` : null]" :title="jackTitle(sides.right)"
+      aria-hidden="true"
+      @click="togglePlug(sides.right)"
+      @pointerenter="showPlugTip(sides.right, $event)"
+      @pointerleave="hidePlugTip">
+      <span v-if="isPlugged(sides.right)" :ref="`${sides.right}Plug`" :class="[`${baseCss}-plug`, isPulled(sides.right) ? `${baseCss}-plug-pulled` : null]" />
     </span>
     <!-- the controls, in a dialog teleported out of the chain (whose isolation would trap its z-index); its content
          carries the pedal's classes and colors, so the controls look as on a pedal, at md size. The controls' markup
@@ -195,7 +203,7 @@
                 type="button"
                 :aria-pressed="currentOn ? 'true' : 'false'"
                 :aria-label="switchLabel"
-                :disabled="disabled"
+                :disabled="currentDisabled"
                 :class="[`${baseCss}-power`]"
                 @click="toggle">
                 <span :class="[`${baseCss}-power-rocker`]" aria-hidden="true" />
@@ -209,7 +217,7 @@
               :defaults="KNOB_DEFAULTS"
               :knob-props="knobProps"
               :ticks="ticks"
-              :disabled="disabled || !!control.disabled"
+              :disabled="currentDisabled || !!control.disabled"
               :value="currentValues[controlKey(control, index)]"
               @input="onControlInput(control, index, $event)"
               @change="onControlChange(control, index, $event)" />
@@ -409,6 +417,13 @@ export default {
     }
   },
   computed: {
+    // no signal gets here (a cable before it is unplugged on the board): disabled, but it can still be moved
+    silent () {
+      return !!this.chain?.isSilent && this.chain.isSilent(this.id)
+    },
+    currentDisabled () {
+      return this.disabled || this.silent
+    },
     currentLabels () {
       return {
         ...DEFAULT_LABELS,
@@ -535,6 +550,9 @@ export default {
         style['--bc-stomp-box-text-dark'] = text
       }
       style['--bc-stomp-box-led'] = this.ledColor
+      if (this.hasImage) {
+        style['--bc-stomp-box-image'] = this.imageValue
+      }
       // one beat, for the LED blinking at the tempo
       if (this.currentTempo > 0) {
         style['--bc-stomp-box-beat'] = `${Math.round(60000 / this.currentTempo)}ms`
@@ -551,16 +569,27 @@ export default {
         this.isAmp ? `${baseCss}-head` : null,
         this.isCabinet ? `${baseCss}-cab` : null,
         this.disabled && !this.inert ? 'disabled' : null,
+        this.silent && !this.disabled ? `${baseCss}-silent` : null,
         'inline-flex',
         'align-items-start',
         'vertical-align-top'
       ]
+    },
+    // image: a pedal's enclosure painted with artwork (not an amp's or cabinet's tolex)
+    hasImage () {
+      return !!this.image && !this.isAmp && !this.isCabinet
+    },
+    // a URL becomes url("..."); a CSS image (url(), a gradient, image-set()) is used as it is
+    imageValue () {
+      const image = String(this.image).trim()
+      return /^[a-z-]+\(/i.test(image) ? image : `url("${image.replace(/"/g, '%22')}")`
     },
     bodyCssClasses () {
       const baseCss = this.baseCss
       return [
         `${baseCss}-body`,
         this.isAmp || this.isCabinet ? `${baseCss}-body-${this.type}` : null,
+        this.hasImage ? `${baseCss}-body-image` : null,
         this.battleWorn ? `${baseCss}-worn` : null,
         this.battleWorn ? `${baseCss}-wear-${this.wearPattern}` : null,
         'relative',
@@ -612,6 +641,9 @@ export default {
           'momentary'
         ].includes(value)
       }
+    },
+    image: {
+      type: String
     },
     inert: {
       type: Boolean,
@@ -732,6 +764,31 @@ export default {
     hasJack (side) {
       return side === 'input' ? this.inputJack : this.outputJack
     },
+    // unpluggable: a click on the plug in the jack a cable goes into (or on the empty jack) pulls it or plugs it in;
+    // mouse only, the board's cables are the keyboard's way
+    isPlugTarget (side) {
+      return !!this.chain?.isPlugTarget && this.chain.isPlugTarget(this.id, side)
+    },
+    togglePlug (side) {
+      if (this.isPlugTarget(side)) {
+        this.chain.togglePlug(this.id, side)
+      }
+    },
+    // what a click on the jack does: the app's tooltip, else the native title
+    jackTitle (side) {
+      return this.chain?.nativeTips && this.chain.plugTip ? this.chain.plugTip(this.id, side) : null
+    },
+    showPlugTip (side, $event) {
+      if (this.isPlugTarget(side)) {
+        this.chain.showPlugTip(this.id, side, $event.currentTarget)
+      }
+    },
+    hidePlugTip () {
+      this.chain?.hideTip?.()
+    },
+    isPulled (side) {
+      return !!this.chain?.isPulled && this.chain.isPulled(this.id, side)
+    },
     isPlugged (side) {
       return !!this.chain && this.chain.isPlugged(this.id, side)
     },
@@ -805,7 +862,7 @@ export default {
       }
     },
     isTreadleInteractive () {
-      return !this.disabled && !this.inert
+      return !this.currentDisabled && !this.inert
     },
     onTreadleDown ($event) {
       if (!this.isTreadleInteractive() || ($event.pointerType === 'mouse' && $event.button !== 0)) {
@@ -900,7 +957,7 @@ export default {
       this.dialogVisible = true
     },
     toggle () {
-      if (this.disabled || this.inert) {
+      if (this.currentDisabled || this.inert) {
         return
       }
       this.setOn(!this.currentOn)
@@ -928,7 +985,7 @@ export default {
       }
     },
     onSwitchDown ($event) {
-      if (this.disabled || this.inert || ($event.pointerType === 'mouse' && $event.button !== 0)) {
+      if (this.currentDisabled || this.inert || ($event.pointerType === 'mouse' && $event.button !== 0)) {
         return
       }
       this.startHold()
@@ -951,7 +1008,18 @@ export default {
         this.chain.removePedal(this.registration)
         return true
       }
-      if (!this.chain?.reorderable || !$event.altKey || !['ArrowLeft', 'ArrowRight'].includes($event.key)) {
+      if (!this.chain?.reorderable || !$event.altKey) {
+        return false
+      }
+      // in a split, Alt + up or down moves the pedal to the other path
+      if (['ArrowUp', 'ArrowDown'].includes($event.key)) {
+        if (!this.chain.movePedalToOtherPath(this.registration)) {
+          return false
+        }
+        $event.preventDefault()
+        return true
+      }
+      if (!['ArrowLeft', 'ArrowRight'].includes($event.key)) {
         return false
       }
       $event.preventDefault()
@@ -1072,6 +1140,21 @@ export default {
   background:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E"),
     linear-gradient(180deg, #2c2c2c, #151515);
+}
+
+/* image: the artwork under the enclosure's shading, covering it, over the color (shown while it loads); the lettering
+   gets a shadow, so it stays readable on busy artwork */
+.bc-stomp-box .bc-stomp-box-body.bc-stomp-box-body-image
+{
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0.22)),
+    var(--bc-stomp-box-image) center / cover no-repeat,
+    var(--bc-stomp-box-color);
+}
+
+.bc-stomp-box .bc-stomp-box-body.bc-stomp-box-body-image :is(.bc-stomp-box-name, .bc-stomp-box-caption, .bc-stomp-box-jack-label, .bc-knob-label, .bc-text-field-label)
+{
+  text-shadow: 0 0.05em 0.15em rgba(0, 0, 0, 0.85), 0 0 0.5em rgba(0, 0, 0, 0.5);
 }
 
 /* an amp head: as wide as a pedal but short, centered in its row (the jacks of every unit are at its middle, so the
@@ -1247,6 +1330,30 @@ button.bc-stomp-box-grille
   cursor: pointer;
 }
 
+/* silent: no signal gets here (unplugged before it); dimmed and gray like disabled, but it still takes the pointer, so
+   it can be dragged */
+.bc-stomp-box.bc-stomp-box-silent
+{
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
+/* disabled: gray as well as faded (the utility class only fades) */
+.bc-stomp-box.disabled
+{
+  filter: grayscale(1);
+}
+
+.bc-stomp-box .bc-stomp-box-plug-pulled
+{
+  visibility: hidden;
+}
+
+.bc-stomp-box .bc-stomp-box-jack-unpluggable
+{
+  cursor: pointer;
+}
+
 button.bc-stomp-box-grille:disabled
 {
   cursor: default;
@@ -1271,7 +1378,7 @@ button.bc-stomp-box-grille:disabled
 }
 
 /* the cabinet's speaker, showing through the cloth */
-/* a 4x12's two baffles: the upper one angled back (narrower at its top, foreshortened, in shade), a crease between */
+/* a 4x12's two baffles, one above the other, both facing straight out */
 .bc-stomp-box .bc-stomp-box-baffle
 {
   display: flex;
@@ -1279,24 +1386,6 @@ button.bc-stomp-box-grille:disabled
   justify-content: space-evenly;
   width: 100%;
   flex: 1 1 0;
-}
-
-.bc-stomp-box .bc-stomp-box-baffle-top
-{
-  flex-grow: 0.85;
-  clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.08));
-  box-shadow: inset 0 -0.12em 0 rgba(0, 0, 0, 0.5);
-}
-
-.bc-stomp-box .bc-stomp-box-baffle-top .bc-stomp-box-speaker
-{
-  transform: scaleY(0.82);
-}
-
-.bc-stomp-box .bc-stomp-box-baffle-bottom
-{
-  border-top: 0.08em solid rgba(255, 255, 255, 0.12);
 }
 
 .bc-stomp-box .bc-stomp-box-speaker
@@ -1426,6 +1515,19 @@ button.bc-stomp-box-grille:disabled
     radial-gradient(ellipse 30% 20% at 0% 100%, rgba(40, 30, 20, 0.25), transparent 70%),
     radial-gradient(ellipse 30% 20% at 100% 100%, rgba(40, 30, 20, 0.2), transparent 70%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0.22)),
+    var(--bc-stomp-box-color);
+}
+
+/* battle-worn artwork: the same boot wear and grime over the image (the chips, scratches and rubbed edges of ::before
+   and ::after lie on it anyway) */
+.bc-stomp-box .bc-stomp-box-body.bc-stomp-box-worn.bc-stomp-box-body-image
+{
+  background:
+    radial-gradient(ellipse 38% 16% at 50% 84%, rgba(60, 50, 40, 0.28), rgba(200, 200, 190, 0.18) 55%, transparent 75%),
+    radial-gradient(ellipse 30% 20% at 0% 100%, rgba(40, 30, 20, 0.25), transparent 70%),
+    radial-gradient(ellipse 30% 20% at 100% 100%, rgba(40, 30, 20, 0.2), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 22%, rgba(0, 0, 0, 0) 75%, rgba(0, 0, 0, 0.22)),
+    var(--bc-stomp-box-image) center / cover no-repeat,
     var(--bc-stomp-box-color);
 }
 

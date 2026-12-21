@@ -12,22 +12,51 @@
       :width="box.width"
       :height="box.height"
       :viewBox="`0 0 ${box.width} ${box.height}`"
-      aria-hidden="true"
-      :class="[`${baseCss}-cables`]">
-      <g v-for="cable in cablePaths" :key="cable.key">
+      :aria-hidden="unpluggable ? null : 'true'"
+      :role="unpluggable ? 'group' : null"
+      :aria-label="unpluggable ? currentLabels.cables : null"
+      :class="[`${baseCss}-cables`, unpluggable ? `${baseCss}-cables-unpluggable` : null]">
+      <g v-for="cable in cablePaths" :key="cable.key" :class="[cable.muted ? `${baseCss}-cable-muted` : null, cable.pulled ? `${baseCss}-cable-pulled` : null]">
         <path :d="cable.d" :stroke-width="cableWidth" :style="{ stroke: cable.color }" :class="[`${baseCss}-cable`]" />
         <path :d="cable.d" :stroke-width="cableWidth / 4" :transform="`translate(0 ${-cableWidth / 5})`" :class="[`${baseCss}-cable-shine`]" />
         <!-- signal-flow: pulses running along the cable in the signal's direction, in the color of the last pedal that
-             is on before it -->
+             is on before it (none in a muted path of a split) -->
         <path
-          v-if="signalFlow"
+          v-if="signalFlow && cable.flow"
           :d="cable.d"
           :stroke-width="cableWidth * 0.4"
           :stroke-dasharray="`${flowDash} ${flowGap}`"
           :style="{ stroke: cable.flow, '--bc-pedalboard-flow-period': `${flowDash + flowGap}px` }"
           :class="[`${baseCss}-cable-flow`]" />
+        <!-- an unplugged cable's loose plug, hanging from its end -->
+        <g v-if="cable.plug" :transform="`translate(${cable.plug.x} ${cable.plug.y})`" aria-hidden="true" :class="[`${baseCss}-loose-plug`]">
+          <rect :x="-cableWidth * 0.55" :y="0" :width="cableWidth * 1.1" :height="cableWidth * 1.6" :rx="cableWidth * 0.2" />
+          <rect :x="-cableWidth * 0.2" :y="cableWidth * 1.6" :width="cableWidth * 0.4" :height="cableWidth * 1.2" :rx="cableWidth * 0.15" :class="[`${baseCss}-loose-plug-tip`]" />
+        </g>
+        <!-- unpluggable: a wide invisible stroke to click (or a switch for the keyboard, one Tab stop, arrows between
+             the cables): plugged in or pulled out -->
+        <path
+          v-if="unpluggable"
+          :d="cable.d"
+          :stroke-width="Math.max(cableWidth * 3, 12)"
+          role="switch"
+          :aria-checked="cable.pulled ? 'false' : 'true'"
+          :aria-label="cable.label"
+          :tabindex="cable.key === cableFocusKey ? 0 : -1"
+          :data-cable="cable.key"
+          :class="[`${baseCss}-cable-hit`]"
+          @click="onCableClick($event, cable)"
+          @keydown="onCableKeydown($event, cable)"
+          @pointerenter="showCableTip(cable, $event)"
+          @pointerleave="hideTip"
+          @focus="showCableTip(cable)"
+          @blur="hideTip">
+          <title v-if="nativeTips">{{ tipText(cable.label, cable.pulled) }}</title>
+        </path>
       </g>
     </svg>
+    <!-- unpluggable: where the app's bc-tooltip points for a cable (the pointer, or the cable's middle on focus) -->
+    <span v-if="unpluggable" ref="tipAnchor" :class="[`${baseCss}-tip-anchor`, 'absolute']" :style="tipAnchorStyle" aria-hidden="true" />
     <!-- with end-cables: the source (a guitar) and the destination (a stereo) at the chain's edges, where the lead
          cables start and end -->
     <button
@@ -43,6 +72,8 @@
     </button>
     <!-- reorderable: where the dragged pedal will land -->
     <span v-if="dropZone" :class="[`${baseCss}-slot-box`, `${baseCss}-drop-zone`, 'absolute']" :style="dropZone" aria-hidden="true" />
+    <!-- reorderable with a split: a bar where the dragged unit will go (in the chain or in a path) -->
+    <span v-if="dropMarker" :class="[`${baseCss}-drop-marker`, 'absolute']" :style="dropMarker" aria-hidden="true" />
     <slot />
     <!-- empty places, as large as a pedal, numbered by their place on the board: after the pedals (empty-slots) and
          where a pedal was removed; the empty slot can fill them (e.g. an add button). While a pedal is dragged in from
@@ -90,12 +121,24 @@ import BcContainer from '../container/container.vue'
 import BcIcon from '../icon/icon.vue'
 
 const DEFAULT_LABELS = {
+  cable: 'Cable into {name}',
+  cables: 'Cables',
   chain: 'Effect chain',
   input: 'Input',
   output: 'Output',
+  outputCable: 'Cable to the output',
+  plugTip: '{cable}: click to plug it in',
   remove: 'Drop here to remove',
-  slot: 'Empty slot {number}'
+  slot: 'Empty slot {number}',
+  unplugTip: '{cable}: click to pull it out'
 }
+
+// the tooltips' text goes to the app's bc-tooltip as HTML
+const escapeHtml = text => String(text).replace(/[&<>"']/g, character => `&#${character.charCodeAt(0)};`)
+
+// an unplugged cable: how far its loose end hangs out and down from the plug it still hangs on, in em
+const HANG_OUT = 2.5
+const HANG_DOWN = 4
 
 // the input and output icons: their size and the distance of their centers from the chain's edges, in em
 const END_SIZE = 4.5
@@ -105,11 +148,18 @@ const END_INSET = 3
 // narrower boards scale the em base down so one fits (fitScale)
 const UNIT_WIDTH = 15.125
 
+// a split's two boxes with their jacks (8em + 2 × 1.0625em each) and the gaps beside its paths (2 × 3.5em), and the
+// least width of its paths, in em (bc-pedalboard-split's CSS)
+const SPLIT_BOXES_WIDTH = 27.25
+const SPLIT_PATHS_WIDTH = 6
+
 // the cables, in units of the chain's font size (the pedals are sized in em too): width, how far a cable to the next
 // row runs out beside the row, and the radius of its corners
 const CABLE_WIDTH = 0.65
 const TURN_OUT = 1.25
 const CORNER_RADIUS = 0.75
+// a split's second cable stepping the same way steps out this many times TURN_OUT
+const BRANCH_STAGGER = 1.9
 // signal-flow: the pulses' length and the space between them
 const FLOW_DASH = 0.5
 const FLOW_GAP = 2.5
@@ -135,6 +185,14 @@ function roundedPath (points, radius) {
   return [`M ${round(start[0])} ${round(start[1])}`, ...corners, `L ${round(end[0])} ${round(end[1])}`].join(' ')
 }
 
+// sorts registered pedals and splits by their elements' DOM order (the signal order)
+function domOrder (a, b) {
+  return a.element().compareDocumentPosition(b.element()) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+}
+
+// the two paths of a split
+const PATHS = ['a', 'b']
+
 // the boards the pedals can stand on (the surface prop), all drawn in CSS
 const SURFACES = ['slats', 'velcro', 'wood', 'perforated', 'rails', 'flight-case', 'diamond-plate', 'stage', 'the-shining']
 
@@ -158,6 +216,11 @@ export default {
       baseCss: this.componentBaseCss('pedalboard'),
       // { id, element (), jacks (), plug (side), outward (side) } per pedal (bc-stomp-box), in DOM order = signal order
       pedals: [],
+      // { id, split: true, element (), jacks (), plug (port), outward (port), isActive (path), info () } per
+      // bc-pedalboard-split, in DOM order
+      splits: [],
+      // the units' ids in DOM order: the app moving a split changes no array, so units() depends on this
+      unitOrder: '',
       box: {
         width: 0,
         height: 0
@@ -170,6 +233,18 @@ export default {
       reorder: null,
       // the placeholder in the dragged pedal's slot: its style
       dropZone: null,
+      // with a split: the bar where the dragged unit will go
+      dropMarker: null,
+      // mirrors v-model:unplugged: the cables pulled out, by the jack they went into (cableName())
+      currentUnplugged: [...this.unplugged],
+      // unpluggable: the cable that is the Tab stop (its key)
+      cableFocus: null,
+      // unpluggable: the tooltip shown ({ id, port } for a jack, { key } for a cable, with its target), and the anchor
+      // for a cable's ({ x, y } in the board)
+      tip: null,
+      tipAnchor: { x: 0, y: 0 },
+      // without the app's bc-tooltip, the cables and jacks get native titles
+      nativeTips: true,
       // empty places between pedals (0-based places on the board, left by removed or moved pedals, or set by
       // v-model:gaps); the pedals fill the other places in signal order
       gapPlaces: this.toPlaces(this.gaps),
@@ -185,7 +260,10 @@ export default {
       pedalSize: null,
       // below 1 when the board is too narrow for one pedal and its padding at its size: the factor every size of the
       // board and its pedals is scaled by (--bc-pedalboard-scale), so nothing gets squeezed
-      fitScale: 1
+      fitScale: 1,
+      // the width the widest split needs at least (its boxes and its widest unit) at scale 1 with the board's padding
+      // (px), so columns doesn't make it scale down
+      splitWidth: 0
     }
   },
   emits: [
@@ -198,9 +276,14 @@ export default {
     'reorder',
     'update:empty-slots',
     'update:gaps',
-    'update:selected-slot'
+    'update:selected-slot',
+    'update:unplugged'
   ],
   watch: {
+    unplugged () {
+      this.currentUnplugged = [...this.unplugged]
+      this.scheduleMeasure()
+    },
     emptySlots () {
       this.currentEmptySlots = this.emptySlots
     },
@@ -234,6 +317,26 @@ export default {
     }
   },
   computed: {
+    // the chain's units in signal order: the pedals and splits that aren't in a split's path (a split holds the units
+    // of its paths); each one is a flex item of the board, with a place on it
+    units () {
+      if (!this.splits.length) {
+        return this.pedals
+      }
+      // read for the dependency: sortPedals() updates it when the DOM order changed
+      this.unitOrder // eslint-disable-line no-unused-expressions
+      return [...this.pedals, ...this.splits].filter(node => !this.listOf(node)).sort(domOrder)
+    },
+    // the cables in signal order, from which the jacks get their plugs
+    links () {
+      this.unitOrder // eslint-disable-line no-unused-expressions
+      return this.buildLinks(this.units)
+    },
+    // with a split, a dragged unit doesn't push the others aside (it can go into a path, which CSS order can't show): a
+    // bar shows where it will go
+    markerMode () {
+      return this.splits.length > 0
+    },
     // the input and output icons, placed where measure() put the lead cables' ends
     ends () {
       const icons = { input: this.inputIcon, output: this.outputIcon }
@@ -260,7 +363,7 @@ export default {
     // order. With a pedal dragged in from outside between two pedals, its placeholder takes a place too
     slotEntries () {
       const phantom = this.insert?.to ?? null
-      const count = this.pedals.length + (phantom === null ? 0 : 1)
+      const count = this.units.length + (phantom === null ? 0 : 1)
       const places = this.placesFor(count)
       const phantomPlace = phantom === null ? null : places[phantom]
       const total = Math.max(count + this.emptySlotCount, places.length ? places[places.length - 1] + 1 : 0)
@@ -284,6 +387,7 @@ export default {
     pedalShortcuts () {
       const keys = [
         this.reorderable ? 'Alt+ArrowLeft Alt+ArrowRight' : null,
+        this.reorderable && this.markerMode ? 'Alt+ArrowUp Alt+ArrowDown' : null,
         this.removable ? 'Delete' : null
       ].filter(Boolean)
       return keys.length ? keys.join(' ') : null
@@ -303,6 +407,49 @@ export default {
         width: `${size.bodyWidth}px`,
         height: `${size.bodyHeight}px`
       }
+    },
+    // the units no signal gets to (unplugged): the ids whose input jack gets none, walking the cables in signal order
+    // (a split's output has a signal while one of its active paths brings one back)
+    silentIds () {
+      const silent = new Set()
+      if (!this.currentUnplugged.length) {
+        return silent
+      }
+      const live = new Map()
+      const liveAt = end => {
+        if (!end) {
+          return true
+        }
+        if (end.node.split && end.port === 'output') {
+          return PATHS.some(path => end.node.isActive(path) && live.get(`${end.node.id}:return-${path}`))
+        }
+        if (end.node.split && end.port.startsWith('send-')) {
+          return !!live.get(`${end.node.id}:input`)
+        }
+        return !!live.get(`${end.node.id}:input`)
+      }
+      this.links.forEach(link => {
+        if (!link.to) {
+          return
+        }
+        const signal = liveAt(link.from) && !this.currentUnplugged.includes(this.cableName(link))
+        live.set(`${link.to.node.id}:${link.to.port}`, signal)
+        if (link.to.port === 'input' && !signal) {
+          silent.add(link.to.node.id)
+        }
+      })
+      return silent
+    },
+    tipAnchorStyle () {
+      return {
+        left: `${this.tipAnchor.x}px`,
+        top: `${this.tipAnchor.y}px`
+      }
+    },
+    // the Tab stop among the cables: the one last focused while it exists, else the first
+    cableFocusKey () {
+      const keys = this.cablePaths.map(cable => cable.key)
+      return keys.includes(this.cableFocus) ? this.cableFocus : keys[0] ?? null
     },
     cableWidth () {
       return round(this.unit * CABLE_WIDTH)
@@ -324,7 +471,8 @@ export default {
       const size = this.pedalSize
       if (this.columns > 0 && size) {
         const columns = Math.floor(this.columns)
-        style.maxWidth = `min(100%, ${Math.ceil(columns * size.width + (columns - 1) * size.gap + size.padding) + 1}px)`
+        const width = Math.max(Math.ceil(columns * size.width + (columns - 1) * size.gap + size.padding), Math.ceil(this.splitWidth))
+        style.maxWidth = `min(100%, ${width + 1}px)`
         style.marginLeft = 'auto'
         style.marginRight = 'auto'
       }
@@ -446,14 +594,40 @@ export default {
     surface: {
       type: [String, Boolean],
       default: null
+    },
+    // a click on a cable (or Space/Enter on it) pulls it out of the jack it goes into, or plugs it in again
+    unpluggable: {
+      type: Boolean,
+      default: false
+    },
+    // the cables pulled out, each named by the jack it went into: the unit's name (its model without one) for an input,
+    // with ':port' for a split's other jacks (e.g. 'A/B/Y:return-a'), 'output' for the cable to the output
+    unplugged: {
+      type: Array,
+      default () {
+        return []
+      }
     }
   },
   mounted () {
     if (typeof ResizeObserver !== 'undefined') {
       this.resizeObserver = new ResizeObserver(() => this.scheduleMeasure())
       this.resizeObserver.observe(this.$el)
-      this.pedals.forEach(pedal => this.resizeObserver.observe(pedal.element()))
+      ;[...this.pedals, ...this.splits].forEach(unit => this.resizeObserver.observe(unit.element()))
     }
+    // units moved in the DOM without the board re-rendering (the app renders them through a component of its own, or
+    // they move inside a split's path): the items of the board and of the path rows, not the cables' svg
+    if (typeof MutationObserver !== 'undefined') {
+      this.mutationObserver = new MutationObserver(mutations => {
+        if (mutations.some(mutation => mutation.target === this.$el || mutation.target.dataset?.bcPath)) {
+          this.sortPedals()
+          this.applyLayout()
+          this.scheduleMeasure()
+        }
+      })
+      this.mutationObserver.observe(this.$el, { childList: true, subtree: true })
+    }
+    this.hasAppTooltip()
     this.scheduleMeasure()
   },
   // the app reordered its pedals: the same components moved in the DOM without registering again
@@ -463,7 +637,9 @@ export default {
     this.scheduleMeasure()
   },
   beforeUnmount () {
+    this.hideTip()
     this.resizeObserver?.disconnect()
+    this.mutationObserver?.disconnect()
     cancelAnimationFrame(this.measureFrame)
     this.stopReorderListeners()
     this.stopInsert()
@@ -479,28 +655,332 @@ export default {
     },
     // in DOM order; sorting an array that is in order already changes nothing (no re-render)
     sortPedals () {
-      this.pedals.sort((a, b) => a.element().compareDocumentPosition(b.element()) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)
+      this.pedals.sort(domOrder)
+      this.splits.sort(domOrder)
+      if (this.splits.length) {
+        const order = [...this.pedals, ...this.splits].sort(domOrder).map(unit => {
+          const list = this.listOf(unit)
+          return list ? `${unit.id}@${list.split.id}:${list.path}` : unit.id
+        }).join(' ')
+        if (order !== this.unitOrder) {
+          this.unitOrder = order
+        }
+      }
     },
     unregisterPedal (pedal) {
       this.pedals = this.pedals.filter(item => item.id !== pedal.id)
       this.$nextTick(() => this.applyLayout())
       this.scheduleMeasure()
     },
-    // a jack gets a plug when a cable runs to it: from the neighbour in the chain (whose facing jack must exist too),
-    // or at the ends with end-cables (the guitar into the first pedal, the last pedal to the amp)
-    isPlugged (id, side) {
+    // a bc-pedalboard-split: a unit of the board whose paths hold pedals
+    registerSplit (split) {
+      this.splits.push(split)
+      this.sortPedals()
+      this.resizeObserver?.observe(split.element())
+      this.$nextTick(() => this.applyLayout())
+      this.scheduleMeasure()
+    },
+    unregisterSplit (split) {
+      this.splits = this.splits.filter(item => item.id !== split.id)
+      this.$nextTick(() => this.applyLayout())
+      this.scheduleMeasure()
+    },
+    // the list a unit is in: { split, path } for a split's path (the innermost one, splits can be nested), from the
+    // path row around it; null for the chain
+    listOf (node) {
+      if (!this.splits.length) {
+        return null
+      }
+      const row = node.element()?.parentElement?.closest('[data-bc-split]')
+      const split = row && this.$el.contains(row) && this.splits.find(item => item.id === row.dataset.bcSplit)
+      return split ? { split, path: row.dataset.bcPath } : null
+    },
+    sameList (a, b) {
+      return (!a && !b) || (!!a && !!b && a.split.id === b.split.id && a.path === b.path)
+    },
+    // the units of a list in signal order: pedals and splits (null: the chain)
+    listUnits (list) {
+      if (!list) {
+        return this.units
+      }
+      return [...this.pedals, ...this.splits].filter(node => this.sameList(this.listOf(node), list)).sort(domOrder)
+    },
+    // a path's row element
+    rowOf (list) {
+      return list.split.element().querySelector(`[data-bc-split="${list.split.id}"][data-bc-path="${list.path}"]`)
+    },
+    // a list as the events give it: the steps from the chain, [{ split, path }] with split the split's index in the
+    // list before (the app walks its data: list[split][path]); [] for the chain
+    address (list) {
+      if (!list) {
+        return []
+      }
+      const parent = this.listOf(list.split)
+      return [...this.address(parent), { split: this.listUnits(parent).findIndex(unit => unit.id === list.split.id), path: list.path }]
+    },
+    // where a unit is: { list, index } (by id: the lists hold reactive proxies of the registrations)
+    locate (node) {
+      const list = this.listOf(node)
+      return { list, index: this.listUnits(list).findIndex(unit => unit.id === node.id) }
+    },
+    // the element of a unit that is an item of its list (the unit itself, or the element the app wrapped it in)
+    itemOf (node) {
+      const list = this.listOf(node)
+      const container = list ? this.rowOf(list) : this.$el
+      let element = node.element()
+      while (element && element.parentElement !== container) {
+        element = element.parentElement
+      }
+      return element || node.element()
+    },
+    // the cables in signal order, as { key, from, to, lists } with from/to as { node, port } (a pedal's ports: input
+    // and output; a split's: input, send-a/b, return-a/b and output), from null for the lead cable from the input, to
+    // null for the one to the output; lists are the paths the cable runs in, outermost first. A split sends the signal
+    // through each path's units (splits too) back to itself
+    buildLinks (units) {
+      const links = []
+      const link = (from, to, lists) => {
+        const ends = [from, to].map(end => end ? `${end.node.id}:${end.port}` : 'edge')
+        links.push({ key: ends.join('-'), from, to, lists, list: lists[lists.length - 1] || null })
+      }
+      const walk = (list, start, lists) => {
+        let previous = start
+        list.forEach(unit => {
+          link(previous, { node: unit, port: 'input' }, lists)
+          if (unit.split) {
+            PATHS.forEach(path => {
+              const inner = [...lists, { split: unit, path }]
+              const last = walk(this.listUnits({ split: unit, path }), { node: unit, port: `send-${path}` }, inner)
+              link(last, { node: unit, port: `return-${path}` }, inner)
+            })
+          }
+          previous = { node: unit, port: 'output' }
+        })
+        return previous
+      }
+      const last = walk(units, null, [])
+      if (last) {
+        link(last, null, [])
+      }
+      return links
+    },
+    // a jack gets a plug when a cable runs to it: from the unit before it in the chain or the path (whose facing jack
+    // must exist too), or at the ends with end-cables (the guitar into the first pedal, the last one to the amp)
+    isPlugged (id, port) {
       if (!this.cables) {
         return false
       }
-      const index = this.pedals.findIndex(pedal => pedal.id === id)
-      if (index < 0 || !this.pedals[index].jacks()[side]) {
+      const matches = end => end && end.node.id === id && end.port === port
+      const link = this.links.find(item => matches(item.from) || matches(item.to))
+      if (!link) {
         return false
       }
-      const neighbour = this.pedals[side === 'input' ? index - 1 : index + 1]
-      if (!neighbour) {
-        return this.endCables
+      const own = matches(link.from) ? link.from : link.to
+      const other = own === link.from ? link.to : link.from
+      if (!own.node.jacks()[port]) {
+        return false
       }
-      return !!neighbour.jacks()[side === 'input' ? 'output' : 'input']
+      return other ? !!other.node.jacks()[other.port] : this.endCables
+    },
+    // a cable's name in v-model:unplugged: the jack it goes into (the unit's name, else its model; ':port' for a
+    // split's jacks but its input), 'output' for the cable to the output
+    cableName (link) {
+      if (!link.to) {
+        return 'output'
+      }
+      const info = link.to.node.info()
+      const name = info.name || info.model || ''
+      return link.to.port === 'input' ? name : `${name}:${link.to.port}`
+    },
+    // a jack whose cable was pulled out: its plug stays in the DOM (where the cable hangs from is measured from it), hidden
+    isPulled (id, port) {
+      if (!this.currentUnplugged.length) {
+        return false
+      }
+      const link = this.links.find(item => item.to && item.to.node.id === id && item.to.port === port)
+      return !!link && this.currentUnplugged.includes(this.cableName(link))
+    },
+    // no signal gets to the unit (a cable before it is unplugged): it is shown and works as disabled, but can be moved
+    isSilent (id) {
+      return this.silentIds.has(id)
+    },
+    // a cable's name for screen readers and tooltips: 'Cable into Overdrive', 'Cable to the output'
+    cableLabel (link) {
+      return link.to ? this.currentLabels.cable.replace('{name}', this.cableName(link).replace(':', ' ')) : this.currentLabels.outputCable
+    },
+    tipText (label, pulled) {
+      return this.currentLabels[pulled ? 'plugTip' : 'unplugTip'].replace('{cable}', label)
+    },
+    // a jack's tooltip (its unit asks): what a click on it does, while it is the end a cable goes into
+    plugTip (id, port) {
+      const link = this.links.find(item => item.to && item.to.node.id === id && item.to.port === port)
+      return this.unpluggable && link ? this.tipText(this.cableLabel(link), this.currentUnplugged.includes(this.cableName(link))) : null
+    },
+    // through the app's bc-tooltip when there is one (else the native titles show)
+    hasAppTooltip () {
+      const listeners = this.getEmitter().all?.get('bc-tooltip:show')
+      this.nativeTips = !(listeners && listeners.length)
+      return !this.nativeTips
+    },
+    showTip (tip, text) {
+      if (!text || !tip.target || !this.hasAppTooltip()) {
+        return
+      }
+      this.tip = tip
+      this.getEmitter().emit('bc-tooltip:show', { target: tip.target, content: escapeHtml(text), placement: 'top', size: 'xs' })
+    },
+    showPlugTip (id, port, target) {
+      if (this.reorder?.dragging || this.insert?.dragging) {
+        return
+      }
+      this.showTip({ id, port, target }, this.plugTip(id, port))
+    },
+    // at the pointer, or the cable's middle (keyboard focus)
+    showCableTip (cable, $event) {
+      if (this.reorder?.dragging || this.insert?.dragging || !this.$refs.tipAnchor) {
+        return
+      }
+      if ($event) {
+        const box = this.$el.getBoundingClientRect()
+        this.tipAnchor = { x: round($event.clientX - box.left), y: round($event.clientY - box.top) }
+      } else {
+        const path = this.$el.querySelector(`[data-cable="${cable.key}"]`)
+        const middle = path?.getPointAtLength(path.getTotalLength() / 2)
+        if (middle) {
+          this.tipAnchor = { x: round(middle.x), y: round(middle.y) }
+        }
+      }
+      this.$nextTick(() => this.showTip({ key: cable.key, target: this.$refs.tipAnchor }, this.tipText(cable.label, cable.pulled)))
+    },
+    hideTip () {
+      if (this.tip) {
+        this.tip = null
+        this.getEmitter().emit('bc-tooltip:hide')
+      }
+    },
+    // after a click the text says the other thing (the cable moved: its tooltip shows again at the anchor)
+    refreshTip () {
+      const tip = this.tip
+      if (!tip) {
+        return
+      }
+      this.$nextTick(() => {
+        if (tip.key) {
+          const cable = this.cablePaths.find(item => item.key === tip.key)
+          if (cable) {
+            this.showTip(tip, this.tipText(cable.label, cable.pulled))
+          }
+        } else {
+          this.showTip(tip, this.plugTip(tip.id, tip.port))
+        }
+      })
+    },
+    // unpluggable: the jack a cable goes into, where a click on its plug (or on the empty jack) pulls it or plugs it in
+    isPlugTarget (id, port) {
+      return this.unpluggable && this.links.some(link => link.to && link.to.node.id === id && link.to.port === port)
+    },
+    togglePlug (id, port) {
+      const link = this.links.find(item => item.to && item.to.node.id === id && item.to.port === port)
+      if (this.unpluggable && link) {
+        this.toggleCable({ key: link.key })
+      }
+    },
+    // pull a cable out, or plug it in again
+    toggleCable (cable) {
+      if (this.reorder?.dragging || this.insert?.dragging) {
+        return
+      }
+      const link = this.links.find(item => item.key === cable.key)
+      if (!link) {
+        return
+      }
+      const name = this.cableName(link)
+      const pulled = this.currentUnplugged.includes(name)
+      this.currentUnplugged = pulled ? this.currentUnplugged.filter(item => item !== name) : [...this.currentUnplugged, name]
+      this.cableFocus = cable.key
+      this.$emit('update:unplugged', [...this.currentUnplugged])
+      this.scheduleMeasure()
+      // the cable's paths change in the next measure
+      requestAnimationFrame(() => this.refreshTip())
+    },
+    // cables close together (a split's branches) have overlapping click areas: the click goes to the cable nearest to
+    // the pointer, not to the one drawn last
+    onCableClick ($event, cable) {
+      const svg = $event.currentTarget.ownerSVGElement
+      const matrix = svg?.getScreenCTM?.()
+      if (!matrix) {
+        this.toggleCable(cable)
+        return
+      }
+      const point = new DOMPoint($event.clientX, $event.clientY).matrixTransform(matrix.inverse())
+      let nearest = cable
+      let best = Infinity
+      svg.querySelectorAll('[data-cable]').forEach(element => {
+        const length = element.getTotalLength()
+        const samples = Math.min(400, Math.ceil(length))
+        Array.from({ length: samples + 1 }, (_, index) => element.getPointAtLength(length * index / samples)).forEach(sample => {
+          const distance = Math.hypot(sample.x - point.x, sample.y - point.y)
+          if (distance < best) {
+            best = distance
+            nearest = this.cablePaths.find(item => item.key === element.dataset.cable) || nearest
+          }
+        })
+      })
+      this.toggleCable(nearest)
+    },
+    // the cables are one Tab stop: arrows move between them in signal order, Space/Enter toggles one
+    onCableKeydown ($event, cable) {
+      const keys = this.cablePaths.map(item => item.key)
+      const index = keys.indexOf(cable.key)
+      const steps = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }
+      let next = null
+      if ($event.key === ' ' || $event.key === 'Enter') {
+        $event.preventDefault()
+        this.toggleCable(cable)
+        return
+      } else if ($event.key in steps) {
+        next = (index + steps[$event.key] + keys.length) % keys.length
+      } else if ($event.key === 'Home') {
+        next = 0
+      } else if ($event.key === 'End') {
+        next = keys.length - 1
+      }
+      if (next === null) {
+        return
+      }
+      $event.preventDefault()
+      this.cableFocus = keys[next]
+      this.$nextTick(() => this.$el.querySelector(`[data-cable="${keys[next]}"]`)?.focus())
+    },
+    // where the guitar's lead starts when it is pulled out of the first unit: the chain's edge (or the input icon's),
+    // at the height of the first unit's input jack (its plug is there, hidden)
+    leadStart (link, origin, unit) {
+      const to = this.plugPoint(link.to.node, link.to.port, origin)
+      if (!to) {
+        return null
+      }
+      const reach = this.endCables && this.inputIcon ? (END_INSET + END_SIZE / 2) * unit : 0
+      return {
+        x: to.outward > 0 ? origin.width - reach : reach,
+        y: to.y,
+        outward: -to.outward
+      }
+    },
+    // an unplugged cable: out of the jack it hangs on and curving down to its loose plug
+    hangingPath (from, unit) {
+      const end = {
+        x: from.x + from.outward * HANG_OUT * unit,
+        y: from.y + HANG_DOWN * unit
+      }
+      return {
+        d: [
+          `M ${round(from.x)} ${round(from.y)}`,
+          `C ${round(from.x + from.outward * HANG_OUT * unit)} ${round(from.y)}`,
+          `${round(end.x)} ${round(end.y - HANG_DOWN * unit * 0.6)}`,
+          `${round(end.x)} ${round(end.y)}`
+        ].join(' '),
+        plug: { x: round(end.x), y: round(end.y) }
+      }
     },
     // once per frame, after the plugs have rendered
     scheduleMeasure () {
@@ -542,40 +1022,93 @@ export default {
       this.measurePedalSize()
       const paths = []
       const endPoints = {}
-      const last = (this.reorder?.order || this.pedals).length - 1
-      // the signal's color after each pedal: the last pedal that is on so far colors it
-      let flow = this.signalColor
       // while a pedal is dragged, the cables follow the order it would make
-      const pedals = this.reorder?.order || this.pedals
-      pedals.forEach((pedal, index) => {
-        // the guitar's cable into the first pedal, the amp's out of the last one: straight to the chain's edge
-        if (index === 0) {
-          const input = this.plugPoint(pedal, 'input', origin)
-          if (input) {
-            endPoints.input = this.endPoint(input, origin.width, unit)
-            paths.push({ key: `${pedal.id}-lead-in`, d: this.leadPath(input, origin.width, true, unit), flow })
+      const units = this.reorder?.order || this.units
+      // the signal's color at each output port: after a pedal that is on, its color; a split's output mixes the colors
+      // its active paths bring back; null where no signal runs (a muted path)
+      const flows = new Map()
+      const flowAt = end => {
+        if (!end) {
+          return this.signalColor
+        }
+        if (end.node.split && end.port === 'output') {
+          const colors = PATHS.filter(path => end.node.isActive(path)).map(path => flows.get(`${end.node.id}:return-${path}`)).filter(Boolean)
+          return colors.length > 1 ? `color-mix(in srgb, ${colors[0]}, ${colors[1]})` : colors[0] ?? null
+        }
+        return flows.get(`${end.node.id}:${end.port}`) ?? null
+      }
+      this.buildLinks(units).forEach(link => {
+        // a muted path mutes everything in it, nested paths too
+        const muted = link.lists.some(list => !list.split.isActive(list.path))
+        const flow = muted ? null : flowAt(link.from)
+        const name = this.cableName(link)
+        const label = this.cableLabel(link)
+        // an unplugged cable hangs from the jack it comes out of: no signal gets to the unit it went into (nor further)
+        const pulled = this.currentUnplugged.includes(name)
+        if (pulled) {
+          const into = link.to
+          if (into?.node.split && into.port === 'input') {
+            PATHS.forEach(path => flows.set(`${into.node.id}:send-${path}`, null))
+          } else if (into?.node.split) {
+            flows.set(`${into.node.id}:${into.port}`, null)
+          } else if (into) {
+            flows.set(`${into.node.id}:output`, null)
           }
-        }
-        if (this.signalFlow && pedal.isOn()) {
-          flow = this.flowColor(pedal)
-        }
-        const output = this.plugPoint(pedal, 'output', origin)
-        if (!output) {
+          const source = link.from ? this.plugPoint(link.from.node, link.from.port, origin) : this.leadStart(link, origin, unit)
+          if (source) {
+            if (!link.from) {
+              endPoints.input = this.endPoint({ ...source, outward: -source.outward }, origin.width, unit)
+            }
+            if (!link.to) {
+              endPoints.output = this.endPoint(source, origin.width, unit)
+            }
+            const hanging = this.hangingPath(source, unit)
+            paths.push({ key: link.key, d: hanging.d, plug: hanging.plug, flow, muted, pulled, label })
+          }
           return
         }
-        const next = pedals[index + 1]
-        const input = next ? this.plugPoint(next, 'input', origin) : null
-        if (input) {
-          // the gap above the next pedal's row, for a cable to the next row
-          const gapY = this.rowTop(next, pedals) - origin.top - unit
-          // a carried pedal is off the grid: its cables hang loose from plug to plug
-          const carried = this.reorder?.dragging && [pedal, next].includes(this.reorder.pedal)
-          const d = carried ? this.loosePath(output, input, unit) : this.patchPath(output, input, gapY, unit, this.sameRow(pedal, next))
-          paths.push({ key: `${pedal.id}-patch`, d, flow })
-        } else if (index === last) {
-          endPoints.output = this.endPoint(output, origin.width, unit)
-          paths.push({ key: `${pedal.id}-lead-out`, d: this.leadPath(output, origin.width, false, unit), flow })
+        // what comes out of the unit the cable goes into
+        const into = link.to
+        if (into?.node.split && into.port === 'input') {
+          PATHS.forEach(path => flows.set(`${into.node.id}:send-${path}`, flow))
+        } else if (into?.node.split) {
+          flows.set(`${into.node.id}:${into.port}`, flow)
+        } else if (into) {
+          flows.set(`${into.node.id}:output`, flow && this.signalFlow && into.node.isOn() ? this.flowColor(into.node) : flow)
         }
+        const from = link.from ? this.plugPoint(link.from.node, link.from.port, origin) : null
+        const to = into ? this.plugPoint(into.node, into.port, origin) : null
+        // the guitar's cable into the first unit, the amp's out of the last one: straight to the chain's edge
+        if (!link.from) {
+          if (to) {
+            endPoints.input = this.endPoint(to, origin.width, unit)
+            paths.push({ key: link.key, d: this.leadPath(to, origin.width, true, unit), flow, label })
+          }
+          return
+        }
+        if (!into) {
+          if (from) {
+            endPoints.output = this.endPoint(from, origin.width, unit)
+            paths.push({ key: link.key, d: this.leadPath(from, origin.width, false, unit), flow, label })
+          }
+          return
+        }
+        if (!from || !to) {
+          return
+        }
+        // a carried unit is off the grid: its cables hang loose from plug to plug
+        const carried = this.reorder?.dragging && [link.from.node.id, into.node.id].includes(this.reorder.pedal.id)
+        let d
+        if (carried) {
+          d = this.loosePath(from, to, unit)
+        } else if (this.isBoxLink(link)) {
+          d = this.branchPath(from, to, link, unit)
+        } else {
+          // the gap above the next unit's line (of the board, or of a path that wraps), for a cable to the next line
+          const gapY = this.rowTop(into.node, link.list ? this.listUnits(link.list) : units) - origin.top - unit
+          d = this.patchPath(from, to, gapY, unit, this.sameRow(link.from.node, into.node))
+        }
+        paths.push({ key: link.key, d, flow, muted, label })
       })
       this.endPoints = endPoints
       // cable-colors: one per cable in signal order, repeated
@@ -613,6 +1146,36 @@ export default {
         [to.x, to.y]
       ], CORNER_RADIUS * unit)
     },
+    // a cable from a split box's send or into a merge box's return
+    isBoxLink (link) {
+      return (link.from.node.split && link.from.port.startsWith('send-')) || (link.to.node.split && link.to.port.startsWith('return-'))
+    },
+    // a cable between a split's boxes and its paths: straight along a path's line, else across with a step up or down
+    // next to the split box (from a send) or the merge box (to a return)
+    branchPath (from, to, link, unit) {
+      if (Math.abs(to.y - from.y) < 1) {
+        return `M ${round(from.x)} ${round(from.y)} L ${round(to.x)} ${round(to.y)}`
+      }
+      const out = TURN_OUT * unit
+      let x = (from.x + to.x) / 2
+      // both paths' cables going the same way would share their step: the one passing the other's jack steps out
+      // farther (b's send going up, b's return coming down), so they neither overlap nor cross
+      // (within the room between the box and the unit: a third and two thirds of it when that is narrower)
+      const reach = (farther, room) => room > 0 ? Math.min(out * (farther ? BRANCH_STAGGER : 1), room * (farther ? 0.7 : 0.35)) : out * (farther ? BRANCH_STAGGER : 1)
+      if (link.from.node.split && link.from.port.startsWith('send-')) {
+        const farther = (link.from.port === 'send-b') === (to.y < from.y)
+        x = from.x + from.outward * reach(farther, (to.x - from.x) * from.outward)
+      } else if (link.to.node.split && link.to.port.startsWith('return-')) {
+        const farther = (link.to.port === 'return-b') === (to.y > from.y)
+        x = to.x + to.outward * reach(farther, (from.x - to.x) * to.outward)
+      }
+      return roundedPath([
+        [from.x, from.y],
+        [x, from.y],
+        [x, to.y],
+        [to.x, to.y]
+      ], CORNER_RADIUS * unit)
+    },
     // the scale at which the widest pedal and the board's padding fit into its width (the sizes at scale 1 are the
     // measured ones divided by the current scale; the width doesn't depend on it, so this settles at once)
     measureFitScale () {
@@ -620,11 +1183,17 @@ export default {
       const scale = this.fitScale
       const rootStyle = getComputedStyle(root)
       const padding = (parseFloat(rootStyle.paddingLeft) || 0) + (parseFloat(rootStyle.paddingRight) || 0)
-      const widest = Math.max(0, ...this.pedals.map(pedal => {
+      const widestPedal = Math.max(0, ...this.pedals.map(pedal => {
         const element = pedal.element()
         return element ? (parseFloat(getComputedStyle(element).fontSize) || 0) * UNIT_WIDTH : 0
       }))
-      const needed = (widest + padding) / scale
+      // a split's paths wrap: it needs its boxes and its widest unit (nested splits likewise)
+      const widestSplit = Math.max(0, ...this.units.filter(unit => unit.split).map(split => this.minWidthOf(split)))
+      const splitWidth = widestSplit ? round((widestSplit + padding) / scale) : 0
+      if (splitWidth !== this.splitWidth) {
+        this.splitWidth = splitWidth
+      }
+      const needed = (Math.max(widestPedal, widestSplit) + padding) / scale
       const width = root.clientWidth
       const fit = needed > 0 && width > 0 && width < needed ? Math.floor(width / needed * 1000) / 1000 : 1
       if (fit !== scale) {
@@ -656,6 +1225,16 @@ export default {
       if (JSON.stringify(size) !== JSON.stringify(this.pedalSize)) {
         this.pedalSize = size
       }
+    },
+    // the narrowest a unit gets: a pedal with its jacks; a split with its two boxes, their gaps and its widest unit
+    minWidthOf (node) {
+      const element = node.element()
+      const size = element ? parseFloat(getComputedStyle(element).fontSize) || 16 : 16
+      if (!node.split) {
+        return size * UNIT_WIDTH
+      }
+      const inner = PATHS.flatMap(path => this.listUnits({ split: node, path }).map(unit => this.minWidthOf(unit)))
+      return size * SPLIT_BOXES_WIDTH + Math.max(size * SPLIT_PATHS_WIDTH, ...inner)
     },
     // the drop zone: the dragged pedal's enclosure where its slot now is (the item's layout place, plus where the
     // enclosure sits in the item, which the drag's transform moves alike)
@@ -737,13 +1316,16 @@ export default {
     },
     // reorderable: a press on a pedal's enclosure (bc-stomp-box calls this) drags it once it moved a few pixels
     startReorder (pedal, $event) {
-      if (!this.reorderable || ($event.pointerType === 'mouse' && $event.button !== 0)) {
+      if (!this.reorderable || this.reorder || ($event.pointerType === 'mouse' && $event.button !== 0)) {
         return
       }
       if ($event.pointerType === 'mouse') {
         $event.preventDefault()
       }
-      const item = this.flexItem(pedal)
+      // with a split, the unit moves alone (a pedal in a path is not a flex item of the board) and a bar shows where it
+      // will go
+      const marker = this.markerMode
+      const item = marker ? this.itemOf(pedal) : this.flexItem(pedal)
       this.teleportTarget = document.querySelector('.bc-app') ? '.bc-app' : 'body'
       this.reorder = {
         pedal,
@@ -756,7 +1338,10 @@ export default {
         to: this.pedals.indexOf(pedal),
         order: null,
         overRemove: false,
-        targetPlace: null
+        targetPlace: null,
+        marker,
+        from: marker ? this.locate(pedal) : null,
+        target: null
       }
       this.reorderMoveListener = $move => this.onReorderMove($move)
       this.reorderEndListener = $end => this.onReorderEnd($end)
@@ -785,7 +1370,7 @@ export default {
           return
         }
         drag.dragging = true
-        drag.order = this.pedals.slice()
+        drag.order = drag.marker ? null : this.pedals.slice()
         drag.pedal.element().classList.add('bc-stomp-box-dragging')
         drag.item.style.position = 'relative'
         drag.item.style.zIndex = '2'
@@ -793,6 +1378,16 @@ export default {
       const origin = this.$el.getBoundingClientRect()
       const x = $event.clientX - origin.left
       const y = $event.clientY - origin.top
+      if (drag.marker) {
+        // the remove zone, an empty slot of the chain, or a place in the chain or a path (not inside the dragged split)
+        drag.overRemove = this.removable && this.isOverRemoveZone($event)
+        drag.targetPlace = drag.overRemove ? null : this.slotAt(x, y)
+        drag.target = drag.overRemove || drag.targetPlace !== null ? null : this.markerTarget(x, y, drag.pedal)
+        this.dropMarker = this.markerStyle(drag.target, origin)
+        drag.item.style.transform = `translate(${dx}px, ${dy}px)`
+        this.scheduleMeasure()
+        return
+      }
       // over the remove zone or an empty slot, the others go back to their places; else they make room
       drag.overRemove = this.removable && this.isOverRemoveZone($event)
       drag.targetPlace = drag.overRemove ? null : this.slotAt(x, y)
@@ -854,7 +1449,7 @@ export default {
     // every flex item gets its place as its CSS order: the pedals (in the preview order while one is dragged, leaving
     // the place of a pedal dragged in from outside free) and the empty slots (bound in the template)
     applyLayout () {
-      const order = this.reorder?.order || this.pedals
+      const order = this.reorder?.order || this.units
       const phantom = this.insert?.to ?? null
       const places = this.placesFor(order.length + (phantom === null ? 0 : 1))
       order.forEach((pedal, index) => {
@@ -927,50 +1522,56 @@ export default {
       this.currentEmptySlots = Math.max(0, count)
       this.$emit('update:empty-slots', this.currentEmptySlots)
     },
-    // removable: takes a pedal out of the chain; its place stays as an empty slot (the app removes the item on remove)
+    // removable: takes a unit off the board (a split with its paths); in the chain its place stays as an empty slot, in
+    // a path the others close up (the app removes the item from the list on remove)
     removePedal (pedal) {
-      const from = this.pedals.indexOf(pedal)
-      if (!this.removable || from < 0) {
+      const from = this.locate(pedal)
+      if (!this.removable || from.index < 0) {
         return
       }
       const keyboard = pedal.element().contains(document.activeElement)
-      const places = this.placesFor(this.pedals.length)
-      this.setGaps(this.gapsFor(places.filter((_, index) => index !== from)))
-      this.setEmptySlots(this.currentEmptySlots + 1)
-      this.$emit('remove', { index: from, pedal: pedal.info() })
-      // the keyboard's focus goes on to the pedal that took its place in the signal order, else the one before
+      const list = this.address(from.list)
+      if (!from.list) {
+        const places = this.placesFor(this.units.length)
+        this.setGaps(this.gapsFor(places.filter((_, index) => index !== from.index)))
+        this.setEmptySlots(this.currentEmptySlots + 1)
+      }
+      this.$emit('remove', { index: from.index, list, pedal: pedal.info() })
+      // the keyboard's focus goes on to the unit that took its place in its list, else the one before
       if (keyboard) {
-        this.$nextTick(() => (this.pedals[from] || this.pedals[from - 1])?.focusSwitch())
+        this.$nextTick(() => {
+          const units = this.listUnits(from.list)
+          ;(units[from.index] || units[from.index - 1])?.focusSwitch?.()
+        })
       }
     },
-    // takes every pedal off the board: all places become empty slots (the app empties its array on clear)
+    // takes every unit off the board: all places become empty slots (the app empties its array on clear)
     removeAll () {
-      if (!this.pedals.length) {
+      if (!this.units.length) {
         return
       }
       const pedals = this.pedals.map(pedal => pedal.info())
-      const total = this.slotEntries.filter(entry => !entry.placeholder).length + this.pedals.length
+      const total = this.slotEntries.filter(entry => !entry.placeholder).length + this.units.length
       this.setGaps([])
       this.setEmptySlots(total)
       this.$emit('clear', { pedals })
     },
-    // a pedal dropped on an empty slot: it takes that place, its own place becomes empty
+    // a unit dropped on an empty slot: it takes that place; from the chain its own place becomes empty, from a path
+    // it joins the chain there
     moveToPlace (pedal, place) {
-      const from = this.pedals.indexOf(pedal)
-      const places = this.placesFor(this.pedals.length)
-      const others = places.filter((_, index) => index !== from)
+      const from = this.locate(pedal)
+      const places = this.placesFor(this.units.length)
+      const others = from.list ? places : places.filter((_, index) => index !== from.index)
       const to = others.filter(item => item < place).length
       this.setGaps(this.gapsFor([...others, place]))
-      if (to !== from) {
-        this.emitReorder(from, to)
+      if (from.list) {
+        this.setEmptySlots(this.currentEmptySlots - 1)
       }
+      this.emitMove(from, { list: null, index: to })
     },
-    // reorder: the moved pedal's old and new index, and every pedal's old index in the new order (the app can do
-    // pedals = order.map(index => pedals[index]))
+    // reorder in the chain: the moved unit's old and new index
     emitReorder (from, to) {
-      const order = this.pedals.map((_, index) => index).filter(index => index !== from)
-      order.splice(to, 0, from)
-      this.$emit('reorder', { from, to, order })
+      this.emitMove({ list: null, index: from }, { list: null, index: to })
     },
     // selectable-slots: selects an empty slot by its number, again (or null) to deselect
     selectSlot (number) {
@@ -983,17 +1584,17 @@ export default {
     // a new pedal (the app's data) into the empty slot with that number, else the selected one, else the first one,
     // else after the last pedal; the app inserts its pedal at index on insert
     insertPedal (data, number = null) {
-      const places = this.placesFor(this.pedals.length)
+      const places = this.placesFor(this.units.length)
       const slots = this.slotEntries.filter(entry => !entry.placeholder)
       const wanted = number ?? this.currentSelectedSlot
       const target = (slots.find(entry => entry.number === wanted) || slots[0])?.place ?? null
-      let index = this.pedals.length
+      let index = this.units.length
       if (target !== null) {
         index = places.filter(item => item < target).length
         this.setGaps(this.gapsFor([...places, target]))
         this.setEmptySlots(this.currentEmptySlots - 1)
       }
-      this.$emit('insert', { index, data })
+      this.$emit('insert', { index, list: [], data })
     },
     // a press on an element outside the chain (e.g. a palette of pedals) drags a new pedal in: into an empty slot, or
     // between two pedals (the others make room); the app's data comes back in the insert event
@@ -1015,7 +1616,8 @@ export default {
         dragging: false,
         ghost: null,
         to: null,
-        targetPlace: null
+        targetPlace: null,
+        target: null
       }
       this.insertMoveListener = $move => this.onInsertMove($move)
       this.insertEndListener = $end => this.onInsertEnd($end)
@@ -1044,6 +1646,12 @@ export default {
       const inside = x >= 0 && y >= 0 && x <= origin.width && y <= origin.height
       const place = inside ? this.slotAt(x, y) : null
       drag.targetPlace = place
+      // with a split: a bar where it will go, in the chain or a path
+      if (this.markerMode) {
+        drag.target = inside && place === null ? this.markerTarget(x, y, null) : null
+        this.dropMarker = this.markerStyle(drag.target, origin)
+        return
+      }
       const to = inside && place === null ? this.insertIndex(x, y) : null
       if (to !== drag.to) {
         const first = this.captureItems()
@@ -1105,12 +1713,15 @@ export default {
       }
       window.addEventListener('click', swallow, { capture: true, once: true })
       setTimeout(() => window.removeEventListener('click', swallow, { capture: true }))
-      const { data, to, targetPlace } = drag
+      const { data, to, targetPlace, target } = drag
       this.insert = null
+      this.dropMarker = null
       if (targetPlace !== null) {
         this.insertPedal(data, targetPlace + 1)
+      } else if (target) {
+        this.$emit('insert', { index: target.index, list: this.address(target.list), data })
       } else if (to !== null) {
-        this.$emit('insert', { index: to, data })
+        this.$emit('insert', { index: to, list: [], data })
       }
       this.$nextTick(() => {
         this.applyLayout()
@@ -1127,11 +1738,14 @@ export default {
       this.insert?.ghost?.remove()
     },
     // a pedal's events, re-emitted by the chain as one change event with the pedal and its place in the signal order
+    // (and, inside a split, its path)
     relayEvent (pedal, type, payload) {
+      const list = this.listOf(pedal)
       this.$emit('change', {
         type,
         index: this.pedals.indexOf(pedal),
         pedal: pedal.info(),
+        ...(list ? { list: this.address(list) } : {}),
         ...payload
       })
     },
@@ -1154,8 +1768,29 @@ export default {
       }
       this.stopReorderListeners()
       this.dropZone = null
+      this.dropMarker = null
       if (!drag.dragging) {
         this.reorder = null
+        return
+      }
+      if (drag.marker) {
+        if (drag.overRemove) {
+          this.removePedal(drag.pedal)
+        } else if (drag.targetPlace !== null) {
+          this.moveToPlace(drag.pedal, drag.targetPlace)
+        } else if (drag.target) {
+          this.emitMove(drag.from, drag.target)
+        }
+        this.$nextTick(() => {
+          ;['transform', 'position', 'zIndex'].forEach(name => {
+            drag.item.style[name] = ''
+          })
+          drag.pedal.element()?.classList.remove('bc-stomp-box-dragging')
+          this.reorder = null
+          this.sortPedals()
+          this.applyLayout()
+          this.scheduleMeasure()
+        })
         return
       }
       const from = this.pedals.indexOf(drag.pedal)
@@ -1182,15 +1817,115 @@ export default {
         this.scheduleMeasure()
       })
     },
-    // the keyboard (Alt + arrows on a footswitch): one place earlier or later; the footswitch keeps the focus
+    // the keyboard (Alt + arrows on a footswitch): one place earlier or later in its list; the footswitch keeps the
+    // focus
     movePedal (pedal, step) {
-      const from = this.pedals.indexOf(pedal)
-      const to = Math.min(this.pedals.length - 1, Math.max(0, from + step))
-      if (from < 0 || to === from) {
+      const from = this.locate(pedal)
+      const to = Math.min(this.listUnits(from.list).length - 1, Math.max(0, from.index + step))
+      if (from.index < 0 || to === from.index) {
         return
       }
-      this.emitReorder(from, to)
-      this.$nextTick(() => pedal.focusSwitch())
+      this.emitMove(from, { list: from.list, index: to })
+      this.$nextTick(() => this.focusPedal(pedal))
+    },
+    // Alt + up or down on a unit in a split's path: to the other path, at the same place or its end; false outside a
+    // split
+    movePedalToOtherPath (pedal) {
+      const from = this.locate(pedal)
+      if (!from.list) {
+        return false
+      }
+      const list = { split: from.list.split, path: from.list.path === 'a' ? 'b' : 'a' }
+      this.emitMove(from, { list, index: Math.min(from.index, this.listUnits(list).length) })
+      this.$nextTick(() => this.focusPedal(pedal))
+      return true
+    },
+    // a unit moved into another list is a new component: the focus goes to the footswitch of the one with its name
+    focusPedal (pedal) {
+      const info = pedal.info()
+      const nodes = pedal.split ? this.splits : this.pedals
+      const current = nodes.find(item => item.id === pedal.id) || nodes.find(item => item.info().name === info.name && item.info().model === info.model)
+      current?.focusSwitch?.()
+    },
+    // with a split: the place under the pointer, in the innermost path row there (across the gaps to its boxes; none
+    // inside the dragged split) or else in the chain, as { list, index, units, row }: index counts the units before
+    // it, the dragged one left out
+    markerTarget (x, y, dragged) {
+      const origin = this.$el.getBoundingClientRect()
+      const boxOf = element => {
+        const rect = element.getBoundingClientRect()
+        return { left: rect.left - origin.left, top: rect.top - origin.top, width: rect.width, height: rect.height }
+      }
+      const reach = this.unit * 3.5
+      const rows = this.splits.flatMap(split => PATHS.map(path => ({ list: { split, path }, row: this.rowOf({ split, path }) })))
+        .filter(({ row }) => row && !(dragged?.split && dragged.element().contains(row)))
+        .filter(({ row }) => {
+          const box = boxOf(row)
+          return x >= box.left - reach && x <= box.left + box.width + reach && y >= box.top && y <= box.top + box.height
+        })
+      // the innermost: no other row under the pointer lies inside it
+      const hit = rows.find(({ row }) => !rows.some(other => other.row !== row && row.contains(other.row)))
+      const list = hit ? hit.list : null
+      const units = this.listUnits(list).filter(unit => unit.id !== dragged?.id)
+      const index = this.countBefore(units.map(unit => boxOf(this.itemOf(unit))), x, y)
+      return { list, index, units, row: hit ? hit.row : null }
+    },
+    // how many of the boxes come before a point in reading order (rows top-down; in a row by their centers, right to
+    // left for rtl)
+    countBefore (boxes, x, y) {
+      const rtl = this.direction === 'rtl'
+      return boxes.filter(box => {
+        if (box.top + box.height < y) {
+          return true
+        }
+        if (box.top > y) {
+          return false
+        }
+        const center = box.left + box.width / 2
+        return rtl ? center > x : center < x
+      }).length
+    },
+    // the bar: in the gap before the unit at the target index (after the last one at the end; the middle of an empty
+    // path), as high as that unit
+    markerStyle (target, origin) {
+      if (!target || (!target.units.length && !target.row)) {
+        return null
+      }
+      const rtl = this.direction === 'rtl'
+      const half = this.unit * 1.75
+      let box
+      let x
+      if (!target.units.length) {
+        box = target.row.getBoundingClientRect()
+        x = box.left + box.width / 2
+      } else if (target.index < target.units.length) {
+        box = this.itemOf(target.units[target.index]).getBoundingClientRect()
+        x = rtl ? box.right + half : box.left - half
+      } else {
+        box = this.itemOf(target.units[target.units.length - 1]).getBoundingClientRect()
+        x = rtl ? box.left - half : box.right + half
+      }
+      return {
+        left: `${round(x - origin.left)}px`,
+        top: `${round(box.top - origin.top)}px`,
+        height: `${round(box.height)}px`
+      }
+    },
+    // a unit moved, as reorder: from and to are its old and new index, fromList and toList the lists (as address():
+    // [] for the chain); within one list also order, every unit's old index in the new order. The app takes both lists
+    // first, then moves the item (its index in toList is the one after taking it out, when both are the same list)
+    emitMove (from, target) {
+      const sameList = this.sameList(from.list, target.list)
+      if (from.index < 0 || (sameList && from.index === target.index)) {
+        return
+      }
+      const payload = { from: from.index, to: target.index, fromList: this.address(from.list), toList: this.address(target.list) }
+      if (sameList) {
+        const order = this.listUnits(from.list).map((_, index) => index).filter(index => index !== from.index)
+        order.splice(target.index, 0, from.index)
+        payload.order = order
+      }
+      this.$emit('reorder', payload)
     }
   }
 }
@@ -1287,6 +2022,52 @@ export default {
   stroke: var(--bc-pedalboard-cable);
   stroke-linecap: round;
   filter: drop-shadow(0 0.15em 0.15em rgba(0, 0, 0, 0.35));
+}
+
+/* unpluggable: the cables take clicks (the svg doesn't, so the board's other parts stay clickable around them) */
+.bc-pedalboard .bc-pedalboard-cable-hit
+{
+  fill: none;
+  stroke: transparent;
+  pointer-events: stroke;
+  cursor: pointer;
+  outline: none;
+}
+
+.bc-pedalboard .bc-pedalboard-tip-anchor
+{
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.bc-pedalboard .bc-pedalboard-cable-hit:hover
+{
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.bc-pedalboard .bc-pedalboard-cable-hit:focus-visible
+{
+  stroke: rgba(255, 255, 255, 0.28);
+}
+
+/* an unplugged cable's loose plug: a metal sleeve and tip like the jacks' plugs */
+.bc-pedalboard .bc-pedalboard-loose-plug rect
+{
+  fill: #2b2b2b;
+  stroke: rgba(0, 0, 0, 0.4);
+  stroke-width: 0.5;
+}
+
+.bc-pedalboard .bc-pedalboard-loose-plug .bc-pedalboard-loose-plug-tip
+{
+  fill: #c9c9c4;
+}
+
+/* a cable in a muted path of a split: no signal runs in it */
+.bc-pedalboard .bc-pedalboard-cable-muted
+{
+  opacity: 0.45;
 }
 
 /* signal-flow: the pulses move one period (dash + gap) per beat along the path's direction */
@@ -1432,8 +2213,20 @@ export default {
   transition: left 0.2s ease, top 0.2s ease;
 }
 
+/* reorderable with a split: the bar where the dragged unit will go */
+.bc-pedalboard .bc-pedalboard-drop-marker
+{
+  width: 0.35em;
+  margin-left: -0.175em;
+  border-radius: 0.175em;
+  background: color-mix(in srgb, currentColor 70%, transparent);
+  box-shadow: 0 0 0.6em color-mix(in srgb, currentColor 40%, transparent);
+  pointer-events: none;
+}
+
 /* touches on an enclosure drag sideways; vertical moves still scroll the page */
-.bc-pedalboard.bc-pedalboard-reorderable .bc-stomp-box-body
+.bc-pedalboard.bc-pedalboard-reorderable .bc-stomp-box-body,
+.bc-pedalboard.bc-pedalboard-reorderable .bc-pedalboard-split-unit
 {
   touch-action: pan-y;
 }

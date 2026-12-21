@@ -1,6 +1,6 @@
 {
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.26.0",
+  "version": "3.27.0",
   "license": "MIT",
   "type": "module",
   "private": false,
@@ -65,7 +65,7 @@
     "bcq:create": "node bcq-cli/create.cjs",
     "bcq:llms": "node bcq-cli/llms.cjs",
     "bcq:ssr": "node bcq-cli/ssr.cjs",
-    "build:bundle": "node bcq-cli/registrations.cjs && node bcq-cli/types.cjs && vite build -c vite.bundle.config.js && vite build -c vite.bundle.config.js --mode min && node bcq-cli/web-types.cjs && node bcq-cli/resolver.cjs && node bcq-cli/ai-docs.cjs",
+    "build:bundle": "node bcq-cli/registrations.cjs && node bcq-cli/types.cjs && vite build -c vite.bundle.config.js && vite build -c vite.bundle.config.js --mode min && node bcq-cli/web-types.cjs && node bcq-cli/resolver.cjs && node bcq-cli/ai-docs.cjs && node create-becquerel/scripts/sync.js",
     "prepublishOnly": "npm run build:bundle",
     "dev:bundle": "npm run build:bundle && vite --mode bundle",
     "bcq:types": "node bcq-cli/types.cjs",
