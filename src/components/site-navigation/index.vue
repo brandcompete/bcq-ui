@@ -76,9 +76,6 @@ import stackBlitz from '../../helpers/stackblitz.js'
 // px of the list's fade at an edge with more to scroll (as the home page marquee's, vertical)
 const FADE_SIZE = 48
 
-// localStorage key of the sidebar's filter by purpose
-const TAG_FILTER_KEY = 'site-navigation-tag'
-
 export default {
   name: 'SiteNavigation',
   components: {
@@ -99,9 +96,8 @@ export default {
     }
   },
   watch: {
-    // the filter by purpose changed (here or by a page's tag button): kept across visits, the current page in view
+    // the filter by purpose changed (here or by a page's tag button): the current page in view
     tagFilter () {
-      this.setLocalData(TAG_FILTER_KEY, this.tagFilter)
       this.$nextTick(() => {
         this.updateFade()
         this.centerCurrentRoute()
@@ -123,7 +119,6 @@ export default {
     }
   },
   mounted () {
-    PageStore().setTagFilter(this.storedTagFilter())
     this.init()
     // the site search (command palette) asks for the picked page's item, as a page load does
     this.$emitter.on('site-navigation:show-route', this.scrollToRoute)
@@ -222,16 +217,6 @@ export default {
       this.sleep(200).then(() => {
         this.scrollToRoute()
       })
-    },
-    // a stored tag that is no longer known shows every page
-    storedTagFilter () {
-      let tag = null
-      try {
-        tag = this.getLocalData(TAG_FILTER_KEY)
-      } catch (error) {
-        tag = null
-      }
-      return tag && this.getLang.tags[tag] ? tag : null
     },
     setTagFilter (tag) {
       PageStore().setTagFilter(tag && this.getLang.tags[tag] ? tag : null)
