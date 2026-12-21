@@ -14,6 +14,9 @@
         <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
           <bc-dropdown :visible-items="config.language.length" :items="mapToDropdownArray(config.language)" v-model:value="formData.language" labels-uppercase label="Language" :icon="$icons[formData.language[0]]" />
         </bc-grid-col>
+        <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['p-1']">
+          <bc-dropdown multiple :visible-items="config.layout.length" :items="config.layout" v-model:value="formData.layout" labels-uppercase label="Layout" :icon="$icons.layout" />
+        </bc-grid-col>
         <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
           <bc-checkbox v-model:checked="formData.router" label="Add Vue Router" />
         </bc-grid-col>
@@ -66,6 +69,11 @@ export default {
         language: [
           'javascript'
         ],
+        // the <bc-layout> areas (--layout); none: no layout
+        layout: [
+          'header',
+          'left'
+        ],
         router: true,
         axios: true,
         pinia: true,
@@ -84,6 +92,7 @@ export default {
       const formData = this.formData
       const options = [
         `--theme ${formData.theme}`,
+        `--layout ${formData.layout.length ? this.config.layout.map(area => area.value).filter(area => formData.layout.includes(area)).join(',') : 'none'}`,
         formData.language[0] === 'typescript' ? '--ts' : '--js',
         formData.router ? '--router' : '--no-router',
         formData.axios ? '--axios' : '--no-axios',
@@ -115,6 +124,12 @@ export default {
           language: [
             'javascript',
             'typescript'
+          ],
+          layout: [
+            { value: 'header', label: 'Header' },
+            { value: 'left', label: 'Left sidebar' },
+            { value: 'right', label: 'Right sidebar' },
+            { value: 'footer', label: 'Footer' }
           ]
         }
       }

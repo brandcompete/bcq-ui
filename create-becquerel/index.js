@@ -155,6 +155,87 @@ const FEATURES = [
   }
 ]
 
+// The areas of <bc-layout> in template/src/App.vue: the template passes every slot (with a comment), and the layout
+// renders an area whenever its slot is passed, even an empty one, so the slots of the areas not chosen are removed.
+// No area at all: no <bc-layout>, the page renders in a plain <main>.
+const LAYOUT_AREAS = [
+  { value: 'header', label: 'Header', hint: 'with the project name', text: 'a header', slots: ['header'] },
+  { value: 'left', label: 'Left sidebar', text: 'a left sidebar', slots: ['sidebar-left', 'sidebar-left-controls'] },
+  { value: 'right', label: 'Right sidebar', text: 'a right sidebar', slots: ['sidebar-right', 'sidebar-right-controls'] },
+  { value: 'footer', label: 'Footer', text: 'a footer', slots: ['footer'] }
+]
+const DEFAULT_LAYOUT = ['header', 'left']
+
+// "--layout header,left" -> ['header', 'left'], "--layout none" -> []; null for unknown areas
+function parseLayout (value) {
+  const areas = value.split(',').map((area) => area.trim().toLowerCase()).filter(Boolean)
+  if (areas.length === 1 && areas[0] === 'none') {
+    return []
+  }
+  const known = LAYOUT_AREAS.map((area) => area.value)
+  return areas.length && areas.every((area) => known.includes(area)) ? known.filter((area) => areas.includes(area)) : null
+}
+
+// "a header, a left sidebar and a footer"
+function listAreas (areas) {
+  const texts = LAYOUT_AREAS.filter((area) => areas.includes(area.value)).map((area) => area.text)
+  return texts.length > 1 ? `${texts.slice(0, -1).join(', ')} and ${texts.at(-1)}` : texts[0]
+}
+
+// after the features (the router changes what the main slot holds): keeps the chosen areas' slots, puts the project
+// name into the header, or replaces the whole <bc-layout> with <main> when no area was chosen
+function applyLayout (root, areas, projectName) {
+  const appPath = join(root, 'src/App.vue')
+  let app = readFileSync(appPath, 'utf8')
+  const agentsPath = join(root, 'AGENTS.md')
+  let agents = readFileSync(agentsPath, 'utf8')
+  const replaceOnce = (content, find, replace, file) => {
+    if (!content.includes(find)) {
+      throw new Error(`Layout: "${find.trim()}" not found in ${file}`)
+    }
+    return content.replace(find, () => replace)
+  }
+  if (areas.length) {
+    for (const area of LAYOUT_AREAS) {
+      for (const slot of area.slots) {
+        const line = new RegExp(`^ *<template v-slot:${slot}>.*</template>\\n`, 'm')
+        if (!line.test(app)) {
+          throw new Error(`Layout: the ${slot} slot not found in src/App.vue`)
+        }
+        if (!areas.includes(area.value)) {
+          app = app.replace(line, '')
+        }
+      }
+    }
+    if (areas.includes('header')) {
+      app = replaceOnce(app, '<template v-slot:header><!-- header --></template>', `<template v-slot:header>${projectName}</template>`, 'src/App.vue')
+    }
+    agents = replaceOnce(agents, PROJECT_NOTES_ANCHOR, `- The layout is \`<bc-layout>\` in \`src/App.vue\` with ${listAreas(areas)}. It shows an area whenever its slot\n  is passed, even an empty one: add an area by adding its slot (e.g. \`v-slot:footer\`, or \`v-slot:sidebar-right\`\n  and \`v-slot:sidebar-right-controls\`), remove one by deleting its slots.\n${PROJECT_NOTES_ANCHOR}`, 'AGENTS.md')
+  } else {
+    const block = /( *)<bc-layout>\n[\s\S]*?<template v-slot:main>([\s\S]*?)<\/template>\n[\s\S]*?<\/bc-layout>\n/
+    if (!block.test(app)) {
+      throw new Error('Layout: no <bc-layout> block with a main slot found in src/App.vue')
+    }
+    app = app.replace(block, (all, indent, main) => `${indent}<main>${main}</main>\n`)
+    agents = replaceOnce(agents, 'and laid out with `<bc-layout>` (`src/App.vue`);', '(`src/App.vue`, without `<bc-layout>`);', 'AGENTS.md')
+    // the sentence about where pages render, as the router feature left it or not
+    const routed = 'the current page in the main slot of `<bc-layout>` (`<router-view />` in `src/App.vue`).'
+    agents = agents.includes(routed)
+      ? agents.replace(routed, () => 'the current page in the `<main>` element of `src/App.vue` (`<router-view />`).')
+      : replaceOnce(agents, 'rendered in the main slot of\n  `<bc-layout>` in `src/App.vue`.', 'rendered in the `<main>` element of\n  `src/App.vue`.', 'AGENTS.md')
+    agents = replaceOnce(agents, PROJECT_NOTES_ANCHOR, `- There is no \`<bc-layout>\`: the pages render in \`<main>\` in \`src/App.vue\`. For a header, sidebars or a\n  footer, wrap it in \`<bc-layout>\` (read \`lib/ai/layout.md\` of the library first).\n${PROJECT_NOTES_ANCHOR}`, 'AGENTS.md')
+  }
+  writeFileSync(appPath, app)
+  writeFileSync(agentsPath, agents)
+  applyEdits(root, {
+    'src/pages/hello-world.vue': [
+      installedLine(areas.length
+        ? `<span :class="['font-semibold']">Layout</span>: <code>&lt;bc-layout&gt;</code> in <code>src/App.vue</code> with ${listAreas(areas)}`
+        : `<span :class="['font-semibold']">No layout</span>: this page renders in <code>&lt;main&gt;</code> in <code>src/App.vue</code>, add <code>&lt;bc-layout&gt;</code> there for a header or sidebars`)
+    ]
+  }, 'Layout')
+}
+
 const HELP = `Usage: create-becquerel [dir] [options]
 
 Scaffold a new Vue 3 + Vite project with Becquerel UI preconfigured.
@@ -162,6 +243,8 @@ Use "." as dir to scaffold into the current folder.
 
 Options:
   --theme <theme>  "dark" or "light" theme, without asking (default: dark)
+  --layout <areas> the <bc-layout> areas, without asking: any of header, left, right, footer (comma-separated),
+                   or "none" for no <bc-layout> (default: header,left)
   --ts             TypeScript project, without asking
   --js             JavaScript project, without asking (default)
   --router         add vue-router without asking
@@ -188,6 +271,7 @@ function parseCliArgs () {
       install: { type: 'boolean' },
       'no-install': { type: 'boolean' },
       theme: { type: 'string' },
+      layout: { type: 'string' },
       ts: { type: 'boolean' },
       js: { type: 'boolean' },
       force: { type: 'boolean', short: 'f' },
@@ -201,6 +285,8 @@ function parseCliArgs () {
     features: Object.fromEntries(FEATURES.map(({ name }) => [name, values[`no-${name}`] ? false : values[name]])),
     install: values['no-install'] ? false : values.install,
     theme: values.theme === undefined ? undefined : values.theme.trim().toLowerCase(),
+    // the raw --layout value, checked by parseLayout() in main()
+    layout: values.layout,
     // true (--ts), false (--js) or undefined (ask)
     typescript: values.js ? false : values.ts,
     force: Boolean(values.force),
@@ -487,7 +573,24 @@ async function main () {
       : 'dark'
   }
 
-  // 4. JavaScript or TypeScript
+  // 4. layout areas (<bc-layout> in App.vue; none: no layout)
+  let layout = DEFAULT_LAYOUT
+  if (args.layout !== undefined) {
+    layout = parseLayout(args.layout)
+    if (!layout) {
+      p.cancel(`Unknown layout "${args.layout}". Use --layout with any of ${LAYOUT_AREAS.map((area) => area.value).join(', ')} (comma-separated), or --layout none.`)
+      process.exit(1)
+    }
+  } else if (interactive) {
+    layout = cancelled(await p.multiselect({
+      message: 'Layout areas (none: no <bc-layout>):',
+      initialValues: DEFAULT_LAYOUT,
+      required: false,
+      options: LAYOUT_AREAS.map(({ value, label, hint }) => ({ value, label, hint }))
+    }))
+  }
+
+  // 5. JavaScript or TypeScript
   let typescript = args.typescript
   if (typescript === undefined) {
     typescript = interactive
@@ -502,7 +605,7 @@ async function main () {
       : false
   }
 
-  // 5. optional features (non-interactive: only the ones passed as flags)
+  // 6. optional features (non-interactive: only the ones passed as flags)
   const features = []
   for (const feature of FEATURES) {
     let enabled = args.features[feature.name]
@@ -516,7 +619,7 @@ async function main () {
     }
   }
 
-  // 6. install now?
+  // 7. install now?
   let install = args.install
   if (install === undefined) {
     install = interactive
@@ -524,14 +627,13 @@ async function main () {
       : false
   }
 
-  // 7. copy the template, apply the features (and TypeScript)
+  // 8. copy the template, apply the features, the layout (and TypeScript)
   copyDir(TEMPLATE_DIR, root)
   const pkgPath = join(root, 'package.json')
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'))
   pkg.name = projectName
   applyEdits(root, {
     'src/App.vue': [
-      ['<template v-slot:header><!-- header --></template>', `<template v-slot:header>${projectName}</template>`],
       ['      dark: true\n', `      dark: ${theme === 'dark'}\n`]
     ],
     'index.html': [
@@ -544,6 +646,7 @@ async function main () {
   for (const feature of features) {
     applyFeature(root, feature, pkg)
   }
+  applyLayout(root, layout, projectName)
   if (typescript) {
     convertToTypeScript(root, pkg)
   }
@@ -554,7 +657,7 @@ async function main () {
   const extras = [typescript ? 'TypeScript' : null, ...features.map(({ name }) => name)].filter(Boolean)
   p.log.success(`Project created in ${root}${extras.length ? ` (with ${extras.join(', ')})` : ''}`)
 
-  // 8. install
+  // 9. install
   let installed = false
   if (install) {
     p.log.step(`Running ${commands.install}...`)
@@ -570,7 +673,7 @@ async function main () {
     }
   }
 
-  // 9. next steps
+  // 10. next steps
   const steps = []
   if (!inCurrentDir) {
     const cdPath = relative(process.cwd(), root)

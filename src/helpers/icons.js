@@ -9,6 +9,7 @@ const icons = {
   speed: 'speedometer',
   history: 'history',
   language: 'translate',
+  layout: 'page-layout-sidebar-left',
   home: 'radioactive',
   content: 'palette-swatch',
   ui: 'view-quilt',

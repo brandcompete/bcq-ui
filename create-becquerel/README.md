@@ -18,6 +18,7 @@ The dependencies are installed with the package manager you ran the command with
 | Option | Description |
 |---|---|
 | `--theme <dark\|light>` | theme of the new app (`dark` in `App.vue`'s `data`), without asking; default `dark` |
+| `--layout <areas>` | the `<bc-layout>` areas of `App.vue`, without asking: any of `header`, `left`, `right`, `footer`, comma-separated (`--layout header,left,footer`), or `none` for no `<bc-layout>` (the page renders in a plain `<main>`); default `header,left` |
 | `--ts` | TypeScript project (`.ts` files, `<script lang="ts">`, `tsconfig.json`, type check with `vue-tsc` in `build`) without asking |
 | `--js` | JavaScript project without asking (the default) |
 | `--router` | add vue-router (`src/router/index.js`, the hello-world page becomes the `/` route) without asking |
@@ -39,7 +40,9 @@ The dependencies are installed with the package manager you ran the command with
 - `src/main.js` with Becquerel UI and everything it needs: the `this.$emitter` event bus and `this.$bcq` (both created by `app.use(BcqUi)`), Material Design Icons
   (`@mdi/font`) and `RecycleScroller` (`vue-virtual-scroller`, used by `<bc-dropdown>`).
 - `src/styles/variables.css`: the theme variables (colors, fonts, etc.), ready to customize.
-- `src/App.vue`: a `<bc-layout>` with the project name in the header and `src/pages/hello-world.vue` in the main area,
+- `src/App.vue`: a `<bc-layout>` with the chosen areas (header with the project name, left and right sidebars, footer;
+  only the chosen slots are kept, as the layout shows an area whenever its slot is passed) and `src/pages/hello-world.vue`
+  in the main area (or no layout, the page in a plain `<main>`),
   which lists what was installed (Vue, Vite, Becquerel UI and the chosen options), tries `this.$bcq.snackbar()` and
   `confirm()` and shows the Pinia example if chosen. After the layout, the app-wide components `this.$bcq` talks to:
   `<bc-snackbar>`, `<bc-notification>`, `<bc-loading-overlay event-bus>` and `<bc-confirm-dialog>`.

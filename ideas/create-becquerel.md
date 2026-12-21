@@ -35,6 +35,13 @@ The same package works with npm, pnpm, yarn and bun; the CLI detects the one tha
 strict: a project can only import what its own `package.json` declares, which is why the template declares `mitt`,
 `@mdi/font` and `vue-virtual-scroller` itself.
 
+## Layout areas (built, 2026-12-22)
+
+A "Layout areas" multiselect (`--layout header,left,right,footer` / `--layout none`), default header + left sidebar.
+Before it, every project got empty left and right sidebars and an empty footer: the template passes every
+`<bc-layout>` slot with a comment, and the layout shows an area whenever its slot is passed. The main area is always
+there; no area at all means no `<bc-layout>` (a plain `<main>`). Details: `create-becquerel/AGENTS.md`.
+
 ## Open
 
 - Not tested yet: yarn, bun, Windows, the interactive prompts in a real terminal (npm and pnpm are).
