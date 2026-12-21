@@ -44,18 +44,18 @@ $ yarn create becquerel my-app --ts --router --axios --pinia --theme light
 $ bun create becquerel my-app --ts --router --axios --pinia --theme light
 ```
 
-Available options: `--ts` / `--js`, `--theme dark|light`, `--router` / `--no-router`, `--axios` / `--no-axios`, `--pinia` / `--no-pinia`, `--auto-import` / `--no-auto-import`, `--install` / `--no-install`, `-f` / `--force` (empty a folder that is not empty, keeps `.git`), `-h` / `--help`.
+Available options: `--ts` / `--js`, `--theme dark|light`, `--layout header,left,right,footer|none`, `--router` / `--no-router`, `--axios` / `--no-axios`, `--pinia` / `--no-pinia`, `--auto-import` / `--no-auto-import`, `--install` / `--no-install`, `--git` / `--no-git`, `-f` / `--force` (empty a folder that is not empty, keeps `.git`), `-h` / `--help`.
 
 ### How the create CLI works
 
 `npm create becquerel` (and the pnpm, yarn and bun equivalents) downloads the [create-becquerel](https://www.npmjs.com/package/create-becquerel) package into the package manager's cache and runs it in the current folder. Nothing is installed globally, and you always get the latest version. Then it:
 
 1. Turns the project name into a valid npm package name (`My Café App` → `my-cafe-app`), used for the folder, `package.json`, the page header and `<title>`.
-2. Asks the remaining questions (theme, language, vue-router, axios + vue-axios, Pinia, install now?). Options passed on the command line skip their question.
-3. Copies a ready-to-run Vue 3 + Vite + BCQ UI project: `main.js` installs BCQ UI with everything it needs (`variables.css`, styles, `$emitter`, `RecycleScroller`, Material Design Icons), and `App.vue` holds a `<bc-layout>` showing a hello-world page.
+2. Asks the remaining questions (theme, layout areas, language, vue-router, axios + vue-axios, Pinia, install now?, git repository?). Options passed on the command line skip their question.
+3. Copies a ready-to-run Vue 3 + Vite + BCQ UI project: `main.js` installs BCQ UI with everything it needs (`variables.css`, styles, `$emitter`, `RecycleScroller`, Material Design Icons), and `App.vue` holds a `<bc-layout>` with the chosen areas (or none) showing a hello-world page.
 4. Adds each chosen option on top: its packages in `package.json`, its setup in `main.js`, example files (a route, a Pinia store) and a line in the hello-world page's "What's installed" list.
 5. For TypeScript, converts the result: `.js` → `.ts`, `<script lang="ts">` with `defineComponent()`, `tsconfig.json`, and a type check with `vue-tsc` before every build.
-6. Optionally installs the dependencies with the package manager you ran it with, and prints the next steps.
+6. Optionally installs the dependencies with the package manager you ran it with, initializes a git repository (`git init` only, no commit; skipped inside an existing repository), and prints the next steps.
 
 ## Installing BCQ and adding it to a Vue project
 

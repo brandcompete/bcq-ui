@@ -27,10 +27,12 @@ The dependencies are installed with the package manager you ran the command with
 | `--no-axios` | don't add axios + vue-axios |
 | `--pinia` | add Pinia (`app.use(createPinia())`, an example counter store in `src/stores/` shown on the hello-world page) without asking |
 | `--no-pinia` | don't add Pinia |
-| `--auto-import` | import only the Becquerel UI components and directives the templates use (`unplugin-vue-components` with the package's resolver in `vite.config`, no `app.use(BcqUi)`), for a smaller bundle, without asking |
-| `--no-auto-import` | register every component with `app.use(BcqUi)` (the default) |
+| `--auto-import` | import only the Becquerel UI components and directives the templates use (`unplugin-vue-components` with the package's resolver in `vite.config`, no `app.use(BcqUi)`), for a smaller bundle, without asking (the prompt's default) |
+| `--no-auto-import` | register every component with `app.use(BcqUi)` |
 | `--install` | install dependencies without asking |
 | `--no-install` | skip installing dependencies |
+| `--git` | initialize a git repository (`git init` only, no first commit) without asking; skipped when git is missing or the folder is already inside a repository |
+| `--no-git` | don't initialize a git repository |
 | `-f`, `--force` | empty the target folder if it is not empty (keeps `.git`) |
 | `-h`, `--help` | show the help |
 | `-v`, `--version` | show the version |

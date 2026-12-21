@@ -35,6 +35,9 @@
         <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
           <bc-checkbox v-model:checked="formData.force" label="Force create project in a non-empty folder" />
         </bc-grid-col>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-checkbox v-model:checked="formData.git" label="Initialize a git repository" />
+        </bc-grid-col>
       </bc-grid>
       <bc-divider :class="['mb-2']" />
       <bc-container :class="['p-1']">
@@ -77,9 +80,10 @@ export default {
         router: true,
         axios: true,
         pinia: true,
-        autoImport: false,
+        autoImport: true,
         install: true,
-        force: false
+        force: false,
+        git: true
       }
     }
   },
@@ -99,6 +103,7 @@ export default {
         formData.pinia ? '--pinia' : '--no-pinia',
         formData.autoImport ? '--auto-import' : '--no-auto-import',
         formData.install ? '--install' : '--no-install',
+        formData.git ? '--git' : '--no-git',
         ...(formData.force ? ['--force'] : [])
       ].join(' ')
       const project = this.projectName || 'becquerel-app'

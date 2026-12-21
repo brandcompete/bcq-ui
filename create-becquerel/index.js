@@ -131,7 +131,7 @@ const FEATURES = [
   {
     name: 'auto-import',
     message: 'Import only the Becquerel UI components you use (smaller bundle)?',
-    initialValue: false,
+    initialValue: true,
     devDependencies: { 'unplugin-vue-components': '^32.1.0' },
     edits: {
       'src/main.js': [
@@ -236,6 +236,20 @@ function applyLayout (root, areas, projectName) {
   }, 'Layout')
 }
 
+// git init is offered only when git is installed and the target folder is not already inside a repository (a
+// monorepo, or "." in a folder with .git, which --force keeps): a nested repository there would be a mistake
+function canInitGit (root) {
+  if (spawnSync('git', ['--version'], { stdio: 'ignore' }).status !== 0) {
+    return false
+  }
+  // the target folder may not exist yet: ask from its nearest existing parent
+  let dir = root
+  while (!existsSync(dir)) {
+    dir = resolve(dir, '..')
+  }
+  return spawnSync('git', ['rev-parse', '--is-inside-work-tree'], { cwd: dir, stdio: 'ignore' }).status !== 0
+}
+
 const HELP = `Usage: create-becquerel [dir] [options]
 
 Scaffold a new Vue 3 + Vite project with Becquerel UI preconfigured.
@@ -254,9 +268,11 @@ Options:
   --pinia          add Pinia without asking
   --no-pinia       don't add Pinia
   --auto-import    import only the Becquerel UI components the templates use, without asking
-  --no-auto-import register all Becquerel UI components with app.use(BcqUi) (default)
+  --no-auto-import register all Becquerel UI components with app.use(BcqUi)
   --install        install dependencies without asking
   --no-install     skip installing dependencies
+  --git            initialize a git repository without asking (skipped inside an existing repository)
+  --no-git         don't initialize a git repository
   -f, --force      empty the target folder if it is not empty (keeps .git)
   -h, --help       show this help
   -v, --version    show the version
@@ -270,6 +286,8 @@ function parseCliArgs () {
       ...Object.fromEntries(FEATURES.flatMap(({ name }) => [[name, { type: 'boolean' }], [`no-${name}`, { type: 'boolean' }]])),
       install: { type: 'boolean' },
       'no-install': { type: 'boolean' },
+      git: { type: 'boolean' },
+      'no-git': { type: 'boolean' },
       theme: { type: 'string' },
       layout: { type: 'string' },
       ts: { type: 'boolean' },
@@ -284,6 +302,7 @@ function parseCliArgs () {
     // feature name -> true (--x), false (--no-x) or undefined (ask)
     features: Object.fromEntries(FEATURES.map(({ name }) => [name, values[`no-${name}`] ? false : values[name]])),
     install: values['no-install'] ? false : values.install,
+    git: values['no-git'] ? false : values.git,
     theme: values.theme === undefined ? undefined : values.theme.trim().toLowerCase(),
     // the raw --layout value, checked by parseLayout() in main()
     layout: values.layout,
@@ -627,7 +646,20 @@ async function main () {
       : false
   }
 
-  // 8. copy the template, apply the features, the layout (and TypeScript)
+  // 8. git repository? (non-interactive: only with --git; no question when it can't be done)
+  let git = args.git
+  if (git !== false) {
+    const possible = canInitGit(root)
+    if (git && !possible) {
+      p.log.info('Skipping git init: git is not installed, or the folder is already inside a git repository.')
+    }
+    if (git === undefined && possible && interactive) {
+      git = cancelled(await p.confirm({ message: 'Initialize a git repository?', initialValue: true }))
+    }
+    git = Boolean(git) && possible
+  }
+
+  // 9. copy the template, apply the features, the layout (and TypeScript)
   copyDir(TEMPLATE_DIR, root)
   const pkgPath = join(root, 'package.json')
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'))
@@ -657,7 +689,7 @@ async function main () {
   const extras = [typescript ? 'TypeScript' : null, ...features.map(({ name }) => name)].filter(Boolean)
   p.log.success(`Project created in ${root}${extras.length ? ` (with ${extras.join(', ')})` : ''}`)
 
-  // 9. install
+  // 10. install
   let installed = false
   if (install) {
     p.log.step(`Running ${commands.install}...`)
@@ -673,7 +705,18 @@ async function main () {
     }
   }
 
-  // 10. next steps
+  // 11. git init, after the install (.gitignore already leaves out node_modules and dist); only init, no commit: a
+  // commit fails without user.name/user.email, and many want to make the first one themselves
+  if (git) {
+    const result = spawnSync('git', ['init'], { cwd: root, stdio: 'ignore' })
+    if (result.status === 0) {
+      p.log.success('Initialized a git repository.')
+    } else {
+      p.log.warn('git init failed. The project is fine: run git init yourself in the project folder.')
+    }
+  }
+
+  // 12. next steps
   const steps = []
   if (!inCurrentDir) {
     const cdPath = relative(process.cwd(), root)
