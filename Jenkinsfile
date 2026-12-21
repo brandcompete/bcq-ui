@@ -51,9 +51,9 @@ pipeline {
                     def rc = sh(returnStatus: true,
                                 script: 'docker manifest inspect ${IMAGE_NAME}:${GIT_HASH} > /dev/null')
                     env.IMAGE_EXISTS = (rc == 0) ? 'true' : 'false'
-                    echo env.IMAGE_EXISTS == 'true'
+                    echo (env.IMAGE_EXISTS == 'true'
                         ? "${env.IMAGE_NAME}:${env.GIT_HASH} already exists - skipping build and push"
-                        : "${env.IMAGE_NAME}:${env.GIT_HASH} not found - building"
+                        : "${env.IMAGE_NAME}:${env.GIT_HASH} not found - building")
                 }
             }
         }
@@ -88,6 +88,7 @@ pipeline {
                         ssh -p $DEPLOY_PORT -o StrictHostKeyChecking=yes $DEPLOY_HOST \
                         "cd $DEPLOY_DIR && docker compose pull && docker compose up -d"
                     '''
+                }
             }
         }
     }
