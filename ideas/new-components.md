@@ -65,14 +65,6 @@ calls `insert(url)`); the styles are Normal, Heading 1-6, Quote and Code (no Tit
   (undoable, off in code blocks).
 - **Find and replace**: rarely needed in form-sized editors.
 
-## 5. Small components, proposed on 2026-12-20
-
-Small additions without new dependencies; names are suggestions. From the same list, `<bc-particles>`, `<bc-marquee>`,
-`<bc-theme-toggle>`, `<bc-relative-time>`, `<bc-scroll-progress>`, `<bc-image-compare>` and
-`<bc-activity-heatmap>`, `<bc-number-ticker>`, `<bc-shortcut-input>`, `<bc-signature-pad>` and `<bc-status-dot>` (also `<bc-avatar status>`) are
-built (3.26.0), and `this.$bcq.confetti()` (`<bc-confetti>`, on
-`<bc-particles mode="confetti">`).
-
 ### Visual and media
 
 - **`<bc-qr-code>`**: an SVG QR code of a text or URL, the encoder written in the library (~300-400 lines: byte mode,
