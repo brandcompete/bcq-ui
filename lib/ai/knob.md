@@ -24,6 +24,8 @@ The `knob` [component](https://bcq-ui.brandcompete.com/forms/) is a rotary contr
 | `label` | String |  | undefined | Optional label above the knob, which also names it for screen readers |
 | `labels` | Object |  | {} | Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): `{ knob: 'Knob' }`, the name when there is no `label` |
 | `labels-uppercase` | Boolean |  | false | Sets `label` and `hint` to uppercase |
+| `led-color` | String |  | undefined | Any CSS color for the `led-ticks`; without it, the `color` |
+| `led-ticks` | Boolean |  | false | With `appearance="cap"`: the ticks become a ring of LEDs, those up to the value lit with a glow; `ticks` sets how many |
 | `max` | Number |  | 100 | The highest value |
 | `min` | Number |  | 0 | The lowest value |
 | `min-max-labels` | Boolean |  | false | Shows `min` and `max` under the ends of the arc |

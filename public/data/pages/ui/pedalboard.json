@@ -25,6 +25,7 @@
   "config": {
     "battleWorn": false,
     "ticks": false,
+    "ledTicks": false,
     "inputJack": true,
     "outputJack": true,
     "disabled": false,
@@ -163,7 +164,8 @@
         "input-jack": ["Boolean", false, true, "Shows the input jack, on the side the signal comes from (see <code>direction</code>)"],
         "knob-props": ["Object", false, "{}", "Props for every <a href='/forms/knob' v-link>knob</a>, merged over the pedal's defaults (<code>appearance: 'cap'</code>, <code>size: 'xs'</code>, 0 to 10 in steps of 0.1), e.g. <code>{ capColor: '#eee', showTicks: true }</code>"],
         "labels": ["Object", false, "{}", "Texts merged over <code>{ pedal: 'pedal', footswitch: 'on', led: 'check', input: 'in', output: 'out', expression: 'expression', tap: 'tap', tempo: '{bpm} BPM', amp: 'amplifier', cabinet: 'cabinet', controls: 'controls', power: 'power', tuner: 'tuner', cents: '{note}, {cents} cents' }</code>: <code>led</code>, <code>input</code>, <code>output</code> and <code>tap</code> are printed on the pedal (an empty <code>led</code> hides the LED's caption), the others name the pedal, its footswitch and its treadle for screen readers, after the <code>name</code>"],
-        "led-color": ["String", false, "'#ff3b1f'", "Any CSS color, for the LED"],
+        "led-color": ["String", false, "'#ff3b1f'", "Any CSS color, for the LED and the knobs' <code>led-ticks</code>"],
+        "led-ticks": ["Boolean", false, false, "The knobs' ticks (not the selectors') become rings of LEDs in the <code>led-color</code>, lit up to the value; a number of <code>ticks</code> sets how many"],
         "model": ["String", false, "undefined", "The model, printed under the name"],
         "name": ["String", false, "undefined", "The pedal's name, printed in large letters, e.g. <code>Overdrive</code>"],
         "note": ["String", false, "'E'", "<code>type=\"tuner\"</code>: the note on the screen. The tuner only shows it: the app sets it (and <code>cents</code>) from the guitar's pitch"],
@@ -188,7 +190,10 @@
         "update:on": ["Boolean", "Emitted on updating the <code>v-model:on</code>"],
         "update:tempo": ["Number", "Emitted on updating the <code>v-model:tempo</code>"]
       },
-      "methods": {}
+      "methods": {
+        "openDialog()": ["-", "Opens the dialog with the pedal's controls, as a click on its name does; only for a pedal with <code>controls</code> and for an amp"],
+        "remove()": ["-", "Takes the pedal off a <code>removable</code> board, as Delete on its footswitch does: the board emits <code>remove</code> and its place stays as an empty slot"]
+      }
     }
   }
 }

@@ -17,6 +17,7 @@
             <bc-checkbox v-model:checked="config.cables" label="cables" :block="false" />
             <bc-checkbox v-model:checked="config.endCables" label="end-cables" :block="false" />
             <bc-checkbox v-model:checked="config.ticks" label="ticks" :block="false" />
+            <bc-checkbox v-model:checked="config.ledTicks" label="led-ticks" :block="false" />
             <bc-checkbox v-model:checked="config.battleWorn" label="battle-worn" :block="false" />
             <bc-checkbox v-model:checked="config.inputJack" label="input-jack" :block="false" />
             <bc-checkbox v-model:checked="config.outputJack" label="output-jack" :block="false" />
@@ -38,8 +39,13 @@
             {{ spare.name }}
           </button>
           <bc-btn :icon-left="$icons.delete" size="sm" variant="outline" color="danger" :disabled="!pedals.length" @click="$refs.board.removeAll()">remove all pedals</bc-btn>
+          <bc-btn :icon-left="$icons.maximize" size="sm" variant="outline" @click="openBoardDialog">open in a dialog</bc-btn>
         </bc-container>
         <bc-container :class="['stomp-box-demo-board', 'py-4']">
+          <!-- the same board (its state, the page's settings) moves into the dialog while it is open; the target exists
+               only once the dialog is rendered, so the teleport waits for it (boardInDialog). Vue looks the target up
+               again only when "to" changes, so every opening has a target id of its own (boardDialogCount) -->
+          <teleport :to="`#stomp-box-demo-dialog-board-${boardDialogCount}`" :disabled="!boardInDialog">
           <bc-pedalboard
             ref="board"
             :size="config.size[0]"
@@ -56,7 +62,7 @@
             :unpluggable="config.unpluggable"
             :signal-flow="config.signalFlow"
             :empty-slots="config.emptySlots[0]"
-            :columns="4"
+            :columns="boardInDialog ? null : 4"
             @update:empty-slots="config.emptySlots = [$event]"
             @reorder="onReorder"
             @remove="onRemove"
@@ -64,10 +70,12 @@
             @insert="onInsert"
             @change="onChange"
             @input-click="log('@input-click', 'bc-pedalboard', true)"
-            @output-click="log('@output-click', 'bc-pedalboard', true)">
+            @output-click="log('@output-click', 'bc-pedalboard', true)"
+            @contextmenu="onBoardContextMenu">
             <bc-stomp-box
               v-for="pedal in pedals"
               :key="pedal.name"
+              :ref="element => setPedalRef(pedal.name, element)"
               v-model:on="pedal.on"
               v-model:controls="pedal.controls"
               v-model:expression="pedal.expression"
@@ -81,24 +89,31 @@
               :color="pedal.color"
               :battle-worn="config.battleWorn"
               :ticks="config.ticks"
+              :led-ticks="config.ledTicks"
               :input-jack="config.inputJack"
               :output-jack="config.outputJack"
               :disabled="config.disabled"
               @update:on="onUpdateOn(pedal, $event)"
               @control-change="onControlChange"
               @expression-change="onExpressionChange($event)" />
-            <template #empty="{ insert }">
-              <span :class="['text-sm', 'opacity-70', 'select-none']">empty slot</span>
-              <bc-btn :icon-left="$icons.add" size="sm" variant="outline" :disabled="!spares.length" @click="insert(spares[0])">add pedal</bc-btn>
+            <!-- a right click anywhere on the slot (or the button) opens a bc-context-menu of the spare pedals; the
+                 slot's number comes from data-stomp-box-demo-slot, the board doesn't pass it to its own events -->
+            <template #empty="{ number }">
+              <span :data-stomp-box-demo-slot="number" :class="['text-sm', 'opacity-70', 'select-none', 'text-center', 'px-2', 'mb-4']">+ add pedal or right-click</span>
+              <bc-btn :icon-left="$icons.add" size="sm" variant="outline" :disabled="!spares.length" @click="showSpareMenu($event, number)">add pedal</bc-btn>
             </template>
           </bc-pedalboard>
+          </teleport>
         </bc-container>
+        <bc-dialog-box :visible="boardDialog" title="bc-pedalboard" min-width="99%" max-width="99%" :persistent="false" :content-padding="['p-4']" @update:visible="closeBoardDialog">
+          <bc-container :id="`stomp-box-demo-dialog-board-${boardDialogCount}`" />
+        </bc-dialog-box>
         <bc-container :class="['stomp-box-demo-values', 'pb-3', 'px-3']">
           <code-chunk>unplugged: {{ unplugged.length ? unplugged.join(', ') : '-' }}</code-chunk>
           <code-chunk v-for="pedal in pedals" :key="pedal.name">{{ pedalSummary(pedal) }}</code-chunk>
         </bc-container>
         <bc-container :class="['text-sm', 'pb-3', 'px-3', 'opacity-70', 'text-center']">
-          the guitar goes into the first pedal and the signal runs through every unit to the last one; <code>direction="rtl"</code> lays the chain out as a real board seen from above, the signal running from right to left; with <code>reorderable</code>, drag a pedal by its enclosure or press Alt + the arrow keys on its footswitch; with <code>unpluggable</code>, click a cable (or Tab to the cables, arrows, Space) to pull it out of the jack it goes into: no signal gets past it, so the units after it are disabled (<code>v-model:unplugged</code>); tap the delay's tap switch to set its tempo; the amp (<code>type="amp"</code>) opens its controls in a dialog, the cabinet (<code>type="cabinet"</code>) has a speaker grille and an IR loader's controls
+          the guitar goes into the first pedal and the signal runs through every unit to the last one; <code>direction="rtl"</code> lays the chain out as a real board seen from above, the signal running from right to left; with <code>reorderable</code>, drag a pedal by its enclosure or press Alt + the arrow keys on its footswitch; with <code>unpluggable</code>, click a cable (or Tab to the cables, arrows, Space) to pull it out of the jack it goes into: no signal gets past it, so the units after it are disabled (<code>v-model:unplugged</code>); tap the delay's tap switch to set its tempo; the amp (<code>type="amp"</code>) opens its controls in a dialog, the cabinet (<code>type="cabinet"</code>) has a speaker grille and an IR loader's controls; right-click an empty slot for a menu of the spare pedals, a pedal to edit or remove it (<code>openDialog()</code>, <code>remove()</code>)
         </bc-container>
       </flat-card>
     </bc-grid-col>
@@ -283,6 +298,10 @@ import computed from '../../mixins/computed.js'
 import props from '../../mixins/props.js'
 import PedalboardUnits from '../../components/pedalboard-units/index.vue'
 
+// the bus events of the context menus' items: an empty slot's (the spare pedals) and a pedal's (edit, remove)
+const SPARE_MENU_EVENT = 'stomp-box-demo:insert-spare'
+const PEDAL_MENU_EVENT = 'stomp-box-demo:pedal-action'
+
 export default {
   name: 'PageBcPedalboard',
   components: {
@@ -311,6 +330,10 @@ export default {
       gaps: [1, 2],
       // the main demo's pulled cables (v-model:unplugged), by the jack they went into
       unplugged: [],
+      // the main demo's board in a dialog: the dialog is open (boardDialog), the board moved into it (boardInDialog)
+      boardDialog: false,
+      boardInDialog: false,
+      boardDialogCount: 0,
       // the palette: a pedal put on the board leaves it, a removed one comes back (as it was); the empty slots' add
       // button takes the first
       spares: [
@@ -397,14 +420,96 @@ export default {
       return Array.from({ length: Math.max(this.config.emptySlotCounts.length, this.config.emptySlots[0] + 1) }, (_, count) => count)
     }
   },
+  created () {
+    // the board's pedals by name (setPedalRef); not in data: filled while rendering, it mustn't trigger renders
+    this.pedalRefs = {}
+  },
   mounted () {
     this.init()
+    this.$emitter.on(SPARE_MENU_EVENT, this.onSpareMenuItem)
+    this.$emitter.on(PEDAL_MENU_EVENT, this.onPedalMenuItem)
+  },
+  beforeUnmount () {
+    this.$emitter.off(SPARE_MENU_EVENT, this.onSpareMenuItem)
+    this.$emitter.off(PEDAL_MENU_EVENT, this.onPedalMenuItem)
   },
   methods: {
     init () {
       this.getPageMeta().then(data => {
         this.config = data.config
       })
+    },
+    // the board's pedals by name, for their public methods (openDialog(), remove()); not reactive
+    setPedalRef (name, element) {
+      if (element) {
+        this.pedalRefs[name] = element
+      } else {
+        delete this.pedalRefs[name]
+      }
+    },
+    // a right click on an empty slot (on its box, its select button or its content): the spare pedals' menu; on a
+    // pedal: edit and remove; elsewhere on the board the browser's own menu
+    onBoardContextMenu ($event) {
+      const slot = $event.target.closest?.('.bc-pedalboard-slot')
+      const marker = slot?.querySelector('[data-stomp-box-demo-slot]')
+      if (marker) {
+        $event.preventDefault()
+        this.showSpareMenu($event, parseInt(marker.dataset.stompBoxDemoSlot, 10))
+        return
+      }
+      const pedal = this.pedals.find(item => this.pedalRefs[item.name]?.$el.contains($event.target))
+      if (pedal) {
+        $event.preventDefault()
+        this.$emitter.emit('bc-context-menu:show', {
+          $event,
+          leftIcons: true,
+          items: [
+            { title: 'Edit', iconLeft: 'pencil-outline', disabled: !(pedal.controls || []).length && pedal.type !== 'amp', event: { name: PEDAL_MENU_EVENT, data: { action: 'edit', name: pedal.name } } },
+            { title: 'Remove', iconLeft: 'delete-outline', disabled: !this.config.removable, event: { name: PEDAL_MENU_EVENT, data: { action: 'remove', name: pedal.name } } }
+          ]
+        })
+      }
+    },
+    // edit opens the pedal's controls dialog, remove takes it off the board (its remove event puts it in the palette)
+    onPedalMenuItem ({ item }) {
+      const pedal = this.pedalRefs[item.event.data.name]
+      if (pedal) {
+        item.event.data.action === 'edit' ? pedal.openDialog() : pedal.remove()
+      }
+    },
+    // the menu opens at the pointer, or under the button when it was pressed with the keyboard (no pointer position)
+    showSpareMenu ($event, number) {
+      let point = $event
+      if (!$event.clientX && !$event.clientY && $event.currentTarget?.getBoundingClientRect) {
+        const rect = $event.currentTarget.getBoundingClientRect()
+        point = { clientX: rect.left, clientY: rect.bottom }
+      }
+      this.$emitter.emit('bc-context-menu:show', {
+        $event: point,
+        items: this.spares.length ? this.spares.map(spare => ({
+          title: spare.name,
+          subTitle: spare.model,
+          event: { name: SPARE_MENU_EVENT, data: { spare, number } }
+        })) : [{ title: 'No spare pedals', disabled: true, event: { name: SPARE_MENU_EVENT, data: null } }]
+      })
+    },
+    // the chosen spare goes into the slot: the board's insert event moves it from the palette (onInsert)
+    onSpareMenuItem ({ item }) {
+      if (item.event.data && this.spares.includes(item.event.data.spare)) {
+        this.$refs.board.insertPedal(item.event.data.spare, item.event.data.number)
+      }
+    },
+    openBoardDialog () {
+      this.boardDialogCount++
+      this.boardDialog = true
+      this.$nextTick(() => {
+        this.boardInDialog = true
+      })
+    },
+    // the board goes back to the page before the dialog leaves
+    closeBoardDialog () {
+      this.boardInDialog = false
+      this.boardDialog = false
     },
     onUpdateOn (pedal, $event) {
       this.log('@update:on', `bc-stomp-box (${pedal.name})`, $event)

@@ -108,6 +108,7 @@
     "hint": false,
     "innerLabel": true,
     "showTicks": true,
+    "ledTicks": false,
     "minMaxLabels": true,
     "wheel": true,
     "items": [{
@@ -190,6 +191,8 @@
         "label": ["String", false, "undefined", "Optional label above the knob, which also names it for screen readers"],
         "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ knob: 'Knob' }</code>, the name when there is no <code>label</code>"],
         "labels-uppercase": ["Boolean", false, false, "Sets <code>label</code> and <code>hint</code> to uppercase"],
+        "led-color": ["String", false, "undefined", "Any CSS color for the <code>led-ticks</code>; without it, the <code>color</code>"],
+        "led-ticks": ["Boolean", false, false, "With <code>appearance=\"cap\"</code>: the ticks become a ring of LEDs, those up to the value lit with a glow; <code>ticks</code> sets how many"],
         "max": ["Number", false, 100, "The highest value"],
         "min": ["Number", false, 0, "The lowest value"],
         "min-max-labels": ["Boolean", false, false, "Shows <code>min</code> and <code>max</code> under the ends of the arc"],

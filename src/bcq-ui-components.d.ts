@@ -1727,6 +1727,9 @@ export interface BcKnobProps {
   labels?: Record<string, any>
   /** @default false */
   labelsUppercase?: boolean
+  ledColor?: string
+  /** @default false */
+  ledTicks?: boolean
   /** @default 100 */
   max?: number
   /** @default 0 */
@@ -3074,6 +3077,8 @@ export interface BcStompBoxProps {
   labels?: Record<string, any>
   /** @default '#ff3b1f' */
   ledColor?: string
+  /** @default false */
+  ledTicks?: boolean
   model?: string
   name?: string
   /** @default 'E' */

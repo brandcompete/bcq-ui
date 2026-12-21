@@ -62,6 +62,7 @@ const icons = {
   placement: 'format-wrap-top-bottom',
   expand: 'arrow-expand-vertical',
   collapse: 'arrow-collapse-vertical',
+  maximize: 'arrow-expand-all',
   zoomIn: 'magnify-plus-outline',
   zoomOut: 'magnify-minus-outline',
   fit: 'fit-to-screen-outline',

@@ -43,6 +43,7 @@
           :defaults="KNOB_DEFAULTS"
           :knob-props="knobProps"
           :ticks="ticks"
+          :led-ticks="ledTicks"
           :disabled="currentDisabled || !!control.disabled"
           :value="currentValues[controlKey(control, index)]"
           @input="onControlInput(control, index, $event)"
@@ -217,6 +218,7 @@
               :defaults="KNOB_DEFAULTS"
               :knob-props="knobProps"
               :ticks="ticks"
+              :led-ticks="ledTicks"
               :disabled="currentDisabled || !!control.disabled"
               :value="currentValues[controlKey(control, index)]"
               @input="onControlInput(control, index, $event)"
@@ -669,6 +671,10 @@ export default {
       type: String,
       default: '#ff3b1f'
     },
+    ledTicks: {
+      type: Boolean,
+      default: false
+    },
     model: {
       type: String
     },
@@ -950,11 +956,18 @@ export default {
       this.$emit('update:on', value)
       this.relay('on', { value })
     },
-    // the dialog goes into the app (its theme), else the body
+    // public: opens the controls' dialog (a unit with controls, an amp); it goes into the app (its theme), else the body
     openDialog () {
+      if (!this.hasDialog) {
+        return
+      }
       this.teleportTarget = document.querySelector('.bc-app') ? '.bc-app' : 'body'
       this.dialogRendered = true
       this.dialogVisible = true
+    },
+    // public: takes the pedal off a removable board, as Delete on its footswitch does (the board emits remove)
+    remove () {
+      this.chain?.removePedal(this.registration)
     },
     toggle () {
       if (this.currentDisabled || this.inert) {
@@ -1429,7 +1442,9 @@ button.bc-stomp-box-grille:disabled
 
 /* the controls in the dialog: one row, wrapping only where the screen runs out of room. The dialog's card is fixed at
    left 50%, so it would only take half the screen's width: the row's max-content width (capped below the screen's,
-   less the dialog's and faceplate's padding) widens it */
+   less the dialog's and faceplate's padding) widens it; in a dialog wider than the row (its min-width), the row still
+   fills it: the logo plate stays on the left and the controls are centered in the room to its right (the auto margins
+   of the first and last control take the free space in equal parts) */
 .bc-stomp-box.bc-stomp-box-faceplate .bc-stomp-box-dialog-controls
 {
   display: flex;
@@ -1437,7 +1452,18 @@ button.bc-stomp-box-grille:disabled
   justify-content: center;
   gap: 1em 1.25em;
   width: max-content;
+  min-width: 100%;
   max-width: calc(96vw - 6em);
+}
+
+.bc-stomp-box.bc-stomp-box-faceplate .bc-stomp-box-dialog-logo + *
+{
+  margin-left: auto;
+}
+
+.bc-stomp-box.bc-stomp-box-faceplate .bc-stomp-box-dialog-controls > :last-child:not(.bc-stomp-box-dialog-logo)
+{
+  margin-right: auto;
 }
 
 /* a tuner's screen: a dark LCD with the note and a row of LED segments, the middle one green */
@@ -1756,6 +1782,12 @@ button.bc-stomp-box-grille:disabled
   stroke: var(--bc-stomp-box-text);
   stroke-width: 1.5;
   opacity: 0.85;
+}
+
+/* led-ticks: the knobs' LED rings light up in the pedal's LED color */
+.bc-stomp-box .bc-knob
+{
+  --bc-knob-led: var(--bc-stomp-box-led);
 }
 
 /* a grid: the columns come from controlsStyle; aligned at the bottom, so the dials of a row line up whatever is above

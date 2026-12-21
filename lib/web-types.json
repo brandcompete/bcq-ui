@@ -6996,6 +6996,17 @@
               "description": "Sets <code>label</code> and <code>hint</code> to uppercase"
             },
             {
+              "name": "led-color",
+              "type": "string",
+              "description": "Any CSS color for the <code>led-ticks</code>; without it, the <code>color</code>"
+            },
+            {
+              "name": "led-ticks",
+              "type": "boolean",
+              "default": "false",
+              "description": "With <code>appearance=\"cap\"</code>: the ticks become a ring of LEDs, those up to the value lit with a glow; <code>ticks</code> sets how many"
+            },
+            {
               "name": "max",
               "type": "number",
               "default": "100",
@@ -12541,7 +12552,13 @@
               "name": "led-color",
               "type": "string",
               "default": "'#ff3b1f'",
-              "description": "Any CSS color, for the LED"
+              "description": "Any CSS color, for the LED and the knobs' <code>led-ticks</code>"
+            },
+            {
+              "name": "led-ticks",
+              "type": "boolean",
+              "default": "false",
+              "description": "The knobs' ticks (not the selectors') become rings of LEDs in the <code>led-color</code>, lit up to the value; a number of <code>ticks</code> sets how many"
             },
             {
               "name": "model",

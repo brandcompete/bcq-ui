@@ -19,6 +19,7 @@
             <bc-checkbox v-model:checked="config.hint" label="hint" :block="false" />
             <bc-checkbox v-model:checked="config.innerLabel" label="inner-label" :block="false" />
             <bc-checkbox v-model:checked="config.showTicks" label="show-ticks" :block="false" />
+            <bc-checkbox v-model:checked="config.ledTicks" label="led-ticks" :block="false" :disabled="config.appearance[0] !== 'cap'" />
             <bc-checkbox v-model:checked="config.minMaxLabels" label="min-max-labels" :block="false" />
             <bc-checkbox v-model:checked="config.wheel" label="wheel" :block="false" />
           </bc-container>
@@ -48,6 +49,7 @@
                   :labels="{ knob: item.label }"
                   :inner-label="config.innerLabel"
                   :show-ticks="config.showTicks"
+                  :led-ticks="config.ledTicks"
                   :min-max-labels="config.minMaxLabels"
                   :wheel="config.wheel"
                   :disabled="config.disabledOptionsDropdownSelection[0] === 'disabled'"

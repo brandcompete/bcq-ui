@@ -119,7 +119,8 @@ The `pedalboard` [component](https://bcq-ui.brandcompete.com/ui/) lines up guita
 | `input-jack` | Boolean |  | true | Shows the input jack, on the side the signal comes from (see `direction`) |
 | `knob-props` | Object |  | {} | Props for every [knob](https://bcq-ui.brandcompete.com/forms/knob/), merged over the pedal's defaults (`appearance: 'cap'`, `size: 'xs'`, 0 to 10 in steps of 0.1), e.g. `{ capColor: '#eee', showTicks: true }` |
 | `labels` | Object |  | {} | Texts merged over `{ pedal: 'pedal', footswitch: 'on', led: 'check', input: 'in', output: 'out', expression: 'expression', tap: 'tap', tempo: '{bpm} BPM', amp: 'amplifier', cabinet: 'cabinet', controls: 'controls', power: 'power', tuner: 'tuner', cents: '{note}, {cents} cents' }`: `led`, `input`, `output` and `tap` are printed on the pedal (an empty `led` hides the LED's caption), the others name the pedal, its footswitch and its treadle for screen readers, after the `name` |
-| `led-color` | String |  | '#ff3b1f' | Any CSS color, for the LED |
+| `led-color` | String |  | '#ff3b1f' | Any CSS color, for the LED and the knobs' `led-ticks` |
+| `led-ticks` | Boolean |  | false | The knobs' ticks (not the selectors') become rings of LEDs in the `led-color`, lit up to the value; a number of `ticks` sets how many |
 | `model` | String |  | undefined | The model, printed under the name |
 | `name` | String |  | undefined | The pedal's name, printed in large letters, e.g. `Overdrive` |
 | `note` | String |  | 'E' | `type="tuner"`: the note on the screen. The tuner only shows it: the app sets it (and `cents`) from the guitar's pitch |
@@ -149,6 +150,13 @@ The `pedalboard` [component](https://bcq-ui.brandcompete.com/ui/) lines up guita
 | Slot | Description |
 | --- | --- |
 | `default` | Replaces the name and model, e.g. with a logo or artwork |
+
+### Methods (through a template ref)
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `openDialog()` | - | Opens the dialog with the pedal's controls, as a click on its name does; only for a pedal with `controls` and for an amp |
+| `remove()` | - | Takes the pedal off a `removable` board, as Delete on its footswitch does: the board emits `remove` and its place stays as an empty slot |
 
 ## Example
 

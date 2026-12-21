@@ -24,7 +24,14 @@
       @keydown="onKeyDown"
       @wheel="onWheel">
       <svg :viewBox="`0 0 ${VIEW_SIZE} ${VIEW_SIZE}`" aria-hidden="true" :class="[`${baseCss}-svg`, 'block', 'w-full', 'h-full']">
-        <template v-if="showTicks">
+        <!-- led-ticks (cap only): a ring of LEDs where the ticks would be, lit up to the value, each lit one with a glow -->
+        <template v-if="hasLeds">
+          <g v-for="tick in tickMarks" :key="tick.key" :class="[`${baseCss}-led`, tick.active ? `${baseCss}-led-on` : null]">
+            <circle :cx="tick.cx" :cy="tick.cy" :r="LED_GLOW_RADIUS" :class="[`${baseCss}-led-glow`]" />
+            <circle :cx="tick.cx" :cy="tick.cy" :r="LED_RADIUS" :class="[`${baseCss}-led-dot`]" />
+          </g>
+        </template>
+        <template v-else-if="showTicks">
           <line v-for="tick in tickMarks" :key="tick.key" :x1="tick.x1" :y1="tick.y1" :x2="tick.x2" :y2="tick.y2" :class="[`${baseCss}-tick`, tick.active ? `${baseCss}-tick-active` : null]" />
         </template>
         <template v-if="!isCap">
@@ -66,6 +73,9 @@ const CENTER = VIEW_SIZE / 2
 // ticks sit outside the arc, so the arc shrinks to make room for them
 const TICK_SPACE = 7
 const TICK_LENGTH = 4
+// led-ticks: an LED's dot and its glow, centered where a tick's middle would be
+const LED_RADIUS = 2.5
+const LED_GLOW_RADIUS = 4.2
 // vertical dragging: pixels of movement for the whole range (Shift: ten times finer)
 const DRAG_DISTANCE = 200
 const FINE_FACTOR = 10
@@ -111,6 +121,8 @@ export default {
       id: `bc-knob-${this.uuid()}`,
       baseCss: this.componentBaseCss('knob'),
       VIEW_SIZE,
+      LED_RADIUS,
+      LED_GLOW_RADIUS,
       currentValue: null,
       // the pointer drag: { pointerId, startValue, startY, lastY, value }
       drag: null
@@ -157,6 +169,14 @@ export default {
     isCap () {
       return this.appearance === 'cap'
     },
+    // led-ticks only change a cap knob's ticks
+    hasLeds () {
+      return this.ledTicks && this.isCap
+    },
+    // ticks or LEDs take room around the arc
+    hasTicks () {
+      return this.showTicks || this.hasLeds
+    },
     // the cap fills the dial up to where the arc's outer edge would be (inside the ticks)
     capStyle () {
       const size = (this.radius + this.reach) / CENTER
@@ -180,7 +200,7 @@ export default {
       return Math.max(this.thickness / 2, this.thumbRadius)
     },
     radius () {
-      return CENTER - this.reach - 1 - (this.showTicks ? TICK_SPACE : 0)
+      return CENTER - this.reach - 1 - (this.hasTicks ? TICK_SPACE : 0)
     },
     // the middle: the square inside the arc's inner edge; --bc-knob-inner (its share of the diameter) scales the value text
     centerStyle () {
@@ -215,6 +235,9 @@ export default {
           y1: round(from.y),
           x2: round(to.x),
           y2: round(to.y),
+          // an LED sits at the tick's middle
+          cx: round((from.x + to.x) / 2),
+          cy: round((from.y + to.y) / 2),
           active: index / count <= this.ratio + 1e-9
         }
       })
@@ -232,7 +255,8 @@ export default {
         '--bc-knob-fill-light': `var(--bg-${color}-${variant})`,
         '--bc-knob-fill-dark': `var(--bg-${color}-${variant}-dark)`,
         '--bc-knob-line-light': `var(--${line}-${color}-${variant})`,
-        '--bc-knob-line-dark': `var(--${line}-${color}-${variant}-dark)`
+        '--bc-knob-line-dark': `var(--${line}-${color}-${variant}-dark)`,
+        '--bc-knob-led': this.ledColor || null
       }
     },
     componentCssClasses () {
@@ -314,6 +338,13 @@ export default {
       }
     },
     labelsUppercase: {
+      type: Boolean,
+      default: false
+    },
+    ledColor: {
+      type: String
+    },
+    ledTicks: {
       type: Boolean,
       default: false
     },
@@ -624,6 +655,38 @@ export default {
 {
   stroke: var(--bc-knob-line);
   opacity: 1;
+}
+
+/* led-ticks: unlit LEDs are dark lenses in the LED color, lit ones bright, with a soft glow around them */
+.bc-knob .bc-knob-led-dot
+{
+  fill: color-mix(in srgb, var(--bc-knob-led, var(--bc-knob-line)) 30%, #1a1a1a);
+  stroke: rgba(0, 0, 0, 0.35);
+  stroke-width: 0.4;
+  transition: fill 0.12s ease;
+}
+
+.bc-knob .bc-knob-led-glow
+{
+  fill: var(--bc-knob-led, var(--bc-knob-line));
+  opacity: 0;
+  filter: blur(1px);
+  transition: opacity 0.12s ease;
+}
+
+.bc-knob .bc-knob-led.bc-knob-led-on .bc-knob-led-dot
+{
+  fill: color-mix(in srgb, var(--bc-knob-led, var(--bc-knob-line)), #fff 30%);
+}
+
+.bc-knob .bc-knob-led.bc-knob-led-on .bc-knob-led-glow
+{
+  opacity: 0.55;
+}
+
+.bc-knob.disabled .bc-knob-led.bc-knob-led-on .bc-knob-led-glow
+{
+  opacity: 0;
 }
 
 /* the cap: a knurled skirt, a shiny top and a pointer line, all shaded from one base color (the cap-color prop, set as

@@ -179,6 +179,13 @@ export default {
           bindings.ticks = ticks
         }
       }
+      // led-ticks: the ticks as a ring of LEDs (a knob only; a number of ticks sets how many)
+      if (this.currentType === 'knob' && this.ledTicks) {
+        bindings.ledTicks = true
+        if (typeof ticks === 'number') {
+          bindings.ticks = ticks
+        }
+      }
       ;['min', 'max', 'step'].forEach(key => {
         if (this.control[key] !== undefined) {
           bindings[key] = this.control[key]
@@ -207,6 +214,10 @@ export default {
       default () {
         return {}
       }
+    },
+    ledTicks: {
+      type: Boolean,
+      default: false
     },
     ticks: {
       type: [

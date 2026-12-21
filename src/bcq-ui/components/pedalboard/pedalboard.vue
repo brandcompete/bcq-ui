@@ -627,6 +627,16 @@ export default {
       })
       this.mutationObserver.observe(this.$el, { childList: true, subtree: true })
     }
+    // a transform on an ancestor (a dialog scaling in) changes the measured boxes but not the sizes the resize
+    // observer sees: measure again when an ancestor's transition or animation ends
+    this.onAncestorMotionEnd = event => {
+      if (event.target !== this.$el && event.target.contains?.(this.$el)) {
+        this.applyLayout()
+        this.scheduleMeasure()
+      }
+    }
+    document.addEventListener('transitionend', this.onAncestorMotionEnd)
+    document.addEventListener('animationend', this.onAncestorMotionEnd)
     this.hasAppTooltip()
     this.scheduleMeasure()
   },
@@ -640,6 +650,8 @@ export default {
     this.hideTip()
     this.resizeObserver?.disconnect()
     this.mutationObserver?.disconnect()
+    document.removeEventListener('transitionend', this.onAncestorMotionEnd)
+    document.removeEventListener('animationend', this.onAncestorMotionEnd)
     cancelAnimationFrame(this.measureFrame)
     this.stopReorderListeners()
     this.stopInsert()
