@@ -1,4 +1,4 @@
-# Becquerel UI 3.27.1: reference for AI coding assistants
+# Becquerel UI 3.28.0: reference for AI coding assistants
 
 Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 134 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site

@@ -1,5 +1,19 @@
 # Changelog
 
+## [3.28.0] - 2026-12-22
+
+* bc-text-field: mask-case="upper" or "lower" changes the case of the letters typed into a mask, e.g. an IBAN's country code
+* bc-date-picker: month and year pickers (type="month" or "year"); presets for one-click values such as "Last 7 days"; formats with month names (MMM, MMMM) in the locale's language; mask makes typed dates follow an input mask built from the format; day-class, focusCalendar() and an invalid event for rejected typed text
+* bc-calendar: type="month" or "year" shows only the months or years; multiple selects several dates, readonly shows them without changing them, day-class styles single days; goTo(), goToToday() and clear() for code
+* bc-time-picker: range picks a from–to time in two panels (separator), disabled-times blocks times or intervals such as a lunch break; an invalid event for rejected typed text
+* bc-date-time-picker: range picks a start and an end date and time (range-separator), disabled-times blocks times on every day, month names in the format; an invalid event for rejected typed text
+* Date helpers: formatDate() and parseDate() take a locale and understand month names (MMM, MMMM)
+* v-mask: new directive, the text field's input masks for plain inputs, with v-model, a letter case, a placeholder and a mask-complete event
+* Validation: bc-rating, bc-slider, bc-range-slider, bc-knob and bc-color-picker take rules, validate-on, error and validate() like the other form fields; every field says "Checking…" while a slow async rule runs (the checking message, translatable), and validate-debounce waits for a pause in typing before checking
+* bc-rating: name sends the value with a native form submit (a hidden input)
+* bc-chip-input: validateField() checks its rules from code (its validate prop already has the name validate)
+* bc-async-form: the invalid event no longer gives the color picker's label as true
+
 ## [3.27.0] - 2026-12-21
 
 * bc-pedalboard-split: new component, parallel paths inside bc-pedalboard: an A/B/Y box sends the signal through two rows of pedals (v-model:mode) and a merge box mixes them again (v-model:mix); splits nest, paths wrap, and pedals and splits can be moved, removed and dragged in anywhere

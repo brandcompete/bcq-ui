@@ -1,4 +1,4 @@
-## [3.27.1] - 2026-12-21
+## [3.28.0] - 2026-12-22
 
 * bc-text-field: mask-case="upper" or "lower" changes the case of the letters typed into a mask, e.g. an IBAN's country code
 * bc-date-picker: month and year pickers (type="month" or "year"); presets for one-click values such as "Last 7 days"; formats with month names (MMM, MMMM) in the locale's language; mask makes typed dates follow an input mask built from the format; day-class, focusCalendar() and an invalid event for rejected typed text
