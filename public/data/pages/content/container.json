@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Container for Vue3",
+    "tags": ["layout"],
     "keywords": [
       "container",
       "div"

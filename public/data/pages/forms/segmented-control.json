@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Segmented Control for Vue3",
+    "tags": ["inputs", "actions"],
     "keywords": [
       "segmented control",
       "segmented button",

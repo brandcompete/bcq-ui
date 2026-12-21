@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Tooltip for Vue3",
+    "tags": ["overlays"],
     "keywords": [
       "tooltip",
       "hint"

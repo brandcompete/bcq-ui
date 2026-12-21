@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Sparklines for Vue3",
+    "tags": ["data"],
     "keywords": [
       "sparklines",
       "svg",

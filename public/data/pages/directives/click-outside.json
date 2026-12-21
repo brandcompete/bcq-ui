@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Click Outside for Vue3",
+    "tags": ["overlays"],
     "keywords": [
       "click outside", "outside click", "close on outside click", "dismiss", "dropdown", "menu"
     ],

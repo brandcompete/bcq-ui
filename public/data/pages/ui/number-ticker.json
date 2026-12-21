@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Number Ticker for Vue3",
+    "tags": ["data", "effects"],
     "keywords": [
       "number ticker",
       "count up",

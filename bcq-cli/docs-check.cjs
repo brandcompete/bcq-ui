@@ -483,6 +483,35 @@ function report ({ docs, components, results, unknown, internal }) {
   console.log(`${components.length} components: ${components.length - failing} match their docs, ${failing - undocumented} with differences, ${undocumented} without docs${unknown.length ? `, ${unknown.length} docs block(s) for unknown components` : ''}${internal.length ? `; internal, not checked: ${internal.map(component => `<${component.tag}>`).join(', ')}` : ''}`)
 }
 
+// the docs site's purpose tags (a page's meta.tags): every page of the component categories needs one, and only known
+// ones (src/helpers/page-tags.js, an ES module); reported for manual fixing
+const TAGGED_CATEGORIES = ['content', 'ui', 'forms', 'directives']
+
+function checkTags () {
+  const { pathToFileURL } = require('url')
+  return import(pathToFileURL(path.join(root, 'src/helpers/page-tags.js')).href).then(module => {
+    const known = Object.keys(module.default)
+    const pagesDir = path.join(root, 'public/data/pages')
+    const findings = []
+    fs.readdirSync(pagesDir, { recursive: true })
+      .filter(file => file.endsWith('.json') && file.includes(path.sep))
+      .forEach(file => {
+        const meta = JSON.parse(fs.readFileSync(path.join(pagesDir, file), 'utf8')).meta || {}
+        const tags = meta.tags || []
+        const where = path.join('public/data/pages', file)
+        const unknownTags = tags.filter(tag => !known.includes(tag))
+        if (unknownTags.length) {
+          findings.push(`${where}: unknown tag(s) ${unknownTags.join(', ')} (known: ${known.join(', ')})`)
+        }
+        if (!tags.length && TAGGED_CATEGORIES.includes(file.split(path.sep)[0])) {
+          findings.push(`${where}: no tags in meta (the sidebar's filter by purpose)`)
+        }
+      })
+    findings.forEach(finding => console.log(chalk.red('✗ ') + finding + chalk.dim('  (manual)')))
+    console.log(findings.length ? `${findings.length} page(s) with tag issues` : chalk.dim('every component page has known tags'))
+  })
+}
+
 const countFixes = results => results.reduce((sum, result) => sum + result.issues.filter(item => item.fix).length, 0)
 
 function fix (state) {
@@ -497,6 +526,10 @@ function fix (state) {
 function run () {
   const state = check()
   report(state)
+  return checkTags().then(() => offerFixes(state))
+}
+
+function offerFixes (state) {
   const fixable = countFixes(state.results)
   if (!fixable) {
     return Promise.resolve()

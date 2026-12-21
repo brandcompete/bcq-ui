@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Tabs for Vue3",
+    "tags": ["navigation"],
     "keywords": [
       "tabstrip",
       "vertical tabs",

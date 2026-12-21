@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Time Picker for Vue3",
+    "tags": ["pickers", "inputs"],
     "keywords": [
       "time picker",
       "timepicker",

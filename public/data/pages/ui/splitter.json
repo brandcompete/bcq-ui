@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Splitter for Vue3",
+    "tags": ["layout"],
     "keywords": [
       "splitter",
       "split view",

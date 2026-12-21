@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Messages and Dialogs for Vue3",
+    "tags": ["overlays", "feedback"],
     "keywords": [
       "$bcq", "this.$bcq", "alert", "confirm", "prompt", "confirm dialog", "await confirm", "snackbar", "notify", "notification", "loading", "loading overlay", "confetti", "window.alert", "window.confirm", "window.prompt", "macos", "macos alert"
     ],

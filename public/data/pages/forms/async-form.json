@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Async Form for Vue3",
+    "tags": ["inputs"],
     "keywords": [
       "async form submission",
       "form validation",

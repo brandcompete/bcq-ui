@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Resize for Vue3",
+    "tags": ["layout"],
     "keywords": [
       "window resize"
     ],

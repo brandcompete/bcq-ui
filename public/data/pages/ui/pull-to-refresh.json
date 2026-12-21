@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Pull to Refresh for Vue3",
+    "tags": ["actions"],
     "keywords": [
       "pull to refresh",
       "pull-to-refresh",

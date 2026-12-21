@@ -1,6 +1,8 @@
 const fs = require('node:fs/promises')
 const { existsSync } = require('node:fs')
-const { select, input } = require('@inquirer/prompts')
+const { select, input, checkbox } = require('@inquirer/prompts')
+const { pathToFileURL } = require('node:url')
+const path = require('node:path')
 const chalk = require('chalk')
 const { createThumbnail } = require('./thumbnail.cjs')
 
@@ -17,6 +19,7 @@ async function steps() {
     let componentName
     let tagName
     let category
+    let tags
     let pageMdFileContent
     let kebabCaseName
     let pageJsonFileContent
@@ -68,6 +71,15 @@ async function steps() {
       }
     })
     componentName = componentName.replace(/\s/g, '')
+
+    // the docs site's purpose tags (src/helpers/page-tags.js, an ES module): the sidebar filters by them
+    const pageTags = (await import(pathToFileURL(path.join(__dirname, '../src/helpers/page-tags.js')).href)).default
+    tags = await checkbox({
+      message: 'STEP 3: Pick one or two tags for the sidebar filter (space to pick, enter to go on)',
+      choices: Object.entries(pageTags).map(([value, name]) => ({ name, value })),
+      required: true,
+      validate: picked => picked.length <= 2 || 'One or two tags, please'
+    })
 
     kebabCaseName = componentName.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
     tagName = `bc-${kebabCaseName}`
@@ -129,6 +141,7 @@ async function steps() {
       .replace(/tagName/g, tagName)
       .replace(/kebabCaseName/g, kebabCaseName)
       .replace(/"\/examples\/category\//, `"/examples/${category}/`)
+      .replace('"tags": []', `"tags": [${tags.map(tag => `"${tag}"`).join(', ')}]`)
     const pageJsonFileName = `./public/data/pages/${category}/${kebabCaseName}.json`
     if (!dryRun) {
       await fs.writeFile(pageJsonFileName, pageJsonFileContent)

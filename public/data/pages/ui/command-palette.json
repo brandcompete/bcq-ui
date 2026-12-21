@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Command Palette for Vue3",
+    "tags": ["navigation", "overlays"],
     "keywords": [
       "command palette",
       "command menu",

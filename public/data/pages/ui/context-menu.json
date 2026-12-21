@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Context Menu for Vue3",
+    "tags": ["overlays", "actions"],
     "keywords": [
       "context menu"
     ],

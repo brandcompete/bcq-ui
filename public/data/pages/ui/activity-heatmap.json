@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Activity Heatmap for Vue3",
+    "tags": ["data"],
     "keywords": [
       "activity heatmap",
       "contribution graph",

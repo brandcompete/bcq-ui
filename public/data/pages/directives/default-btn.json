@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Default Button for Vue3",
+    "tags": ["actions"],
     "keywords": [
       "default button",
       "selected button",

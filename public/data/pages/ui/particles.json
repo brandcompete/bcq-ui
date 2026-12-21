@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Particles for Vue3",
+    "tags": ["effects"],
     "keywords": [
       "$bcq.confetti",
       "particles",

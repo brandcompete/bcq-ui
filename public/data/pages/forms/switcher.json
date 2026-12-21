@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Switcher for Vue3",
+    "tags": ["inputs"],
     "keywords": [
       "checkbox",
       "switcher component"

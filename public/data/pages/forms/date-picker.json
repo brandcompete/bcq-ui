@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Date Picker for Vue3",
+    "tags": ["pickers", "inputs"],
     "keywords": [
       "date picker",
       "datepicker",

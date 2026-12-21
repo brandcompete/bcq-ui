@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Popover for Vue3",
+    "tags": ["overlays"],
     "keywords": [
       "popover",
       "popup",

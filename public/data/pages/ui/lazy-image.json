@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Lazy Image for Vue3",
+    "tags": ["media"],
     "keywords": [
       "lazy image loader",
       "image preloader",

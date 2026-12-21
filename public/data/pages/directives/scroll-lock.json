@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Scroll Lock for Vue3",
+    "tags": ["overlays"],
     "keywords": [
       "scroll lock",
       "overflow hidden",

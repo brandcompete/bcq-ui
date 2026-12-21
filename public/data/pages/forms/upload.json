@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Upload for Vue3",
+    "tags": ["inputs"],
     "keywords": [
       "file upload",
       "input file"

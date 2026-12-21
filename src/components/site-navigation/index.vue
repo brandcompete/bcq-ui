@@ -3,8 +3,24 @@
 <!--    <bc-container :class="['mb-2', `${baseCss}-search-field`]">-->
 <!--      <bc-text-field clearable :icon-left="$icons.search" :placeholder="getLang.search" v-model:value="search" size="sm" @focusin="showSearchResults" @focusout="hideSearchResults" />-->
 <!--    </bc-container>-->
+    <!-- the filter by purpose: the pages' meta.tags (src/helpers/page-tags.js); kept across visits, the current page
+         always listed -->
+    <bc-container :class="[`${baseCss}-filter`, tagFilter ? `${baseCss}-filtered` : null, 'mb-2']">
+      <bc-dropdown
+        :icon="$icons.filter"
+        :label="getLang.filterByPurpose"
+        :items="tagItems"
+        :value="[tagFilter || 'all']"
+        :visible-items="13"
+        @update:value="setTagFilter($event[0])" />
+      <!-- filtered: say so, so the shorter list isn't taken for everything there is -->
+      <bc-container v-if="tagFilter" :class="[`${baseCss}-filter-status`, 'flex', 'align-items-center', 'justify-content-between', 'text-xs', 'mt-1']" role="status">
+        <span :class="['opacity-70']">{{ filterStatus }}</span>
+        <bc-btn size="xs" variant="ghost" elevation="none" color="secondary" @click="setTagFilter(null)">{{ getLang.showAllPages }}</bc-btn>
+      </bc-container>
+    </bc-container>
     <bc-container ref="scroller" :class="[`${baseCss}-search-results`, 'overflow-auto']" @scroll.passive="updateFade">
-      <bc-container v-for="(items, category) in categories" v-if="!searchFocused">
+      <bc-container v-for="(items, category) in visibleCategories" v-if="!searchFocused" :key="category">
         <bc-container>
           <bc-heading tag="router-link" :to="`/${category}/`" :href="`/${category}/`" :class="['opacity-70', 'cursor-pointer']" :margin="['mb-2']" :padding="['pb-2']" font-size="sm">{{ getLang[category] }}</bc-heading>
           <bc-list :class="['mb-2']">
@@ -60,6 +76,9 @@ import stackBlitz from '../../helpers/stackblitz.js'
 // px of the list's fade at an edge with more to scroll (as the home page marquee's, vertical)
 const FADE_SIZE = 48
 
+// localStorage key of the sidebar's filter by purpose
+const TAG_FILTER_KEY = 'site-navigation-tag'
+
 export default {
   name: 'SiteNavigation',
   components: {
@@ -80,6 +99,14 @@ export default {
     }
   },
   watch: {
+    // the filter by purpose changed (here or by a page's tag button): kept across visits, the current page in view
+    tagFilter () {
+      this.setLocalData(TAG_FILTER_KEY, this.tagFilter)
+      this.$nextTick(() => {
+        this.updateFade()
+        this.centerCurrentRoute()
+      })
+    },
     exampleUri: {
       immediate: true,
       handler (uri) {
@@ -96,6 +123,7 @@ export default {
     }
   },
   mounted () {
+    PageStore().setTagFilter(this.storedTagFilter())
     this.init()
     // the site search (command palette) asks for the picked page's item, as a page load does
     this.$emitter.on('site-navigation:show-route', this.scrollToRoute)
@@ -112,6 +140,40 @@ export default {
     this.resizeObserver.disconnect()
   },
   computed: {
+    // the filter by purpose: a tag of src/helpers/page-tags.js, or null for every page (in the page store, which the
+    // page title's tag buttons toggle)
+    tagFilter () {
+      return PageStore().tagFilter
+    },
+    // the categories with only the pages of the chosen tag (and the current page); empty ones left out
+    visibleCategories () {
+      if (!this.categories) {
+        return {}
+      }
+      const tag = this.tagFilter
+      const visible = {}
+      Object.entries(this.categories).forEach(([category, items]) => {
+        const routes = tag ? items.routes.filter(route => (route.meta.tags || []).includes(tag) || this.isCurrentRoute(route)) : items.routes
+        if (routes.length) {
+          visible[category] = { ...items, routes }
+        }
+      })
+      return visible
+    },
+    // '13 of 151 pages shown'
+    filterStatus () {
+      const all = this.categories ? Object.values(this.categories).reduce((sum, items) => sum + items.routes.length, 0) : 0
+      const shown = Object.values(this.visibleCategories).reduce((sum, items) => sum + items.routes.length, 0)
+      return this.getLang.pagesShown.replace('{shown}', shown).replace('{all}', all)
+    },
+    // the filter's items: every page, then each tag with the number of its sidebar entries
+    tagItems () {
+      const routes = this.categories ? Object.values(this.categories).flatMap(items => items.routes) : []
+      const count = tag => routes.filter(route => (route.meta.tags || []).includes(tag)).length
+      return [{ value: 'all', label: `${this.getLang.allPages} (${routes.length})` }].concat(
+        Object.entries(this.getLang.tags).map(([value, label]) => ({ value, label: `${label} (${count(value)})` }))
+      )
+    },
     // the codeFiles entry with "stackblitz": true of the current page; the store still holds the previous page's
     // data while the next one loads, hence the title check
     exampleFile () {
@@ -160,6 +222,31 @@ export default {
       this.sleep(200).then(() => {
         this.scrollToRoute()
       })
+    },
+    // a stored tag that is no longer known shows every page
+    storedTagFilter () {
+      let tag = null
+      try {
+        tag = this.getLocalData(TAG_FILTER_KEY)
+      } catch (error) {
+        tag = null
+      }
+      return tag && this.getLang.tags[tag] ? tag : null
+    },
+    setTagFilter (tag) {
+      PageStore().setTagFilter(tag && this.getLang.tags[tag] ? tag : null)
+    },
+    // the current page's item in the middle of the list, scrolling only the list (scrollIntoView would move the
+    // page too, e.g. after a click on a tag button under the page title)
+    centerCurrentRoute () {
+      const scroller = this.$refs.scroller && this.$refs.scroller.$el
+      const item = scroller && scroller.querySelector(this.getRouterLinkNode())
+      if (!item) {
+        return
+      }
+      const box = scroller.getBoundingClientRect()
+      const itemBox = item.getBoundingClientRect()
+      scroller.scrollTo({ top: scroller.scrollTop + itemBox.top - box.top - (scroller.clientHeight - itemBox.height) / 2, behavior: 'smooth' })
     },
     scrollToRoute (path) {
       this.scrollToElement(this.getRouterLinkNode(path), {block: 'center', container: 'all', inline: 'nearest', behavior: 'smooth'})
@@ -211,9 +298,20 @@ export default {
 }
 </script>
 <style>
+.site-navigation
+{
+  --site-navigation-filter-height: 3.5rem;
+}
+
+/* filtered: the status line under the dropdown takes room from the list */
+.site-navigation:has(.site-navigation-filtered)
+{
+  --site-navigation-filter-height: 5.5rem;
+}
+
 .site-navigation .site-navigation-search-results
 {
-  height: calc(100dvh - 229px);
+  height: calc(100dvh - 229px - var(--site-navigation-filter-height));
   mask-image: linear-gradient(180deg, transparent, #000 var(--site-navigation-fade-top, 0px), #000 calc(100% - var(--site-navigation-fade-bottom, 0px)), transparent);
 }
 
@@ -233,7 +331,7 @@ export default {
 
   .site-navigation .site-navigation-search-results
   {
-    height: calc(100dvh - 86px);
+    height: calc(100dvh - 86px - var(--site-navigation-filter-height));
   }
 }
 </style>

@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Floating Action Button (FAB) for Vue3",
+    "tags": ["actions"],
     "keywords": [
       "fab",
       "floating action button",

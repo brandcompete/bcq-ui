@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Toolbar for Vue3",
+    "tags": ["navigation", "actions"],
     "keywords": [
       "toolbar component",
       "navigation"

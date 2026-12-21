@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Grid Layout for Vue3",
+    "tags": ["layout"],
     "keywords": [
       "grid",
       "flex",

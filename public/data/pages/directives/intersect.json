@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Intersect for Vue3",
+    "tags": ["effects"],
     "keywords": [
       "intersection api",
       "viewport",

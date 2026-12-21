@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Stepper for Vue3",
+    "tags": ["navigation"],
     "keywords": [
       "stepper",
       "wizard",

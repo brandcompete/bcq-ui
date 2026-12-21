@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Pager for Vue3",
+    "tags": ["navigation"],
     "keywords": [
       "pager",
       "pagination"

@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Dialog Box for Vue3",
+    "tags": ["overlays"],
     "keywords": [
       "dialog",
       "popup",

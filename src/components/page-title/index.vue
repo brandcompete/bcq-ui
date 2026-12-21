@@ -33,6 +33,22 @@
           </bc-table-layout-cell>
         </bc-table-layout-row>
       </bc-table-layout>
+      <!-- the page's purpose tags: each shows its pages in the sidebar (the filter there) -->
+      <bc-container v-if="pageTags.length" role="group" :aria-label="getLang.tagsOfPage" :class="[`${baseCss}-tags`, 'flex', 'flex-wrap', 'mt-2']">
+        <bc-btn
+          v-for="tag in pageTags"
+          :key="tag.value"
+          size="xs"
+          :variant="tag.active ? 'solid' : 'outline'"
+          elevation="none"
+          color="secondary"
+          :icon-left="$icons.filter"
+          :title="tag.title"
+          :aria-pressed="tag.active ? 'true' : 'false'"
+          @click="toggleTag(tag.value)">
+          {{ tag.label }}
+        </bc-btn>
+      </bc-container>
     </bc-grid-col>
   </bc-grid>
   <bc-reactive-style v-if="breadcrumbs.length > 3">
@@ -51,6 +67,7 @@
 <script>
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
+import { PageStore } from '../../stores/page.js'
 
 // the categories whose pages document one component or directive
 const SOURCE_CATEGORIES = [
@@ -105,6 +122,18 @@ export default {
       const name = `Bc${slug.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('')}`
       return context.components[name] ? slug : null
     },
+    // the page's meta.tags with their names (src/helpers/page-tags.js), unknown ones left out; active: the sidebar
+    // shows only that tag's pages (a click shows them all again)
+    pageTags () {
+      const tags = (this.page && this.page.meta && this.page.meta.tags) || []
+      const filter = PageStore().tagFilter
+      return tags.filter(tag => this.getLang.tags[tag]).map(tag => ({
+        value: tag,
+        label: this.getLang.tags[tag],
+        active: tag === filter,
+        title: tag === filter ? this.getLang.showAllPagesInSidebar : this.getLang.showTagInSidebar.replace('{tag}', this.getLang.tags[tag])
+      }))
+    },
     sourceLinkAttributes () {
       return {
         role: 'link',
@@ -120,6 +149,11 @@ export default {
     }
   },
   methods: {
+    // the sidebar's filter: this tag, or every page again when it is already on
+    toggleTag (tag) {
+      const store = PageStore()
+      store.setTagFilter(store.tagFilter === tag ? null : tag)
+    },
     // opens the library source on GitHub: a component's folder (src/bcq-ui/components/<slug>, with its index.js, local
     // mixins and helpers) or, on a directive page, the directive's file (src/bcq-ui/directives/<slug>.js; the directives
     // share one folder; tooltip is both, so the page's category decides) or an API page's file (API_SOURCES)
@@ -153,6 +187,11 @@ export default {
 .page-title .page-title-source-badge .bc-badge-value
 {
   pointer-events: auto;
+}
+
+.page-title .page-title-tags
+{
+  gap: 0.5rem;
 }
 
 @media (max-width: 575.98px) {

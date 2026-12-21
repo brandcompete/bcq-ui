@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Chip for Vue3",
+    "tags": ["data"],
     "keywords": [
       "chips",
       "action"

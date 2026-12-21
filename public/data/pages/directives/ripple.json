@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Ripple for Vue3",
+    "tags": ["effects", "actions"],
     "keywords": [
       "ink ripple"
     ],

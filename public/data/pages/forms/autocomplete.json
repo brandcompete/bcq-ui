@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Autocomplete for Vue3",
+    "tags": ["inputs"],
     "keywords": [
       "autocomplete",
       "typeahead",

@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Rich Text Editor (WYSIWYG) for Vue3",
+    "tags": ["inputs", "text"],
     "keywords": [
       "editor",
       "rich text editor",

@@ -1,6 +1,7 @@
 {
   "meta": {
     "pageTitle": "Button Group for Vue3",
+    "tags": ["actions"],
     "keywords": [
       "button group",
       "btn"
