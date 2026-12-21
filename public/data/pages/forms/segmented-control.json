@@ -128,6 +128,7 @@
         "selected-variant": ["String", false, "'solid'", "Variant of the chosen segment, over the others' <code>variant</code>"],
         "size": ["String", false, "'sm'", "Component size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "uppercase": ["Boolean", false, false, "Uppercase segment labels"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
         "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out (and on every change), <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>"],
         "variant": ["String", false, "'soft'", "Variant of the segments that aren't chosen (the track), one of the <a href='/content/colors' v-link>UI color</a> variants"],
         "width": ["String", false, "undefined", "CSS width when not <code>block</code>"]

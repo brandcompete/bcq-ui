@@ -43,6 +43,7 @@ The `signature-pad` [form component](https://bcq-ui.brandcompete.com/forms/) is 
 | `roundness` | String |  | 'sm' | The pad's corner roundness |
 | `rules` | Array |  | [] | Validation rules, as in the [async form](https://bcq-ui.brandcompete.com/forms/async-form/), e.g. `['required']` |
 | `typed-font` | String |  | '"Segoe Script", "Bradley Hand", "Brush Script MT", "Snell Roundhand", cursive' | The font of a typed name (a handwriting font from the system by default) |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `blur`, `input` or `submit` |
 | `width` | String |  | undefined | The pad's width (with `block` false) |
 

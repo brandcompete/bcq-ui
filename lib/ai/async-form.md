@@ -20,7 +20,7 @@ Async-form is an HTML form on steroids and works perfectly with the rest of the 
 | `name` | String |  | undefined | Optional form `name` attribute |
 | `method` | String |  | GET | Form method, one of `GET`, `POST`, `PUT`, `DELETE`, etc. |
 | `novalidate` | Boolean |  | false | Submits without checking the fields' `rules` (and without the browser's own checks, as the HTML attribute) |
-| `rule-messages` | Object |  | {} | The built-in rules' messages for every field in the form, merged over the defaults, e.g. for translations: `invalid`, `required`, `min`, `max`, `minLength`, `maxLength`, `minItems`, `maxItems`, `pattern`, `email`, `minStrength`; `{min}` etc. are replaced with the rule's value. A rule's own `message` wins |
+| `rule-messages` | Object |  | {} | The built-in rules' messages for every field in the form, merged over the defaults, e.g. for translations: `invalid`, `required`, `min`, `max`, `minLength`, `maxLength`, `minItems`, `maxItems`, `pattern`, `email`, `minStrength`, and `checking`, the text shown while a slow (async) check runs; `{min}` etc. are replaced with the rule's value. A rule's own `message` wins |
 
 ### Events
 

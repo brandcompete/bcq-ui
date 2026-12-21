@@ -240,6 +240,7 @@
         "size": ["String", false, "'sm'", "Component size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "text-field-props": ["Object", false, "{}", "More props for the <a href='/forms/text-field' v-link>text field</a>, e.g. <code>{ borderWidth: 2 }</code>"],
         "treeview-props": ["Object", false, "{}", "More props for the <a href='/ui/treeview' v-link>treeview</a>, e.g. <code>{ indent: '12px', showIconFile: false }</code>"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
         "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out (and on every change), <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>"],
         "variant": ["String", false, "'soft'", "Variant of the chosen item's highlight, one of <code>solid</code>, <code>soft</code>, <code>outline</code> or <code>ghost</code>"],
         "width": ["String", false, "'300px'", "CSS width when not <code>block</code>"]

@@ -14,8 +14,9 @@ The rating component is a specialized but crucial piece in building user widgets
 | `block` | Boolean |  | false | Render as `block` or `inline-block` level element |
 | `color-selected` | String |  | '#f59e0b' | Selected color (hex, rgb(a), hsl(a), named, etc. |
 | `disabled` | Boolean |  | false | Sets the component to disabled |
+| `error` | Boolean |  | false | Shows the error state |
 | `half-increments` | Boolean |  | false | Splits every star into two halves, so values go in steps of `0.5` (clicks on the left or right half, arrow keys by half a star). Values between the steps (e.g. an average of `3.7`) are always drawn exactly |
-| `hint` | String |  | undefined | Optional component hint, rendered at the bottom |
+| `hint` | String |  | undefined | Optional component hint, rendered at the bottom; a failed rule's message replaces it |
 | `icon` | String |  | 'star' | Rating [icon](https://bcq-ui.brandcompete.com/ui/icons/) |
 | `icon-no-rating` | String |  | 'cancel' | [Icon](https://bcq-ui.brandcompete.com/ui/icons/) for the `no-rating` option |
 | `icons-provider` | String |  | 'mdi' | Component [icon](https://bcq-ui.brandcompete.com/ui/icon/) `provider`. One of `'mdi'`, `'fa'`, `'google'`, etc. |
@@ -25,7 +26,11 @@ The rating component is a specialized but crucial piece in building user widgets
 | `label` | String |  | undefined | Optional component label, rendered at the top |
 | `labels` | Object |  | {} | Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): `{ item: '{value} of {items} stars', noRating: 'No rating', rating: 'Rating' }`. `item` names each star, `rating` names the group when there is no `label` |
 | `labels-uppercase` | Boolean |  | false | Sets `label` and `hint` to uppercase |
+| `name` | String |  | undefined | Sends the value with a native form submit (a hidden input; empty without a rating), and names the rating in an [async form](https://bcq-ui.brandcompete.com/forms/async-form/)'s `invalid` event |
 | `no-rating` | Boolean |  | false | Displays an additional icon to set the rating to `0` |
+| `rules` | Array |  | [] | Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the rating invalid. No rating (`0`) counts as empty. Strings (`'required'`), objects or functions returning `true`, a message or a Promise; see the [async form](https://bcq-ui.brandcompete.com/forms/async-form/) for every rule |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
+| `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out (and on every change), `'input'` on every change, `'submit'` only by the form or `validate()` |
 
 ### Events
 
@@ -33,6 +38,13 @@ The rating component is a specialized but crucial piece in building user widgets
 | --- | --- | --- |
 | `update:value` | Number | Returns the current v-model:value |
 | `default` | Default | Default JavaScript events |
+
+### Methods (through a template ref)
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `validate()` | Promise | Checks the `rules` now and shows the first failed rule's message; resolves to whether the value is valid |
+| `resetValidation()` | undefined | Hides the message without checking (a check still running is ignored) |
 
 ## Example
 

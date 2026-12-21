@@ -227,6 +227,11 @@ export default {
     focus () {
       this.$refs.field?.$refs.input?.focus()
     },
+    // public: checks the rules and shows the message of the first failed one; resolves to whether the chips are valid
+    // (validate() elsewhere: here the name belongs to the validate prop, which checks single chips)
+    validateField () {
+      return this.validateRules()
+    },
     onInput (value) {
       this.value = value
       this.validationMessage = null

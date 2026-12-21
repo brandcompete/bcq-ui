@@ -1,13 +1,14 @@
 <template>
-  <bc-container :id="id" :inert="inert" :class="componentCssClasses" :style="componentStyle">
-    <bc-text-field-label v-if="label" :id="`${id}-label`" :text="label" :class="[`${baseCss}-label`, 'text-center', 'p-1', labelsUppercase ? 'uppercase' : null]" />
+  <bc-container :id="id" :inert="inert" :class="componentCssClasses" :style="componentStyle" @focusout="onFocusOut">
+    <bc-text-field-label v-if="label" :id="`${id}-label`" :text="label" :class="[`${baseCss}-label`, 'text-center', 'p-1', labelsUppercase ? 'uppercase' : null, isInvalid ? `${baseCss}-invalid-text` : null]" />
     <div
       ref="dial"
       role="slider"
       :tabindex="disabled || inert ? null : 0"
       :aria-labelledby="label ? `${id}-label` : null"
       :aria-label="label ? null : currentLabels.knob"
-      :aria-describedby="hint ? `${id}-hint` : null"
+      :aria-describedby="shownHint ? `${id}-hint` : null"
+      :aria-invalid="isInvalid ? 'true' : null"
       :aria-valuemin="min"
       :aria-valuemax="max"
       :aria-valuenow="currentValue"
@@ -54,12 +55,13 @@
         <span :class="[`${baseCss}-min-max`, 'absolute', 'select-none']" :style="endLabelStyle(startAngle + sweep)" aria-hidden="true" v-text="formatValue(max)" />
       </template>
     </div>
-    <bc-text-field-label v-if="hint" :id="`${id}-hint`" :text="hint" :class="[`${baseCss}-hint`, 'text-center', 'p-1', labelsUppercase ? 'uppercase' : null]" />
+    <bc-text-field-label v-if="shownHint" :id="`${id}-hint`" :text="shownHint" :class="[`${baseCss}-hint`, 'text-center', 'p-1', labelsUppercase ? 'uppercase' : null, isInvalid ? `${baseCss}-invalid-text` : null]" />
     <input v-if="name" type="hidden" :name="name" :value="currentValue" />
   </bc-container>
 </template>
 <script>
 import methods from '../../mixins/methods'
+import validation from '../../mixins/validation'
 import BcContainer from '../container/container.vue'
 import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 
@@ -114,7 +116,8 @@ export default {
     BcTextFieldLabel
   },
   mixins: [
-    methods
+    methods,
+    validation
   ],
   data () {
     return {
@@ -245,6 +248,10 @@ export default {
     valueText () {
       return this.formatValue(this.currentValue)
     },
+    // what the rules of the validation mixin check: the shown value (min without a value prop)
+    validationValue () {
+      return this.currentValue
+    },
     // the arc's colors from color and variant, as the time picker's clock (svg needs stroke/fill, not the bg-* classes);
     // only solid draws the arc in its background color: soft's is too pale, outline's and ghost's are the page's
     componentStyle () {
@@ -276,6 +283,7 @@ export default {
       const baseCss = this.baseCss
       return [
         `${baseCss}-dial`,
+        this.isInvalid ? `${baseCss}-dial-invalid` : null,
         this.dragMode === 'vertical' ? `${baseCss}-dial-vertical` : null,
         this.minMaxLabels ? `${baseCss}-dial-min-max` : null,
         this.drag ? `${baseCss}-dragging` : null,
@@ -316,6 +324,10 @@ export default {
     dragMode: {
       type: String,
       default: 'circular'
+    },
+    error: {
+      type: Boolean,
+      default: false
     },
     hint: {
       type: String
@@ -535,8 +547,19 @@ export default {
         top: `${point.y}%`
       }
     },
+    // the focus left the whole control
+    onFocusOut ($event) {
+      if ($event.relatedTarget && this.$el.contains($event.relatedTarget)) {
+        return
+      }
+      this.onValidationBlur()
+    },
     focus () {
       this.$refs.dial?.focus({ preventScroll: true })
+    },
+    // public: checks the rules and shows the message of the first failed one; resolves to whether the value is valid
+    validate () {
+      return this.validateRules()
     }
   }
 }
@@ -612,6 +635,22 @@ export default {
 .bc-knob .bc-knob-dial:focus-visible
 {
   box-shadow: 0 0 0 2px currentColor;
+}
+
+/* invalid (error or a failed rule): a ring in the error color; the focus ring replaces it while focused */
+.bc-knob .bc-knob-dial.bc-knob-dial-invalid
+{
+  box-shadow: 0 0 0 2px var(--text-field-color-error);
+}
+
+.bc-knob .bc-knob-dial.bc-knob-dial-invalid:focus-visible
+{
+  box-shadow: 0 0 0 2px currentColor;
+}
+
+.bc-knob .bc-knob-invalid-text
+{
+  color: var(--text-field-color-error);
 }
 
 .bc-knob .bc-knob-svg

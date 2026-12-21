@@ -32,6 +32,7 @@
   :roundness="String"
   :rules="Array"
   :typed-font="String"
+  :validate-debounce="Number"
   :validate-on="String"
   :width="String"
   @begin="Function"

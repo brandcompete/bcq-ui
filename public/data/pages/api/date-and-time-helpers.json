@@ -30,8 +30,8 @@
       "events": {},
       "methods": {
         "localeFormat(locale)": ["String", "The locale's numeric date pattern, e.g. <code>'dd.MM.yyyy'</code> for <code>de-DE</code>, <code>'MM/dd/yyyy'</code> for <code>en-US</code>; without a locale, the browser's. The pickers' default <code>format</code>"],
-        "formatDate(iso, format)": ["String | null", "<code>'2026-12-18'</code> → <code>'18.12.2026'</code> with <code>'dd.MM.yyyy'</code> (tokens <code>yyyy</code>, <code>yy</code>, <code>MM</code>, <code>M</code>, <code>dd</code>, <code>d</code>); without a format, the browser locale's"],
-        "parseDate(text, format)": ["String | null", "Typed text in the format → an ISO date, or <code>null</code> when it isn't a real date; as lenient as the <a href='/forms/date-picker' v-link>date picker</a>'s field (single digits, two-digit years, spaces around separators)"],
+        "formatDate(iso, format, locale)": ["String | null", "<code>'2026-12-18'</code> → <code>'18.12.2026'</code> with <code>'dd.MM.yyyy'</code>, <code>'18 Dec 2026'</code> with <code>'d MMM yyyy'</code> (tokens <code>yyyy</code>, <code>yy</code>, <code>MMMM</code>, <code>MMM</code>, <code>MM</code>, <code>M</code>, <code>dd</code>, <code>d</code>); without a format, the locale's numeric one; the optional <code>locale</code> also names the months (else the browser's language)"],
+        "parseDate(text, format, locale)": ["String | null", "Typed text in the format → an ISO date, or <code>null</code> when it isn't a real date; as lenient as the <a href='/forms/date-picker' v-link>date picker</a>'s field (single digits, two-digit years, spaces around separators, long or short month names in any case)"],
         "toDate(iso)": ["Date | null", "An ISO date → a <code>Date</code> at local midnight (<code>new Date('2026-12-18')</code> is UTC midnight, the day before in the Americas)"],
         "toIso(date)": ["String | null", "A <code>Date</code> → its local date as an ISO string"],
         "addDays(iso, days)": ["String | null", "The date <code>days</code> later (earlier when negative)"],

@@ -133,6 +133,7 @@ export { meta as defaultBtn } from '../../public/data/pages/directives/default-b
 export { meta as gradientText } from '../../public/data/pages/directives/gradient-text.json'
 export { meta as intersect } from '../../public/data/pages/directives/intersect.json'
 export { meta as liquidGlass } from '../../public/data/pages/directives/liquid-glass.json'
+export { meta as mask } from '../../public/data/pages/directives/mask.json'
 export { meta as resize } from '../../public/data/pages/directives/resize.json'
 export { meta as ripple } from '../../public/data/pages/directives/ripple.json'
 export { meta as scrollLock } from '../../public/data/pages/directives/scroll-lock.json'

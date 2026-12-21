@@ -43,6 +43,7 @@ The `autocomplete` [component](https://bcq-ui.brandcompete.com/forms/) is a text
 | `rules` | Array |  | [] | Validation rules for the text, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (`'required'`, `'email'`), objects (`{ minLength: 3, message: '...' }`) or functions returning `true`, a message or a Promise; see the [async form](https://bcq-ui.brandcompete.com/forms/async-form/) for every rule |
 | `size` | String |  | sm | The font size of the field and the suggestions |
 | `text-field-props` | Object |  | {} | More props for the `bc-text-field` |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out, `'input'` on every change, `'submit'` only by the form or `validate()`. A field showing a message is checked again on every change, so the message goes once the value is fixed |
 | `visible-items` | Number |  | 6 | The suggestions visible before the list scrolls |
 | `width` | String |  | undefined | The width when not `block` |

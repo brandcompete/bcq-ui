@@ -34,6 +34,7 @@
   :labels="Object"
   :labels-uppercase="Boolean"
   :mask="String | Function"
+  mask-case="String"
   :mask-placeholder="String"
   :max-length="Number"
   :min-height="String"

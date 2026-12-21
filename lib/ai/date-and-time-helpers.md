@@ -11,8 +11,8 @@ The functions the [date](https://bcq-ui.brandcompete.com/forms/date-picker/), [t
 | Method | Returns | Description |
 | --- | --- | --- |
 | `localeFormat(locale)` | String | The locale's numeric date pattern, e.g. `'dd.MM.yyyy'` for `de-DE`, `'MM/dd/yyyy'` for `en-US`; without a locale, the browser's. The pickers' default `format` |
-| `formatDate(iso, format)` | String \| null | `'2026-12-18'` → `'18.12.2026'` with `'dd.MM.yyyy'` (tokens `yyyy`, `yy`, `MM`, `M`, `dd`, `d`); without a format, the browser locale's |
-| `parseDate(text, format)` | String \| null | Typed text in the format → an ISO date, or `null` when it isn't a real date; as lenient as the [date picker](https://bcq-ui.brandcompete.com/forms/date-picker/)'s field (single digits, two-digit years, spaces around separators) |
+| `formatDate(iso, format, locale)` | String \| null | `'2026-12-18'` → `'18.12.2026'` with `'dd.MM.yyyy'`, `'18 Dec 2026'` with `'d MMM yyyy'` (tokens `yyyy`, `yy`, `MMMM`, `MMM`, `MM`, `M`, `dd`, `d`); without a format, the locale's numeric one; the optional `locale` also names the months (else the browser's language) |
+| `parseDate(text, format, locale)` | String \| null | Typed text in the format → an ISO date, or `null` when it isn't a real date; as lenient as the [date picker](https://bcq-ui.brandcompete.com/forms/date-picker/)'s field (single digits, two-digit years, spaces around separators, long or short month names in any case) |
 | `toDate(iso)` | Date \| null | An ISO date → a `Date` at local midnight (`new Date('2026-12-18')` is UTC midnight, the day before in the Americas) |
 | `toIso(date)` | String \| null | A `Date` → its local date as an ISO string |
 | `addDays(iso, days)` | String \| null | The date `days` later (earlier when negative) |

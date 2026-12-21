@@ -109,6 +109,7 @@
         "rules": ["Array", false, "[]", "Validation rules for the array of chips (<code>minItems</code>, <code>maxItems</code>; the <code>validate</code> prop checks each chip before adding it), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "separators": ["Array", false, "['Enter', ',']", "The keys that turn the typed text into a chip, as <a href='https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key' target='_blank' rel='noopener'><code>KeyboardEvent.key</code></a> values, e.g. <code>'Enter'</code>, <code>'Tab'</code>, <code>','</code> or <code>';'</code>. A separator key is never typed into the field. The single-character ones, line breaks and tabs also split pasted text into several chips"],
         "validate": ["Function", false, "undefined", "Called with the value and the current chips before a chip is added: return <code>true</code> to add it, <code>false</code> or an error message to refuse it, e.g. <code>value => value.includes('@') || 'Not an email address'</code>. A refused typed value stays in the field and its message is shown in place of the hint, in the error state, until the user types again; refused pasted values are dropped"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
         "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, used for the chips"]
       },
@@ -121,6 +122,7 @@
         "default": ["Default", "Default JavaScript events"]
       },
       "methods": {
+        "validateField()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the chips are valid (the other fields call it <code>validate()</code>, which is the name of a prop here)"],
         "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"],
         "focus()": ["undefined", "Focuses the field for new chips"]
       }

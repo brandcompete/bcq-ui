@@ -29,6 +29,7 @@ Docs: https://bcq-ui.brandcompete.com/forms/segmented-control/
 | `selected-variant` | String |  | 'solid' | Variant of the chosen segment, over the others' `variant` |
 | `size` | String |  | 'sm' | Component size. One of the [typography](https://bcq-ui.brandcompete.com/content/typography/) font-size treatments |
 | `uppercase` | Boolean |  | false | Uppercase segment labels |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out (and on every change), `'input'` on every change, `'submit'` only by the form or `validate()` |
 | `variant` | String |  | 'soft' | Variant of the segments that aren't chosen (the track), one of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants |
 | `width` | String |  | undefined | CSS width when not `block` |

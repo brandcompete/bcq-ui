@@ -177,6 +177,7 @@
         "step": ["Number", false, 1, "The step of the buttons and arrow keys; values off the step grid go to the next step in the direction. Its decimals are always shown"],
         "suffix": ["String", false, "undefined", "Text after the number, e.g. a unit (<code>'kg'</code>, <code>'°C'</code>); not part of the value, read with it by screen readers"],
         "text-field-props": ["Object", false, "{}", "More props for the <a href='/forms/text-field' v-link>text field</a>, e.g. <code>{ borderWidth: 2 }</code>"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
         "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change"],
         "width": ["String", false, "undefined", "CSS width when not <code>block</code>"],
         "x-align": ["String", false, "'left'", "Alignment of the number: <code>'left'</code>, <code>'center'</code> or <code>'right'</code>"]

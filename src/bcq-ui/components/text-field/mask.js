@@ -1,4 +1,4 @@
-// input mask helpers for bc-text-field: plain functions, no component state
+// input mask helpers for bc-text-field and v-mask: plain functions, no component state
 // pattern tokens: # digit, A letter, N letter or digit, * any character; \ makes the next character a literal;
 // every other character is a literal, inserted by the mask (e.g. the dots of '##.##.####')
 
@@ -27,9 +27,20 @@ const parseMask = (pattern = '') => {
   return parts
 }
 
+// a character filling a token in the letter case of the mask ('upper', 'lower', else unchanged); one that would
+// become more than one character (e.g. ß) stays as it is
+const changeCase = (char, letterCase) => {
+  if (letterCase !== 'upper' && letterCase !== 'lower') {
+    return char
+  }
+  const changed = letterCase === 'upper' ? char.toLocaleUpperCase() : char.toLocaleLowerCase()
+  return Array.from(changed).length === 1 ? changed : char
+}
+
 // the text formatted by the pattern: characters that don't fit a token are skipped, literals are inserted;
-// stops at the end of the text, so no literal is added after the last typed character
-const applyMask = (text, pattern) => {
+// stops at the end of the text, so no literal is added after the last typed character; letterCase ('upper' or
+// 'lower') changes the case of the letters filling tokens (e.g. an IBAN's country code)
+const applyMask = (text, pattern, letterCase) => {
   const chars = Array.from(text == null ? '' : String(text))
   let masked = ''
   let index = 0
@@ -56,7 +67,7 @@ const applyMask = (text, pattern) => {
     if (index >= chars.length) {
       return false
     }
-    masked += chars[index]
+    masked += changeCase(chars[index], letterCase)
     index++
     return true
   })
@@ -109,8 +120,36 @@ const isNumericMask = pattern => {
   return parts.some(part => part.test) && parts.every(part => part.literal !== undefined || part.test === TOKENS['#'])
 }
 
+// an input event in a masked field: the formatted text and the caret position. text and caret are the input's
+// value and selectionStart, inputType the event's, previous the text formatted before, getPattern(text) the pattern
+// for a text (a function mask's answer). The caret goes after the same number of filled tokens (past inserted
+// separators when typing); a backspace that only removed a separator removes the character before it; deleting
+// drops trailing separators
+const formatMaskInput = (text, caret, inputType, previous, getPattern, letterCase) => {
+  let pattern = getPattern(text)
+  let rawBefore = unmask(applyMask(text.slice(0, caret), pattern, letterCase), pattern).length
+  let masked = applyMask(text, pattern, letterCase)
+  if (inputType === 'deleteContentBackward' && masked === previous && rawBefore > 0) {
+    const raw = unmask(masked, pattern)
+    const shorter = raw.slice(0, rawBefore - 1) + raw.slice(rawBefore)
+    pattern = getPattern(shorter)
+    masked = applyMask(shorter, pattern, letterCase)
+    rawBefore--
+  }
+  const typed = Boolean(inputType) && inputType.startsWith('insert')
+  if (!typed) {
+    masked = applyMask(unmask(masked, pattern), pattern, letterCase)
+  }
+  return {
+    masked,
+    pattern,
+    position: maskCaretPosition(masked, pattern, rawBefore, typed)
+  }
+}
+
 export {
   applyMask,
+  formatMaskInput,
   isMaskComplete,
   isNumericMask,
   maskCaretPosition,

@@ -58,6 +58,8 @@
       "colorSelected": "#ba8e01",
       "icon": "language-javascript"
     }],
+    "validationDescription": "Every rating checks its <code>rules</code> on focus out and again on every change, and the form checks them all on submitting. No rating (<code>0</code>) counts as empty for <code>required</code>. The service rating is <code>required</code>; the food rating is required too, and a rule function asks for at least three stars.",
+    "validationCode": "/code/rating-validation.md",
     "codeFiles": [{
       "uri": "/code/rating.md",
       "title": "component-tags",
@@ -78,8 +80,9 @@
         "block": ["Boolean", false, false, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "color-selected": ["String", false, "'#f59e0b'", "Selected color (hex, rgb(a), hsl(a), named, etc."],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "error": ["Boolean", false, false, "Shows the error state"],
         "half-increments": ["Boolean", false, false, "Splits every star into two halves, so values go in steps of <code>0.5</code> (clicks on the left or right half, arrow keys by half a star). Values between the steps (e.g. an average of <code>3.7</code>) are always drawn exactly"],
-        "hint": ["String", false, "undefined", "Optional component hint, rendered at the bottom"],
+        "hint": ["String", false, "undefined", "Optional component hint, rendered at the bottom; a failed rule's message replaces it"],
         "icon": ["String", false, "'star'", "Rating <a href='/ui/icons' v-link>icon</a>"],
         "icon-no-rating": ["String", false, "'cancel'", "<a href='/ui/icons' v-link>Icon</a> for the <code>no-rating</code> option"],
         "icons-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
@@ -89,14 +92,21 @@
         "label": ["String", false, "undefined", "Optional component label, rendered at the top"],
         "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ item: '{value} of {items} stars', noRating: 'No rating', rating: 'Rating' }</code>. <code>item</code> names each star, <code>rating</code> names the group when there is no <code>label</code>"],
         "labels-uppercase": ["Boolean", false, false, "Sets <code>label</code> and <code>hint</code> to uppercase"],
-        "no-rating": ["Boolean", false, false, "Displays an additional icon to set the rating to <code>0</code>"]
+        "name": ["String", false, "undefined", "Sends the value with a native form submit (a hidden input; empty without a rating), and names the rating in an <a href='/forms/async-form' v-link>async form</a>'s <code>invalid</code> event"],
+        "no-rating": ["Boolean", false, false, "Displays an additional icon to set the rating to <code>0</code>"],
+        "rules": ["Array", false, "[]", "Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the rating invalid. No rating (<code>0</code>) counts as empty. Strings (<code>'required'</code>), objects or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out (and on every change), <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>"]
       },
       "slots": {},
       "events": {
         "update:value": ["Number", "Returns the current v-model:value"],
         "default": ["Default" ,"Default JavaScript events"]
       },
-      "methods": {}
+      "methods": {
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
+      }
     }
   }
 }

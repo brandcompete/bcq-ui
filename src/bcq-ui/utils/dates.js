@@ -30,16 +30,16 @@ export function localeFormat (locale) {
   return localeDateFormat(locale)
 }
 
-// '2026-12-18' -> '18.12.2026' with 'dd.MM.yyyy' (tokens yyyy, yy, MM, M, dd, d); without a format, the browser
-// locale's; null for anything but an ISO date
-export function formatDate (iso, format) {
-  return isIsoDate(iso) ? formatIsoDate(iso, format || localeDateFormat()) : null
+// '2026-12-18' -> '18.12.2026' with 'dd.MM.yyyy' (tokens yyyy, yy, MMMM, MMM, MM, M, dd, d); without a format, the
+// locale's numeric one; the locale also names the months (MMM, MMMM); null for anything but an ISO date
+export function formatDate (iso, format, locale) {
+  return isIsoDate(iso) ? formatIsoDate(iso, format || localeDateFormat(locale), locale) : null
 }
 
 // typed text in the format -> '2026-12-18', or null when it isn't a real date; lenient as the date picker's field
 // (single digits, two-digit years, spaces around the separators)
-export function parseDate (text, format) {
-  return typeof text === 'string' ? parseTypedDate(text, format || localeDateFormat()) : null
+export function parseDate (text, format, locale) {
+  return typeof text === 'string' ? parseTypedDate(text, format || localeDateFormat(locale), locale) : null
 }
 
 // '2026-12-18' -> a Date at local midnight (new Date('2026-12-18') would be UTC midnight, the day before in America)

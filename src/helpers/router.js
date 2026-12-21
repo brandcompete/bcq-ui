@@ -145,6 +145,7 @@ const PageBcDefaultBtn = () => import('../pages/directives/default-btn.vue')
 const PageBcGradientText = () => import('../pages/directives/gradient-text.vue')
 const PageBcIntersect = () => import('../pages/directives/intersect.vue')
 const PageBcLiquidGlass = () => import('../pages/directives/liquid-glass.vue')
+const PageBcMask = () => import('../pages/directives/mask.vue')
 const PageBcResize = () => import('../pages/directives/resize.vue')
 const PageBcRipple = () => import('../pages/directives/ripple.vue')
 const PageBcScrollLock = () => import('../pages/directives/scroll-lock.vue')
@@ -1338,6 +1339,14 @@ const routes = [{
   icon: 'liquid-spot',
   name: 'PageBcLiquidGlass',
   meta: meta.liquidGlass
+}, {
+  path: '/directives/mask',
+  component: PageBcMask,
+  render: true,
+  category: 'directives',
+  icon: 'form-textbox',
+  name: 'PageBcMask',
+  meta: meta.mask
 }, {
   path: '/directives/resize',
   component: PageBcResize,

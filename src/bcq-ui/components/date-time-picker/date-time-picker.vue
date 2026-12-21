@@ -39,8 +39,9 @@
         <bc-calendar
           ref="calendar"
           v-bind="calendarProps"
-          :value="currentDate"
+          :value="range ? draftDates : currentDate"
           :month="month"
+          :range="range"
           :month-year-picker="monthYearPicker"
           :color="color"
           :variant="variant"
@@ -54,30 +55,41 @@
           :show-outside-days="showOutsideDays"
           :show-week-numbers="showWeekNumbers"
           :weekday-format="weekdayFormat"
-          @update:value="pickDate"
+          @update:value="onCalendarPick"
           @update:month="$emit('update:month', $event)">
           <template v-if="$slots.day" v-slot:day="day">
             <slot name="day" v-bind="day" />
           </template>
         </bc-calendar>
         <bc-container :class="[`${baseCss}-time`, makeFontSize(size)]">
+          <!-- range: a start and an end time side by side (wrapping when narrow), each a group named by its title -->
+          <bc-container v-if="range" :class="rangeCssClasses">
+            <div
+              v-for="(part, index) in rangeParts"
+              :key="part"
+              role="group"
+              :aria-labelledby="`${id}-${part}`"
+              :class="[`${baseCss}-range-part`]">
+              <div :id="`${id}-${part}`" :class="[`${baseCss}-range-title`, 'text-center', 'opacity-75', 'pt-1', 'select-none']">{{ currentLabels[part] }}</div>
+              <bc-time-panel
+                :ref="element => setRangePanel(part, element)"
+                v-bind="panelProps"
+                :value="draftTimes[index]"
+                :value-text="rangeValueText(index)"
+                :min="rangeTimeBounds[index].min"
+                :max="rangeTimeBounds[index].max"
+                @pick="pickRangeTime(index, $event)"
+                @done="onRangePanelDone(index)" />
+            </div>
+          </bc-container>
           <bc-time-panel
+            v-else
             ref="panel"
+            v-bind="panelProps"
             :value="panelTime"
             :value-text="formattedValue"
-            :view="view"
             :min="timeBounds.min"
             :max="timeBounds.max"
-            :hour12="isHour12"
-            :seconds="seconds"
-            :minute-step="minuteStep"
-            :second-step="secondStep"
-            :locale-info="localeInfo"
-            :labels="currentLabels"
-            :color="color"
-            :variant="variant"
-            :disabled="disabled"
-            :interactive="isInteractive"
             @pick="pickTime"
             @done="onPanelDone" />
         </bc-container>
@@ -93,7 +105,7 @@ import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
 import pickerField from '../date-picker/mixins/picker-field.js'
 import { ISO_DATE, localeFormat, formatDate, parseDate } from '../calendar/dates.js'
-import { TIME, toParts, fromParts, localeTime, formatTime, parseTime } from '../time-picker/times.js'
+import { TIME, toParts, fromParts, localeTime, formatTime, parseTime, isTimeDisabled } from '../time-picker/times.js'
 import BcCalendar from '../calendar/calendar.vue'
 import BcContainer from '../container/container.vue'
 import BcPopover from '../popover/popover.vue'
@@ -109,8 +121,12 @@ const DEFAULT_LABELS = {
   hours: 'Hours',
   minutes: 'Minutes',
   seconds: 'Seconds',
-  period: 'AM/PM'
+  period: 'AM/PM',
+  from: 'From',
+  to: 'To'
 }
+
+const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 // { date: 'YYYY-MM-DD', time: 'HH:mm:ss' } of a value, or null
 const splitDateTime = value => {
@@ -145,7 +161,15 @@ export default {
       id: `bc-date-time-picker-${this.uuid()}`,
       baseCss: this.componentBaseCss('date-time-picker'),
       // a time picked before any date: used once a date is picked
-      pendingTime: null
+      pendingTime: null,
+      // range: the days and times being picked (times in the value's format, picked before the days too); the value
+      // only changes with a complete, valid pair
+      draftDates: [],
+      draftTimes: [null, null],
+      rangeParts: [
+        'from',
+        'to'
+      ]
     }
   },
   emits: [
@@ -153,12 +177,25 @@ export default {
   ],
   watch: {
     isVisible (visible) {
-      if (visible && this.$refs.panel) {
-        this.$refs.panel.reset()
+      if (visible) {
+        // a half-picked range from the last opening is dropped
+        this.resetDraft()
+        this.getPanels().forEach(panel => panel.reset())
       }
       if (!visible) {
         this.pendingTime = null
       }
+    },
+    currentValue: {
+      handler () {
+        this.resetDraft()
+      },
+      immediate: true
+    },
+    range () {
+      this.currentValue = this.normalizeValue(this.value)
+      this.committedValue = this.currentValue
+      this.inputText = this.formattedValue
     },
     seconds () {
       this.currentValue = this.normalizeValue(this.value)
@@ -217,7 +254,8 @@ export default {
         const space = periodSpace ? ' ' : ''
         time = periodFirst ? `${am}${space}${clock}` : `${clock}${space}${am}`
       }
-      return `${this.currentFormat.toLowerCase()}${this.separator}${time}`
+      const dateTime = `${this.currentFormat.toLowerCase()}${this.separator}${time}`
+      return this.range ? `${dateTime}${this.rangeSeparator}${dateTime}` : dateTime
     },
     valueParts () {
       return splitDateTime(this.currentValue)
@@ -241,6 +279,49 @@ export default {
     // the times allowed on the chosen date: min/max limit only their own days
     timeBounds () {
       return this.dayBounds(this.currentDate)
+    },
+    // range: the times allowed on the start and end days; on one day the end can't be before the start time
+    rangeTimeBounds () {
+      const [start, end] = this.draftDates
+      const startBounds = this.dayBounds(start)
+      const endBounds = this.dayBounds(end)
+      const startTime = this.draftTimes[0] ? fromParts(toParts(this.draftTimes[0]), true) : null
+      if (start && start === end && startTime && startTime > endBounds.min) {
+        endBounds.min = startTime
+      }
+      return [startBounds, endBounds]
+    },
+    // the props the single panel and both panels of a range share
+    panelProps () {
+      return {
+        view: this.view,
+        hour12: this.isHour12,
+        seconds: this.seconds,
+        minuteStep: this.minuteStep,
+        secondStep: this.secondStep,
+        disabledTimes: this.disabledTimes,
+        localeInfo: this.localeInfo,
+        labels: this.currentLabels,
+        color: this.color,
+        variant: this.variant,
+        disabled: this.disabled,
+        interactive: this.isInteractive
+      }
+    },
+    rangeCssClasses () {
+      return [
+        `${this.baseCss}-range`,
+        'flex',
+        'flex-row',
+        'flex-wrap',
+        'justify-content-center',
+        'gap-2'
+      ]
+    },
+    // splits a typed range at the range separator (with any spacing) or at a spaced hyphen
+    rangeSplitter () {
+      const separator = this.rangeSeparator.trim()
+      return new RegExp(separator ? `\\s*${escapeRegExp(separator)}\\s*|\\s+-\\s+` : '\\s+-\\s+')
     }
   },
   props: {
@@ -255,6 +336,9 @@ export default {
       default: '00:00'
     },
     disabledDates: {
+      type: [Array, Function]
+    },
+    disabledTimes: {
       type: [Array, Function]
     },
     firstDayOfWeek: {
@@ -295,6 +379,14 @@ export default {
       type: Boolean,
       default: true
     },
+    range: {
+      type: Boolean,
+      default: false
+    },
+    rangeSeparator: {
+      type: String,
+      default: ' – '
+    },
     secondStep: {
       type: Number,
       default: 1
@@ -316,7 +408,7 @@ export default {
       default: false
     },
     value: {
-      type: String
+      type: [String, Array]
     },
     view: {
       type: String,
@@ -337,6 +429,10 @@ export default {
       default: '20em'
     }
   },
+  created () {
+    // the start and end panels of a range; not reactive
+    this.rangePanels = {}
+  },
   methods: {
     // the times allowed on a date, as 'HH:mm:ss' bounds
     dayBounds (date) {
@@ -354,18 +450,55 @@ export default {
       }
       return !(Array.isArray(this.disabledDates) && this.disabledDates.includes(date))
     },
-    // a date and a full time ('HH:mm:ss'): a selectable date, within the day's bounds and on the steps
+    // a date and a full time ('HH:mm:ss'): a selectable date, within the day's bounds, on the steps and not disabled
     isAllowed (date, time) {
       const bounds = this.dayBounds(date)
       const parts = toParts(time)
       return this.isDateAllowed(date) && time >= bounds.min && time <= bounds.max &&
         parts.minutes % Math.max(1, this.minuteStep) === 0 &&
-        (!this.seconds || parts.seconds % Math.max(1, this.secondStep) === 0)
+        (!this.seconds || parts.seconds % Math.max(1, this.secondStep) === 0) &&
+        !isTimeDisabled(fromParts(parts, this.seconds), this.disabledTimes)
     },
     // a full time moved into the date's bounds
     clampTime (date, time) {
       const bounds = this.dayBounds(date)
       return time < bounds.min ? bounds.min : time > bounds.max ? bounds.max : time
+    },
+    // the time a picked day gets: clamped into its bounds and, when disabled-times disables it, the nearest time on the
+    // step grid that can be picked (the later one on a tie); null when the day has none
+    timeForDay (date, time) {
+      const full = this.clampTime(date, time)
+      const bounds = this.dayBounds(date)
+      const unit = this.seconds ? 1 : 60
+      const start = toParts(full)
+      const startSeconds = start.hours * 3600 + start.minutes * 60 + (this.seconds ? start.seconds : 0)
+      const pickable = total => {
+        if (total < 0 || total >= 86400) {
+          return null
+        }
+        const parts = {
+          hours: Math.floor(total / 3600),
+          minutes: Math.floor(total / 60) % 60,
+          seconds: total % 60
+        }
+        const candidate = fromParts(parts, true)
+        const onGrid = parts.minutes % Math.max(1, this.minuteStep) === 0 && parts.seconds % Math.max(1, this.secondStep) === 0
+        return onGrid && candidate >= bounds.min && candidate <= bounds.max &&
+          !isTimeDisabled(fromParts(parts, this.seconds), this.disabledTimes) ? candidate : null
+      }
+      if (!isTimeDisabled(fromParts(start, this.seconds), this.disabledTimes)) {
+        return full
+      }
+      // outwards from the time, a unit (a second or a minute) at a time
+      let offset = 0
+      while (offset < 86400) {
+        const found = pickable(startSeconds + offset) || pickable(startSeconds - offset)
+        if (found) {
+          return found
+        }
+        offset += unit
+      }
+      return null
     },
     // the time a newly picked date gets without one: default-time, 'now' rounded down to the minute step
     defaultTimeFor (date) {
@@ -382,70 +515,110 @@ export default {
     toValue (date, time) {
       return `${date}T${fromParts(toParts(time), this.seconds)}`
     },
-    // ISO strings only: 'YYYY-MM-DDTHH:mm' (with seconds ':ss'), or null
+    // ISO strings only: 'YYYY-MM-DDTHH:mm' (with seconds ':ss'), or null; a range: two of them, sorted, or []
     normalizeValue (value) {
-      const parts = splitDateTime(value)
-      return parts ? this.toValue(parts.date, parts.time) : null
+      const normalize = item => {
+        const parts = splitDateTime(item)
+        return parts ? this.toValue(parts.date, parts.time) : null
+      }
+      if (!this.range) {
+        return normalize(value)
+      }
+      const values = Array.isArray(value) ? value.map(normalize) : []
+      return values.length === 2 && values.every(item => item) ? values.sort() : []
     },
     emptyValue () {
-      return null
+      return this.range ? [] : null
     },
-    // typed text -> { valid, value }: a date and a time (split at a space or comma), or a date alone, which keeps the
-    // current time (or gets default-time); empty is valid (no value)
+    // one typed date-time -> the value's format, or null: a date and a time (split at a space or comma), or a date
+    // alone, which keeps the given full time (or gets default-time)
+    parseDateTime (text, keptTime) {
+      const result = (date, time) => {
+        if (!time) {
+          return null
+        }
+        if (!this.seconds) {
+          time = `${time.slice(0, 5)}:00`
+        }
+        return this.isAllowed(date, time) ? this.toValue(date, time) : null
+      }
+      // every split between a date and a time is tried: date formats may contain spaces themselves
+      const splitter = /[\s,]+/g
+      let match
+      while ((match = splitter.exec(text)) !== null) {
+        const date = parseDate(text.slice(0, match.index), this.currentFormat, this.locale)
+        const time = date && parseTime(text.slice(match.index + match[0].length), this.localeInfo)
+        if (date && time) {
+          return result(date, time)
+        }
+      }
+      const date = parseDate(text, this.currentFormat, this.locale)
+      return date ? result(date, this.timeForDay(date, keptTime || this.defaultTimeFor(date))) : null
+    },
+    // typed text -> { valid, value }: empty is valid (no value); a range is two date-times split at the range separator
+    // (or a spaced hyphen), the end not before the start
     parseText (text) {
       const trimmed = String(text || '').trim()
       if (!trimmed) {
         return {
           valid: true,
-          value: null
+          value: this.emptyValue()
         }
       }
-      const result = (date, time) => {
-        if (!this.seconds) {
-          time = `${time.slice(0, 5)}:00`
-        }
-        const valid = this.isAllowed(date, time)
+      if (!this.range) {
+        const value = this.parseDateTime(trimmed, this.valueParts ? this.valueParts.time : null)
         return {
-          valid,
-          value: valid ? this.toValue(date, time) : null
+          valid: !!value,
+          value
         }
       }
-      // every split between a date and a time is tried: date formats may contain spaces themselves
-      const splitter = /[\s,]+/g
-      let match
-      while ((match = splitter.exec(trimmed)) !== null) {
-        const date = parseDate(trimmed.slice(0, match.index), this.currentFormat)
-        const time = date && parseTime(trimmed.slice(match.index + match[0].length), this.localeInfo)
-        if (date && time) {
-          return result(date, time)
-        }
-      }
-      const date = parseDate(trimmed, this.currentFormat)
-      if (date) {
-        return result(date, this.valueParts ? this.clampTime(date, this.valueParts.time) : this.defaultTimeFor(date))
-      }
+      const kept = Array.isArray(this.currentValue) ? this.currentValue.map(item => splitDateTime(item).time) : []
+      const values = trimmed.split(this.rangeSplitter).map((part, index) => this.parseDateTime(part, kept[index]))
+      const valid = values.length === 2 && values.every(item => item) && values[0] <= values[1]
       return {
-        valid: false,
-        value: null
+        valid,
+        value: valid ? values : null
       }
     },
-    formatValue (value) {
+    formatOne (value) {
       const parts = splitDateTime(value)
       if (!parts) {
         return ''
       }
-      return `${formatDate(parts.date, this.currentFormat)}${this.separator}${formatTime(parts.time, this.timeFormatOptions)}`
+      return `${formatDate(parts.date, this.currentFormat, this.locale)}${this.separator}${formatTime(parts.time, this.timeFormatOptions)}`
     },
-    // a day in the calendar: it keeps the time (or takes the one picked before, else default-time) within its bounds;
-    // the panel stays open for the time, a keyboard user moves on to it
+    formatValue (value) {
+      if (Array.isArray(value)) {
+        return value.length ? value.map(item => this.formatOne(item)).join(this.rangeSeparator) : ''
+      }
+      return this.formatOne(value)
+    },
+    // whether the calendar's last pick came from the keyboard (the focus then moves on to the time)
+    isKeyboardPick () {
+      const calendar = this.$refs.calendar
+      return !!calendar && calendar.$el.contains(document.activeElement) && document.activeElement.matches(':focus-visible')
+    },
+    onCalendarPick (value) {
+      if (this.range) {
+        this.pickRangeDates(value)
+      } else {
+        this.pickDate(value)
+      }
+    },
+    // a day in the calendar: it keeps the time (or takes the one picked before, else default-time) within its bounds,
+    // moved off a disabled time; the panel stays open for the time, a keyboard user moves on to it
     pickDate (date) {
       if (!date) {
         return
       }
-      const calendar = this.$refs.calendar
-      const keyboard = !!calendar && calendar.$el.contains(document.activeElement) && document.activeElement.matches(':focus-visible')
-      const time = this.valueParts ? this.valueParts.time : this.pendingTime ? fromParts(toParts(this.pendingTime), true) : null
-      const value = this.toValue(date, time ? this.clampTime(date, time) : this.defaultTimeFor(date))
+      const keyboard = this.isKeyboardPick()
+      const kept = this.valueParts ? this.valueParts.time : this.pendingTime ? fromParts(toParts(this.pendingTime), true) : null
+      const time = this.timeForDay(date, kept || this.defaultTimeFor(date))
+      // a day without any time that can be picked
+      if (!time) {
+        return
+      }
+      const value = this.toValue(date, time)
       this.pendingTime = null
       this.emitValue(value)
       this.inputText = this.formatValue(value)
@@ -463,10 +636,88 @@ export default {
       this.emitValue(value)
       this.inputText = this.formatValue(value)
     },
+    resetDraft () {
+      const parts = this.range && Array.isArray(this.currentValue) && this.currentValue.length ? this.currentValue.map(splitDateTime) : null
+      this.draftDates = parts ? parts.map(part => part.date) : []
+      this.draftTimes = parts ? parts.map(part => fromParts(toParts(part.time), this.seconds)) : [null, null]
+    },
+    // range: the start and end days, each keeping its time (or getting default-time) as pickDate() does; on one day an
+    // end time before the start time is dropped, to be picked again
+    pickRangeDates (dates) {
+      if (!Array.isArray(dates) || dates.length !== 2) {
+        return
+      }
+      const keyboard = this.isKeyboardPick()
+      const times = dates.map((date, index) => {
+        const kept = this.draftTimes[index] ? fromParts(toParts(this.draftTimes[index]), true) : null
+        const time = this.timeForDay(date, kept || this.defaultTimeFor(date))
+        return time ? fromParts(toParts(time), this.seconds) : null
+      })
+      if (dates[0] === dates[1] && times[0] && times[1] && times[1] < times[0]) {
+        times[1] = null
+      }
+      this.draftDates = [...dates]
+      this.draftTimes = times
+      this.emitDraft()
+      if (keyboard) {
+        this.$nextTick(() => this.rangePanels.from && this.rangePanels.from.focus())
+      }
+    },
+    // a time in a range panel: on one day, a start time after the end time drops the end time
+    pickRangeTime (index, time) {
+      const times = [...this.draftTimes]
+      times[index] = time
+      if (index === 0 && this.draftDates.length && this.draftDates[0] === this.draftDates[1] && times[1] && times[1] < time) {
+        times[1] = null
+      }
+      this.draftTimes = times
+      this.emitDraft()
+    },
+    // the value changes once both days and times are set
+    emitDraft () {
+      if (this.draftDates.length !== 2 || !this.draftTimes[0] || !this.draftTimes[1]) {
+        return
+      }
+      const value = this.draftDates.map((date, index) => this.toValue(date, this.draftTimes[index]))
+      if (value[0] <= value[1]) {
+        this.emitValue(value)
+        this.inputText = this.formatValue(value)
+      }
+    },
+    // the dial's aria-valuetext of a range panel: its date-time, or the time alone before the days are picked
+    rangeValueText (index) {
+      const time = this.draftTimes[index]
+      if (!time) {
+        return ''
+      }
+      const date = this.draftDates[index]
+      return date ? this.formatOne(this.toValue(date, time)) : formatTime(time, this.timeFormatOptions)
+    },
     // Enter on the last time column or dial
     onPanelDone () {
       this.close()
       this.focus()
+    },
+    // Enter on the start panel's last column or dial goes on to the end panel, on the end panel's it closes
+    onRangePanelDone (index) {
+      if (index === 0 && this.rangePanels.to) {
+        this.rangePanels.to.focus()
+      } else {
+        this.onPanelDone()
+      }
+    },
+    // the shown time panels: the single one, or start and end
+    getPanels () {
+      const panels = this.range ? [this.rangePanels.from, this.rangePanels.to] : [this.$refs.panel]
+      return panels.filter(panel => panel)
+    },
+    // range: the panels in the v-for (string refs there would be arrays)
+    setRangePanel (part, panel) {
+      if (panel) {
+        this.rangePanels[part] = panel
+      } else {
+        delete this.rangePanels[part]
+      }
     },
     focusPanelContent () {
       const calendar = this.$refs.calendar
@@ -490,6 +741,13 @@ export default {
 {
   border-left: solid 1px rgba(127, 127, 127, 0.25);
   padding-left: 0.5rem;
+}
+
+/* range: the titles above the start and end times */
+.bc-date-time-picker-range-title
+{
+  font-size: 0.85em;
+  font-weight: 600;
 }
 
 /* as a dialog (narrow screens) the time sits below the calendar */

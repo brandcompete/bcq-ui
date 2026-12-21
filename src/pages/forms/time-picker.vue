@@ -118,6 +118,36 @@
               :locale="config.locale[0]" />
             <bc-container :class="['mt-2', 'opacity-50', 'text-center']" v-text="config.examples.lap.caption" />
           </bc-grid-col>
+          <!-- shift: a range, from and to -->
+          <bc-grid-col :xl="6" :lg="6" :md="12" :sm="12" :xs="12" :class="['p-2']">
+            <bc-time-picker
+              v-model:value="examples.shift"
+              range
+              view="columns"
+              clearable
+              :minute-step="30"
+              :label="config.examples.shift.label"
+              :color="config.color[0]"
+              :locale="config.locale[0]" />
+            <bc-container :class="['mt-2', 'opacity-50', 'text-center']" v-text="config.examples.shift.caption" />
+            <bc-container :class="['text-center']">
+              <code-chunk>v-model:value: {{ JSON.stringify(examples.shift) }}</code-chunk>
+            </bc-container>
+          </bc-grid-col>
+          <!-- appointment: the lunch break and 08:00 disabled -->
+          <bc-grid-col :xl="6" :lg="6" :md="12" :sm="12" :xs="12" :class="['p-2']">
+            <bc-time-picker
+              v-model:value="examples.appointment"
+              view="columns"
+              :minute-step="15"
+              min="08:00"
+              max="18:00"
+              :disabled-times="lunchBreak"
+              :label="config.examples.appointment.label"
+              :color="config.color[0]"
+              :locale="config.locale[0]" />
+            <bc-container :class="['mt-2', 'opacity-50', 'text-center']" v-text="config.examples.appointment.caption" />
+          </bc-grid-col>
         </bc-grid>
       </flat-card>
     </bc-grid-col>
@@ -162,8 +192,15 @@ export default {
       examples: {
         meeting: this.clampTime(this.now(false, 15), '08:00', '18:00'),
         alarm: this.now(false, 1),
-        lap: this.now(true, 1)
-      }
+        lap: this.now(true, 1),
+        shift: ['09:00', '17:30'],
+        appointment: '11:30'
+      },
+      // the appointment demo's disabled-times: the lunch break (both ends included) and 08:00
+      lunchBreak: [
+        ['12:00', '13:00'],
+        '08:00'
+      ]
     }
   },
   computed: {

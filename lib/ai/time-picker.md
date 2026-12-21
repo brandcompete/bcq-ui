@@ -10,13 +10,14 @@ The `time-picker` component is a [text field](https://bcq-ui.brandcompete.com/fo
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `v-model:value` | String |  | undefined | The time as a 24-hour string, `'HH:mm'` (`'14:30'`), or with `seconds` `'HH:mm:ss'`. No date and no timezone. Cleared, it is `null` |
+| `v-model:value` | String\|Array |  | undefined | The time as a 24-hour string, `'HH:mm'` (`'14:30'`), or with `seconds` `'HH:mm:ss'`. No date and no timezone. Cleared, it is `null`. With `range` two such times, from and to (`['09:00', '17:00']`), or `[]` |
 | `v-model:visible` | Boolean |  | false | Whether the panel is open |
 | `block` | Boolean |  | true | Takes the full width of its container, otherwise it is `width` wide |
 | `clearable` | Boolean |  | false | Shows a clear icon in the field |
 | `close-on-select` | Boolean |  | true | Closes the panel after `select()` (e.g. a button in the `footer` slot). Picking in the columns keeps it open |
 | `color` | String |  | 'primary' | One of the [UI colors](https://bcq-ui.brandcompete.com/content/colors/), for the selected options |
 | `disabled` | Boolean |  | false | Sets the component to disabled |
+| `disabled-times` | Array\|Function |  | undefined | Times that can't be picked or typed: an array of `'HH:mm'` times and `['HH:mm', 'HH:mm']` intervals (both ends included, e.g. `[['12:00', '13:00']]` for a lunch break), or a function getting a time in the value's format and returning `true` to disable it. An hour is disabled when none of its times on the steps can be picked |
 | `editable` | Boolean |  | true | Times can be typed into the field. With `false` they can only be picked |
 | `error` | Boolean |  | false | Shows the field in the error state |
 | `hint` | String |  | undefined | The text field's hint |
@@ -25,7 +26,7 @@ The `time-picker` component is a [text field](https://bcq-ui.brandcompete.com/fo
 | `icon-provider` | String |  | 'mdi' | Component [icons](https://bcq-ui.brandcompete.com/ui/icon/) `provider`. One of `'mdi'`, `'fa'`, `'google'`, etc. |
 | `inert` | Boolean |  | false | Disables the component without a visual clue |
 | `label` | String |  | undefined | The text field's label |
-| `labels` | Object |  | { hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM' } | Accessible labels of the columns. Keys left out keep their default |
+| `labels` | Object |  | { hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM', from: 'From', to: 'To' } | Accessible labels of the columns, and the titles of the two panels of a `range`. Keys left out keep their default |
 | `labels-uppercase` | Boolean |  | false | Uppercase label and hint |
 | `locale` | String |  | undefined | BCP 47 locale of the clock (12 or 24 hours, unless `hour12`) and of the AM/PM words, e.g. `'ko-KR'`. Defaults to the browser's locale |
 | `max` | String |  | undefined | The latest time that can be picked or typed, `'HH:mm'` or `'HH:mm:ss'` |
@@ -35,13 +36,16 @@ The `time-picker` component is a [text field](https://bcq-ui.brandcompete.com/fo
 | `placeholder` | String |  | undefined | The field's placeholder. Defaults to `hh:mm` (`hh:mm:ss` with `seconds`, plus AM/PM for a 12-hour clock) |
 | `placement` | String |  | 'bottom-start' | Where the panel opens, one of the [popover](https://bcq-ui.brandcompete.com/ui/popover/) placements |
 | `popover-props` | Object |  | {} | Further [popover](https://bcq-ui.brandcompete.com/ui/popover/) props, e.g. `{ elevation: 'md', teleportTo: false }`. The panel is at least as wide as the field (`{ matchAnchorWidth: false }` turns that off) |
+| `range` | Boolean |  | false | Picks a from and a to time in two panels side by side; the value is then an array of both. The to time can't be before the from time (no ranges over midnight). The value changes once both are picked; typed ranges are split at `separator` or a spaced hyphen. Enter on the from panel's last column or dial moves on to the to panel |
 | `readonly` | Boolean |  | false | Shows the value without letting it change |
 | `roundness` | String |  | 'sm' | Text field roundness. One of the `border-radius` CSS classes, available in the [utility CSS classes](https://bcq-ui.brandcompete.com/content/utility-css-classes/) |
 | `rules` | Array |  | [] | Validation rules for the `'HH:mm'` string, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (`'required'`, `'email'`), objects (`{ minLength: 3, message: '...' }`) or functions returning `true`, a message or a Promise; see the [async form](https://bcq-ui.brandcompete.com/forms/async-form/) for every rule |
 | `second-step` | Number |  | 1 | With `seconds`: the seconds offered, e.g. `5` |
 | `seconds` | Boolean |  | false | Adds a seconds column; the value is then `'HH:mm:ss'` |
+| `separator` | String |  | ' – ' | With `range`: between the two times in the field |
 | `size` | String |  | 'sm' | Font size of the field and the panel. One of the [typography](https://bcq-ui.brandcompete.com/content/typography/) font-size treatments |
 | `text-field-props` | Object |  | {} | Further [text field](https://bcq-ui.brandcompete.com/forms/text-field/) props, e.g. `{ borderWidth: 2 }` |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out, `'input'` on every change, `'submit'` only by the form or `validate()`. A field showing a message is checked again on every change, so the message goes once the value is fixed |
 | `variant` | String |  | 'solid' | One of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants, for the selected options |
 | `view` | String |  | 'clock' | The panel: `clock` (a clock face: pick or drag the hand, the hours first, then the minutes and seconds; a 24-hour clock has the hours 13-23 and 00 on an inner ring; arrow keys move the hand, PageUp/PageDown by five) or `columns` (scrollable lists of hours, minutes and seconds) |
@@ -51,8 +55,9 @@ The `time-picker` component is a [text field](https://bcq-ui.brandcompete.com/fo
 
 | Event | Payload | Description |
 | --- | --- | --- |
-| `change` | String\|null | Emitted when the value is final and differs from the last one: when the panel closes after picking, on clearing, on `select()`, and after typing on Enter or leaving the field. Unlike `update:value` not on every pick or typed time, e.g. for saving |
-| `update:value` | String\|null | Emitted on updating the `v-model:value`: on every pick in the columns, on typing a valid time and on clearing |
+| `change` | String\|Array\|null | Emitted when the value is final and differs from the last one: when the panel closes after picking, on clearing, on `select()`, and after typing on Enter or leaving the field. Unlike `update:value` not on every pick or typed time, e.g. for saving |
+| `invalid` | String | Emitted with the typed text when it is reverted on Enter or leaving the field, because it isn't a time (or range) that can be picked |
+| `update:value` | String\|Array\|null | Emitted on updating the `v-model:value`: on every pick in the columns, on typing a valid time and on clearing. With `range` only for a complete, valid pair (or `[]` on clearing) |
 | `update:visible` | Boolean | Emitted on updating the `v-model:visible`, when the panel opens or closes |
 | `default` | Default | Default JavaScript events |
 
@@ -71,7 +76,7 @@ The `time-picker` component is a [text field](https://bcq-ui.brandcompete.com/fo
 | `toggle()` | - | Opens or closes the panel |
 | `focus()` | - | Focuses the text field |
 | `clear()` | - | Clears the value |
-| `select(value)` | - | Sets the time (`'HH:mm'` or `'HH:mm:ss'`) |
+| `select(value)` | - | Sets the time (`'HH:mm'` or `'HH:mm:ss'`; an array of two with `range`) |
 | `validate()` | Promise | Checks the `rules` now and shows the first failed rule's message; resolves to whether the value is valid |
 | `resetValidation()` | undefined | Hides the message without checking (a check still running is ignored) |
 

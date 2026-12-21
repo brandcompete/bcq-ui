@@ -1,10 +1,10 @@
 <template>
-  <bc-container :data-name="name" :data-range-slider-id="id" :class="componentCssClasses" :inert="inert" :style="componentStyle">
+  <bc-container :data-name="name" :data-range-slider-id="id" :class="componentCssClasses" :inert="inert" :style="componentStyle" @focusout="onFocusOut">
     <bc-table-layout role="none" y-align="middle">
       <bc-table-layout-row role="none" v-if="label">
         <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
         <bc-table-layout-cell role="none" :class="['w-full', 'p-1']">
-          <bc-text-field-label :id="`${id}-label`" :text="label" :class="[`${baseCss}-label`, 'text-left', labelsUppercase ? 'uppercase' : null]" />
+          <bc-text-field-label :id="`${id}-label`" :text="label" :class="labelCssClasses" />
         </bc-table-layout-cell>
         <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
       </bc-table-layout-row>
@@ -12,16 +12,16 @@
         <bc-table-layout-cell role="none" aria-hidden="true" x-align="right" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="min" />
         <!-- the inputs only take presses on their thumbs (they overlap); a press on the track moves the nearer thumb there -->
         <bc-table-layout-cell role="none" :class="['w-full', 'p-1', 'bcq-tooltip-top', `${baseCss}-track`]" :data-tooltip="makeTooltip" @pointerdown="onTrackPointerDown">
-          <input @input="onInput" :aria-label="thumbLabel('minimum')" :aria-describedby="hint ? `${id}-hint` : null" :min="min" :max="max" :value="value[0]" :step="step" :name="makeName('top')" :class="[inputSliderCssClasses, `${baseCss}-top-slider`]" type="range" />
-          <input @input="onInput" :aria-label="thumbLabel('maximum')" :aria-describedby="hint ? `${id}-hint` : null" :min="min" :max="max" :value="value[1]" :step="step" :name="makeName('bottom')" :class="[inputSliderCssClasses, `${baseCss}-bottom-slider`]" type="range" :style="bottomSliderStyles" />
+          <input @input="onInput" :aria-label="thumbLabel('minimum')" :aria-describedby="shownHint ? `${id}-hint` : null" :aria-invalid="isInvalid ? 'true' : null" :min="min" :max="max" :value="value[0]" :step="step" :name="makeName('top')" :class="[inputSliderCssClasses, `${baseCss}-top-slider`]" type="range" />
+          <input @input="onInput" :aria-label="thumbLabel('maximum')" :aria-describedby="shownHint ? `${id}-hint` : null" :aria-invalid="isInvalid ? 'true' : null" :min="min" :max="max" :value="value[1]" :step="step" :name="makeName('bottom')" :class="[inputSliderCssClasses, `${baseCss}-bottom-slider`]" type="range" :style="bottomSliderStyles" />
           <bc-container :style="rangeStyle" :class="rangeCssClasses" v-if="showSelectedRange" />
         </bc-table-layout-cell>
         <bc-table-layout-cell role="none" aria-hidden="true" x-align="left" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="max" />
       </bc-table-layout-row>
-      <bc-table-layout-row role="none" v-if="hint">
+      <bc-table-layout-row role="none" v-if="shownHint">
         <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
         <bc-table-layout-cell role="none" :class="['w-full', 'p-1']">
-          <bc-text-field-label :id="`${id}-hint`" :text="hint" :class="[`${baseCss}-label`, 'text-right', labelsUppercase ? 'uppercase' : null]" />
+          <bc-text-field-label :id="`${id}-hint`" :text="shownHint" :class="hintCssClasses" />
         </bc-table-layout-cell>
         <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
       </bc-table-layout-row>
@@ -79,6 +79,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import validation from '../../mixins/validation'
 import sliderProps from '../slider/mixins/sliderProps.js'
 import BcContainer from '../container/container.vue'
 import BcReactiveStyle from '../reactive-style/reactive-style.vue'
@@ -105,6 +106,7 @@ export default {
   },
   mixins: [
     methods,
+    validation,
     sliderProps
   ],
   data () {
@@ -121,6 +123,22 @@ export default {
         ...this.labels
       }
     },
+    labelCssClasses () {
+      return [
+        `${this.baseCss}-label`,
+        'text-left',
+        this.labelsUppercase ? 'uppercase' : null,
+        this.isInvalid ? `${this.baseCss}-invalid-text` : null
+      ]
+    },
+    hintCssClasses () {
+      return [
+        `${this.baseCss}-label`,
+        'text-right',
+        this.labelsUppercase ? 'uppercase' : null,
+        this.isInvalid ? `${this.baseCss}-invalid-text` : null
+      ]
+    },
     minMaxLabelsCssClasses () {
       return [
         `${this.baseCss}-label-cell`,
@@ -135,6 +153,7 @@ export default {
         this.disabled && !this.inert ? 'disabled' : null,
         this.makeFontSize(this.fontSize),
         this.tooltip ? `${baseCss}-tooltip` : null,
+        this.isInvalid ? `${baseCss}-invalid` : null,
         'select-none',
         'bc-css-slider'
       ]
@@ -190,6 +209,11 @@ export default {
     makeTooltip () {
       const value = this.value
       return `${value[0]} / ${value[1]}`
+    },
+    // what the rules of the validation mixin check: both ends as [low, high] (function rules get the array; the built-in
+    // min/max rules compare numbers, so they don't apply to it)
+    validationValue () {
+      return [this.value[0], this.value[1]]
     }
   },
   emits: [
@@ -297,6 +321,17 @@ export default {
     makeName (slider = 'top') {
       const name = this.name
       return name ? `${name}-${slider}` : null
+    },
+    // the focus left the whole control (not when it moves from one thumb to the other)
+    onFocusOut ($event) {
+      if ($event.relatedTarget && this.$el.contains($event.relatedTarget)) {
+        return
+      }
+      this.onValidationBlur()
+    },
+    // public: checks the rules and shows the message of the first failed one; resolves to whether the value is valid
+    validate () {
+      return this.validateRules()
     }
   }
 }
@@ -326,5 +361,21 @@ export default {
   pointer-events: all;
   position: relative;
   z-index: 5;
+}
+
+/* invalid: a ring around the tracks (separate rules: one unknown pseudo-element would drop a shared rule) */
+.bc-range-slider.bc-range-slider-invalid input[type="range"]::-webkit-slider-runnable-track
+{
+  box-shadow: 0 0 0 2px var(--text-field-color-error);
+}
+
+.bc-range-slider.bc-range-slider-invalid input[type="range"]::-moz-range-track
+{
+  box-shadow: 0 0 0 2px var(--text-field-color-error);
+}
+
+.bc-range-slider .bc-range-slider-invalid-text
+{
+  color: var(--text-field-color-error);
 }
 </style>

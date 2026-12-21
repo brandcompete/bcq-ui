@@ -117,6 +117,16 @@
         </bc-container>
       </flat-card>
     </bc-grid-col>
+    <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1', 'text-center']">
+          <bc-knob v-model:value="validation.gain" name="gain" label="Gain" hint="0 to 10, at most 8" :min="0" :max="10" :step="0.5" :rules="gainRules" show-ticks min-max-labels />
+        </bc-grid-col>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1', 'text-center']">
+          <bc-knob v-model:value="validation.output" name="output" label="Output" hint="Not above the gain" :min="0" :max="10" :step="0.5" :rules="outputRules" show-ticks min-max-labels />
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -136,12 +146,27 @@ export default {
     return {
       config: null,
       ampOn: true,
+      // the validation demo's values
+      validation: {
+        gain: 5,
+        output: 3
+      },
+      gainRules: [
+        { max: 8, message: 'Above 8 the gain clips: turn it down' }
+      ],
       // value-template functions can't live in the page json
       templates: {
         percent: value => `${value}%`,
         decibel: value => `${value > 0 ? '+' : ''}${value.toFixed(1)} dB`,
         celsius: value => `${value.toFixed(1)}°C`
       }
+    }
+  },
+  computed: {
+    outputRules () {
+      return [
+        value => value <= this.validation.gain || 'Keep the output at or below the gain'
+      ]
     }
   },
   mounted () {
@@ -152,6 +177,12 @@ export default {
       this.getPageMeta().then(data => {
         this.config = data.config
       })
+    },
+    resetValidationDemo () {
+      this.validation = {
+        gain: 5,
+        output: 3
+      }
     },
     onUpdateValue ($event) {
       this.log('@update:value', 'bc-knob', $event)

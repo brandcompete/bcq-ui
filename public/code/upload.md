@@ -51,6 +51,7 @@
   size="String"
   :sizes="Array"
   :upload="Function"
+  :validate-debounce="Number"
   validate-on="String"
   variant="String"
   width="String">

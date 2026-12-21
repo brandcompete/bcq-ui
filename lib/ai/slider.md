@@ -14,9 +14,10 @@ The `slider` component is regarded as a better visualization of the number [inpu
 | `block` | Boolean |  | true | Render as `block` or `inline-block` level element |
 | `color` | String |  | 'primary' | Thumbs and selected range color. One of the [UI colors](https://bcq-ui.brandcompete.com/content/colors/) |
 | `disabled` | Boolean |  | false | Sets the component to disabled |
+| `error` | Boolean |  | false | Shows the error state |
 | `font-size` | String |  | 'sm' | Component font size. One of the [typography](https://bcq-ui.brandcompete.com/content/typography/) font-size treatments |
 | `height` | Number |  | 8 | Height of the component in pixels. Unit is appended automatically |
-| `hint` | String |  | undefined | Optional component hint, rendered at the bottom right |
+| `hint` | String |  | undefined | Optional component hint, rendered at the bottom right; a failed rule's message replaces it |
 | `inert` | Boolean |  | false | Disables the component without a visual clue |
 | `label` | String |  | undefined | Optional component label, rendered at the top left |
 | `labels-uppercase` | Boolean |  | false | Sets `label` and `hint` to uppercase |
@@ -25,9 +26,12 @@ The `slider` component is regarded as a better visualization of the number [inpu
 | `min-max-labels` | Boolean |  | true | Toggle the `min` and `max` value labels |
 | `name` | String |  | undefined | Optional input `name` attribute |
 | `rounded` | Boolean |  | true | Render the slider and the slider thumb rounded or square |
+| `rules` | Array |  | [] | Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the slider invalid. Objects (`{ min: 10 }`, `{ max: 80, message: '...' }`) or functions of the value returning `true`, a message or a Promise; see the [async form](https://bcq-ui.brandcompete.com/forms/async-form/) for every rule |
 | `show-selected-range` | Boolean |  | true | Render a colored baw between the thumbs |
 | `step` | Number \| String |  | 1 | Input `step` attribute |
 | `tooltip` | Boolean |  | true | Show tooltip with the selected value |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
+| `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out, `'input'` on every change (also while dragging), `'submit'` only by the form or `validate()`. While a message is shown, every change checks again |
 | `variant` | String |  | 'solid' | Thumbs and selected range color variant. One of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants |
 | `width` | String |  | undefined | Optional CSS `width` in any unit |
 
@@ -37,6 +41,13 @@ The `slider` component is regarded as a better visualization of the number [inpu
 | --- | --- | --- |
 | `update:value` | Number | Emitted on slider input |
 | `default` | Default | Default JavaScript events |
+
+### Methods (through a template ref)
+
+| Method | Returns | Description |
+| --- | --- | --- |
+| `validate()` | Promise | Checks the `rules` now and shows the first failed rule's message; resolves to whether the value is valid |
+| `resetValidation()` | undefined | Hides the message without checking (a check still running is ignored) |
 
 ## Example
 

@@ -107,6 +107,7 @@
         "rules": ["Array", false, "[]", "Validation rules, as in the <a href=\"/forms/async-form\" v-link>async form</a>: <code>'required'</code>, objects or functions of the value (e.g. refusing a shortcut that is taken)"],
         "size": ["String", false, "'sm'", "The font size"],
         "use-mod": ["Boolean", false, true, "Writes ⌘ on macOS and Ctrl elsewhere as <code>mod</code>, so one value works on both; <code>false</code> records <code>meta</code> and <code>ctrl</code> as pressed"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
         "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>blur</code>, <code>input</code> or <code>submit</code>"],
         "variant": ["String", false, "'soft'", "The keys' variant (outline while recording)"],
         "width": ["String", false, "undefined", "The field's width, e.g. <code>220px</code>"]

@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.27.0",
+  "version": "3.27.1",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -593,7 +593,7 @@
               "name": "rule-messages",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "The built-in rules' messages for every field in the form, merged over the defaults, e.g. for translations: <code>invalid</code>, <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>minItems</code>, <code>maxItems</code>, <code>pattern</code>, <code>email</code>, <code>minStrength</code>; <code>{min}</code> etc. are replaced with the rule's value. A rule's own <code>message</code> wins"
+              "description": "The built-in rules' messages for every field in the form, merged over the defaults, e.g. for translations: <code>invalid</code>, <code>required</code>, <code>min</code>, <code>max</code>, <code>minLength</code>, <code>maxLength</code>, <code>minItems</code>, <code>maxItems</code>, <code>pattern</code>, <code>email</code>, <code>minStrength</code>, and <code>checking</code>, the text shown while a slow (async) check runs; <code>{min}</code> etc. are replaced with the rule's value. A rule's own <code>message</code> wins"
             }
           ],
           "js": {
@@ -823,6 +823,12 @@
               "type": "Record<string, any>",
               "default": "{}",
               "description": "More props for the <code>bc-text-field</code>"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
             },
             {
               "name": "validate-on",
@@ -1945,6 +1951,11 @@
               "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, used for the selected dates, the range and the navigation buttons"
             },
             {
+              "name": "day-class",
+              "type": "(...args: any[]) => any",
+              "description": "A function receiving a day's ISO string and returning classes for its button (a string, an array or an object), e.g. to mark holidays or weekends: <code>date => ({ 'my-holiday': holidays.includes(date) })</code>. Days only, not the month/year picker"
+            },
+            {
               "name": "disabled",
               "type": "boolean",
               "default": "false",
@@ -2043,10 +2054,22 @@
               "description": "With <code>months</code>: how many of the shown months come before the month the calendar starts on (the selected date's or the current one), e.g. <code>months: 3</code> with <code>months-before: 2</code> shows the last two months and the current one, for picking past ranges. Ignored when <code>v-model:month</code> is set"
             },
             {
+              "name": "multiple",
+              "type": "boolean",
+              "default": "false",
+              "description": "Selects any number of single dates: a click (or Enter/Space) toggles a date. <code>value</code> is then an array of sorted ISO strings. Ignored with <code>range</code>; only for <code>type</code> <code>'date'</code>"
+            },
+            {
               "name": "range",
               "type": "boolean",
               "default": "false",
-              "description": "Selects a date range: the first click sets the start, the second the end (Escape cancels). <code>value</code> is then an array of two dates"
+              "description": "Selects a date range: the first click sets the start, the second the end (Escape cancels). <code>value</code> is then an array of two dates. Only for <code>type</code> <code>'date'</code>"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the value without letting it change: paging, the month/year picker and the keyboard focus keep working, but nothing can be selected (the grid is <code>aria-readonly</code>)"
             },
             {
               "name": "roundness",
@@ -2073,12 +2096,18 @@
               "description": "Component font size, which also scales the day cells. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
             },
             {
+              "name": "type",
+              "type": "string",
+              "default": "'date'",
+              "description": "What is picked: <code>'date'</code> (days), <code>'month'</code> (only the month panel, whose title opens the years; <code>value</code> is <code>'YYYY-MM'</code>) or <code>'year'</code> (only the year panel, <code>value</code> is <code>'YYYY'</code>). There <code>min</code>/<code>max</code> disable the months/years entirely outside them; <code>disabled-dates</code>, <code>range</code> and <code>multiple</code> don't apply"
+            },
+            {
               "name": "value",
               "type": [
                 "string",
                 "any[]"
               ],
-              "description": "The selected date as an ISO string (<code>'2026-12-02'</code>), or with <code>range</code> an array of two ISO strings (<code>['2026-12-02', '2026-12-09']</code>), always in ascending order"
+              "description": "The selected date as an ISO string (<code>'2026-12-02'</code>); with <code>range</code> an array of two ISO strings (<code>['2026-12-02', '2026-12-09']</code>), with <code>multiple</code> an array of any number of them, always in ascending order; with <code>type</code> <code>'month'</code> a month (<code>'2026-12'</code>), with <code>'year'</code> a year (<code>'2026'</code>)"
             },
             {
               "name": "variant",
@@ -2101,7 +2130,7 @@
               },
               {
                 "name": "update:value",
-                "description": "Emitted on updating the <code>v-model:value</code>: on selecting a date, or with <code>range</code> on selecting the end of a range"
+                "description": "Emitted on updating the <code>v-model:value</code>: on selecting a date (a month or year with <code>type</code>), with <code>range</code> on selecting the end of a range, with <code>multiple</code> on toggling a date, and on <code>clear()</code>"
               }
             ]
           },
@@ -2888,6 +2917,12 @@
               "description": "Component font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
             },
             {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
               "name": "validate-on",
               "type": "string",
               "default": "'blur'",
@@ -3009,6 +3044,12 @@
               "type": "string",
               "default": "'sm'",
               "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
             },
             {
               "name": "validate-on",
@@ -3317,6 +3358,12 @@
               "name": "validate",
               "type": "(...args: any[]) => any",
               "description": "Called with the value and the current chips before a chip is added: return <code>true</code> to add it, <code>false</code> or an error message to refuse it, e.g. <code>value => value.includes('@') || 'Not an email address'</code>. A refused typed value stays in the field and its message is shown in place of the hint, in the error state, until the user types again; refused pasted values are dropped"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
             },
             {
               "name": "validate-on",
@@ -3706,6 +3753,12 @@
               "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes, for the color preview"
             },
             {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the error state"
+            },
+            {
               "name": "eye-dropper",
               "type": "boolean",
               "default": "true",
@@ -3722,6 +3775,11 @@
               "type": "any[]",
               "default": "[ 'hex', 'rgb', 'hsl', 'lab', 'lch', 'oklch', 'named' ]",
               "description": "Formats offered by the format dropdown. The <code>v-model:value</code>'s own format is always listed; with only one format to offer, the dropdown is disabled (it still shows the format)"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "Text under the color picker; a failed rule's message replaces it"
             },
             {
               "name": "icon",
@@ -3813,6 +3871,12 @@
               "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the <code>v-model:value</code> (the color text; an empty string counts as empty), checked in order; the first failed rule's message replaces the hint and marks the color picker invalid. Strings (<code>'required'</code>), objects or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "size",
               "type": "string",
               "default": "'32px'",
@@ -3823,6 +3887,18 @@
               "type": "any[]",
               "default": "[]",
               "description": "Preset colors shown at the bottom of the panel, in any supported format; a picked swatch is converted to the current format"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> when the focus leaves the color picker and its panel, <code>'input'</code> on every change (also while dragging), <code>'submit'</code> only by the form or <code>validate()</code>"
             },
             {
               "name": "value",
@@ -4890,6 +4966,11 @@
               "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, used by the calendar"
             },
             {
+              "name": "day-class",
+              "type": "(...args: any[]) => any",
+              "description": "Extra CSS classes for a calendar day: a function receiving the ISO date and returning a class, an array or <code>null</code>, see the <a href='https://bcq-ui.brandcompete.com/ui/calendar/'>calendar</a>"
+            },
+            {
               "name": "disabled",
               "type": "boolean",
               "default": "false",
@@ -4901,7 +4982,7 @@
                 "any[]",
                 "(...args: any[]) => any"
               ],
-              "description": "Dates that can't be picked or typed: an array of ISO strings, or a function receiving an ISO string and returning <code>true</code> for a disabled date"
+              "description": "Dates that can't be picked or typed: an array of ISO strings, or a function receiving an ISO string and returning <code>true</code> for a disabled date. Days only, not with <code>type</code> month or year"
             },
             {
               "name": "editable",
@@ -4924,7 +5005,7 @@
             {
               "name": "format",
               "type": "string",
-              "description": "How dates are shown and typed, with the tokens <code>yyyy</code>, <code>yy</code>, <code>MM</code>, <code>M</code>, <code>dd</code> and <code>d</code>, e.g. <code>'dd.MM.yyyy'</code>. Defaults to the numeric date format of <code>locale</code> (<code>'dd/MM/yyyy'</code> for <code>en-GB</code>, <code>'MM/dd/yyyy'</code> for <code>en-US</code>). Typing is lenient: single digits, a 2-digit year and spaces around the separators are accepted"
+              "description": "How dates are shown and typed, with the tokens <code>yyyy</code>, <code>yy</code>, <code>MMMM</code> (month name), <code>MMM</code> (short month name), <code>MM</code>, <code>M</code>, <code>dd</code> and <code>d</code>, e.g. <code>'dd.MM.yyyy'</code> or <code>'d MMM yyyy'</code>; month names are in the <code>locale</code>'s language, and typing takes the long or short name, in any case. Defaults to the numeric date format of <code>locale</code> (<code>'dd/MM/yyyy'</code> for <code>en-GB</code>, <code>'MM/dd/yyyy'</code> for <code>en-US</code>); with <code>type</code> month to its numeric month format (<code>'MM/yyyy'</code>), with year to <code>'yyyy'</code>. Typing is lenient: single digits, a 2-digit year and spaces around the separators are accepted"
             },
             {
               "name": "hint",
@@ -4966,9 +5047,15 @@
               "description": "BCP 47 locale of the default <code>format</code> and the calendar's month and weekday names, e.g. <code>'de-DE'</code>. Defaults to the browser's locale"
             },
             {
+              "name": "mask",
+              "type": "boolean",
+              "default": "false",
+              "description": "Typed dates follow an input mask made from <code>format</code> (both dates and the <code>separator</code> with <code>range</code>): only digits can be typed and the separators are inserted, e.g. <code>##.##.####</code> for <code>dd.MM.yyyy</code>; days and months then always have two digits (<code>d</code> and <code>M</code> count as <code>dd</code> and <code>MM</code>). A <code>mask</code> in <code>text-field-props</code> is replaced"
+            },
+            {
               "name": "max",
               "type": "string",
-              "description": "The latest date that can be picked or typed, as an ISO string"
+              "description": "The latest date that can be picked or typed, as an ISO string. With <code>type</code> month or year only its month or year counts"
             },
             {
               "name": "max-range",
@@ -4978,7 +5065,7 @@
             {
               "name": "min",
               "type": "string",
-              "description": "The earliest date that can be picked or typed, as an ISO string"
+              "description": "The earliest date that can be picked or typed, as an ISO string. With <code>type</code> month or year only its month or year counts"
             },
             {
               "name": "min-range",
@@ -5031,10 +5118,16 @@
               "description": "Further <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> props, e.g. <code>{ elevation: 'md', teleportTo: false }</code>. The panel is at least as wide as the field (<code>{ matchAnchorWidth: false }</code> turns that off)"
             },
             {
+              "name": "presets",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Buttons below the calendar picking a value, as <code>{ label, value }</code> objects: <code>value</code> is an ISO string (with <code>range</code> an array of two) or a function returning one when clicked, e.g. for <code>'Last 7 days'</code> relative to today. A preset whose value can't be picked (<code>min</code>, <code>max</code>, <code>disabled-dates</code>, the range rules) is disabled; picking it closes the calendar as picking a date does (<code>close-on-select</code>)"
+            },
+            {
               "name": "range",
               "type": "boolean",
               "default": "false",
-              "description": "Picks a date range: two clicks in the calendar, or two dates typed with the <code>separator</code> between them. <code>value</code> is then an array of two dates"
+              "description": "Picks a date range: two clicks in the calendar, or two dates typed with the <code>separator</code> between them. <code>value</code> is then an array of two dates. Only with <code>type</code> date"
             },
             {
               "name": "readonly",
@@ -5085,6 +5178,18 @@
               "description": "Further <a href='https://bcq-ui.brandcompete.com/forms/text-field/'>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"
             },
             {
+              "name": "type",
+              "type": "string",
+              "default": "'date'",
+              "description": "What is picked: <code>'date'</code> (a day), <code>'month'</code> (the calendar shows the months, the value is <code>'YYYY-MM'</code>) or <code>'year'</code> (the years, <code>'YYYY'</code>)"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
               "name": "validate-on",
               "type": "string",
               "default": "'blur'",
@@ -5096,7 +5201,7 @@
                 "string",
                 "any[]"
               ],
-              "description": "The selected date as an ISO string (<code>'2026-12-02'</code>), or with <code>range</code> an array of two ISO strings in ascending order. Cleared, it is <code>null</code> (<code>[]</code> with <code>range</code>)"
+              "description": "The selected date as an ISO string (<code>'2026-12-02'</code>; with <code>type</code> month <code>'2026-12'</code>, year <code>'2026'</code>), or with <code>range</code> an array of two ISO strings in ascending order. Cleared, it is <code>null</code> (<code>[]</code> with <code>range</code>)"
             },
             {
               "name": "variant",
@@ -5128,6 +5233,10 @@
               {
                 "name": "change",
                 "description": "Emitted when the value is final and differs from the last one: on picking, on clearing, and after typing on Enter, leaving the field or closing. Unlike <code>update:value</code> not on every typed date, e.g. for saving"
+              },
+              {
+                "name": "invalid",
+                "description": "Emitted with the typed text when it is reverted on Enter, leaving the field or closing, because it isn't a date (or range) that can be picked"
               },
               {
                 "name": "update:value",
@@ -5197,7 +5306,7 @@
               "name": "default-time",
               "type": "string",
               "default": "'00:00'",
-              "description": "The time a day gets when it is picked or typed without one and there is no value yet, <code>'HH:mm'</code>, or <code>'now'</code> for the current time (rounded down to <code>minute-step</code>). A time picked before the day is used instead; it is kept within <code>min</code>/<code>max</code>"
+              "description": "The time a day gets when it is picked or typed without one and there is no value yet, <code>'HH:mm'</code>, or <code>'now'</code> for the current time (rounded down to <code>minute-step</code>). A time picked before the day is used instead; it is kept within <code>min</code>/<code>max</code>, and a time disabled by <code>disabled-times</code> moves to the nearest one that can be picked"
             },
             {
               "name": "disabled",
@@ -5212,6 +5321,14 @@
                 "(...args: any[]) => any"
               ],
               "description": "Days that can't be picked or typed: an array of ISO dates (<code>'2026-12-24'</code>), or a function receiving an ISO date and returning <code>true</code> for a disabled day"
+            },
+            {
+              "name": "disabled-times",
+              "type": [
+                "any[]",
+                "(...args: any[]) => any"
+              ],
+              "description": "Times of every day that can't be picked or typed: an array of <code>'HH:mm'</code> times and <code>['HH:mm', 'HH:mm']</code> intervals (both ends included, e.g. <code>[['12:00', '12:59']]</code> for a lunch break), or a function getting a time in the value's format and returning <code>true</code> to disable it, as in the <a href='https://bcq-ui.brandcompete.com/forms/time-picker/'>time picker</a>. A picked day whose time is disabled gets the nearest time that can be picked"
             },
             {
               "name": "editable",
@@ -5234,7 +5351,7 @@
             {
               "name": "format",
               "type": "string",
-              "description": "How the date part is shown and typed, with the tokens <code>yyyy</code>, <code>yy</code>, <code>MM</code>, <code>M</code>, <code>dd</code> and <code>d</code>, e.g. <code>'dd.MM.yyyy'</code>. Defaults to the numeric date format of <code>locale</code>. The time follows the locale's clock (or <code>hour12</code>)"
+              "description": "How the date part is shown and typed, with the tokens <code>yyyy</code>, <code>yy</code>, <code>MMMM</code> (month name), <code>MMM</code> (short month name), <code>MM</code>, <code>M</code>, <code>dd</code> and <code>d</code>, e.g. <code>'dd.MM.yyyy'</code> or <code>'d MMM yyyy'</code>; month names are in the <code>locale</code>'s language, and typing takes the long or short name, in any case. Defaults to the numeric date format of <code>locale</code>. The time follows the locale's clock (or <code>hour12</code>)"
             },
             {
               "name": "hint",
@@ -5274,7 +5391,7 @@
               "name": "labels",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "Accessible labels of the time columns, merged over the defaults: <code>{ hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM' }</code>"
+              "description": "Accessible labels of the time columns, and the titles of the start and end times of a <code>range</code>, merged over the defaults: <code>{ hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM', from: 'From', to: 'To' }</code>"
             },
             {
               "name": "labels-uppercase",
@@ -5337,6 +5454,18 @@
               "description": "Further <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> props, e.g. <code>{ elevation: 'md', dialogBelow: 0 }</code>"
             },
             {
+              "name": "range",
+              "type": "boolean",
+              "default": "false",
+              "description": "Picks a start and an end: the calendar picks the two days, with a start and an end time beside it. <code>value</code> is then an array of two date-times. Picked days keep their times (or get <code>default-time</code>); on one day the end time can't be before the start time. The value changes once both days and times are set; typed ranges are split at <code>range-separator</code> or a spaced hyphen"
+            },
+            {
+              "name": "range-separator",
+              "type": "string",
+              "default": "' – '",
+              "description": "With <code>range</code>: between the two date-times in the field"
+            },
+            {
               "name": "readonly",
               "type": "boolean",
               "default": "false",
@@ -5397,6 +5526,12 @@
               "description": "Further <a href='https://bcq-ui.brandcompete.com/forms/text-field/'>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"
             },
             {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
               "name": "validate-on",
               "type": "string",
               "default": "'blur'",
@@ -5404,8 +5539,11 @@
             },
             {
               "name": "value",
-              "type": "string",
-              "description": "The date and time as a local ISO string, <code>'YYYY-MM-DDTHH:mm'</code> (<code>'2026-12-17T14:30'</code>), or with <code>seconds</code> <code>'YYYY-MM-DDTHH:mm:ss'</code>, the format of <code>&lt;input type=\"datetime-local\"&gt;</code>. No timezone. A date alone counts as midnight. Cleared, it is <code>null</code>"
+              "type": [
+                "string",
+                "any[]"
+              ],
+              "description": "The date and time as a local ISO string, <code>'YYYY-MM-DDTHH:mm'</code> (<code>'2026-12-17T14:30'</code>), or with <code>seconds</code> <code>'YYYY-MM-DDTHH:mm:ss'</code>, the format of <code>&lt;input type=\"datetime-local\"&gt;</code>. No timezone. A date alone counts as midnight. Cleared, it is <code>null</code>. With <code>range</code> an array of two such strings, start and end, sorted (<code>[]</code> when empty)"
             },
             {
               "name": "variant",
@@ -5445,8 +5583,12 @@
                 "description": "Emitted when the value is final and differs from the last one: when the panel closes after picking, on clearing, on <code>select()</code>, and after typing on Enter or leaving the field. Unlike <code>update:value</code> not on every pick or typed character, e.g. for saving"
               },
               {
+                "name": "invalid",
+                "description": "Emitted with the typed text when it is reverted on Enter or leaving the field, because it isn't a date and time that can be picked"
+              },
+              {
                 "name": "update:value",
-                "description": "Emitted on updating the <code>v-model:value</code>: on picking a day (with the time it keeps or gets) or a time once there is a day, on typing a valid date and time and on clearing"
+                "description": "Emitted on updating the <code>v-model:value</code>: on picking a day (with the time it keeps or gets) or a time once there is a day, on typing a valid date and time and on clearing. With <code>range</code> only for a complete, valid pair (or <code>[]</code> on clearing)"
               },
               {
                 "name": "update:visible",
@@ -5865,6 +6007,12 @@
               "name": "title",
               "type": "string",
               "description": "Optional dropdown header hint"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
             },
             {
               "name": "validate-on",
@@ -6962,9 +7110,15 @@
               "description": "<code>'circular'</code>: the value follows the pointer's angle around the center; <code>'vertical'</code>: dragging up or down turns the knob (Shift for ten times finer steps)"
             },
             {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the error state"
+            },
+            {
               "name": "hint",
               "type": "string",
-              "description": "Optional hint under the knob, read by screen readers as its description"
+              "description": "Optional hint under the knob, read by screen readers as its description; a failed rule's message replaces it"
             },
             {
               "name": "inert",
@@ -7036,6 +7190,12 @@
               "description": "The value can't be changed, but the knob stays focusable and readable"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the knob invalid. Strings (<code>'required'</code>), objects (e.g. <code>{ max: 8 }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "show-ticks",
               "type": "boolean",
               "default": "false",
@@ -7064,6 +7224,18 @@
               "type": "number",
               "default": "10",
               "description": "Number of intervals between the tick marks (<code>show-ticks</code>)"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change (also while dragging), <code>'submit'</code> only by the form or <code>validate()</code>"
             },
             {
               "name": "value",
@@ -8349,6 +8521,12 @@
               "description": "More props for the <a href='https://bcq-ui.brandcompete.com/forms/text-field/'>text field</a>, e.g. <code>{ borderWidth: 2 }</code>"
             },
             {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
               "name": "validate-on",
               "type": "string",
               "default": "'blur'",
@@ -8890,6 +9068,12 @@
               "type": "boolean",
               "default": "false",
               "description": "Turns typed and pasted letters into uppercase before they are checked and entered, for codes that aren't case-sensitive: <code>ab12</code> and <code>AB12</code> give the same value"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
             },
             {
               "name": "validate-on",
@@ -10340,6 +10524,12 @@
               "description": "Component size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
             },
             {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
               "name": "validate-on",
               "type": "string",
               "default": "'blur'",
@@ -10409,6 +10599,12 @@
               "description": "Sets the component to disabled"
             },
             {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the error state"
+            },
+            {
               "name": "font-size",
               "type": "string",
               "default": "'sm'",
@@ -10423,7 +10619,7 @@
             {
               "name": "hint",
               "type": "string",
-              "description": "Optional component hint, rendered at the bottom right"
+              "description": "Optional component hint, rendered at the bottom right; a failed rule's message replaces it"
             },
             {
               "name": "inert",
@@ -10481,6 +10677,12 @@
               "description": "Render the slider and the slider thumb rounded or square"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the slider invalid. Functions of the value, which is both ends as <code>[low, high]</code>, returning <code>true</code>, a message or a Promise (the built-in <code>min</code>/<code>max</code> rules compare one number, so they don't apply to the pair); see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "show-selected-range",
               "type": "boolean",
               "default": "true",
@@ -10500,6 +10702,18 @@
               "type": "boolean",
               "default": "true",
               "description": "Show tooltip with the selected range"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change (also while dragging), <code>'submit'</code> only by the form or <code>validate()</code>. While a message is shown, every change checks again"
             },
             {
               "name": "value",
@@ -10556,6 +10770,12 @@
               "description": "Sets the component to disabled"
             },
             {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the error state"
+            },
+            {
               "name": "half-increments",
               "type": "boolean",
               "default": "false",
@@ -10564,7 +10784,7 @@
             {
               "name": "hint",
               "type": "string",
-              "description": "Optional component hint, rendered at the bottom"
+              "description": "Optional component hint, rendered at the bottom; a failed rule's message replaces it"
             },
             {
               "name": "icon",
@@ -10620,10 +10840,33 @@
               "description": "Sets <code>label</code> and <code>hint</code> to uppercase"
             },
             {
+              "name": "name",
+              "type": "string",
+              "description": "Sends the value with a native form submit (a hidden input; empty without a rating), and names the rating in an <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a>'s <code>invalid</code> event"
+            },
+            {
               "name": "no-rating",
               "type": "boolean",
               "default": "false",
               "description": "Displays an additional icon to set the rating to <code>0</code>"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the rating invalid. No rating (<code>0</code>) counts as empty. Strings (<code>'required'</code>), objects or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out (and on every change), <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>"
             },
             {
               "name": "value",
@@ -10967,6 +11210,12 @@
               "description": "Uppercase segment labels"
             },
             {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
               "name": "validate-on",
               "type": "string",
               "default": "'blur'",
@@ -11135,6 +11384,12 @@
               "type": "boolean",
               "default": "true",
               "description": "Writes ⌘ on macOS and Ctrl elsewhere as <code>mod</code>, so one value works on both; <code>false</code> records <code>meta</code> and <code>ctrl</code> as pressed"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
             },
             {
               "name": "validate-on",
@@ -11372,6 +11627,12 @@
               "description": "The font of a typed name (a handwriting font from the system by default)"
             },
             {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
               "name": "validate-on",
               "type": "string",
               "default": "'blur'",
@@ -11494,6 +11755,12 @@
               "description": "Sets the component to disabled"
             },
             {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the error state"
+            },
+            {
               "name": "font-size",
               "type": "string",
               "default": "'sm'",
@@ -11508,7 +11775,7 @@
             {
               "name": "hint",
               "type": "string",
-              "description": "Optional component hint, rendered at the bottom right"
+              "description": "Optional component hint, rendered at the bottom right; a failed rule's message replaces it"
             },
             {
               "name": "inert",
@@ -11560,6 +11827,12 @@
               "description": "Render the slider and the slider thumb rounded or square"
             },
             {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the slider invalid. Objects (<code>{ min: 10 }</code>, <code>{ max: 80, message: '...' }</code>) or functions of the value returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
               "name": "show-selected-range",
               "type": "boolean",
               "default": "true",
@@ -11579,6 +11852,18 @@
               "type": "boolean",
               "default": "true",
               "description": "Show tooltip with the selected value"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change (also while dragging), <code>'submit'</code> only by the form or <code>validate()</code>. While a message is shown, every change checks again"
             },
             {
               "name": "value",
@@ -12782,6 +13067,12 @@
               "description": "Validation rules for the <code>checked</code> state (<code>required</code>: must be on), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
             },
             {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
               "name": "validate-on",
               "type": "string",
               "default": "'blur'",
@@ -13523,6 +13814,11 @@
               "description": "Input mask for the text-like types (<code>'text'</code>, <code>'tel'</code>, <code>'search'</code>, <code>'url'</code>, <code>'password'</code>), not <code>multiline</code>: <code>#</code> a digit, <code>A</code> a letter, <code>N</code> a letter or digit, <code>*</code> any character, <code>\\</code> makes the next character literal; every other character is inserted by the mask, e.g. <code>'##.##.####'</code>. Characters that don't fit are skipped, pasted formatted text is accepted. A function gets the current text and returns the pattern, for masks that depend on the input (e.g. card types)"
             },
             {
+              "name": "mask-case",
+              "type": "string",
+              "description": "With a <code>mask</code>: <code>'upper'</code> or <code>'lower'</code> changes the case of the letters filling the mask's tokens while typing or pasting, e.g. an IBAN's country code; a value set from outside is shown in that case and emitted so with the next change"
+            },
+            {
               "name": "mask-placeholder",
               "type": "string",
               "description": "With a <code>mask</code> and no <code>placeholder</code>: shows the pattern with every token replaced by this character, e.g. <code>'_'</code> gives <code>__.__.____</code>"
@@ -13643,6 +13939,12 @@
               "type": "boolean",
               "default": "false",
               "description": "With a <code>mask</code>: <code>v-model:value</code> holds only the typed characters, without the characters the mask inserts (<code>'4917012345'</code> instead of <code>'+49 170 12345'</code>); the value from outside may be either"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
             },
             {
               "name": "validate-on",
@@ -13953,6 +14255,14 @@
               "description": "Sets the component to disabled"
             },
             {
+              "name": "disabled-times",
+              "type": [
+                "any[]",
+                "(...args: any[]) => any"
+              ],
+              "description": "Times that can't be picked or typed: an array of <code>'HH:mm'</code> times and <code>['HH:mm', 'HH:mm']</code> intervals (both ends included, e.g. <code>[['12:00', '13:00']]</code> for a lunch break), or a function getting a time in the value's format and returning <code>true</code> to disable it. An hour is disabled when none of its times on the steps can be picked"
+            },
+            {
               "name": "editable",
               "type": "boolean",
               "default": "true",
@@ -14001,8 +14311,8 @@
             {
               "name": "labels",
               "type": "Record<string, any>",
-              "default": "{ hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM' }",
-              "description": "Accessible labels of the columns. Keys left out keep their default"
+              "default": "{ hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM', from: 'From', to: 'To' }",
+              "description": "Accessible labels of the columns, and the titles of the two panels of a <code>range</code>. Keys left out keep their default"
             },
             {
               "name": "labels-uppercase",
@@ -14054,6 +14364,12 @@
               "description": "Further <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> props, e.g. <code>{ elevation: 'md', teleportTo: false }</code>. The panel is at least as wide as the field (<code>{ matchAnchorWidth: false }</code> turns that off)"
             },
             {
+              "name": "range",
+              "type": "boolean",
+              "default": "false",
+              "description": "Picks a from and a to time in two panels side by side; the value is then an array of both. The to time can't be before the from time (no ranges over midnight). The value changes once both are picked; typed ranges are split at <code>separator</code> or a spaced hyphen. Enter on the from panel's last column or dial moves on to the to panel"
+            },
+            {
               "name": "readonly",
               "type": "boolean",
               "default": "false",
@@ -14084,6 +14400,12 @@
               "description": "Adds a seconds column; the value is then <code>'HH:mm:ss'</code>"
             },
             {
+              "name": "separator",
+              "type": "string",
+              "default": "' – '",
+              "description": "With <code>range</code>: between the two times in the field"
+            },
+            {
               "name": "size",
               "type": "string",
               "default": "'sm'",
@@ -14096,6 +14418,12 @@
               "description": "Further <a href='https://bcq-ui.brandcompete.com/forms/text-field/'>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"
             },
             {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
               "name": "validate-on",
               "type": "string",
               "default": "'blur'",
@@ -14103,8 +14431,11 @@
             },
             {
               "name": "value",
-              "type": "string",
-              "description": "The time as a 24-hour string, <code>'HH:mm'</code> (<code>'14:30'</code>), or with <code>seconds</code> <code>'HH:mm:ss'</code>. No date and no timezone. Cleared, it is <code>null</code>"
+              "type": [
+                "string",
+                "any[]"
+              ],
+              "description": "The time as a 24-hour string, <code>'HH:mm'</code> (<code>'14:30'</code>), or with <code>seconds</code> <code>'HH:mm:ss'</code>. No date and no timezone. Cleared, it is <code>null</code>. With <code>range</code> two such times, from and to (<code>['09:00', '17:00']</code>), or <code>[]</code>"
             },
             {
               "name": "variant",
@@ -14137,8 +14468,12 @@
                 "description": "Emitted when the value is final and differs from the last one: when the panel closes after picking, on clearing, on <code>select()</code>, and after typing on Enter or leaving the field. Unlike <code>update:value</code> not on every pick or typed time, e.g. for saving"
               },
               {
+                "name": "invalid",
+                "description": "Emitted with the typed text when it is reverted on Enter or leaving the field, because it isn't a time (or range) that can be picked"
+              },
+              {
                 "name": "update:value",
-                "description": "Emitted on updating the <code>v-model:value</code>: on every pick in the columns, on typing a valid time and on clearing"
+                "description": "Emitted on updating the <code>v-model:value</code>: on every pick in the columns, on typing a valid time and on clearing. With <code>range</code> only for a complete, valid pair (or <code>[]</code> on clearing)"
               },
               {
                 "name": "update:visible",
@@ -14792,6 +15127,12 @@
               "description": "More props for the <a href='https://bcq-ui.brandcompete.com/ui/treeview/'>treeview</a>, e.g. <code>{ indent: '12px', showIconFile: false }</code>"
             },
             {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
               "name": "validate-on",
               "type": "string",
               "default": "'blur'",
@@ -15368,6 +15709,12 @@
               "description": "Uploads a file: <code>(file, { signal, onProgress }) =&gt; Promise</code>. The component never sends anything itself; call <code>onProgress(loaded, total)</code> (or with a fraction from 0 to 1) for the progress bar, which runs indeterminate otherwise, and stop when the <code>AbortSignal</code> aborts (the file was removed). A rejection marks the file failed (its <code>message</code> shown) with a retry button"
             },
             {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
               "name": "validate-on",
               "type": "string",
               "default": "'blur'",
@@ -15511,6 +15858,11 @@
           "name": "liquid-glass",
           "description": "A Vue <a href=\"https://bcq-ui.brandcompete.com/directives/\">directive</a> that applies Apple-style liquid glass to any element by rendering a translucent, frosted surface with dynamic blur and subtle light refraction. When attached, it creates a depth-aware effect that responds to background movement, giving the illusion of fluid glass floating above the UI. The directive automatically handles backdrop filtering, soft highlights, and edge diffusion for a polished look. It is lightweight, customizable, and works seamlessly across components with minimal setup.",
           "doc-url": "https://bcq-ui.brandcompete.com/directives/liquid-glass/"
+        },
+        {
+          "name": "mask",
+          "description": "The `v-mask` <a href=\"https://bcq-ui.brandcompete.com/directives/\">directive</a> formats what users type into a plain `<input>` (or the first input inside the element): `v-mask=\"'##.##.####'\"` inserts the dots and skips characters that don't fit. The value is a pattern, a function of the text returning one, or `{ mask, case, placeholder }`. It works together with `v-model` on the same input, and a `mask-complete` event says when every character is filled. The <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text field</a> has the same as its `mask` prop.",
+          "doc-url": "https://bcq-ui.brandcompete.com/directives/mask/"
         },
         {
           "name": "resize",

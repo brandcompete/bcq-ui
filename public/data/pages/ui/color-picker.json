@@ -23,6 +23,8 @@
     ]
   },
   "config": {
+    "validationDescription": "Every color picker checks its <code>rules</code> when the focus leaves it and its panel, and the form checks them all on submitting. The brand color is <code>required</code>; the button color is required too, and a rule function refuses colors too light for white text (a contrast below 4.5:1).",
+    "validationCode": "/code/color-picker-validation.md",
     "codeFiles": [{
       "uri": "/code/color-picker.md",
       "title": "component-tags",
@@ -100,9 +102,11 @@
         "default-format": ["String", false, "'hex'", "Format used while the <code>v-model:value</code> isn't a color, e.g. an empty string. One of <code>'hex'</code>, <code>'rgb'</code>, <code>'hsl'</code>, <code>'lab'</code>, <code>'lch'</code>, <code>'oklch'</code> or <code>'named'</code>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "elevation": ["String", false, "'sm'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes, for the color preview"],
+        "error": ["Boolean", false, false, "Shows the error state"],
         "eye-dropper": ["Boolean", false, true, "Shows a button picking a color from the screen, in browsers with the <a href='https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API' target='_blank' rel='noopener'>EyeDropper API</a> (Chromium-based); hidden elsewhere"],
         "eye-dropper-icon": ["String", false, "'eyedropper'", "Eye dropper button <a href='/ui/icon' v-link>icon</a>"],
         "formats": ["Array", false, "['hex', 'rgb', 'hsl', 'lab', 'lch', 'oklch', 'named']", "Formats offered by the format dropdown. The <code>v-model:value</code>'s own format is always listed; with only one format to offer, the dropdown is disabled (it still shows the format)"],
+        "hint": ["String", false, "undefined", "Text under the color picker; a failed rule's message replaces it"],
         "icon": ["String", false, "undefined", "Optional <a href='/ui/icon' v-link>icon</a> on the color preview"],
         "icon-color": ["String", false, "'secondary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
@@ -118,8 +122,11 @@
         "placement": ["String", false, "'bottom-start'", "Panel placement, as in <a href='/ui/popover' v-link>bc-popover</a>"],
         "popover-props": ["Object", false, "{}", "More <a href='/ui/popover' v-link>bc-popover</a> props for the panel, e.g. <code>{ teleportTo: false }</code>. The panel opens as a centered dialog below 576px of screen width; <code>{ dialogBelow: 0 }</code> turns that off"],
         "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "rules": ["Array", false, "[]", "Validation rules for the <code>v-model:value</code> (the color text; an empty string counts as empty), checked in order; the first failed rule's message replaces the hint and marks the color picker invalid. Strings (<code>'required'</code>), objects or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "size": ["String", false, "'32px'", "Color preview <code>width</code> and <code>height</code>"],
-        "swatches": ["Array", false, "[]", "Preset colors shown at the bottom of the panel, in any supported format; a picked swatch is converted to the current format"]
+        "swatches": ["Array", false, "[]", "Preset colors shown at the bottom of the panel, in any supported format; a picked swatch is converted to the current format"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> when the focus leaves the color picker and its panel, <code>'input'</code> on every change (also while dragging), <code>'submit'</code> only by the form or <code>validate()</code>"]
       },
       "slots": {},
       "events": {
@@ -129,7 +136,9 @@
       "methods": {
         "open()": ["-", "Opens the panel. Call the methods through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank' rel='noopener'>template ref</a>"],
         "close()": ["-", "Closes the panel"],
-        "toggle()": ["-", "Opens or closes the panel"]
+        "toggle()": ["-", "Opens or closes the panel"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
       }
     }
   }

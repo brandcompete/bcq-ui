@@ -116,6 +116,7 @@
         "size": ["String", false, "'sm'", "Component size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "sort": ["Object", false, "{ descending: false }", ""],
         "title": ["String", false, "undefined", "Optional dropdown header hint"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
         "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
         "value-key": ["String | Number", false, "'value'", "Value key of an <code>items</code> array item"],
         "visible-items": ["Number", false, 5, "Number of the items visible in the dropdown"],

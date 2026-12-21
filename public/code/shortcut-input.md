@@ -21,6 +21,7 @@
   :rules="Array"
   :size="String"
   :use-mod="Boolean"
+  :validate-debounce="Number"
   :validate-on="String"
   :variant="String"
   :width="String"

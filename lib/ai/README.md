@@ -1,7 +1,7 @@
-# Becquerel UI 3.27.0: reference for AI coding assistants
+# Becquerel UI 3.27.1: reference for AI coding assistants
 
 Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 134 components
-(`<bc-*>`), 12 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
+(`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
 
@@ -221,6 +221,7 @@ app.use(BcqUi)
 - [Gradient Text](v-gradient-text.md) `v-gradient-text`: A directive for creating gradient texts by `tilt` (`0-360` degrees) and array of colors.
 - [Intersect](v-intersect.md) `v-intersect`: The `v-intersect` directive utilizes the Intersection Observer API.
 - [Liquid Glass](v-liquid-glass.md) `v-liquid-glass`: A Vue directive that applies Apple-style liquid glass to any element by rendering a translucent, frosted surface with dynamic blur and subtle light refraction.
+- [Mask](v-mask.md) `v-mask`: The `v-mask` directive formats what users type into a plain `` (or the first input inside the element): `v-mask="'##.##.####'"` inserts the dots and skips characters that don't…
 - [Resize](v-resize.md) `v-resize`: Our `v-resize` directive can be used to execute specific code on `window.resize` and can be applied to any element.
 - [Ripple](v-ripple.md) `v-ripple`: Ripples are visual representations used to communicate the status of a component or interactive element.
 - [Scroll Lock](v-scroll-lock.md) `v-scroll-lock`: This directive will help you prevent the `<body />` from scrolling when you have a modal opened.

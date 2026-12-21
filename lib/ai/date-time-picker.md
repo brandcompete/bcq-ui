@@ -10,7 +10,7 @@ The `date-time-picker` component is a [text field](https://bcq-ui.brandcompete.c
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `v-model:value` | String |  | undefined | The date and time as a local ISO string, `'YYYY-MM-DDTHH:mm'` (`'2026-12-17T14:30'`), or with `seconds` `'YYYY-MM-DDTHH:mm:ss'`, the format of `<input type="datetime-local">`. No timezone. A date alone counts as midnight. Cleared, it is `null` |
+| `v-model:value` | String\|Array |  | undefined | The date and time as a local ISO string, `'YYYY-MM-DDTHH:mm'` (`'2026-12-17T14:30'`), or with `seconds` `'YYYY-MM-DDTHH:mm:ss'`, the format of `<input type="datetime-local">`. No timezone. A date alone counts as midnight. Cleared, it is `null`. With `range` an array of two such strings, start and end, sorted (`[]` when empty) |
 | `v-model:month` | String |  | undefined | The month shown in the calendar, as `'YYYY-MM'`. Without it the calendar opens on the month of the selected date, or on the current month |
 | `v-model:visible` | Boolean |  | false | Whether the panel is open |
 | `block` | Boolean |  | true | Takes the full width of its container, otherwise it is `width` wide |
@@ -18,20 +18,21 @@ The `date-time-picker` component is a [text field](https://bcq-ui.brandcompete.c
 | `clearable` | Boolean |  | false | Shows a clear icon in the field |
 | `close-on-select` | Boolean |  | true | Closes the panel after `select()` (e.g. a button in the `footer` slot). Picking a day or a time keeps it open |
 | `color` | String |  | 'primary' | One of the [UI colors](https://bcq-ui.brandcompete.com/content/colors/), for the selected day and time |
-| `default-time` | String |  | '00:00' | The time a day gets when it is picked or typed without one and there is no value yet, `'HH:mm'`, or `'now'` for the current time (rounded down to `minute-step`). A time picked before the day is used instead; it is kept within `min`/`max` |
+| `default-time` | String |  | '00:00' | The time a day gets when it is picked or typed without one and there is no value yet, `'HH:mm'`, or `'now'` for the current time (rounded down to `minute-step`). A time picked before the day is used instead; it is kept within `min`/`max`, and a time disabled by `disabled-times` moves to the nearest one that can be picked |
 | `disabled` | Boolean |  | false | Sets the component to disabled |
 | `disabled-dates` | Array\|Function |  | undefined | Days that can't be picked or typed: an array of ISO dates (`'2026-12-24'`), or a function receiving an ISO date and returning `true` for a disabled day |
+| `disabled-times` | Array\|Function |  | undefined | Times of every day that can't be picked or typed: an array of `'HH:mm'` times and `['HH:mm', 'HH:mm']` intervals (both ends included, e.g. `[['12:00', '12:59']]` for a lunch break), or a function getting a time in the value's format and returning `true` to disable it, as in the [time picker](https://bcq-ui.brandcompete.com/forms/time-picker/). A picked day whose time is disabled gets the nearest time that can be picked |
 | `editable` | Boolean |  | true | Dates and times can be typed into the field. With `false` they can only be picked |
 | `error` | Boolean |  | false | Shows the field in the error state |
 | `first-day-of-week` | Number |  | 1 | The first column of the calendar's weeks, `0` (Sunday) to `6` (Saturday) |
-| `format` | String |  | undefined | How the date part is shown and typed, with the tokens `yyyy`, `yy`, `MM`, `M`, `dd` and `d`, e.g. `'dd.MM.yyyy'`. Defaults to the numeric date format of `locale`. The time follows the locale's clock (or `hour12`) |
+| `format` | String |  | undefined | How the date part is shown and typed, with the tokens `yyyy`, `yy`, `MMMM` (month name), `MMM` (short month name), `MM`, `M`, `dd` and `d`, e.g. `'dd.MM.yyyy'` or `'d MMM yyyy'`; month names are in the `locale`'s language, and typing takes the long or short name, in any case. Defaults to the numeric date format of `locale`. The time follows the locale's clock (or `hour12`) |
 | `hint` | String |  | undefined | The text field's hint |
 | `hour12` | Boolean |  | null | `true` for a 12-hour clock with an AM/PM column, `false` for 24 hours. `null` follows the `locale` |
 | `icon` | String |  | 'calendar-clock' | The field's icon, which also opens and closes the panel |
 | `icon-provider` | String |  | 'mdi' | Component [icons](https://bcq-ui.brandcompete.com/ui/icon/) `provider`. One of `'mdi'`, `'fa'`, `'google'`, etc. |
 | `inert` | Boolean |  | false | Disables the component without a visual clue |
 | `label` | String |  | undefined | The text field's label |
-| `labels` | Object |  | {} | Accessible labels of the time columns, merged over the defaults: `{ hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM' }` |
+| `labels` | Object |  | {} | Accessible labels of the time columns, and the titles of the start and end times of a `range`, merged over the defaults: `{ hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM', from: 'From', to: 'To' }` |
 | `labels-uppercase` | Boolean |  | false | Uppercase label and hint |
 | `locale` | String |  | undefined | BCP 47 locale of the date format, the calendar's month and weekday names and the clock (12 or 24 hours, AM/PM words). Defaults to the browser's locale |
 | `max` | String |  | undefined | The latest date and time that can be picked or typed, `'YYYY-MM-DDTHH:mm'`. Later days are disabled; on its own day, so are the later times |
@@ -42,6 +43,8 @@ The `date-time-picker` component is a [text field](https://bcq-ui.brandcompete.c
 | `placeholder` | String |  | undefined | The field's placeholder. Defaults to the date format and `hh:mm` (with `seconds` and AM/PM as needed) |
 | `placement` | String |  | 'bottom-start' | Where the panel opens, one of the [popover](https://bcq-ui.brandcompete.com/ui/popover/) placements. On screens narrower than 576px it is a centered dialog with the time below the calendar |
 | `popover-props` | Object |  | {} | Further [popover](https://bcq-ui.brandcompete.com/ui/popover/) props, e.g. `{ elevation: 'md', dialogBelow: 0 }` |
+| `range` | Boolean |  | false | Picks a start and an end: the calendar picks the two days, with a start and an end time beside it. `value` is then an array of two date-times. Picked days keep their times (or get `default-time`); on one day the end time can't be before the start time. The value changes once both days and times are set; typed ranges are split at `range-separator` or a spaced hyphen |
+| `range-separator` | String |  | ' – ' | With `range`: between the two date-times in the field |
 | `readonly` | Boolean |  | false | Shows the value without letting it change |
 | `roundness` | String |  | 'sm' | Text field roundness. One of the `border-radius` CSS classes, available in the [utility CSS classes](https://bcq-ui.brandcompete.com/content/utility-css-classes/) |
 | `rules` | Array |  | [] | Validation rules for the `'YYYY-MM-DDTHH:mm'` string, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (`'required'`), objects (`{ required: true, message: '...' }`) or functions returning `true`, a message or a Promise; see the [async form](https://bcq-ui.brandcompete.com/forms/async-form/) for every rule |
@@ -52,6 +55,7 @@ The `date-time-picker` component is a [text field](https://bcq-ui.brandcompete.c
 | `show-week-numbers` | Boolean |  | false | Adds the ISO 8601 week numbers to the calendar |
 | `size` | String |  | 'sm' | Font size of the field and the panel. One of the [typography](https://bcq-ui.brandcompete.com/content/typography/) font-size treatments |
 | `text-field-props` | Object |  | {} | Further [text field](https://bcq-ui.brandcompete.com/forms/text-field/) props, e.g. `{ borderWidth: 2 }` |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out, `'input'` on every change, `'submit'` only by the form or `validate()`. A field showing a message is checked again on every change, so the message goes once the value is fixed |
 | `variant` | String |  | 'solid' | One of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants, for the selected day and time |
 | `view` | String |  | 'clock' | The time part of the panel: `clock` (a clock face, as in the [time picker](https://bcq-ui.brandcompete.com/forms/time-picker/): the hours first, then the minutes and seconds) or `columns` (scrollable lists of hours, minutes and seconds) |
@@ -62,9 +66,10 @@ The `date-time-picker` component is a [text field](https://bcq-ui.brandcompete.c
 
 | Event | Payload | Description |
 | --- | --- | --- |
-| `change` | String\|null | Emitted when the value is final and differs from the last one: when the panel closes after picking, on clearing, on `select()`, and after typing on Enter or leaving the field. Unlike `update:value` not on every pick or typed character, e.g. for saving |
+| `change` | String\|Array\|null | Emitted when the value is final and differs from the last one: when the panel closes after picking, on clearing, on `select()`, and after typing on Enter or leaving the field. Unlike `update:value` not on every pick or typed character, e.g. for saving |
+| `invalid` | String | Emitted with the typed text when it is reverted on Enter or leaving the field, because it isn't a date and time that can be picked |
 | `update:month` | String | Emitted on updating the `v-model:month`, when the calendar moves to another month |
-| `update:value` | String\|null | Emitted on updating the `v-model:value`: on picking a day (with the time it keeps or gets) or a time once there is a day, on typing a valid date and time and on clearing |
+| `update:value` | String\|Array\|null | Emitted on updating the `v-model:value`: on picking a day (with the time it keeps or gets) or a time once there is a day, on typing a valid date and time and on clearing. With `range` only for a complete, valid pair (or `[]` on clearing) |
 | `update:visible` | Boolean | Emitted on updating the `v-model:visible`, when the panel opens or closes |
 | `default` | Default | Default JavaScript events |
 
@@ -84,7 +89,7 @@ The `date-time-picker` component is a [text field](https://bcq-ui.brandcompete.c
 | `toggle()` | - | Opens or closes the panel |
 | `focus()` | - | Focuses the text field |
 | `clear()` | - | Clears the value |
-| `select(value)` | - | Sets the date and time (`'YYYY-MM-DDTHH:mm'`) |
+| `select(value)` | - | Sets the date and time (`'YYYY-MM-DDTHH:mm'`, with `range` an array of two) |
 | `validate()` | Promise | Checks the `rules` now and shows the first failed rule's message; resolves to whether the value is valid |
 | `resetValidation()` | undefined | Hides the message without checking (a check still running is ignored) |
 

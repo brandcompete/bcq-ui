@@ -40,6 +40,7 @@ Docs: https://bcq-ui.brandcompete.com/forms/number-field/
 | `step` | Number |  | 1 | The step of the buttons and arrow keys; values off the step grid go to the next step in the direction. Its decimals are always shown |
 | `suffix` | String |  | undefined | Text after the number, e.g. a unit (`'kg'`, `'°C'`); not part of the value, read with it by screen readers |
 | `text-field-props` | Object |  | {} | More props for the [text field](https://bcq-ui.brandcompete.com/forms/text-field/), e.g. `{ borderWidth: 2 }` |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out, `'input'` on every change, `'submit'` only by the form or `validate()`. A field showing a message is checked again on every change |
 | `width` | String |  | undefined | CSS width when not `block` |
 | `x-align` | String |  | 'left' | Alignment of the number: `'left'`, `'center'` or `'right'` |

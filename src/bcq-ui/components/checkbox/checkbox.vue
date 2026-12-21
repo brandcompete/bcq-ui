@@ -13,8 +13,8 @@
       :name="name"
       :id="id"
       :aria-labelledby="label ? `${uid}-label` : null"
-      :aria-describedby="ruleError !== null ? `${uid}-message` : null"
-      :aria-invalid="ruleError !== null ? 'true' : null"
+      :aria-describedby="ruleMessage !== null ? `${uid}-message` : null"
+      :aria-invalid="isInvalid ? 'true' : null"
       :aria-required="isRequired ? 'true' : null" />
     <bc-table-layout role="none" y-align="middle">
       <bc-table-layout-row role="none">
@@ -27,7 +27,7 @@
       </bc-table-layout-row>
     </bc-table-layout>
     <!-- clicking the message doesn't toggle the box -->
-    <bc-text-field-label v-if="ruleError !== null" :id="`${uid}-message`" :text="ruleError" :class="[`${baseCss}-message`, 'px-1', 'text-left']" @click.prevent />
+    <bc-text-field-label v-if="ruleMessage !== null" :id="`${uid}-message`" :text="ruleMessage" :class="[`${baseCss}-message`, 'px-1', 'text-left']" @click.prevent />
   </label>
 </template>
 <script>
@@ -132,7 +132,7 @@ export default {
     componentClasses () {
       return [
         this.baseCss,
-        this.ruleError !== null ? `${this.baseCss}-invalid` : null,
+        this.isInvalid ? `${this.baseCss}-invalid` : null,
         this.disabled && !this.inert ? 'disabled' : null,
         this.block ? 'block' : ['inline-block', 'align-middle'],
         `text-${this.size}`,

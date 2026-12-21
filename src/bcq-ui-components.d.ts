@@ -150,6 +150,8 @@ export interface BcAutocompleteProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default false */
   autoSelectFirst?: boolean
   /** @default true */
@@ -471,6 +473,7 @@ export interface BcCalendarProps {
   block?: boolean
   /** @default 'primary' */
   color?: string
+  dayClass?: (...args: any[]) => any
   /** @default false */
   disabled?: boolean
   disabledDates?: any[] | ((...args: any[]) => any)
@@ -497,7 +500,11 @@ export interface BcCalendarProps {
   /** @default true */
   monthYearPicker?: boolean
   /** @default false */
+  multiple?: boolean
+  /** @default false */
   range?: boolean
+  /** @default false */
+  readonly?: boolean
   /** @default 'full' */
   roundness?: string
   /** @default true */
@@ -506,6 +513,8 @@ export interface BcCalendarProps {
   showWeekNumbers?: boolean
   /** @default 'sm' */
   size?: string
+  /** @default 'date' */
+  type?: string
   value?: string | any[]
   /** @default 'solid' */
   variant?: string
@@ -676,6 +685,8 @@ export interface BcCheckboxProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   block?: boolean
   /** @default false */
@@ -706,6 +717,8 @@ export interface BcCheckboxGroupProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   block?: boolean
   /** @default false */
@@ -780,6 +793,8 @@ export interface BcChipInputProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default false */
   allowDuplicates?: boolean
   /** @default true */
@@ -891,6 +906,11 @@ export interface BcCollapsibleItemProps {
   subLabel?: string
 }
 export interface BcColorPickerProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   allowFormatChange?: boolean
   /** @default true */
@@ -907,11 +927,14 @@ export interface BcColorPickerProps {
   disabled?: boolean
   /** @default 'sm' */
   elevation?: string
+  /** @default false */
+  error?: boolean
   /** @default true */
   eyeDropper?: boolean
   /** @default 'eyedropper' */
   eyeDropperIcon?: string
   formats?: any[]
+  hint?: string
   icon?: string
   /** @default 'secondary' */
   iconColor?: string
@@ -1200,6 +1223,8 @@ export interface BcDatePickerProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   block?: boolean
   /** @default false */
@@ -1242,12 +1267,15 @@ export interface BcDatePickerProps {
   /** @default false */
   allowDisabledInRange?: boolean
   calendarProps?: Record<string, any>
+  dayClass?: (...args: any[]) => any
   disabledDates?: any[] | ((...args: any[]) => any)
   /** @default 1 */
   firstDayOfWeek?: number
   format?: string
   /** @default 'calendar-month' */
   icon?: string
+  /** @default false */
+  mask?: boolean
   max?: string
   maxRange?: number
   min?: string
@@ -1259,6 +1287,7 @@ export interface BcDatePickerProps {
   monthsBefore?: number
   /** @default true */
   monthYearPicker?: boolean
+  presets?: any[]
   /** @default false */
   range?: boolean
   /** @default ' – ' */
@@ -1267,6 +1296,8 @@ export interface BcDatePickerProps {
   showOutsideDays?: boolean
   /** @default false */
   showWeekNumbers?: boolean
+  /** @default 'date' */
+  type?: string
   value?: string | any[]
   /** @default 'short' */
   weekdayFormat?: string
@@ -1277,6 +1308,8 @@ export interface BcDateTimePickerProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   block?: boolean
   /** @default false */
@@ -1320,6 +1353,7 @@ export interface BcDateTimePickerProps {
   /** @default '00:00' */
   defaultTime?: string
   disabledDates?: any[] | ((...args: any[]) => any)
+  disabledTimes?: any[] | ((...args: any[]) => any)
   /** @default 1 */
   firstDayOfWeek?: number
   format?: string
@@ -1335,6 +1369,10 @@ export interface BcDateTimePickerProps {
   month?: string
   /** @default true */
   monthYearPicker?: boolean
+  /** @default false */
+  range?: boolean
+  /** @default ' – ' */
+  rangeSeparator?: string
   /** @default 1 */
   secondStep?: number
   /** @default false */
@@ -1345,7 +1383,7 @@ export interface BcDateTimePickerProps {
   showOutsideDays?: boolean
   /** @default false */
   showWeekNumbers?: boolean
-  value?: string
+  value?: string | any[]
   /** @default 'clock' */
   view?: string
   /** @default 'short' */
@@ -1401,6 +1439,8 @@ export interface BcDropdownProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   block?: boolean
   /** @default false */
@@ -1706,6 +1746,11 @@ export interface BcKbdProps {
   variant?: string
 }
 export interface BcKnobProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default 270 */
   angleRange?: number
   /** @default 'arc' */
@@ -1718,6 +1763,8 @@ export interface BcKnobProps {
   disabled?: boolean
   /** @default 'circular' */
   dragMode?: string
+  /** @default false */
+  error?: boolean
   hint?: string
   /** @default false */
   inert?: boolean
@@ -1999,6 +2046,8 @@ export interface BcNumberFieldProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   block?: boolean
   /** @default false */
@@ -2142,6 +2191,8 @@ export interface BcOtpInputProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default false */
   autofocus?: boolean
   /** @default 1 */
@@ -2496,6 +2547,8 @@ export interface BcRadioGroupProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   block?: boolean
   /** @default false */
@@ -2522,12 +2575,19 @@ export interface BcRadioGroupProps {
   xAlign?: string
 }
 export interface BcRangeSliderProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   block?: boolean
   /** @default 'primary' */
   color?: string
   /** @default false */
   disabled?: boolean
+  /** @default false */
+  error?: boolean
   /** @default 'sm' */
   fontSize?: string
   /** @default 8 */
@@ -2560,12 +2620,19 @@ export interface BcRangeSliderProps {
   value?: any[]
 }
 export interface BcRatingProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default false */
   block?: boolean
   /** @default '#f59e0b' */
   colorSelected?: string
   /** @default false */
   disabled?: boolean
+  /** @default false */
+  error?: boolean
   /** @default false */
   halfIncrements?: boolean
   hint?: string
@@ -2585,6 +2652,7 @@ export interface BcRatingProps {
   labels?: Record<string, any>
   /** @default false */
   labelsUppercase?: boolean
+  name?: string
   /** @default false */
   noRating?: boolean
   value?: number
@@ -2640,6 +2708,8 @@ export interface BcSegmentedControlProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default false */
   block?: boolean
   /** @default 'primary' */
@@ -2679,6 +2749,8 @@ export interface BcShortcutInputProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default false */
   block?: boolean
   /** @default 1 */
@@ -2723,6 +2795,8 @@ export interface BcSignaturePadProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   allowTyped?: boolean
   /** @default true */
@@ -2798,12 +2872,19 @@ export interface BcSkeletonLoaderProps {
   variant?: string
 }
 export interface BcSliderProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   block?: boolean
   /** @default 'primary' */
   color?: string
   /** @default false */
   disabled?: boolean
+  /** @default false */
+  error?: boolean
   /** @default 'sm' */
   fontSize?: string
   /** @default 8 */
@@ -3111,6 +3192,8 @@ export interface BcSwitcherProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default false */
   disabled?: boolean
   /** @default false */
@@ -3263,6 +3346,8 @@ export interface BcTextFieldProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default 'on' */
   autocomplete?: string
   /** @default false */
@@ -3306,6 +3391,7 @@ export interface BcTextFieldProps {
   /** @default false */
   labelsUppercase?: boolean
   mask?: string | ((...args: any[]) => any)
+  maskCase?: string
   maskPlaceholder?: string
   maxLength?: number
   minHeight?: string
@@ -3391,6 +3477,8 @@ export interface BcTimePickerProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   block?: boolean
   /** @default false */
@@ -3430,6 +3518,7 @@ export interface BcTimePickerProps {
   variant?: string
   /** @default false */
   visible?: boolean
+  disabledTimes?: any[] | ((...args: any[]) => any)
   /** @default null */
   hour12?: boolean
   /** @default 'clock-outline' */
@@ -3439,11 +3528,15 @@ export interface BcTimePickerProps {
   min?: string
   /** @default 1 */
   minuteStep?: number
+  /** @default false */
+  range?: boolean
   /** @default 1 */
   secondStep?: number
   /** @default false */
   seconds?: boolean
-  value?: string
+  /** @default ' – ' */
+  separator?: string
+  value?: string | any[]
   /** @default 'clock' */
   view?: string
   width?: string
@@ -3557,6 +3650,8 @@ export interface BcTreeSelectProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   block?: boolean
   /** @default false */
@@ -3688,6 +3783,8 @@ export interface BcUploadProps {
   rules?: any[]
   /** @default 'blur' */
   validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
   /** @default true */
   autoUpload?: boolean
   /** @default true */
@@ -4036,12 +4133,14 @@ declare module 'vue' {
     }>
     BcDatePicker: DefineComponent<BcDatePickerProps & {
       onChange?: (...args: any[]) => any
+      onInvalid?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
       'onUpdate:month'?: (...args: any[]) => any
     }>
     BcDateTimePicker: DefineComponent<BcDateTimePickerProps & {
       onChange?: (...args: any[]) => any
+      onInvalid?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
       'onUpdate:month'?: (...args: any[]) => any
@@ -4279,6 +4378,7 @@ declare module 'vue' {
     BcTimeline: DefineComponent<BcTimelineProps>
     BcTimePicker: DefineComponent<BcTimePickerProps & {
       onChange?: (...args: any[]) => any
+      onInvalid?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
     }>
@@ -4461,6 +4561,7 @@ export declare const vDefaultBtn: Directive
 export declare const vGradientText: Directive
 export declare const vIntersect: Directive
 export declare const vLiquidGlass: Directive
+export declare const vMask: Directive
 export declare const vResize: Directive
 export declare const vRipple: Directive
 export declare const vScrollLock: Directive

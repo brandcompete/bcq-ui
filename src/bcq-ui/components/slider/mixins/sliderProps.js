@@ -12,6 +12,10 @@ const sliderProps = {
       type: Boolean,
       default: false
     },
+    error: {
+      type: Boolean,
+      default: false
+    },
     fontSize: {
       type: String,
       default: 'sm'

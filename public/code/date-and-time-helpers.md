@@ -3,6 +3,8 @@ import { formatDate, parseDate, localeFormat, formatTime, parseTime, addDays, da
 formatDate('2026-12-18', 'dd.MM.yyyy')          // '18.12.2026'
 formatDate('2026-12-18', localeFormat('en-US')) // '12/18/2026'
 formatDate('2026-12-18')                        // the browser locale's format
+formatDate('2026-12-18', 'd MMMM yyyy', 'de')   // '18 Dezember 2026'
+parseDate('18 dec 2026', 'd MMM yyyy', 'en')    // '2026-12-18'
 parseDate('18.12.26', 'dd.MM.yyyy')             // '2026-12-18'
 parseDate('31.02.2026', 'dd.MM.yyyy')           // null, not a real date
 

@@ -10,11 +10,12 @@ The `calendar` component is an inline month view for picking a date, or with `ra
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `v-model:value` | String\|Array |  | undefined | The selected date as an ISO string (`'2026-12-02'`), or with `range` an array of two ISO strings (`['2026-12-02', '2026-12-09']`), always in ascending order |
+| `v-model:value` | String\|Array |  | undefined | The selected date as an ISO string (`'2026-12-02'`); with `range` an array of two ISO strings (`['2026-12-02', '2026-12-09']`), with `multiple` an array of any number of them, always in ascending order; with `type` `'month'` a month (`'2026-12'`), with `'year'` a year (`'2026'`) |
 | `v-model:month` | String |  | undefined | The (first) month shown, as `'YYYY-MM'`. Without it the calendar starts on the month of the selected date, or on the current month (see `months-before`) |
 | `allow-disabled-in-range` | Boolean |  | false | With `range`: lets a range span disabled dates. By default a range can't cross one: once the start is picked, the days beyond the nearest disabled date are disabled |
 | `block` | Boolean |  | false | Takes the full width of its container |
 | `color` | String |  | 'primary' | One of the [UI colors](https://bcq-ui.brandcompete.com/content/colors/), used for the selected dates, the range and the navigation buttons |
+| `day-class` | Function |  | undefined | A function receiving a day's ISO string and returning classes for its button (a string, an array or an object), e.g. to mark holidays or weekends: `date => ({ 'my-holiday': holidays.includes(date) })`. Days only, not the month/year picker |
 | `disabled` | Boolean |  | false | Sets the component to disabled |
 | `disabled-dates` | Array\|Function |  | undefined | Dates that can't be selected: an array of ISO strings, or a function receiving an ISO string and returning `true` for a disabled date |
 | `first-day-of-week` | Number |  | 1 | The first column of the week, `0` (Sunday) to `6` (Saturday) |
@@ -31,11 +32,14 @@ The `calendar` component is an inline month view for picking a date, or with `ra
 | `months` | Number |  | 1 | Number of months shown side by side (wrapping when there's no room), e.g. `2` to pick a range across a month boundary without navigating. One previous/next pair moves them all; between two months the outside days are hidden |
 | `months-before` | Number |  | 0 | With `months`: how many of the shown months come before the month the calendar starts on (the selected date's or the current one), e.g. `months: 3` with `months-before: 2` shows the last two months and the current one, for picking past ranges. Ignored when `v-model:month` is set |
 | `month-year-picker` | Boolean |  | true | The month title is a button that switches to a month grid, whose year title switches to a year grid, for jumping to distant dates (e.g. a birthday). Arrow keys, PageUp/PageDown and Enter work there too; Escape goes back |
-| `range` | Boolean |  | false | Selects a date range: the first click sets the start, the second the end (Escape cancels). `value` is then an array of two dates |
+| `multiple` | Boolean |  | false | Selects any number of single dates: a click (or Enter/Space) toggles a date. `value` is then an array of sorted ISO strings. Ignored with `range`; only for `type` `'date'` |
+| `range` | Boolean |  | false | Selects a date range: the first click sets the start, the second the end (Escape cancels). `value` is then an array of two dates. Only for `type` `'date'` |
+| `readonly` | Boolean |  | false | Shows the value without letting it change: paging, the month/year picker and the keyboard focus keep working, but nothing can be selected (the grid is `aria-readonly`) |
 | `roundness` | String |  | 'full' | Shape of the day cells and navigation buttons. One of the `border-radius` CSS classes, available in the [utility CSS classes](https://bcq-ui.brandcompete.com/content/utility-css-classes/) |
 | `show-outside-days` | Boolean |  | true | Shows the days of the previous and next months that fill the first and last weeks; clicking one also moves to its month |
 | `show-week-numbers` | Boolean |  | false | Adds a column with the ISO 8601 week numbers |
 | `size` | String |  | 'sm' | Component font size, which also scales the day cells. One of the [typography](https://bcq-ui.brandcompete.com/content/typography/) font-size treatments |
+| `type` | String |  | 'date' | What is picked: `'date'` (days), `'month'` (only the month panel, whose title opens the years; `value` is `'YYYY-MM'`) or `'year'` (only the year panel, `value` is `'YYYY'`). There `min`/`max` disable the months/years entirely outside them; `disabled-dates`, `range` and `multiple` don't apply |
 | `variant` | String |  | 'solid' | One of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants, used for the selected dates |
 | `weekday-format` | String |  | 'short' | Length of the weekday names, one of `'narrow'`, `'short'` or `'long'` |
 
@@ -43,7 +47,7 @@ The `calendar` component is an inline month view for picking a date, or with `ra
 
 | Event | Payload | Description |
 | --- | --- | --- |
-| `update:value` | String\|Array | Emitted on updating the `v-model:value`: on selecting a date, or with `range` on selecting the end of a range |
+| `update:value` | String\|Array | Emitted on updating the `v-model:value`: on selecting a date (a month or year with `type`), with `range` on selecting the end of a range, with `multiple` on toggling a date, and on `clear()` |
 | `update:month` | String | Emitted on updating the `v-model:month`, when navigating to another month (e.g. to load its data) |
 | `default` | Default | Default JavaScript events |
 
@@ -58,7 +62,10 @@ The `calendar` component is an inline month view for picking a date, or with `ra
 | Method | Returns | Description |
 | --- | --- | --- |
 | `cancelRange()` | - | With `range`: drops a half-picked range (the start is picked, the end isn't yet), as Escape does. A complete range stays; `v-model:value` doesn't change |
+| `clear()` | - | Empties the value (emits `null`, or `[]` with `range` or `multiple`) and drops a half-picked range |
 | `focus()` | - | Focuses the current day: the selected date, today or the last focused day |
+| `goTo(date)` | - | Shows the month of an ISO date (`'2026-12-24'`) or month (`'2026-12'`) as the first one (emitting `update:month`) and moves the keyboard focus date there, without focusing the calendar; with `type` `'month'`/`'year'` the year or years holding it |
+| `goToToday()` | - | `goTo()` today |
 
 ## Example
 

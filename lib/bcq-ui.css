@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.27.0
+ * Becquerel UI for Vue3 v3.27.1
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -7312,7 +7312,7 @@ body
   color: inherit;
   outline: none;
 }
-.bc-calendar .bc-calendar-picker-item:not(.bc-calendar-day-selected):not(.bc-calendar-day-disabled):hover
+.bc-calendar .bc-calendar-picker-item:not(.bc-calendar-day-selected):not(.bc-calendar-day-disabled):not(.bc-calendar-day-readonly):hover
 {
   background: rgba(127, 127, 127, 0.18);
 }
@@ -7344,7 +7344,7 @@ body
   color: inherit;
   outline: none;
 }
-.bc-calendar .bc-calendar-day:not(.bc-calendar-day-selected):not(.bc-calendar-day-disabled):hover
+.bc-calendar .bc-calendar-day:not(.bc-calendar-day-selected):not(.bc-calendar-day-disabled):not(.bc-calendar-day-readonly):hover
 {
   background: rgba(127, 127, 127, 0.18);
 }
@@ -7379,6 +7379,10 @@ body
 .bc-calendar .bc-calendar-day-outside
 {
   opacity: 0.45;
+}
+.bc-calendar .bc-calendar-day-readonly
+{
+  cursor: default;
 }
 .bc-calendar .bc-calendar-day-disabled
 {
@@ -8285,6 +8289,20 @@ body
   z-index: 5;
 }
 
+/* invalid: a ring around the track (separate rules: one unknown pseudo-element would drop a shared rule) */
+.bc-slider.bc-slider-invalid input[type="range"]::-webkit-slider-runnable-track
+{
+  box-shadow: 0 0 0 2px var(--text-field-color-error);
+}
+.bc-slider.bc-slider-invalid input[type="range"]::-moz-range-track
+{
+  box-shadow: 0 0 0 2px var(--text-field-color-error);
+}
+.bc-slider .bc-slider-invalid-text
+{
+  color: var(--text-field-color-error);
+}
+
 .bc-color-picker,
 .bc-color-picker-panel
 {
@@ -8317,6 +8335,15 @@ body
   outline: 2px solid var(--bc-color-picker-accent);
   outline-offset: 2px;
   border-radius: 4px;
+}
+.bc-color-picker.bc-color-picker-invalid .bc-color-picker-preview
+{
+  box-shadow: 0 0 0 2px var(--text-field-color-error);
+}
+.bc-color-picker .bc-color-picker-invalid-text,
+.bc-color-picker.bc-color-picker-invalid .bc-color-picker-trigger
+{
+  color: var(--text-field-color-error);
 }
 
 /* the color over a checkerboard, so transparency shows */
@@ -9266,6 +9293,13 @@ body
 {
   border-left: solid 1px rgba(127, 127, 127, 0.25);
   padding-left: 0.5rem;
+}
+
+/* range: the titles above the start and end times */
+.bc-date-time-picker-range-title
+{
+  font-size: 0.85em;
+  font-weight: 600;
 }
 
 /* as a dialog (narrow screens) the time sits below the calendar */
@@ -10381,6 +10415,20 @@ to
 .bc-knob .bc-knob-dial:focus-visible
 {
   box-shadow: 0 0 0 2px currentColor;
+}
+
+/* invalid (error or a failed rule): a ring in the error color; the focus ring replaces it while focused */
+.bc-knob .bc-knob-dial.bc-knob-dial-invalid
+{
+  box-shadow: 0 0 0 2px var(--text-field-color-error);
+}
+.bc-knob .bc-knob-dial.bc-knob-dial-invalid:focus-visible
+{
+  box-shadow: 0 0 0 2px currentColor;
+}
+.bc-knob .bc-knob-invalid-text
+{
+  color: var(--text-field-color-error);
 }
 .bc-knob .bc-knob-svg
 {
@@ -12179,6 +12227,20 @@ to
   z-index: 5;
 }
 
+/* invalid: a ring around the tracks (separate rules: one unknown pseudo-element would drop a shared rule) */
+.bc-range-slider.bc-range-slider-invalid input[type="range"]::-webkit-slider-runnable-track
+{
+  box-shadow: 0 0 0 2px var(--text-field-color-error);
+}
+.bc-range-slider.bc-range-slider-invalid input[type="range"]::-moz-range-track
+{
+  box-shadow: 0 0 0 2px var(--text-field-color-error);
+}
+.bc-range-slider .bc-range-slider-invalid-text
+{
+  color: var(--text-field-color-error);
+}
+
 .bc-rating .bc-rating-item-icon
 {
   display: block;
@@ -12208,6 +12270,16 @@ to
 .bc-rating .bc-rating-item-half-end
 {
   right: 0;
+}
+
+/* invalid: the empty stars (the icons under the colored fill), the label and the hint in the error color */
+.bc-rating .bc-rating-group-invalid .bc-rating-item-icon
+{
+  color: var(--text-field-color-error);
+}
+.bc-rating .bc-rating-invalid-text
+{
+  color: var(--text-field-color-error);
 }
 .bc-rating .bc-rating-no-rating
 {
@@ -14468,6 +14540,13 @@ button.bc-stomp-box-grille:disabled
   {
     word-break: break-all;
 }
+}
+
+/* range: the titles above the from and to panels */
+.bc-time-picker-range-title
+{
+  font-size: 0.85em;
+  font-weight: 600;
 }
 
 .bc-toolbar .bc-toolbar-icon + .bc-toolbar-title,

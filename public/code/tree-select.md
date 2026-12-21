@@ -38,6 +38,7 @@
   :size="String"
   :text-field-props="Object"
   :treeview-props="Object"
+  :validate-debounce="Number"
   :validate-on="String"
   :variant="String"
   :width="String"

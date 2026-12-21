@@ -21,9 +21,11 @@ Supported color spaces: sRGB as hex, `rgb()`/`rgba()`, `hsl()`/`hsla()` and the 
 | `default-format` | String |  | 'hex' | Format used while the `v-model:value` isn't a color, e.g. an empty string. One of `'hex'`, `'rgb'`, `'hsl'`, `'lab'`, `'lch'`, `'oklch'` or `'named'` |
 | `disabled` | Boolean |  | false | Sets the component to disabled |
 | `elevation` | String |  | 'sm' | One of the [shadow](https://bcq-ui.brandcompete.com/content/elevation/) utility CSS classes, for the color preview |
+| `error` | Boolean |  | false | Shows the error state |
 | `eye-dropper` | Boolean |  | true | Shows a button picking a color from the screen, in browsers with the [EyeDropper API](https://developer.mozilla.org/en-US/docs/Web/API/EyeDropper_API) (Chromium-based); hidden elsewhere |
 | `eye-dropper-icon` | String |  | 'eyedropper' | Eye dropper button [icon](https://bcq-ui.brandcompete.com/ui/icon/) |
 | `formats` | Array |  | ['hex', 'rgb', 'hsl', 'lab', 'lch', 'oklch', 'named'] | Formats offered by the format dropdown. The `v-model:value`'s own format is always listed; with only one format to offer, the dropdown is disabled (it still shows the format) |
+| `hint` | String |  | undefined | Text under the color picker; a failed rule's message replaces it |
 | `icon` | String |  | undefined | Optional [icon](https://bcq-ui.brandcompete.com/ui/icon/) on the color preview |
 | `icon-color` | String |  | 'secondary' | One of the [UI colors](https://bcq-ui.brandcompete.com/content/colors/) |
 | `icon-provider` | String |  | 'mdi' | Component [icon](https://bcq-ui.brandcompete.com/ui/icon/) `provider`. One of `'mdi'`, `'fa'`, `'google'`, etc. |
@@ -39,8 +41,11 @@ Supported color spaces: sRGB as hex, `rgb()`/`rgba()`, `hsl()`/`hsla()` and the 
 | `placement` | String |  | 'bottom-start' | Panel placement, as in [bc-popover](https://bcq-ui.brandcompete.com/ui/popover/) |
 | `popover-props` | Object |  | {} | More [bc-popover](https://bcq-ui.brandcompete.com/ui/popover/) props for the panel, e.g. `{ teleportTo: false }`. The panel opens as a centered dialog below 576px of screen width; `{ dialogBelow: 0 }` turns that off |
 | `roundness` | String |  | 'sm' | One of the `border-radius` CSS classes, available in the [utility CSS classes](https://bcq-ui.brandcompete.com/content/utility-css-classes/) |
+| `rules` | Array |  | [] | Validation rules for the `v-model:value` (the color text; an empty string counts as empty), checked in order; the first failed rule's message replaces the hint and marks the color picker invalid. Strings (`'required'`), objects or functions returning `true`, a message or a Promise; see the [async form](https://bcq-ui.brandcompete.com/forms/async-form/) for every rule |
 | `size` | String |  | '32px' | Color preview `width` and `height` |
 | `swatches` | Array |  | [] | Preset colors shown at the bottom of the panel, in any supported format; a picked swatch is converted to the current format |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
+| `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` when the focus leaves the color picker and its panel, `'input'` on every change (also while dragging), `'submit'` only by the form or `validate()` |
 
 ### Events
 
@@ -56,6 +61,8 @@ Supported color spaces: sRGB as hex, `rgb()`/`rgba()`, `hsl()`/`hsla()` and the 
 | `open()` | - | Opens the panel. Call the methods through a [template ref](https://vuejs.org/guide/essentials/template-refs.html) |
 | `close()` | - | Closes the panel |
 | `toggle()` | - | Opens or closes the panel |
+| `validate()` | Promise | Checks the `rules` now and shows the first failed rule's message; resolves to whether the value is valid |
+| `resetValidation()` | undefined | Hides the message without checking (a check still running is ignored) |
 
 ## Example
 

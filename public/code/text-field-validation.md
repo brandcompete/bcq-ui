@@ -4,6 +4,8 @@
     name="username"
     label="Username"
     hint="Try admin or root"
+    validate-on="input"
+    :validate-debounce="400"
     :rules="usernameRules" />
   <bc-text-field
     v-model:value="validation.email"

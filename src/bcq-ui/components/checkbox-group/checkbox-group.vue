@@ -3,7 +3,7 @@
     role="group"
     :class="componentCssClasses"
     :inert="inert"
-    :aria-describedby="ruleError !== null ? `${id}-message` : null"
+    :aria-describedby="ruleMessage !== null ? `${id}-message` : null"
     @focusout="onFocusOut">
     <bc-checkbox
       v-if="selectAll"
@@ -27,7 +27,7 @@
     <template v-else>
       <bc-checkbox v-for="item in normalizedItems" v-bind="checkboxBindings(item)" :key="item.value" @update:checked="toggle(item)" />
     </template>
-    <bc-text-field-label v-if="ruleError !== null" :id="`${id}-message`" :text="ruleError" :class="[`${baseCss}-message`, 'px-1', 'text-left']" />
+    <bc-text-field-label v-if="ruleMessage !== null" :id="`${id}-message`" :text="ruleMessage" :class="[`${baseCss}-message`, 'px-1', 'text-left']" />
   </div>
 </template>
 <script>
@@ -67,7 +67,7 @@ export default {
     componentCssClasses () {
       return [
         this.baseCss,
-        this.ruleError !== null ? `${this.baseCss}-invalid` : null,
+        this.isInvalid ? `${this.baseCss}-invalid` : null,
         this.block ? 'block' : ['inline-block', 'align-middle'],
         this.disabled && !this.inert ? 'disabled' : null,
         `text-${this.xAlign}`,

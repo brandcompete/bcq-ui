@@ -44,6 +44,16 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1']">
+          <bc-rating v-model:value="validation.service" name="service" label="Service" no-rating :rules="['required']" />
+        </bc-grid-col>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1']">
+          <bc-rating v-model:value="validation.food" name="food" label="Food" hint="At least three stars" half-increments :rules="foodRules" />
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -61,7 +71,16 @@ export default {
   ],
   data () {
     return {
-      config: null
+      config: null,
+      // the validation demo's values
+      validation: {
+        service: 0,
+        food: 0
+      },
+      foodRules: [
+        { required: true, message: 'Rate the food' },
+        value => value >= 3 || 'At least three stars, please'
+      ]
     }
   },
   mounted () {
@@ -72,6 +91,12 @@ export default {
       this.getPageMeta().then(data => {
         this.config = data.config
       })
+    },
+    resetValidationDemo () {
+      this.validation = {
+        service: 0,
+        food: 0
+      }
     },
     onUpdateValue ($event) {
       this.log('@update:value', 'bc-rating', $event)

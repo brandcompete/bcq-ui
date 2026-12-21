@@ -97,6 +97,7 @@
         "roundness": ["String", false, "'sm'", "The pad's corner roundness"],
         "rules": ["Array", false, "[]", "Validation rules, as in the <a href=\"/forms/async-form\" v-link>async form</a>, e.g. <code>['required']</code>"],
         "typed-font": ["String", false, "'\"Segoe Script\", \"Bradley Hand\", \"Brush Script MT\", \"Snell Roundhand\", cursive'", "The font of a typed name (a handwriting font from the system by default)"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
         "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>blur</code>, <code>input</code> or <code>submit</code>"],
         "width": ["String", false, "undefined", "The pad's width (with <code>block</code> false)"]
       },

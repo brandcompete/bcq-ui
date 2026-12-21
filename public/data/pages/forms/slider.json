@@ -12,6 +12,8 @@
     ]
   },
   "config": {
+    "validationDescription": "Each slider checks its <code>rules</code> when the focus leaves it (a drag isn't checked on every step), and the form checks them all on submitting; once a message is shown, every change checks again. The volume has a <code>max</code> rule with its own message; the brightness is checked while dragging (<code>validate-on=\"input\"</code>) by a rule function.",
+    "validationCode": "/code/slider-validation.md",
     "minMaxLabels": true,
     "label": "Slider Label",
     "hint": "Slider Hint",
@@ -81,9 +83,10 @@
         "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "color": ["String", false, "'primary'", "Thumbs and selected range color. One of the <a href='/content/colors' v-link>UI colors</a>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "error": ["Boolean", false, false, "Shows the error state"],
         "font-size": ["String", false, "'sm'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "height": ["Number", false, 8, "Height of the component in pixels. Unit is appended automatically"],
-        "hint": ["String", false, "undefined", "Optional component hint, rendered at the bottom right"],
+        "hint": ["String", false, "undefined", "Optional component hint, rendered at the bottom right; a failed rule's message replaces it"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "label": ["String", false, "undefined", "Optional component label, rendered at the top left"],
         "labels-uppercase": ["Boolean", false, false, "Sets <code>label</code> and <code>hint</code> to uppercase"],
@@ -92,9 +95,12 @@
         "min-max-labels": ["Boolean", false, true, "Toggle the <code>min</code> and <code>max</code> value labels"],
         "name": ["String", false, "undefined", "Optional input <code>name</code> attribute"],
         "rounded": ["Boolean", false, true, "Render the slider and the slider thumb rounded or square"],
+        "rules": ["Array", false, "[]", "Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the slider invalid. Objects (<code>{ min: 10 }</code>, <code>{ max: 80, message: '...' }</code>) or functions of the value returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "show-selected-range": ["Boolean", false, true, "Render a colored baw between the thumbs"],
         "step": ["Number | String", false, 1, "Input <code>step</code> attribute"],
         "tooltip": ["Boolean", false, true, "Show tooltip with the selected value"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change (also while dragging), <code>'submit'</code> only by the form or <code>validate()</code>. While a message is shown, every change checks again"],
         "variant": ["String", false, "'solid'", "Thumbs and selected range color variant. One of the <a href='/content/colors' v-link>UI color</a> variants"],
         "width": ["String", false, "undefined", "Optional CSS <code>width</code> in any unit"]
       },
@@ -103,7 +109,10 @@
         "update:value": ["Number", "Emitted on slider input"],
         "default": ["Default" ,"Default JavaScript events"]
       },
-      "methods": {}
+      "methods": {
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
+      }
     }
   }
 }

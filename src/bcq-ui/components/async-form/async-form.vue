@@ -149,11 +149,12 @@ export default {
       return Promise.all(fields.map(field => field.validateRules())).then(results => {
         return fields
           .filter((field, index) => !results[index])
-          // fields without a name or label prop (dropdown, groups) take the attribute
+          // fields without a name or label prop (dropdown, groups) take the attribute; a label that isn't text (the
+          // color picker's Boolean) too
           .map(field => ({
             field,
             name: field.$props.name || field.$attrs.name,
-            label: field.$props.label || field.$attrs['aria-label'],
+            label: (typeof field.$props.label === 'string' && field.$props.label) || field.$attrs['aria-label'],
             message: field.ruleError
           }))
       })

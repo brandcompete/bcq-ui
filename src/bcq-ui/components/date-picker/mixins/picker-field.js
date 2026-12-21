@@ -21,6 +21,7 @@ export default {
   },
   emits: [
     'change',
+    'invalid',
     'update:value',
     'update:visible'
   ],
@@ -254,7 +255,10 @@ export default {
         this.emitValue(parsed.value)
         this.inputText = this.formatValue(parsed.value)
       } else {
+        // the rejected text, e.g. to tell the user why it was reverted
+        const text = this.inputText
         this.inputText = this.formattedValue
+        this.$emit('invalid', text)
       }
       this.emitChange()
     },

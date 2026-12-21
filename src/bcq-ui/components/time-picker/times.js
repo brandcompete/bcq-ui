@@ -93,3 +93,25 @@ export const parseTime = (text, { am, pm } = {}) => {
   }
   return fromParts({ hours, minutes, seconds }, true)
 }
+
+// whether disabled-times disables a time ('HH:mm' or 'HH:mm:ss', the value's format): a function gets the time and
+// returns true to disable it; an array holds times and [from, to] intervals (both ends included), entries without
+// seconds meaning :00
+export const isTimeDisabled = (time, disabledTimes) => {
+  if (typeof disabledTimes === 'function') {
+    return !!disabledTimes(time)
+  }
+  if (!Array.isArray(disabledTimes) || !disabledTimes.length || !TIME.test(time)) {
+    return false
+  }
+  const full = fromParts(toParts(time), true)
+  const toFull = entry => typeof entry === 'string' && TIME.test(entry) ? fromParts(toParts(entry), true) : null
+  return disabledTimes.some(entry => {
+    if (Array.isArray(entry)) {
+      const from = toFull(entry[0])
+      const to = toFull(entry[1])
+      return !!from && !!to && full >= from && full <= to
+    }
+    return toFull(entry) === full
+  })
+}

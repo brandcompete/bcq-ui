@@ -1,5 +1,6 @@
 <bc-date-picker
   @change="Function"
+  @invalid="Function"
   @update:value="Function"
   @update:month="Function"
   @update:visible="Function"
@@ -12,6 +13,7 @@
   :clearable="Boolean"
   :close-on-select="Boolean"
   color="String"
+  :day-class="Function"
   :disabled="Boolean"
   :disabled-dates="Array|Function"
   :editable="Boolean"
@@ -25,6 +27,7 @@
   label="String"
   :labels-uppercase="Boolean"
   locale="String"
+  :mask="Boolean"
   max="String"
   :max-range="Number"
   min="String"
@@ -36,6 +39,7 @@
   placeholder="String"
   placement="String"
   :popover-props="Object"
+  :presets="Array"
   :range="Boolean"
   :readonly="Boolean"
   roundness="String"
@@ -44,6 +48,7 @@
   :show-week-numbers="Boolean"
   size="String"
   :text-field-props="Object"
+  type="String"
   variant="String"
   weekday-format="String"
   width="String">

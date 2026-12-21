@@ -1,5 +1,5 @@
 <template>
-  <bc-container :id="id" :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="accentStyle" :inert="inert">
+  <bc-container :id="id" :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="accentStyle" :inert="inert" @focusout="onFocusOut">
     <button
       ref="trigger"
       type="button"
@@ -7,6 +7,8 @@
       :aria-label="`${currentLabels.open}: ${value}`"
       :aria-expanded="isVisible ? 'true' : 'false'"
       aria-haspopup="dialog"
+      :aria-describedby="shownHint ? `${id}-hint` : null"
+      :aria-invalid="isInvalid ? 'true' : null"
       :class="triggerCssClasses"
       @click="toggle">
       <bc-container display="inline-block" :class="colorPreviewCssClasses" v-aspect-ratio="1/1" :style="colorPreviewStyle">
@@ -16,6 +18,7 @@
       </bc-container>
       <bc-container v-if="label" display="inline-block" v-text="value" :class="labelCssClasses" />
     </button>
+    <bc-text-field-label v-if="shownHint" :id="`${id}-hint`" :text="shownHint" :truncate="false" :class="hintCssClasses" />
     <!-- anchored to the trigger button; opened and closed by the color picker itself -->
     <bc-popover
       ref="popover"
@@ -29,7 +32,8 @@
       role="dialog"
       :aria-label="currentLabels.dialog"
       trigger="manual"
-      @update:visible="setVisible">
+      @update:visible="setVisible"
+      @focusout="onFocusOut">
       <bc-container :class="[`${baseCss}-panel-content`]" :style="panelContentStyle">
         <!-- saturation (x) and brightness (y) of the current hue -->
         <bc-container
@@ -181,6 +185,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import validation from '../../mixins/validation'
 import {
   CHANNELS,
   FORMATS,
@@ -205,6 +210,7 @@ import BcIcon from '../icon/icon.vue'
 import BcPopover from '../popover/popover.vue'
 import BcSlider from '../slider/slider.vue'
 import BcTextField from '../text-field/text-field.vue'
+import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
 import AspectRatio from '../../directives/aspect-ratio.js'
 
 // narrower screens (the xs breakpoint) show the panel as a centered dialog, for larger touch targets
@@ -272,13 +278,15 @@ export default {
     BcIcon,
     BcPopover,
     BcSlider,
-    BcTextField
+    BcTextField,
+    BcTextFieldLabel
   },
   directives: {
     aspectRatio: AspectRatio
   },
   mixins: [
-    methods
+    methods,
+    validation
   ],
   data () {
     return {
@@ -329,8 +337,18 @@ export default {
         this.baseCss,
         this.block ? null : 'align-middle',
         this.disabled && !this.inert ? 'disabled' : null,
+        this.isInvalid ? `${this.baseCss}-invalid` : null,
         'select-none',
         'align-left'
+      ]
+    },
+    hintCssClasses () {
+      return [
+        `${this.baseCss}-hint`,
+        'mt-1',
+        'px-1',
+        'text-left',
+        this.isInvalid ? `${this.baseCss}-invalid-text` : null
       ]
     },
     triggerCssClasses () {
@@ -487,6 +505,11 @@ export default {
       const stops = [0, 60, 120, 180, 240, 300, 360].map(hue => `hsl(${hue} 100% 50%)`)
       return `linear-gradient(to right, ${stops.join(', ')})`
     },
+    // what the rules of the validation mixin check: the emitted color text as it is (an empty string counts as empty
+    // for required; a text that isn't a color is passed on, for the rule functions to refuse)
+    validationValue () {
+      return this.value
+    },
     alphaTrack () {
       const opaque = colorToHex({ ...this.currentColor, a: 1 })
       return `linear-gradient(to right, transparent, ${opaque}), ${CHECKERBOARD}`
@@ -525,6 +548,10 @@ export default {
       type: String,
       default: 'sm'
     },
+    error: {
+      type: Boolean,
+      default: false
+    },
     eyeDropper: {
       type: Boolean,
       default: true
@@ -546,6 +573,9 @@ export default {
           'named'
         ]
       }
+    },
+    hint: {
+      type: String
     },
     icon: {
       type: String
@@ -962,6 +992,10 @@ export default {
       if (panel && panel.contains(document.activeElement)) {
         this.$refs.trigger.focus()
       }
+      // closed by a press outside: the focus is elsewhere now
+      if (!this.containsFocusTarget(document.activeElement)) {
+        this.onValidationBlur()
+      }
       if (this.lastEmitted !== null && this.lastEmitted !== this.openedValue) {
         this.$emit('change', this.lastEmitted)
       }
@@ -992,6 +1026,27 @@ export default {
       }
       this.$nextTick(attempt)
     },
+    // whether an element belongs to the color picker: the trigger, the panel, or (while open) a popover opened from the
+    // panel (the format dropdown's list, teleported too)
+    containsFocusTarget (element) {
+      if (!element || element === document.body) {
+        return false
+      }
+      const panel = this.$refs.popover && this.$refs.popover.getPanelElement && this.$refs.popover.getPanelElement()
+      return this.$el.contains(element) ||
+        Boolean(panel && panel.contains(element)) ||
+        Boolean(this.isVisible && element.closest && element.closest('.bc-popover'))
+    },
+    // the focus left the trigger or the panel: checked once it left the whole control (not while it moves into the
+    // panel); with the panel open and no new focus (a press on the panel's background, or outside, which closes the
+    // panel), closing it decides
+    onFocusOut ($event) {
+      const target = $event.relatedTarget
+      if (this.containsFocusTarget(target) || (!target && this.isVisible)) {
+        return
+      }
+      this.onValidationBlur()
+    },
     // public
     open () {
       this.setVisible(true)
@@ -1003,6 +1058,10 @@ export default {
     // public
     toggle () {
       this.setVisible(!this.isVisible)
+    },
+    // public: checks the rules and shows the message of the first failed one; resolves to whether the value is valid
+    validate () {
+      return this.validateRules()
     }
   }
 }
@@ -1042,6 +1101,17 @@ export default {
   outline: 2px solid var(--bc-color-picker-accent);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+.bc-color-picker.bc-color-picker-invalid .bc-color-picker-preview
+{
+  box-shadow: 0 0 0 2px var(--text-field-color-error);
+}
+
+.bc-color-picker .bc-color-picker-invalid-text,
+.bc-color-picker.bc-color-picker-invalid .bc-color-picker-trigger
+{
+  color: var(--text-field-color-error);
 }
 
 /* the color over a checkerboard, so transparency shows */

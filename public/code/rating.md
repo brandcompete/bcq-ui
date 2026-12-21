@@ -2,6 +2,7 @@
   :block="Boolean"
   :color-selected="String"
   :disabled="Boolean"
+  :error="Boolean"
   :half-increments="Boolean"
   :hint="String"
   :icon="String"
@@ -12,5 +13,9 @@
   :items="Number"
   :label="String"
   :labels-uppercase="Boolean"
+  name="String"
   :no-rating="Boolean"
+  :rules="Array"
+  :validate-debounce="Number"
+  :validate-on="String"
   :value="Number" />

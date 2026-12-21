@@ -5,6 +5,7 @@ import DefaultBtn from '../directives/default-btn.js'
 import GradientText from '../directives/gradient-text.js'
 import Intersect from '../directives/intersect.js'
 import LiquidGlass from '../directives/liquid-glass.js'
+import Mask from '../directives/mask.js'
 import ScrollLock from '../directives/scroll-lock.js'
 import Tooltip from '../directives/tooltip.js'
 import Resize from '../directives/resize.js'
@@ -29,6 +30,7 @@ const BcUi = {
     Vue.directive('gradient-text', GradientText)
     Vue.directive('intersect', Intersect)
     Vue.directive('liquid-glass', LiquidGlass)
+    Vue.directive('mask', Mask)
     Vue.directive('scroll-lock', ScrollLock)
     Vue.directive('tooltip', Tooltip)
     Vue.directive('resize', Resize)

@@ -20,6 +20,9 @@
               <bc-dropdown :icon="$icons.locale" v-model:value="config.locale" label="locale" :visible-items="mapToDropdownArray(getLocales).length" :items="mapToDropdownArray(getLocales)" />
             </bc-grid-col>
             <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+              <bc-dropdown :icon="$icons.calendar" v-model:value="config.type" label="type" :items="mapToDropdownArray(config.typeOptions)" :visible-items="config.typeOptions.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
               <bc-dropdown :icon="$icons.paragraph" v-model:value="config.format" label="format" :items="mapToDropdownArray(config.formatOptions)" :visible-items="config.formatOptions.length" />
             </bc-grid-col>
             <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
@@ -30,7 +33,7 @@
             </bc-grid-col>
             <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
               <bc-checkbox :block="false" v-model:checked="config.booleanProps[prop]" :label="prop" v-for="(checked, prop) in config.booleanProps" :key="prop" />
-              <!-- not date picker props: switch the min/max, disabled-dates and footer slot examples on and off -->
+              <!-- not date picker props: switch the min/max, disabled-dates, presets and footer slot examples on and off -->
               <bc-checkbox :block="false" v-model:checked="config.demoOptions[option]" :label="option" v-for="(checked, option) in config.demoOptions" :key="option" />
             </bc-grid-col>
           </bc-grid>
@@ -49,6 +52,8 @@
             :locale="config.locale[0]"
             :format="config.format[0] === config.formatOptions[0] ? undefined : config.format[0]"
             :months="parseInt(config.months[0], 10)"
+            :type="config.type[0]"
+            :presets="config.demoOptions.presets ? demoPresets : []"
             :width="config.booleanProps.range ? '20em' : '14em'"
             :min="config.demoOptions['min-max'] ? limits.min : undefined"
             :max="config.demoOptions['min-max'] ? limits.max : undefined"
@@ -188,8 +193,12 @@ export default {
   },
   watch: {
     // a range is an array of two dates, a single date a string
-    'config.booleanProps.range' (range) {
-      this.value = range ? [] : null
+    'config.booleanProps.range' () {
+      this.resetValue()
+    },
+    // months and years have values of their own
+    'config.type' () {
+      this.resetValue()
     }
   },
   computed: {
@@ -206,6 +215,45 @@ export default {
       }
       const nights = Math.round((new Date(`${range[1]}T00:00:00`) - new Date(`${range[0]}T00:00:00`)) / 86400000)
       return `${nights} ${nights === 1 ? this.config.examples.booking.night : this.config.examples.booking.nights}`
+    },
+    // the presets prop of the first demo: values as functions, evaluated when clicked
+    demoPresets () {
+      const labels = this.config.labels.presets
+      const type = this.config.type[0]
+      if (type === 'month') {
+        return [{
+          label: labels.thisMonth,
+          value: () => this.isoDate().slice(0, 7)
+        }]
+      }
+      if (type === 'year') {
+        return [{
+          label: labels.thisYear,
+          value: () => this.isoDate().slice(0, 4)
+        }]
+      }
+      if (this.config.booleanProps.range) {
+        return [{
+          label: labels.last7Days,
+          value: () => [this.isoDate(-6), this.isoDate()]
+        }, {
+          label: labels.thisMonth,
+          value: () => {
+            const today = new Date()
+            return [toIso(new Date(today.getFullYear(), today.getMonth(), 1)), toIso(new Date(today.getFullYear(), today.getMonth() + 1, 0))]
+          }
+        }]
+      }
+      return [{
+        label: labels.today,
+        value: () => this.isoDate()
+      }, {
+        label: labels.tomorrow,
+        value: () => this.isoDate(1)
+      }, {
+        label: labels.nextWeek,
+        value: () => this.isoDate(7)
+      }]
     },
     // relative to today, so the presets stay current
     reportPresets () {
@@ -227,6 +275,10 @@ export default {
     this.init()
   },
   methods: {
+    // a range is an array of two dates (date type only), a single value a string
+    resetValue () {
+      this.value = this.config.booleanProps.range && this.config.type[0] === 'date' ? [] : null
+    },
     resetValidationDemo () {
       this.validation = {
         checkIn: null,

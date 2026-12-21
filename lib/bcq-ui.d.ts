@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.27.0
+ * Becquerel UI for Vue3 v3.27.1
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -227,9 +227,9 @@ declare module 'vue' {
 /** The locale's numeric date pattern, e.g. `'dd.MM.yyyy'` for de-DE; without a locale, the browser's */
 export declare function localeFormat (locale?: string): string
 /** `'2026-12-18'` → `'18.12.2026'` with `'dd.MM.yyyy'` (tokens yyyy, yy, MM, M, dd, d); without a format, the browser locale's */
-export declare function formatDate (iso: string, format?: string): string | null
+export declare function formatDate (iso: string, format?: string, locale?: string): string | null
 /** Typed text in the format → an ISO date, or `null` when it isn't a real date */
-export declare function parseDate (text: string, format?: string): string | null
+export declare function parseDate (text: string, format?: string, locale?: string): string | null
 /** An ISO date → a Date at local midnight */
 export declare function toDate (iso: string): Date | null
 /** A Date → its local date as an ISO string */

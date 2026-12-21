@@ -106,13 +106,21 @@
       "logEntry": {
         "caption": "log entry: with seconds, an ISO-like format, typed rather than picked (e.g. 2026-12-17 14:05:30)",
         "label": "Logged at"
+      },
+      "booking": {
+        "caption": "booking: a range of two date-times (range), half hours, picked days start at 10:00; on one day the end can't be before the start",
+        "label": "Booking"
+      },
+      "meeting": {
+        "caption": "meeting: office hours only, 09:00 to 17:00 without the lunch break (disabled-times), weekdays, 15-minute steps",
+        "label": "Meeting"
       }
     }
   },
   "documentation": {
     "bc-date-time-picker": {
       "props": {
-        "<code>v-model:</code>value": ["String", false, "undefined", "The date and time as a local ISO string, <code>'YYYY-MM-DDTHH:mm'</code> (<code>'2026-12-17T14:30'</code>), or with <code>seconds</code> <code>'YYYY-MM-DDTHH:mm:ss'</code>, the format of <code>&lt;input type=\"datetime-local\"&gt;</code>. No timezone. A date alone counts as midnight. Cleared, it is <code>null</code>"],
+        "<code>v-model:</code>value": ["String|Array", false, "undefined", "The date and time as a local ISO string, <code>'YYYY-MM-DDTHH:mm'</code> (<code>'2026-12-17T14:30'</code>), or with <code>seconds</code> <code>'YYYY-MM-DDTHH:mm:ss'</code>, the format of <code>&lt;input type=\"datetime-local\"&gt;</code>. No timezone. A date alone counts as midnight. Cleared, it is <code>null</code>. With <code>range</code> an array of two such strings, start and end, sorted (<code>[]</code> when empty)"],
         "<code>v-model:</code>month": ["String", false, "undefined", "The month shown in the calendar, as <code>'YYYY-MM'</code>. Without it the calendar opens on the month of the selected date, or on the current month"],
         "<code>v-model:</code>visible": ["Boolean", false, false, "Whether the panel is open"],
         "block": ["Boolean", false, true, "Takes the full width of its container, otherwise it is <code>width</code> wide"],
@@ -120,20 +128,21 @@
         "clearable": ["Boolean", false, false, "Shows a clear icon in the field"],
         "close-on-select": ["Boolean", false, true, "Closes the panel after <code>select()</code> (e.g. a button in the <code>footer</code> slot). Picking a day or a time keeps it open"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the selected day and time"],
-        "default-time": ["String", false, "'00:00'", "The time a day gets when it is picked or typed without one and there is no value yet, <code>'HH:mm'</code>, or <code>'now'</code> for the current time (rounded down to <code>minute-step</code>). A time picked before the day is used instead; it is kept within <code>min</code>/<code>max</code>"],
+        "default-time": ["String", false, "'00:00'", "The time a day gets when it is picked or typed without one and there is no value yet, <code>'HH:mm'</code>, or <code>'now'</code> for the current time (rounded down to <code>minute-step</code>). A time picked before the day is used instead; it is kept within <code>min</code>/<code>max</code>, and a time disabled by <code>disabled-times</code> moves to the nearest one that can be picked"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "disabled-dates": ["Array|Function", false, "undefined", "Days that can't be picked or typed: an array of ISO dates (<code>'2026-12-24'</code>), or a function receiving an ISO date and returning <code>true</code> for a disabled day"],
+        "disabled-times": ["Array|Function", false, "undefined", "Times of every day that can't be picked or typed: an array of <code>'HH:mm'</code> times and <code>['HH:mm', 'HH:mm']</code> intervals (both ends included, e.g. <code>[['12:00', '12:59']]</code> for a lunch break), or a function getting a time in the value's format and returning <code>true</code> to disable it, as in the <a href='/forms/time-picker' v-link>time picker</a>. A picked day whose time is disabled gets the nearest time that can be picked"],
         "editable": ["Boolean", false, true, "Dates and times can be typed into the field. With <code>false</code> they can only be picked"],
         "error": ["Boolean", false, false, "Shows the field in the error state"],
         "first-day-of-week": ["Number", false, 1, "The first column of the calendar's weeks, <code>0</code> (Sunday) to <code>6</code> (Saturday)"],
-        "format": ["String", false, "undefined", "How the date part is shown and typed, with the tokens <code>yyyy</code>, <code>yy</code>, <code>MM</code>, <code>M</code>, <code>dd</code> and <code>d</code>, e.g. <code>'dd.MM.yyyy'</code>. Defaults to the numeric date format of <code>locale</code>. The time follows the locale's clock (or <code>hour12</code>)"],
+        "format": ["String", false, "undefined", "How the date part is shown and typed, with the tokens <code>yyyy</code>, <code>yy</code>, <code>MMMM</code> (month name), <code>MMM</code> (short month name), <code>MM</code>, <code>M</code>, <code>dd</code> and <code>d</code>, e.g. <code>'dd.MM.yyyy'</code> or <code>'d MMM yyyy'</code>; month names are in the <code>locale</code>'s language, and typing takes the long or short name, in any case. Defaults to the numeric date format of <code>locale</code>. The time follows the locale's clock (or <code>hour12</code>)"],
         "hint": ["String", false, "undefined", "The text field's hint"],
         "hour12": ["Boolean", false, "null", "<code>true</code> for a 12-hour clock with an AM/PM column, <code>false</code> for 24 hours. <code>null</code> follows the <code>locale</code>"],
         "icon": ["String", false, "'calendar-clock'", "The field's icon, which also opens and closes the panel"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icons</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "label": ["String", false, "undefined", "The text field's label"],
-        "labels": ["Object", false, "{}", "Accessible labels of the time columns, merged over the defaults: <code>{ hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM' }</code>"],
+        "labels": ["Object", false, "{}", "Accessible labels of the time columns, and the titles of the start and end times of a <code>range</code>, merged over the defaults: <code>{ hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds', period: 'AM/PM', from: 'From', to: 'To' }</code>"],
         "labels-uppercase": ["Boolean", false, false, "Uppercase label and hint"],
         "locale": ["String", false, "undefined", "BCP 47 locale of the date format, the calendar's month and weekday names and the clock (12 or 24 hours, AM/PM words). Defaults to the browser's locale"],
         "max": ["String", false, "undefined", "The latest date and time that can be picked or typed, <code>'YYYY-MM-DDTHH:mm'</code>. Later days are disabled; on its own day, so are the later times"],
@@ -144,6 +153,8 @@
         "placeholder": ["String", false, "undefined", "The field's placeholder. Defaults to the date format and <code>hh:mm</code> (with <code>seconds</code> and AM/PM as needed)"],
         "placement": ["String", false, "'bottom-start'", "Where the panel opens, one of the <a href='/ui/popover' v-link>popover</a> placements. On screens narrower than 576px it is a centered dialog with the time below the calendar"],
         "popover-props": ["Object", false, "{}", "Further <a href='/ui/popover' v-link>popover</a> props, e.g. <code>{ elevation: 'md', dialogBelow: 0 }</code>"],
+        "range": ["Boolean", false, false, "Picks a start and an end: the calendar picks the two days, with a start and an end time beside it. <code>value</code> is then an array of two date-times. Picked days keep their times (or get <code>default-time</code>); on one day the end time can't be before the start time. The value changes once both days and times are set; typed ranges are split at <code>range-separator</code> or a spaced hyphen"],
+        "range-separator": ["String", false, "' – '", "With <code>range</code>: between the two date-times in the field"],
         "readonly": ["Boolean", false, false, "Shows the value without letting it change"],
         "roundness": ["String", false, "'sm'", "Text field roundness. One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "rules": ["Array", false, "[]", "Validation rules for the <code>'YYYY-MM-DDTHH:mm'</code> string, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>), objects (<code>{ required: true, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
@@ -154,6 +165,7 @@
         "show-week-numbers": ["Boolean", false, false, "Adds the ISO 8601 week numbers to the calendar"],
         "size": ["String", false, "'sm'", "Font size of the field and the panel. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "text-field-props": ["Object", false, "{}", "Further <a href='/forms/text-field' v-link>text field</a> props, e.g. <code>{ borderWidth: 2 }</code>"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
         "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, for the selected day and time"],
         "view": ["String", false, "'clock'", "The time part of the panel: <code>clock</code> (a clock face, as in the <a href='/forms/time-picker' v-link>time picker</a>: the hours first, then the minutes and seconds) or <code>columns</code> (scrollable lists of hours, minutes and seconds)"],
@@ -165,9 +177,10 @@
         "footer": ["Below the calendar and the time, e.g. for a Now button. Slot props: <code>select(value)</code> (sets a date and time), <code>clear()</code> and <code>close()</code>"]
       },
       "events": {
-        "change": ["String|null", "Emitted when the value is final and differs from the last one: when the panel closes after picking, on clearing, on <code>select()</code>, and after typing on Enter or leaving the field. Unlike <code>update:value</code> not on every pick or typed character, e.g. for saving"],
+        "change": ["String|Array|null", "Emitted when the value is final and differs from the last one: when the panel closes after picking, on clearing, on <code>select()</code>, and after typing on Enter or leaving the field. Unlike <code>update:value</code> not on every pick or typed character, e.g. for saving"],
+        "invalid": ["String", "Emitted with the typed text when it is reverted on Enter or leaving the field, because it isn't a date and time that can be picked"],
         "update:month": ["String", "Emitted on updating the <code>v-model:month</code>, when the calendar moves to another month"],
-        "update:value": ["String|null", "Emitted on updating the <code>v-model:value</code>: on picking a day (with the time it keeps or gets) or a time once there is a day, on typing a valid date and time and on clearing"],
+        "update:value": ["String|Array|null", "Emitted on updating the <code>v-model:value</code>: on picking a day (with the time it keeps or gets) or a time once there is a day, on typing a valid date and time and on clearing. With <code>range</code> only for a complete, valid pair (or <code>[]</code> on clearing)"],
         "update:visible": ["Boolean", "Emitted on updating the <code>v-model:visible</code>, when the panel opens or closes"],
         "default": ["Default" ,"Default JavaScript events"]
       },
@@ -177,7 +190,7 @@
         "toggle()": ["-", "Opens or closes the panel"],
         "focus()": ["-", "Focuses the text field"],
         "clear()": ["-", "Clears the value"],
-        "select(value)": ["-", "Sets the date and time (<code>'YYYY-MM-DDTHH:mm'</code>)"],
+        "select(value)": ["-", "Sets the date and time (<code>'YYYY-MM-DDTHH:mm'</code>, with <code>range</code> an array of two)"],
         "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
         "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
       }

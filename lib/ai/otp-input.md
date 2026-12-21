@@ -32,6 +32,7 @@ The `otp-input` component is for one-time passwords and verification codes, such
 | `separators` | Array |  | [] | Positions after which a separator is shown, e.g. `[3]` between the 3rd and the 4th field of a six-digit code. Purely visual: separators aren't part of the value and can't be focused. Positions outside `1` to `length - 1` are ignored |
 | `size` | String |  | '48px' | Width of every field, any CSS length; the fields are square |
 | `uppercase` | Boolean |  | false | Turns typed and pasted letters into uppercase before they are checked and entered, for codes that aren't case-sensitive: `ab12` and `AB12` give the same value |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out, `'input'` on every change, `'submit'` only by the form or `validate()`. A field showing a message is checked again on every change, so the message goes once the value is fixed |
 
 ### Events

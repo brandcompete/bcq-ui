@@ -18,7 +18,8 @@ The `knob` [component](https://bcq-ui.brandcompete.com/forms/) is a rotary contr
 | `color` | String |  | 'primary' | Color of the value arc, thumb and active ticks. One of the UI [colors](https://bcq-ui.brandcompete.com/content/colors/) |
 | `disabled` | Boolean |  | false | Sets the component to disabled |
 | `drag-mode` | String |  | 'circular' | `'circular'`: the value follows the pointer's angle around the center; `'vertical'`: dragging up or down turns the knob (Shift for ten times finer steps) |
-| `hint` | String |  | undefined | Optional hint under the knob, read by screen readers as its description |
+| `error` | Boolean |  | false | Shows the error state |
+| `hint` | String |  | undefined | Optional hint under the knob, read by screen readers as its description; a failed rule's message replaces it |
 | `inert` | Boolean |  | false | Disables the component without a visual clue |
 | `inner-label` | Boolean |  | true | Shows the value (formatted by `value-template`) in the middle |
 | `label` | String |  | undefined | Optional label above the knob, which also names it for screen readers |
@@ -31,11 +32,14 @@ The `knob` [component](https://bcq-ui.brandcompete.com/forms/) is a rotary contr
 | `min-max-labels` | Boolean |  | false | Shows `min` and `max` under the ends of the arc |
 | `name` | String |  | undefined | Renders a hidden input with this name and the value, for form submissions |
 | `readonly` | Boolean |  | false | The value can't be changed, but the knob stays focusable and readable |
+| `rules` | Array |  | [] | Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the knob invalid. Strings (`'required'`), objects (e.g. `{ max: 8 }`) or functions returning `true`, a message or a Promise; see the [async form](https://bcq-ui.brandcompete.com/forms/async-form/) for every rule |
 | `show-ticks` | Boolean |  | false | Shows tick marks around the arc; those up to the value take the `color` |
 | `size` | String |  | 'md' | The knob's diameter: `'xs'`, `'sm'`, `'md'`, `'lg'` or `'xl'` (4, 5.5, 7.5, 10 and 12.5rem); the `--bc-knob-diameter` CSS variable sets any size |
 | `step` | Number |  | 1 | The value's increment; arrow keys and the wheel move by one step, PageUp/PageDown by ten |
 | `thickness` | Number |  | 8 | Width of the arc, in hundredths of the diameter |
 | `ticks` | Number |  | 10 | Number of intervals between the tick marks (`show-ticks`) |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
+| `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out, `'input'` on every change (also while dragging), `'submit'` only by the form or `validate()` |
 | `value-template` | Function |  | undefined | Formats the shown value and the screen reader text, e.g. `value => value + '%'` |
 | `variant` | String |  | 'solid' | One of the UI color variants: `'solid'`, `'soft'`, `'outline'` or `'ghost'` |
 | `wheel` | Boolean |  | true | The mouse wheel turns the knob by one `step` while the pointer is on it; the page doesn't scroll meanwhile, also at `min` and `max` |
@@ -58,6 +62,8 @@ The `knob` [component](https://bcq-ui.brandcompete.com/forms/) is a rotary contr
 | Method | Returns | Description |
 | --- | --- | --- |
 | `focus()` | undefined | Moves the keyboard focus to the knob |
+| `validate()` | Promise | Checks the `rules` now and shows the first failed rule's message; resolves to whether the value is valid |
+| `resetValidation()` | undefined | Hides the message without checking (a check still running is ignored) |
 
 ## Example
 

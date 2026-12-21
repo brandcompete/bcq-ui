@@ -135,6 +135,7 @@
   "/directives/gradient-text",
   "/directives/intersect",
   "/directives/liquid-glass",
+  "/directives/mask",
   "/directives/resize",
   "/directives/ripple",
   "/directives/scroll-lock",

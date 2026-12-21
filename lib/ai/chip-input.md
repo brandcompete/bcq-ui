@@ -31,6 +31,7 @@ The `chip-input` component collects a list of short values, such as tags, keywor
 | `rules` | Array |  | [] | Validation rules for the array of chips (`minItems`, `maxItems`; the `validate` prop checks each chip before adding it), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (`'required'`, `'email'`), objects (`{ minLength: 3, message: '...' }`) or functions returning `true`, a message or a Promise; see the [async form](https://bcq-ui.brandcompete.com/forms/async-form/) for every rule |
 | `separators` | Array |  | ['Enter', ','] | The keys that turn the typed text into a chip, as [KeyboardEvent.key](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/key) values, e.g. `'Enter'`, `'Tab'`, `','` or `';'`. A separator key is never typed into the field. The single-character ones, line breaks and tabs also split pasted text into several chips |
 | `validate` | Function |  | undefined | Called with the value and the current chips before a chip is added: return `true` to add it, `false` or an error message to refuse it, e.g. `value => value.includes('@') \|\| 'Not an email address'`. A refused typed value stays in the field and its message is shown in place of the hint, in the error state, until the user types again; refused pasted values are dropped |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out, `'input'` on every change, `'submit'` only by the form or `validate()`. A field showing a message is checked again on every change, so the message goes once the value is fixed |
 | `variant` | String |  | 'solid' | One of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants, used for the chips |
 
@@ -48,6 +49,7 @@ The `chip-input` component collects a list of short values, such as tags, keywor
 
 | Method | Returns | Description |
 | --- | --- | --- |
+| `validateField()` | Promise | Checks the `rules` now and shows the first failed rule's message; resolves to whether the chips are valid (the other fields call it `validate()`, which is the name of a prop here) |
 | `resetValidation()` | undefined | Hides the message without checking (a check still running is ignored) |
 | `focus()` | undefined | Focuses the field for new chips |
 

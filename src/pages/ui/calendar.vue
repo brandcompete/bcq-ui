@@ -28,18 +28,24 @@
             <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
               <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
             </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+              <bc-dropdown :icon="$icons.calendar" v-model:value="config.type" label="type" :items="mapToDropdownArray(config.typeOptions)" :visible-items="config.typeOptions.length" />
+            </bc-grid-col>
             <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
               <bc-checkbox :block="false" v-model:checked="config.booleanProps[prop]" :label="prop" v-for="(checked, prop) in config.booleanProps" :key="prop" />
-              <!-- not calendar props: switch the min/max, disabled-dates and day slot examples on and off -->
+              <!-- not calendar props: switch the min/max, disabled-dates, day slot and day-class examples on and off -->
               <bc-checkbox :block="false" v-model:checked="config.demoOptions[option]" :label="option" v-for="(checked, option) in config.demoOptions" :key="option" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>
         <bc-container :class="['p-2', 'text-center']">
           <bc-calendar
+            ref="calendar"
             v-model:value="value"
             v-model:month="month"
             v-bind="config.booleanProps"
+            :type="config.type[0]"
+            :day-class="config.demoOptions['day-class'] ? holidayClass : undefined"
             :color="config.color[0]"
             :variant="config.variant[0]"
             :size="config.size[0]"
@@ -61,6 +67,19 @@
               </span>
             </template>
           </bc-calendar>
+          <!-- the public methods -->
+          <bc-container :class="['mt-2']">
+            <bc-btn
+              v-for="(label, method) in config.examples.methods"
+              :key="method"
+              :color="config.color[0]"
+              variant="soft"
+              size="sm"
+              roundness="sm"
+              elevation="none"
+              :class="['m-1']"
+              @click="$refs.calendar[method]()">{{ label }}</bc-btn>
+          </bc-container>
         </bc-container>
         <bc-container :class="['text-center', 'mb-2']">
           <bc-divider :class="['my-2']" />
@@ -181,7 +200,9 @@ export default {
         min: isoDate(-20),
         max: isoDate(40)
       },
-      events: [-9, -2, 0, 3, 4, 12, 25].map(offset => isoDate(offset))
+      events: [-9, -2, 0, 3, 4, 12, 25].map(offset => isoDate(offset)),
+      // fixed holidays as 'MM-DD', for the day-class example
+      holidays: ['01-01', '05-01', '10-03', '12-24', '12-25', '12-26', '12-31']
     }
   },
   computed: {
@@ -247,6 +268,9 @@ export default {
       const day = new Date(`${date}T00:00:00`).getDay()
       return day === 0 || day === 6
     },
+    holidayClass (date) {
+      return this.holidays.includes(date.slice(5)) ? ['page-bc-calendar-holiday'] : null
+    },
     onUpdateValue ($event) {
       this.log('@update:value', 'bc-calendar', $event)
     },
@@ -260,6 +284,17 @@ export default {
 }
 </script>
 <style>
+.page-bc-calendar-holiday:not(.bc-calendar-day-selected)
+{
+  color: var(--text-danger-ghost);
+  font-weight: 700;
+}
+
+.bc-app-theme-dark .page-bc-calendar-holiday:not(.bc-calendar-day-selected)
+{
+  color: var(--text-danger-ghost-dark);
+}
+
 .page-bc-calendar-event-dot
 {
   left: 50%;

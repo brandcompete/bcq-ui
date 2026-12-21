@@ -42,7 +42,7 @@
             variant="ghost"
             elevation="none" />
         </div>
-        <table role="grid" :aria-labelledby="`${id}-title-${gridIndex}`" :aria-multiselectable="range ? 'true' : null" :class="tableCssClasses" @keydown="onKeyDown">
+        <table role="grid" :aria-labelledby="`${id}-title-${gridIndex}`" :aria-multiselectable="isRange || isMultiple ? 'true' : null" :aria-readonly="readonly ? 'true' : null" :class="tableCssClasses" @keydown="onKeyDown">
           <thead>
             <tr>
               <th v-if="showWeekNumbers" scope="col" :class="[`${baseCss}-week-number`, 'opacity-50', 'font-medium', 'pb-1']">{{ currentLabels.week }}</th>
@@ -108,7 +108,7 @@
           variant="ghost"
           elevation="none" />
       </div>
-      <table role="grid" :aria-labelledby="`${id}-title-picker`" :class="[tableCssClasses, `${baseCss}-picker-table`]" @keydown="onPickerKeyDown">
+      <table role="grid" :aria-labelledby="`${id}-title-picker`" :aria-readonly="readonly && isFinalPickerView ? 'true' : null" :class="[tableCssClasses, `${baseCss}-picker-table`]" @keydown="onPickerKeyDown">
         <tbody>
           <tr v-for="(row, rowIndex) in pickerRows" :key="rowIndex">
             <td v-for="item in row" :key="item.value" role="gridcell" :aria-selected="item.selected ? 'true' : 'false'" :class="['p-0', 'text-center']">
@@ -142,6 +142,8 @@ const ROWS = 6
 // the month/year picker: 12 items in rows of 3
 const PICKER_ITEMS = 12
 const PICKER_COLUMNS = 3
+// the value of type year
+const ISO_YEAR = /^\d{4}$/
 const DEFAULT_LABELS = {
   prev: 'Previous month',
   next: 'Next month',
@@ -179,7 +181,9 @@ export default {
       pickerYear: parseInt(today.slice(0, 4), 10),
       pickerYearStart: 0,
       // roving focus in the picker: 'YYYY-MM' in the months view, 'YYYY' in the years view
-      focusedPickerValue: null
+      focusedPickerValue: null,
+      // type month: whether the months view was opened from the years view, where Escape then goes back
+      monthsFromYears: false
     }
   },
   emits: [
@@ -194,12 +198,23 @@ export default {
     },
     value () {
       this.rangeStart = null
+      if (this.type !== 'date') {
+        this.showPickerValue(this.pickedValues[0])
+        return
+      }
       const first = this.selectedDates[0]
       // follow a value set from outside, unless one of its dates is already in view
       if (first && !this.selectedDates.some(date => this.isMonthVisible(date.slice(0, 7)))) {
         this.setViewMonth(this.startMonthFor(first.slice(0, 7)))
         this.focusedDate = first
       }
+    },
+    type () {
+      this.initPicker()
+    },
+    // a half-picked range would otherwise keep its hover preview
+    readonly () {
+      this.cancelRange()
     },
     monthCount () {
       if (!this.isMonthVisible(this.focusedDate.slice(0, 7))) {
@@ -258,10 +273,32 @@ export default {
         this.block ? 'w-full' : null
       ]
     },
-    // the value as a list of valid iso dates: one for a single date, up to two for a range
+    // the value as a list of valid iso dates: one for a single date, up to two for a range, any with multiple
     selectedDates () {
+      if (this.type !== 'date') {
+        return []
+      }
       const value = Array.isArray(this.value) ? this.value : [this.value]
       return value.filter(date => typeof date === 'string' && ISO_DATE.test(date))
+    },
+    // what the month/year picker marks as selected: the dates, or with type month/year the value itself
+    pickedValues () {
+      if (this.type === 'date') {
+        return this.selectedDates
+      }
+      const pattern = this.type === 'month' ? ISO_MONTH : ISO_YEAR
+      return typeof this.value === 'string' && pattern.test(this.value) ? [this.value] : []
+    },
+    // range and multiple are only for days
+    isRange () {
+      return this.range && this.type === 'date'
+    },
+    isMultiple () {
+      return this.multiple && !this.range && this.type === 'date'
+    },
+    // with type month/year: the panel whose items are the value (no days to go on to)
+    isFinalPickerView () {
+      return (this.type === 'month' && this.view === 'months') || (this.type === 'year' && this.view === 'years')
     },
     titleButtonCssClasses () {
       return [
@@ -280,7 +317,7 @@ export default {
     // [start, end] of the range to show: the one being picked (up to the hovered day, if it can end the range) or
     // the value
     rangeBounds () {
-      if (!this.range) {
+      if (!this.isRange) {
         return null
       }
       const hover = this.hoverDate
@@ -334,7 +371,7 @@ export default {
     // while picking a range: the nearest disabled dates before and after its start, which the range can't cross
     // (only searched within the shown days: the others can't be clicked)
     rangeBlockers () {
-      if (!this.range || !this.rangeStart || this.allowDisabledInRange) {
+      if (!this.isRange || !this.rangeStart || this.allowDisabledInRange) {
         return null
       }
       const first = this.gridStartFor(this.viewMonth)
@@ -374,7 +411,7 @@ export default {
             ariaLabel: this.formatters.month.format(date),
             disabled: this.disabled || (!!minMonth && value < minMonth) || (!!maxMonth && value > maxMonth),
             current: value === this.today.slice(0, 7),
-            selected: this.selectedDates.some(selected => selected.slice(0, 7) === value)
+            selected: this.pickedValues.some(selected => selected.slice(0, 7) === value)
           }
         })
       }
@@ -387,7 +424,7 @@ export default {
           ariaLabel: this.formatYear(year),
           disabled: this.disabled || (!!minMonth && value < minMonth.slice(0, 4)) || (!!maxMonth && value > maxMonth.slice(0, 4)),
           current: value === this.today.slice(0, 4),
-          selected: this.selectedDates.some(selected => selected.slice(0, 4) === value)
+          selected: this.pickedValues.some(selected => selected.slice(0, 4) === value)
         }
       })
     },
@@ -423,6 +460,9 @@ export default {
     color: {
       type: String,
       default: 'primary'
+    },
+    dayClass: {
+      type: Function
     },
     disabled: {
       type: Boolean,
@@ -501,7 +541,15 @@ export default {
       type: Boolean,
       default: true
     },
+    multiple: {
+      type: Boolean,
+      default: false
+    },
     range: {
+      type: Boolean,
+      default: false
+    },
+    readonly: {
       type: Boolean,
       default: false
     },
@@ -520,6 +568,17 @@ export default {
     size: {
       type: String,
       default: 'sm'
+    },
+    type: {
+      type: String,
+      default: 'date',
+      validator: value => {
+        return [
+          'date',
+          'month',
+          'year'
+        ].includes(value)
+      }
     },
     value: {
       type: [String, Array]
@@ -553,6 +612,7 @@ export default {
     } else {
       this.focusedDate = this.isMonthVisible(this.today.slice(0, 7)) ? this.today : this.clampToMonth(this.today, this.viewMonth)
     }
+    this.initPicker()
   },
   methods: {
     // the first day of a month grid: the start of the week containing the 1st of the month
@@ -581,7 +641,7 @@ export default {
       const isRangeStart = !!bounds && date === bounds[0]
       const isRangeEnd = !!bounds && date === bounds[1]
       const inRange = !!bounds && date > bounds[0] && date < bounds[1]
-      const selected = this.range ? isRangeStart || isRangeEnd : this.selectedDates.includes(date)
+      const selected = this.isRange ? isRangeStart || isRangeEnd : this.selectedDates.includes(date)
       return {
         date,
         day: parseInt(date.slice(8), 10),
@@ -612,7 +672,7 @@ export default {
     // while picking a range: whether the date can't end it (too short or too long, or across a disabled date)
     isOutsidePendingRange (date) {
       const start = this.rangeStart
-      if (!this.range || !start || date === start) {
+      if (!this.isRange || !start || date === start) {
         return false
       }
       const length = Math.abs(daysBetween(start, date)) + 1
@@ -666,11 +726,12 @@ export default {
         day.inRange ? `${baseCss}-day-in-range` : null,
         day.today ? `${baseCss}-day-today` : null,
         day.outside ? `${baseCss}-day-outside` : null,
-        day.disabled ? `${baseCss}-day-disabled` : 'cursor-pointer',
+        day.disabled ? `${baseCss}-day-disabled` : (this.readonly ? `${baseCss}-day-readonly` : 'cursor-pointer'),
         this.makeBorderRadius(this.roundness),
         'relative',
         'transition-all',
-        'transition-duration-100'
+        'transition-duration-100',
+        this.dayClass ? this.dayClass(day.date) : null
       ]
     },
     // the given day of month in another month, clamped to its length
@@ -701,7 +762,18 @@ export default {
       if (day.outside) {
         this.showDate(day.date)
       }
-      if (!this.range) {
+      // readonly: a click only moves the focus
+      if (this.readonly) {
+        return
+      }
+      if (this.isMultiple) {
+        const dates = this.selectedDates.includes(day.date)
+          ? this.selectedDates.filter(date => date !== day.date)
+          : [...this.selectedDates, day.date].sort()
+        this.$emit('update:value', dates)
+        return
+      }
+      if (!this.isRange) {
         this.$emit('update:value', day.date)
         return
       }
@@ -748,12 +820,66 @@ export default {
       this.rangeStart = null
       this.hoverDate = null
     },
+    // public: empties the value (an empty array with range or multiple) and drops a half-picked range
+    clear () {
+      this.cancelRange()
+      this.$emit('update:value', this.isRange || this.isMultiple ? [] : null)
+    },
+    // public: shows the month of an iso date or month as the first one and moves the focus date there; with type
+    // month/year the year (or 12 years) holding it
+    goTo (date) {
+      if (typeof date !== 'string' || ![ISO_DATE, ISO_MONTH, ISO_YEAR].some(pattern => pattern.test(date))) {
+        return
+      }
+      if (this.type !== 'date') {
+        this.showPickerValue(date)
+        return
+      }
+      const month = ISO_YEAR.test(date) ? `${date}-01` : date.slice(0, 7)
+      this.view = 'days'
+      this.setViewMonth(month)
+      this.focusedDate = ISO_DATE.test(date) ? date : this.clampToMonth(this.focusedDate, month)
+    },
+    // public
+    goToToday () {
+      this.goTo(this.today)
+    },
+    // type month/year show only their panel, starting on the value's year (else the current one)
+    initPicker () {
+      this.monthsFromYears = false
+      if (this.type === 'date') {
+        this.view = 'days'
+        return
+      }
+      this.view = this.type === 'month' ? 'months' : 'years'
+      this.showPickerValue(this.pickedValues[0] || this.today)
+    },
+    // the month/year picker on the year of an iso date, month or year, with the focus on it
+    showPickerValue (value) {
+      if (!value) {
+        return
+      }
+      const year = parseInt(value.slice(0, 4), 10)
+      this.pickerYear = year
+      if (this.view === 'months') {
+        this.focusedPickerValue = `${year}-${value.slice(5, 7) || this.viewMonth.slice(5)}`
+      } else {
+        this.pickerYearStart = Math.floor(year / PICKER_ITEMS) * PICKER_ITEMS
+        this.focusedPickerValue = String(year)
+      }
+    },
+    // the month focused on opening a year's months: the value's month with type month, else the shown one
+    pickerMonthFor (year) {
+      const month = this.type === 'month' && this.pickedValues[0] ? this.pickedValues[0] : this.viewMonth
+      return `${year}-${month.slice(5, 7)}`
+    },
     formatYear (year) {
       return this.formatters.year.format(new Date(year, 0, 1))
     },
     // the title of a month grid: its year's months
     openMonthsView (month) {
       this.cancelRange()
+      this.monthsFromYears = false
       this.pickerYear = parseInt(month.slice(0, 4), 10)
       this.focusedPickerValue = month
       this.view = 'months'
@@ -770,14 +896,22 @@ export default {
       this.view = 'days'
       this.$nextTick(() => this.focus())
     },
-    // a year opens its months, a month its days
+    // a year opens its months, a month its days; with type month/year their items are the value
     selectPickerItem (item) {
       if (item.disabled || this.inert) {
         return
       }
+      if (this.isFinalPickerView) {
+        this.focusedPickerValue = item.value
+        if (!this.readonly) {
+          this.$emit('update:value', item.value)
+        }
+        return
+      }
       if (this.view === 'years') {
         this.pickerYear = parseInt(item.value, 10)
-        this.focusedPickerValue = `${item.value}-${this.viewMonth.slice(5)}`
+        this.focusedPickerValue = this.pickerMonthFor(item.value)
+        this.monthsFromYears = true
         this.view = 'months'
         this.$nextTick(() => this.focusPicker())
         return
@@ -806,12 +940,17 @@ export default {
         PageDown: PICKER_ITEMS
       }
       if ($event.key === 'Escape') {
-        // back one level; preventDefault: a surrounding popover keeps open
-        $event.preventDefault()
-        if (this.view === 'years') {
-          this.openMonthsView(`${this.pickerYear}-${this.viewMonth.slice(5)}`)
-        } else {
+        // back one level (type month: to the years only if they opened the months, type year: nowhere, never to
+        // the days); preventDefault only then: a surrounding popover keeps open
+        if (this.view === 'years' && this.type !== 'year') {
+          $event.preventDefault()
+          this.openMonthsView(this.pickerMonthFor(this.pickerYear))
+        } else if (this.view === 'months' && this.type === 'date') {
+          $event.preventDefault()
           this.closePicker()
+        } else if (this.view === 'months' && this.monthsFromYears) {
+          $event.preventDefault()
+          this.openYearsView()
         }
         return
       }
@@ -843,7 +982,7 @@ export default {
         `${baseCss}-picker-item`,
         item.selected ? [`${baseCss}-day-selected`, this.makeUiColorVariant(this.color, this.variant)] : null,
         item.current ? `${baseCss}-day-today` : null,
-        item.disabled ? `${baseCss}-day-disabled` : 'cursor-pointer',
+        item.disabled ? `${baseCss}-day-disabled` : (this.readonly && this.isFinalPickerView ? `${baseCss}-day-readonly` : 'cursor-pointer'),
         this.makeBorderRadius(this.roundness === 'full' ? 'xl' : this.roundness),
         'transition-all',
         'transition-duration-100'
@@ -942,7 +1081,7 @@ export default {
   outline: none;
 }
 
-.bc-calendar .bc-calendar-picker-item:not(.bc-calendar-day-selected):not(.bc-calendar-day-disabled):hover
+.bc-calendar .bc-calendar-picker-item:not(.bc-calendar-day-selected):not(.bc-calendar-day-disabled):not(.bc-calendar-day-readonly):hover
 {
   background: rgba(127, 127, 127, 0.18);
 }
@@ -978,7 +1117,7 @@ export default {
   outline: none;
 }
 
-.bc-calendar .bc-calendar-day:not(.bc-calendar-day-selected):not(.bc-calendar-day-disabled):hover
+.bc-calendar .bc-calendar-day:not(.bc-calendar-day-selected):not(.bc-calendar-day-disabled):not(.bc-calendar-day-readonly):hover
 {
   background: rgba(127, 127, 127, 0.18);
 }
@@ -1019,6 +1158,11 @@ export default {
 .bc-calendar .bc-calendar-day-outside
 {
   opacity: 0.45;
+}
+
+.bc-calendar .bc-calendar-day-readonly
+{
+  cursor: default;
 }
 
 .bc-calendar .bc-calendar-day-disabled

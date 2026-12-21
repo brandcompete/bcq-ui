@@ -57,7 +57,7 @@
             :font-size="size"
             :tabindex="expanded && !disabled && !inert ? 0 : null"
             :aria-activedescendant="expanded && activeIndex > -1 ? optionId(activeIndex) : null"
-            :aria-describedby="expanded && ruleError !== null ? `${id}-hint` : null"
+            :aria-describedby="expanded && ruleMessage !== null ? `${id}-hint` : null"
             :aria-invalid="expanded && isInvalid ? 'true' : null"
             :class="[expanded ? [`${baseCss}-list-focus`, 'outline-none'] : null]"
             @keydown="expanded && onKeyDown($event, 'list')"
@@ -90,7 +90,7 @@
             </recycle-scroller>
           </bc-card-text>
       </component>
-      <bc-text-field-label v-if="expanded && ruleError !== null" :id="`${id}-hint`" :text="ruleError" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
+      <bc-text-field-label v-if="expanded && ruleMessage !== null" :id="`${id}-hint`" :text="ruleMessage" :class="[`${baseCss}-hint`, 'mt-1', 'text-right', labelsCssClasses]" />
       <bc-reactive-style>
       .bc-dropdown .bc-dropdown-dropdown-item,
       .bc-dropdown-panel .bc-dropdown-dropdown-item

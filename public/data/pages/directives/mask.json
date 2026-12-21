@@ -1,0 +1,66 @@
+{
+  "meta": {
+    "pageTitle": "Mask for Vue3",
+    "tags": ["inputs"],
+    "keywords": [
+      "input mask", "masked input", "format input", "phone mask", "date mask", "iban", "credit card", "inputmode"
+    ],
+    "links": [
+      "directives"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/mask.md",
+      "title": "directive",
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/directives/mask.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": ["mb-4"]
+    }],
+    "masks": [{
+      "key": "date",
+      "label": "Date",
+      "mask": "##.##.####",
+      "caption": "v-mask=\"'##.##.####'\": the dots are inserted, a numeric keyboard on touch devices"
+    }, {
+      "key": "phone",
+      "label": "Phone",
+      "mask": "+49 ### #######",
+      "placeholder": "_",
+      "type": "tel",
+      "caption": "a fixed +49 prefix, placeholder: '_' shows the pattern"
+    }, {
+      "key": "iban",
+      "label": "IBAN",
+      "mask": "AA## NNNN NNNN NNNN NNNN NN",
+      "case": "upper",
+      "placeholder": "_",
+      "caption": "A letter, # digit, N letter or digit; case: 'upper' turns the letters uppercase"
+    }, {
+      "key": "card",
+      "label": "Card number",
+      "mask": "card",
+      "placeholder": "_",
+      "caption": "a function mask: 15 digits for numbers starting with 34 or 37, else 16"
+    }]
+  },
+  "documentation": {
+    "v-mask": {
+      "props": {
+        "case": ["String", false, "undefined", "With the object form: <code>'upper'</code> or <code>'lower'</code> changes the case of the letters filling the mask's tokens, e.g. an IBAN's country code"],
+        "mask": ["String | Function", true, "undefined", "The pattern, given as the directive's value itself (<code>v-mask=\"'##.##.####'\"</code>) or as <code>mask</code> of the object form: <code>#</code> a digit, <code>A</code> a letter, <code>N</code> a letter or digit, <code>*</code> any character, <code>\\</code> makes the next character literal; every other character is inserted by the mask. A function gets the current text and returns the pattern. Digit-only string masks give the input <code>inputmode=\"numeric\"</code>, unless it has an <code>inputmode</code> of its own"],
+        "placeholder": ["String", false, "undefined", "With the object form: sets the input's <code>placeholder</code> to the pattern with every token replaced by this character, e.g. <code>'_'</code> gives <code>__.__.____</code>"]
+      },
+      "slots": {},
+      "events": {
+        "mask-complete": ["CustomEvent", "A bubbling DOM event on the input, dispatched when every character of the mask gets filled (<code>$event.detail</code> is <code>true</code>) or no longer is (<code>false</code>)"]
+      },
+      "methods": {}
+    }
+  }
+}

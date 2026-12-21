@@ -18,6 +18,8 @@
     ]
   },
   "config": {
+    "validationDescription": "Every knob checks its <code>rules</code> on focus out (and again on every change while a message is shown), and the form checks them all on submitting. The gain allows at most <code>8</code>; a rule function keeps the output below the gain.",
+    "validationCode": "/code/knob-validation.md",
     "codeFiles": [{
       "uri": "/code/knob.md",
       "title": "component-tags",
@@ -185,7 +187,8 @@
         "color": ["String", false, "'primary'", "Color of the value arc, thumb and active ticks. One of the UI <a href='/content/colors' v-link>colors</a>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "drag-mode": ["String", false, "'circular'", "<code>'circular'</code>: the value follows the pointer's angle around the center; <code>'vertical'</code>: dragging up or down turns the knob (Shift for ten times finer steps)"],
-        "hint": ["String", false, "undefined", "Optional hint under the knob, read by screen readers as its description"],
+        "error": ["Boolean", false, false, "Shows the error state"],
+        "hint": ["String", false, "undefined", "Optional hint under the knob, read by screen readers as its description; a failed rule's message replaces it"],
         "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
         "inner-label": ["Boolean", false, true, "Shows the value (formatted by <code>value-template</code>) in the middle"],
         "label": ["String", false, "undefined", "Optional label above the knob, which also names it for screen readers"],
@@ -198,11 +201,14 @@
         "min-max-labels": ["Boolean", false, false, "Shows <code>min</code> and <code>max</code> under the ends of the arc"],
         "name": ["String", false, "undefined", "Renders a hidden input with this name and the value, for form submissions"],
         "readonly": ["Boolean", false, false, "The value can't be changed, but the knob stays focusable and readable"],
+        "rules": ["Array", false, "[]", "Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the knob invalid. Strings (<code>'required'</code>), objects (e.g. <code>{ max: 8 }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
         "show-ticks": ["Boolean", false, false, "Shows tick marks around the arc; those up to the value take the <code>color</code>"],
         "size": ["String", false, "'md'", "The knob's diameter: <code>'xs'</code>, <code>'sm'</code>, <code>'md'</code>, <code>'lg'</code> or <code>'xl'</code> (4, 5.5, 7.5, 10 and 12.5rem); the <code>--bc-knob-diameter</code> CSS variable sets any size"],
         "step": ["Number", false, 1, "The value's increment; arrow keys and the wheel move by one step, PageUp/PageDown by ten"],
         "thickness": ["Number", false, 8, "Width of the arc, in hundredths of the diameter"],
         "ticks": ["Number", false, 10, "Number of intervals between the tick marks (<code>show-ticks</code>)"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change (also while dragging), <code>'submit'</code> only by the form or <code>validate()</code>"],
         "value-template": ["Function", false, "undefined", "Formats the shown value and the screen reader text, e.g. <code>value => value + '%'</code>"],
         "variant": ["String", false, "'solid'", "One of the UI color variants: <code>'solid'</code>, <code>'soft'</code>, <code>'outline'</code> or <code>'ghost'</code>"],
         "wheel": ["Boolean", false, true, "The mouse wheel turns the knob by one <code>step</code> while the pointer is on it; the page doesn't scroll meanwhile, also at <code>min</code> and <code>max</code>"]
@@ -215,7 +221,9 @@
         "change": ["Number", "Emitted with the new value when a change is done: on releasing the pointer, and on every key press or wheel step"]
       },
       "methods": {
-        "focus()": ["undefined", "Moves the keyboard focus to the knob"]
+        "focus()": ["undefined", "Moves the keyboard focus to the knob"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
       }
     }
   }

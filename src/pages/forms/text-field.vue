@@ -87,6 +87,7 @@
               v-model:value="maskValues[example.key]"
               @mask-complete="maskComplete[example.key] = $event"
               :mask="example.mask === 'card' ? cardMask : example.mask"
+              :mask-case="example.maskCase"
               :mask-placeholder="example.maskPlaceholder"
               :unmasked-value="example.unmaskedValue"
               :type="example.type || 'text'"
@@ -151,7 +152,7 @@
     <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
       <bc-grid>
         <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['p-1']">
-          <bc-text-field v-model:value="validation.username" name="username" label="Username" hint="Try admin or root" icon-left="account" :rules="usernameRules" />
+          <bc-text-field v-model:value="validation.username" name="username" label="Username" hint="Try admin or root" icon-left="account" validate-on="input" :validate-debounce="400" :rules="usernameRules" />
         </bc-grid-col>
         <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['p-1']">
           <bc-text-field v-model:value="validation.email" name="email" type="email" label="Email" icon-left="email-outline" :rules="emailRules" />

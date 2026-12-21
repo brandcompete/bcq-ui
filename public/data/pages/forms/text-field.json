@@ -20,7 +20,7 @@
     ]
   },
   "config": {
-    "validationDescription": "Every field checks its <code>rules</code> on focus out, and the form checks them all on submitting. The username also has an async rule (half a second; <code>admin</code> and <code>root</code> are taken), the password is checked while typing (<code>validate-on=\"input\"</code>).",
+    "validationDescription": "Every field checks its <code>rules</code> on focus out, and the form checks them all on submitting. The username is checked while typing, 400 ms after the last key (<code>validate-debounce</code>), with an async rule that takes half a second (<code>admin</code> and <code>root</code> are taken), so it says it is checking meanwhile; the password is checked while typing (<code>validate-on=\"input\"</code>).",
     "validationCode": "/code/text-field-validation.md",
     "codeFiles": [{
       "uri": "/code/text-field.md",
@@ -79,9 +79,10 @@
       "key": "iban",
       "label": "IBAN",
       "mask": "AA## NNNN NNNN NNNN NNNN NN",
+      "maskCase": "upper",
       "maskPlaceholder": "_",
       "icon": "bank",
-      "caption": "A letter, # digit, N letter or digit"
+      "caption": "A letter, # digit, N letter or digit; mask-case=\"upper\" turns the letters uppercase"
     }, {
       "key": "card",
       "label": "Card number",
@@ -177,6 +178,7 @@
         "labels": ["Object", false, "{}", "Texts merged over the defaults (so a partial object works, e.g. for translations): <code>{ capsLock: 'Caps Lock is on', clear: 'Clear', strength: 'Strength: {level}', strengthLevels: ['Very weak', 'Weak', 'Fair', 'Good', 'Strong'] }</code>: the Caps Lock warning, the name of the clear button, the strength meter's text and its five levels"],
         "labels-uppercase": ["Boolean", false, false, "Sets the <code>label</code> and <code>hint</code> prop values to uppercase"],
         "mask": ["String | Function", false, "undefined", "Input mask for the text-like types (<code>'text'</code>, <code>'tel'</code>, <code>'search'</code>, <code>'url'</code>, <code>'password'</code>), not <code>multiline</code>: <code>#</code> a digit, <code>A</code> a letter, <code>N</code> a letter or digit, <code>*</code> any character, <code>\\</code> makes the next character literal; every other character is inserted by the mask, e.g. <code>'##.##.####'</code>. Characters that don't fit are skipped, pasted formatted text is accepted. A function gets the current text and returns the pattern, for masks that depend on the input (e.g. card types)"],
+        "mask-case": ["String", false, "undefined", "With a <code>mask</code>: <code>'upper'</code> or <code>'lower'</code> changes the case of the letters filling the mask's tokens while typing or pasting, e.g. an IBAN's country code; a value set from outside is shown in that case and emitted so with the next change"],
         "mask-placeholder": ["String", false, "undefined", "With a <code>mask</code> and no <code>placeholder</code>: shows the pattern with every token replaced by this character, e.g. <code>'_'</code> gives <code>__.__.____</code>"],
         "max-length": ["Number", false, "undefined", "HTML <code>maxlength</code> attribute: the maximum number of characters, for the text-like input types and <code>multiline</code>"],
         "min-height": ["String", false, "undefined", "Optional height of the component of <code>multiline</code> is set to <code>true</code>"],
@@ -199,6 +201,7 @@
         "touched-css-class": ["String", false, "'bc-text-field-touched'", "Default or user-defined touched CSS class"],
         "unmasked-value": ["Boolean", false, false, "With a <code>mask</code>: <code>v-model:value</code> holds only the typed characters, without the characters the mask inserts (<code>'4917012345'</code> instead of <code>'+49 170 12345'</code>); the value from outside may be either"],
         "type": ["String", false, "'text'", "Input type, one of <code>'text'</code>, <code>'date'</code>, <code>'datetime-local'</code>, <code>'email'</code>, <code>'month'</code>, <code>'number'</code>, <code>'password'</code>, <code>'search'</code>, <code>'tel'</code>, <code>'time'</code>, <code>'url'</code> or <code>'week'</code>"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
         "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
         "width": ["String", false, "undefined", "Component CSS <code>width</code> in any supported value"]
       },

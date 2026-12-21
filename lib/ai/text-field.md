@@ -36,6 +36,7 @@ Our `bc-text-field component` is an HTML input/textarea on steroids, designed to
 | `labels` | Object |  | {} | Texts merged over the defaults (so a partial object works, e.g. for translations): `{ capsLock: 'Caps Lock is on', clear: 'Clear', strength: 'Strength: {level}', strengthLevels: ['Very weak', 'Weak', 'Fair', 'Good', 'Strong'] }`: the Caps Lock warning, the name of the clear button, the strength meter's text and its five levels |
 | `labels-uppercase` | Boolean |  | false | Sets the `label` and `hint` prop values to uppercase |
 | `mask` | String \| Function |  | undefined | Input mask for the text-like types (`'text'`, `'tel'`, `'search'`, `'url'`, `'password'`), not `multiline`: `#` a digit, `A` a letter, `N` a letter or digit, `*` any character, `\` makes the next character literal; every other character is inserted by the mask, e.g. `'##.##.####'`. Characters that don't fit are skipped, pasted formatted text is accepted. A function gets the current text and returns the pattern, for masks that depend on the input (e.g. card types) |
+| `mask-case` | String |  | undefined | With a `mask`: `'upper'` or `'lower'` changes the case of the letters filling the mask's tokens while typing or pasting, e.g. an IBAN's country code; a value set from outside is shown in that case and emitted so with the next change |
 | `mask-placeholder` | String |  | undefined | With a `mask` and no `placeholder`: shows the pattern with every token replaced by this character, e.g. `'_'` gives `__.__.____` |
 | `max-length` | Number |  | undefined | HTML `maxlength` attribute: the maximum number of characters, for the text-like input types and `multiline` |
 | `min-height` | String |  | undefined | Optional height of the component of `multiline` is set to `true` |
@@ -58,6 +59,7 @@ Our `bc-text-field component` is an HTML input/textarea on steroids, designed to
 | `touched-css-class` | String |  | 'bc-text-field-touched' | Default or user-defined touched CSS class |
 | `unmasked-value` | Boolean |  | false | With a `mask`: `v-model:value` holds only the typed characters, without the characters the mask inserts (`'4917012345'` instead of `'+49 170 12345'`); the value from outside may be either |
 | `type` | String |  | 'text' | Input type, one of `'text'`, `'date'`, `'datetime-local'`, `'email'`, `'month'`, `'number'`, `'password'`, `'search'`, `'tel'`, `'time'`, `'url'` or `'week'` |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out, `'input'` on every change, `'submit'` only by the form or `validate()`. A field showing a message is checked again on every change, so the message goes once the value is fixed |
 | `width` | String |  | undefined | Component CSS `width` in any supported value |
 

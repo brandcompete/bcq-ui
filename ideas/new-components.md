@@ -10,31 +10,6 @@ the common props (`color: 'primary'`, `variant`, `size`, `roundness`, `elevation
 `iconProvider: 'mdi'`), `bc-*` CSS classes from `componentCssClasses`. New components start with `npm run bcq:create`;
 `npm run bcq:docs-check` keeps their docs tables in sync once the props settle.
 
-## 2. Form components
-
-Noted on 2026-12-08.
-
-- **Input mask follow-ups** (the `mask` prop of `<bc-text-field>`, see `docs/architecture/components/text-field.md`): case transforms (e.g. uppercase IBAN letters),
-  the date picker passing a mask matching its `format` through `text-field-props`, a thin `v-mask` directive for plain
-  `<input>`s over the same helpers if asked for.
-- **Shared validation follow-ups** (`src/bcq-ui/mixins/validation.js`): rules for
-  the fields not covered yet (`<bc-rating>`, `<bc-slider>`, `<bc-range-slider>`, `<bc-knob>`,
-  `<bc-color-picker>`); a visible "checking…" state for async rules (`ruleChecking` exists, nothing shows it); a
-  debounce for async rules with `validate-on="input"`; `<bc-chip-input>` has no `validate()` method
-  (its `validate` prop, which checks single chips, takes the name), only `resetValidation()` and the form's.
-
-`bc-editor`'s validation is under its follow-ups (4.4).
-
-## 3. Follow-ups for the date and time components
-
-Considered while building `bc-calendar`, `bc-date-picker` and `bc-time-picker`:
-
-- Date and time pickers: time ranges (from–to), date-time ranges in `bc-date-time-picker`, `disabled-times`,
-  month/year-only pickers, text formats with month names (`MMM`).
-- Calendar: public `goTo()`/`goToToday()`/`clear()`, a `day-class` function, a `readonly` mode, `multiple` dates.
-- Date picker: `focusCalendar()`, a `presets` prop (presets work through the `footer` slot today), an `invalid`
-  event for rejected typed text.
-
 ## 4. Proposals from 2026-12-11
 
 Collected on 2026-12-11; names are suggestions. The inner loading overlay, the floating action button, the editor and the chat
@@ -60,3 +35,25 @@ calls `insert(url)`); the styles are Normal, Heading 1-6, Quote and Code (no Tit
 - **Markdown-style typing**: `# ` becomes a heading, `- ` a list, `**bold**` bold; must not fire when unwanted
   (undoable, off in code blocks).
 - **Find and replace**: rarely needed in form-sized editors.
+
+## 5. Follow-ups for existing components
+
+### 5.1 `<bc-layout>`: a push mode for the sidebars
+
+Noted on 2026-12-21. Today a sidebar either squeezes the content (the default: the content margins animate) or
+floats over it (`floating-sidebars`). The third common mode, **push** (Foundation's off-canvas, Semantic UI, Material's
+"push drawer"), keeps the content's width and slides it sideways by the sidebar's width: to the right when the left
+sidebar opens, to the left for the right one.
+
+- **Decision (2026-12-21)**: not built yet; only once there is a real use (e.g. tablets in the HR demo app,
+  `ideas/hr-backoffice-app.md`) or a request.
+- **Why**: no reflow of the content (text, charts, tables) on every toggle, and a `translateX` instead of animated
+  margins, as the sidebars themselves already slide (`sidebarTransform()`, see
+  `docs/architecture/components/layout.md`); the dragged width (`sidebarWidth()`) would drive the content's transform
+  in touch drags.
+- **Against**: on desktops it pushes the content's far edge off-screen (worse than squeezing), and phones are served
+  by the overlay mode.
+- **API**: a `sidebars-mode` prop (`'squeeze' | 'push' | 'overlay'`), with `floating-sidebars` kept as an alias of
+  `'overlay'` rather than a second boolean (no rules for both set).
+- **Accessibility**: while pushed, the visible part of the content is `inert` and a click on it closes the sidebar,
+  as the floating blocker does.

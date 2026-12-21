@@ -78,6 +78,7 @@ export default {
         { call: `localeFormat('${this.currentLocale}')`, value: this.format },
         { call: 'parseDate(text, format)', value: date },
         { call: 'formatDate(date, \'d.M.yy\')', value: date && formatDate(date, 'd.M.yy') },
+        { call: `formatDate(date, 'd MMMM yyyy', '${this.currentLocale}')`, value: date && formatDate(date, 'd MMMM yyyy', this.currentLocale) },
         { call: 'addDays(date, 30)', value: date && addDays(date, 30) },
         { call: 'daysBetween(today, date)', value: date && daysBetween(this.today, date) },
         { call: 'isoWeek(date)', value: date && isoWeek(date) },

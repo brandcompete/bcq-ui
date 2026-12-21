@@ -79,7 +79,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
-import { pad, toParts, fromParts } from './times.js'
+import { pad, toParts, fromParts, isTimeDisabled } from './times.js'
 
 // options moved by PageUp/PageDown
 const PAGE_STEP = 5
@@ -240,6 +240,18 @@ export default {
     selectedParts () {
       return this.value ? toParts(this.value) : null
     },
+    hasDisabledTimes () {
+      return typeof this.disabledTimes === 'function' || (Array.isArray(this.disabledTimes) && this.disabledTimes.length > 0)
+    },
+    // the minutes and seconds on the step grid
+    stepMinutes () {
+      const step = Math.max(1, this.minuteStep)
+      return Array.from({ length: Math.ceil(60 / step) }, (value, index) => index * step)
+    },
+    stepSeconds () {
+      const step = Math.max(1, this.secondStep)
+      return this.seconds ? Array.from({ length: Math.ceil(60 / step) }, (value, index) => index * step) : [0]
+    },
     // what the columns build on: the value, else min (or midnight)
     baseParts () {
       return this.selectedParts || toParts(this.min)
@@ -262,7 +274,9 @@ export default {
           return {
             value: hours24,
             label: this.hour12 ? String(hour) : pad(hour),
-            disabled: this.disabled || outside(time(hours24, 0, 0), time(hours24, 59, 59)),
+            // with disabled-times: also when no time of the hour on the step grid can be picked
+            disabled: this.disabled || outside(time(hours24, 0, 0), time(hours24, 59, 59)) ||
+              (this.hasDisabledTimes && !this.hasAvailableTime(hours24)),
             selected: !!selected && selected.hours === hours24
           }
         })
@@ -273,7 +287,8 @@ export default {
         options: range(Math.max(1, this.minuteStep), 60).map(minute => ({
           value: minute,
           label: pad(minute),
-          disabled: this.disabled || outside(time(base.hours, minute, 0), time(base.hours, minute, 59)),
+          disabled: this.disabled || outside(time(base.hours, minute, 0), time(base.hours, minute, 59)) ||
+            (this.hasDisabledTimes && !this.hasAvailableTime(base.hours, minute)),
           selected: !!selected && selected.minutes === minute
         }))
       })
@@ -284,7 +299,8 @@ export default {
           options: range(Math.max(1, this.secondStep), 60).map(second => ({
             value: second,
             label: pad(second),
-            disabled: this.disabled || outside(time(base.hours, base.minutes, second), time(base.hours, base.minutes, second)),
+            disabled: this.disabled || outside(time(base.hours, base.minutes, second), time(base.hours, base.minutes, second)) ||
+              isTimeDisabled(fromParts({ hours: base.hours, minutes: base.minutes, seconds: second }, true), this.disabledTimes),
             selected: !!selected && selected.seconds === second
           }))
         })
@@ -296,7 +312,8 @@ export default {
           options: ['am', 'pm'].map(period => ({
             value: period,
             label: this.localeInfo[period],
-            disabled: this.disabled || (period === 'am' ? outside('00:00:00', '11:59:59') : outside('12:00:00', '23:59:59')),
+            disabled: this.disabled || (period === 'am' ? outside('00:00:00', '11:59:59') : outside('12:00:00', '23:59:59')) ||
+              (this.hasDisabledTimes && !range(1, 12).some(hour => this.hasAvailableTime(hour + (period === 'pm' ? 12 : 0)))),
             selected: !!selected && (selected.hours >= 12 ? 'pm' : 'am') === period
           }))
         })
@@ -312,6 +329,10 @@ export default {
     disabled: {
       type: Boolean,
       default: false
+    },
+    // times that can't be picked: 'HH:mm' times and ['HH:mm', 'HH:mm'] intervals, or a function (see isTimeDisabled())
+    disabledTimes: {
+      type: [Array, Function]
     },
     hour12: {
       type: Boolean,
@@ -401,8 +422,46 @@ export default {
       } else if (full > this.max) {
         full = this.max
       }
+      // never onto a disabled time: the nearest one that can be picked in the direction of the change, or no change
+      if (this.hasDisabledTimes && !this.isTimeAvailable(toParts(full))) {
+        full = this.findAvailableTime(full, full >= fromParts(this.baseParts, true) ? 1 : -1)
+        if (!full) {
+          return
+        }
+      }
       this.focusedOptions[column.key] = option.value
       this.$emit('pick', fromParts(toParts(full), this.seconds))
+    },
+    // within min/max and not disabled by disabled-times (which gets the time in the value's format)
+    isTimeAvailable (parts) {
+      const full = fromParts(parts, true)
+      return full >= this.min && full <= this.max && !isTimeDisabled(fromParts(parts, this.seconds), this.disabledTimes)
+    },
+    // whether an hour (or one minute of it) has a time on the step grid that can be picked
+    hasAvailableTime (hours, minute) {
+      const minutes = minute === undefined ? this.stepMinutes : [minute]
+      return minutes.some(value => this.stepSeconds.some(seconds => this.isTimeAvailable({ hours, minutes: value, seconds })))
+    },
+    // from a 'HH:mm:ss' time, the first time on the step grid that can be picked, going forward (1) or back (-1); null
+    // without one before the end (or start) of the day
+    findAvailableTime (full, direction) {
+      const unit = this.seconds ? 1 : 60
+      const start = toParts(full)
+      const minutesStep = Math.max(1, this.minuteStep)
+      const secondsStep = Math.max(1, this.secondStep)
+      let current = Math.floor((start.hours * 3600 + start.minutes * 60 + start.seconds) / unit) * unit
+      while (current >= 0 && current < 86400) {
+        const parts = {
+          hours: Math.floor(current / 3600),
+          minutes: Math.floor(current / 60) % 60,
+          seconds: current % 60
+        }
+        if (parts.minutes % minutesStep === 0 && parts.seconds % secondsStep === 0 && this.isTimeAvailable(parts)) {
+          return fromParts(parts, true)
+        }
+        current += direction * unit
+      }
+      return null
     },
     // the option a column's Tab stop is on: the focused, else the selected, else the first enabled one
     focusedOptionValue (column) {

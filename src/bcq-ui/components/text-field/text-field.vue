@@ -87,7 +87,7 @@
 <script>
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
-import { applyMask, isMaskComplete, isNumericMask, maskCaretPosition, maskPlaceholder, unmask } from './mask'
+import { applyMask, formatMaskInput, isMaskComplete, isNumericMask, maskPlaceholder, unmask } from './mask'
 import { passwordStrength } from './strength'
 import BcContainer from '../container/container.vue'
 import BcIcon from '../icon/icon.vue'
@@ -271,6 +271,9 @@ export default {
     mask () {
       this.syncMask()
     },
+    maskCase () {
+      this.syncMask()
+    },
     strengthScore (score) {
       this.$emit('strength-change', score)
     }
@@ -392,6 +395,15 @@ export default {
         String,
         Function
       ]
+    },
+    maskCase: {
+      type: String,
+      validator: value => {
+        return [
+          'upper',
+          'lower'
+        ].includes(value)
+      }
     },
     maskPlaceholder: {
       type: String
@@ -525,7 +537,7 @@ export default {
         return
       }
       const text = this.value == null ? '' : String(this.value)
-      this.maskedText = applyMask(text, this.getMaskPattern(text))
+      this.maskedText = applyMask(text, this.getMaskPattern(text), this.maskCase)
       this.updateMaskComplete()
     },
     updateMaskComplete () {
@@ -544,28 +556,10 @@ export default {
         return
       }
       const input = $event.target
-      const text = input.value
-      const caret = input.selectionStart == null ? text.length : input.selectionStart
-      let pattern = this.getMaskPattern(text)
-      // the filled tokens before the caret: where the caret goes in the formatted text
-      let rawBefore = unmask(applyMask(text.slice(0, caret), pattern), pattern).length
-      let masked = applyMask(text, pattern)
-      // a backspace that only removed a literal (e.g. the dot of a date) would change nothing: remove the character before it
-      if ($event.inputType === 'deleteContentBackward' && masked === this.maskedText && rawBefore > 0) {
-        const raw = unmask(masked, pattern)
-        const shorter = raw.slice(0, rawBefore - 1) + raw.slice(rawBefore)
-        pattern = this.getMaskPattern(shorter)
-        masked = applyMask(shorter, pattern)
-        rawBefore--
-      }
-      const typed = Boolean($event.inputType) && $event.inputType.startsWith('insert')
-      // after deleting, no separators left at the end (the caret would sit before them)
-      if (!typed) {
-        masked = applyMask(unmask(masked, pattern), pattern)
-      }
+      const caret = input.selectionStart == null ? input.value.length : input.selectionStart
+      const { masked, pattern, position } = formatMaskInput(input.value, caret, $event.inputType, this.maskedText, text => this.getMaskPattern(text), this.maskCase)
       // the input shows the formatted text even if the prop doesn't change (e.g. a skipped character)
       input.value = masked
-      const position = maskCaretPosition(masked, pattern, rawBefore, typed)
       if (document.activeElement === input) {
         input.setSelectionRange(position, position)
       }

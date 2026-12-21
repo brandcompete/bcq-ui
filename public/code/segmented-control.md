@@ -18,6 +18,7 @@
   :selected-variant="String"
   :size="String"
   :uppercase="Boolean"
+  :validate-debounce="Number"
   :validate-on="String"
   :variant="String"
   :width="String"

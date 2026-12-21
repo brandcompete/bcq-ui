@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.27.0 - resolver for unplugin-vue-components
+ * Becquerel UI for Vue3 v3.27.1 - resolver for unplugin-vue-components
  * @martin.ivanov.brandcompete/bcq-ui
  * Docs: https://bcq-ui.brandcompete.com/
  * Released under the MIT License.

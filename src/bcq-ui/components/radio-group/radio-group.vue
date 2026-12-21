@@ -3,14 +3,14 @@
     role="radiogroup"
     :class="componentCssClasses"
     :inert="inert"
-    :aria-describedby="ruleError !== null ? `${id}-message` : null"
-    :aria-invalid="ruleError !== null ? 'true' : null"
+    :aria-describedby="ruleMessage !== null ? `${id}-message` : null"
+    :aria-invalid="isInvalid ? 'true' : null"
     :aria-required="isRequired ? 'true' : null"
     @focusout="onFocusOut">
     <ul role="none" :class="[`text-${xAlign}`]">
       <slot />
     </ul>
-    <bc-text-field-label v-if="ruleError !== null" :id="`${id}-message`" :text="ruleError" :class="[`${baseCss}-message`, 'px-1', 'text-left']" />
+    <bc-text-field-label v-if="ruleMessage !== null" :id="`${id}-message`" :text="ruleMessage" :class="[`${baseCss}-message`, 'px-1', 'text-left']" />
   </div>
 </template>
 <script>
@@ -42,7 +42,7 @@ export default {
     componentCssClasses () {
       return [
         this.baseCss,
-        this.ruleError !== null ? `${this.baseCss}-invalid` : null,
+        this.isInvalid ? `${this.baseCss}-invalid` : null,
         this.block ? 'block' : ['inline-block', 'align-middle'],
         this.disabled && !this.inert ? 'disabled' : null,
         `text-${this.size}`,

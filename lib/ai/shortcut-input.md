@@ -32,6 +32,7 @@ The `shortcut-input` [form component](https://bcq-ui.brandcompete.com/forms/) re
 | `rules` | Array |  | [] | Validation rules, as in the [async form](https://bcq-ui.brandcompete.com/forms/async-form/): `'required'`, objects or functions of the value (e.g. refusing a shortcut that is taken) |
 | `size` | String |  | 'sm' | The font size |
 | `use-mod` | Boolean |  | true | Writes ⌘ on macOS and Ctrl elsewhere as `mod`, so one value works on both; `false` records `meta` and `ctrl` as pressed |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `blur`, `input` or `submit` |
 | `variant` | String |  | 'soft' | The keys' variant (outline while recording) |
 | `width` | String |  | undefined | The field's width, e.g. `220px` |

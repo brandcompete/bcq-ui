@@ -56,6 +56,7 @@ The `upload` [component](https://bcq-ui.brandcompete.com/forms/) picks files wit
 | `size` | String |  | 'sm' | Component font size. One of the [typography](https://bcq-ui.brandcompete.com/content/typography/) `font-size` treatments |
 | `sizes` | Array |  | [ 'Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB' ] | Byte-size units |
 | `upload` | Function |  | undefined | Uploads a file: `(file, { signal, onProgress }) => Promise`. The component never sends anything itself; call `onProgress(loaded, total)` (or with a fraction from 0 to 1) for the progress bar, which runs indeterminate otherwise, and stop when the `AbortSignal` aborts (the file was removed). A rejection marks the file failed (its `message` shown) with a retry button |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on every change and on focus out, `'input'` on every change, `'submit'` only by the form or `validate()`. A field showing a message is checked again on every change, so the message goes once the value is fixed |
 | `variant` | String |  | 'solid' | One of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants |
 | `width` | String |  | undefined | Component CSS `width` in any supported unit |

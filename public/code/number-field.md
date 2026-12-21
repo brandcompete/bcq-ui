@@ -29,6 +29,7 @@
   :step="Number"
   :suffix="String"
   :text-field-props="Object"
+  :validate-debounce="Number"
   :validate-on="String"
   :width="String"
   :x-align="String"

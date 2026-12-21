@@ -17,7 +17,8 @@ export const DEFAULT_RULE_MESSAGES = {
   maxItems: 'Choose at most {maxItems}',
   pattern: 'This value does not have the expected format',
   email: 'Enter a valid email address',
-  minStrength: 'Choose a stronger password'
+  minStrength: 'Choose a stronger password',
+  checking: 'Checking…'
 }
 
 // the built-in rules, in the order they are checked when an object names more than one

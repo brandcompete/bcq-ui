@@ -13,8 +13,8 @@
         :class="['sr-only']"
         :name="name"
         :aria-labelledby="label ? `${id}-label` : null"
-        :aria-describedby="ruleError !== null ? `${id}-message` : null"
-        :aria-invalid="ruleError !== null ? 'true' : null"
+        :aria-describedby="ruleMessage !== null ? `${id}-message` : null"
+        :aria-invalid="isInvalid ? 'true' : null"
         :aria-required="isRequired ? 'true' : null" />
       <div aria-hidden="true" :class="switcherWrapperCssClasses">
         <div :class="switcherThumbCssClasses" />
@@ -22,7 +22,7 @@
       <div :id="`${id}-label`" :class="labelCssClasses" v-text="label || '&nbsp;'" />
     </div>
     <!-- clicking the message doesn't toggle the switch -->
-    <bc-text-field-label v-if="ruleError !== null" :id="`${id}-message`" :text="ruleError" :class="[`${baseCss}-message`, 'px-1', 'text-left']" @click.prevent />
+    <bc-text-field-label v-if="ruleMessage !== null" :id="`${id}-message`" :text="ruleMessage" :class="[`${baseCss}-message`, 'px-1', 'text-left']" @click.prevent />
   </label>
 </template>
 <script>
@@ -100,7 +100,7 @@ export default {
     componentCssClasses () {
       return [
         this.baseCss,
-        this.ruleError !== null ? `${this.baseCss}-invalid` : null,
+        this.isInvalid ? `${this.baseCss}-invalid` : null,
         this.disabled && !this.inert ? 'disabled' : null,
         this.block ? 'block' : ['inline-block', 'align-middle'],
         'select-none',

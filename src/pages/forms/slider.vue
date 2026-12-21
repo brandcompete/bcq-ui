@@ -56,6 +56,16 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <validation-demo :description="config.validationDescription" :code-uri="config.validationCode" :form-data="validation" @reset="resetValidationDemo">
+      <bc-grid>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1']">
+          <bc-slider v-model:value="validation.volume" name="volume" label="Volume" hint="Up to 80 protects your hearing" :rules="volumeRules" />
+        </bc-grid-col>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1']">
+          <bc-slider v-model:value="validation.brightness" name="brightness" label="Brightness" validate-on="input" :rules="brightnessRules" />
+        </bc-grid-col>
+      </bc-grid>
+    </validation-demo>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
@@ -75,7 +85,18 @@ export default {
   ],
   data () {
     return {
-      config: null
+      config: null,
+      // the validation demo's values
+      validation: {
+        volume: 90,
+        brightness: 50
+      },
+      volumeRules: [
+        { max: 80, message: 'Turn it down to {max} or less' }
+      ],
+      brightnessRules: [
+        value => value >= 20 || 'Too dark to read: choose at least 20'
+      ]
     }
   },
   mounted () {
@@ -86,6 +107,12 @@ export default {
       this.getPageMeta().then(data => {
         this.config = data.config
       })
+    },
+    resetValidationDemo () {
+      this.validation = {
+        volume: 90,
+        brightness: 50
+      }
     },
     onUpdateValue ($event, sliderName) {
       this.log('@update:value', 'bc-slider', 'v-model:value:', $event, sliderName)

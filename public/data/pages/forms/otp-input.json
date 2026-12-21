@@ -121,6 +121,7 @@
         "separators": ["Array", false, "[]", "Positions after which a separator is shown, e.g. <code>[3]</code> between the 3rd and the 4th field of a six-digit code. Purely visual: separators aren't part of the value and can't be focused. Positions outside <code>1</code> to <code>length - 1</code> are ignored"],
         "size": ["String", false, "'48px'", "Width of every field, any CSS length; the fields are square"],
         "uppercase": ["Boolean", false, false, "Turns typed and pasted letters into uppercase before they are checked and entered, for codes that aren't case-sensitive: <code>ab12</code> and <code>AB12</code> give the same value"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
         "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"]
       },
       "slots": {

@@ -46,6 +46,7 @@ The `dropdown` component is used for collecting user provided information from a
 | `size` | String |  | 'sm' | Component size. One of the [typography](https://bcq-ui.brandcompete.com/content/typography/) font-size treatments |
 | `sort` | Object |  | { descending: false } |  |
 | `title` | String |  | undefined | Optional dropdown header hint |
+| `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on every change and on focus out, `'input'` on every change, `'submit'` only by the form or `validate()`. A field showing a message is checked again on every change, so the message goes once the value is fixed |
 | `value-key` | String \| Number |  | 'value' | Value key of an `items` array item |
 | `visible-items` | Number |  | 5 | Number of the items visible in the dropdown |

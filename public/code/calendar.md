@@ -6,6 +6,7 @@
   :allow-disabled-in-range="Boolean"
   :block="Boolean"
   color="String"
+  :day-class="Function"
   :disabled="Boolean"
   :disabled-dates="Array|Function"
   :first-day-of-week="Number"
@@ -22,11 +23,14 @@
   :months="Number"
   :months-before="Number"
   :month-year-picker="Boolean"
+  :multiple="Boolean"
   :range="Boolean"
+  :readonly="Boolean"
   roundness="String"
   :show-outside-days="Boolean"
   :show-week-numbers="Boolean"
   size="String"
+  type="String"
   variant="String"
   weekday-format="String">
   <template v-slot:day="{ date, day, selected, today, disabled }">

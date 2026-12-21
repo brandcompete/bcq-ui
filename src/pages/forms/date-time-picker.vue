@@ -114,6 +114,33 @@
               :locale="config.locale[0]" />
             <bc-container :class="['mt-2', 'opacity-50', 'text-center']" v-text="config.examples.logEntry.caption" />
           </bc-grid-col>
+          <!-- booking: a range of two date-times, half hours -->
+          <bc-grid-col :xl="6" :lg="6" :md="12" :sm="12" :xs="12" :class="['p-2']">
+            <bc-date-time-picker
+              v-model:value="examples.booking"
+              range
+              clearable
+              :minute-step="30"
+              default-time="10:00"
+              :label="config.examples.booking.label"
+              :color="config.color[0]"
+              :locale="config.locale[0]" />
+            <bc-container :class="['mt-2', 'opacity-50', 'text-center']" v-text="config.examples.booking.caption" />
+          </bc-grid-col>
+          <!-- meeting: office hours only, no lunch break, no weekends -->
+          <bc-grid-col :xl="6" :lg="6" :md="12" :sm="12" :xs="12" :class="['p-2']">
+            <bc-date-time-picker
+              v-model:value="examples.meeting"
+              clearable
+              :minute-step="15"
+              :disabled-times="officeHours"
+              :disabled-dates="isWeekend"
+              default-time="09:00"
+              :label="config.examples.meeting.label"
+              :color="config.color[0]"
+              :locale="config.locale[0]" />
+            <bc-container :class="['mt-2', 'opacity-50', 'text-center']" v-text="config.examples.meeting.caption" />
+          </bc-grid-col>
         </bc-grid>
       </flat-card>
     </bc-grid-col>
@@ -164,8 +191,16 @@ export default {
       examples: {
         appointment: null,
         departure: this.nextWeekday(),
-        logEntry: this.now(0, 1, true)
-      }
+        logEntry: this.now(0, 1, true),
+        booking: [`${this.now(1, 1).slice(0, 10)}T10:00`, `${this.now(3, 1).slice(0, 10)}T12:00`],
+        meeting: null
+      },
+      // before 09:00, the lunch break and after 17:00
+      officeHours: [
+        ['00:00', '08:59'],
+        ['12:00', '12:59'],
+        ['17:01', '23:59']
+      ]
     }
   },
   computed: {

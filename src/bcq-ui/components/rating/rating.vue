@@ -1,5 +1,5 @@
 <template>
-  <bc-container :inert="inert" :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="componentStyle">
+  <bc-container :inert="inert" :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="componentStyle" @focusout="onFocusOut">
     <bc-text-field-label v-if="label" :id="`bc-rating-${id}-label`" :text="label" :class="labelsCssClasses()" />
     <!-- a radio group with one Tab stop: a radio per star, or per half star with half-increments; the stars are filled
          from shownValue (the hovered value, else the value), a colored copy of the icon clipped to the filled part -->
@@ -7,8 +7,11 @@
       role="radiogroup"
       :aria-labelledby="label ? `bc-rating-${id}-label` : null"
       :aria-label="label ? null : currentLabels.rating"
+      :aria-describedby="shownHint ? `bc-rating-${id}-hint` : null"
+      :aria-invalid="isInvalid ? 'true' : null"
+      :aria-required="isRequired ? 'true' : null"
       :aria-disabled="disabled ? 'true' : null"
-      :class="['flex', 'flex-row', 'align-items-center']"
+      :class="groupCssClasses"
       @keydown="onKeyDown"
       @click="onGroupClick"
       @pointermove="onPointerMove"
@@ -38,11 +41,14 @@
         </template>
       </span>
     </bc-container>
-    <bc-text-field-label v-if="hint" :text="hint" :class="labelsCssClasses(false)" />
+    <!-- the value in a native form submit (empty without a rating) -->
+    <input v-if="name" type="hidden" :name="name" :value="value ? value : ''">
+    <bc-text-field-label v-if="shownHint" :id="`bc-rating-${id}-hint`" :text="shownHint" :class="labelsCssClasses(false)" />
   </bc-container>
 </template>
 <script>
 import methods from '../../mixins/methods'
+import validation from '../../mixins/validation'
 import BcContainer from '../container/container.vue'
 import BcIcon from '../icon/icon.vue'
 import BcTextFieldLabel from '../text-field-label/text-field-label.vue'
@@ -61,8 +67,11 @@ export default {
     BcTextFieldLabel
   },
   mixins: [
-    methods
+    methods,
+    validation
   ],
+  // a choice: the rules are checked again on every change, not only on focus out
+  validatesOnChange: true,
   data () {
     return {
       id: this.uuid(),
@@ -91,6 +100,10 @@ export default {
       const onStep = Number.isInteger(value / this.step)
       return onStep && value >= this.minValue && value <= this.items ? value : this.minValue
     },
+    // what the rules of the validation mixin check: no rating (0) counts as empty for required
+    validationValue () {
+      return this.value || null
+    },
     shownValue () {
       return this.hoverValue === null ? (this.value || 0) : this.hoverValue
     },
@@ -107,6 +120,15 @@ export default {
       return {
         '--bc-rating-color-selected': this.colorSelected
       }
+    },
+    groupCssClasses () {
+      return [
+        `${this.baseCss}-group`,
+        this.isInvalid ? `${this.baseCss}-group-invalid` : null,
+        'flex',
+        'flex-row',
+        'align-items-center'
+      ]
     },
     noRatingCssClasses () {
       return [
@@ -132,6 +154,10 @@ export default {
       default: '#f59e0b'
     },
     disabled: {
+      type: Boolean,
+      default: false
+    },
+    error: {
       type: Boolean,
       default: false
     },
@@ -178,6 +204,9 @@ export default {
     labelsUppercase: {
       type: Boolean,
       default: false
+    },
+    name: {
+      type: String
     },
     noRating: {
       type: Boolean,
@@ -283,11 +312,23 @@ export default {
         `${this.baseCss}-label`,
         this.labelsUppercase ? 'uppercase' : null,
         label ? 'mb-1' : 'mt-1',
-        label ? 'text-left' : 'text-right'
+        label ? 'text-left' : 'text-right',
+        this.isInvalid ? `${this.baseCss}-invalid-text` : null
       ]
     },
     onClick (value) {
       this.$emit('update:value', Number(value))
+    },
+    // the focus left the whole control
+    onFocusOut ($event) {
+      if ($event.relatedTarget && this.$el.contains($event.relatedTarget)) {
+        return
+      }
+      this.onValidationBlur()
+    },
+    // public: checks the rules and shows the message of the first failed one; resolves to whether the value is valid
+    validate () {
+      return this.validateRules()
     }
   }
 }
@@ -325,6 +366,17 @@ export default {
 .bc-rating .bc-rating-item-half-end
 {
   right: 0;
+}
+
+/* invalid: the empty stars (the icons under the colored fill), the label and the hint in the error color */
+.bc-rating .bc-rating-group-invalid .bc-rating-item-icon
+{
+  color: var(--text-field-color-error);
+}
+
+.bc-rating .bc-rating-invalid-text
+{
+  color: var(--text-field-color-error);
 }
 
 .bc-rating .bc-rating-no-rating
