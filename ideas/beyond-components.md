@@ -80,3 +80,41 @@ Noted on 2026-12-22. Marketing and PR are a company decision; this is the materi
   your AI assistant actually knows".
 - Product Hunt, once the demo app exists.
 - Every release: a short post with a GIF of the new feature (section 3; the release notes are the material).
+
+## 6. An MCP server for AI coding assistants
+
+Noted on 2026-12-22. Not built yet. Recommendation: worth doing, after the trust items of section 5 (tests, the demo app),
+which matter more to people choosing a library.
+
+**What exists**: `lib/ai` ships inside the npm package (always the installed version), `llms.txt` on the docs site, and
+create-becquerel's template points `AGENTS.md`/`CLAUDE.md` at `lib/ai` (the planned agent skill is in
+`ideas/create-becquerel.md`). Assistants with file access (Claude Code, Cursor) can already read it.
+
+**What an MCP server adds:**
+
+- Asking instead of searching files: `get_component('bc-data-table')` returns props, events, slots and an example in one
+  call.
+- **Checking generated code** (the most useful part): `check_template` compares the `bc-*` tags, props and events in a
+  template with `lib/web-types.json` and flags invented ones, the most common way assistants get a library wrong.
+- Chat-based tools without file access can use it.
+- Parity: Vuetify and PrimeVue have one (the comparison page lists it).
+
+**Where it can beat theirs**: read `lib/ai` and `lib/web-types.json` from the app's own
+`node_modules/@martin.ivanov.brandcompete/bcq-ui/`, so the answers match the installed version (PrimeVue's serves its
+latest docs); fall back to a bundled copy outside a project.
+
+**Shape:**
+
+- A separate package, like `create-becquerel` (e.g. `bcq-ui-mcp`, run with `npx`): the MCP SDK must not become a
+  dependency of the library (`dependencies` holds only what the library needs at runtime).
+- Tools: `list_components` (with the purpose tags of `src/helpers/page-tags.js`), `get_component`, `search`,
+  `get_guide` (theming, global defaults, the event bus, `$bcq`, date helpers), `check_template`.
+- No new content: everything comes from files `build:bundle` already generates (`lib/ai`, `web-types.json`), so it needs
+  no upkeep beyond the tool code.
+- create-becquerel could add an `.mcp.json` to new projects, so Claude Code finds the server by itself (and mention it in
+  the template's `AGENTS.md` for other agents).
+- Estimate: about a day for the five tools, plus docs on the AI coding assistants page and a row update on the
+  comparison page.
+
+**Open questions**: one package or a `bin` in create-becquerel's repository folder; publish it under the bcq-ui scope;
+whether `check_template` should also check `v-model:<prop>` names and directive arguments.
