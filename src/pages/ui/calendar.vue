@@ -3,38 +3,40 @@
     <bc-grid-col :span="12">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(getSizes)" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.badge" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnessOptions)" :visible-items="config.roundnessOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.locale" v-model:value="config.locale" label="locale" :visible-items="mapToDropdownArray(getLocales).length" :items="mapToDropdownArray(getLocales)" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.calendar" v-model:value="config.firstDayOfWeek" label="first-day-of-week" :items="firstDayOfWeekItems" :visible-items="firstDayOfWeekItems.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.paragraph" v-model:value="config.weekdayFormat" label="weekday-format" :items="mapToDropdownArray(config.weekdayFormatOptions)" :visible-items="config.weekdayFormatOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12">
               <bc-dropdown :icon="$icons.calendar" v-model:value="config.type" label="type" :items="mapToDropdownArray(config.typeOptions)" :visible-items="config.typeOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
-              <bc-checkbox :block="false" v-model:checked="config.booleanProps[prop]" :label="prop" v-for="(checked, prop) in config.booleanProps" :key="prop" />
-              <!-- not calendar props: switch the min/max, disabled-dates, day slot and day-class examples on and off -->
-              <bc-checkbox :block="false" v-model:checked="config.demoOptions[option]" :label="option" v-for="(checked, option) in config.demoOptions" :key="option" />
+            <bc-grid-col v-for="(checked, prop) in config.booleanProps" :key="prop" :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox :block="false" v-model:checked="config.booleanProps[prop]" :label="prop" />
+            </bc-grid-col>
+            <!-- not calendar props: switch the min/max, disabled-dates, day slot and day-class examples on and off -->
+            <bc-grid-col v-for="(checked, option) in config.demoOptions" :key="option" :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox :block="false" v-model:checked="config.demoOptions[option]" :label="option" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>
@@ -92,22 +94,24 @@
       <!-- range selection: same appearance settings as above, presets set the value from outside -->
       <flat-card :margin="['mt-4', 'mb-4']">
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.calendar" v-model:value="config.range.months" label="months" :items="mapToDropdownArray(config.range.monthsOptions)" :visible-items="config.range.monthsOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.calendar" v-model:value="config.range.monthsBefore" label="months-before" :items="mapToDropdownArray(config.range.monthsBeforeOptions)" :visible-items="config.range.monthsBeforeOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.expand" v-model:value="config.range.minRange" label="min-range" :items="mapToDropdownArray(config.range.minRangeOptions)" :visible-items="config.range.minRangeOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.collapse" v-model:value="config.range.maxRange" label="max-range" :items="mapToDropdownArray(config.range.maxRangeOptions)" :visible-items="config.range.maxRangeOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox :block="false" v-model:checked="config.range.allowDisabledInRange" label="allow-disabled-in-range" />
-              <!-- not a calendar prop: disabled weekends, to try ranges across disabled dates -->
+            </bc-grid-col>
+            <!-- not a calendar prop: disabled weekends, to try ranges across disabled dates -->
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox :block="false" v-model:checked="config.range.disabledWeekends" label="disabled-weekends" />
             </bc-grid-col>
           </bc-grid>

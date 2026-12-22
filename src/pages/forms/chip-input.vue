@@ -3,29 +3,31 @@
     <bc-grid-col :span="12">
       <flat-card :margin="['mb-4']">
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="config.fontSize" label="font-size" :items="mapToDropdownArray(getSizes)" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.badge" v-model:value="config.max" label="max" :items="mapToDropdownArray(config.maxOptions)" :visible-items="config.maxOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.wrap" v-model:value="config.separators" label="separators" :items="mapToDropdownArray(Object.keys(config.separatorOptions))" :visible-items="Object.keys(config.separatorOptions).length" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
             </bc-grid-col>
-            <bc-grid-col :class="['p-1', 'align-content-center', 'text-center']">
-              <bc-checkbox :block="false" v-model:checked="config.booleanProps[prop]" :label="prop" v-for="(checked, prop) in config.booleanProps" :key="prop" />
-              <!-- not chip input props: these switch the label, hint and validate examples on and off -->
-              <bc-checkbox :block="false" v-model:checked="config.demoOptions[option]" :label="option" v-for="(checked, option) in config.demoOptions" :key="option" />
+            <bc-grid-col v-for="(checked, prop) in config.booleanProps" :key="prop" :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox :block="false" v-model:checked="config.booleanProps[prop]" :label="prop" />
+            </bc-grid-col>
+            <!-- not chip input props: these switch the label, hint and validate examples on and off -->
+            <bc-grid-col v-for="(checked, option) in config.demoOptions" :key="option" :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox :block="false" v-model:checked="config.demoOptions[option]" :label="option" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>

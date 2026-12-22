@@ -28,6 +28,26 @@
       "margin": []
     }],
     "offset": 4,
+    "fill": false,
+    "gutter": ["2"],
+    "gutters": ["0", "1", "2", "3"],
+    "align": ["stretch"],
+    "aligns": ["stretch", "start", "center", "end", "baseline"],
+    "justify": ["start"],
+    "justifies": ["start", "center", "end", "between", "around", "evenly"],
+    "spans": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+    "boxColors": ["teal", "indigo", "pink", "cyan", "purple", "light-green", "blue", "deep-purple", "lime", "red"],
+    "boxPaddings": ["p-2", "p-5", "p-3", "p-4"],
+    "alignedColumns": [{
+      "color": "teal",
+      "padding": "p-2"
+    }, {
+      "color": "indigo",
+      "padding": "p-5"
+    }, {
+      "color": "pink",
+      "padding": "p-3"
+    }],
     "colColor": "grey",
     "equalColumns": [{
       "cols": 12,
@@ -105,7 +125,11 @@
   "documentation": {
     "bc-grid": {
       "props": {
-        "no-gutter": ["Boolean", false, true, "Column gutter"],
+        "align": ["String", false, "undefined", "Vertical alignment of the columns in a row: <code>start</code>, <code>center</code>, <code>end</code>, <code>stretch</code> or <code>baseline</code>. E.g. <code>end</code> lines up a checkbox with the fields of the dropdowns next to it"],
+        "fill": ["Boolean", false, false, "The columns share the row equally and fill it, whatever their own sizes (<code>span</code>, <code>xl</code> to <code>xs</code>), on every screen size"],
+        "gutter": ["Number | String", false, "undefined", "Space between the columns, <code>0</code> to <code>3</code> (<code>0</code>, <code>0.25rem</code>, <code>0.5rem</code>, <code>1rem</code>): the columns are padded and the grid stays flush with its container. Wins over <code>no-gutter</code>; a padding class on a column wins over it. Grids stacked as rows need <code>mt-1</code> to <code>mt-3</code> (the gutter's value) on every grid after the first, or their columns touch"],
+        "justify": ["String", false, "undefined", "Horizontal distribution of columns narrower than the row: <code>start</code>, <code>center</code>, <code>end</code>, <code>between</code>, <code>around</code> or <code>evenly</code>"],
+        "no-gutter": ["Boolean", false, true, "No space between the columns. <code>false</code> without <code>gutter</code> is <code>gutter=\"2\"</code>"],
         "wrap": ["Boolean", false, true, "Wrap columns"]
       },
       "slots": {

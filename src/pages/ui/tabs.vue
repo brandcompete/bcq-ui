@@ -3,19 +3,35 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['tabs-demo-dropdowns', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.bold" v-model:value="config.fontWeight" label="font-weight" :items="mapToDropdownArray(getWeights)" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(getSizes)" />
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
-            <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
-            <bc-dropdown :icon="$icons.placement" v-model:value="config.placement" label="placement" :items="mapToDropdownArray(placements)" :visible-items="placements.length" />
-          </bc-container>
-          <bc-container :class="['p-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.compact" label="compact" :block="false" />
-            <bc-checkbox v-model:checked="config.uppercase" label="uppercase" :block="false" />
-            <bc-checkbox v-model:checked="config.vertical" label="vertical" :block="false" />
-            <bc-checkbox v-model:checked="config.swipeable" label="swipeable" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.bold" v-model:value="config.fontWeight" label="font-weight" :items="mapToDropdownArray(getWeights)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(getSizes)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.placement" v-model:value="config.placement" label="placement" :items="mapToDropdownArray(placements)" :visible-items="placements.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox v-model:checked="config.compact" label="compact" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.uppercase" label="uppercase" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.vertical" label="vertical" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.swipeable" label="swipeable" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-tabs
           v-model:default-tab="config.defaultTab"
@@ -126,12 +142,3 @@ export default {
   }
 }
 </script>
-<style>
-/* the five dropdowns on one row, wrapping on narrow screens */
-.tabs-demo-dropdowns
-{
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-}
-</style>

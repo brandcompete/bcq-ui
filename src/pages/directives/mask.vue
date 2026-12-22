@@ -1,6 +1,5 @@
 <template>
   <bc-grid v-if="config">
-    <code-files :code-files="config.codeFiles" />
     <!-- plain inputs with v-model and v-mask, each with its bound value and the mask-complete state -->
     <bc-grid-col :span="12">
       <flat-card>
@@ -23,6 +22,7 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
 <script>

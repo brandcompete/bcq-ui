@@ -1,10 +1,13 @@
 <template>
   <bc-grid v-if="config">
-    <code-files :code-files="config.codeFiles" />
     <bc-grid-col :span="12" :key="key">
       <flat-card>
         <toolbar :divider="false" :margin="[]">
-          <bc-checkbox v-model:checked="config.blur.blurred" label="v-blur applied" :block="false" />
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.blur.blurred" label="v-blur applied" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-grid v-if="config">
           <bc-grid-col :span="6" :class="['p-1']" v-for="(lorem, index) in config.lorems">
@@ -41,6 +44,7 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
 <script>

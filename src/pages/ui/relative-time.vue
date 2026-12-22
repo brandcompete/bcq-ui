@@ -3,17 +3,29 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['relative-time-demo-dropdowns', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.language" v-model:value="config.locale" label="locale" :items="mapToDropdownArray(config.locales)" :visible-items="config.locales.length" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.formatStyle" label="format-style" :items="mapToDropdownArray(config.formatStyles)" :visible-items="config.formatStyles.length" />
-            <bc-dropdown :icon="$icons.variant" v-model:value="config.numeric" label="numeric" :items="mapToDropdownArray(config.numerics)" :visible-items="config.numerics.length" />
-            <bc-dropdown :icon="$icons.history" v-model:value="config.minUnit" label="min-unit" :items="mapToDropdownArray(config.units)" :visible-items="config.units.length" />
-            <bc-dropdown :icon="$icons.history" v-model:value="config.maxUnit" label="max-unit" :items="mapToDropdownArray(config.units)" :visible-items="config.units.length" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.absolute" label="absolute-after-days: 30" :block="false" />
-            <bc-checkbox v-model:checked="config.justNowOff" label="just-now: 0" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.language" v-model:value="config.locale" label="locale" :items="mapToDropdownArray(config.locales)" :visible-items="config.locales.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.formatStyle" label="format-style" :items="mapToDropdownArray(config.formatStyles)" :visible-items="config.formatStyles.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.variant" v-model:value="config.numeric" label="numeric" :items="mapToDropdownArray(config.numerics)" :visible-items="config.numerics.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.history" v-model:value="config.minUnit" label="min-unit" :items="mapToDropdownArray(config.units)" :visible-items="config.units.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.history" v-model:value="config.maxUnit" label="max-unit" :items="mapToDropdownArray(config.units)" :visible-items="config.units.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox v-model:checked="config.absolute" label="absolute-after-days: 30" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.justNowOff" label="just-now: 0" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['relative-time-demo-list', 'p-3']">
           <template v-for="item in samples" :key="item.label">
@@ -129,29 +141,6 @@ export default {
 }
 </script>
 <style>
-.relative-time-demo-dropdowns
-{
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-@media (max-width: 992px)
-{
-  .relative-time-demo-dropdowns
-  {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 576px)
-{
-  .relative-time-demo-dropdowns
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .relative-time-demo-list
 {
   display: grid;

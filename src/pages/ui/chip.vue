@@ -3,20 +3,26 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="config.fontSize" label="font-size" :items="mapToDropdownArray(getSizes)" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
               <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
               <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['align-content-center', 'p-1', 'text-center']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.showIcon" label="icon" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.dismissible" label="dismissible" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.uppercase" label="uppercase" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.block" label="block" :block="false" />
             </bc-grid-col>
           </bc-grid>

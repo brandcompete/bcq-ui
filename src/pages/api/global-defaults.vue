@@ -3,20 +3,18 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="12" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.locale" label="locale" v-model:value="locale" :items="mapToDropdownArray(getLocales)" :visible-items="mapToDropdownArray(getLocales).length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="12" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
               <bc-dropdown label="'*': roundness" v-model:value="roundness" :items="mapToDropdownArray(config.roundness)" :visible-items="config.roundness.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="12" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
               <bc-dropdown label="BcTextField: size" v-model:value="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="12" :xs="12" :class="['p-1', 'text-center']">
-              <!-- an empty label line above, as the dropdowns have, so the switch sits at the height of their fields -->
-              <bc-text-field-label :text="'\u00a0'" aria-hidden="true" />
-              <bc-switcher v-model:checked="german" label="German texts" :class="['white-space-nowrap', 'py-1']" />
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox v-model:checked="german" label="German texts" :block="false" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>

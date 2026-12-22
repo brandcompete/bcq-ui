@@ -3,24 +3,36 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.bold" v-model:value="config.labelFontWeight" label="label-font-weight" :items="mapToDropdownArray(getWeights)" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
             </bc-grid-col>
             <!-- the formats offered by the format dropdown (the value's own format is always listed) -->
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12">
               <bc-dropdown :icon="$icons.color" v-model:value="config.formats" label="formats" multiple :items="mapToDropdownArray(config.allFormats)" :visible-items="config.allFormats.length" :disabled="!config.allowFormatChange" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1', 'text-center']">
+            <bc-grid-col :xl="3" :lg="3" :md="4" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.allowFormatChange" label="allow-format-change" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="4" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.alpha" label="alpha" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="4" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.eyeDropper" label="eye-dropper" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="4" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.showSwatches" label="swatches" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="4" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.showIcon" label="icon" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="4" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.label" label="label" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="4" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.labelsUppercase" label="labels-uppercase" :block="false" />
             </bc-grid-col>
           </bc-grid>

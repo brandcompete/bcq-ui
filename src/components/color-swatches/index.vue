@@ -10,9 +10,7 @@
     </bc-grid>
     <bc-grid v-if="toolbar">
       <bc-grid-col :span="12">
-        <toolbar :divider="true" :title="false" :margin="[]">
-          <bc-checkbox v-model:checked="viewCssClassNames" :block="false" :label="getLang.viewCssClassNames" />
-        </toolbar>
+        <bc-checkbox v-model:checked="viewCssClassNames" :block="false" :label="getLang.viewCssClassNames" />
       </bc-grid-col>
     </bc-grid>
     <bc-grid v-for="color in colors" :key="color">

@@ -3,19 +3,23 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12">
               <bc-dropdown :icon="$icons.orientation" label="orientation" v-model:value="config.orientation" :items="mapToDropdownArray(config.orientations)" :visible-items="config.orientations.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12">
               <bc-dropdown :icon="$icons.variant" label="selection-mode" v-model:value="config.selectionMode" :items="mapToDropdownArray(config.selectionModes)" :visible-items="config.selectionModes.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(getSizes)" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['align-content-center', 'text-center', 'p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.collapsible" label="collapsible" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.avatars" label="avatars" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.pannable" label="pannable" :block="false" />
             </bc-grid-col>
           </bc-grid>

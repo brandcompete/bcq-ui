@@ -24,9 +24,7 @@
       "title": "runnable-example",
       "language": "xml",
       "stackblitz": true,
-      "margin": [
-        "mb-0"
-      ]
+      "margin": []
     }],
     "size": [
       "sm"

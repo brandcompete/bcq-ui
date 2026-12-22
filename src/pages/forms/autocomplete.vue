@@ -3,21 +3,41 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['autocomplete-demo-dropdowns', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
-            <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled, inert or readonly" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
-            <bc-dropdown :icon="$icons.search" v-model:value="config.minChars" label="min-chars" :items="mapToDropdownArray(config.minCharsOptions)" :visible-items="config.minCharsOptions.length" />
-            <bc-dropdown :icon="$icons.filter" v-model:value="config.maxResults" label="max-results" :items="mapToDropdownArray(config.maxResultsOptions)" :visible-items="config.maxResultsOptions.length" />
-            <bc-dropdown :icon="$icons.clock" v-model:value="config.debounce" label="debounce (ms)" :items="mapToDropdownArray(config.debounceOptions)" :visible-items="config.debounceOptions.length" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.label" label="label" :block="false" />
-            <bc-checkbox v-model:checked="config.hint" label="hint" :block="false" />
-            <bc-checkbox v-model:checked="config.clearable" label="clearable" :block="false" />
-            <bc-checkbox v-model:checked="config.highlight" label="highlight" :block="false" />
-            <bc-checkbox v-model:checked="config.autoSelectFirst" label="auto-select-first" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled, inert or readonly" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.search" v-model:value="config.minChars" label="min-chars" :items="mapToDropdownArray(config.minCharsOptions)" :visible-items="config.minCharsOptions.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.filter" v-model:value="config.maxResults" label="max-results" :items="mapToDropdownArray(config.maxResultsOptions)" :visible-items="config.maxResultsOptions.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.clock" v-model:value="config.debounce" label="debounce (ms)" :items="mapToDropdownArray(config.debounceOptions)" :visible-items="config.debounceOptions.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.label" label="label" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.hint" label="hint" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.clearable" label="clearable" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.highlight" label="highlight" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.autoSelectFirst" label="auto-select-first" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-grid>
           <bc-grid-col v-for="field in fields" :key="field.key" :xl="6" :lg="6" :md="12" :sm="12" :xs="12" :class="['p-1']">
@@ -241,21 +261,6 @@ export default {
 }
 </script>
 <style>
-.autocomplete-demo-dropdowns
-{
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (max-width: 576px)
-{
-  .autocomplete-demo-dropdowns
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .autocomplete-demo-item
 {
   display: flex;

@@ -16,8 +16,10 @@
             <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['px-1', 'pb-2']">
               <bc-slider v-model:value="config.limit" :label="makeSliderLabel('limit', 'limit')" color="discovery" :step="1" :min-max-labels="true" :min="0" :max="config.groups[0].items.length" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox @update:checked="updateKey" v-model:checked="config.tile" label="tile" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox v-model:checked="config.status" label="status" :block="false" />
             </bc-grid-col>
           </bc-grid>

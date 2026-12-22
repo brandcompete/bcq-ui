@@ -1,19 +1,16 @@
 <template>
   <bc-grid v-if="config">
-    <code-files :code-files="config.codeFiles" />
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-table-layout y-align="middle" :class="['mb-2']">
-            <bc-table-layout-row>
-              <bc-table-layout-cell :class="['w-full', 'px-1']">
-                <bc-text-field v-model:value="search" :placeholder="getLang.searchFlags(config.flags.length)" :icon-left="$icons.search" />
-              </bc-table-layout-cell>
-              <bc-table-layout-cell :class="['px-1']">
-                <bc-checkbox v-model:checked="config.square" label="square" :block="false" />
-              </bc-table-layout-cell>
-            </bc-table-layout-row>
-          </bc-table-layout>
+          <bc-grid :gutter="1" :class="['align-items-center', 'mb-2']">
+            <bc-grid-col :xl="9" :lg="9" :md="9" :sm="8" :xs="12">
+              <bc-text-field v-model:value="search" :placeholder="getLang.searchFlags(config.flags.length)" :icon-left="$icons.search" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.square" label="square" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
           <bc-alert :dismissible="false" v-if="!flags.length" :icon="$icons.alert" variant="soft" color="caution" :class="['m-1', 'my-2']">
             <p :class="['font-bold']">{{ getLang.noFlagsFound }}</p>
             <p :class="['opacity-75']">{{ getLang.tryDifferentSearch }}</p>
@@ -36,6 +33,7 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
 <script>

@@ -3,17 +3,29 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['marquee-demo-controls', 'px-1', 'pb-2']">
-            <bc-slider v-model:value="config.speed" :label="makeSliderLabel('speed', 'speed')" :min="0" :max="200" :step="5" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.gap" label="gap" :items="mapToDropdownArray(config.gaps)" :visible-items="config.gaps.length" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.fadeSize" label="fade-size" :items="mapToDropdownArray(config.fadeSizes)" :visible-items="config.fadeSizes.length" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.reverse" label="reverse" :block="false" />
-            <bc-checkbox v-model:checked="config.paused" label="paused" :block="false" />
-            <bc-checkbox v-model:checked="config.pauseOnHover" label="pause-on-hover" :block="false" />
-            <bc-checkbox v-model:checked="config.fade" label="fade" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12">
+              <bc-slider v-model:value="config.speed" :label="makeSliderLabel('speed', 'speed')" :min="0" :max="200" :step="5" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.gap" label="gap" :items="mapToDropdownArray(config.gaps)" :visible-items="config.gaps.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.fadeSize" label="fade-size" :items="mapToDropdownArray(config.fadeSizes)" :visible-items="config.fadeSizes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.reverse" label="reverse" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.paused" label="paused" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.pauseOnHover" label="pause-on-hover" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.fade" label="fade" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['py-4']">
           <bc-marquee
@@ -112,22 +124,6 @@ export default {
 }
 </script>
 <style>
-.marquee-demo-controls
-{
-  display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: end;
-}
-
-@media (max-width: 576px)
-{
-  .marquee-demo-controls
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .marquee-demo-rows
 {
   display: grid;

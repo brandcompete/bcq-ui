@@ -3,18 +3,20 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'align-content-center']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['align-content-center']">
               <bc-dropdown :icon="$icons.disabled" v-tooltip="{text: 'disabled or inert'}" v-model:value="config.disabledOptionsDropdownSelection" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'align-content-center']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['align-content-center']">
               <bc-btn block roundness="sm" :icon-left="$icons.expand" color="discovery" size="sm" @click="expandAll">expand all</bc-btn>
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1', 'align-content-center']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['align-content-center']">
               <bc-btn block roundness="sm" :icon-left="$icons.collapse" color="discovery" size="sm" @click="collapseAll">collapse all</bc-btn>
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['align-content-center', 'p-1', 'text-center']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.icon" label="icon" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.multiple" label="multiple" :block="false" />
             </bc-grid-col>
           </bc-grid>

@@ -736,6 +736,8 @@ export default {
     init () {
       this.getPageMeta('/index').then(data => {
         this.config = data.config
+        // the title and description of the home page: page-title, which sets them on the other pages, isn't shown here
+        this.setDocumentMeta(data.meta)
       })
       this.$http(`/code/install-bcq-ui-cli.md?${this.rnd()}`).then(response => {
         this.terminalLines = toTerminalLines(response.data)

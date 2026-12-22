@@ -3,21 +3,41 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['carousel-demo-dropdowns', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
-            <bc-dropdown :icon="$icons.animation" v-model:value="config.transition" label="transition" :items="mapToDropdownArray(config.transitions)" :visible-items="config.transitions.length" />
-            <bc-dropdown :icon="$icons.clock" v-model:value="config.interval" label="interval" :items="mapToDropdownArray(config.intervals)" :visible-items="config.intervals.length" />
-            <bc-dropdown :icon="$icons.badge" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnesses)" :visible-items="config.roundnesses.length" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.arrows" label="arrows" :block="false" />
-            <bc-checkbox v-model:checked="config.dots" label="dots" :block="false" />
-            <bc-checkbox v-model:checked="config.dotsInside" label="dots-inside" :block="false" />
-            <bc-checkbox v-model:checked="config.loop" label="loop" :block="false" />
-            <bc-checkbox v-model:checked="config.autoplay" label="autoplay" :block="false" />
-            <bc-checkbox v-model:checked="config.pauseOnHover" label="pause-on-hover" :block="false" />
-            <bc-checkbox v-model:checked="config.swipe" label="swipe" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.animation" v-model:value="config.transition" label="transition" :items="mapToDropdownArray(config.transitions)" :visible-items="config.transitions.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.clock" v-model:value="config.interval" label="interval" :items="mapToDropdownArray(config.intervals)" :visible-items="config.intervals.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.badge" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnesses)" :visible-items="config.roundnesses.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.arrows" label="arrows" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.dots" label="dots" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.dotsInside" label="dots-inside" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.loop" label="loop" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.autoplay" label="autoplay" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.pauseOnHover" label="pause-on-hover" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.swipe" label="swipe" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['p-3']">
           <bc-carousel
@@ -119,14 +139,6 @@ export default {
 }
 </script>
 <style>
-/* the four dropdowns on one row, wrapping on narrow screens */
-.carousel-demo-dropdowns
-{
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-}
-
 .carousel-demo-image
 {
   object-fit: cover;

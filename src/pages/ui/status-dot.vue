@@ -3,15 +3,23 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['status-dot-demo-controls', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :items="colorItems" :visible-items="colorItems.length" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.pulse" label="pulse" :block="false" />
-            <bc-checkbox v-model:checked="config.ring" label="ring" :block="false" />
-            <bc-checkbox v-model:checked="config.showLabel" label="show-label" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :items="colorItems" :visible-items="colorItems.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.pulse" label="pulse" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.ring" label="ring" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.showLabel" label="show-label" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['p-4', 'flex', 'flex-wrap', 'justify-content-center', 'status-dot-demo-row']">
           <bc-status-dot
@@ -96,22 +104,6 @@ export default {
 }
 </script>
 <style>
-.status-dot-demo-controls
-{
-  display: grid;
-  gap: 8px 16px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: end;
-}
-
-@media (max-width: 576px)
-{
-  .status-dot-demo-controls
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* stripes behind the dots: the ring is a gap in the card's color, seen only over something */
 .status-dot-demo-row
 {

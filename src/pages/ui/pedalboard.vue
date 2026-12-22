@@ -3,26 +3,56 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['stomp-box-demo-dropdowns', 'stomp-box-demo-dropdowns-4', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.surface" label="surface" :items="surfaceItems" :visible-items="surfaceItems.length" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
-            <bc-dropdown :icon="$icons.animation" v-model:value="config.direction" label="direction" :items="mapToDropdownArray(config.directions)" :visible-items="config.directions.length" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.emptySlots" label="empty-slots" :items="mapToDropdownArray(emptySlotCounts)" :visible-items="9" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.reorderable" label="reorderable" :block="false" />
-            <bc-checkbox v-model:checked="config.removable" label="removable" :block="false" />
-            <bc-checkbox v-model:checked="config.signalFlow" label="signal-flow" :block="false" />
-            <bc-checkbox v-model:checked="config.unpluggable" label="unpluggable" :block="false" />
-            <bc-checkbox v-model:checked="config.cables" label="cables" :block="false" />
-            <bc-checkbox v-model:checked="config.endCables" label="end-cables" :block="false" />
-            <bc-checkbox v-model:checked="config.ticks" label="ticks" :block="false" />
-            <bc-checkbox v-model:checked="config.ledTicks" label="led-ticks" :block="false" />
-            <bc-checkbox v-model:checked="config.battleWorn" label="battle-worn" :block="false" />
-            <bc-checkbox v-model:checked="config.inputJack" label="input-jack" :block="false" />
-            <bc-checkbox v-model:checked="config.outputJack" label="output-jack" :block="false" />
-            <bc-checkbox v-model:checked="config.disabled" label="disabled" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.surface" label="surface" :items="surfaceItems" :visible-items="surfaceItems.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.animation" v-model:value="config.direction" label="direction" :items="mapToDropdownArray(config.directions)" :visible-items="config.directions.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.emptySlots" label="empty-slots" :items="mapToDropdownArray(emptySlotCounts)" :visible-items="9" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.reorderable" label="reorderable" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.removable" label="removable" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.signalFlow" label="signal-flow" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.unpluggable" label="unpluggable" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.cables" label="cables" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.endCables" label="end-cables" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.ticks" label="ticks" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.ledTicks" label="led-ticks" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.battleWorn" label="battle-worn" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.inputJack" label="input-jack" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.outputJack" label="output-jack" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.disabled" label="disabled" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <!-- spare pedals: dragged onto the board (into an empty slot or between two pedals), or clicked; removed pedals
              come back here -->
@@ -121,18 +151,32 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['stomp-box-demo-dropdowns', 'stomp-box-demo-dropdowns-3', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.size" v-model:value="config.splitSize" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
-            <bc-dropdown :icon="$icons.animation" v-model:value="config.splitDirection" label="direction" :items="mapToDropdownArray(config.directions)" :visible-items="config.directions.length" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.splitEmptySlots" label="empty-slots" :items="mapToDropdownArray(splitEmptySlotCounts)" :visible-items="9" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.splitReorderable" label="reorderable" :block="false" />
-            <bc-checkbox v-model:checked="config.splitRemovable" label="removable" :block="false" />
-            <bc-checkbox v-model:checked="config.splitSignalFlow" label="signal-flow" :block="false" />
-            <bc-checkbox v-model:checked="config.splitUnpluggable" label="unpluggable" :block="false" />
-            <bc-checkbox v-model:checked="config.splitDisabled" label="disabled" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.splitSize" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-dropdown :icon="$icons.animation" v-model:value="config.splitDirection" label="direction" :items="mapToDropdownArray(config.directions)" :visible-items="config.directions.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.splitEmptySlots" label="empty-slots" :items="mapToDropdownArray(splitEmptySlotCounts)" :visible-items="9" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.splitReorderable" label="reorderable" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.splitRemovable" label="removable" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.splitSignalFlow" label="signal-flow" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.splitUnpluggable" label="unpluggable" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.splitDisabled" label="disabled" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <!-- spare units, a split among them: dragged onto the board (into an empty slot, the chain or a path), or
              clicked (into the selected or first empty slot); removed units come back here -->
@@ -188,11 +232,17 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.artImages" label="image" :block="false" />
-            <bc-checkbox v-model:checked="config.artBattleWorn" label="battle-worn" :block="false" />
-            <bc-checkbox v-model:checked="config.artSignalFlow" label="signal-flow" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.artImages" label="image" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.artBattleWorn" label="battle-worn" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.artSignalFlow" label="signal-flow" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['stomp-box-demo-board', 'py-4']">
           <bc-pedalboard :size="config.size[0]" :columns="3" :signal-flow="config.artSignalFlow" reorderable @reorder="artPedals = $event.order.map(index => artPedals[index])">
@@ -219,12 +269,12 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['stomp-box-demo-dropdowns', 'stomp-box-demo-dropdowns-3', 'px-1', 'pb-2']">
-            <bc-container v-for="picker in colorPickers" :key="picker.key" :class="['text-left']">
+          <bc-grid :gutter="1">
+            <bc-grid-col v-for="picker in colorPickers" :key="picker.key" :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
               <bc-text-field-label :text="picker.label" />
               <bc-color-picker v-model:value="config[picker.key]" label :formats="['hex']" :allow-format-change="false" :alpha="false" block />
-            </bc-container>
-          </bc-container>
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['stomp-box-demo-board', 'p-3']">
           <bc-pedalboard :size="config.size[0]" :columns="3" :cable-color="config.cableColor">
@@ -669,40 +719,5 @@ export default {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-}
-
-.stomp-box-demo-dropdowns
-{
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.stomp-box-demo-dropdowns.stomp-box-demo-dropdowns-3
-{
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.stomp-box-demo-dropdowns.stomp-box-demo-dropdowns-4
-{
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-@media (max-width: 992px)
-{
-  .stomp-box-demo-dropdowns.stomp-box-demo-dropdowns-4
-  {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 576px)
-{
-  .stomp-box-demo-dropdowns,
-  .stomp-box-demo-dropdowns.stomp-box-demo-dropdowns-3,
-  .stomp-box-demo-dropdowns.stomp-box-demo-dropdowns-4
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 </style>

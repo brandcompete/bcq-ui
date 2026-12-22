@@ -2,7 +2,7 @@
   <bc-grid v-if="config">
     <bc-grid-col :span="12">
       <flat-card :margin="['mb-4']">
-        <toolbar :title="false" :divider="false" :margin="[]" :padding="['p-1', 'pt-2']">
+        <toolbar :divider="false" :margin="[]" :padding="['p-1', 'pt-2']">
           <bc-btn @click="init" block roundness="sm" color="discovery" icon-left="chart-line-variant">Re-render</bc-btn>
         </toolbar>
         <bc-grid>

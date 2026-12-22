@@ -3,17 +3,29 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['signature-pad-demo-controls', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.penColor" label="pen-color" :items="mapToDropdownArray(config.penColors)" :visible-items="config.penColors.length" />
-            <bc-dropdown :icon="$icons.image" v-model:value="config.format" label="format" :items="mapToDropdownArray(['png', 'svg', 'jpeg'])" :visible-items="3" />
-            <bc-dropdown :icon="$icons.disabled" v-model:value="config.state" label="disabled, inert or readonly" :items="mapToDropdownArray(config.states)" :visible-items="config.states.length" />
-            <bc-slider v-model:value="config.minWidth" :label="makeSliderLabel('min-width', 'minWidth')" :min="0.5" :max="4" :step="0.5" />
-            <bc-slider v-model:value="config.maxWidth" :label="makeSliderLabel('max-width', 'maxWidth')" :min="1" :max="8" :step="0.5" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.allowTyped" label="allow-typed" :block="false" />
-            <bc-checkbox v-model:checked="config.baseline" label="baseline" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.penColor" label="pen-color" :items="mapToDropdownArray(config.penColors)" :visible-items="config.penColors.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.image" v-model:value="config.format" label="format" :items="mapToDropdownArray(['png', 'svg', 'jpeg'])" :visible-items="3" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.disabled" v-model:value="config.state" label="disabled, inert or readonly" :items="mapToDropdownArray(config.states)" :visible-items="config.states.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-slider v-model:value="config.minWidth" :label="makeSliderLabel('min-width', 'minWidth')" :min="0.5" :max="4" :step="0.5" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-slider v-model:value="config.maxWidth" :label="makeSliderLabel('max-width', 'maxWidth')" :min="1" :max="8" :step="0.5" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.allowTyped" label="allow-typed" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.baseline" label="baseline" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-grid :class="['p-2']">
           <bc-grid-col :xl="7" :lg="7" :md="12" :sm="12" :xs="12" :class="['p-2']">
@@ -116,30 +128,6 @@ export default {
 }
 </script>
 <style>
-.signature-pad-demo-controls
-{
-  display: grid;
-  gap: 8px 16px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: end;
-}
-
-@media (max-width: 1200px)
-{
-  .signature-pad-demo-controls
-  {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 576px)
-{
-  .signature-pad-demo-controls
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* the exported image on a light checkerboard, so a transparent background shows (and dark ink reads in the dark theme) */
 .signature-pad-demo-preview
 {

@@ -12,7 +12,11 @@ To create tables or less complex layouts we recommend that you use our [table-la
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `no-gutter` | Boolean |  | true | Column gutter |
+| `align` | String |  | undefined | Vertical alignment of the columns in a row: `start`, `center`, `end`, `stretch` or `baseline`. E.g. `end` lines up a checkbox with the fields of the dropdowns next to it |
+| `fill` | Boolean |  | false | The columns share the row equally and fill it, whatever their own sizes (`span`, `xl` to `xs`), on every screen size |
+| `gutter` | Number \| String |  | undefined | Space between the columns, `0` to `3` (`0`, `0.25rem`, `0.5rem`, `1rem`): the columns are padded and the grid stays flush with its container. Wins over `no-gutter`; a padding class on a column wins over it. Grids stacked as rows need `mt-1` to `mt-3` (the gutter's value) on every grid after the first, or their columns touch |
+| `justify` | String |  | undefined | Horizontal distribution of columns narrower than the row: `start`, `center`, `end`, `between`, `around` or `evenly` |
+| `no-gutter` | Boolean |  | true | No space between the columns. `false` without `gutter` is `gutter="2"` |
 | `wrap` | Boolean |  | true | Wrap columns |
 
 ### Events

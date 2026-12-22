@@ -3,20 +3,20 @@
     <bc-grid-col v-if="config" :span="12">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.size" @update:value="showDialogBox" v-model:value="config['title-font-size']" label="title-font-size" :items="mapToDropdownArray(getSizes)" />
             </bc-grid-col>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.color" @update:value="showDialogBox" v-model:value="config['title-color']" label="title-color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
-              <bc-checkbox v-for="(checkbox, index) in config.propControls.checkboxes" :key="index" v-model:checked="config[checkbox['model:checked']]" :label="checkbox.label" :block="false" />
+            <bc-grid-col v-for="(checkbox, index) in config.propControls.checkboxes" :key="index" :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config[checkbox['model:checked']]" :label="checkbox.label" :block="false" />
             </bc-grid-col>
-<!--            <bc-grid-col :span="12" :class="['p-1']">-->
+<!--            <bc-grid-col :span="12">-->
 <!--              <component-work-in-progress name="bc-dialog-box" />-->
 <!--            </bc-grid-col>-->
-            <bc-grid-col :span="12" :class="['p-1']">
+            <bc-grid-col :span="12">
               <bc-btn @click="showDialogBox" roundness="sm" icon-left="window-restore" :color="config['title-color'][0]" block :class="['mb-1']">Show Dialog Box</bc-btn>
             </bc-grid-col>
           </bc-grid>

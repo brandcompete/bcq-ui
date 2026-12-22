@@ -3,17 +3,29 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['shortcut-input-demo-dropdowns', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :items="mapToDropdownArray(getUiColors)" :visible-items="mapToDropdownArray(getUiColors).length" />
-            <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :items="mapToDropdownArray(getUiColorVariants)" :visible-items="mapToDropdownArray(getUiColorVariants).length" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
-            <bc-dropdown :icon="$icons.disabled" v-model:value="config.state" label="disabled, inert or readonly" :items="mapToDropdownArray(config.states)" :visible-items="config.states.length" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.clearable" label="clearable" :block="false" />
-            <bc-checkbox v-model:checked="config.requireModifier" label="require-modifier" :block="false" />
-            <bc-checkbox v-model:checked="config.useMod" label="use-mod" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :items="mapToDropdownArray(getUiColors)" :visible-items="mapToDropdownArray(getUiColors).length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :items="mapToDropdownArray(getUiColorVariants)" :visible-items="mapToDropdownArray(getUiColorVariants).length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.disabled" v-model:value="config.state" label="disabled, inert or readonly" :items="mapToDropdownArray(config.states)" :visible-items="config.states.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.clearable" label="clearable" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.requireModifier" label="require-modifier" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.useMod" label="use-mod" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['p-3']">
           <p :class="['text-sm', 'opacity-70', 'mb-3']">{{ getLang.shortcutInputTry }}</p>
@@ -122,29 +134,6 @@ export default {
 }
 </script>
 <style>
-.shortcut-input-demo-dropdowns
-{
-  display: grid;
-  gap: 8px 16px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-@media (max-width: 992px)
-{
-  .shortcut-input-demo-dropdowns
-  {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 576px)
-{
-  .shortcut-input-demo-dropdowns
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* command, field and value in three columns; stacked on phones */
 .shortcut-input-demo-row
 {

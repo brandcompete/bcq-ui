@@ -1,6 +1,5 @@
 <template>
   <bc-grid  v-if="config">
-    <code-files :code-files="config.codeFiles" />
     <bc-grid-col :span="12">
       <flat-card>
         <bc-grid v-for="(ratio, index) in config.ratios" :key="index">
@@ -18,6 +17,7 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
 <script>

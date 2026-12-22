@@ -1,12 +1,13 @@
 <template>
   <bc-grid v-if="config">
-    <code-files :code-files="config.codeFiles" />
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['p-1', 'text-center']">
-            <bc-checkbox :block="false" v-model:checked="archiveDisabled" label="disable Archive" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['text-left']">
+              <bc-checkbox :block="false" v-model:checked="archiveDisabled" label="disable Archive" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['p-4']">
           <bc-container :class="['flex', 'flex-wrap', 'align-items-center', 'gap-2', 'mb-3']">
@@ -23,6 +24,7 @@
         </bc-container>
       </flat-card>
     </bc-grid-col>
+    <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
 <script>

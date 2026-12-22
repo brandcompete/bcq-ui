@@ -3,26 +3,26 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(getSizes)" />
             </bc-grid-col>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.console" v-model:value="config.prompt" label="prompt" :items="mapToDropdownArray(config.prompts)" :visible-items="config.prompts.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['p-1', 'text-left']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.typing" label="typing" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['p-1', 'text-left']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.titleBar" label="title-bar" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['p-1', 'text-left']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.copyable" label="copyable" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['p-1', 'text-left']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.idlePrompt" label="idle-prompt" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1']">
+            <bc-grid-col :span="12">
               <bc-btn :icon-left="$icons.replay" :disabled="!config.typing" :block="true" @click="restart">restart()</bc-btn>
             </bc-grid-col>
           </bc-grid>

@@ -3,26 +3,56 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['knob-demo-dropdowns', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
-            <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
-            <bc-dropdown :icon="$icons.thickness" v-model:value="config.thickness" label="thickness" :items="mapToDropdownArray(config.thicknesses)" :visible-items="config.thicknesses.length" />
-            <bc-dropdown :icon="$icons.animation" v-model:value="config.dragMode" label="drag-mode" :items="mapToDropdownArray(config.dragModes)" :visible-items="config.dragModes.length" />
-            <bc-dropdown :icon="$icons.knob" v-model:value="config.appearance" label="appearance" :items="mapToDropdownArray(config.appearances)" :visible-items="config.appearances.length" />
-            <bc-dropdown :icon="$icons.capColor" v-model:value="config.capColor" label="cap-color" :items="mapToDropdownArray(Object.keys(config.capColors))" :visible-items="Object.keys(config.capColors).length" :disabled="config.appearance[0] !== 'cap'" />
-            <bc-dropdown :icon="$icons.capPointerColor" v-model:value="config.capPointerColor" label="cap-pointer-color" :items="mapToDropdownArray(Object.keys(config.capPointerColors))" :visible-items="Object.keys(config.capPointerColors).length" :disabled="config.appearance[0] !== 'cap'" />
-            <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled, inert or readonly" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.label" label="label" :block="false" />
-            <bc-checkbox v-model:checked="config.hint" label="hint" :block="false" />
-            <bc-checkbox v-model:checked="config.innerLabel" label="inner-label" :block="false" />
-            <bc-checkbox v-model:checked="config.showTicks" label="show-ticks" :block="false" />
-            <bc-checkbox v-model:checked="config.ledTicks" label="led-ticks" :block="false" :disabled="config.appearance[0] !== 'cap'" />
-            <bc-checkbox v-model:checked="config.minMaxLabels" label="min-max-labels" :block="false" />
-            <bc-checkbox v-model:checked="config.wheel" label="wheel" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.thickness" v-model:value="config.thickness" label="thickness" :items="mapToDropdownArray(config.thicknesses)" :visible-items="config.thicknesses.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.animation" v-model:value="config.dragMode" label="drag-mode" :items="mapToDropdownArray(config.dragModes)" :visible-items="config.dragModes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.knob" v-model:value="config.appearance" label="appearance" :items="mapToDropdownArray(config.appearances)" :visible-items="config.appearances.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.capColor" v-model:value="config.capColor" label="cap-color" :items="mapToDropdownArray(Object.keys(config.capColors))" :visible-items="Object.keys(config.capColors).length" :disabled="config.appearance[0] !== 'cap'" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.capPointerColor" v-model:value="config.capPointerColor" label="cap-pointer-color" :items="mapToDropdownArray(Object.keys(config.capPointerColors))" :visible-items="Object.keys(config.capPointerColors).length" :disabled="config.appearance[0] !== 'cap'" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled, inert or readonly" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.label" label="label" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.hint" label="hint" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.innerLabel" label="inner-label" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.showTicks" label="show-ticks" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.ledTicks" label="led-ticks" :block="false" :disabled="config.appearance[0] !== 'cap'" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.minMaxLabels" label="min-max-labels" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.wheel" label="wheel" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-grid>
           <bc-grid-col v-for="item in config.items" :key="item.label" :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
@@ -194,21 +224,6 @@ export default {
 }
 </script>
 <style>
-.knob-demo-dropdowns
-{
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (max-width: 576px)
-{
-  .knob-demo-dropdowns
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* the amp panel: fixed colors in both themes, as a real amp has */
 .knob-demo-amp
 {

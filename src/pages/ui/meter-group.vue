@@ -3,18 +3,18 @@
     <bc-grid-col :span="12">
       <flat-card :margin="['mb-4']">
         <toolbar :margin="[]" :divider="false">
-          <bc-grid :class="['text-center']">
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['px-1', 'align-content-center']">
-              <bc-checkbox v-model:checked="config.labelsUppercase" :disabled="!config.labelAndHint" label="labels-uppercase" :block="false" :class="['mt-4']" />
-            </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['px-1', 'align-content-center']">
-              <bc-checkbox v-model:checked="config.labelAndHint" label="label and hint" :block="false" :class="['mt-4']" />
-            </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['px-1', 'align-content-center']">
-              <bc-checkbox v-model:checked="config.clickable" label="clickable" :block="false" :class="['mt-4']" />
-            </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['px-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="config.meterLabelSize" label="meter-label-size" :items="mapToDropdownArray(getSizes)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox v-model:checked="config.labelsUppercase" :disabled="!config.labelAndHint" label="labels-uppercase" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox v-model:checked="config.labelAndHint" label="label and hint" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox v-model:checked="config.clickable" label="clickable" :block="false" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>

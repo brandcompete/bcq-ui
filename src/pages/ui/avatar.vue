@@ -1,21 +1,22 @@
 <template>
   <bc-grid v-if="config">
-    <code-files :code-files="config.codeFiles" />
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['px-1', 'pb-2']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
               <bc-dropdown label="color" :icon="$icons.color" v-model:value="config.color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['px-1', 'pb-2']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
               <bc-dropdown label="variant" :icon="$icons.variant" v-model:value="config.variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['px-1', 'pb-2']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
               <bc-dropdown label="status" :icon="$icons.status" v-model:value="config.status" :visible-items="config.statuses.length" :items="mapToDropdownArray(config.statuses)" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1', 'align-content-center', 'text-center']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.tile" label="tile" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.statusPulse" label="status-props: { pulse }" :block="false" />
             </bc-grid-col>
           </bc-grid>
@@ -49,6 +50,7 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
 <script>

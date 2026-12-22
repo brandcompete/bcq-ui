@@ -3,18 +3,32 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['image-compare-demo-controls', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
-            <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
-            <bc-dropdown :icon="$icons.roundness" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnesses)" :visible-items="config.roundnesses.length" />
-            <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
-            <bc-slider v-model:value="config.position" :label="makeSliderLabel('position', 'position')" :min="0" :max="100" :step="1" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.vertical" label="vertical" :block="false" />
-            <bc-checkbox v-model:checked="config.followPointer" label="follow-pointer" :block="false" />
-            <bc-checkbox v-model:checked="config.showLabels" label="show-labels" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.roundness" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnesses)" :visible-items="config.roundnesses.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-slider v-model:value="config.position" :label="makeSliderLabel('position', 'position')" :min="0" :max="100" :step="1" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox v-model:checked="config.vertical" label="vertical" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox v-model:checked="config.followPointer" label="follow-pointer" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox v-model:checked="config.showLabels" label="show-labels" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['p-3']">
           <!-- the same photo twice: the before side through a filter (the before slot) -->
@@ -110,30 +124,6 @@ export default {
 }
 </script>
 <style>
-.image-compare-demo-controls
-{
-  display: grid;
-  gap: 8px 16px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: end;
-}
-
-@media (max-width: 992px)
-{
-  .image-compare-demo-controls
-  {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 576px)
-{
-  .image-compare-demo-controls
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .image-compare-demo-main
 {
   max-width: 900px;

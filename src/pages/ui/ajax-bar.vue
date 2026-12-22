@@ -3,16 +3,26 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['ajax-bar-demo-dropdowns', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
-            <bc-dropdown :icon="$icons.thickness" v-model:value="config.height" label="height" :items="mapToDropdownArray(config.heights)" :visible-items="config.heights.length" />
-            <bc-dropdown :icon="$icons.position" v-model:value="config.position" label="position" :items="mapToDropdownArray(config.positions)" :visible-items="config.positions.length" />
-            <bc-dropdown :icon="$icons.delay" v-model:value="config.skipDelay" label="skip-delay" :items="mapToDropdownArray(config.skipDelays)" :visible-items="config.skipDelays.length" />
-            <bc-dropdown :icon="$icons.animation" v-model:value="config.speed" label="speed" :items="mapToDropdownArray(config.speeds)" :visible-items="config.speeds.length" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.reversed" label="reversed" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.thickness" v-model:value="config.height" label="height" :items="mapToDropdownArray(config.heights)" :visible-items="config.heights.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.position" v-model:value="config.position" label="position" :items="mapToDropdownArray(config.positions)" :visible-items="config.positions.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.delay" v-model:value="config.skipDelay" label="skip-delay" :items="mapToDropdownArray(config.skipDelays)" :visible-items="config.skipDelays.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.animation" v-model:value="config.speed" label="speed" :items="mapToDropdownArray(config.speeds)" :visible-items="config.speeds.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox v-model:checked="config.reversed" label="reversed" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <!-- a small browser window: the bar sits in it (fixed off, driven through its methods, not the event bus) -->
         <bc-container :class="['ajax-bar-demo-window', 'relative', 'overflow-hidden', 'border-round-md', 'mb-3']">
@@ -125,29 +135,6 @@ export default {
 }
 </script>
 <style>
-.ajax-bar-demo-dropdowns
-{
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-@media (max-width: 992px)
-{
-  .ajax-bar-demo-dropdowns
-  {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 576px)
-{
-  .ajax-bar-demo-dropdowns
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .ajax-bar-demo-window
 {
   height: 220px;

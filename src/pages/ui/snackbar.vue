@@ -3,17 +3,17 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1', 'align-content-center', 'text-center']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown @update:value="showSnackbar" :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
             </bc-grid-col>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown @update:value="showSnackbar" :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['align-content-center', 'text-center', 'p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['align-content-end', 'text-left']">
               <bc-checkbox v-model:checked="config.autoClose" :label="`autoCloseDelay: ${config.autoCloseDelay}`" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['align-content-center', 'text-center', 'p-1', 'pb-0']">
+            <bc-grid-col :span="12" :class="['align-content-center', 'text-center', 'pb-0']">
               <bc-btn block roundness="sm" @click="showSnackbar" :icon-left="config.showSnackbarBtn.iconLeft" :color="config.showSnackbarBtn.color">{{ config.showSnackbarBtn.label }}</bc-btn>
             </bc-grid-col>
           </bc-grid>

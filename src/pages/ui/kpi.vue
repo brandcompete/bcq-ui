@@ -3,15 +3,17 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
             </bc-grid-col>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.locale" v-model:value="config.locale" label="locale" :visible-items="mapToDropdownArray(getLocales).length" :items="mapToDropdownArray(getLocales)" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['align-content-center', 'text-center', 'p-1']">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.labelIcon" label="label-icon" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.labelDivider" label="label-divider" :block="false" />
             </bc-grid-col>
           </bc-grid>

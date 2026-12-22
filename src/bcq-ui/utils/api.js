@@ -1,3 +1,4 @@
+import { shallowReactive } from 'vue'
 import { appEmitter } from './emitter.js'
 
 // the events $bcq emits; the components listening to them must be on the page (usually once, in App.vue)
@@ -17,6 +18,8 @@ const toOptions = (value, key) => typeof value === 'string' ? { [key]: value } :
 // (an app may replace $emitter after app.use()).
 export function createBcqApi (app) {
   const bus = () => appEmitter(app)
+  // the theme of the app's <bc-app :dark>, reactive, so isDarkTheme() in a template updates with it
+  const theme = shallowReactive({ dark: false })
   // whether a component listens (with an emitter that has mitt's all map); without one the call would do nothing
   const isHeard = type => {
     const all = bus().all
@@ -73,6 +76,14 @@ export function createBcqApi (app) {
     // await prompt({ title, message, value, label, placeholder, hint, type, rules, ... }): the text, or null
     prompt (options) {
       return ask('prompt', toOptions(options, 'message'), null)
+    },
+    // isDarkTheme() ? 'a' : 'b': whether <bc-app> shows the dark theme (false without a <bc-app>)
+    isDarkTheme () {
+      return theme.dark
+    },
+    // internal: set by <bc-app> whenever its dark prop changes, and to false when it unmounts
+    setDarkTheme (dark) {
+      theme.dark = Boolean(dark)
     }
   }
 }

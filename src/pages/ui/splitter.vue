@@ -3,26 +3,32 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="config.gutterSize" label="gutter-size" :items="mapToDropdownArray(config.gutterSizes)" :visible-items="config.gutterSizes.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1', 'text-center']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.horizontal" label="horizontal" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.lazy" label="lazy" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.pushOtherPanes" label="push-other-panes" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.disabled" label="disabled" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12">
               <bc-btn :icon-left="$icons.replay" :color="config.color[0]" :block="true" @click="$refs.splitter.resetSizes()">resetSizes()</bc-btn>
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-btn :color="config.color[0]" :block="true" @click="togglePane(0)">{{ isCollapsed(0) ? 'expand(0)' : 'collapse(0)' }}</bc-btn>
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-btn :color="config.color[0]" :block="true" @click="togglePane(2)">{{ isCollapsed(2) ? 'expand(2)' : 'collapse(2)' }}</bc-btn>
             </bc-grid-col>
           </bc-grid>

@@ -8,9 +8,7 @@
         <section-md :use-router="false" slug="ui-colors.md" />
       </bc-grid-col>
       <bc-grid-col :span="12">
-        <toolbar :divider="true" :title="false" :margin="[]">
-          <bc-checkbox v-model:checked="viewCssClassNames" :block="false" :label="getLang.viewCssClassNames" />
-        </toolbar>
+        <bc-checkbox v-model:checked="viewCssClassNames" :block="false" :label="getLang.viewCssClassNames" />
       </bc-grid-col>
     </bc-grid>
     <bc-grid v-for="color in getUiColors">

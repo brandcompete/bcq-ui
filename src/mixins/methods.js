@@ -3,6 +3,9 @@ import {
 } from '@/stores/page.js'
 import { copyText } from '../bcq-ui/components/copy-btn/clipboard.js'
 
+// the home page's description from index.html, kept before inner pages replace it (section-md's set-meta-content)
+const HOME_DESCRIPTION = typeof document !== 'undefined' ? (document.querySelector('meta[name="description"]') || { content: '' }).content : ''
+
 const methods = {
   methods: {
     /**
@@ -174,8 +177,15 @@ const methods = {
     setDocumentMeta (data) {
       const appName = this.getConfig.appName
       const metaKeywords = this.getMetaKeywords()
-      document.title = data && this.$route.name !== 'PageIndex' ? `${this.removeForVue(data.pageTitle)} | ${appName}` : appName
-      if (metaKeywords) {
+      const isHome = this.$route.name === 'PageIndex'
+      document.title = data && !isHome ? `${this.removeForVue(data.pageTitle)} | ${appName}` : appName
+      if (isHome) {
+        const metaDescription = this.getMetaDescription()
+        if (metaDescription && HOME_DESCRIPTION) {
+          metaDescription.setAttribute('content', HOME_DESCRIPTION)
+        }
+      }
+      if (metaKeywords && data && data.keywords) {
         metaKeywords.setAttribute('content', data.keywords.join(', '))
       }
     },

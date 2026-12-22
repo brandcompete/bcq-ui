@@ -1,4 +1,10 @@
-<bc-grid :no-gutter="Boolean" :wrap="Boolean">
+<bc-grid
+  :fill="Boolean"
+  :gutter="Number | String"
+  :align="String"
+  :justify="String"
+  :no-gutter="Boolean"
+  :wrap="Boolean">
   <bc-grid-col 
     v-for="col in cols" 
     :span="Number"

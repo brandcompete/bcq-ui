@@ -168,6 +168,20 @@ export default {
         })
       })
     },
+    // event payloads may hold a component instance (e.g. bc-lazy-image's component) or an element: stringifying them
+    // would enumerate the instance's keys, which Vue warns about, so they are logged by name (no angle brackets: the
+    // output is HTML)
+    replaceInstances (key, value) {
+      if (value && typeof value === 'object') {
+        if (value.$ && typeof value.$.uid === 'number') {
+          return `[${value.$options.name || 'component'} instance]`
+        }
+        if (typeof Element !== 'undefined' && value instanceof Element) {
+          return `[${value.tagName.toLowerCase()} element]`
+        }
+      }
+      return value
+    },
     format (data) {
       return data.args.map(arg => {
         let style = ''
@@ -175,7 +189,7 @@ export default {
         const cssClasses = [typeof arg]
         if (typeof arg === 'object') {
           try {
-            value = arg ? JSON.stringify(arg, null, 2)
+            value = arg ? JSON.stringify(arg, this.replaceInstances, 2)
               .replace(/"([^"]+)"\s*:/g, '$1:')
               .replace(/:\s*"([^"]*)"/g, ": '$1'") : 'null'
           } catch {

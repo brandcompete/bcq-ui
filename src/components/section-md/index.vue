@@ -20,12 +20,16 @@ export default {
     return {
       baseCss: 'section-md',
       content: null,
-      ready: false
+      ready: false,
+      routerReady: false
     }
   },
   watch: {
     '$route.path' () {
-      this.getMdFile()
+      // later navigations; the first file loads in init()
+      if (this.routerReady) {
+        this.getMdFile()
+      }
     }
   },
   props: {
@@ -54,10 +58,13 @@ export default {
     }
   },
   methods: {
+    // once the first navigation is done: mounted on an inner page coming from the home page, the route has already
+    // changed and the watcher never fires; on a first visit the route is still the start location until then
     init () {
-      if (this.isHomePageMethod(this.$route.path)) {
+      this.$router.isReady().then(() => {
+        this.routerReady = true
         this.getMdFile()
-      }
+      })
     },
     isHomePageMethod (slug) {
       return slug === '/'

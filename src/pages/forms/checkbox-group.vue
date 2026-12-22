@@ -3,22 +3,26 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :divider="false" :margin="[]">
-          <bc-grid>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.bold" v-model:value="config.labelFontWeight" label="label-font-weight" :items="mapToDropdownArray(getWeights)" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(getSizes)" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.xAlign" v-model:value="config.max" label="max" :items="mapToDropdownArray(config.maxOptions)" :visible-items="config.maxOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.selectAll" label="select-all" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.vertical" label="vertical" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.labelUppercase" label="label-uppercase" :block="false" />
             </bc-grid-col>
           </bc-grid>

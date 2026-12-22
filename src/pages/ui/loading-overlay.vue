@@ -11,16 +11,16 @@
     <bc-grid-col :span="12">
       <flat-card :margin="['mb-4']" :title="config.contained.title">
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.clock" v-model:value="config.contained.delay" label="delay" :items="mapToDropdownArray(config.contained.delayOptions)" :visible-items="config.contained.delayOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.variant" v-model:value="config.contained.blur" label="blur" :items="mapToDropdownArray(config.contained.blurOptions)" :visible-items="config.contained.blurOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="12" :sm="12" :xs="12" :class="['p-1', 'flex', 'flex-wrap', 'align-items-end', 'justify-content-center']">
-              <!-- not props: a message, or a circular progress in the default slot -->
-              <bc-checkbox :block="false" v-model:checked="config.contained.options[option]" :label="option" v-for="(checked, option) in config.contained.options" :key="option" />
+            <!-- not props: a message, or a circular progress in the default slot -->
+            <bc-grid-col v-for="(checked, option) in config.contained.options" :key="option" :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox :block="false" v-model:checked="config.contained.options[option]" :label="option" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>

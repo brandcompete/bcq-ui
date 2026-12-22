@@ -3,12 +3,12 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1', 'align-content-center', 'text-center']">
-              <bc-checkbox v-model:checked="config.noClamping" label="no clamping" :block="false" />
-            </bc-grid-col>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="9" :lg="9" :md="9" :sm="8" :xs="12">
               <bc-dropdown :icon="$icons.clamp" :disabled="config.noClamping" v-model:value="config.lineClamp" :items="lineClamps" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="4" :xs="12" :class="['align-content-center', 'text-left']">
+              <bc-checkbox v-model:checked="config.noClamping" label="no clamping" :block="false" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>

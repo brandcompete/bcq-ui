@@ -3,8 +3,8 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :span="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :span="12">
               <bc-dropdown :icon="$icons.locale" label="locale" v-model:value="locale" :items="mapToDropdownArray(getLocales)" :visible-items="mapToDropdownArray(getLocales).length" />
             </bc-grid-col>
           </bc-grid>

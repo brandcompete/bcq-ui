@@ -1649,6 +1649,11 @@ export interface BcFlagProps {
   width?: string
 }
 export interface BcGridProps {
+  align?: string
+  /** @default false */
+  fill?: boolean
+  gutter?: number | string
+  justify?: string
   /** @default true */
   noGutter?: boolean
   /** @default true */

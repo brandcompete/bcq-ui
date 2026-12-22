@@ -10,6 +10,10 @@
 * Validation: bc-rating, bc-slider, bc-range-slider, bc-knob and bc-color-picker take rules, validate-on, error and validate() like the other form fields; every field says "Checking…" while a slow async rule runs (the checking message, translatable), and validate-debounce waits for a pause in typing before checking
 * bc-rating: name sends the value with a native form submit (a hidden input)
 * bc-chip-input: validateField() checks its rules from code (its validate prop already has the name validate)
+* bc-grid: gutter (0 to 3) spaces the columns evenly, align and justify place them in the row, fill makes them share the row equally; no-gutter="false" now pads the columns as well (it only shifted the grid before)
+* bc-grid-col: a column sized with md:col no longer gets extra padding at that width
+* Utility classes: align-self-auto, -start, -center, -end, -stretch and -baseline (the align self classes repeated the align-items ones)
+* $bcq: isDarkTheme() tells whether bc-app shows the dark theme, reactive in templates ($bcq.isDarkTheme() ? 'a' : 'b')
 * bc-async-form: the invalid event no longer gives the color picker's label as true
 * create-becquerel 1.6.0: a new layout step (--layout) picks the header, left and right sidebars and footer of the app, or no bc-layout at all, so new projects no longer start with empty sidebars and footer, --git initializes a git repository, and importing only the used components is the default answer; the project configurator includes them
 

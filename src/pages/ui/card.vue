@@ -3,19 +3,23 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(['none'].concat(getUiColors))" />
             </bc-grid-col>
-            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="size" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['align-content-center', 'text-center', 'p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.title" label="bc-card-title" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.text" label="bc-card-text" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.actions" label="bc-card-actions" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['align-content-center', 'text-center', 'p-1']">
+            <bc-grid-col :span="12" :class="['align-content-center', 'text-center']">
               <bc-container v-html="getLang.colorAndVariantCanBeSetPerBcCardSubComponent" :class="['font-italic', 'text-xs', 'font-semibold', 'mt-1', 'opacity-75']" />
             </bc-grid-col>
           </bc-grid>

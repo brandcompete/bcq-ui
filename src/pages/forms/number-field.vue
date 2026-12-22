@@ -3,18 +3,32 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['number-field-demo-dropdowns', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.locale" v-model:value="config.locale" label="locale" :items="mapToDropdownArray(config.locales)" :visible-items="config.locales.length" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
-            <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled, inert or readonly" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
-            <bc-dropdown :icon="$icons.controls" v-model:value="config.controls" label="controls" :items="mapToDropdownArray(config.controlsOptions)" :visible-items="config.controlsOptions.length" />
-            <bc-dropdown :icon="$icons.xAlign" v-model:value="config.xAlign" label="x-align" :items="mapToDropdownArray(config.xAlignOptions)" :visible-items="config.xAlignOptions.length" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.label" label="label" :block="false" />
-            <bc-checkbox v-model:checked="config.hint" label="hint" :block="false" />
-            <bc-checkbox v-model:checked="config.clearable" label="clearable" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.locale" v-model:value="config.locale" label="locale" :items="mapToDropdownArray(config.locales)" :visible-items="config.locales.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled, inert or readonly" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.controls" v-model:value="config.controls" label="controls" :items="mapToDropdownArray(config.controlsOptions)" :visible-items="config.controlsOptions.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.xAlign" v-model:value="config.xAlign" label="x-align" :items="mapToDropdownArray(config.xAlignOptions)" :visible-items="config.xAlignOptions.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.label" label="label" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.hint" label="hint" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.clearable" label="clearable" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-grid>
           <bc-grid-col v-for="field in config.fields" :key="field.key" :xl="4" :lg="4" :md="6" :sm="12" :xs="12" :class="['p-1']">
@@ -113,27 +127,3 @@ export default {
   }
 }
 </script>
-<style>
-.number-field-demo-dropdowns
-{
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-@media (max-width: 992px)
-{
-  .number-field-demo-dropdowns
-  {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 576px)
-{
-  .number-field-demo-dropdowns
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-</style>

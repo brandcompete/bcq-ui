@@ -3,22 +3,44 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['system-bar-demo-dropdowns', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.platform" v-model:value="config.platform" label="platform" :items="mapToDropdownArray(config.platforms)" :visible-items="config.platforms.length" />
-            <bc-dropdown :icon="$icons.theme" v-model:value="config.theme" label="theme" :items="mapToDropdownArray(config.themes)" :visible-items="config.themes.length" />
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="colorItems.length" :items="colorItems" />
-            <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
-            <bc-dropdown :icon="$icons.signal" v-model:value="config.signal" label="signal" :items="mapToDropdownArray(config.signals)" :visible-items="config.signals.length" />
-            <bc-dropdown :icon="$icons.battery" v-model:value="config.battery" label="battery" :items="mapToDropdownArray(config.batteries)" :visible-items="config.batteries.length" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.title" label="title" :block="false" />
-            <bc-checkbox v-model:checked="config.buttons" label="buttons" :block="false" />
-            <bc-checkbox v-model:checked="config.buttonsInteractive" label="buttons-interactive" :block="false" />
-            <bc-checkbox v-model:checked="config.maximized" label="maximized" :block="false" />
-            <bc-checkbox v-model:checked="config.wifi" label="wifi" :block="false" />
-            <bc-checkbox v-model:checked="config.charging" label="charging" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.platform" v-model:value="config.platform" label="platform" :items="mapToDropdownArray(config.platforms)" :visible-items="config.platforms.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.theme" v-model:value="config.theme" label="theme" :items="mapToDropdownArray(config.themes)" :visible-items="config.themes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="colorItems.length" :items="colorItems" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.signal" v-model:value="config.signal" label="signal" :items="mapToDropdownArray(config.signals)" :visible-items="config.signals.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.battery" v-model:value="config.battery" label="battery" :items="mapToDropdownArray(config.batteries)" :visible-items="config.batteries.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.title" label="title" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.buttons" label="buttons" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.buttonsInteractive" label="buttons-interactive" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.maximized" label="maximized" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.wifi" label="wifi" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.charging" label="charging" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['system-bar-demo-stage', 'p-3']">
           <div v-if="windowState === 'closed'" :class="['system-bar-demo-closed', 'text-center']">
@@ -153,21 +175,6 @@ export default {
 }
 </script>
 <style>
-.system-bar-demo-dropdowns
-{
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (max-width: 576px)
-{
-  .system-bar-demo-dropdowns
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .system-bar-demo-stage
 {
   display: flex;

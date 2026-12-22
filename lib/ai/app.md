@@ -12,7 +12,7 @@ Make sure you also check the [layout](https://bcq-ui.brandcompete.com/content/la
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `dark` | Boolean |  | true | Toggles between light and dark theme |
+| `dark` | Boolean |  | true | Toggles between light and dark theme; read it anywhere with `this.$bcq.isDarkTheme()` (reactive in templates) |
 | `colors` | Object |  | { 'red': '#f44336', 'pink': '#e91e63', 'purple': '#9c27b0', 'deep-purple': '#673ab7', 'indigo': '#3f51b5', 'blue': '#2196f3', 'light-blue': '#03a9f4', 'cyan': '#00bcd4', 'teal': '#009688', 'green': '#4caf50', 'light-green': '#8bc34a', 'lime': '#cddc39', 'yellow': '#ffeb3b', 'amber': '#ffc107', 'orange': '#ff9800', 'deep-orange': '#ff5722', 'brown': '#795548', 'blue-grey': '#607d8b', 'grey': '#9e9e9e' } | [Colors](https://bcq-ui.brandcompete.com/content/colors/) with modifiers |
 
 ### Events

@@ -3,22 +3,26 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.star" v-model:value="config.featuredPlan" label="featured" :items="mapToDropdownArray(config.featuredPlans)" :visible-items="config.featuredPlans.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.currency" v-model:value="config.currency" label="currency" :items="mapToDropdownArray(config.currencies)" :visible-items="config.currencies.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.locale" v-model:value="config.locale" label="locale" :items="mapToDropdownArray(config.locales)" :visible-items="config.locales.length" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1', 'text-center']">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.showPeriods" label="periods" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.equalHeight" label="equal-height" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.currentPlan" label="starter is the current plan (disabled)" :block="false" />
             </bc-grid-col>
           </bc-grid>

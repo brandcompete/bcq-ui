@@ -10,15 +10,31 @@
             <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['px-1', 'pb-2']">
               <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
             </bc-grid-col>
-            <bc-grid-col :class="['p-1', 'align-content-center', 'text-center']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox v-model:checked="config.showIcon" label="icon" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox v-model:checked="config.showLabel" label="label" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox v-model:checked="config.showHint" label="hint" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox v-model:checked="config.clearable" label="clearable" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox v-model:checked="config.error" label="error" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox v-model:checked="config.searchable" label="searchable" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox v-model:checked="config.fuzzySearch" label="fuzzy-search" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox v-model:checked="config.expanded" label="expanded" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox v-model:checked="config.labelsUppercase" label="labels-uppercase" :block="false" />
             </bc-grid-col>
           </bc-grid>

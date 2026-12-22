@@ -3,18 +3,32 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['particles-demo-controls', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.particles" v-model:value="config.mode" label="mode" :items="mapToDropdownArray(['glow', 'confetti'])" :visible-items="2" />
-            <bc-dropdown :icon="$icons.color" v-model:value="config.colorSet" label="colors" :items="mapToDropdownArray(colorSetNames)" :visible-items="colorSetNames.length" />
-            <bc-slider v-model:value="config.rate" :label="makeSliderLabel('rate', 'rate')" :min="0" :max="40" :step="1" />
-            <bc-slider v-model:value="config.spread" :label="makeSliderLabel('spread', 'spread')" :min="0.2" :max="2" :step="0.1" />
-            <bc-slider v-model:value="config.burstSize" :label="makeSliderLabel('burst-size', 'burstSize')" :min="0" :max="40" :step="1" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.active" label="active" :block="false" />
-            <bc-checkbox v-model:checked="config.bursts" label="bursts" :block="false" />
-            <bc-checkbox v-model:checked="config.rings" label="rings" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.particles" v-model:value="config.mode" label="mode" :items="mapToDropdownArray(['glow', 'confetti'])" :visible-items="2" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.colorSet" label="colors" :items="mapToDropdownArray(colorSetNames)" :visible-items="colorSetNames.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-slider v-model:value="config.rate" :label="makeSliderLabel('rate', 'rate')" :min="0" :max="40" :step="1" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-slider v-model:value="config.spread" :label="makeSliderLabel('spread', 'spread')" :min="0.2" :max="2" :step="0.1" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-slider v-model:value="config.burstSize" :label="makeSliderLabel('burst-size', 'burstSize')" :min="0" :max="40" :step="1" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.active" label="active" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.bursts" label="bursts" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.rings" label="rings" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <div :class="['particles-demo-stage', 'relative', 'overflow-hidden', 'flex', 'align-items-center', 'justify-content-center', 'border-round-md']">
           <bc-particles
@@ -112,30 +126,6 @@ export default {
 }
 </script>
 <style>
-.particles-demo-controls
-{
-  display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: end;
-}
-
-@media (max-width: 992px)
-{
-  .particles-demo-controls
-  {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 576px)
-{
-  .particles-demo-controls
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .particles-demo-stage
 {
   height: 320px;

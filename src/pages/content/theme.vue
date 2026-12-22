@@ -2,7 +2,7 @@
   <bc-grid v-if="config">
     <bc-grid-col :span="12">
       <flat-card>
-        <toolbar :margin="[]" :title="false" :class="['pt-2', 'px-1']" :divider="false">
+        <toolbar :margin="[]" :divider="false">
           <bc-btn block roundness="sm" color="discovery" :icon-left="$icons.theme" @click="toggleAppTheme">{{ getLang.toggleLightDarkTheme }}</bc-btn>
         </toolbar>
       </flat-card>

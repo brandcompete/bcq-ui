@@ -3,18 +3,28 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['pull-to-refresh-demo-dropdowns', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
-            <bc-dropdown :icon="$icons.expand" v-model:value="config.distance" label="distance (px)" :items="mapToDropdownArray(config.distances)" :visible-items="config.distances.length" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.maxDistance" label="max-distance (px)" :items="mapToDropdownArray(config.maxDistances)" :visible-items="config.maxDistances.length" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.mousePull" label="mouse-pull" :block="false" />
-            <bc-checkbox v-model:checked="config.disabled" label="disabled" :block="false" />
-            <bc-btn :class="['ml-2']" size="sm" :disabled="config.disabled" @click="triggerAll">
-              <bc-icon :name="$icons.reload" :size="1.1" :class="['mr-1']" />trigger()
-            </bc-btn>
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-dropdown :icon="$icons.expand" v-model:value="config.distance" label="distance (px)" :items="mapToDropdownArray(config.distances)" :visible-items="config.distances.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.maxDistance" label="max-distance (px)" :items="mapToDropdownArray(config.maxDistances)" :visible-items="config.maxDistances.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.mousePull" label="mouse-pull" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.disabled" label="disabled" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-btn size="sm" :disabled="config.disabled" @click="triggerAll">
+                <bc-icon :name="$icons.reload" :size="1.1" :class="['mr-1']" />trigger()
+              </bc-btn>
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['pull-to-refresh-demo-stage', 'p-3']">
           <div v-for="phone in phones" :key="phone.platform" :class="['pull-to-refresh-demo-phone', `pull-to-refresh-demo-phone-${phone.platform}`]">
@@ -227,21 +237,6 @@ export default {
 }
 </script>
 <style>
-.pull-to-refresh-demo-dropdowns
-{
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (max-width: 576px)
-{
-  .pull-to-refresh-demo-dropdowns
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .pull-to-refresh-demo-stage
 {
   display: flex;

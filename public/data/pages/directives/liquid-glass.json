@@ -31,7 +31,7 @@
       "title": "runnable-example",
       "language": "xml",
       "stackblitz": true,
-      "margin": []
+      "margin": ["mb-4"]
     }],
     "selectedBackground": [
       "/images/misc/stormy-weather-at-freshwater-bay.jpg"

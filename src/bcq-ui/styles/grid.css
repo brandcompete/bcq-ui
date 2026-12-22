@@ -13,6 +13,38 @@
   margin-top: 0;
 }
 
+/* gutters: the columns are padded, the negative margins keep the grid flush with its container */
+
+.grid-gutter-1
+{
+  margin: -0.25rem;
+}
+
+.grid-gutter-1 > *
+{
+  padding: 0.25rem;
+}
+
+.grid-gutter-2
+{
+  margin: -0.5rem;
+}
+
+.grid-gutter-2 > *
+{
+  padding: 0.5rem;
+}
+
+.grid-gutter-3
+{
+  margin: -1rem;
+}
+
+.grid-gutter-3 > *
+{
+  padding: 1rem;
+}
+
 .col
 {
   flex-grow: 1;
@@ -384,9 +416,8 @@
 {
   .md\:col
   {
-    flex-grow:1;
+    flex-grow: 1;
     flex-basis: 0;
-    padding: .5rem
   }
 
   .md\:col-1,.md\:col-fixed
@@ -964,4 +995,12 @@
   {
     margin-left: 100% !important;
   }
+}
+
+/* fill: last in the file, so it wins over the column sizes of every screen size; offsets keep their margins */
+
+.grid-fill > *
+{
+  flex: 1 1 0%;
+  width: auto;
 }

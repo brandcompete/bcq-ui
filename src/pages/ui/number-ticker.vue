@@ -3,12 +3,20 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['number-ticker-demo-controls', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.particles" v-model:value="config.mode" label="mode" :items="mapToDropdownArray(['count', 'roll'])" :visible-items="2" />
-            <bc-dropdown :icon="$icons.speed" v-model:value="config.easing" label="easing" :items="mapToDropdownArray(['ease-out', 'ease-in-out', 'linear'])" :visible-items="3" :disabled="config.mode[0] === 'roll'" />
-            <bc-dropdown :icon="$icons.language" v-model:value="config.format" label="format-options" :items="mapToDropdownArray(formatNames)" :visible-items="formatNames.length" />
-            <bc-slider v-model:value="config.duration" :label="makeSliderLabel('duration', 'duration')" :min="300" :max="4000" :step="100" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.particles" v-model:value="config.mode" label="mode" :items="mapToDropdownArray(['count', 'roll'])" :visible-items="2" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.speed" v-model:value="config.easing" label="easing" :items="mapToDropdownArray(['ease-out', 'ease-in-out', 'linear'])" :visible-items="3" :disabled="config.mode[0] === 'roll'" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.language" v-model:value="config.format" label="format-options" :items="mapToDropdownArray(formatNames)" :visible-items="formatNames.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-slider v-model:value="config.duration" :label="makeSliderLabel('duration', 'duration')" :min="300" :max="4000" :step="100" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['p-4', 'text-center']">
           <bc-number-ticker
@@ -92,30 +100,6 @@ export default {
 }
 </script>
 <style>
-.number-ticker-demo-controls
-{
-  display: grid;
-  gap: 8px 16px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: end;
-}
-
-@media (max-width: 992px)
-{
-  .number-ticker-demo-controls
-  {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 576px)
-{
-  .number-ticker-demo-controls
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .number-ticker-demo-big
 {
   font-size: clamp(2.5rem, 8vw, 4.5rem);

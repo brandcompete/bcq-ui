@@ -5,14 +5,14 @@
         <bc-grid>
           <bc-grid-col :span="12" :class="['p-1']">
             <toolbar :margin="[]" :divider="false">
-              <bc-grid>
-                <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
+              <bc-grid :gutter="1">
+                <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
                   <bc-dropdown label="animation" :icon="$icons.animation" v-model:value="config.animation" :visible-items="mapToDropdownArray(config.animations).length" :items="mapToDropdownArray(config.animations)" />
                 </bc-grid-col>
-                <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
+                <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
                   <bc-dropdown label="color" :icon="$icons.color" v-model:value="config.color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
                 </bc-grid-col>
-                <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
+                <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
                   <bc-dropdown label="variant" :icon="$icons.variant" v-model:value="config.variant" :visible-items="mapToDropdownArray(getUiColorVariants).length"  :items="mapToDropdownArray(getUiColorVariants)" />
                 </bc-grid-col>
               </bc-grid>

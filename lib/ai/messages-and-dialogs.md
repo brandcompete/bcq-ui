@@ -17,6 +17,7 @@ Docs: https://bcq-ui.brandcompete.com/api/messages-and-dialogs/
 | `alert(options)` | Promise | Opens the confirm dialog with one button: resolves once it is closed (OK, Escape, the close button, a route change). `options`: `{ title, message, icon, confirmLabel, color, appearance }`, or a string as the message |
 | `confirm(options)` | Promise | Opens the confirm dialog: `true` when confirmed, `false` when cancelled (Cancel, Escape, the close button, a route change). `options`: those of `alert()` plus `cancelLabel`, or a string as the message |
 | `prompt(options)` | Promise | Opens the confirm dialog with a [text field](https://bcq-ui.brandcompete.com/forms/text-field/): its text when confirmed, `null` when cancelled. `options`: those of `confirm()` plus `{ value, label, placeholder, hint, inputType, rules, maxLength }`; `rules` are checked before it closes |
+| `isDarkTheme()` | Boolean | Whether the app's [bc-app](https://bcq-ui.brandcompete.com/content/app/) shows the dark theme (its `dark` prop), `false` without a `bc-app`. Reactive, so templates follow the theme: `$bcq.isDarkTheme() ? 'white' : 'black'` |
 | `createBcqApi(app)` | Object | A named export of the library: `$bcq` for an app without `app.use(BcqUi)`, e.g. `app.config.globalProperties.$bcq = createBcqApi(app)` |
 
 ## `<bc-confirm-dialog>`

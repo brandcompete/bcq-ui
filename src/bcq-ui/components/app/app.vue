@@ -74,6 +74,15 @@ export default {
       baseCss: this.componentBaseCss('app')
     }
   },
+  watch: {
+    // this.$bcq.isDarkTheme() reads it (an app's own $bcq may not have the setter)
+    dark: {
+      handler (value) {
+        this.setBcqDarkTheme(value)
+      },
+      immediate: true
+    }
+  },
   computed: {
     componentCssClasses () {
       const baseCss = this.baseCss
@@ -112,6 +121,17 @@ export default {
           'blue-grey': '#607d8b',
           'grey': '#9e9e9e'
         }
+      }
+    }
+  },
+  unmounted () {
+    this.setBcqDarkTheme(false)
+  },
+  methods: {
+    setBcqDarkTheme (dark) {
+      const bcq = this.$bcq
+      if (bcq && typeof bcq.setDarkTheme === 'function') {
+        bcq.setDarkTheme(dark)
       }
     }
   }

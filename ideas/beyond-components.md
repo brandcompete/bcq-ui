@@ -46,3 +46,37 @@ Suggested start, if picked up: 1 and 2 (cheapest, reach the actual users), then 
 - A "Recipes" docs section: a form with validation, a CRUD table, a settings page.
 - Follow-ups of the done features: `$bcq.tooltip()`/`contextMenu()` (they need a target or pointer event, emitting
   stays as clear); changing global defaults at runtime (a component reads them once, when created).
+
+## 5. Making the library known (launch plan)
+
+Noted on 2026-12-22. Marketing and PR are a company decision; this is the material for it.
+
+**What sets it apart** (the story for every post):
+
+- One package: 134 components and the directives, no runtime dependency besides `@mdi/font`.
+- Accessibility built in: WAI-ARIA patterns, roving tabindex, live regions, focus traps.
+- Small bundles: importable, tree-shakeable components (an app with 14 components: 168 KB to 60 KB gzipped JS).
+- AI-ready: `lib/ai` inside the npm package (always the installed version) and `llms.txt`.
+- A fast start: `npm create becquerel` (layout areas, git, auto-import).
+- Options API first, a niche the big libraries left.
+
+**Before a big push** (what people check first):
+
+- Tests and a CI badge (section 1): "no test suite" is the first thing experienced developers look for.
+- A real demo app, e.g. the HR back office (`ideas/hr-backoffice-app.md`), so it is more than a component gallery.
+- Done (2026-12-22): the comparison page, `/getting-started/comparison` (Vuetify, PrimeVue, Naive UI, Element Plus,
+  Quasar; facts from npm and the libraries' docs, bundle sizes measured with the same 8-component app). Redo the numbers
+  for new major versions; PrimeVue 5 is no longer MIT (PrimeUI License). Each library now has an `llms.txt`, so AI docs
+  alone don't set Becquerel apart: the reference inside the package does.
+
+**Where to announce it:**
+
+- **MadeWithVueJs** (madewithvuejs.com): lists component libraries as well as apps; a submission needs screenshots
+  (`npm run bcq:screenshot`), a short description and the links. The docs site is an entry of its own (built with the
+  library it documents).
+- A pull request to awesome-vue; the Vue newsletters (Vue.js Developers, Weekly Vue News).
+- r/vuejs and the Vue Land Discord showcase channel.
+- One article per angle on dev.to or Medium, e.g. "Accessible Vue components without the bloat", "A component library
+  your AI assistant actually knows".
+- Product Hunt, once the demo app exists.
+- Every release: a short post with a GIF of the new feature (section 3; the release notes are the material).

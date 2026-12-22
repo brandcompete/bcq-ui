@@ -3,20 +3,20 @@
     <bc-grid-col :span="12">
       <flat-card :margin="['mb-4']">
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.placement" v-model:value="config.placement" label="placement" :items="mapToDropdownArray(config.placementOptions)" :visible-items="config.placementOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.events" v-model:value="config.trigger" label="trigger" :items="mapToDropdownArray(config.triggerOptions)" :visible-items="config.triggerOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="config.elevation" label="elevation" :items="mapToDropdownArray(getShadows)" :visible-items="getShadows.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.badge" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnessOptions)" :visible-items="config.roundnessOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['p-1', 'align-content-center', 'text-left']" v-for="(checked, prop) in config.booleanProps" :key="prop">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['align-content-center', 'text-left']" v-for="(checked, prop) in config.booleanProps" :key="prop">
               <bc-checkbox v-model:checked="config.booleanProps[prop]" :label="prop" :block="false" />
             </bc-grid-col>
           </bc-grid>

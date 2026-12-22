@@ -22,7 +22,7 @@
       "title": "runnable-example",
       "language": "xml",
       "stackblitz": true,
-      "margin": []
+      "margin": ["mb-4"]
     }],
     "btnLabel": "Hit \"Enter\" or \"Space\" "
   },

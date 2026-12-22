@@ -13,8 +13,10 @@
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['px-1', 'pb-2']">
               <bc-dropdown :icon="$icons.placement" v-model:value="config.placement" label="placement" :visible-items="mapToDropdownArray(getBadgePlacements).length" :items="mapToDropdownArray(getBadgePlacements)" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['px-1', 'text-center']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox v-model:checked="config.visible" label="v-model:visible" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left', 'p-1']">
               <bc-checkbox v-model:checked="config.showIcon" label="icon" :block="false" />
             </bc-grid-col>
           </bc-grid>

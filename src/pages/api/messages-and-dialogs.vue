@@ -13,7 +13,7 @@
           </bc-grid-col>
           <bc-grid-col :xl="6" :lg="6" :md="12" :sm="12" :xs="12" :class="['p-2']">
             <h3 :class="['text-base', 'font-semibold', 'mt-0', 'mb-3']">Dialogs</h3>
-            <bc-segmented-control v-model:value="appearance" :items="appearances" label="appearance" block :class="['mb-3']" />
+            <bc-segmented-control v-model:value="appearance" :items="appearances" block :class="['mb-3']" />
             <bc-container :class="['flex', 'flex-column', 'gap-2']">
               <bc-btn variant="soft" icon-left="alert-circle-outline" block @click="showAlert">await $bcq.alert()</bc-btn>
               <bc-btn variant="soft" icon-left="help-circle-outline" block @click="askConfirm">await $bcq.confirm()</bc-btn>

@@ -2,10 +2,14 @@
   <bc-container :class="[baseCss]" v-if="variables">
     <bc-card>
       <bc-card-title :padding="['p-1', 'pb-0']" font-size="lg">
-        <bc-container :class="['flex', 'flex-wrap', 'align-items-center', 'gap-2', 'my-2']">
-          <span :class="['flex-1', 'white-space-nowrap']">{{ getLang.cssVariablesEditor }}</span>
-          <bc-btn color="discovery" variant="ghost" @click="openFile()" :icon-left="$icons.openFile" roundness="sm" size="sm" uppercase :class="['css-variables-editor-action']">{{ getLang.cssVariablesEditorOpen }}</bc-btn>
-          <bc-btn color="discovery" variant="ghost" @click="downloadCssVariables()" :icon-left="$icons.download" roundness="sm" size="sm" uppercase :class="['css-variables-editor-action']">{{ getLang.download }}</bc-btn>
+        <bc-container :class="['']">
+          <bc-toolbar color="transparent" :class="['mb-1']">
+            <bc-toolbar-title>{{ getLang.cssVariablesEditor }}</bc-toolbar-title>
+            <bc-toolbar-actions>
+              <bc-btn color="discovery" variant="ghost" @click="openFile()" :icon-left="$icons.openFile" roundness="sm" size="xs" uppercase :class="['css-variables-editor-action']">{{ getLang.cssVariablesEditorOpen }}</bc-btn>
+              <bc-btn color="discovery" variant="ghost" @click="downloadCssVariables()" :icon-left="$icons.download" roundness="sm" size="xs" uppercase :class="['css-variables-editor-action', 'ml-2']">{{ getLang.download }}</bc-btn>
+            </bc-toolbar-actions>
+          </bc-toolbar>
         </bc-container>
       </bc-card-title>
       <bc-card-text>

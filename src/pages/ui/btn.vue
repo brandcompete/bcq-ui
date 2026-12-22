@@ -3,20 +3,20 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(getSizes)" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
               <bc-dropdown :icon="$icons.icon" v-model:value="config.iconDropdownSelection" label="icon, icon-left or icon-right" :items="mapToDropdownArray(config.propControls.iconDropdown)" :visible-items="config.propControls.iconDropdown.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
               <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.propControls.disabledOptionsDropdown)" :visible-items="config.propControls.disabledOptionsDropdown.length" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
-              <bc-checkbox v-for="(checkbox, index) in config.propControls.checkboxes" :key="index" :block="false" v-model:checked="config[checkbox['model:checked']]" :label="checkbox.label" />
+            <bc-grid-col v-for="(checkbox, index) in config.propControls.checkboxes" :key="index" :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox :block="false" v-model:checked="config[checkbox['model:checked']]" :label="checkbox.label" />
             </bc-grid-col>
-<!--            <bc-grid-col :span="12" :class="['p-1']">-->
+<!--            <bc-grid-col :span="12">-->
 <!--              <component-work-in-progress name="bc-btn" />-->
 <!--            </bc-grid-col>-->
           </bc-grid>

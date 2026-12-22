@@ -343,27 +343,32 @@
 
 /* align self */
 
-.align-items-stretch
+.align-self-auto
 {
-  align-items: stretch;
+  align-self: auto;
 }
 
-.align-items-start
+.align-self-stretch
 {
-  align-items: flex-start;
+  align-self: stretch;
 }
 
-.align-items-center
+.align-self-start
 {
-  align-items: center;
+  align-self: flex-start;
 }
 
-.align-items-end
+.align-self-center
 {
-  align-items: flex-end;
+  align-self: center;
 }
 
-.align-items-baseline
+.align-self-end
 {
-  align-items: baseline;
+  align-self: flex-end;
+}
+
+.align-self-baseline
+{
+  align-self: baseline;
 }

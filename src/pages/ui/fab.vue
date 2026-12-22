@@ -3,21 +3,41 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['fab-demo-dropdowns', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
-            <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
-            <bc-dropdown :icon="$icons.roundness" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnesses)" :visible-items="config.roundnesses.length" />
-            <bc-dropdown :icon="$icons.position" v-model:value="config.xAlign" label="x-align" :items="mapToDropdownArray(config.xAligns)" :visible-items="config.xAligns.length" />
-            <bc-dropdown :icon="$icons.position" v-model:value="config.yAlign" label="y-align" :items="mapToDropdownArray(config.yAligns)" :visible-items="config.yAligns.length" />
-            <bc-dropdown :icon="$icons.elevation" v-model:value="config.elevation" label="elevation" :items="mapToDropdownArray(config.elevations)" :visible-items="config.elevations.length" />
-            <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.extended" label="extended" :block="false" />
-            <bc-checkbox v-model:checked="config.hideOnScroll" label="hide-on-scroll" :block="false" />
-            <bc-checkbox v-model:checked="config.shrinkOnScroll" label="shrink-on-scroll" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="mapToDropdownArray(getUiColorVariants).length" :items="mapToDropdownArray(getUiColorVariants)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.roundness" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnesses)" :visible-items="config.roundnesses.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.position" v-model:value="config.xAlign" label="x-align" :items="mapToDropdownArray(config.xAligns)" :visible-items="config.xAligns.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.position" v-model:value="config.yAlign" label="y-align" :items="mapToDropdownArray(config.yAligns)" :visible-items="config.yAligns.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.elevation" v-model:value="config.elevation" label="elevation" :items="mapToDropdownArray(config.elevations)" :visible-items="config.elevations.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.extended" label="extended" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.hideOnScroll" label="hide-on-scroll" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.shrinkOnScroll" label="shrink-on-scroll" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <!-- a small app: the FAB is absolute in the frame, the list scrolls under it (scroll-target) -->
         <bc-container :class="['fab-demo-frame', 'relative', 'overflow-hidden', 'border-round-md', 'mb-3']">
@@ -102,21 +122,6 @@ export default {
 }
 </script>
 <style>
-.fab-demo-dropdowns
-{
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-@media (max-width: 768px)
-{
-  .fab-demo-dropdowns
-  {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 .fab-demo-frame
 {
   height: 380px;

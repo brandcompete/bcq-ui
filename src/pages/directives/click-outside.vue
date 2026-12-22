@@ -1,14 +1,17 @@
 <template>
   <bc-grid v-if="config">
-    <code-files :code-files="config.codeFiles" />
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['p-1', 'text-center']">
-            <!-- options of the directive -->
-            <bc-checkbox :block="false" v-model:checked="focusOption" label="focus" />
-            <bc-checkbox :block="false" v-model:checked="includeToggle" label="include the toggle button" />
-          </bc-container>
+          <!-- options of the directive -->
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox :block="false" v-model:checked="focusOption" label="focus" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox :block="false" v-model:checked="includeToggle" label="include the toggle button" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['p-4', 'flex', 'flex-column', 'align-items-center', 'gap-2', 'click-outside-demo-area']">
           <p :class="['opacity-70', 'text-sm', 'm-0']">Closed from outside {{ count }} time(s)</p>
@@ -28,6 +31,7 @@
         </bc-container>
       </flat-card>
     </bc-grid-col>
+    <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
 <script>

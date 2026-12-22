@@ -5,16 +5,26 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['scroll-progress-demo-controls', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
-            <bc-dropdown :icon="$icons.roundness" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnesses)" :visible-items="config.roundnesses.length" />
-            <bc-slider v-model:value="config.height" :label="makeSliderLabel('height', 'height')" :min="1" :max="12" :step="1" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.track" label="track" :block="false" />
-            <bc-checkbox v-model:checked="config.reversed" label="reversed" :block="false" />
-            <bc-checkbox v-model:checked="config.pageProgress" :label="getLang.scrollProgressPage" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-dropdown :icon="$icons.roundness" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnesses)" :visible-items="config.roundnesses.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-slider v-model:value="config.height" :label="makeSliderLabel('height', 'height')" :min="1" :max="12" :step="1" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.track" label="track" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.reversed" label="reversed" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.pageProgress" :label="getLang.scrollProgressPage" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['p-3']">
           <div :class="['flex', 'align-items-center', 'mb-2']">
@@ -88,22 +98,6 @@ export default {
 }
 </script>
 <style>
-.scroll-progress-demo-controls
-{
-  display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: end;
-}
-
-@media (max-width: 576px)
-{
-  .scroll-progress-demo-controls
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 .scroll-progress-demo-box
 {
   height: 280px;

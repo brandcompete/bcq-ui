@@ -1,10 +1,10 @@
 <template>
   <bc-grid v-if="config">
-    <code-files :code-files="config.codeFiles" />
     <bc-grid-col :span="12">
-      <color-swatches :colors="config.colorSwatches" :title="false" :margin="[]" />
+      <color-swatches :colors="config.colorSwatches" :title="false" :margin="['mb-4']" />
       <bc-brand-color v-for="(hex, name) in config.colors" :name="name" :hex="hex" />
     </bc-grid-col>
+    <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
 <script>

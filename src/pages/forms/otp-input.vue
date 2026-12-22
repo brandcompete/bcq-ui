@@ -3,32 +3,34 @@
     <bc-grid-col :span="12">
       <flat-card :margin="['mb-4']">
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.badge" v-model:value="config.length" label="length" :items="mapToDropdownArray(config.lengthOptions)" :visible-items="config.lengthOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.inputType" v-model:value="config.characters" label="characters" :items="mapToDropdownArray(Object.keys(config.characterHints))" :visible-items="Object.keys(config.characterHints).length" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.wrap" v-model:value="config.separators" label="separators" :items="mapToDropdownArray(config.separatorOptions)" :visible-items="config.separatorOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="config.fontSize" label="font-size" :items="mapToDropdownArray(getSizes)" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.badge" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnessOptions)" :visible-items="config.roundnessOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['p-1']">
+            <bc-grid-col :xl="4" :lg="4" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.expand" v-model:value="config.borderWidth" label="border-width" :items="mapToDropdownArray(config.borderWidthOptions)" :visible-items="config.borderWidthOptions.length" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1']">
+            <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12">
               <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
             </bc-grid-col>
-            <bc-grid-col :span="12" :class="['p-1', 'align-content-center', 'text-center']">
-              <bc-checkbox :block="false" v-model:checked="config.booleanProps[prop]" :label="prop" v-for="(checked, prop) in config.booleanProps" :key="prop" />
-              <!-- not an otp input prop: switches the label and hint examples on and off -->
-              <bc-checkbox :block="false" v-model:checked="config.demoOptions[option]" :label="option" v-for="(checked, option) in config.demoOptions" :key="option" />
+            <bc-grid-col v-for="(checked, prop) in config.booleanProps" :key="prop" :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox :block="false" v-model:checked="config.booleanProps[prop]" :label="prop" />
+            </bc-grid-col>
+            <!-- not an otp input prop: switches the label and hint examples on and off -->
+            <bc-grid-col v-for="(checked, option) in config.demoOptions" :key="option" :xl="4" :lg="4" :md="6" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox :block="false" v-model:checked="config.demoOptions[option]" :label="option" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>

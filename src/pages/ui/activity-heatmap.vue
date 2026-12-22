@@ -3,19 +3,35 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['activity-heatmap-demo-controls', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
-            <bc-dropdown :icon="$icons.roundness" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnesses)" :visible-items="config.roundnesses.length" />
-            <bc-dropdown :icon="$icons.calendar" v-model:value="config.firstDayOfWeek" label="first-day-of-week" :items="weekdayItems" :visible-items="7" />
-            <bc-slider v-model:value="config.levels" :label="makeSliderLabel('levels', 'levels')" :min="2" :max="9" :step="1" />
-            <bc-slider v-model:value="config.cellSize" :label="makeSliderLabel('cell-size', 'cellSize')" :min="8" :max="20" :step="1" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.showMonthLabels" label="show-month-labels" :block="false" />
-            <bc-checkbox v-model:checked="config.showWeekdayLabels" label="show-weekday-labels" :block="false" />
-            <bc-checkbox v-model:checked="config.showLegend" label="show-legend" :block="false" />
-            <bc-checkbox v-model:checked="config.selectable" label="selectable" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-dropdown :icon="$icons.roundness" v-model:value="config.roundness" label="roundness" :items="mapToDropdownArray(config.roundnesses)" :visible-items="config.roundnesses.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12">
+              <bc-dropdown :icon="$icons.calendar" v-model:value="config.firstDayOfWeek" label="first-day-of-week" :items="weekdayItems" :visible-items="7" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-slider v-model:value="config.levels" :label="makeSliderLabel('levels', 'levels')" :min="2" :max="9" :step="1" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-slider v-model:value="config.cellSize" :label="makeSliderLabel('cell-size', 'cellSize')" :min="8" :max="20" :step="1" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.showMonthLabels" label="show-month-labels" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.showWeekdayLabels" label="show-weekday-labels" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.showLegend" label="show-legend" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.selectable" label="selectable" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-container :class="['p-3', 'text-center']">
           <bc-activity-heatmap
@@ -151,28 +167,3 @@ export default {
   }
 }
 </script>
-<style>
-.activity-heatmap-demo-controls
-{
-  display: grid;
-  gap: 8px 16px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: end;
-}
-
-@media (max-width: 992px)
-{
-  .activity-heatmap-demo-controls
-  {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 576px)
-{
-  .activity-heatmap-demo-controls
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-</style>

@@ -3,15 +3,15 @@
     <bc-grid-col :span="12">
       <flat-card>
         <toolbar :margin="[]" :divider="false">
-          <bc-grid>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['px-1', 'pb-2']">
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown label="distortion" :icon="$icons.distortion" v-model:value="config.distortion" :visible-items="mapToDropdownArray(config.distortions).length" :items="mapToDropdownArray(config.distortions)" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12"  :class="['align-content-center', 'align-center']">
-              <bc-checkbox v-model:checked="config.floatBackground" label="float background" :block="false" :class="['mt-3']" />
-            </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['px-1', 'pb-2']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.image" v-model:value="config.selectedBackground" label="change background" :visible-items="mapToDropdownArray(config.backgrounds).length" :items="mapToDropdownArray(config.backgrounds)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox v-model:checked="config.floatBackground" label="float background" :block="false" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>

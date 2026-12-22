@@ -26,7 +26,7 @@
       "title": "runnable-example",
       "language": "xml",
       "stackblitz": true,
-      "margin": ["mb-4"]
+      "margin": []
     }]
   },
   "documentation": {
@@ -42,6 +42,7 @@
         "alert(options)": ["Promise<undefined>", "Opens the confirm dialog with one button: resolves once it is closed (OK, Escape, the close button, a route change). <code>options</code>: <code>{ title, message, icon, confirmLabel, color, appearance }</code>, or a string as the message"],
         "confirm(options)": ["Promise<Boolean>", "Opens the confirm dialog: <code>true</code> when confirmed, <code>false</code> when cancelled (Cancel, Escape, the close button, a route change). <code>options</code>: those of <code>alert()</code> plus <code>cancelLabel</code>, or a string as the message"],
         "prompt(options)": ["Promise<String | null>", "Opens the confirm dialog with a <a href='/forms/text-field' v-link>text field</a>: its text when confirmed, <code>null</code> when cancelled. <code>options</code>: those of <code>confirm()</code> plus <code>{ value, label, placeholder, hint, inputType, rules, maxLength }</code>; <code>rules</code> are checked before it closes"],
+        "isDarkTheme()": ["Boolean", "Whether the app's <a href='/content/app' v-link>bc-app</a> shows the dark theme (its <code>dark</code> prop), <code>false</code> without a <code>bc-app</code>. Reactive, so templates follow the theme: <code>$bcq.isDarkTheme() ? 'white' : 'black'</code>"],
         "createBcqApi(app)": ["Object", "A named export of the library: <code>$bcq</code> for an app without <code>app.use(BcqUi)</code>, e.g. <code>app.config.globalProperties.$bcq = createBcqApi(app)</code>"]
       }
     },

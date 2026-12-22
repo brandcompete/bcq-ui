@@ -512,7 +512,7 @@
               "name": "dark",
               "type": "boolean",
               "default": "true",
-              "description": "Toggles between light and dark theme"
+              "description": "Toggles between light and dark theme; read it anywhere with <code>this.$bcq.isDarkTheme()</code> (reactive in templates)"
             }
           ],
           "slots": [
@@ -6655,10 +6655,34 @@
           "doc-url": "https://bcq-ui.brandcompete.com/content/grid/",
           "props": [
             {
+              "name": "align",
+              "type": "string",
+              "description": "Vertical alignment of the columns in a row: <code>start</code>, <code>center</code>, <code>end</code>, <code>stretch</code> or <code>baseline</code>. E.g. <code>end</code> lines up a checkbox with the fields of the dropdowns next to it"
+            },
+            {
+              "name": "fill",
+              "type": "boolean",
+              "default": "false",
+              "description": "The columns share the row equally and fill it, whatever their own sizes (<code>span</code>, <code>xl</code> to <code>xs</code>), on every screen size"
+            },
+            {
+              "name": "gutter",
+              "type": [
+                "number",
+                "string"
+              ],
+              "description": "Space between the columns, <code>0</code> to <code>3</code> (<code>0</code>, <code>0.25rem</code>, <code>0.5rem</code>, <code>1rem</code>): the columns are padded and the grid stays flush with its container. Wins over <code>no-gutter</code>; a padding class on a column wins over it. Grids stacked as rows need <code>mt-1</code> to <code>mt-3</code> (the gutter's value) on every grid after the first, or their columns touch"
+            },
+            {
+              "name": "justify",
+              "type": "string",
+              "description": "Horizontal distribution of columns narrower than the row: <code>start</code>, <code>center</code>, <code>end</code>, <code>between</code>, <code>around</code> or <code>evenly</code>"
+            },
+            {
               "name": "no-gutter",
               "type": "boolean",
               "default": "true",
-              "description": "Column gutter"
+              "description": "No space between the columns. <code>false</code> without <code>gutter</code> is <code>gutter=\"2\"</code>"
             },
             {
               "name": "wrap",

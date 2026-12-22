@@ -203,6 +203,10 @@ export interface BcqApi {
   confirm (options: BcqConfirmOptions | string): Promise<boolean>
   /** Asks for a text in `<bc-confirm-dialog>`: the text, or `null` when cancelled; a string is the message */
   prompt (options: BcqPromptOptions | string): Promise<string | null>
+  /** Whether `<bc-app>` shows the dark theme, reactive in templates: `$bcq.isDarkTheme() ? 'a' : 'b'`; `false` without a `<bc-app>` */
+  isDarkTheme (): boolean
+  /** Internal: `<bc-app>` sets it from its `dark` prop */
+  setDarkTheme (dark: boolean): void
 }
 
 /**

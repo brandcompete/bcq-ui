@@ -3,25 +3,47 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['circular-progress-demo-dropdowns', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.progressColor" label="progress-color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
-            <bc-dropdown :icon="$icons.capColor" v-model:value="config.trackColor" label="track-color" :visible-items="trackColors.length" :items="mapToDropdownArray(trackColors)" />
-            <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
-            <bc-dropdown :icon="$icons.thickness" v-model:value="config.thickness" label="thickness" :items="mapToDropdownArray(config.thicknesses)" :visible-items="config.thicknesses.length" />
-            <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
-          </bc-container>
-          <bc-container :class="['circular-progress-demo-sliders', 'px-1', 'pb-2']">
-            <bc-slider v-model:value="config.value" :label="makeSliderLabel('value', 'value')" :min="0" :max="100" :step="1" :disabled="config.indeterminate" />
-            <bc-slider v-model:value="config.rotate" :label="makeSliderLabel('rotate', 'rotate')" :min="0" :max="360" :step="15" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.indeterminate" label="indeterminate" :block="false" />
-            <bc-checkbox v-model:checked="config.showValue" label="show-value" :block="false" />
-            <bc-checkbox v-model:checked="config.rounded" label="rounded" :block="false" />
-            <bc-checkbox v-model:checked="config.reversed" label="reversed" :block="false" />
-            <bc-checkbox v-model:checked="config.label" label="label" :block="false" />
-            <bc-checkbox v-model:checked="config.labelsUppercase" label="labels-uppercase" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.progressColor" label="progress-color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.capColor" v-model:value="config.trackColor" label="track-color" :visible-items="trackColors.length" :items="mapToDropdownArray(trackColors)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.thickness" v-model:value="config.thickness" label="thickness" :items="mapToDropdownArray(config.thicknesses)" :visible-items="config.thicknesses.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12">
+              <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-slider v-model:value="config.value" :label="makeSliderLabel('value', 'value')" :min="0" :max="100" :step="1" :disabled="config.indeterminate" />
+            </bc-grid-col>
+            <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
+              <bc-slider v-model:value="config.rotate" :label="makeSliderLabel('rotate', 'rotate')" :min="0" :max="360" :step="15" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.indeterminate" label="indeterminate" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.showValue" label="show-value" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.rounded" label="rounded" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.reversed" label="reversed" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.label" label="label" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.labelsUppercase" label="labels-uppercase" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-grid>
           <!-- the configured ring -->
@@ -187,37 +209,6 @@ export default {
 }
 </script>
 <style>
-.circular-progress-demo-dropdowns
-{
-  display: grid;
-  gap: 8px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-.circular-progress-demo-sliders
-{
-  display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-@media (max-width: 992px)
-{
-  .circular-progress-demo-dropdowns
-  {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 576px)
-{
-  .circular-progress-demo-dropdowns,
-  .circular-progress-demo-sliders
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* the slot's content scales with the ring, as the built-in value does */
 .circular-progress-demo-steps
 {

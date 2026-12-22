@@ -1762,29 +1762,34 @@ body
 
 /* align self */
 
-.align-items-stretch
+.align-self-auto
 {
-  align-items: stretch;
+  align-self: auto;
 }
 
-.align-items-start
+.align-self-stretch
 {
-  align-items: flex-start;
+  align-self: stretch;
 }
 
-.align-items-center
+.align-self-start
 {
-  align-items: center;
+  align-self: flex-start;
 }
 
-.align-items-end
+.align-self-center
 {
-  align-items: flex-end;
+  align-self: center;
 }
 
-.align-items-baseline
+.align-self-end
 {
-  align-items: baseline;
+  align-self: flex-end;
+}
+
+.align-self-baseline
+{
+  align-self: baseline;
 }
 .grid
 {
@@ -1799,6 +1804,38 @@ body
   margin-right: 0;
   margin-left: 0;
   margin-top: 0;
+}
+
+/* gutters: the columns are padded, the negative margins keep the grid flush with its container */
+
+.grid-gutter-1
+{
+  margin: -0.25rem;
+}
+
+.grid-gutter-1 > *
+{
+  padding: 0.25rem;
+}
+
+.grid-gutter-2
+{
+  margin: -0.5rem;
+}
+
+.grid-gutter-2 > *
+{
+  padding: 0.5rem;
+}
+
+.grid-gutter-3
+{
+  margin: -1rem;
+}
+
+.grid-gutter-3 > *
+{
+  padding: 1rem;
 }
 
 .col
@@ -2172,9 +2209,8 @@ body
 {
   .md\:col
   {
-    flex-grow:1;
+    flex-grow: 1;
     flex-basis: 0;
-    padding: .5rem
   }
 
   .md\:col-1,.md\:col-fixed
@@ -2752,6 +2788,14 @@ body
   {
     margin-left: 100% !important;
   }
+}
+
+/* fill: last in the file, so it wins over the column sizes of every screen size; offsets keep their margins */
+
+.grid-fill > *
+{
+  flex: 1 1 0%;
+  width: auto;
 }
 /* appearance */
 

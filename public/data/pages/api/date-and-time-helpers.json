@@ -20,7 +20,7 @@
       "title": "runnable-example",
       "language": "xml",
       "stackblitz": true,
-      "margin": ["mb-4"]
+      "margin": []
     }]
   },
   "documentation": {

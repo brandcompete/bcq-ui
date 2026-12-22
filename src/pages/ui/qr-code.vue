@@ -3,16 +3,26 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <toolbar :margin="[]" :divider="false">
-          <bc-container :class="['qr-code-demo-controls', 'px-1', 'pb-2']">
-            <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :items="mapToDropdownArray(config.colors)" :visible-items="config.colors.length" />
-            <bc-dropdown :icon="$icons.image" v-model:value="config.shape" label="shape" :items="mapToDropdownArray(config.shapes)" :visible-items="config.shapes.length" />
-            <bc-dropdown :icon="$icons.disabled" v-model:value="config.level" label="level" :items="mapToDropdownArray(config.levels)" :visible-items="config.levels.length" />
-            <bc-slider v-model:value="config.quietZone" :label="makeSliderLabel('quiet-zone', 'quietZone')" :min="0" :max="8" :step="1" />
-            <bc-slider v-model:value="config.logoSize" :label="makeSliderLabel('logo-size', 'logoSize')" :min="0.1" :max="0.3" :step="0.02" :disabled="!config.withLogo" />
-          </bc-container>
-          <bc-container :class="['px-1', 'pb-1', 'text-center']">
-            <bc-checkbox v-model:checked="config.withLogo" label="logo" :block="false" />
-          </bc-container>
+          <bc-grid :gutter="1">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :items="mapToDropdownArray(config.colors)" :visible-items="config.colors.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.image" v-model:value="config.shape" label="shape" :items="mapToDropdownArray(config.shapes)" :visible-items="config.shapes.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.disabled" v-model:value="config.level" label="level" :items="mapToDropdownArray(config.levels)" :visible-items="config.levels.length" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-slider v-model:value="config.quietZone" :label="makeSliderLabel('quiet-zone', 'quietZone')" :min="0" :max="8" :step="1" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+              <bc-slider v-model:value="config.logoSize" :label="makeSliderLabel('logo-size', 'logoSize')" :min="0.1" :max="0.3" :step="0.02" :disabled="!config.withLogo" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
+              <bc-checkbox v-model:checked="config.withLogo" label="logo" :block="false" />
+            </bc-grid-col>
+          </bc-grid>
         </toolbar>
         <bc-grid :class="['p-2']">
           <bc-grid-col :xl="7" :lg="7" :md="12" :sm="12" :xs="12" :class="['p-2']">
@@ -105,30 +115,6 @@ export default {
 }
 </script>
 <style>
-.qr-code-demo-controls
-{
-  display: grid;
-  gap: 8px 16px;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: end;
-}
-
-@media (max-width: 1200px)
-{
-  .qr-code-demo-controls
-  {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 576px)
-{
-  .qr-code-demo-controls
-  {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
 /* the slot's icon on the code's background, which is light in both themes */
 .qr-code-demo-icon
 {
