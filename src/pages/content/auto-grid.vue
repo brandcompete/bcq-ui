@@ -37,12 +37,15 @@
             <div :class="[
               `bg-${item.color}-500`,
               'text-white',
-              item.padding,
+              'p-2',
               'h-full',
+              'flex',
+              'align-items-center',
+              'justify-content-center',
               'text-sm',
               'text-center',
               'border-round-sm',
-              'font-bold']">{{ index + 1 }}</div>
+              'font-bold']" :style="{ minHeight: item.height }">{{ index + 1 }}</div>
             <button
               v-if="items.length > 1"
               type="button"
@@ -88,7 +91,7 @@ export default {
   data () {
     return {
       config: null,
-      // the builder's items: { id, color, padding }; different paddings give them different heights, for align
+      // the builder's items: { id, color, height }; different heights show align, the number stays centered
       items: [],
       nextId: 1,
       NOT_SET
@@ -123,7 +126,7 @@ export default {
       return {
         id: this.nextId++,
         color: this.config.itemColors[index % this.config.itemColors.length],
-        padding: this.config.itemPaddings[index % this.config.itemPaddings.length]
+        height: this.config.itemHeights[index % this.config.itemHeights.length]
       }
     },
     addItem () {

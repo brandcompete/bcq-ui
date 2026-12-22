@@ -32,7 +32,7 @@
     }],
     "items": 7,
     "itemColors": ["teal", "indigo", "pink", "cyan", "purple", "light-green", "blue", "deep-purple", "lime", "red"],
-    "itemPaddings": ["p-4", "p-6", "p-3", "p-5"],
+    "itemHeights": ["80px", "120px", "64px", "100px"],
     "minItemWidth": ["200px"],
     "minItemWidths": ["120px", "160px", "200px", "240px", "320px"],
     "gap": ["2"],
