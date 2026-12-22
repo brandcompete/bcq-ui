@@ -35,7 +35,7 @@
     "aligns": ["stretch", "start", "center", "end", "baseline"],
     "justify": ["start"],
     "justifies": ["start", "center", "end", "between", "around", "evenly"],
-    "spans": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+    "spans": ["not set", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
     "boxColors": ["teal", "indigo", "pink", "cyan", "purple", "light-green", "blue", "deep-purple", "lime", "red"],
     "boxPaddings": ["p-2", "p-5", "p-3", "p-4"],
     "alignedColumns": [{
@@ -47,6 +47,9 @@
     }, {
       "color": "pink",
       "padding": "p-3"
+    }, {
+      "color": "cyan",
+      "padding": "p-4"
     }],
     "colColor": "grey",
     "equalColumns": [{

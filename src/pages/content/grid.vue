@@ -16,9 +16,9 @@
             <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
               <bc-checkbox v-model:checked="config.fill" label="fill" :block="false" />
             </bc-grid-col>
-            <!-- the sizes of the selected box (click a box to select it); five dropdowns fill the row as 2/2/2/3/3 -->
-            <bc-grid-col v-for="(screen, index) in screens" :key="screen" :xl="index < 3 ? 2 : 3" :lg="index < 3 ? 2 : 3" :md="index < 3 ? 4 : 6" :sm="6" :xs="12">
-              <bc-dropdown :icon="$icons.size" v-model:value="selectedBox[screen]" :label="`selected box: ${screen}`" :items="mapToDropdownArray(config.spans)" :visible-items="config.spans.length" />
+            <!-- the sizes of the selected box (click a box to select it): span, then the screen sizes that override it -->
+            <bc-grid-col v-for="size in sizes" :key="size" :xl="2" :lg="2" :md="4" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.size" v-model:value="selectedBox[size]" :label="`selected box: ${size}`" :items="mapToDropdownArray(config.spans)" :visible-items="config.spans.length" />
             </bc-grid-col>
             <!-- the buttons: space above the group, not above each button (they stack on phones) -->
             <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['pt-3']">
@@ -51,11 +51,12 @@
           <bc-grid-col
             v-for="box in row.boxes"
             :key="box.id"
-            :xl="span(box.xl)"
-            :lg="span(box.lg)"
-            :md="span(box.md)"
-            :sm="span(box.sm)"
-            :xs="span(box.xs)">
+            :span="sizeOf(box.span)"
+            :xl="sizeOf(box.xl)"
+            :lg="sizeOf(box.lg)"
+            :md="sizeOf(box.md)"
+            :sm="sizeOf(box.sm)"
+            :xs="sizeOf(box.xs)">
             <!-- a box selects itself for the size dropdowns -->
             <button
               type="button"
@@ -74,7 +75,7 @@
                 'text-center',
                 'border-round-sm',
                 'font-bold']"
-              @click="selectedId = box.id">{{ screens.map(screen => box[screen][0]).join('/') }}</button>
+              @click="selectedId = box.id">{{ boxLabel(box) }}</button>
           </bc-grid-col>
         </bc-grid>
         <syntax-highlight :data="gridCode" language="xml" :title="getLang.gridGeneratedCode" :margin="[]" size="xs" highlight-plain-text :class="['mt-3']" />
@@ -132,6 +133,9 @@ import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 import props from '../../mixins/props.js'
 
+// the dropdown value of a size that isn't set
+const NOT_SET = 'not set'
+
 export default {
   name: 'PageBcGrid',
   mixins: [
@@ -146,7 +150,8 @@ export default {
       rows: [],
       selectedId: null,
       nextId: 1,
-      screens: ['xl', 'lg', 'md', 'sm', 'xs']
+      // span applies at every width, the screen sizes override it from their breakpoint up (xs: below sm)
+      sizes: ['span', 'xl', 'lg', 'md', 'sm', 'xs']
     }
   },
   computed: {
@@ -170,7 +175,10 @@ export default {
       ].filter(Boolean).join(' ')
       return this.rows.map((row, rowIndex) => {
         const margin = rowIndex && gutter !== '0' ? ` :class="['mt-${gutter}']"` : ''
-        const cols = row.boxes.map(box => `  <bc-grid-col ${this.screens.map(screen => `:${screen}="${box[screen][0]}"`).join(' ')}>...</bc-grid-col>`)
+        const cols = row.boxes.map(box => {
+          const props = this.sizes.filter(size => this.sizeOf(box[size])).map(size => ` :${size}="${box[size][0]}"`).join('')
+          return `  <bc-grid-col${props}>...</bc-grid-col>`
+        })
         return [`<bc-grid ${attrs}${margin}>`, ...cols, '</bc-grid>'].join('\n')
       }).join('\n')
     }
@@ -194,9 +202,9 @@ export default {
         padding: col ? col.padding : this.config.boxPaddings[index % this.config.boxPaddings.length]
       }
       // a new box copies the selected box's sizes
-      const sizes = this.selectedBox || { xl: ['3'], lg: ['3'], md: ['3'], sm: ['4'], xs: ['12'] }
-      this.screens.forEach(screen => {
-        box[screen] = [sizes[screen][0]]
+      const sizes = this.selectedBox || { span: [NOT_SET], xl: ['3'], lg: ['3'], md: ['3'], sm: ['4'], xs: ['12'] }
+      this.sizes.forEach(size => {
+        box[size] = [sizes[size][0]]
       })
       return box
     },
@@ -206,8 +214,14 @@ export default {
     rowOfSelected () {
       return this.rows.find(row => row.boxes.some(box => box.id === this.selectedBox.id))
     },
-    span (value) {
-      return parseInt(value[0], 10)
+    // a dropdown value as a grid-col prop: undefined when not set
+    sizeOf (value) {
+      return value[0] === NOT_SET ? undefined : parseInt(value[0], 10)
+    },
+    // e.g. 'span 6 · -/-/4/6/12': the screen sizes as xl/lg/md/sm/xs, - when not set
+    boxLabel (box) {
+      const screens = this.sizes.slice(1).map(size => this.sizeOf(box[size]) || '-').join('/')
+      return this.sizeOf(box.span) ? `span ${box.span[0]} · ${screens}` : screens
     },
     addRow () {
       const box = this.makeBox()
