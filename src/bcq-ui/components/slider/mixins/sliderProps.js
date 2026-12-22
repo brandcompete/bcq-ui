@@ -38,6 +38,11 @@ const sliderProps = {
       type: Boolean,
       default: false
     },
+    // the track length when vertical
+    length: {
+      type: String,
+      default: '200px'
+    },
     max: {
       type: [
         Number,
@@ -56,11 +61,19 @@ const sliderProps = {
     name: {
       type: String
     },
+    persistentTooltip: {
+      type: Boolean,
+      default: false
+    },
     rounded: {
       type: Boolean,
       default: true
     },
     showSelectedRange: {
+      type: Boolean,
+      default: true
+    },
+    showThumb: {
       type: Boolean,
       default: true
     },
@@ -78,6 +91,10 @@ const sliderProps = {
     variant: {
       type: String,
       default: 'solid'
+    },
+    vertical: {
+      type: Boolean,
+      default: false
     },
     width: {
       type: String

@@ -1,3 +1,8 @@
+## [3.30.0] - 2026-12-22
+
+* bc-slider: the value tooltip follows the thumb; persistent-tooltip shows it all the time; vertical renders the slider upright (length sets its height); show-thumb="false" hides the thumb
+* bc-range-slider: each thumb gets its own tooltip that follows it; persistent-tooltip shows them all the time; vertical renders the slider upright (length sets its height); show-thumb="false" hides the thumbs
+
 ## [3.29.0] - 2026-12-22
 
 * bc-auto-grid: new component, a CSS grid for cards, tiles and galleries that fits as many equal columns as the width allows, without breakpoints (min-item-width, max-columns, gap, fit, align)

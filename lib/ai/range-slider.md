@@ -22,18 +22,22 @@ A customizable range [slider](https://bcq-ui.brandcompete.com/forms/slider/) com
 | `label` | String |  | undefined | Optional component label, rendered at the top left |
 | `labels` | Object |  | {} | Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): `{ maximum: 'maximum', minimum: 'minimum' }`, the names of the two thumbs, after the `label` |
 | `labels-uppercase` | Boolean |  | false | Sets `label` and `hint` to uppercase |
+| `length` | String |  | '200px' | The track's length in any CSS unit when `vertical` |
 | `max` | Number \| String |  | 100 | Max possible value. Negative value is allowed |
 | `min` | Number |  | 0 | Min possible value. Negative value is allowed |
 | `min-max-labels` | Boolean |  | true | Toggle the `min` and `max` value labels |
 | `name` | String |  | undefined | Optional input `name` attribute |
+| `persistent-tooltip` | Boolean |  | false | Show the tooltips all the time, not only on hover, keyboard focus and drag; a horizontal slider makes room for them above the track |
 | `rounded` | Boolean |  | true | Render the slider and the slider thumb rounded or square |
 | `rules` | Array |  | [] | Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the slider invalid. Functions of the value, which is both ends as `[low, high]`, returning `true`, a message or a Promise (the built-in `min`/`max` rules compare one number, so they don't apply to the pair); see the [async form](https://bcq-ui.brandcompete.com/forms/async-form/) for every rule |
 | `show-selected-range` | Boolean |  | true | Render a colored baw between the thumbs |
+| `show-thumb` | Boolean |  | true | Show the thumbs; hidden, they still take presses, drags and the keyboard, e.g. for a progress-like look |
 | `step` | Number \| String |  | 1 | Input `step` attribute |
-| `tooltip` | Boolean |  | true | Show tooltip with the selected range |
+| `tooltip` | Boolean |  | true | Show each end's value in a tooltip that follows its thumb, on hover, keyboard focus and drag (always with `persistent-tooltip`) |
 | `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out, `'input'` on every change (also while dragging), `'submit'` only by the form or `validate()`. While a message is shown, every change checks again |
 | `variant` | String |  | 'solid' | Thumbs and selected range color variant. One of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants |
+| `vertical` | Boolean |  | false | Render the slider upright, the minimum at the bottom (Up/Down arrows move the thumbs); the length comes from `length`, the tooltips show on the right |
 | `width` | String |  | undefined | Optional CSS `width` in any unit |
 
 ### Events

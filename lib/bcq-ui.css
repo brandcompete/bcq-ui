@@ -6167,22 +6167,69 @@ body
   margin-bottom: -16px;
 }
 
-.bc-slider .bcq-tooltip::after,
-.bc-slider [data-tooltip]::after,
-.bc-range-slider .bcq-tooltip::after,
-.bc-range-slider [data-tooltip]::after
+/* the value bubbles of <bc-slider> and <bc-range-slider>, over their thumbs (positioned by the components); shown
+while the track is hovered or a thumb is focused by keyboard or dragged, always when persistent */
+.bc-slider-value-tooltip,
+.bc-range-slider-value-tooltip
 {
-  width: unset;
-  min-width: 64px;
-  margin-left: -32px;
+  z-index: 1000;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: hsla(0, 0%, 20%, .9);
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 3px 3px -2px rgba(0, 0, 0, .2), 0 3px 4px 0 rgba(0, 0, 0, .14), 0 1px 8px 0 rgba(0, 0, 0, .12);
+  transform: translateX(-50%);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .1s ease-in-out, visibility .1s ease-in-out;
 }
 
-.bc-slider:not(.bc-slider-tooltip) .bcq-tooltip::after,
-.bc-slider:not(.bc-slider-tooltip) [data-tooltip]::after,
-.bc-range-slider:not(.bc-range-slider-tooltip) .bcq-tooltip::after,
-.bc-range-slider:not(.bc-range-slider-tooltip) [data-tooltip]::after
+.bc-slider-vertical .bc-slider-value-tooltip,
+.bc-range-slider-vertical .bc-range-slider-value-tooltip
 {
-  content: unset;
+  transform: translateY(50%);
+}
+
+/* the arrow, pointing at the thumb */
+.bc-slider-value-tooltip::after,
+.bc-range-slider-value-tooltip::after
+{
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -4px;
+  border: 4px solid transparent;
+  border-top-color: hsla(0, 0%, 20%, .9);
+}
+
+.bc-slider-vertical .bc-slider-value-tooltip::after,
+.bc-range-slider-vertical .bc-range-slider-value-tooltip::after
+{
+  top: 50%;
+  right: 100%;
+  left: auto;
+  margin-top: -4px;
+  margin-left: 0;
+  border-top-color: transparent;
+  border-right-color: hsla(0, 0%, 20%, .9);
+}
+
+.bc-slider-rail:hover > .bc-slider-value-tooltip,
+.bc-slider input:focus-visible + .bc-slider-value-tooltip,
+.bc-slider input:active + .bc-slider-value-tooltip,
+.bc-range-slider-rail:hover > .bc-range-slider-value-tooltip,
+.bc-range-slider input:focus-visible + .bc-range-slider-value-tooltip,
+.bc-range-slider input:active + .bc-range-slider-value-tooltip,
+.bc-range-slider-dragging .bc-range-slider-value-tooltip,
+.bc-slider-value-tooltip.bc-slider-value-tooltip-persistent,
+.bc-range-slider-value-tooltip.bc-range-slider-value-tooltip-persistent
+{
+  visibility: visible;
+  opacity: 1;
 }
 .bc-css-slider input[type="range"]
 {
@@ -8321,6 +8368,13 @@ body
 {
   /*pointer-events: none;*/
 }
+
+/* a native vertical slider: bottom to top */
+.bc-slider.bc-slider-vertical input[type="range"]
+{
+  writing-mode: vertical-lr;
+  direction: rtl;
+}
 .bc-slider:not(.disabled) input[type="range"]::-webkit-slider-thumb
 {
   pointer-events: all;
@@ -8336,6 +8390,24 @@ body
   pointer-events: all;
   position: relative;
   z-index: 5;
+}
+
+/* hidden thumbs still take presses and drags; separate rules for the pressed state, which css-slider.css dims */
+.bc-slider.bc-slider-hidden-thumb input[type="range"]::-webkit-slider-thumb
+{
+  opacity: 0;
+}
+.bc-slider.bc-slider-hidden-thumb input[type="range"]:active::-webkit-slider-thumb
+{
+  opacity: 0;
+}
+.bc-slider.bc-slider-hidden-thumb input[type="range"]::-moz-range-thumb
+{
+  opacity: 0;
+}
+.bc-slider.bc-slider-hidden-thumb input[type="range"]:active::-moz-range-thumb
+{
+  opacity: 0;
 }
 
 /* invalid: a ring around the track (separate rules: one unknown pseudo-element would drop a shared rule) */
@@ -12257,11 +12329,22 @@ to
   pointer-events: none;
 }
 
+/* native vertical sliders: bottom to top */
+.bc-range-slider.bc-range-slider-vertical input[type="range"]
+{
+  writing-mode: vertical-lr;
+  direction: rtl;
+}
+
 /* sideways drags on the track move a thumb (vertical ones still scroll the page on touch) */
 .bc-range-slider:not(.disabled) .bc-range-slider-track
 {
   cursor: pointer;
   touch-action: pan-y;
+}
+.bc-range-slider-vertical:not(.disabled) .bc-range-slider-track
+{
+  touch-action: pan-x;
 }
 .bc-range-slider:not(.disabled) input[type="range"]::-webkit-slider-thumb
 {
@@ -12274,6 +12357,24 @@ to
   pointer-events: all;
   position: relative;
   z-index: 5;
+}
+
+/* hidden thumbs still take presses and drags; separate rules for the pressed state, which css-slider.css dims */
+.bc-range-slider.bc-range-slider-hidden-thumb input[type="range"]::-webkit-slider-thumb
+{
+  opacity: 0;
+}
+.bc-range-slider.bc-range-slider-hidden-thumb input[type="range"]:active::-webkit-slider-thumb
+{
+  opacity: 0;
+}
+.bc-range-slider.bc-range-slider-hidden-thumb input[type="range"]::-moz-range-thumb
+{
+  opacity: 0;
+}
+.bc-range-slider.bc-range-slider-hidden-thumb input[type="range"]:active::-moz-range-thumb
+{
+  opacity: 0;
 }
 
 /* invalid: a ring around the tracks (separate rules: one unknown pseudo-element would drop a shared rule) */

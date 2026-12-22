@@ -21,18 +21,22 @@ The `slider` component is regarded as a better visualization of the number [inpu
 | `inert` | Boolean |  | false | Disables the component without a visual clue |
 | `label` | String |  | undefined | Optional component label, rendered at the top left |
 | `labels-uppercase` | Boolean |  | false | Sets `label` and `hint` to uppercase |
+| `length` | String |  | '200px' | The track's length in any CSS unit when `vertical` |
 | `max` | Number \| String |  | 100 | Max possible value. Negative value is allowed |
 | `min` | Number |  | 0 | Min possible value. Negative value is allowed |
 | `min-max-labels` | Boolean |  | true | Toggle the `min` and `max` value labels |
 | `name` | String |  | undefined | Optional input `name` attribute |
+| `persistent-tooltip` | Boolean |  | false | Show the tooltip all the time, not only on hover, keyboard focus and drag; a horizontal slider makes room for it above the track |
 | `rounded` | Boolean |  | true | Render the slider and the slider thumb rounded or square |
 | `rules` | Array |  | [] | Validation rules for the value, checked in order; the first failed rule's message replaces the hint and marks the slider invalid. Objects (`{ min: 10 }`, `{ max: 80, message: '...' }`) or functions of the value returning `true`, a message or a Promise; see the [async form](https://bcq-ui.brandcompete.com/forms/async-form/) for every rule |
 | `show-selected-range` | Boolean |  | true | Render a colored baw between the thumbs |
+| `show-thumb` | Boolean |  | true | Show the thumb; hidden, it still takes presses, drags and the keyboard, e.g. for a progress-like look |
 | `step` | Number \| String |  | 1 | Input `step` attribute |
-| `tooltip` | Boolean |  | true | Show tooltip with the selected value |
+| `tooltip` | Boolean |  | true | Show the value in a tooltip that follows the thumb, on hover, keyboard focus and drag (always with `persistent-tooltip`) |
 | `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out, `'input'` on every change (also while dragging), `'submit'` only by the form or `validate()`. While a message is shown, every change checks again |
 | `variant` | String |  | 'solid' | Thumbs and selected range color variant. One of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants |
+| `vertical` | Boolean |  | false | Render the slider upright, the minimum at the bottom (Up/Down arrows move the thumb); the length comes from `length`, the tooltip shows on the right |
 | `width` | String |  | undefined | Optional CSS `width` in any unit |
 
 ### Events

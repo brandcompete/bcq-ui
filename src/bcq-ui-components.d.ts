@@ -2613,6 +2613,8 @@ export interface BcRangeSliderProps {
   label?: string
   /** @default false */
   labelsUppercase?: boolean
+  /** @default '200px' */
+  length?: string
   /** @default 100 */
   max?: number | string
   /** @default 0 */
@@ -2620,16 +2622,22 @@ export interface BcRangeSliderProps {
   /** @default true */
   minMaxLabels?: boolean
   name?: string
+  /** @default false */
+  persistentTooltip?: boolean
   /** @default true */
   rounded?: boolean
   /** @default true */
   showSelectedRange?: boolean
+  /** @default true */
+  showThumb?: boolean
   /** @default 1 */
   step?: number | string
   /** @default true */
   tooltip?: boolean
   /** @default 'solid' */
   variant?: string
+  /** @default false */
+  vertical?: boolean
   width?: string
   labels?: Record<string, any>
   value?: any[]
@@ -2910,6 +2918,8 @@ export interface BcSliderProps {
   label?: string
   /** @default false */
   labelsUppercase?: boolean
+  /** @default '200px' */
+  length?: string
   /** @default 100 */
   max?: number | string
   /** @default 0 */
@@ -2917,16 +2927,22 @@ export interface BcSliderProps {
   /** @default true */
   minMaxLabels?: boolean
   name?: string
+  /** @default false */
+  persistentTooltip?: boolean
   /** @default true */
   rounded?: boolean
   /** @default true */
   showSelectedRange?: boolean
+  /** @default true */
+  showThumb?: boolean
   /** @default 1 */
   step?: number | string
   /** @default true */
   tooltip?: boolean
   /** @default 'solid' */
   variant?: string
+  /** @default false */
+  vertical?: boolean
   width?: string
   /** @default 0 */
   value?: number | string

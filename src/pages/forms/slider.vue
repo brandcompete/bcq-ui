@@ -16,20 +16,32 @@
             <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.disabled" v-model:value="config.disabledOptionsDropdownSelection" label="disabled or inert" :items="mapToDropdownArray(config.disabledOptionsDropdown)" :visible-items="config.disabledOptionsDropdown.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="2" :lg="2" :md="4" :sm="6" :xs="12" :class="['text-left']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.rounded" label="rounded" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="2" :lg="2" :md="4" :sm="6" :xs="12" :class="['text-left']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.showLabel" label="label" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="2" :lg="2" :md="4" :sm="6" :xs="12" :class="['text-left']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.showHint" label="hint" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['text-left']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.minMaxLabels" label="min-max-labels" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12" :class="['text-left']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.labelsUppercase" label="labels-uppercase" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.tooltip" label="tooltip" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.persistentTooltip" label="persistent-tooltip" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.vertical" label="vertical" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.showThumb" label="show-thumb" :block="false" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>
@@ -50,6 +62,10 @@
                   :hint="config.showHint ? config.hint : null"
                   :labels-uppercase="config.labelsUppercase"
                   :rounded="config.rounded"
+                  :tooltip="config.tooltip"
+                  :persistent-tooltip="config.persistentTooltip"
+                  :vertical="config.vertical"
+                  :show-thumb="config.showThumb"
                   :font-size="config.fontSize[0]"
                   :min="slider.min"
                   :max="slider.max"

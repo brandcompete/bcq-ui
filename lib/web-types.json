@@ -10723,6 +10723,12 @@
               "description": "Sets <code>label</code> and <code>hint</code> to uppercase"
             },
             {
+              "name": "length",
+              "type": "string",
+              "default": "'200px'",
+              "description": "The track's length in any CSS unit when <code>vertical</code>"
+            },
+            {
               "name": "max",
               "type": [
                 "number",
@@ -10749,6 +10755,12 @@
               "description": "Optional input <code>name</code> attribute"
             },
             {
+              "name": "persistent-tooltip",
+              "type": "boolean",
+              "default": "false",
+              "description": "Show the tooltips all the time, not only on hover, keyboard focus and drag; a horizontal slider makes room for them above the track"
+            },
+            {
               "name": "rounded",
               "type": "boolean",
               "default": "true",
@@ -10767,6 +10779,12 @@
               "description": "Render a colored baw between the thumbs"
             },
             {
+              "name": "show-thumb",
+              "type": "boolean",
+              "default": "true",
+              "description": "Show the thumbs; hidden, they still take presses, drags and the keyboard, e.g. for a progress-like look"
+            },
+            {
               "name": "step",
               "type": [
                 "number",
@@ -10779,7 +10797,7 @@
               "name": "tooltip",
               "type": "boolean",
               "default": "true",
-              "description": "Show tooltip with the selected range"
+              "description": "Show each end's value in a tooltip that follows its thumb, on hover, keyboard focus and drag (always with <code>persistent-tooltip</code>)"
             },
             {
               "name": "validate-debounce",
@@ -10804,6 +10822,12 @@
               "type": "string",
               "default": "'solid'",
               "description": "Thumbs and selected range color variant. One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants"
+            },
+            {
+              "name": "vertical",
+              "type": "boolean",
+              "default": "false",
+              "description": "Render the slider upright, the minimum at the bottom (Up/Down arrows move the thumbs); the length comes from <code>length</code>, the tooltips show on the right"
             },
             {
               "name": "width",
@@ -11873,6 +11897,12 @@
               "description": "Sets <code>label</code> and <code>hint</code> to uppercase"
             },
             {
+              "name": "length",
+              "type": "string",
+              "default": "'200px'",
+              "description": "The track's length in any CSS unit when <code>vertical</code>"
+            },
+            {
               "name": "max",
               "type": [
                 "number",
@@ -11899,6 +11929,12 @@
               "description": "Optional input <code>name</code> attribute"
             },
             {
+              "name": "persistent-tooltip",
+              "type": "boolean",
+              "default": "false",
+              "description": "Show the tooltip all the time, not only on hover, keyboard focus and drag; a horizontal slider makes room for it above the track"
+            },
+            {
               "name": "rounded",
               "type": "boolean",
               "default": "true",
@@ -11917,6 +11953,12 @@
               "description": "Render a colored baw between the thumbs"
             },
             {
+              "name": "show-thumb",
+              "type": "boolean",
+              "default": "true",
+              "description": "Show the thumb; hidden, it still takes presses, drags and the keyboard, e.g. for a progress-like look"
+            },
+            {
               "name": "step",
               "type": [
                 "number",
@@ -11929,7 +11971,7 @@
               "name": "tooltip",
               "type": "boolean",
               "default": "true",
-              "description": "Show tooltip with the selected value"
+              "description": "Show the value in a tooltip that follows the thumb, on hover, keyboard focus and drag (always with <code>persistent-tooltip</code>)"
             },
             {
               "name": "validate-debounce",
@@ -11957,6 +11999,12 @@
               "type": "string",
               "default": "'solid'",
               "description": "Thumbs and selected range color variant. One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants"
+            },
+            {
+              "name": "vertical",
+              "type": "boolean",
+              "default": "false",
+              "description": "Render the slider upright, the minimum at the bottom (Up/Down arrows move the thumb); the length comes from <code>length</code>, the tooltip shows on the right"
             },
             {
               "name": "width",

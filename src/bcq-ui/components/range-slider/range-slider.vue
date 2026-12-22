@@ -1,6 +1,20 @@
 <template>
   <bc-container :data-name="name" :data-range-slider-id="id" :class="componentCssClasses" :inert="inert" :style="componentStyle" @focusout="onFocusOut">
-    <bc-table-layout role="none" y-align="middle">
+    <bc-container v-if="vertical" display="flex" :class="['flex-column', 'align-items-center']">
+      <bc-text-field-label v-if="label" :text="label" :class="[...labelCssClasses, 'p-1']" />
+      <bc-container v-if="minMaxLabels" aria-hidden="true" :class="minMaxLabelsCssClasses" v-text="max" />
+      <!-- see the horizontal track -->
+      <bc-container :class="[`${baseCss}-rail`, `${baseCss}-track`, 'relative', 'm-1']" :style="verticalRailStyle" @pointerdown="onTrackPointerDown">
+        <input @input="onInput" aria-orientation="vertical" v-bind="inputAttributes(0)" :class="[inputSliderCssClasses, `${baseCss}-top-slider`]" :style="verticalInputStyle" type="range" />
+        <span v-if="tooltip" aria-hidden="true" :class="tooltipCssClasses" :style="tooltipStyle(value[0])" v-text="value[0]" />
+        <input @input="onInput" aria-orientation="vertical" v-bind="inputAttributes(1)" :class="[inputSliderCssClasses, `${baseCss}-bottom-slider`]" :style="verticalInputStyle" type="range" />
+        <span v-if="tooltip" aria-hidden="true" :class="tooltipCssClasses" :style="tooltipStyle(value[1])" v-text="value[1]" />
+        <bc-container :style="verticalRangeStyle(value[0], value[1])" :class="[...rangeCssClasses, 'absolute']" v-if="showSelectedRange" />
+      </bc-container>
+      <bc-container v-if="minMaxLabels" aria-hidden="true" :class="minMaxLabelsCssClasses" v-text="min" />
+      <bc-text-field-label v-if="shownHint" :id="`${id}-hint`" :text="shownHint" :class="[...hintCssClasses, 'p-1']" />
+    </bc-container>
+    <bc-table-layout v-else role="none" y-align="middle">
       <bc-table-layout-row role="none" v-if="label">
         <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
         <bc-table-layout-cell role="none" :class="['w-full', 'p-1']">
@@ -9,14 +23,18 @@
         <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
       </bc-table-layout-row>
       <bc-table-layout-row role="none">
-        <bc-table-layout-cell role="none" aria-hidden="true" x-align="right" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="min" />
+        <bc-table-layout-cell role="none" aria-hidden="true" x-align="right" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" :style="trackCellStyle" v-text="min" />
         <!-- the inputs only take presses on their thumbs (they overlap); a press on the track moves the nearer thumb there -->
-        <bc-table-layout-cell role="none" :class="['w-full', 'p-1', 'bcq-tooltip-top', `${baseCss}-track`]" :data-tooltip="makeTooltip" @pointerdown="onTrackPointerDown">
-          <input @input="onInput" :aria-label="thumbLabel('minimum')" :aria-describedby="shownHint ? `${id}-hint` : null" :aria-invalid="isInvalid ? 'true' : null" :min="min" :max="max" :value="value[0]" :step="step" :name="makeName('top')" :class="[inputSliderCssClasses, `${baseCss}-top-slider`]" type="range" />
-          <input @input="onInput" :aria-label="thumbLabel('maximum')" :aria-describedby="shownHint ? `${id}-hint` : null" :aria-invalid="isInvalid ? 'true' : null" :min="min" :max="max" :value="value[1]" :step="step" :name="makeName('bottom')" :class="[inputSliderCssClasses, `${baseCss}-bottom-slider`]" type="range" :style="bottomSliderStyles" />
-          <bc-container :style="rangeStyle" :class="rangeCssClasses" v-if="showSelectedRange" />
+        <bc-table-layout-cell role="none" :class="['w-full', 'p-1', `${baseCss}-track`]" :style="trackCellStyle" @pointerdown="onTrackPointerDown">
+          <bc-container :class="[`${baseCss}-rail`, 'relative']">
+            <input @input="onInput" v-bind="inputAttributes(0)" :class="[inputSliderCssClasses, `${baseCss}-top-slider`]" type="range" />
+            <span v-if="tooltip" aria-hidden="true" :class="tooltipCssClasses" :style="tooltipStyle(value[0])" v-text="value[0]" />
+            <input @input="onInput" v-bind="inputAttributes(1)" :class="[inputSliderCssClasses, `${baseCss}-bottom-slider`]" type="range" :style="bottomSliderStyles" />
+            <span v-if="tooltip" aria-hidden="true" :class="tooltipCssClasses" :style="tooltipStyle(value[1])" v-text="value[1]" />
+            <bc-container :style="rangeStyle" :class="rangeCssClasses" v-if="showSelectedRange" />
+          </bc-container>
         </bc-table-layout-cell>
-        <bc-table-layout-cell role="none" aria-hidden="true" x-align="left" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" v-text="max" />
+        <bc-table-layout-cell role="none" aria-hidden="true" x-align="left" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" :style="trackCellStyle" v-text="max" />
       </bc-table-layout-row>
       <bc-table-layout-row role="none" v-if="shownHint">
         <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
@@ -30,13 +48,13 @@
     .bc-range-slider[data-range-slider-id="{{ id }}"] input[type="range"]::-webkit-slider-runnable-track
     {
       border-radius: {{ rounded ? '9999px' : 0 }};
-      height: {{ height }}px;
+      {{ vertical ? 'width' : 'height' }}: {{ height }}px;
     }
 
     .bc-range-slider[data-range-slider-id="{{ id }}"] input[type="range"]::-moz-range-track
     {
       border-radius: {{ rounded ? '9999px' : 0 }};
-      height: {{ height }}px;
+      {{ vertical ? 'width' : 'height' }}: {{ height }}px;
     }
 
     .bc-range-slider[data-range-slider-id="{{ id }}"] input[type="range"]::-webkit-slider-thumb
@@ -44,7 +62,7 @@
       border-radius: {{ rounded ? '9999px' : 0 }};
       height: {{ height * 2 }}px;
       width: {{ height * 2 }}px;
-      margin-top: -{{ height / 2 }}px;
+      {{ vertical ? 'margin-left' : 'margin-top' }}: -{{ height / 2 }}px;
     }
 
     .bc-range-slider[data-range-slider-id="{{ id }}"] input[type="range"]::-moz-range-thumb
@@ -52,7 +70,7 @@
       border-radius: {{ rounded ? '9999px' : 0 }};
       height: {{ height * 2 }}px;
       width: {{ height * 2 }}px;
-      margin-top: -{{ height / 2 }}px;
+      {{ vertical ? 'margin-left' : 'margin-top' }}: -{{ height / 2 }}px;
     }
 
     .bc-range-slider[data-range-slider-id="{{ id }}"] input[type="range"]::-webkit-slider-thumb
@@ -81,6 +99,7 @@
 import methods from '../../mixins/methods'
 import validation from '../../mixins/validation'
 import sliderProps from '../slider/mixins/sliderProps.js'
+import sliderTrack from '../slider/mixins/sliderTrack.js'
 import BcContainer from '../container/container.vue'
 import BcReactiveStyle from '../reactive-style/reactive-style.vue'
 import BcTableLayout from '../table-layout/table-layout.vue'
@@ -107,12 +126,15 @@ export default {
   mixins: [
     methods,
     validation,
-    sliderProps
+    sliderProps,
+    sliderTrack
   ],
   data () {
     return {
       id: `bc-range-slider-${this.uuid()}`,
-      baseCss: this.componentBaseCss('range-slider')
+      baseCss: this.componentBaseCss('range-slider'),
+      // a press on the track is moving a thumb
+      dragging: false
     }
   },
   computed: {
@@ -153,6 +175,9 @@ export default {
         this.disabled && !this.inert ? 'disabled' : null,
         this.makeFontSize(this.fontSize),
         this.tooltip ? `${baseCss}-tooltip` : null,
+        this.vertical ? `${baseCss}-vertical` : null,
+        this.showThumb ? null : `${baseCss}-hidden-thumb`,
+        this.dragging ? `${baseCss}-dragging` : null,
         this.isInvalid ? `${baseCss}-invalid` : null,
         'select-none',
         'bc-css-slider'
@@ -161,7 +186,7 @@ export default {
     inputSliderCssClasses () {
       return [
         'block',
-        'w-full',
+        this.vertical ? 'h-full' : 'w-full',
         'appearance-none',
         // 'cursor-pointer',
         'outline-none'
@@ -177,9 +202,6 @@ export default {
         width: this.width
       }
     },
-    getSliders () {
-      return this.$el.querySelectorAll('input[type="range"]')
-    },
     rangeCssClasses () {
       return [
         this.makeUiColorVariant(this.color, this.variant),
@@ -188,27 +210,7 @@ export default {
       ]
     },
     rangeStyle () {
-      const value = this.value
-      const max = this.max
-      const min = this.min
-      const toPercent = (value) => {
-        return ((value - min) / (max - min)) * 100
-      }
-      const leftOffset = toPercent(value[0])
-      const rightOffset = toPercent(value[1])
-      const width = Math.abs(rightOffset - leftOffset)
-      const height = this.height
-      return {
-        height: `${height}px`,
-        width: `${width}%`,
-        marginLeft: leftOffset + '%',
-        marginRight: rightOffset + '%',
-        marginTop: `${height * -1}px`
-      }
-    },
-    makeTooltip () {
-      const value = this.value
-      return `${value[0]} / ${value[1]}`
+      return this.horizontalRangeStyle(this.value[0], this.value[1])
     },
     // what the rules of the validation mixin check: both ends as [low, high] (function rules get the array; the built-in
     // min/max rules compare numbers, so they don't apply to it)
@@ -234,6 +236,23 @@ export default {
     }
   },
   methods: {
+    // a method, not a computed: switching the orientation renders new inputs
+    getSliders () {
+      return this.$el.querySelectorAll('input[type="range"]')
+    },
+    // the attributes of the input of one end (0 the low, 1 the high one), the same in both orientations
+    inputAttributes (index) {
+      return {
+        'aria-label': this.thumbLabel(index ? 'maximum' : 'minimum'),
+        'aria-describedby': this.shownHint ? `${this.id}-hint` : null,
+        'aria-invalid': this.isInvalid ? 'true' : null,
+        min: this.min,
+        max: this.max,
+        step: this.step,
+        value: this.value[index],
+        name: this.makeName(index ? 'bottom' : 'top')
+      }
+    },
     // "<label>, minimum", or the thumb's name alone without a label
     thumbLabel (thumb) {
       return [this.label, this.currentLabels[thumb]].filter(Boolean).join(', ')
@@ -244,7 +263,7 @@ export default {
       if (this.disabled || $event.button !== 0 || $event.target.tagName === 'INPUT') {
         return
       }
-      const value = this.valueAt($event.clientX)
+      const value = this.valueAt($event)
       if (value === null) {
         return
       }
@@ -257,26 +276,28 @@ export default {
       $event.preventDefault()
       this.dragIndex = index
       this.setEnd(value)
-      this.getSliders[this.dragIndex].focus()
+      this.getSliders()[this.dragIndex].focus()
       const cell = $event.currentTarget
       cell.setPointerCapture($event.pointerId)
       const onMove = moveEvent => {
-        const moved = this.valueAt(moveEvent.clientX)
+        const moved = this.valueAt(moveEvent)
         if (moved !== null) {
           this.setEnd(moved)
         }
       }
+      this.dragging = true
       const onEnd = () => {
+        this.dragging = false
         cell.removeEventListener('pointermove', onMove)
         cell.removeEventListener('lostpointercapture', onEnd)
       }
       cell.addEventListener('pointermove', onMove)
       cell.addEventListener('lostpointercapture', onEnd)
     },
-    // the value under a pointer position: the thumb's center runs from half a thumb inside the track's left edge to half a
-    // thumb inside its right edge; snapped to step and kept within min/max
-    valueAt (clientX) {
-      const input = this.getSliders[0]
+    // the value under a pointer: the thumb's center runs from half a thumb inside the track's left (bottom when vertical)
+    // edge to half a thumb inside its right (top) edge; snapped to step and kept within min/max
+    valueAt ({ clientX, clientY }) {
+      const input = this.getSliders()[0]
       const min = parseFloat(this.min)
       const max = parseFloat(this.max)
       if (!input || !(max > min)) {
@@ -284,7 +305,9 @@ export default {
       }
       const rect = input.getBoundingClientRect()
       const thumb = this.height * 2
-      const ratio = Math.min(Math.max((clientX - rect.left - thumb / 2) / Math.max(rect.width - thumb, 1), 0), 1)
+      const ratio = this.vertical
+        ? Math.min(Math.max((rect.bottom - clientY - thumb / 2) / Math.max(rect.height - thumb, 1), 0), 1)
+        : Math.min(Math.max((clientX - rect.left - thumb / 2) / Math.max(rect.width - thumb, 1), 0), 1)
       let value = min + ratio * (max - min)
       const step = parseFloat(this.step)
       if (step > 0) {
@@ -301,14 +324,14 @@ export default {
         values.reverse()
         this.dragIndex = 1 - this.dragIndex
         // the keyboard focus follows the moving thumb
-        this.getSliders[this.dragIndex].focus()
+        this.getSliders()[this.dragIndex].focus()
       }
       if (values[0] !== this.value[0] || values[1] !== this.value[1]) {
         this.$emit('update:value', values)
       }
     },
     onInput () {
-      const slides = this.getSliders
+      const slides = this.getSliders()
       let sliderTopValue = parseFloat(slides[0].value)
       let sliderBottomValue = parseFloat(slides[1].value)
       if (sliderTopValue > sliderBottomValue ) {
@@ -342,11 +365,23 @@ export default {
   pointer-events: none;
 }
 
+/* native vertical sliders: bottom to top */
+.bc-range-slider.bc-range-slider-vertical input[type="range"]
+{
+  writing-mode: vertical-lr;
+  direction: rtl;
+}
+
 /* sideways drags on the track move a thumb (vertical ones still scroll the page on touch) */
 .bc-range-slider:not(.disabled) .bc-range-slider-track
 {
   cursor: pointer;
   touch-action: pan-y;
+}
+
+.bc-range-slider-vertical:not(.disabled) .bc-range-slider-track
+{
+  touch-action: pan-x;
 }
 
 .bc-range-slider:not(.disabled) input[type="range"]::-webkit-slider-thumb
@@ -361,6 +396,27 @@ export default {
   pointer-events: all;
   position: relative;
   z-index: 5;
+}
+
+/* hidden thumbs still take presses and drags; separate rules for the pressed state, which css-slider.css dims */
+.bc-range-slider.bc-range-slider-hidden-thumb input[type="range"]::-webkit-slider-thumb
+{
+  opacity: 0;
+}
+
+.bc-range-slider.bc-range-slider-hidden-thumb input[type="range"]:active::-webkit-slider-thumb
+{
+  opacity: 0;
+}
+
+.bc-range-slider.bc-range-slider-hidden-thumb input[type="range"]::-moz-range-thumb
+{
+  opacity: 0;
+}
+
+.bc-range-slider.bc-range-slider-hidden-thumb input[type="range"]:active::-moz-range-thumb
+{
+  opacity: 0;
 }
 
 /* invalid: a ring around the tracks (separate rules: one unknown pseudo-element would drop a shared rule) */
