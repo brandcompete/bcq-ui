@@ -16,7 +16,7 @@
         <img ref="logo" src="/images/icons/logo.svg" alt="" :class="[`${baseCss}-logo`, 'block', 'm-auto', 'mb-3']" />
         <h1 id="page-heading" tabindex="-1" :class="[`${baseCss}-title`, 'font-bold', 'm-0']">{{ getConfig.appName.replace(' for Vue3', '') }}</h1>
         <p :class="[`${baseCss}-tagline`, 'font-semibold', 'mt-2', 'mb-3']">{{ getLang.homePage.tagline }}</p>
-        <p :class="[`${baseCss}-intro`, 'm-auto', 'mb-5', 'opacity-80']">{{ getLang.homePage.intro(pageCount('ui'), pageCount('forms'), directiveCount) }}</p>
+        <p :class="[`${baseCss}-intro`, 'm-auto', 'mb-5', 'opacity-80']">{{ getLang.homePage.intro(componentCount, pageCount('forms'), directiveCount) }}</p>
         <bc-container :class="[`${baseCss}-actions`, 'mb-5']">
           <bc-btn tag="router-link" v-bind="pageLink('/getting-started/quick-start')" size="sm" roundness="full" elevation="md" :icon-right="$icons.arrowRight">{{ getLang.homePage.getStarted }}</bc-btn>
           <bc-btn tag="router-link" v-bind="pageLink('/ui')" size="sm" roundness="full" variant="outline" :icon-left="$icons.ui">{{ getLang.homePage.browseComponents }}</bc-btn>
@@ -580,13 +580,17 @@ export default {
     }
   },
   computed: {
+    // the UI pages and the content pages (layout components, typography, colors and the other styling pages) as one number
+    componentCount () {
+      return this.pageCount('ui') + this.pageCount('content')
+    },
     directiveCount () {
       return Object.keys(directives).length
     },
     stats () {
       const lang = this.getLang.homePage.stats
       return [
-        { label: lang.uiComponents, value: this.pageCount('ui') },
+        { label: lang.components, value: this.componentCount },
         { label: lang.formComponents, value: this.pageCount('forms') },
         { label: lang.directives, value: this.directiveCount },
         { label: lang.themes, value: 2 },
@@ -1070,7 +1074,7 @@ export default {
   max-width: 620px;
 }
 
-/* the label may wrap (UI components): the values line up at the bottom */
+/* the label may wrap (form elements): the values line up at the bottom */
 .home .home-stat
 {
   background: var(--home-surface);
@@ -1621,7 +1625,7 @@ export default {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  /* five boxes in two rows: the two component counts, then the other three */
+  /* five boxes in two rows: components and form elements, then the other three */
   .home .home-stat
   {
     grid-column: span 2;
