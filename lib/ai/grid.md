@@ -4,7 +4,7 @@ Docs: https://bcq-ui.brandcompete.com/content/grid/
 
 Our grid system is based on 12-column layout by 4 breakpoints, each one with another 12 columns. This creates visual consistency between layouts, while allowing flexibility across a wide variety of designs.
 
-To create tables or less complex layouts we recommend that you use our [table-layout](https://bcq-ui.brandcompete.com/content/table-layout/) component. If you are looking for ready-to-use full-featured grids, you should check our [data-table](https://bcq-ui.brandcompete.com/ui/data-table/).
+For many items of the same kind, such as cards or a gallery, our [auto-grid](https://bcq-ui.brandcompete.com/content/auto-grid/) fits as many columns as the width allows, without sizes on the items. To create tables or less complex layouts we recommend that you use our [table-layout](https://bcq-ui.brandcompete.com/content/table-layout/) component. If you are looking for ready-to-use full-featured grids, you should check our [data-table](https://bcq-ui.brandcompete.com/ui/data-table/).
 
 ## `<bc-grid>`
 

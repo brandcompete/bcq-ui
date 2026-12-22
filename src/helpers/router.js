@@ -21,6 +21,7 @@ const PageBcComparison = () => import('../pages/getting-started/comparison.vue')
 
 // content
 const PageBcApp = () => import('../pages/content/app.vue')
+const PageBcAutoGrid = () => import('../pages/content/auto-grid.vue')
 const PageBcBrandColor = () => import('../pages/content/brand-color.vue')
 const PageBcContainer = () => import('../pages/content/container.vue')
 const PageBcCssAnimations = () => import('../pages/content/css-animations.vue')
@@ -291,6 +292,14 @@ const routes = [{
   icon: 'apps',
   name: 'PageBcApp',
   meta: meta.app
+}, {
+  path: '/content/auto-grid',
+  component: PageBcAutoGrid,
+  render: true,
+  category: 'content',
+  icon: 'view-grid-outline',
+  name: 'PageBcAutoGrid',
+  meta: meta.autoGrid
 }, {
   path: '/content/layout',
   component: PageBcLayout,

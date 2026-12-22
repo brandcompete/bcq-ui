@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.28.0
+ * Becquerel UI for Vue3 v3.29.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -214,6 +214,16 @@ export interface BcAutocompleteProps {
   /** @default 6 */
   visibleItems?: number
   width?: string
+}
+export interface BcAutoGridProps {
+  align?: string
+  /** @default false */
+  fit?: boolean
+  /** @default 2 */
+  gap?: number | string
+  maxColumns?: number | string
+  /** @default '240px' */
+  minItemWidth?: number | string
 }
 export interface BcAvatarProps {
   /** @default false */
@@ -3894,6 +3904,7 @@ export interface BcqComponentDefaults {
   BcApp?: Partial<BcAppProps>
   BcAsyncForm?: Partial<BcAsyncFormProps>
   BcAutocomplete?: Partial<BcAutocompleteProps>
+  BcAutoGrid?: Partial<BcAutoGridProps>
   BcAvatar?: Partial<BcAvatarProps>
   BcAvatarGroup?: Partial<BcAvatarGroupProps>
   BcBadge?: Partial<BcBadgeProps>
@@ -4051,6 +4062,7 @@ declare module 'vue' {
       onSearch?: (...args: any[]) => any
       onError?: (...args: any[]) => any
     }>
+    BcAutoGrid: DefineComponent<BcAutoGridProps>
     BcAvatar: DefineComponent<BcAvatarProps>
     BcAvatarGroup: DefineComponent<BcAvatarGroupProps>
     BcBadge: DefineComponent<BcBadgeProps & {
@@ -4438,6 +4450,7 @@ export declare const BcAmbientImage: GlobalComponents['BcAmbientImage']
 export declare const BcApp: GlobalComponents['BcApp']
 export declare const BcAsyncForm: GlobalComponents['BcAsyncForm']
 export declare const BcAutocomplete: GlobalComponents['BcAutocomplete']
+export declare const BcAutoGrid: GlobalComponents['BcAutoGrid']
 export declare const BcAvatar: GlobalComponents['BcAvatar']
 export declare const BcAvatarGroup: GlobalComponents['BcAvatarGroup']
 export declare const BcBadge: GlobalComponents['BcBadge']

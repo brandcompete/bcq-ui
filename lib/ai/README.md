@@ -1,6 +1,6 @@
-# Becquerel UI 3.28.0: reference for AI coding assistants
+# Becquerel UI 3.29.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 134 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 135 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -93,6 +93,7 @@ app.use(BcqUi)
 ### Layout and content
 
 - [App Component](app.md) `bc-app`: The `app` component is required for all applications built with BCQ.
+- [Auto Grid](auto-grid.md) `bc-auto-grid`: Our `auto-grid` fits as many equal columns as the width allows, using CSS grid: you set how narrow an item may get with `min-item-width`, and the columns follow the space…
 - [Brand Color](brand-color.md) `bc-brand-color`: A special renderless component that generates color schemes of 10 (or more) colors with lightness modifiers from a provided `hex` and `swatches` props, that can be used to brand…
 - [Colors](colors.md): Colors play a crucial role in an application's usability and overall user experience.
 - [Container](container.md) `bc-container`: The `container` is similar to the Vue special element component with a few handy props.

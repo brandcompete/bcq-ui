@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.28.0",
+  "version": "3.29.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -889,6 +889,60 @@
             {
               "name": "no-results",
               "description": "The text when nothing matches, given <code>{ query }</code>"
+            }
+          ]
+        },
+        {
+          "name": "BcAutoGrid",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcAutoGrid"
+          },
+          "description": "Our <code>auto-grid</code> fits as many equal columns as the width allows, using CSS grid: you set how narrow an item may get with <code>min-item-width</code>, and the columns follow the space available, without breakpoints or sizes on the items. Ideal for cards, tiles, galleries and dashboards. To place each column yourself on a 12-column layout, use our <a href=\"https://bcq-ui.brandcompete.com/content/grid/\">grid</a>; for content that lines up in rows and cells, our <a href=\"https://bcq-ui.brandcompete.com/content/table-layout/\">table-layout</a>. The table below compares the three.",
+          "doc-url": "https://bcq-ui.brandcompete.com/content/auto-grid/",
+          "props": [
+            {
+              "name": "align",
+              "type": "string",
+              "description": "Vertical alignment of the items in a row: <code>start</code>, <code>center</code>, <code>end</code> or <code>stretch</code> (the grid's default: the items of a row are equally tall)"
+            },
+            {
+              "name": "fit",
+              "type": "boolean",
+              "default": "false",
+              "description": "With fewer items than would fit in a row, the items stretch to fill it (<code>auto-fit</code>). Without it, the empty columns stay and the items keep their width (<code>auto-fill</code>)"
+            },
+            {
+              "name": "gap",
+              "type": [
+                "number",
+                "string"
+              ],
+              "default": "2",
+              "description": "Space between the items, <code>0</code> to <code>4</code>, the scale of the <code>gap-*</code> utility classes (<code>0</code>, <code>0.25rem</code>, <code>0.5rem</code>, <code>1rem</code>, <code>1.5rem</code>)"
+            },
+            {
+              "name": "max-columns",
+              "type": [
+                "number",
+                "string"
+              ],
+              "description": "At most this many columns, however wide the grid is. The items still wrap to fewer columns when <code>min-item-width</code> doesn't fit"
+            },
+            {
+              "name": "min-item-width",
+              "type": [
+                "number",
+                "string"
+              ],
+              "default": "'240px'",
+              "description": "The narrowest an item may get before the grid drops a column: a CSS length, or a number of pixels. In a container narrower than this, an item takes the full width"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "The items: every child element is one item"
             }
           ]
         },
@@ -13253,7 +13307,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcTableLayout"
           },
-          "description": "Our <code>table-layout</code> component, along with its <code>row</code> and <code>cell</code> sub-components renders tables with a few handy props, making use of the <a href=\"https://bcq-ui.brandcompete.com/content/utility-css-classes/\">utility classes</a> and several table-only related CSS classes (<code>.table-layout-tr</code> and <code>.table-layout-thead</code>) and is suitable for simple layouts or simple grids. If you need a full-featured grid solution, have a look at the <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data-table</a> and if you are building complex responsive layouts, you might want to check our <a href=\"https://bcq-ui.brandcompete.com/content/grid/\">grid</a> system.",
+          "description": "Our <code>table-layout</code> component, along with its <code>row</code> and <code>cell</code> sub-components renders tables with a few handy props, making use of the <a href=\"https://bcq-ui.brandcompete.com/content/utility-css-classes/\">utility classes</a> and several table-only related CSS classes (<code>.table-layout-tr</code> and <code>.table-layout-thead</code>) and is suitable for simple layouts or simple grids. If you need a full-featured grid solution, have a look at the <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data-table</a>, if you are building complex responsive layouts, you might want to check our <a href=\"https://bcq-ui.brandcompete.com/content/grid/\">grid</a> system, and for cards or galleries that fill the width on their own, our <a href=\"https://bcq-ui.brandcompete.com/content/auto-grid/\">auto-grid</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/content/table-layout/",
           "props": [
             {
@@ -13302,7 +13356,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcTableLayoutCell"
           },
-          "description": "Our <code>table-layout</code> component, along with its <code>row</code> and <code>cell</code> sub-components renders tables with a few handy props, making use of the <a href=\"https://bcq-ui.brandcompete.com/content/utility-css-classes/\">utility classes</a> and several table-only related CSS classes (<code>.table-layout-tr</code> and <code>.table-layout-thead</code>) and is suitable for simple layouts or simple grids. If you need a full-featured grid solution, have a look at the <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data-table</a> and if you are building complex responsive layouts, you might want to check our <a href=\"https://bcq-ui.brandcompete.com/content/grid/\">grid</a> system.",
+          "description": "Our <code>table-layout</code> component, along with its <code>row</code> and <code>cell</code> sub-components renders tables with a few handy props, making use of the <a href=\"https://bcq-ui.brandcompete.com/content/utility-css-classes/\">utility classes</a> and several table-only related CSS classes (<code>.table-layout-tr</code> and <code>.table-layout-thead</code>) and is suitable for simple layouts or simple grids. If you need a full-featured grid solution, have a look at the <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data-table</a>, if you are building complex responsive layouts, you might want to check our <a href=\"https://bcq-ui.brandcompete.com/content/grid/\">grid</a> system, and for cards or galleries that fill the width on their own, our <a href=\"https://bcq-ui.brandcompete.com/content/auto-grid/\">auto-grid</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/content/table-layout/",
           "props": [
             {
@@ -13340,7 +13394,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcTableLayoutRow"
           },
-          "description": "Our <code>table-layout</code> component, along with its <code>row</code> and <code>cell</code> sub-components renders tables with a few handy props, making use of the <a href=\"https://bcq-ui.brandcompete.com/content/utility-css-classes/\">utility classes</a> and several table-only related CSS classes (<code>.table-layout-tr</code> and <code>.table-layout-thead</code>) and is suitable for simple layouts or simple grids. If you need a full-featured grid solution, have a look at the <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data-table</a> and if you are building complex responsive layouts, you might want to check our <a href=\"https://bcq-ui.brandcompete.com/content/grid/\">grid</a> system.",
+          "description": "Our <code>table-layout</code> component, along with its <code>row</code> and <code>cell</code> sub-components renders tables with a few handy props, making use of the <a href=\"https://bcq-ui.brandcompete.com/content/utility-css-classes/\">utility classes</a> and several table-only related CSS classes (<code>.table-layout-tr</code> and <code>.table-layout-thead</code>) and is suitable for simple layouts or simple grids. If you need a full-featured grid solution, have a look at the <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data-table</a>, if you are building complex responsive layouts, you might want to check our <a href=\"https://bcq-ui.brandcompete.com/content/grid/\">grid</a> system, and for cards or galleries that fill the width on their own, our <a href=\"https://bcq-ui.brandcompete.com/content/auto-grid/\">auto-grid</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/content/table-layout/",
           "slots": [
             {

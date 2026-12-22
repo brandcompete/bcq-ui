@@ -13,8 +13,8 @@
             <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.variant" v-model:value="config.justify" label="justify" :items="mapToDropdownArray(config.justifies)" :visible-items="config.justifies.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
-              <bc-checkbox v-model:checked="config.fill" label="fill" :block="false" />
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.expand" v-model:value="config.fill" label="fill" :items="mapToDropdownArray(config.fills)" :visible-items="config.fills.length" />
             </bc-grid-col>
             <!-- the sizes of the selected box (click a box to select it): span, then the screen sizes that override it -->
             <bc-grid-col v-for="size in sizes" :key="size" :xl="2" :lg="2" :md="4" :sm="6" :xs="12">
@@ -30,7 +30,7 @@
                   <bc-btn block roundness="sm" size="sm" color="discovery" :icon-left="$icons.add" @click="addBox">{{ getLang.gridAddBox }}</bc-btn>
                 </bc-grid-col>
                 <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-                  <bc-btn block roundness="sm" size="sm" color="discovery" variant="outline" :icon-left="$icons.delete" :disabled="boxCount === 1" @click="removeBox">{{ getLang.gridRemoveBox }}</bc-btn>
+                  <bc-btn block roundness="sm" size="sm" color="discovery" variant="outline" :icon-left="$icons.delete" :disabled="boxCount === 1" @click="removeBox()">{{ getLang.gridRemoveBox }}</bc-btn>
                 </bc-grid-col>
                 <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
                   <bc-btn block roundness="sm" size="sm" color="discovery" variant="outline" :icon-left="$icons.delete" :disabled="rows.length === 1" @click="removeRow()">{{ getLang.gridRemoveRow }}</bc-btn>
@@ -46,7 +46,7 @@
           :gutter="config.gutter[0]"
           :align="config.align[0]"
           :justify="config.justify[0]"
-          :fill="config.fill"
+          :fill="config.fill[0] === 'true'"
           :class="[rowIndex && config.gutter[0] !== '0' ? `mt-${config.gutter[0]}` : null]">
           <bc-grid-col
             v-for="box in row.boxes"
@@ -57,25 +57,38 @@
             :md="sizeOf(box.md)"
             :sm="sizeOf(box.sm)"
             :xs="sizeOf(box.xs)">
-            <!-- a box selects itself for the size dropdowns -->
-            <button
-              type="button"
-              :aria-pressed="box.id === selectedId ? 'true' : 'false'"
-              :title="getLang.gridSelectBox"
-              :style="box.id === selectedId ? { outline: '2px solid currentColor', outlineOffset: '-5px' } : null"
-              :class="[
-                `bg-${box.color}-500`,
-                'text-white',
-                box.padding,
-                'w-full',
-                'h-full',
-                'border-none',
-                'cursor-pointer',
-                'text-sm',
-                'text-center',
-                'border-round-sm',
-                'font-bold']"
-              @click="selectedId = box.id">{{ boxLabel(box) }}</button>
+            <!-- the box and its close button, positioned together inside the column's padding -->
+            <div :class="['relative', 'h-full']">
+              <!-- a box selects itself for the size dropdowns -->
+              <button
+                type="button"
+                :aria-pressed="box.id === selectedId ? 'true' : 'false'"
+                :title="getLang.gridSelectBox"
+                :style="box.id === selectedId ? { outline: '2px solid currentColor', outlineOffset: '-5px' } : null"
+                :class="[
+                  `bg-${box.color}-500`,
+                  'text-white',
+                  box.padding,
+                  'w-full',
+                  'h-full',
+                  'border-none',
+                  'cursor-pointer',
+                  'text-sm',
+                  'text-center',
+                  'border-round-sm',
+                  'font-bold']"
+                @click="selectedId = box.id">{{ boxLabel(box) }}</button>
+              <!-- a sibling of the box, not inside it: a button can't hold another button -->
+              <button
+                v-if="boxCount > 1"
+                type="button"
+                :aria-label="getLang.gridRemoveBox"
+                :title="getLang.gridRemoveBox"
+                :class="['grid-demo-close', 'absolute', 'top-0', 'right-0', 'm-1', 'p-0', 'border-none', 'text-white', 'cursor-pointer', 'line-height-1']"
+                @click="removeBox(box)">
+                <bc-icon :name="$icons.clear" />
+              </button>
+            </div>
           </bc-grid-col>
         </bc-grid>
         <syntax-highlight :data="gridCode" language="xml" :title="getLang.gridGeneratedCode" :margin="[]" size="xs" highlight-plain-text :class="['mt-3']" />
@@ -171,7 +184,7 @@ export default {
         `:gutter="${gutter}"`,
         this.config.align[0] !== 'stretch' ? `align="${this.config.align[0]}"` : null,
         this.config.justify[0] !== 'start' ? `justify="${this.config.justify[0]}"` : null,
-        this.config.fill ? 'fill' : null
+        this.config.fill[0] === 'true' ? 'fill' : null
       ].filter(Boolean).join(' ')
       return this.rows.map((row, rowIndex) => {
         const margin = rowIndex && gutter !== '0' ? ` :class="['mt-${gutter}']"` : ''
@@ -236,14 +249,18 @@ export default {
       this.selectedId = box.id
     },
     // the selected box; its row goes with it when it was the last one
-    removeBox () {
-      const row = this.rowOfSelected()
-      const index = row.boxes.indexOf(this.selectedBox)
+    // removes the given box (its close button) or the selected one (the toolbar button)
+    removeBox (box = this.selectedBox) {
+      const row = this.rows.find(item => item.boxes.includes(box))
+      const index = row.boxes.indexOf(box)
+      const wasSelected = box.id === this.selectedId
       row.boxes.splice(index, 1)
       if (!row.boxes.length) {
         return this.removeRow(row)
       }
-      this.selectedId = row.boxes[Math.max(0, index - 1)].id
+      if (wasSelected) {
+        this.selectedId = row.boxes[Math.max(0, index - 1)].id
+      }
     },
     // the selected box's row
     removeRow (row = this.rowOfSelected()) {
@@ -255,3 +272,16 @@ export default {
   }
 }
 </script>
+
+<style>
+.grid-demo-close
+{
+  background: transparent;
+  border-radius: 50%;
+}
+
+.grid-demo-close:focus-visible
+{
+  box-shadow: 0 0 0 2px currentColor;
+}
+</style>

@@ -12,6 +12,7 @@ export { meta as roadmap } from '../../public/data/pages/getting-started/roadmap
 export { meta as sitemap } from '../../public/data/pages/sitemap.json'
 
 export { meta as app } from '../../public/data/pages/content/app.json'
+export { meta as autoGrid } from '../../public/data/pages/content/auto-grid.json'
 export { meta as brandColor } from '../../public/data/pages/content/brand-color.json'
 export { meta as colors } from '../../public/data/pages/content/colors.json'
 export { meta as container } from '../../public/data/pages/content/container.json'

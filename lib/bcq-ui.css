@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.28.0
+ * Becquerel UI for Vue3 v3.29.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -6706,6 +6706,11 @@ body
 .bc-autocomplete-panel .bc-autocomplete-message
 {
   padding: 0.5em 0.625em;
+}
+
+.bc-auto-grid
+{
+  display: grid;
 }
 
 .bc-status-dot

@@ -1,3 +1,7 @@
+## [3.29.0] - 2026-12-22
+
+* bc-auto-grid: new component, a CSS grid for cards, tiles and galleries that fits as many equal columns as the width allows, without breakpoints (min-item-width, max-columns, gap, fit, align)
+
 ## [3.28.0] - 2026-12-22
 
 * bc-text-field: mask-case="upper" or "lower" changes the case of the letters typed into a mask, e.g. an IBAN's country code

@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "pageTitle": "Auto Grid for Vue3",
+    "tags": ["layout"],
+    "keywords": [
+      "auto grid",
+      "css grid",
+      "responsive grid",
+      "card grid",
+      "gallery",
+      "auto-fill",
+      "auto-fit",
+      "minmax"
+    ],
+    "links": [
+      "documentation",
+      "content"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/auto-grid.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/content/auto-grid.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "items": 7,
+    "itemColors": ["teal", "indigo", "pink", "cyan", "purple", "light-green", "blue", "deep-purple", "lime", "red"],
+    "itemPaddings": ["p-4", "p-6", "p-3", "p-5"],
+    "minItemWidth": ["200px"],
+    "minItemWidths": ["120px", "160px", "200px", "240px", "320px"],
+    "gap": ["2"],
+    "gaps": ["0", "1", "2", "3", "4"],
+    "maxColumns": ["not set"],
+    "maxColumnsList": ["not set", "2", "3", "4", "6"],
+    "align": ["stretch"],
+    "aligns": ["stretch", "start", "center", "end"],
+    "fit": ["false"],
+    "fits": ["false", "true"],
+    "comparisonColumns": ["Component", "Built on", "You set", "Best for"],
+    "comparison": [
+      ["<a href=\"/content/grid/\" class=\"page-link\" v-link>bc-grid</a>", "Flexbox, 12 columns", "How many of the 12 columns every column spans, per screen size (<code>span</code>, <code>xl</code> to <code>xs</code>)", "Layouts where you place each part yourself: a sidebar beside the content, a form with fields of different widths, the demo controls on this page"],
+      ["<a href=\"/content/auto-grid/\" class=\"page-link\" v-link>bc-auto-grid</a>", "CSS grid, <code>auto-fill</code>", "How narrow an item may get (<code>min-item-width</code>), and at most how many columns (<code>max-columns</code>)", "Many items of the same kind: cards, tiles, image galleries, dashboards. As many columns as fit the width, without breakpoints, and the last row keeps the same widths"],
+      ["<a href=\"/content/table-layout/\" class=\"page-link\" v-link>bc-table-layout</a>", "A table (rows and cells)", "Rows and cells, and how their content aligns", "Content that lines up across rows and columns at once: label and value lists, small key-value tables, an icon beside its text. Not responsive by itself"]
+    ]
+  },
+  "documentation": {
+    "bc-auto-grid": {
+      "props": {
+        "align": ["String", false, "undefined", "Vertical alignment of the items in a row: <code>start</code>, <code>center</code>, <code>end</code> or <code>stretch</code> (the grid's default: the items of a row are equally tall)"],
+        "fit": ["Boolean", false, false, "With fewer items than would fit in a row, the items stretch to fill it (<code>auto-fit</code>). Without it, the empty columns stay and the items keep their width (<code>auto-fill</code>)"],
+        "gap": ["Number | String", false, 2, "Space between the items, <code>0</code> to <code>4</code>, the scale of the <code>gap-*</code> utility classes (<code>0</code>, <code>0.25rem</code>, <code>0.5rem</code>, <code>1rem</code>, <code>1.5rem</code>)"],
+        "max-columns": ["Number | String", false, "undefined", "At most this many columns, however wide the grid is. The items still wrap to fewer columns when <code>min-item-width</code> doesn't fit"],
+        "min-item-width": ["Number | String", false, "240px", "The narrowest an item may get before the grid drops a column: a CSS length, or a number of pixels. In a container narrower than this, an item takes the full width"]
+      },
+      "slots": {
+        "default": ["The items: every child element is one item"]
+      },
+      "events": {
+        "default": ["Default" ,"Default JavaScript events"]
+      },
+      "methods": {}
+    }
+  }
+}

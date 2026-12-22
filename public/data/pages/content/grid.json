@@ -28,7 +28,8 @@
       "margin": []
     }],
     "offset": 4,
-    "fill": false,
+    "fill": ["false"],
+    "fills": ["false", "true"],
     "gutter": ["2"],
     "gutters": ["0", "1", "2", "3"],
     "align": ["stretch"],

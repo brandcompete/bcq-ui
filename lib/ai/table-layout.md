@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/content/table-layout/
 
-Our `table-layout` component, along with its `row` and `cell` sub-components renders tables with a few handy props, making use of the [utility classes](https://bcq-ui.brandcompete.com/content/utility-css-classes/) and several table-only related CSS classes (`.table-layout-tr` and `.table-layout-thead`) and is suitable for simple layouts or simple grids. If you need a full-featured grid solution, have a look at the [data-table](https://bcq-ui.brandcompete.com/ui/data-table/) and if you are building complex responsive layouts, you might want to check our [grid](https://bcq-ui.brandcompete.com/content/grid/) system.
+Our `table-layout` component, along with its `row` and `cell` sub-components renders tables with a few handy props, making use of the [utility classes](https://bcq-ui.brandcompete.com/content/utility-css-classes/) and several table-only related CSS classes (`.table-layout-tr` and `.table-layout-thead`) and is suitable for simple layouts or simple grids. If you need a full-featured grid solution, have a look at the [data-table](https://bcq-ui.brandcompete.com/ui/data-table/), if you are building complex responsive layouts, you might want to check our [grid](https://bcq-ui.brandcompete.com/content/grid/) system, and for cards or galleries that fill the width on their own, our [auto-grid](https://bcq-ui.brandcompete.com/content/auto-grid/).
 
 ## `<bc-table-layout>`
 

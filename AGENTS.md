@@ -33,7 +33,7 @@ Match the existing code; when in doubt, copy the nearest similar component or pa
 - Props: object form with `type` and `default` (array/object defaults as `default () { return [...] }`), no `default` when the value may be absent; keep them in alphabetical order. Common props keep their usual names and defaults: `color: 'primary'`, `variant`, `size`/`fontSize`, `fontWeight`, `roundness`, `elevation`, `disabled`, `inert`, `iconProvider: 'mdi'`.
 - Two-way bindings are `v-model:<prop>` + `'update:<prop>'` events, never the plain `v-model`/`modelValue`.
 - Docs pages: `name: 'PageBcName'`, mixins `props`, `methods`, `computed` from `src/mixins/*.js` (with `.js` extension), `config: null` in `data`, and `mounted () { this.init() }` loading `this.getPageMeta().then(data => { this.config = data.config })`.
-- Demo controls (the dropdowns, sliders and checkboxes in a page's `<toolbar>`): lay them out with `<bc-grid :gutter="1">` (the space between the controls; no `p-1` on the columns) and one `<bc-grid-col>` per control, with every screen size set (`:xl :lg :md :sm :xs`, e.g. `4/4/4/6/12` for three dropdowns, `3/3/3/6/12` for four checkboxes), never a custom CSS grid or a flex row in a `<style>` block; see `src/pages/content/heading.vue` and `src/pages/ui/activity-heatmap.vue`. The toolbar right-aligns its content, so add `'text-left'` (or `'text-center'`) to columns holding checkboxes. A checkbox in the same row as a labeled dropdown or slider lines up with its field through `'align-content-end'` on its column, not a top margin (which would leave gaps when the columns stack on phones).
+- Demo controls (the dropdowns, sliders and checkboxes in a page's `<toolbar>`): lay them out with `<bc-grid :gutter="1">` (the space between the controls; no `p-1` on the columns) and one `<bc-grid-col>` per control, with every screen size set (`:xl :lg :md :sm :xs`, e.g. `4/4/4/6/12` for three dropdowns, `3/3/3/6/12` for four checkboxes), never a custom CSS grid or a flex row in a `<style>` block (five equal controls, which 12 columns can't give, go in a `<bc-auto-grid :max-columns="5">` inside a full-width column, as on the auto-grid page); see `src/pages/content/heading.vue` and `src/pages/ui/activity-heatmap.vue`. The toolbar right-aligns its content, so add `'text-left'` (or `'text-center'`) to columns holding checkboxes. A checkbox in the same row as a labeled dropdown or slider lines up with its field through `'align-content-end'` on its column, not a top margin (which would leave gaps when the columns stack on phones).
 
 **CSS classes**
 - Class lists are arrays, always: `:class="['p-1', 'text-center']"`, rarely a static `class="..."`. Conditionals inside arrays use `cond ? 'class' : null`.
@@ -150,6 +150,7 @@ Read the matching file before changing one of these parts (paths from the reposi
 Components and directives, `docs/architecture/components/<file>.md`:
 
 - `activity-heatmap.md`: `<bc-activity-heatmap>`
+- `auto-grid.md`: `<bc-auto-grid>`, vs. `<bc-grid>` and `<bc-table-layout>`
 - `ajax-bar.md`: `<bc-ajax-bar>`
 - `autocomplete.md`: `<bc-autocomplete>`
 - `bottom-navigation.md`: `<bc-bottom-navigation>`
