@@ -16,21 +16,26 @@
             <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['align-content-end', 'text-left']">
               <bc-checkbox v-model:checked="config.fill" label="fill" :block="false" />
             </bc-grid-col>
-            <!-- the sizes of the selected box -->
-            <bc-grid-col v-for="screen in screens" :key="screen" :xl="2" :lg="2" :md="4" :sm="4" :xs="12">
+            <!-- the sizes of the selected box (click a box to select it); five dropdowns fill the row as 2/2/2/3/3 -->
+            <bc-grid-col v-for="(screen, index) in screens" :key="screen" :xl="index < 3 ? 2 : 3" :lg="index < 3 ? 2 : 3" :md="index < 3 ? 4 : 6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="selectedBox[screen]" :label="`selected box: ${screen}`" :items="mapToDropdownArray(config.spans)" :visible-items="config.spans.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-              <bc-btn block roundness="sm" size="sm" color="discovery" :icon-left="$icons.add" @click="addRow">{{ getLang.gridAddRow }}</bc-btn>
-            </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-              <bc-btn block roundness="sm" size="sm" color="discovery" :icon-left="$icons.add" @click="addBox">{{ getLang.gridAddBox }}</bc-btn>
-            </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-              <bc-btn block roundness="sm" size="sm" color="discovery" variant="outline" :icon-left="$icons.delete" :disabled="boxCount === 1" @click="removeBox">{{ getLang.gridRemoveBox }}</bc-btn>
-            </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-              <bc-btn block roundness="sm" size="sm" color="discovery" variant="outline" :icon-left="$icons.delete" :disabled="rows.length === 1" @click="removeRow()">{{ getLang.gridRemoveRow }}</bc-btn>
+            <!-- the buttons: space above the group, not above each button (they stack on phones) -->
+            <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['pt-3']">
+              <bc-grid :gutter="1">
+                <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+                  <bc-btn block roundness="sm" size="sm" color="discovery" :icon-left="$icons.add" @click="addRow">{{ getLang.gridAddRow }}</bc-btn>
+                </bc-grid-col>
+                <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+                  <bc-btn block roundness="sm" size="sm" color="discovery" :icon-left="$icons.add" @click="addBox">{{ getLang.gridAddBox }}</bc-btn>
+                </bc-grid-col>
+                <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+                  <bc-btn block roundness="sm" size="sm" color="discovery" variant="outline" :icon-left="$icons.delete" :disabled="boxCount === 1" @click="removeBox">{{ getLang.gridRemoveBox }}</bc-btn>
+                </bc-grid-col>
+                <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+                  <bc-btn block roundness="sm" size="sm" color="discovery" variant="outline" :icon-left="$icons.delete" :disabled="rows.length === 1" @click="removeRow()">{{ getLang.gridRemoveRow }}</bc-btn>
+                </bc-grid-col>
+              </bc-grid>
             </bc-grid-col>
           </bc-grid>
         </toolbar>
