@@ -1,4 +1,4 @@
-// the docs site's purpose tags (a page's meta.tags in public/data/pages/**.json), in the sidebar filter's order; also
+// the docs site's purpose tags (a page's meta.tags in public/data/pages/**.json; the sidebar filter lists them by name); also
 // read by bcq:create (to ask for a new page's tags) and bcq:docs-check (pages without tags or with unknown ones)
 export default {
   layout: 'Layout & Structure',
@@ -12,5 +12,6 @@ export default {
   media: 'Images & Media',
   text: 'Text & Typography',
   styling: 'Theming & Styling',
-  effects: 'Effects & Fun'
+  effects: 'Effects & Fun',
+  ai: 'AI & Assistants'
 }

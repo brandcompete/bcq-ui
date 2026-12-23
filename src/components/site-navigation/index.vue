@@ -11,7 +11,7 @@
         :label="getLang.filterByPurpose"
         :items="tagItems"
         :value="[tagFilter || 'all']"
-        :visible-items="13"
+        :visible-items="tagItems.length"
         @update:value="setTagFilter($event[0])" />
       <!-- filtered: say so, so the shorter list isn't taken for everything there is -->
       <bc-container v-if="tagFilter" :class="[`${baseCss}-filter-status`, 'flex', 'align-items-center', 'justify-content-between', 'text-xs', 'mt-1']" role="status">
@@ -161,12 +161,14 @@ export default {
       const shown = Object.values(this.visibleCategories).reduce((sum, items) => sum + items.routes.length, 0)
       return this.getLang.pagesShown.replace('{shown}', shown).replace('{all}', all)
     },
-    // the filter's items: every page, then each tag with the number of its sidebar entries
+    // the filter's items: every page, then each tag (alphabetically by name) with the number of its sidebar entries
     tagItems () {
       const routes = this.categories ? Object.values(this.categories).flatMap(items => items.routes) : []
       const count = tag => routes.filter(route => (route.meta.tags || []).includes(tag)).length
       return [{ value: 'all', label: `${this.getLang.allPages} (${routes.length})` }].concat(
-        Object.entries(this.getLang.tags).map(([value, label]) => ({ value, label: `${label} (${count(value)})` }))
+        Object.entries(this.getLang.tags)
+          .sort((a, b) => a[1].localeCompare(b[1]))
+          .map(([value, label]) => ({ value, label: `${label} (${count(value)})` }))
       )
     },
     // the codeFiles entry with "stackblitz": true of the current page; the store still holds the previous page's
