@@ -8,6 +8,7 @@ import {
 
 import methods from '@/mixins/methods.js'
 import { linkComponentNames } from '@/helpers/changelog-links.js'
+import { highlightCodeBlocks } from '@/helpers/highlight.js'
 import computed from '@/mixins/computed.js'
 
 export default {
@@ -83,7 +84,7 @@ export default {
         url
       }).then(response => {
         if (response.status === 200 && response.data) {
-          const html = marked(response.data)
+          const html = highlightCodeBlocks(marked(response.data))
           // route metadata only (path, render), never component; hidden routes (redirects) are left out
           this.content = this.linkComponents ? linkComponentNames(html, this.$router.options.routes.filter(route => route.render !== false).map(route => route.path)) : html
           if (this.setMetaContent) {
@@ -129,7 +130,8 @@ export default {
       this.select('h4').forEach(item => {
         item.classList.add('text-base', 'mb-3')
       })
-      this.select('h5, h6, p, ul, ol, div, span, pre, table').forEach(item => {
+      // not the highlight.js spans inside code blocks
+      this.select('h5, h6, p, ul, ol, div, span, pre, table').filter(item => !item.closest('pre code')).forEach(item => {
         item.classList.add('text-sm', 'mb-3')
         if (['OL', 'UL'].includes(item.tagName)) {
           item.classList.add(item.tagName === 'OL' ? 'list-decimal' : 'list-disc', 'list-style-position-inside')
@@ -138,7 +140,7 @@ export default {
       this.ready = true
     },
     select (selectors = '') {
-      return this.$el.querySelectorAll(selectors)
+      return [...this.$el.querySelectorAll(selectors)]
     }
   }
 }

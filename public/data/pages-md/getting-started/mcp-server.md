@@ -9,20 +9,24 @@ reference for assistants described in <a href="/getting-started/ai-assistants" v
 The server is the npm package <code>@martin.ivanov.brandcompete/bcq-ui-mcp</code>, run with <code>npx</code>, so
 there is nothing to install in the project. With Claude Code, run this in the project's folder:
 
-<pre><code>claude mcp add bcq-ui -- npx -y @martin.ivanov.brandcompete/bcq-ui-mcp</code></pre>
+```bash
+claude mcp add bcq-ui -- npx -y @martin.ivanov.brandcompete/bcq-ui-mcp
+```
 
 Other assistants take the same command in their MCP settings: <code>.cursor/mcp.json</code> in Cursor,
 <code>.vscode/mcp.json</code> in VS Code (there the key is <code>servers</code> instead of <code>mcpServers</code>),
 the MCP settings of Windsurf, Zed and others:
 
-<pre><code>{
-  &quot;mcpServers&quot;: {
-    &quot;bcq-ui&quot;: {
-      &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [&quot;-y&quot;, &quot;@martin.ivanov.brandcompete/bcq-ui-mcp&quot;]
+```json
+{
+  "mcpServers": {
+    "bcq-ui": {
+      "command": "npx",
+      "args": ["-y", "@martin.ivanov.brandcompete/bcq-ui-mcp"]
     }
   }
-}</code></pre>
+}
+```
 
 It needs Node.js 18 or later. Restart the assistant (or reload its MCP servers) after adding it.
 
@@ -59,11 +63,13 @@ it. It reports, with the line and the closest real names:
 A template using <code>&lt;bc-text-field v-model=&quot;name&quot; /&gt;</code> and
 <code>&lt;bc-btn colour=&quot;primary&quot;&gt;</code> gets:
 
-<pre><code>Checked 2 Becquerel UI component tags against the installed bcq-ui 3.30.0: 2 errors, 0 warnings.
+```plaintext
+Checked 2 Becquerel UI component tags against the installed bcq-ui 3.30.0: 2 errors, 0 warnings.
 
-- line 2 error: &lt;bc-text-field&gt; doesn't support the plain v-model: Becquerel UI binds named props (v-model:&lt;prop&gt;). Use v-model:value.
-- line 3 error: &lt;bc-btn&gt; has no prop `colour`. Did you mean `color`?
-Props, events and slots of a component: get_component('&lt;tag&gt;').</code></pre>
+- line 2 error: <bc-text-field> doesn't support the plain v-model: Becquerel UI binds named props (v-model:<prop>). Use v-model:value.
+- line 3 error: <bc-btn> has no prop `colour`. Did you mean `color`?
+Props, events and slots of a component: get_component('<tag>').
+```
 
 Global attributes (<code>class</code>, <code>id</code>, <code>aria-*</code>, <code>data-*</code>, ...), directives such as
 <code>v-tooltip</code> and dynamic names are not checked.

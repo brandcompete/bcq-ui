@@ -74,6 +74,24 @@
               {
                 background: rgba(255, 255, 255, .1);
               }
+
+              /* code blocks (```bash in the markdown): the full width, long lines scroll, the text in the page's color
+                 and weight, so the highlight.js colors show */
+              .page-description pre
+              {
+                max-width: 100%;
+                overflow-x: auto;
+              }
+
+              .page-description pre code
+              {
+                display: block;
+                width: 100%;
+                min-width: max-content;
+                padding: 8px 12px;
+                font-weight: 400;
+                color: inherit;
+              }
               </bc-reactive-style>
             </bc-grid-col>
           </bc-grid>

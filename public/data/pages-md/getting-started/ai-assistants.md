@@ -28,13 +28,17 @@ conventions and the index of the components loaded (about 6,000 tokens); the com
 Add a line like this to the project's <code>AGENTS.md</code> or <code>CLAUDE.md</code> (create the file in the
 project's root folder if there is none):
 
-<pre><code>Before writing UI code, read node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/ai/README.md
-and the file of each Becquerel UI component you use.</code></pre>
+```markdown
+Before writing UI code, read node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/ai/README.md
+and the file of each Becquerel UI component you use.
+```
 
 With Claude Code you can import the reference's <code>README.md</code> into <code>CLAUDE.md</code> instead, so it is
 loaded at the start of every session rather than read when Claude follows the line above:
 
-<pre><code>@node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/ai/README.md</code></pre>
+```markdown
+@node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/ai/README.md
+```
 
 The reference arrived in version 3.23.0; update the library first if it is older.
 
