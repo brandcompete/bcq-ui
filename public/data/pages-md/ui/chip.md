@@ -1,1 +1,1 @@
-Chips are compact elements that represent an input, attribute, or action.
+Chips are compact elements that represent an input, attribute, or action. A chip can also act as a toggle: <code>selected</code> draws it with a check icon and its own <code>selected-variant</code>. For a set of chips to pick from, one or several at a time, use the <a href="/ui/chip-group" v-link>chip group</a>.

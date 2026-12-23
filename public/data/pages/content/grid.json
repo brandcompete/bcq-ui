@@ -37,6 +37,15 @@
     "justify": ["start"],
     "justifies": ["start", "center", "end", "between", "around", "evenly"],
     "spans": ["not set", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+    "breakpointColumns": ["Device", "Modifier", "Description", "Range"],
+    "breakpoints": [
+      { "icon": "cellphone", "label": "Extra small", "modifier": "xs", "description": "Phones", "range": "< 576px" },
+      { "icon": "tablet-cellphone", "label": "Small", "modifier": "sm", "description": "Large phones, small tablets", "range": "576px – 767px" },
+      { "icon": "tablet", "label": "Medium", "modifier": "md", "description": "Tablets", "range": "768px – 991px" },
+      { "icon": "laptop", "label": "Large", "modifier": "lg", "description": "Tablets in landscape, small laptops", "range": "992px – 1199px" },
+      { "icon": "monitor", "label": "Extra large", "modifier": "xl", "description": "Laptops and desktops", "range": "≥ 1200px" }
+    ],
+    "breakpointsNote": "<code>xs</code> applies only below 576px; every other modifier applies from its width up, until a larger one is set (with only <code>:sm</code>, a column keeps that size on every wider screen). <code>span</code> is used where no modifier applies.",
     "boxColors": ["teal", "indigo", "pink", "cyan", "purple", "light-green", "blue", "deep-purple", "lime", "red"],
     "boxPaddings": ["p-2", "p-5", "p-3", "p-4"],
     "alignedColumns": [{

@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "pageTitle": "Chip Group for Vue 3",
+    "tags": ["actions", "data"],
+    "keywords": [
+      "chip group",
+      "filter chips",
+      "choice chips",
+      "tags",
+      "toggle chips",
+      "chip select",
+      "pill buttons"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "groupLabel": "Topics",
+    "selectionMode": [
+      "multiple"
+    ],
+    "selectionModes": [
+      "none",
+      "single",
+      "multiple"
+    ],
+    "color": [
+      "info"
+    ],
+    "variant": [
+      "outline"
+    ],
+    "selectedVariant": [
+      "solid"
+    ],
+    "mandatory": false,
+    "useMax": false,
+    "useMaxVisible": false,
+    "icons": true,
+    "dismissible": false,
+    "disabled": false,
+    "selected": ["vue", "css"],
+    "items": [
+      { "value": "vue", "label": "Vue", "icon": "vuejs" },
+      { "value": "javascript", "label": "JavaScript", "icon": "language-javascript" },
+      { "value": "typescript", "label": "TypeScript", "icon": "language-typescript" },
+      { "value": "css", "label": "CSS", "icon": "language-css3" },
+      { "value": "html", "label": "HTML", "icon": "language-html5" },
+      { "value": "accessibility", "label": "Accessibility", "icon": "human" },
+      { "value": "testing", "label": "Testing", "icon": "test-tube" },
+      { "value": "performance", "label": "Performance", "icon": "speedometer" },
+      { "value": "design", "label": "Design", "icon": "palette-outline" },
+      { "value": "node", "label": "Node.js", "icon": "nodejs" }
+    ],
+    "reset": "Bring the chips back",
+    "sizesLabel": "T-shirt size",
+    "size": ["M"],
+    "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+    "sizesHint": "<code>selection-mode=\"single\"</code> with <code>mandatory</code>: a radiogroup (one Tab stop, the arrow keys move and select) that always keeps one choice",
+    "codeFiles": [{
+      "uri": "/code/chip-group.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/chip-group.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-chip-group": {
+      "props": {
+        "color": ["String", false, "primary", "Color of the chips (an item's own <code>color</code> wins)"],
+        "disabled": ["Boolean", false, false, "Disables every chip"],
+        "dismissible": ["Boolean", false, false, "Gives every chip a dismiss button (an item's own <code>dismissible</code> wins); with <code>v-model:items</code> the chip is removed, and Delete or Backspace on a chip does the same"],
+        "elevation": ["String", false, "none", "Elevation of the chips"],
+        "font-size": ["String", false, "sm", "Font size of the chips"],
+        "icon-provider": ["String", false, "mdi", "Icon provider"],
+        "<code>v-model:</code>items": ["Array", false, "[]", "The chips: strings, or <code>{ value, label, icon, color, disabled, dismissible }</code> objects (a missing <code>value</code> is the <code>label</code>). Dismissing a chip emits the array without it"],
+        "labels": ["Object", false, "{}", "Built-in texts, for translations: <code>{ dismiss: 'Remove {label}', less: 'Show less', more: '+{count} more' }</code>"],
+        "mandatory": ["Boolean", false, false, "The selection can't be cleared: at least one chip stays selected"],
+        "max": ["Number", false, "undefined", "At most that many selected chips (<code>multiple</code>); the others can't be picked until one is unselected"],
+        "max-visible": ["Number", false, "undefined", "Shows only the first that many chips, then a <code>+n more</code> chip that shows the rest (and <code>Show less</code> after it)"],
+        "roundness": ["String", false, "full", "Roundness of the chips"],
+        "<code>v-model:</code>selected": ["Array", false, "[]", "Values of the selected chips"],
+        "selected-icon": ["String", false, "check", "Icon of a selected chip in place of its own, so the selection doesn't rely on the color alone (empty: the item's icon stays)"],
+        "selected-variant": ["String", false, "solid", "Color variant of the selected chips"],
+        "selection-mode": ["String", false, "multiple", "<code>none</code> (a list of chips, e.g. tags), <code>single</code> (a radiogroup: one Tab stop, the arrow keys move and select) or <code>multiple</code> (toggle buttons)"],
+        "variant": ["String", false, "outline", "Color variant of the chips that aren't selected"]
+      },
+      "slots": {},
+      "events": {
+        "update:items": ["Array", "Emitted on updating the <code>v-model:items</code> (a chip was dismissed)"],
+        "update:selected": ["Array", "Emitted on updating the <code>v-model:selected</code>"],
+        "dismiss": ["Object", "A chip was dismissed: <code>{ item, index }</code>"]
+      },
+      "methods": {}
+    }
+  }
+}

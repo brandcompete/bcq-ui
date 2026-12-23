@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/chip/
 
-Chips are compact elements that represent an input, attribute, or action.
+Chips are compact elements that represent an input, attribute, or action. A chip can also act as a toggle: `selected` draws it with a check icon and its own `selected-variant`. For a set of chips to pick from, one or several at a time, use the [chip group](https://bcq-ui.brandcompete.com/ui/chip-group/).
 
 ## `<bc-chip>`
 
@@ -26,6 +26,9 @@ Chips are compact elements that represent an input, attribute, or action.
 | `labels` | Object |  | {} | Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): `{ dismiss: 'Remove' }`, the name of the dismiss button |
 | `padding` | Array |  | ['p-1'] | An array of CSS padding classes, available in the [utility CSS classes](https://bcq-ui.brandcompete.com/content/utility-css-classes/) |
 | `roundness` | String |  | 'full' | One of the `border-radius` CSS classes, available in the [utility CSS classes](https://bcq-ui.brandcompete.com/content/utility-css-classes/) |
+| `selected` | Boolean |  | false | Draws the chip as selected: `selected-icon` in place of the `icon` and `selected-variant`, e.g. for a chip used as a toggle ([bc-chip-group](https://bcq-ui.brandcompete.com/ui/chip-group/) sets it) |
+| `selected-icon` | String |  | 'check' | Icon of a selected chip, so the selection doesn't rely on the color alone (empty: the `icon` stays) |
+| `selected-variant` | String |  | undefined | Color variant of a selected chip (without one, `variant`) |
 | `tag` | String |  | 'div' | HTML tag or Vue component. If you set `'a'` or `'router-link'`, you need to provide `'href'` or `'to'` attributes |
 | `uppercase` | Boolean |  | false | Sets the content of the component to uppercase |
 | `variant` | String |  | 'solid' | One of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants |

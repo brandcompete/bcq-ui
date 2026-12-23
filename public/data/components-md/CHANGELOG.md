@@ -1,3 +1,12 @@
+## [3.34.0] - 2026-12-24
+
+* bc-svg-map: new component, interactive maps in the svg-maps format, loaded e.g. from a CDN only when shown (the library ships no map data), with selection, values on a color scale with a legend, tooltips, zoom and panning; the colors follow the light and dark theme, and keyboard and screen readers are supported
+* bc-highlight: new component, marks the matches of a search in a text as native mark elements: one phrase, every word on its own or several terms in their own colors, optionally case-sensitive, ignoring accents or whole words only, with v-model:active-index (also set by clicking a mark) and scrollToMatch() for find next / previous
+* bc-chip-group: new component, chips to pick from (filters, tags, a compact single choice), one or several at a time, with mandatory, max, max-visible (a "+n more" chip) and dismissible chips through v-model:items; a radiogroup with arrow keys for a single choice, toggle buttons for several
+* bc-parallax: new component, a section whose background image (or slot) moves slower than the page, with bc-parallax-layer for layers at their own speeds, an overlay for readable text and the layers following the mouse (pointer); only transforms move, and nothing does with reduced motion
+* bc-chip: selected (with selected-icon and selected-variant) draws a chip as selected, e.g. as a toggle
+* Docs: the home page shows a map of Europe in the brand's blue and green, loaded when it scrolls into view
+
 ## [3.33.0] - 2026-12-23
 
 * bc-pedalboard: modern, a sleek look like an audio plugin and now the default: dark enclosures tinted with each pedal's color, which lights the knobs' value arcs, the LED bar and the footswitch, with the names lined up above the footswitches; :modern="false" brings back the classic look

@@ -20,7 +20,7 @@ Dependency placement in `package.json`: `dependencies` holds only what the libra
 ## Working conventions
 
 - Whenever you make a large change to the code (new component, architectural change, new build step/script, changed conventions), update this AGENTS.md (or the matching file in `docs/architecture/`, or `create-becquerel/AGENTS.md`) in the same change so it stays accurate. A new component with notable internals gets its own `docs/architecture/components/<kebab-name>.md`, listed under "Architecture notes" at the end of this file.
-- `ideas/` holds write-ups of ideas under consideration or in progress, e.g. `ideas/create-becquerel.md` (the `create becquerel` project scaffolder, see `create-becquerel/AGENTS.md`; planned: Options/Composition API choice, an agent skill for bcq-ui apps), `ideas/data-table.md` (upcoming `<bc-data-table>` features) and `ideas/new-components.md` (proposed new components, open items only: the `<bc-editor>` follow-ups from the 2026-12-11 proposals, a push mode for `<bc-layout>`'s sidebars, on hold until there is a use, `<bc-grid>` follow-ups: `cols`, responsive offsets/order, column align) `ideas/site-search.md` (the site search: done; why there is no full-text index), `ideas/accessibility.md` (open accessibility and mobile follow-ups after 3.13.2: `<bc-split-btn>` on phones, docs-site and contrast issues from an axe-core run, remaining library gaps), `ideas/community-files.md` (review of CONTRIBUTING/CODE_OF_CONDUCT: fixes, SECURITY.md, GitHub issue/PR templates, open questions) and `ideas/beyond-components.md` (open non-component features: tests, SSR/Nuxt, ways to announce new versions, recipes, a launch plan (what sets the library apart, what to do before a big push, where to announce it, MadeWithVueJs included), the MCP server's follow-ups (built in `bcq-ui-mcp/`: an `.mcp.json` in new projects, slot and directive checks); the done ones (`this.$bcq`, global defaults, theming, the event bus, importable components, date/time helpers) are removed from it) and `ideas/hr-backoffice-app.md` (features of an HR / back-office app mapped to the components, for a possible demo app) and `ideas/event-bus.md` (done in 3.26.0: the library's own mitt-compatible `$emitter`, bus events in every component's events table) and `ideas/pedalboard.md` (open `<bc-pedalboard>`/`<bc-stomp-box>` follow-ups: checks, split follow-ups, board looks, a real tuner, presets, a Web Audio example, more unit types). Read the relevant one before working on such a topic and keep it updated with new decisions.
+- `ideas/` holds write-ups of ideas under consideration or in progress, e.g. `ideas/create-becquerel.md` (the `create becquerel` project scaffolder, see `create-becquerel/AGENTS.md`; planned: Options/Composition API choice, an agent skill for bcq-ui apps), `ideas/data-table.md` (upcoming `<bc-data-table>` features) and `ideas/new-components.md` (proposed new components, open items only: the `<bc-editor>` follow-ups from the 2026-12-11 proposals, a push mode for `<bc-layout>`'s sidebars, on hold until there is a use, `<bc-grid>` follow-ups: `cols`, responsive offsets/order, column align, an `xxl` breakpoint) `ideas/site-search.md` (the site search: done; why there is no full-text index), `ideas/accessibility.md` (open accessibility and mobile follow-ups after 3.13.2: `<bc-split-btn>` on phones, docs-site and contrast issues from an axe-core run, remaining library gaps), `ideas/community-files.md` (review of CONTRIBUTING/CODE_OF_CONDUCT: fixes, SECURITY.md, GitHub issue/PR templates, open questions) and `ideas/beyond-components.md` (open non-component features: tests, SSR/Nuxt, ways to announce new versions, recipes, a launch plan (what sets the library apart, what to do before a big push, where to announce it, MadeWithVueJs included), the MCP server's follow-ups (built in `bcq-ui-mcp/`: an `.mcp.json` in new projects, slot and directive checks); the done ones (`this.$bcq`, global defaults, theming, the event bus, importable components, date/time helpers) are removed from it) and `ideas/hr-backoffice-app.md` (features of an HR / back-office app mapped to the components, for a possible demo app) and `ideas/event-bus.md` (done in 3.26.0: the library's own mitt-compatible `$emitter`, bus events in every component's events table) and `ideas/pedalboard.md` (open `<bc-pedalboard>`/`<bc-stomp-box>` follow-ups: checks, split follow-ups, board looks, a real tuner, presets, a Web Audio example, more unit types). Read the relevant one before working on such a topic and keep it updated with new decisions.
 - `ideas/new-components.md` lists open items only: when a component or feature from it is done, remove its entry (follow-ups included, unless the user asks to keep them) in the same change, and update the summary of that file in the `ideas/` line above.
 - Branches: `main` holds only released versions (what is on npm; the docs site deploys from it, and its "Open in StackBlitz" installs bcq-ui `^<package.json version>`, which must exist on npm). Work happens on `dev` (bigger features on their own branches off `dev`, merged back when done). A release: bump the versions and build on `dev` (the last step of `build:bundle` runs create-becquerel's sync: it sets the template's bcq-ui dependency to `^<library version>` and copies `lib/variables.css`, so the template is in the release commit; on `dev` it names the unreleased version until then) and commit, then `git checkout main && git merge --ff-only dev`, push, publish the library, then create-becquerel. Hotfixes go on `main` (patch version, publish) and are merged back into `dev` right away. Never commit unreleased work to `main`.
 
@@ -123,8 +123,9 @@ There is no test suite and no lint script configured in `package.json`; don't in
 
 Run `npm run bcq:create`, pick a category (`content`/`ui`/`forms`), a `SentenceCase` name and one or two purpose tags (the sidebar filter's, `src/helpers/page-tags.js`). The category is picked with the arrow keys and the name is validated (SentenceCase letters only, must not already exist); prompts use `@inquirer/prompts` (v7, devDependency; v8 needs Node 22). This scaffolds the component folder, its demo page, its `pages-md` doc, its `pages/*.json` meta, its `code/*.md` snippet and a minimal runnable example `public/examples/<category>/<kebab-name>.vue` (`example.vue.md`, already listed in the meta's `codeFiles` by `page.json.md`) from templates in `bcq-cli/templates/`, generates a random social-sharing thumbnail `public/images/thumbnails/<kebab-name>.png` (via `createThumbnail()` from `bcq-cli/thumbnail.cjs`; skipped if one already exists), and registers the component in `src/bcq-ui/components/index.js` (`export { default as BcName } from './kebab-name'`, inserted alphabetically; `BcApp` stays pinned at the top), and registers the demo page in `src/helpers/router.js` (the lazy `const PageBcName = () => import(...)` line and a route `{ path: '/<category>/<kebab-name>', render: true, icon: 'home', meta: meta.<camelName>, ... }`, both inserted alphabetically within the category), and exports its meta from `src/helpers/meta.js` (`export { meta as <camelName> } from '../../public/data/pages/<category>/<kebab-name>.json'`, alphabetically within the category), and adds `/<category>/<kebab-name>` to `sitemap.json` (alphabetically within the category, line-based to keep the file's formatting). The name prompt also refuses names whose docs page/meta/snippet files already exist. `dryRun` at the top of `bcq-cli/create.cjs` disables all writes. The script then prints the remaining manual steps (also in `bcq-cli/templates/manual-tasks.md`):
 
-1. Once the demo is done, replace the random thumbnail with a screenshot (`npm run bcq:screenshot --<kebab-name>`).
-2. Extend the generated runnable example `public/examples/<category>/<kebab-name>.vue` (see the runnable examples in `docs/architecture/docs-site.md`).
+1. Replace the route's placeholder `icon: 'home'` in `src/helpers/router.js` with a fitting MDI name (it shows in the sidebar navigation, the page title, the category pages, the sitemap and the home page marquee; e.g. `map-outline` for the svg map, `marker` for highlight).
+2. Once the demo is done, replace the random thumbnail with a screenshot (`npm run bcq:screenshot --<kebab-name>`).
+3. Extend the generated runnable example `public/examples/<category>/<kebab-name>.vue` (see the runnable examples in `docs/architecture/docs-site.md`).
 
 ### Build outputs
 
@@ -163,6 +164,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `chart.md`: `<bc-chart>`, `utils/svg-export.js`
 - `chat-message.md`: `<bc-chat-message>`, `<bc-chat-typing>`
 - `checkbox-group.md`: `<bc-checkbox-group>`
+- `chip-group.md`: `<bc-chip-group>`, `<bc-chip>` selected
 - `circular-progress.md`: `<bc-circular-progress>`
 - `click-outside-and-shortcut.md`: `v-click-outside`, `v-shortcut`
 - `color-picker.md`: `<bc-color-picker>`
@@ -175,6 +177,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `dropdown.md`: `<bc-dropdown>`
 - `editor.md`: `<bc-editor>`
 - `fab.md`: `<bc-fab>`
+- `highlight.md`: `<bc-highlight>`
 - `image-compare.md`: `<bc-image-compare>`
 - `knob.md`: `<bc-knob>`
 - `layout.md`: `<bc-layout>`
@@ -184,6 +187,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `number-field.md`: `<bc-number-field>`
 - `number-ticker.md`: `<bc-number-ticker>`
 - `org-chart.md`: `<bc-org-chart>`
+- `parallax.md`: `<bc-parallax>`, `<bc-parallax-layer>`
 - `particles.md`: `<bc-particles>`, `<bc-confetti>`
 - `pedalboard.md`: `<bc-pedalboard>`, `<bc-stomp-box>`, `<bc-pedalboard-split>`
 - `popover.md`: `<bc-popover>`, `v-scroll-lock`
@@ -200,6 +204,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `splitter.md`: `<bc-splitter>`, `<bc-splitter-pane>`
 - `status-dot.md`: `<bc-status-dot>`, `<bc-avatar>` status
 - `stepper.md`: `<bc-stepper>`, `<bc-stepper-step>`
+- `svg-map.md`: `<bc-svg-map>` (maps from the svg-maps packages, loaded from a CDN)
 - `system-bar.md`: `<bc-system-bar>`
 - `tabs.md`: `<bc-tabs>`, `<bc-tabs-panel>`
 - `terminal.md`: `<bc-terminal>`

@@ -1,6 +1,6 @@
-# Becquerel UI 3.33.0: reference for AI coding assistants
+# Becquerel UI 3.34.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 137 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 142 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -102,6 +102,7 @@ app.use(BcqUi)
 - [Elevation and Shadows](elevation.md): Elevation and shadows play a key role in communicating hierarchy and depth in modern user interfaces.
 - [Grid Layout](grid.md) `bc-grid`, `bc-grid-col`: Our grid system is based on 12-column layout by 4 breakpoints, each one with another 12 columns.
 - [Heading](heading.md) `bc-heading`: The `heading` component provides a consistent way to render titles using the predefined typography treatments of our design system.
+- [Highlight](highlight.md) `bc-highlight`: Marks the parts of a text that match a search, for search results, filtered lists, find-in-page and keyword spotting.
 - [Layout Component](layout.md) `bc-layout`: The `layout` component provides a flexible foundation for building application page structures.
 - [Lorem Ipsum](lorem-ipsum.md) `bc-lorem-ipsum`: Quick and easy to use lorem ipsum generator that can be used for component testing and wire-framing.
 - [Navigator Online](navigator-online.md) `bc-navigator-online`: A renderless component that leverages the navigator.onLine property and browser `online`/`offline` events to track network connectivity status.
@@ -131,6 +132,7 @@ app.use(BcqUi)
 - [Carousel](carousel.md) `bc-carousel`, `bc-carousel-slide`: The `carousel` component shows its `<bc-carousel-slide>`s one at a time, or several side by side with `slides-per-view`, moving or fading between them.
 - [Chart](chart.md) `bc-chart`: The chart component draws bar, line, area, pie, donut and gauge charts as SVG, with no charting library; for a small trend line inside text or a stat card, use the sparklines.
 - [Chat Message](chat-message.md) `bc-chat-message`, `bc-chat-typing`: The `chat-message` component is one bubble of a chat or comment thread, for support widgets and AI assistants: received messages on the left, `sent` ones on the right.
+- [Chip Group](chip-group.md) `bc-chip-group`: A set of chips to pick from, for filters above search results, tags, topics or a compact single choice such as a size.
 - [Chip](chip.md) `bc-chip`: Chips are compact elements that represent an input, attribute, or action.
 - [Circular Progress](circular-progress.md) `bc-circular-progress`: The `circular-progress` component is a ring version of the progressbar, for places too small for a bar: buttons, cards, list items or a loading overlay.
 - [Collapsible](collapsible.md) `bc-collapsible`, `bc-collapsible-item`: The `collapsible` is a lightweight container that may either stand alone or be connected to a larger surface, such as card that replaces the standard HTML5 `details` and…
@@ -158,6 +160,7 @@ app.use(BcqUi)
 - [Number Ticker](number-ticker.md) `bc-number-ticker`: The `number-ticker` component animates a number to its value when it scrolls into view: counting up or down, or rolling each digit like an odometer.
 - [Org Chart](org-chart.md) `bc-org-chart`: The `org-chart` component draws a hierarchy, such as a company's reporting lines, as boxes joined by lines, top down or left to right.
 - [Pager](pager.md) `bc-pager`: The `pager` component is used to separate long sets of data so that it is easier for a user to consume information.
+- [Parallax](parallax.md) `bc-parallax`, `bc-parallax-layer`: A section whose background moves slower than the page as you scroll, for hero areas, landing pages and section breaks.
 - [Particles](particles.md) `bc-particles`, `$bcq`, `bc-confetti`: The `particles` component is a decorative canvas of soft dots drifting out of an element, now and then a faster burst with a ring, as behind the logo on the home page.
 - [Pedalboard](pedalboard.md) `bc-pedalboard`, `bc-pedalboard-split`, `bc-stomp-box`: The `pedalboard` component lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to…
 - [Popover](popover.md) `bc-popover`: The `popover` component is a floating panel anchored to another element, for real content: text, forms, lists or pickers.
@@ -176,6 +179,7 @@ app.use(BcqUi)
 - [Status Dot](status-dot.md) `bc-status-dot`: The `status-dot` component is a small dot for presence or health: online, away, busy and offline, each with its own color and shape (busy has a bar, offline is hollow), or…
 - [Stepper](stepper.md) `bc-stepper`, `bc-stepper-step`: The `stepper` component guides users through a process one step at a time: sign-ups, checkouts, setup wizards or long forms split into parts.
 - [SVG Icon](svg-icon.md) `bc-svg-icon`: Our `svg-icon` is a lightweight component designed to render icons from SVG sprites efficiently.
+- [SVG Map](svg-map.md) `bc-svg-map`: An interactive SVG map of countries, states or regions, with selection, zoom and values.
 - [System Bar](system-bar.md) `bc-system-bar`: The `system-bar` component draws the chrome of a window or a phone for mockups, screenshots and prototypes: the macOS window bar with its traffic lights, a Windows title bar with…
 - [Tabs](tabs.md) `bc-tabs`, `bc-tabs-panel`: A `tabs` component is a user interface element that organizes content into multiple sections, allowing users to switch between them without leaving the page.
 - [Terminal](terminal.md) `bc-terminal`: The `terminal` component shows shell commands and their output in a terminal window, for install instructions, tutorials and landing pages.

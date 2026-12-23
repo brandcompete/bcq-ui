@@ -1,0 +1,9 @@
+# `<bc-chip-group>`
+
+Notes for working on this part of the code. The general rules are in `AGENTS.md` at the repository root.
+
+`<bc-chip-group>` (ui) renders a `<bc-chip>` per item (`entries`: strings or `{ value, label, icon, color, disabled, dismissible }`, `key` from the value's type and value) in a wrapping flex row. The chip draws the state itself: `selected` on `<bc-chip>` swaps `icon` for `selected-icon` (a check by default, so the selection doesn't rely on color) and `variant` for `selected-variant`.
+
+A chip can't be a button: it holds its own dismiss `<button>`, and buttons can't nest. So the selectable chip's label is a `-toggle` button stretched over the whole chip by an `::after` at `inset: 0` (the chip is `relative`), with the dismiss button raised above it (`z-index: 1`); the focus ring is a `box-shadow` on the chip through `:has(.bc-chip-group-toggle:focus-visible)` (not an outline: `colors.css` removes outlines of every element with "outline" in a class, and the `bg-*-outline` variant is one).
+
+Roles follow `selection-mode`: `single` is a `radiogroup` of `role="radio"` toggles with a roving tabindex (`tabStopIndex`: the last focused, else the selected, else the first enabled; the arrow keys move and select, Home/End), `multiple` a `group` of `aria-pressed` toggles (each a Tab stop), `none` a `list` of `listitem` chips without toggles. `mandatory` refuses to clear the last selection; `max` makes the unselected toggles `aria-disabled` (still focusable, unlike `disabled`, so the radiogroup keys and Tab still reach them) and ignores their clicks. Dismissing (the chip's button, or Delete/Backspace on a dismissible toggle) emits `dismiss` and `update:items` without that item, drops its value from the selection and moves the focus to the chip now in its place. `max-visible` slices `entries`; a ghost `-more` chip (`aria-expanded`) shows the rest, focusing the first that was hidden, and then reads `labels.less`.

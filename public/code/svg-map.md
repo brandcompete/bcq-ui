@@ -1,0 +1,32 @@
+<bc-svg-map
+  :map="Object|Function"
+  v-model:selected="Array"
+  v-model:zoom="Number"
+  :selection-mode="String"
+  :color="String"
+  :selected-color="String"
+  :hover-color="String"
+  :fill-color="String"
+  :stroke-color="String"
+  :bg-color="String"
+  :values="Object"
+  :format="Function"
+  :legend="Boolean"
+  :tooltip="Boolean"
+  :zoom-controls="Boolean"
+  :min-zoom="Number"
+  :max-zoom="Number"
+  :height="String"
+  :attribution="String"
+  :attribution-href="String"
+  :disabled="Boolean"
+  :roundness="String"
+  :icon-provider="String"
+  :labels="Object"
+  @load="Function"
+  @error="Function"
+  @location-click="Function"
+  @location-hover="Function">
+  <template #tooltip="{ location, value, formattedValue, selected }"></template>
+  <template #attribution></template>
+</bc-svg-map>

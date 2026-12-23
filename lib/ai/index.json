@@ -1,5 +1,5 @@
 {
-  "version": "3.33.0",
+  "version": "3.34.0",
   "site": "https://bcq-ui.brandcompete.com/",
   "pages": [
     {
@@ -125,6 +125,19 @@
       ],
       "summary": "The `heading` component provides a consistent way to render titles using the predefined typography treatments of our design system.",
       "url": "https://bcq-ui.brandcompete.com/content/heading/"
+    },
+    {
+      "file": "highlight.md",
+      "title": "Highlight",
+      "category": "content",
+      "tags": [
+        "text"
+      ],
+      "components": [
+        "bc-highlight"
+      ],
+      "summary": "Marks the parts of a text that match a search, for search results, filtered lists, find-in-page and keyword spotting.",
+      "url": "https://bcq-ui.brandcompete.com/content/highlight/"
     },
     {
       "file": "layout.md",
@@ -467,6 +480,20 @@
       ],
       "summary": "The `chat-message` component is one bubble of a chat or comment thread, for support widgets and AI assistants: received messages on the left, `sent` ones on the right.",
       "url": "https://bcq-ui.brandcompete.com/ui/chat-message/"
+    },
+    {
+      "file": "chip-group.md",
+      "title": "Chip Group",
+      "category": "ui",
+      "tags": [
+        "actions",
+        "data"
+      ],
+      "components": [
+        "bc-chip-group"
+      ],
+      "summary": "A set of chips to pick from, for filters above search results, tags, topics or a compact single choice such as a size.",
+      "url": "https://bcq-ui.brandcompete.com/ui/chip-group/"
     },
     {
       "file": "chip.md",
@@ -832,6 +859,21 @@
       "url": "https://bcq-ui.brandcompete.com/ui/pager/"
     },
     {
+      "file": "parallax.md",
+      "title": "Parallax",
+      "category": "ui",
+      "tags": [
+        "effects",
+        "media"
+      ],
+      "components": [
+        "bc-parallax",
+        "bc-parallax-layer"
+      ],
+      "summary": "A section whose background moves slower than the page as you scroll, for hero areas, landing pages and section breaks.",
+      "url": "https://bcq-ui.brandcompete.com/ui/parallax/"
+    },
+    {
       "file": "particles.md",
       "title": "Particles",
       "category": "ui",
@@ -1073,6 +1115,19 @@
       ],
       "summary": "Our `svg-icon` is a lightweight component designed to render icons from SVG sprites efficiently.",
       "url": "https://bcq-ui.brandcompete.com/ui/svg-icon/"
+    },
+    {
+      "file": "svg-map.md",
+      "title": "SVG Map",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-svg-map"
+      ],
+      "summary": "An interactive SVG map of countries, states or regions, with selection, zoom and values.",
+      "url": "https://bcq-ui.brandcompete.com/ui/svg-map/"
     },
     {
       "file": "system-bar.md",

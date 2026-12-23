@@ -82,6 +82,12 @@ sizes, `p-1`, `align-content-end` for a checkbox beside a labeled field).
 - **`align`**: `align-self` for one column, with the `align-self-*` classes.
 - **`span="auto"`**: as wide as the content, what `fixed` does under a less obvious name.
 - **Hidden per size** (`hidden-xs`-style), to drop a column on phones.
+- **`xxl` (≥ 1400px)** (noted 2026-12-24): nothing above `xl` (1200px) today, so a 1280px laptop and a 2560px monitor get
+  the same layout (Bootstrap 5 added `xxl` at 1400px, Tailwind goes to `2xl` at 1536px). Additive, nothing breaks:
+  the `xxl\:col-*` / offset classes in `grid.css`, the `xxl:` variants in `responsive.css`, an `xxl` prop on
+  `<bc-grid-col>`, the grid page (its breakpoints table, the demo's size dropdowns, the generated code), the docs
+  tables, types and web-types. Keep today's five values (Bootstrap's 576 / 768 / 992 / 1200px); moving to other ones
+  (e.g. Material 3's 600 / 840) would re-lay-out every app.
 
 **Done (2026-12-23)**: the flex utilities (`justify-self-*`, `order-first`/`order-last`, `place-items-*`,
 `place-content-*`) and the first responsive utilities (`responsive.css`: `{size}:hidden|block|flex`,

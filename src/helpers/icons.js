@@ -106,7 +106,11 @@ const icons = {
   javascript: 'language-javascript',
   typescript: 'language-typescript',
   css: 'language-css3',
-  cssVariable: 'variable-box'
+  cssVariable: 'variable-box',
+  map: 'map-outline',
+  selectionMode: 'cursor-default-click-outline',
+  selectedColor: 'checkbox-marked-circle-outline',
+  reset: 'restore'
 }
 
 export default icons

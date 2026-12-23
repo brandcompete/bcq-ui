@@ -845,6 +845,11 @@ export interface BcChipProps {
   padding?: any[]
   /** @default 'full' */
   roundness?: string
+  /** @default false */
+  selected?: boolean
+  /** @default 'check' */
+  selectedIcon?: string
+  selectedVariant?: string
   /** @default 'div' */
   tag?: string
   /** @default false */
@@ -854,6 +859,37 @@ export interface BcChipProps {
   /** @default true */
   visible?: boolean
   width?: string
+}
+export interface BcChipGroupProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  dismissible?: boolean
+  /** @default 'none' */
+  elevation?: string
+  /** @default 'sm' */
+  fontSize?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  items?: any[]
+  labels?: Record<string, any>
+  /** @default false */
+  mandatory?: boolean
+  max?: number
+  maxVisible?: number
+  /** @default 'full' */
+  roundness?: string
+  selected?: any[]
+  /** @default 'check' */
+  selectedIcon?: string
+  /** @default 'solid' */
+  selectedVariant?: string
+  /** @default 'multiple' */
+  selectionMode?: string
+  /** @default 'outline' */
+  variant?: string
 }
 export interface BcChipInputProps {
   rules?: any[]
@@ -1755,6 +1791,33 @@ export interface BcHeadingProps {
   to?: string
   href?: string
 }
+export interface BcHighlightProps {
+  activeIndex?: number
+  /** @default 'solid' */
+  activeVariant?: string
+  /** @default false */
+  caseSensitive?: boolean
+  /** @default 'caution' */
+  color?: string
+  /** @default false */
+  ignoreAccents?: boolean
+  /** @default 1 */
+  minLength?: number
+  /** @default '' */
+  query?: string | any[]
+  /** @default 'xs' */
+  roundness?: string
+  /** @default false */
+  splitWords?: boolean
+  /** @default 'span' */
+  tag?: string
+  /** @default '' */
+  text?: string
+  /** @default 'soft' */
+  variant?: string
+  /** @default false */
+  wholeWord?: boolean
+}
 export interface BcIconProps {
   /** @default 'home' */
   name?: string
@@ -2372,6 +2435,44 @@ export interface BcPagerProps {
   variant?: string
   /** @default 0 */
   visiblePages?: number
+}
+export interface BcParallaxProps {
+  /** @default '' */
+  alt?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'none' */
+  elevation?: string
+  /** @default 'cover' */
+  fit?: string
+  /** @default '400px' */
+  height?: string
+  overlay?: string
+  /** @default true */
+  pointer?: boolean
+  /** @default 'center' */
+  position?: string
+  /** @default 'none' */
+  roundness?: string
+  /** @default 0.5 */
+  speed?: number
+  src?: string
+  /** @default 'center' */
+  xAlign?: string
+  /** @default 'center' */
+  yAlign?: string
+}
+export interface BcParallaxLayerProps {
+  /** @default '' */
+  alt?: string
+  /** @default 'cover' */
+  fit?: string
+  /** @default 'center' */
+  position?: string
+  /** @default 0.3 */
+  speed?: number
+  src?: string
+  zIndex?: number
 }
 export interface BcParticlesProps {
   /** @default true */
@@ -3330,6 +3431,43 @@ export interface BcSvgIconProps {
   /** @default '24px' */
   size?: string
 }
+export interface BcSvgMapProps {
+  attribution?: string
+  attributionHref?: string
+  bgColor?: string
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  fillColor?: string
+  format?: (...args: any[]) => any
+  height?: string
+  hoverColor?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  labels?: Record<string, any>
+  /** @default false */
+  legend?: boolean
+  map?: Record<string, any> | ((...args: any[]) => any)
+  /** @default 8 */
+  maxZoom?: number
+  /** @default 1 */
+  minZoom?: number
+  /** @default 'md' */
+  roundness?: string
+  selected?: any[]
+  selectedColor?: string
+  /** @default 'single' */
+  selectionMode?: string
+  strokeColor?: string
+  /** @default true */
+  tooltip?: boolean
+  values?: Record<string, any>
+  /** @default 1 */
+  zoom?: number
+  /** @default true */
+  zoomControls?: boolean
+}
 export interface BcSwitcherProps {
   rules?: any[]
   /** @default 'blur' */
@@ -4049,6 +4187,7 @@ export interface BcqComponentDefaults {
   BcCheckbox?: Partial<BcCheckboxProps>
   BcCheckboxGroup?: Partial<BcCheckboxGroupProps>
   BcChip?: Partial<BcChipProps>
+  BcChipGroup?: Partial<BcChipGroupProps>
   BcChipInput?: Partial<BcChipInputProps>
   BcCircularProgress?: Partial<BcCircularProgressProps>
   BcCollapsible?: Partial<BcCollapsibleProps>
@@ -4073,6 +4212,7 @@ export interface BcqComponentDefaults {
   BcGrid?: Partial<BcGridProps>
   BcGridCol?: Partial<BcGridColProps>
   BcHeading?: Partial<BcHeadingProps>
+  BcHighlight?: Partial<BcHighlightProps>
   BcIcon?: Partial<BcIconProps>
   BcImageCompare?: Partial<BcImageCompareProps>
   BcKbd?: Partial<BcKbdProps>
@@ -4100,6 +4240,8 @@ export interface BcqComponentDefaults {
   BcOrgChart?: Partial<BcOrgChartProps>
   BcOtpInput?: Partial<BcOtpInputProps>
   BcPager?: Partial<BcPagerProps>
+  BcParallax?: Partial<BcParallaxProps>
+  BcParallaxLayer?: Partial<BcParallaxLayerProps>
   BcParticles?: Partial<BcParticlesProps>
   BcPedalboard?: Partial<BcPedalboardProps>
   BcPedalboardSplit?: Partial<BcPedalboardSplitProps>
@@ -4132,6 +4274,7 @@ export interface BcqComponentDefaults {
   BcStepperStep?: Partial<BcStepperStepProps>
   BcStompBox?: Partial<BcStompBoxProps>
   BcSvgIcon?: Partial<BcSvgIconProps>
+  BcSvgMap?: Partial<BcSvgMapProps>
   BcSwitcher?: Partial<BcSwitcherProps>
   BcSystemBar?: Partial<BcSystemBarProps>
   BcTableLayout?: Partial<BcTableLayoutProps>
@@ -4241,6 +4384,11 @@ declare module 'vue' {
     BcChip: DefineComponent<BcChipProps & {
       'onUpdate:visible'?: (...args: any[]) => any
     }>
+    BcChipGroup: DefineComponent<BcChipGroupProps & {
+      onDismiss?: (...args: any[]) => any
+      'onUpdate:items'?: (...args: any[]) => any
+      'onUpdate:selected'?: (...args: any[]) => any
+    }>
     BcChipInput: DefineComponent<BcChipInputProps & {
       'onUpdate:chips'?: (...args: any[]) => any
       onAdd?: (...args: any[]) => any
@@ -4324,6 +4472,11 @@ declare module 'vue' {
     BcGrid: DefineComponent<BcGridProps>
     BcGridCol: DefineComponent<BcGridColProps>
     BcHeading: DefineComponent<BcHeadingProps>
+    BcHighlight: DefineComponent<BcHighlightProps & {
+      onMarkClick?: (...args: any[]) => any
+      onMatches?: (...args: any[]) => any
+      'onUpdate:activeIndex'?: (...args: any[]) => any
+    }>
     BcIcon: DefineComponent<BcIconProps>
     BcImageCompare: DefineComponent<BcImageCompareProps & {
       'onUpdate:position'?: (...args: any[]) => any
@@ -4387,6 +4540,8 @@ declare module 'vue' {
     BcPager: DefineComponent<BcPagerProps & {
       'onUpdate:page'?: (...args: any[]) => any
     }>
+    BcParallax: DefineComponent<BcParallaxProps>
+    BcParallaxLayer: DefineComponent<BcParallaxLayerProps>
     BcParticles: DefineComponent<BcParticlesProps>
     BcPedalboard: DefineComponent<BcPedalboardProps & {
       onChange?: (...args: any[]) => any
@@ -4500,6 +4655,14 @@ declare module 'vue' {
       onHold?: (...args: any[]) => any
     }>
     BcSvgIcon: DefineComponent<BcSvgIconProps>
+    BcSvgMap: DefineComponent<BcSvgMapProps & {
+      onError?: (...args: any[]) => any
+      onLoad?: (...args: any[]) => any
+      onLocationClick?: (...args: any[]) => any
+      onLocationHover?: (...args: any[]) => any
+      'onUpdate:selected'?: (...args: any[]) => any
+      'onUpdate:zoom'?: (...args: any[]) => any
+    }>
     BcSwitcher: DefineComponent<BcSwitcherProps & {
       'onUpdate:checked'?: (...args: any[]) => any
     }>
@@ -4611,6 +4774,7 @@ export declare const BcChatTyping: GlobalComponents['BcChatTyping']
 export declare const BcCheckbox: GlobalComponents['BcCheckbox']
 export declare const BcCheckboxGroup: GlobalComponents['BcCheckboxGroup']
 export declare const BcChip: GlobalComponents['BcChip']
+export declare const BcChipGroup: GlobalComponents['BcChipGroup']
 export declare const BcChipInput: GlobalComponents['BcChipInput']
 export declare const BcCircularProgress: GlobalComponents['BcCircularProgress']
 export declare const BcCollapsible: GlobalComponents['BcCollapsible']
@@ -4635,6 +4799,7 @@ export declare const BcFlag: GlobalComponents['BcFlag']
 export declare const BcGrid: GlobalComponents['BcGrid']
 export declare const BcGridCol: GlobalComponents['BcGridCol']
 export declare const BcHeading: GlobalComponents['BcHeading']
+export declare const BcHighlight: GlobalComponents['BcHighlight']
 export declare const BcIcon: GlobalComponents['BcIcon']
 export declare const BcImageCompare: GlobalComponents['BcImageCompare']
 export declare const BcKbd: GlobalComponents['BcKbd']
@@ -4662,6 +4827,8 @@ export declare const BcNumberTicker: GlobalComponents['BcNumberTicker']
 export declare const BcOrgChart: GlobalComponents['BcOrgChart']
 export declare const BcOtpInput: GlobalComponents['BcOtpInput']
 export declare const BcPager: GlobalComponents['BcPager']
+export declare const BcParallax: GlobalComponents['BcParallax']
+export declare const BcParallaxLayer: GlobalComponents['BcParallaxLayer']
 export declare const BcParticles: GlobalComponents['BcParticles']
 export declare const BcPedalboard: GlobalComponents['BcPedalboard']
 export declare const BcPedalboardSplit: GlobalComponents['BcPedalboardSplit']
@@ -4694,6 +4861,7 @@ export declare const BcStepper: GlobalComponents['BcStepper']
 export declare const BcStepperStep: GlobalComponents['BcStepperStep']
 export declare const BcStompBox: GlobalComponents['BcStompBox']
 export declare const BcSvgIcon: GlobalComponents['BcSvgIcon']
+export declare const BcSvgMap: GlobalComponents['BcSvgMap']
 export declare const BcSwitcher: GlobalComponents['BcSwitcher']
 export declare const BcSystemBar: GlobalComponents['BcSystemBar']
 export declare const BcTableLayout: GlobalComponents['BcTableLayout']

@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "pageTitle": "SVG Map for Vue 3",
+    "tags": ["data"],
+    "keywords": [
+      "svg map",
+      "world map",
+      "interactive map",
+      "choropleth",
+      "country map",
+      "map chart",
+      "svg-maps"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "map": [
+      "europe"
+    ],
+    "selected": ["de", "bg"],
+    "maps": {
+      "europe": "europe",
+      "world": "https://cdn.jsdelivr.net/npm/@svg-maps/world@2.0.0/index.js",
+      "usa": "https://cdn.jsdelivr.net/npm/@svg-maps/usa@2.0.0/index.js",
+      "canada": "https://cdn.jsdelivr.net/npm/@svg-maps/canada@2.0.0/index.js",
+      "brazil": "https://cdn.jsdelivr.net/npm/@svg-maps/brazil@2.0.0/index.js",
+      "germany": "https://cdn.jsdelivr.net/npm/@svg-maps/germany@2.0.0/index.js",
+      "france.regions": "https://cdn.jsdelivr.net/npm/@svg-maps/france.regions@2.0.0/index.js",
+      "australia": "https://cdn.jsdelivr.net/npm/@svg-maps/australia@2.0.0/index.js"
+    },
+    "selectionMode": [
+      "multiple"
+    ],
+    "selectionModes": [
+      "none",
+      "single",
+      "multiple"
+    ],
+    "color": [
+      "#5f8bef"
+    ],
+    "selectedColor": [
+      "#42d392"
+    ],
+    "bgColor": [
+      "default"
+    ],
+    "bgColors": {
+      "default": null,
+      "transparent": "transparent",
+      "#dbeafe": "#dbeafe",
+      "#0b1e33": "#0b1e33"
+    },
+    "fillColor": [
+      "default"
+    ],
+    "fillColors": {
+      "default": null,
+      "#e5e7eb": "#e5e7eb",
+      "#9ca3af": "#9ca3af",
+      "#4b5563": "#4b5563"
+    },
+    "values": true,
+    "legend": true,
+    "tooltip": true,
+    "zoomControls": true,
+    "disabled": false,
+    "hint": "The map is imported from jsDelivr only when it is shown; Europe is the world map filtered to its countries with its own viewBox. Click or press Enter/Space to select, use the arrow keys to move between neighbors, + / - / 0 or Ctrl/⌘ + wheel to zoom, and drag to pan once zoomed in. The visitor numbers are made up.",
+    "codeFiles": [{
+      "uri": "/code/svg-map.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/svg-map.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-svg-map": {
+      "props": {
+        "attribution": ["String", false, "undefined", "Text in the bottom corner, for the credit the map data's license asks for (the svg-maps maps are CC BY 4.0); the <code>attribution</code> slot replaces it"],
+        "attribution-href": ["String", false, "undefined", "Makes the <code>attribution</code> a link (opened in a new tab)"],
+        "bg-color": ["String", false, "undefined", "Background of the map; a theme color or any CSS color. Without one a light or dark shade following the theme"],
+        "color": ["String", false, "primary", "Theme color or any CSS color: the selected locations (without <code>selected-color</code>), the hover and the <code>values</code> scale"],
+        "disabled": ["Boolean", false, false, "No selecting, hovering or zooming"],
+        "fill-color": ["String", false, "undefined", "Fill of the locations; a theme color or any CSS color. Without one a shade following the theme"],
+        "format": ["Function", false, "undefined", "<code>(value, location) => text</code> for the values in the tooltip, the legend and for screen readers"],
+        "height": ["String", false, "undefined", "CSS height of the map; without one the map's own aspect ratio"],
+        "hover-color": ["String", false, "undefined", "Fill of the hovered location; without one a mix of <code>color</code> and the fill"],
+        "icon-provider": ["String", false, "mdi", "Icon provider of the zoom buttons"],
+        "labels": ["Object", false, "{}", "Built-in texts, for translations: <code>{ error, loading, map, resetZoom, zoomIn, zoomOut }</code> (<code>map</code>: the name of a map without a <code>label</code>)"],
+        "legend": ["Boolean", false, false, "Shows the <code>values</code> scale with its smallest and largest value below the map"],
+        "map": ["Object|Function", false, "undefined", "The map: <code>{ label, viewBox, locations: [{ id, name, path }] }</code>, the format of the <a href=\"https://github.com/VictorCazanave/svg-maps\" target=\"_blank\" rel=\"noopener\">svg-maps</a> packages, or a function returning one or a Promise of one (a module's <code>default</code> export is used), called when the map is shown, e.g. <code>() => import('https://cdn.jsdelivr.net/npm/@svg-maps/world@2.0.0/index.js')</code>. The library ships no map data"],
+        "max-zoom": ["Number", false, 8, "Largest zoom factor"],
+        "min-zoom": ["Number", false, 1, "Smallest zoom factor (1: the whole map)"],
+        "roundness": ["String", false, "md", "Roundness of the zoom buttons"],
+        "<code>v-model:</code>selected": ["Array", false, "[]", "Ids of the selected locations"],
+        "selected-color": ["String", false, "undefined", "Fill of the selected locations; without one <code>color</code>"],
+        "selection-mode": ["String", false, "single", "<code>none</code>, <code>single</code> or <code>multiple</code>"],
+        "stroke-color": ["String", false, "undefined", "Borders between the locations; without one the background's shade"],
+        "tooltip": ["Boolean", false, true, "Shows the location's name (and value) on hover and keyboard focus"],
+        "values": ["Object", false, "{}", "<code>{ [location id]: number }</code>: the locations are drawn on a scale from the fill to <code>color</code>"],
+        "<code>v-model:</code>zoom": ["Number", false, 1, "Zoom factor"],
+        "zoom-controls": ["Boolean", false, true, "Shows the zoom in, zoom out and reset buttons"]
+      },
+      "slots": {
+        "attribution": ["Content of the bottom corner, replacing <code>attribution</code>"],
+        "tooltip": ["Content of the tooltip. Scope: <code>{ location, value, formattedValue, selected }</code>"]
+      },
+      "events": {
+        "update:selected": ["Array", "Emitted on updating the <code>v-model:selected</code>"],
+        "update:zoom": ["Number", "Emitted on updating the <code>v-model:zoom</code>"],
+        "error": ["Any", "The map function's Promise was rejected (e.g. the CDN couldn't be reached)"],
+        "load": ["Object", "The map is ready to show: the map object"],
+        "location-click": ["Object", "A location was clicked (or Enter/Space pressed on it): <code>{ location, value, formattedValue, selected, $event }</code>"],
+        "location-hover": ["Object|null", "The pointer entered a location (<code>{ location, value, formattedValue, selected, $event }</code>) or left the map (<code>null</code>)"]
+      },
+      "methods": {
+        "focusLocation(id)": ["undefined", "Moves the keyboard focus to a location"],
+        "resetZoom()": ["undefined", "Zooms out to the whole map"],
+        "zoomIn()": ["undefined", "Zooms in one step"],
+        "zoomOut()": ["undefined", "Zooms out one step"],
+        "zoomToLocation(id)": ["undefined", "Zooms in until the location fills the map (up to <code>max-zoom</code>)"]
+      }
+    }
+  }
+}

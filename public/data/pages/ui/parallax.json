@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "pageTitle": "Parallax for Vue 3",
+    "tags": ["effects", "media"],
+    "keywords": [
+      "parallax",
+      "parallax scrolling",
+      "parallax background",
+      "parallax layers",
+      "hero section",
+      "scroll effect",
+      "depth effect"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "photo": "/images/misc/stormy-weather-at-freshwater-bay.jpg",
+    "photoTitle": "Freshwater Bay",
+    "photoText": "Scroll the page: the photo moves slower than the text.",
+    "photoHint": "a background <code>src</code> with <code>speed</code>, an <code>overlay</code> for the text and the content in the default slot",
+    "speed": 0.5,
+    "height": ["400px"],
+    "heights": ["280px", "400px", "520px"],
+    "yAlign": ["center"],
+    "yAligns": ["top", "center", "bottom"],
+    "overlay": true,
+    "overlayColor": "rgba(0, 0, 0, 0.35)",
+    "pointer": true,
+    "disabled": false,
+    "layersTitle": "Depth",
+    "layersText": "Five layers, each at its own speed. Move the mouse over them too.",
+    "layersHint": "<code>bc-parallax-layer</code>s with their own <code>speed</code> (the sun 0.75 down to the nearest ridge 0.05) over a <code>background</code> slot, with <code>pointer</code>",
+    "layers": [
+      { "name": "sun", "speed": 0.75, "sun": true, "color": "rgba(255, 244, 214, 0.9)" },
+      { "name": "far", "speed": 0.6, "color": "#9b7fd4", "path": "M0 250 L120 190 L240 230 L380 150 L520 220 L660 170 L800 230 L940 160 L1080 210 L1200 180 L1200 900 L0 900 Z" },
+      { "name": "middle", "speed": 0.4, "color": "#7a5fc0", "path": "M0 290 L150 230 L300 280 L430 210 L600 290 L760 240 L900 300 L1040 230 L1200 280 L1200 900 L0 900 Z" },
+      { "name": "near", "speed": 0.2, "color": "#57439a", "path": "M0 330 L180 280 L340 330 L520 270 L700 340 L880 290 L1050 340 L1200 300 L1200 900 L0 900 Z" },
+      { "name": "front", "speed": 0.05, "color": "#33285e", "path": "M0 370 C200 330 380 390 600 360 C820 330 1000 390 1200 350 L1200 900 L0 900 Z" }
+    ],
+    "codeFiles": [{
+      "uri": "/code/parallax.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/parallax.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-parallax": {
+      "props": {
+        "alt": ["String", false, "''", "Text alternative of the background image; empty marks it decorative"],
+        "disabled": ["Boolean", false, false, "No movement; the system's reduced-motion setting does the same"],
+        "elevation": ["String", false, "none", "Elevation"],
+        "fit": ["String", false, "cover", "<code>object-fit</code> of the background image"],
+        "height": ["String", false, "400px", "CSS height"],
+        "overlay": ["String", false, "undefined", "A color over the background, e.g. <code>rgba(0, 0, 0, 0.4)</code> to keep light text readable on a photo"],
+        "pointer": ["Boolean", false, true, "The background and the layers also shift with the mouse, each by its speed (not on touch screens)"],
+        "position": ["String", false, "center", "<code>object-position</code> of the background image"],
+        "roundness": ["String", false, "none", "Roundness"],
+        "speed": ["Number", false, 0.5, "How the background moves: <code>0</code> with the page, <code>1</code> standing still, in between slower than the page; negative values move faster (in front)"],
+        "src": ["String", false, "undefined", "Background image"],
+        "x-align": ["String", false, "center", "Horizontal alignment of the content: <code>start</code>, <code>center</code> or <code>end</code>"],
+        "y-align": ["String", false, "center", "Vertical alignment of the content: <code>top</code>, <code>center</code> or <code>bottom</code>"]
+      },
+      "slots": {
+        "default": ["The content over the background (and the <code>bc-parallax-layer</code>s, which stay behind the content placed after them)"],
+        "background": ["Any background (a gradient, a video, an SVG), moving like <code>src</code>"]
+      },
+      "events": {},
+      "methods": {}
+    },
+    "bc-parallax-layer": {
+      "props": {
+        "alt": ["String", false, "''", "Text alternative of the image (the layer is decorative and hidden from screen readers: put text in the parallax's content)"],
+        "fit": ["String", false, "cover", "<code>object-fit</code> of the image"],
+        "position": ["String", false, "center", "<code>object-position</code> of the image"],
+        "speed": ["Number", false, 0.3, "Like the parallax's <code>speed</code>: farther layers higher, nearer ones lower"],
+        "src": ["String", false, "undefined", "An image filling the layer, e.g. a transparent PNG of a ridge"],
+        "z-index": ["Number", false, "undefined", "Stacking order among the layers (by default their order in the markup)"]
+      },
+      "slots": {
+        "default": ["The layer's content, e.g. an SVG, laid out in a frame the size of the parallax (it may draw past the frame's edges, e.g. a ridge reaching down, so moving shows no gap)"]
+      },
+      "events": {},
+      "methods": {}
+    }
+  }
+}

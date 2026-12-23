@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.33.0
+ * Becquerel UI for Vue 3 v3.34.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -9114,6 +9114,56 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
   font-size: inherit;
 }
 
+.bc-chip-group
+{
+  gap: 0.5em;
+}
+
+/* the toggle is the chip's label, stretched over the whole chip; the dismiss button stays above it */
+.bc-chip-group .bc-chip-group-toggle
+{
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bc-chip-group .bc-chip-group-toggle::after
+{
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.bc-chip-group .bc-chip-group-toggle:disabled,
+.bc-chip-group .bc-chip-group-toggle[aria-disabled="true"]
+{
+  cursor: default;
+}
+.bc-chip-group .bc-chip-group-item .bc-chip-dismiss
+{
+  position: relative;
+  z-index: 1;
+}
+
+/* the focus ring around the whole chip (box-shadow: colors.css drops outlines of "outline" classes) */
+.bc-chip-group .bc-chip-group-item:has(.bc-chip-group-toggle:focus-visible)
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-light, #fff), 0 0 0 4px currentColor;
+}
+.bc-app-theme-dark .bc-chip-group .bc-chip-group-item:has(.bc-chip-group-toggle:focus-visible)
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-dark, #212121), 0 0 0 4px currentColor;
+}
+.bc-chip-group .bc-chip-group-item-selectable:not(.disabled):hover
+{
+  filter: brightness(0.95);
+}
+.bc-app-theme-dark .bc-chip-group .bc-chip-group-item-selectable:not(.disabled):hover
+{
+  filter: brightness(1.15);
+}
+
 .bc-chip-input .bc-chip-input-field
 {
   flex: 1 1 10rem;
@@ -11415,6 +11465,21 @@ to
   background-size: cover !important;
 }
 
+.bc-highlight .bc-highlight-mark
+{
+  padding: 0 0.1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.bc-highlight.bc-highlight-navigable .bc-highlight-mark
+{
+  cursor: pointer;
+}
+.bc-highlight .bc-highlight-mark-active
+{
+  box-shadow: 0 0 0 1px currentColor;
+}
+
 .bc-image-compare
 {
   --bc-image-compare-handle-size: 40px;
@@ -12531,6 +12596,53 @@ to
 .bc-otp-input .bc-otp-input-error
 {
   color: var(--text-field-color-error);
+}
+
+.bc-parallax
+{
+  --bc-parallax-progress: 0;
+  --bc-parallax-x: 0;
+  --bc-parallax-y: 0;
+  --bc-parallax-travel: 0px;
+  --bc-parallax-pointer-range: 24px;
+  isolation: isolate;
+}
+
+/* the background and every bc-parallax-layer: the scroll moves them by their speed × the distance scrolled (progress ×
+   travel; their edges reach past the parallax that far), the pointer the other way */
+.bc-parallax .bc-parallax-layer-moving
+{
+  position: absolute;
+  pointer-events: none;
+  transform: translate3d(
+    calc(var(--bc-parallax-x) * var(--bc-parallax-speed) * var(--bc-parallax-pointer-range) * -1),
+    calc(var(--bc-parallax-progress) * var(--bc-parallax-speed) * var(--bc-parallax-travel) - var(--bc-parallax-y) * var(--bc-parallax-speed) * var(--bc-parallax-pointer-range)),
+    0
+  );
+  will-change: transform;
+}
+.bc-parallax .bc-parallax-image,
+.bc-parallax .bc-parallax-layer-image
+{
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.bc-parallax .bc-parallax-overlay
+{
+  inset: 0;
+}
+
+/* the content fills the parallax; its own elements stay above the layers placed among them */
+.bc-parallax .bc-parallax-content
+{
+  inset: 0;
+  align-items: var(--bc-parallax-x-align, center);
+  justify-content: var(--bc-parallax-y-align, center);
+}
+.bc-parallax .bc-parallax-content > :not(.bc-parallax-layer)
+{
+  position: relative;
 }
 
 /* the first pedal in the slot (the guitar's) is on the left (ltr) or, as on a real board seen from above, on the right
@@ -15804,6 +15916,178 @@ button.bc-stomp-box-grille:disabled
 .bc-stomp-box.bc-stomp-box-on .bc-stomp-box-led.bc-stomp-box-led-blink
   {
     animation: none;
+}
+}
+
+.bc-svg-map
+{
+  --bc-svg-map-color: var(--bc-svg-map-color-light, var(--bg-primary-solid));
+  --bc-svg-map-selected: var(--bc-svg-map-selected-light, var(--bc-svg-map-color));
+  --bc-svg-map-hover: var(--bc-svg-map-hover-light, color-mix(in oklab, var(--bc-svg-map-color) 40%, var(--bc-svg-map-fill)));
+  --bc-svg-map-fill: var(--bc-svg-map-fill-light, #c9d1db);
+  --bc-svg-map-stroke: var(--bc-svg-map-stroke-light, #ffffff);
+  --bc-svg-map-bg: var(--bc-svg-map-bg-light, #eef2f6);
+  --bc-svg-map-focus: rgb(24, 24, 24);
+  --bc-svg-map-tooltip-color: #fff;
+  --bc-svg-map-tooltip-background: rgba(24, 24, 24, 0.92);
+}
+.bc-app-theme-dark .bc-svg-map
+{
+  --bc-svg-map-color: var(--bc-svg-map-color-dark, var(--bg-primary-solid-dark));
+  --bc-svg-map-selected: var(--bc-svg-map-selected-dark, var(--bc-svg-map-color));
+  --bc-svg-map-hover: var(--bc-svg-map-hover-dark, color-mix(in oklab, var(--bc-svg-map-color) 40%, var(--bc-svg-map-fill)));
+  --bc-svg-map-fill: var(--bc-svg-map-fill-dark, #3b414a);
+  --bc-svg-map-stroke: var(--bc-svg-map-stroke-dark, #1a1d22);
+  --bc-svg-map-bg: var(--bc-svg-map-bg-dark, #1a1d22);
+  --bc-svg-map-focus: rgb(238, 238, 238);
+  --bc-svg-map-tooltip-color: rgb(13, 13, 13);
+  --bc-svg-map-tooltip-background: rgba(238, 238, 238, 0.95);
+}
+.bc-svg-map .bc-svg-map-viewport
+{
+  min-height: 8em;
+  border-radius: 0.75em;
+  background: var(--bc-svg-map-bg);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bc-svg-map .bc-svg-map-svg
+{
+  width: 100%;
+  height: auto;
+}
+.bc-svg-map .bc-svg-map-viewport[style*="height"] .bc-svg-map-svg
+{
+  height: 100%;
+}
+.bc-svg-map .bc-svg-map-location
+{
+  fill: var(--bc-svg-map-value-fill, var(--bc-svg-map-fill));
+  stroke: var(--bc-svg-map-stroke);
+  stroke-width: 0.6px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  outline: none;
+  transition: fill 0.15s ease;
+}
+.bc-svg-map.bc-svg-map-selectable:not(.bc-svg-map-disabled) .bc-svg-map-location
+{
+  cursor: pointer;
+}
+.bc-svg-map:not(.bc-svg-map-disabled) .bc-svg-map-location:hover
+{
+  fill: var(--bc-svg-map-hover);
+}
+.bc-svg-map .bc-svg-map-location.bc-svg-map-location-selected,
+.bc-svg-map:not(.bc-svg-map-disabled) .bc-svg-map-location.bc-svg-map-location-selected:hover
+{
+  fill: var(--bc-svg-map-selected);
+}
+
+/* the hovered or focused location's outline, on top of its neighbors */
+.bc-svg-map .bc-svg-map-highlight
+{
+  fill: none;
+  stroke: var(--bc-svg-map-focus);
+  stroke-width: 1.5px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.bc-svg-map .bc-svg-map-selected-outline
+{
+  fill: none;
+  stroke: var(--bc-svg-map-focus);
+  stroke-width: 1.25px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.bc-svg-map .bc-svg-map-location:focus-visible
+{
+  fill: var(--bc-svg-map-hover);
+}
+.bc-svg-map .bc-svg-map-location.bc-svg-map-location-selected:focus-visible
+{
+  fill: var(--bc-svg-map-selected);
+}
+.bc-svg-map .bc-svg-map-svg:has(.bc-svg-map-location:focus-visible) .bc-svg-map-highlight
+{
+  stroke-width: 2.5px;
+}
+.bc-svg-map.bc-svg-map-panning .bc-svg-map-viewport,
+.bc-svg-map.bc-svg-map-panning .bc-svg-map-location
+{
+  cursor: grabbing;
+}
+.bc-svg-map.bc-svg-map-disabled
+{
+  opacity: 0.6;
+}
+.bc-svg-map .bc-svg-map-controls
+{
+  top: 0.75em;
+  right: 0.75em;
+  gap: 0.35em;
+}
+.bc-svg-map .bc-svg-map-state
+{
+  inset: 0;
+  opacity: 0.75;
+}
+.bc-svg-map .bc-svg-map-spinner
+{
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: bc-svg-map-spin 0.8s linear infinite;
+}
+@keyframes bc-svg-map-spin
+{
+to
+  {
+    transform: rotate(360deg);
+}
+}
+.bc-svg-map .bc-svg-map-tooltip
+{
+  z-index: 2;
+  max-width: 16em;
+  transform: translate(-50%, calc(-100% - 0.75em));
+  color: var(--bc-svg-map-tooltip-color);
+  background: var(--bc-svg-map-tooltip-background);
+  white-space: nowrap;
+}
+.bc-svg-map .bc-svg-map-attribution
+{
+  right: 0;
+  bottom: 0;
+  padding: 0.15em 0.6em;
+  border-top-left-radius: 0.5em;
+  background: color-mix(in srgb, var(--bc-svg-map-bg) 80%, transparent);
+  opacity: 0.8;
+}
+.bc-svg-map .bc-svg-map-attribution a
+{
+  color: inherit;
+  text-decoration: underline;
+}
+.bc-svg-map .bc-svg-map-legend-bar
+{
+  flex: 0 1 10em;
+  height: 0.5em;
+  border-radius: 0.25em;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--bc-svg-map-color) 18%, var(--bc-svg-map-fill)), var(--bc-svg-map-color));
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-svg-map .bc-svg-map-location
+  {
+    transition: none;
+}
+.bc-svg-map .bc-svg-map-spinner
+  {
+    animation-duration: 2.4s;
 }
 }
 

@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.33.0",
+  "version": "3.34.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -3374,7 +3374,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcChip"
           },
-          "description": "Chips are compact elements that represent an input, attribute, or action.",
+          "description": "Chips are compact elements that represent an input, attribute, or action. A chip can also act as a toggle: <code>selected</code> draws it with a check icon and its own <code>selected-variant</code>. For a set of chips to pick from, one or several at a time, use the <a href=\"https://bcq-ui.brandcompete.com/ui/chip-group/\">chip group</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/chip/",
           "props": [
             {
@@ -3467,6 +3467,23 @@
               "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
             },
             {
+              "name": "selected",
+              "type": "boolean",
+              "default": "false",
+              "description": "Draws the chip as selected: <code>selected-icon</code> in place of the <code>icon</code> and <code>selected-variant</code>, e.g. for a chip used as a toggle (<a href='https://bcq-ui.brandcompete.com/ui/chip-group/'>bc-chip-group</a> sets it)"
+            },
+            {
+              "name": "selected-icon",
+              "type": "string",
+              "default": "'check'",
+              "description": "Icon of a selected chip, so the selection doesn't rely on the color alone (empty: the <code>icon</code> stays)"
+            },
+            {
+              "name": "selected-variant",
+              "type": "string",
+              "description": "Color variant of a selected chip (without one, <code>variant</code>)"
+            },
+            {
               "name": "tag",
               "type": "string",
               "default": "'div'",
@@ -3510,6 +3527,133 @@
               "description": "The default Vue slot"
             }
           ]
+        },
+        {
+          "name": "BcChipGroup",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcChipGroup"
+          },
+          "description": "A set of <a href=\"https://bcq-ui.brandcompete.com/ui/chip/\">chips</a> to pick from, for filters above search results, tags, topics or a compact single choice such as a size. Chips wrap freely over several lines and are selected one (<code>single</code>) or several at a time (<code>multiple</code>), with <code>mandatory</code> keeping a choice, <code>max</code> limiting it and <code>max-visible</code> hiding the rest behind a \"+n more\" chip. Dismissible chips leave through <code>v-model:items</code>. A single choice is a radiogroup with arrow keys, several are toggle buttons, and selected chips show a check icon besides their color.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/chip-group/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "Color of the chips (an item's own <code>color</code> wins)"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables every chip"
+            },
+            {
+              "name": "dismissible",
+              "type": "boolean",
+              "default": "false",
+              "description": "Gives every chip a dismiss button (an item's own <code>dismissible</code> wins); with <code>v-model:items</code> the chip is removed, and Delete or Backspace on a chip does the same"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'none'",
+              "description": "Elevation of the chips"
+            },
+            {
+              "name": "font-size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size of the chips"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Icon provider"
+            },
+            {
+              "name": "items",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The chips: strings, or <code>{ value, label, icon, color, disabled, dismissible }</code> objects (a missing <code>value</code> is the <code>label</code>). Dismissing a chip emits the array without it"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Built-in texts, for translations: <code>{ dismiss: 'Remove {label}', less: 'Show less', more: '+{count} more' }</code>"
+            },
+            {
+              "name": "mandatory",
+              "type": "boolean",
+              "default": "false",
+              "description": "The selection can't be cleared: at least one chip stays selected"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "description": "At most that many selected chips (<code>multiple</code>); the others can't be picked until one is unselected"
+            },
+            {
+              "name": "max-visible",
+              "type": "number",
+              "description": "Shows only the first that many chips, then a <code>+n more</code> chip that shows the rest (and <code>Show less</code> after it)"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'full'",
+              "description": "Roundness of the chips"
+            },
+            {
+              "name": "selected",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Values of the selected chips"
+            },
+            {
+              "name": "selected-icon",
+              "type": "string",
+              "default": "'check'",
+              "description": "Icon of a selected chip in place of its own, so the selection doesn't rely on the color alone (empty: the item's icon stays)"
+            },
+            {
+              "name": "selected-variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "Color variant of the selected chips"
+            },
+            {
+              "name": "selection-mode",
+              "type": "string",
+              "default": "'multiple'",
+              "description": "<code>none</code> (a list of chips, e.g. tags), <code>single</code> (a radiogroup: one Tab stop, the arrow keys move and select) or <code>multiple</code> (toggle buttons)"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'outline'",
+              "description": "Color variant of the chips that aren't selected"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "dismiss",
+                "description": "A chip was dismissed: <code>{ item, index }</code>"
+              },
+              {
+                "name": "update:items",
+                "description": "Emitted on updating the <code>v-model:items</code> (a chip was dismissed)"
+              },
+              {
+                "name": "update:selected",
+                "description": "Emitted on updating the <code>v-model:selected</code>"
+              }
+            ]
+          }
         },
         {
           "name": "BcChipInput",
@@ -7121,6 +7265,119 @@
           ]
         },
         {
+          "name": "BcHighlight",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcHighlight"
+          },
+          "description": "Marks the parts of a text that match a search, for search results, filtered lists, find-in-page and keyword spotting. Give it the <code>text</code> and a <code>query</code>: one phrase, every word on its own (<code>split-words</code>), or several terms, each in its own color. Matching ignores the case and, with <code>ignore-accents</code>, diacritics too, so \"zurich\" finds \"Zürich\"; <code>whole-word</code> skips matches inside longer words. The marks are native <code>&lt;mark&gt;</code> elements, and <code>active-index</code> with <code>scrollToMatch()</code> builds find next / previous.",
+          "doc-url": "https://bcq-ui.brandcompete.com/content/highlight/",
+          "props": [
+            {
+              "name": "active-index",
+              "type": "number",
+              "description": "Index of the match marked as the current one (e.g. find next / previous), drawn in <code>active-variant</code> and <code>aria-current</code>; while it is bound, a click on a mark makes that match the current one"
+            },
+            {
+              "name": "active-variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "Color variant of the current match"
+            },
+            {
+              "name": "case-sensitive",
+              "type": "boolean",
+              "default": "false",
+              "description": "Matches only the same upper and lower case"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'caution'",
+              "description": "Color of the marks"
+            },
+            {
+              "name": "ignore-accents",
+              "type": "boolean",
+              "default": "false",
+              "description": "Ignores accents and other diacritics: <code>munchen</code> finds <code>München</code> and the other way round"
+            },
+            {
+              "name": "min-length",
+              "type": "number",
+              "default": "1",
+              "description": "Terms shorter than this are not marked, e.g. while the first letters of a search are typed"
+            },
+            {
+              "name": "query",
+              "type": [
+                "string",
+                "any[]"
+              ],
+              "default": "''",
+              "description": "What to mark: a string, or an array of strings and <code>{ text, color, variant }</code> objects (a color and variant per term). Where terms overlap, the longest one wins"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'xs'",
+              "description": "Roundness of the marks"
+            },
+            {
+              "name": "split-words",
+              "type": "boolean",
+              "default": "false",
+              "description": "Marks every word of the query on its own, not only the whole phrase"
+            },
+            {
+              "name": "tag",
+              "type": "string",
+              "default": "'span'",
+              "description": "Root element, e.g. <code>p</code> or <code>div</code>"
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "default": "''",
+              "description": "The text to mark the matches in (plain text: HTML is shown as text)"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'soft'",
+              "description": "Color variant of the marks"
+            },
+            {
+              "name": "whole-word",
+              "type": "boolean",
+              "default": "false",
+              "description": "Marks only matches that are whole words"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "mark-click",
+                "description": "A mark was clicked: <code>{ text, index, term, active, $event }</code>"
+              },
+              {
+                "name": "matches",
+                "description": "The matches changed (also on mounting): <code>[{ text, start, end, term, index }]</code>, <code>start</code>/<code>end</code> being positions in <code>text</code>"
+              },
+              {
+                "name": "update:active-index",
+                "description": "Emitted on updating the <code>v-model:active-index</code> (a click on another mark)"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "mark",
+              "description": "Content of a mark. Scope: <code>{ text, index, term, active }</code>"
+            }
+          ]
+        },
+        {
           "name": "BcIcon",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -9710,6 +9967,154 @@
               }
             ]
           }
+        },
+        {
+          "name": "BcParallax",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcParallax"
+          },
+          "description": "A section whose background moves slower than the page as you scroll, for hero areas, landing pages and section breaks. Give it a <code>src</code> image (or any background through a slot), a <code>speed</code> and your content on top, with an <code>overlay</code> to keep the text readable. Stack <code>bc-parallax-layer</code>s, each at its own speed, for depth, and let them follow the mouse with <code>pointer</code>. Only transforms move, only while the section is on screen, and nothing moves with the system's reduced-motion setting.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/parallax/",
+          "props": [
+            {
+              "name": "alt",
+              "type": "string",
+              "default": "''",
+              "description": "Text alternative of the background image; empty marks it decorative"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "No movement; the system's reduced-motion setting does the same"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'none'",
+              "description": "Elevation"
+            },
+            {
+              "name": "fit",
+              "type": "string",
+              "default": "'cover'",
+              "description": "<code>object-fit</code> of the background image"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "default": "'400px'",
+              "description": "CSS height"
+            },
+            {
+              "name": "overlay",
+              "type": "string",
+              "description": "A color over the background, e.g. <code>rgba(0, 0, 0, 0.4)</code> to keep light text readable on a photo"
+            },
+            {
+              "name": "pointer",
+              "type": "boolean",
+              "default": "true",
+              "description": "The background and the layers also shift with the mouse, each by its speed (not on touch screens)"
+            },
+            {
+              "name": "position",
+              "type": "string",
+              "default": "'center'",
+              "description": "<code>object-position</code> of the background image"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'none'",
+              "description": "Roundness"
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "default": "0.5",
+              "description": "How the background moves: <code>0</code> with the page, <code>1</code> standing still, in between slower than the page; negative values move faster (in front)"
+            },
+            {
+              "name": "src",
+              "type": "string",
+              "description": "Background image"
+            },
+            {
+              "name": "x-align",
+              "type": "string",
+              "default": "'center'",
+              "description": "Horizontal alignment of the content: <code>start</code>, <code>center</code> or <code>end</code>"
+            },
+            {
+              "name": "y-align",
+              "type": "string",
+              "default": "'center'",
+              "description": "Vertical alignment of the content: <code>top</code>, <code>center</code> or <code>bottom</code>"
+            }
+          ],
+          "slots": [
+            {
+              "name": "background",
+              "description": "Any background (a gradient, a video, an SVG), moving like <code>src</code>"
+            },
+            {
+              "name": "default",
+              "description": "The content over the background (and the <code>bc-parallax-layer</code>s, which stay behind the content placed after them)"
+            }
+          ]
+        },
+        {
+          "name": "BcParallaxLayer",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcParallaxLayer"
+          },
+          "description": "A section whose background moves slower than the page as you scroll, for hero areas, landing pages and section breaks. Give it a <code>src</code> image (or any background through a slot), a <code>speed</code> and your content on top, with an <code>overlay</code> to keep the text readable. Stack <code>bc-parallax-layer</code>s, each at its own speed, for depth, and let them follow the mouse with <code>pointer</code>. Only transforms move, only while the section is on screen, and nothing moves with the system's reduced-motion setting.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/parallax/",
+          "props": [
+            {
+              "name": "alt",
+              "type": "string",
+              "default": "''",
+              "description": "Text alternative of the image (the layer is decorative and hidden from screen readers: put text in the parallax's content)"
+            },
+            {
+              "name": "fit",
+              "type": "string",
+              "default": "'cover'",
+              "description": "<code>object-fit</code> of the image"
+            },
+            {
+              "name": "position",
+              "type": "string",
+              "default": "'center'",
+              "description": "<code>object-position</code> of the image"
+            },
+            {
+              "name": "speed",
+              "type": "number",
+              "default": "0.3",
+              "description": "Like the parallax's <code>speed</code>: farther layers higher, nearer ones lower"
+            },
+            {
+              "name": "src",
+              "type": "string",
+              "description": "An image filling the layer, e.g. a transparent PNG of a ridge"
+            },
+            {
+              "name": "z-index",
+              "type": "number",
+              "description": "Stacking order among the layers (by default their order in the markup)"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "The layer's content, e.g. an SVG, laid out in a frame the size of the parallax (it may draw past the frame's edges, e.g. a ridge reaching down, so moving shows no gap)"
+            }
+          ]
         },
         {
           "name": "BcParticles",
@@ -13603,6 +14008,192 @@
               "type": "string",
               "default": "'24px'",
               "description": "Icon <code>height</code> and <code>width</code>"
+            }
+          ]
+        },
+        {
+          "name": "BcSvgMap",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcSvgMap"
+          },
+          "description": "An interactive SVG map of countries, states or regions, with selection, zoom and values. The library ships no map data: pass any map in the format of the <a href=\"https://github.com/VictorCazanave/svg-maps\" target=\"_blank\" rel=\"noopener\">svg-maps</a> packages (world, USA, Canada, Germany and more), installed in your app or imported straight from a CDN only when the map is shown. Locations can be selected one or several at a time, colored on a scale from your <code>values</code> with a legend, and read by screen readers. The colors follow the light and dark theme. The svg-maps data is licensed CC BY 4.0, so credit it with <code>attribution</code>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/svg-map/",
+          "props": [
+            {
+              "name": "attribution",
+              "type": "string",
+              "description": "Text in the bottom corner, for the credit the map data's license asks for (the svg-maps maps are CC BY 4.0); the <code>attribution</code> slot replaces it"
+            },
+            {
+              "name": "attribution-href",
+              "type": "string",
+              "description": "Makes the <code>attribution</code> a link (opened in a new tab)"
+            },
+            {
+              "name": "bg-color",
+              "type": "string",
+              "description": "Background of the map; a theme color or any CSS color. Without one a light or dark shade following the theme"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "Theme color or any CSS color: the selected locations (without <code>selected-color</code>), the hover and the <code>values</code> scale"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "No selecting, hovering or zooming"
+            },
+            {
+              "name": "fill-color",
+              "type": "string",
+              "description": "Fill of the locations; a theme color or any CSS color. Without one a shade following the theme"
+            },
+            {
+              "name": "format",
+              "type": "(...args: any[]) => any",
+              "description": "<code>(value, location) => text</code> for the values in the tooltip, the legend and for screen readers"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "description": "CSS height of the map; without one the map's own aspect ratio"
+            },
+            {
+              "name": "hover-color",
+              "type": "string",
+              "description": "Fill of the hovered location; without one a mix of <code>color</code> and the fill"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Icon provider of the zoom buttons"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Built-in texts, for translations: <code>{ error, loading, map, resetZoom, zoomIn, zoomOut }</code> (<code>map</code>: the name of a map without a <code>label</code>)"
+            },
+            {
+              "name": "legend",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the <code>values</code> scale with its smallest and largest value below the map"
+            },
+            {
+              "name": "map",
+              "type": [
+                "Record<string, any>",
+                "(...args: any[]) => any"
+              ],
+              "description": "The map: <code>{ label, viewBox, locations: [{ id, name, path }] }</code>, the format of the <a href=\"https://github.com/VictorCazanave/svg-maps\" target=\"_blank\" rel=\"noopener\">svg-maps</a> packages, or a function returning one or a Promise of one (a module's <code>default</code> export is used), called when the map is shown, e.g. <code>() => import('https://cdn.jsdelivr.net/npm/@svg-maps/world@2.0.0/index.js')</code>. The library ships no map data"
+            },
+            {
+              "name": "max-zoom",
+              "type": "number",
+              "default": "8",
+              "description": "Largest zoom factor"
+            },
+            {
+              "name": "min-zoom",
+              "type": "number",
+              "default": "1",
+              "description": "Smallest zoom factor (1: the whole map)"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "Roundness of the zoom buttons"
+            },
+            {
+              "name": "selected",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Ids of the selected locations"
+            },
+            {
+              "name": "selected-color",
+              "type": "string",
+              "description": "Fill of the selected locations; without one <code>color</code>"
+            },
+            {
+              "name": "selection-mode",
+              "type": "string",
+              "default": "'single'",
+              "description": "<code>none</code>, <code>single</code> or <code>multiple</code>"
+            },
+            {
+              "name": "stroke-color",
+              "type": "string",
+              "description": "Borders between the locations; without one the background's shade"
+            },
+            {
+              "name": "tooltip",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the location's name (and value) on hover and keyboard focus"
+            },
+            {
+              "name": "values",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "<code>{ [location id]: number }</code>: the locations are drawn on a scale from the fill to <code>color</code>"
+            },
+            {
+              "name": "zoom",
+              "type": "number",
+              "default": "1",
+              "description": "Zoom factor"
+            },
+            {
+              "name": "zoom-controls",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the zoom in, zoom out and reset buttons"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "error",
+                "description": "The map function's Promise was rejected (e.g. the CDN couldn't be reached)"
+              },
+              {
+                "name": "load",
+                "description": "The map is ready to show: the map object"
+              },
+              {
+                "name": "location-click",
+                "description": "A location was clicked (or Enter/Space pressed on it): <code>{ location, value, formattedValue, selected, $event }</code>"
+              },
+              {
+                "name": "location-hover",
+                "description": "The pointer entered a location (<code>{ location, value, formattedValue, selected, $event }</code>) or left the map (<code>null</code>)"
+              },
+              {
+                "name": "update:selected",
+                "description": "Emitted on updating the <code>v-model:selected</code>"
+              },
+              {
+                "name": "update:zoom",
+                "description": "Emitted on updating the <code>v-model:zoom</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "tooltip",
+              "description": "Content of the tooltip. Scope: <code>{ location, value, formattedValue, selected }</code>"
+            },
+            {
+              "name": "attribution",
+              "description": "Content of the bottom corner, replacing <code>attribution</code>"
             }
           ]
         },

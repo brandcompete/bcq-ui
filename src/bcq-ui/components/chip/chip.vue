@@ -2,10 +2,10 @@
   <bc-container v-if="visible" :tag="tag" :inert="inert" :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="componentStyle">
     <bc-table-layout role="none" y-align="middle">
       <bc-table-layout-row role="none">
-        <bc-table-layout-cell role="none" v-if="icon" :class="[`${baseCss}-icon-cell`, padding]" x-align="center">
-          <bc-icon :name="icon" :provider="iconProvider" />
+        <bc-table-layout-cell role="none" v-if="currentIcon" :class="[`${baseCss}-icon-cell`, padding]" x-align="center">
+          <bc-icon :name="currentIcon" :provider="iconProvider" />
         </bc-table-layout-cell>
-        <bc-table-layout-cell role="none" x-align="center" :class="[icon ? null : 'pl-3', dismissible ? null : 'pr-3', 'w-full', !icon && !dismissible ? 'py-1' : null]">
+        <bc-table-layout-cell role="none" x-align="center" :class="[currentIcon ? null : 'pl-3', dismissible ? null : 'pr-3', 'w-full', !icon && !dismissible ? 'py-1' : null]">
           <div :class="['truncate', width ? ['w-11', 'm-auto'] : null]">
             <slot />
           </div>
@@ -59,6 +59,10 @@ export default {
         ...this.labels
       }
     },
+    // selected: the selected-icon in place of the icon (the selection shown by more than the color)
+    currentIcon () {
+      return this.selected && this.selectedIcon ? this.selectedIcon : this.icon
+    },
     componentStyle () {
       return {
         width: this.width
@@ -67,13 +71,14 @@ export default {
     componentCssClasses () {
       return [
         this.baseCss,
+        this.selected ? `${this.baseCss}-selected` : null,
         this.block ? null : 'align-middle',
         this.uppercase ? 'uppercase' : null,
         this.disabled && !this.inert ? 'disabled' : null,
         this.clickable ? ['cursor-pointer'] : ['cursor-default'],
         this.makeFontSize(this.fontSize),
         this.makeBorderRadius(this.roundness),
-        this.makeUiColorVariant(this.color, this.variant),
+        this.makeUiColorVariant(this.color, this.selected && this.selectedVariant ? this.selectedVariant : this.variant),
         this.makeElevation(this.elevation),
         this.makeFontWeight(this.fontWeight),
         'overflow-hidden',
@@ -144,6 +149,18 @@ export default {
     roundness: {
       type: String,
       default: 'full'
+    },
+    // drawn as selected (selected-icon, selected-variant), e.g. in a bc-chip-group or as a toggle of its own
+    selected: {
+      type: Boolean,
+      default: false
+    },
+    selectedIcon: {
+      type: String,
+      default: 'check'
+    },
+    selectedVariant: {
+      type: String
     },
     tag: {
       type: String,

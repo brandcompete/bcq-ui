@@ -109,6 +109,28 @@
           </bc-grid-col>
         </bc-grid>
       </flat-card>
+      <!-- what the screen-size modifiers of bc-grid-col mean: a row per breakpoint, the ranges from grid.css -->
+      <flat-card :title="getLang.gridBreakpoints">
+        <bc-table-layout y-align="middle" :class="['grid-demo-breakpoints', 'text-sm']">
+          <bc-table-layout-row :class="['font-semibold']">
+            <bc-table-layout-cell v-for="column in config.breakpointColumns" :key="column" role="columnheader" :class="['p-2', 'opacity-70']">{{ column }}</bc-table-layout-cell>
+          </bc-table-layout-row>
+          <bc-table-layout-row v-for="breakpoint in config.breakpoints" :key="breakpoint.modifier">
+            <bc-table-layout-cell :class="['p-2']">
+              <span :class="['inline-flex', 'align-items-center']">
+                <bc-icon :name="breakpoint.icon" :size="1.5" :class="['mr-2', 'opacity-80']" />
+                {{ breakpoint.label }}
+              </span>
+            </bc-table-layout-cell>
+            <bc-table-layout-cell :class="['p-2']">
+              <code-chunk>{{ breakpoint.modifier }}</code-chunk>
+            </bc-table-layout-cell>
+            <bc-table-layout-cell :class="['p-2']">{{ breakpoint.description }}</bc-table-layout-cell>
+            <bc-table-layout-cell :class="['p-2']">{{ breakpoint.range }}</bc-table-layout-cell>
+          </bc-table-layout-row>
+        </bc-table-layout>
+        <p :class="['text-sm', 'opacity-70', 'mt-3', 'mb-0']" v-html="config.breakpointsNote" />
+      </flat-card>
       <flat-card :title="getLang.responsiveGrid">
         <bc-grid v-for="(row, rowIndex) in config.responsiveColumns" :key="rowIndex">
           <bc-grid-col
@@ -283,5 +305,10 @@ export default {
 .grid-demo-close:focus-visible
 {
   box-shadow: 0 0 0 2px currentColor;
+}
+
+.grid-demo-breakpoints .bc-table-layout-row + .bc-table-layout-row
+{
+  border-top: 1px solid rgba(128, 128, 128, 0.2);
 }
 </style>

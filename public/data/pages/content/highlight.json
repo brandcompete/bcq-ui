@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "pageTitle": "Highlight for Vue 3",
+    "tags": ["text"],
+    "keywords": [
+      "highlight",
+      "highlight text",
+      "search highlight",
+      "mark",
+      "find in text",
+      "highlight words",
+      "text search"
+    ],
+    "links": [
+      "documentation",
+      "content"
+    ]
+  },
+  "config": {
+    "query": "vue zurich",
+    "color": [
+      "caution"
+    ],
+    "variant": [
+      "soft"
+    ],
+    "caseSensitive": false,
+    "ignoreAccents": true,
+    "wholeWord": false,
+    "splitWords": true,
+    "previous": "Previous match",
+    "next": "Next match",
+    "text": "Becquerel UI is a component library for Vue 3, written with the Options API. Every component is a plain Vue single-file component: import it on its own or install the whole library. The docs site, built with Vue Router, shows each component with a live demo, the props, events and slots, and a runnable example. Some names have accents, like Zürich, São Paulo and Kraków: with ignore-accents, \"zurich\", \"sao paulo\" and \"krakow\" find them too.",
+    "colorsText": "The quick brown fox jumped over the lazy dog.",
+    "colorsQuery": [
+      { "text": "quick", "color": "info" },
+      { "text": "brown fox", "color": "caution", "variant": "solid" },
+      { "text": "jumped", "color": "success" },
+      { "text": "lazy", "color": "discovery" },
+      { "text": "dog", "color": "danger" }
+    ],
+    "termsHint": "Strings or { text, color, variant } objects: a theme color, solid, soft or outline",
+    "termsNotArray": "The query has to be an array",
+    "colorsHint": "<code>query</code> as an array of <code>{ text, color, variant }</code> terms, each in its own color, with <code>whole-word</code>",
+    "codeFiles": [{
+      "uri": "/code/highlight.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/content/highlight.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-highlight": {
+      "props": {
+        "<code>v-model:</code>active-index": ["Number", false, "undefined", "Index of the match marked as the current one (e.g. find next / previous), drawn in <code>active-variant</code> and <code>aria-current</code>; while it is bound, a click on a mark makes that match the current one"],
+        "active-variant": ["String", false, "solid", "Color variant of the current match"],
+        "case-sensitive": ["Boolean", false, false, "Matches only the same upper and lower case"],
+        "color": ["String", false, "caution", "Color of the marks"],
+        "ignore-accents": ["Boolean", false, false, "Ignores accents and other diacritics: <code>munchen</code> finds <code>München</code> and the other way round"],
+        "min-length": ["Number", false, 1, "Terms shorter than this are not marked, e.g. while the first letters of a search are typed"],
+        "query": ["String|Array", false, "''", "What to mark: a string, or an array of strings and <code>{ text, color, variant }</code> objects (a color and variant per term). Where terms overlap, the longest one wins"],
+        "roundness": ["String", false, "xs", "Roundness of the marks"],
+        "split-words": ["Boolean", false, false, "Marks every word of the query on its own, not only the whole phrase"],
+        "tag": ["String", false, "span", "Root element, e.g. <code>p</code> or <code>div</code>"],
+        "text": ["String", false, "''", "The text to mark the matches in (plain text: HTML is shown as text)"],
+        "variant": ["String", false, "soft", "Color variant of the marks"],
+        "whole-word": ["Boolean", false, false, "Marks only matches that are whole words"]
+      },
+      "slots": {
+        "mark": ["Content of a mark. Scope: <code>{ text, index, term, active }</code>"]
+      },
+      "events": {
+        "update:active-index": ["Number", "Emitted on updating the <code>v-model:active-index</code> (a click on another mark)"],
+        "mark-click": ["Object", "A mark was clicked: <code>{ text, index, term, active, $event }</code>"],
+        "matches": ["Array", "The matches changed (also on mounting): <code>[{ text, start, end, term, index }]</code>, <code>start</code>/<code>end</code> being positions in <code>text</code>"]
+      },
+      "methods": {
+        "scrollToMatch(index, options)": ["undefined", "Scrolls a match into view (<code>options</code>: those of <code>scrollIntoView()</code>, by default <code>{ block: 'nearest', behavior: 'smooth' }</code>)"]
+      }
+    }
+  }
+}

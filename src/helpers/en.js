@@ -123,6 +123,7 @@ const en = {
   scrollProgressIntro: 'An intro above the article: the bar starts once the article reaches the top, and is full when its end comes into view, before the comments.',
   scrollProgressComment: index => `Comment ${index}: not part of the article, so the bar is already full here.`,
   twelveColumnGrid: '12 Column Grid',
+  gridBreakpoints: 'Screen Sizes (the xs to xl Modifiers)',
   responsiveGrid: 'Responsive Grid (Resize the Viewport)',
   gridGutterAndAlignment: 'Gutter and Alignment',
   gridGeneratedCode: 'Generated code',
@@ -691,6 +692,8 @@ const en = {
         ]
       }]
     }],
+    mapTitle: 'SVG map',
+    mapHint: count => `${count} ${count === 1 ? 'country' : 'countries'} selected. Click to select, hover for the made-up visitor numbers, Ctrl/⌘ + wheel or pinch to zoom and drag to pan; with the keyboard: Tab in, the arrow keys, Enter, + and -.`,
     pedalboardTitle: 'Pedalboard',
     pedalboardHint: 'Stomp the footswitches, rock the pitch pedal, tap a tempo and click a name for the controls, and watch the signal flow through the cables.',
     overlays: {

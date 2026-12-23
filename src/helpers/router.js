@@ -29,6 +29,7 @@ const PageBcCssVariables = () => import('../pages/content/css-variables.vue')
 const PageBcElevation = () => import('../pages/content/elevation.vue')
 const PageBcGrid = () => import('../pages/content/grid.vue')
 const PageBcHeading = () => import('../pages/content/heading.vue')
+const PageBcHighlight = () => import('../pages/content/highlight.vue')
 const PageBcLayout = () => import('../pages/content/layout.vue')
 const PageBcLoremIpsum = () => import('../pages/content/lorem-ipsum.vue')
 const PageBcNavigatorOnline = () => import('../pages/content/navigator-online.vue')
@@ -59,6 +60,7 @@ const PageBcCarousel = () => import('../pages/ui/carousel.vue')
 const PageBcChart = () => import('../pages/ui/chart.vue')
 const PageBcChatMessage = () => import('../pages/ui/chat-message.vue')
 const PageBcChip = () => import('../pages/ui/chip.vue')
+const PageBcChipGroup = () => import('../pages/ui/chip-group.vue')
 const PageBcCircularProgress = () => import('../pages/ui/circular-progress.vue')
 const PageBcCollapsible = () => import('../pages/ui/collapsible.vue')
 const PageBcColorPicker = () => import('../pages/ui/color-picker.vue')
@@ -85,6 +87,7 @@ const PageBcNotification = () => import('../pages/ui/notification.vue')
 const PageBcNumberTicker = () => import('../pages/ui/number-ticker.vue')
 const PageBcOrgChart = () => import('../pages/ui/org-chart.vue')
 const PageBcPager = () => import('../pages/ui/pager.vue')
+const PageBcParallax = () => import('../pages/ui/parallax.vue')
 const PageBcParticles = () => import('../pages/ui/particles.vue')
 const PageBcPedalboard = () => import('../pages/ui/pedalboard.vue')
 const PageBcPopover = () => import('../pages/ui/popover.vue')
@@ -103,6 +106,7 @@ const PageBcSplitter = () => import('../pages/ui/splitter.vue')
 const PageBcStatusDot = () => import('../pages/ui/status-dot.vue')
 const PageBcStepper = () => import('../pages/ui/stepper.vue')
 const PageBcSvgIcon = () => import('../pages/ui/svg-icon.vue')
+const PageBcSvgMap = () => import('../pages/ui/svg-map.vue')
 const PageBcSystemBar = () => import('../pages/ui/system-bar.vue')
 const PageBcTabs = () => import('../pages/ui/tabs.vue')
 const PageBcTerminal = () => import('../pages/ui/terminal.vue')
@@ -302,6 +306,14 @@ const routes = [{
   icon: 'view-grid-outline',
   name: 'PageBcAutoGrid',
   meta: meta.autoGrid
+}, {
+  path: '/content/highlight',
+  component: PageBcHighlight,
+  render: true,
+  category: 'content',
+  icon: 'marker',
+  name: 'PageBcHighlight',
+  meta: meta.highlight
 }, {
   path: '/content/layout',
   component: PageBcLayout,
@@ -623,6 +635,14 @@ const routes = [{
   name: 'PageBcChip',
   meta: meta.chip
 }, {
+  path: '/ui/chip-group',
+  component: PageBcChipGroup,
+  render: true,
+  category: 'ui',
+  icon: 'tag-multiple-outline',
+  name: 'PageBcChipGroup',
+  meta: meta.chipGroup
+}, {
   path: '/ui/circular-progress',
   component: PageBcCircularProgress,
   render: true,
@@ -871,6 +891,14 @@ const routes = [{
   name: 'PageBcPager',
   meta: meta.pager
 }, {
+  path: '/ui/parallax',
+  component: PageBcParallax,
+  render: true,
+  category: 'ui',
+  icon: 'layers-triple-outline',
+  name: 'PageBcParallax',
+  meta: meta.parallax
+}, {
   path: '/ui/particles',
   component: PageBcParticles,
   render: true,
@@ -1014,6 +1042,14 @@ const routes = [{
   icon: 'svg',
   name: 'PageBcSvgIcon',
   meta: meta.svgIcon
+}, {
+  path: '/ui/svg-map',
+  component: PageBcSvgMap,
+  render: true,
+  category: 'ui',
+  icon: 'map-outline',
+  name: 'PageBcSvgMap',
+  meta: meta.svgMap
 }, {
   path: '/ui/system-bar',
   component: PageBcSystemBar,

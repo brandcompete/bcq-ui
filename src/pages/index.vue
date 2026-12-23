@@ -354,6 +354,24 @@
             </bc-card>
             <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.orgChartHint }}</p>
           </bc-card>
+          <!-- Europe (the svg-map page's default map) in the brand's blue, the selected countries in its green; the world
+               map is imported from the CDN once the tile comes near the viewport -->
+          <bc-card v-intersect="{ threshold: 0, rootMargin: '300px', onIntersect: onMapIntersect }" :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.mapTitle }}</h3>
+            <bc-svg-map
+              v-model:selected="mapSelected"
+              :map="europeMap"
+              :color="getConfig.homePageGradient[1]"
+              :selected-color="getConfig.homePageGradient[0]"
+              :values="mapValues"
+              :format="formatVisitors"
+              :attribution="mapAttribution.text"
+              :attribution-href="mapAttribution.href"
+              selection-mode="multiple"
+              legend
+              @load="mapValues = madeUpVisitors($event)" />
+            <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.mapHint(mapSelected.length) }}</p>
+          </bc-card>
           <!-- a small pedalboard (the pedalboard page's second demo) in the modern look, a color per unit, the signal flowing -->
           <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
             <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.pedalboardTitle }}</h3>
@@ -467,6 +485,7 @@ import * as directives from '../bcq-ui/directives/index.js'
 import { linkComponentNames } from '../helpers/changelog-links.js'
 import { toTerminalLines } from '../helpers/terminal-lines.js'
 import PageMarquee from '../components/page-marquee/index.vue'
+import { EUROPE, SVG_MAPS_ATTRIBUTION, formatVisitors, madeUpVisitors, mapLoader } from '../helpers/svg-maps.js'
 
 // the brand's green and blue; primary (black or white) and secondary (grey) keep them
 const PARTICLE_COLORS = ['#42d392', '#5f8bef']
@@ -536,6 +555,11 @@ export default {
       release: null,
       accent: 'primary',
       orgChartSelected: ['engineering'],
+      // the map: no map until the tile is near (onMapIntersect()), then Europe from the CDN
+      europeMap: null,
+      mapSelected: ['de', 'bg'],
+      mapValues: {},
+      mapAttribution: SVG_MAPS_ATTRIBUTION,
       // own copies of the small pedalboard's pedals plus the amp and cabinet: their v-models change them
       pedals: JSON.parse(JSON.stringify([
         ...this.$lang.stompBoxesSmall,
@@ -755,6 +779,13 @@ export default {
     cancelAnimationFrame(this.spotlightFrame)
   },
   methods: {
+    formatVisitors,
+    madeUpVisitors,
+    onMapIntersect ({ isIntersecting }) {
+      if (isIntersecting && !this.europeMap) {
+        this.europeMap = mapLoader(EUROPE)
+      }
+    },
     // a canvas can't read css variables: the accent's color is resolved here
     setParticleColors () {
       if (NEUTRAL_ACCENTS.includes(this.accent) || !this.$el) {
