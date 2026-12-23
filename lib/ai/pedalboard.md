@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/pedalboard/
 
-The `pedalboard` [component](https://bcq-ui.brandcompete.com/ui/) lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots, and a `<bc-pedalboard-split>` runs the signal through two parallel paths. Each `<bc-stomp-box>` has a name, a model, a color, jacks, an LED and a footswitch (`v-model:on`, also momentary or with tap tempo), and its `controls` are [knobs](https://bcq-ui.brandcompete.com/forms/knob/), selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog, and `battle-worn` pedals have chipped paint and scratches.
+The `pedalboard` [component](https://bcq-ui.brandcompete.com/ui/) lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots, and a `<bc-pedalboard-split>` runs the signal through two parallel paths. Each `<bc-stomp-box>` has a name, a model, a color, jacks, an LED and a footswitch (`v-model:on`, also momentary or with tap tempo), and its `controls` are [knobs](https://bcq-ui.brandcompete.com/forms/knob/), selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog. The board looks sleek as an audio plugin (`modern`), or classic, with `battle-worn` pedals showing chipped paint and scratches.
 
 ## `<bc-pedalboard>`
 
@@ -22,6 +22,7 @@ The `pedalboard` [component](https://bcq-ui.brandcompete.com/ui/) lines up guita
 | `icon-provider` | String |  | 'mdi' | The icon font of `input-icon` and `output-icon` |
 | `input-icon` | String |  | 'guitar-electric' | The source at the start of the chain, a button (`input-click`) where the lead cable into the first pedal starts; empty for none |
 | `labels` | Object |  | {} | Texts merged over the defaults: `{ cable: 'Cable into {name}', cables: 'Cables', chain: 'Effect chain', input: 'Input', output: 'Output', outputCable: 'Cable to the output', plugTip: '{cable}: click to plug it in', remove: 'Drop here to remove', slot: 'Empty slot {number}', unplugTip: '{cable}: click to pull it out' }` (the group's, the input/output buttons' and the selectable slots' names, the remove zone's text; with `unpluggable`, the cables' and their group's names and the tooltips) |
+| `modern` | Boolean |  | true | The modern look, sleek as an audio plugin: dark satin enclosures tinted with each pedal's `color`, which becomes the accent (the knobs' value arcs, the LED bar, the model and the footswitch's glow), flat soft-touch footswitches, no screws; for every unit, split box and controls dialog of the board. `false` gives the classic look: painted metal, chrome footswitches and screws, with `battle-worn` |
 | `output-icon` | String |  | 'speaker-multiple' | The destination at the end of the chain, a button (`output-click`) where the lead cable out of the last pedal ends; empty for none |
 | `removable` | Boolean |  | false | With `reorderable`, a red zone across the bottom of the screen appears while a pedal is dragged: dropping it there (or Delete on its footswitch) emits `remove`, and the app removes the pedal from its array; in the chain an empty slot stays in its place, in a split's path the others close up. A `<bc-pedalboard-split>` goes with its paths (Delete on one of its footswitches) |
 | `remove-icon` | String |  | 'delete-outline' | The icon of the remove zone (`icon-provider`) |
@@ -78,7 +79,7 @@ The `pedalboard` [component](https://bcq-ui.brandcompete.com/ui/) lines up guita
 | `color` | String |  | '#3a3f47' | Any CSS color, for the split and merge boxes |
 | `disabled` | Boolean |  | false | The footswitches and the mix knob can't be used |
 | `labels` | Object |  | {} | Texts merged over the defaults: `{ split: 'A/B/Y', merge: 'Mix', mix: 'Mix', group: 'Parallel paths', path: 'Path {path}' }` (`split` is printed on the split box without a `name`, `group` names the group for screen readers, `path` the paths and their footswitches) |
-| `led-color` | String |  | '#3ddc84' | Any CSS color, for the paths' LEDs |
+| `led-color` | String |  | '#3ddc84' | Any CSS color, for the paths' LEDs; on a `modern` board also the boxes' accent (the LED bars, the footswitches' glow, the mix knob's arc) |
 | `model` | String |  | undefined | The model, in the `change` events' `pedal` |
 | `name` | String |  | undefined | Printed on the split box and naming the group for screen readers, instead of `labels.split` and `labels.group` |
 | `text-color` | String |  | '#f2f2f2' | Any CSS color, for the boxes' lettering |
@@ -108,7 +109,7 @@ The `pedalboard` [component](https://bcq-ui.brandcompete.com/ui/) lines up guita
 | `v-model:on` | Boolean |  | false | Whether the effect is on: the footswitch toggles it and the LED shows it |
 | `v-model:tempo` | Number |  | undefined | A tempo in beats per minute: the LED blinks at it while the pedal is on (e.g. a delay's or tremolo's speed); with `tap-tempo` the taps set it |
 | `aspect-ratio` | String |  | undefined | The enclosure's proportions, e.g. `'1/1'`; by default `'4/7'`, a compact pedal's, for every type but the amp head (`'13/8'`) and the cabinet (`'1/1'`), so all pedals have the same size. Content that needs more room makes it taller |
-| `battle-worn` | Boolean |  | false | Chipped paint, scratches, rubbed edges, boot wear around the footswitch and a partly rubbed-off name |
+| `battle-worn` | Boolean |  | false | Chipped paint, scratches, rubbed edges, boot wear around the footswitch and a partly rubbed-off name; the classic look only (ignored on a `modern` board) |
 | `cents` | Number |  | 0 | `type="tuner"`: how far the note is off, -50 to 50 (lights a segment of the meter, the middle one green within 3 cents) |
 | `color` | String |  | 'primary' | The enclosure's color: one of the [UI colors](https://bcq-ui.brandcompete.com/content/colors/) (with its own lettering color, following the theme) or any CSS color (the lettering is then dark or white, whichever contrasts better) |
 | `direction` | String |  | undefined | `ltr` (input jack on the left, output on the right) or `rtl` (the other way round, as on real pedals); inside a `<bc-pedalboard>` the chain's direction, else `ltr` |
@@ -119,7 +120,7 @@ The `pedalboard` [component](https://bcq-ui.brandcompete.com/ui/) lines up guita
 | `input-jack` | Boolean |  | true | Shows the input jack, on the side the signal comes from (see `direction`) |
 | `knob-props` | Object |  | {} | Props for every [knob](https://bcq-ui.brandcompete.com/forms/knob/), merged over the pedal's defaults (`appearance: 'cap'`, `size: 'xs'`, 0 to 10 in steps of 0.1), e.g. `{ capColor: '#eee', showTicks: true }` |
 | `labels` | Object |  | {} | Texts merged over `{ pedal: 'pedal', footswitch: 'on', led: 'check', input: 'in', output: 'out', expression: 'expression', tap: 'tap', tempo: '{bpm} BPM', amp: 'amplifier', cabinet: 'cabinet', controls: 'controls', power: 'power', tuner: 'tuner', cents: '{note}, {cents} cents' }`: `led`, `input`, `output` and `tap` are printed on the pedal (an empty `led` hides the LED's caption), the others name the pedal, its footswitch and its treadle for screen readers, after the `name` |
-| `led-color` | String |  | '#ff3b1f' | Any CSS color, for the LED and the knobs' `led-ticks` |
+| `led-color` | String |  | '#ff3b1f' | Any CSS color, for the LED and the knobs' `led-ticks` in the classic look (on a `modern` board the LED bar is in the pedal's `color`) |
 | `led-ticks` | Boolean |  | false | The knobs' ticks (not the selectors') become rings of LEDs in the `led-color`, lit up to the value; a number of `ticks` sets how many |
 | `model` | String |  | undefined | The model, printed under the name |
 | `name` | String |  | undefined | The pedal's name, printed in large letters, e.g. `Overdrive` |

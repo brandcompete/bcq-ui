@@ -1,5 +1,9 @@
 <template>
-  <bc-container v-if="content" :hidden="!ready" :class="[baseCss]" v-html="content" />
+  <bc-container v-if="content" :hidden="!ready" :class="[baseCss]">
+    <div ref="content" v-html="content" />
+    <!-- visible-sections: the older sections (e.g. versions of the release notes) on request -->
+    <bc-btn v-if="hiddenSections" variant="outline" size="sm" block :icon-left="$icons.chevronDown" :class="['mb-3']" @click="showAllSections">{{ getLang.showOlderSections.replace('{count}', hiddenSections) }}</bc-btn>
+  </bc-container>
 </template>
 <script>
 import {
@@ -21,6 +25,9 @@ export default {
     return {
       baseCss: 'section-md',
       content: null,
+      // the loaded markdown, and whether every section is shown (visible-sections)
+      markdown: '',
+      showAll: false,
       ready: false,
       routerReady: false
     }
@@ -33,6 +40,16 @@ export default {
       }
     }
   },
+  computed: {
+    // the markdown split before every level-2 heading: [text before the first one, ...sections]
+    sections () {
+      return this.markdown ? this.markdown.split(/^(?=## )/m) : []
+    },
+    hiddenSections () {
+      const count = this.sections.filter(part => part.startsWith('## ')).length
+      return this.visibleSections > 0 && !this.showAll ? Math.max(0, count - this.visibleSections) : 0
+    }
+  },
   props: {
     // links bc-*/v-* names to their docs pages (the release notes)
     linkComponents: {
@@ -41,6 +58,11 @@ export default {
     },
     slug: {
       type: String
+    },
+    // shows only the first that many level-2 sections (the release notes' versions), the others after a button; 0 for all
+    visibleSections: {
+      type: Number,
+      default: 0
     },
     useRouter: {
       type: Boolean,
@@ -76,6 +98,7 @@ export default {
         slug = '/getting-started'
       }
       this.content = ''
+      this.showAll = false
       if (this.isHomePageMethod(slug)) {
         slug = '/index'
       }
@@ -84,23 +107,52 @@ export default {
         url
       }).then(response => {
         if (response.status === 200 && response.data) {
-          const html = highlightCodeBlocks(marked(response.data))
-          // route metadata only (path, render), never component; hidden routes (redirects) are left out
-          this.content = this.linkComponents ? linkComponentNames(html, this.$router.options.routes.filter(route => route.render !== false).map(route => route.path)) : html
+          this.markdown = response.data
+          this.render()
           if (this.setMetaContent) {
             const metaDescription = this.getMetaDescription()
             if (metaDescription) {
               metaDescription.setAttribute('content', this.stripHtml(this.trimLineBreaks(response.data)))
             }
           }
-          this.$nextTick(() => {
-            this.format()
-          })
         }
       }).catch(() => {})
     },
+    // the shown sections to html: with visible-sections only the first ones until showAll
+    render () {
+      const markdown = this.hiddenSections ? this.shownMarkdown() : this.markdown
+      const html = highlightCodeBlocks(marked(markdown))
+      // route metadata only (path, render), never component; hidden routes (redirects) are left out
+      this.content = this.linkComponents ? linkComponentNames(html, this.$router.options.routes.filter(route => route.render !== false).map(route => route.path)) : html
+      this.$nextTick(() => {
+        this.format()
+      })
+    },
+    shownMarkdown () {
+      let count = 0
+      return this.sections.filter(part => {
+        if (!part.startsWith('## ')) {
+          return true
+        }
+        count++
+        return count <= this.visibleSections
+      }).join('')
+    },
+    // the button: every section, the focus on the first one that was hidden (the button itself goes away)
+    showAllSections () {
+      const shown = this.visibleSections
+      this.showAll = true
+      this.render()
+      this.$nextTick(() => {
+        const heading = this.select('h2')[shown]
+        if (heading) {
+          heading.setAttribute('tabindex', '-1')
+          heading.focus()
+        }
+      })
+    },
     format () {
-      if (!this.$el.querySelectorAll) {
+      if (!this.$refs.content) {
         return
       }
       this.select('h1').forEach(item => {
@@ -139,8 +191,9 @@ export default {
       })
       this.ready = true
     },
+    // inside the rendered markdown only (not the button)
     select (selectors = '') {
-      return [...this.$el.querySelectorAll(selectors)]
+      return this.$refs.content ? [...this.$refs.content.querySelectorAll(selectors)] : []
     }
   }
 }

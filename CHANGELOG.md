@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.33.0] - 2026-12-23
+
+* bc-pedalboard: modern, a sleek look like an audio plugin and now the default: dark enclosures tinted with each pedal's color, which lights the knobs' value arcs, the LED bar and the footswitch, with the names lined up above the footswitches; :modern="false" brings back the classic look
+* bc-stomp-box: on a modern board, flat soft-touch footswitches, a large tuner screen, long names ending in an ellipsis and battle-worn ignored; the controls dialog keeps the logo plate beside the controls, which wrap only in their own column
+* bc-pedalboard-split: the split and mix boxes follow the board's modern look
+* bc-knob: cap-arc draws the value arc around a cap knob
+* Docs: the home page pedalboard has a color per pedal and shows the signal flowing
+
 ## [3.32.0] - 2026-12-23
 
 * bc-mention: new component, @mentions for a bc-text-field, single-line or multiline: typing a trigger opens a menu of names at the caret, filtered as you type, picked with the arrow keys and Enter or Tab; several triggers with their own lists (@ people, # topics), avatars, icons and sub-titles, load-items for names from a server, and the WAI-ARIA combobox pattern for screen readers
@@ -8,7 +16,7 @@
 
 * bc-chart: new component, bar (vertical or horizontal, grouped or stacked), line, area, pie, donut and gauge charts drawn as SVG without a charting library, bars and pies also in 3D; series read from item keys, axis titles and min/max, a legend that hides and shows items or series, tooltips, keyboard navigation and screen reader names, and PNG, JPEG and SVG downloads with the page's web fonts embedded
 * bc-sparklines: interactive highlights the nearest point on hover, touch or the arrow keys with a tooltip (point-labels, format, a tooltip slot) and hover and select events; markers (last, minmax, all), fill, fixed scales through min and max; color takes theme colors (now primary by default), screen readers hear a summary of the values (labels), and download(), toBlob(), toDataURL() and toSVG() save it as PNG, JPEG or SVG
-* Utility classes: justify-self-*, order-first, order-last, place-items-* and place-content-*, and responsive variants (xs: to xl:) of hidden, block, flex, flex-row, flex-column, text-left/center/right and mt-*/mb-*
+* Utility classes: justify-self-\*, order-first, order-last, place-items-\* and place-content-\*, and responsive variants (xs: to xl:) of hidden, block, flex, flex-row, flex-column, text-left/center/right and mt-\*/mb-\*
 * Docs: the library comparison page is removed
 
 ## [3.30.0] - 2026-12-23

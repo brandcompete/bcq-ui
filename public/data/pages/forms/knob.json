@@ -111,6 +111,7 @@
     "innerLabel": true,
     "showTicks": true,
     "ledTicks": false,
+    "capArc": false,
     "minMaxLabels": true,
     "wheel": true,
     "items": [{
@@ -182,6 +183,7 @@
         "<code>v-model:</code>value": ["Number", false, "undefined", "The value, clamped between <code>min</code> and <code>max</code> and snapped to <code>step</code>; without one the knob starts at <code>min</code>"],
         "angle-range": ["Number", false, 270, "Degrees of travel from <code>min</code> to <code>max</code>, centered at the top (up to 360)"],
         "appearance": ["String", false, "'arc'", "<code>'arc'</code>: a track with the value arc and a thumb, in <code>color</code>/<code>variant</code>. <code>'cap'</code>: a physical knob (a knurled cap with a pointer) turning with the value, the active <code>ticks</code> still in the color, the value text hidden (the default slot still shows). The colors are <code>cap-color</code> and <code>cap-pointer-color</code>"],
+        "cap-arc": ["Boolean", false, false, "With <code>appearance=\"cap\"</code>, also draws the track and the value arc (in <code>color</code>/<code>variant</code>) around the cap, as on audio plugins; the cap gets smaller to leave room for it"],
         "cap-color": ["String", false, "undefined", "With <code>appearance=\"cap\"</code>, the cap's color, any CSS color (e.g. <code>'#8b1a1a'</code>); its shading, ridges and highlight follow it. A dark cap by default"],
         "cap-pointer-color": ["String", false, "undefined", "With <code>appearance=\"cap\"</code>, the color of the cap's pointer line, any CSS color. Cream by default; a thin dark edge keeps it visible on light caps"],
         "color": ["String", false, "'primary'", "Color of the value arc, thumb and active ticks. One of the UI <a href='/content/colors' v-link>colors</a>"],

@@ -41,7 +41,7 @@
           :key="controlKey(control, index)"
           :control="control"
           :defaults="KNOB_DEFAULTS"
-          :knob-props="knobProps"
+          :knob-props="currentKnobProps"
           :ticks="ticks"
           :led-ticks="ledTicks"
           :disabled="currentDisabled || !!control.disabled"
@@ -190,39 +190,42 @@
         :content-padding="['p-0']"
         min-width="min(480px, 92vw)"
         max-width="96vw">
-        <div :class="[baseCss, `${baseCss}-md`, `${baseCss}-faceplate`, currentOn ? `${baseCss}-on` : null]" :style="componentStyle">
+        <div :class="[baseCss, `${baseCss}-md`, `${baseCss}-faceplate`, currentOn ? `${baseCss}-on` : null, isModern ? `${baseCss}-modern` : null]" :style="componentStyle">
           <div :class="[`${baseCss}-controls`, `${baseCss}-dialog-controls`]">
             <!-- the logo plate (an amp's or cabinet's is not on its front) -->
             <span v-if="name || model" :class="[`${baseCss}-title`, `${baseCss}-logo`, `${baseCss}-dialog-logo`]">
               <span v-if="name" :class="[`${baseCss}-name`, 'select-none']" v-text="name" />
               <span v-if="model" :class="[`${baseCss}-caption`, 'select-none']" v-text="model" />
             </span>
-            <!-- an amp's pilot jewel and power switch (v-model:on) -->
-            <span v-if="isAmp" :class="[`${baseCss}-power-group`]">
-              <span :class="[`${baseCss}-jewel`]" aria-hidden="true" />
-              <button
-                type="button"
-                :aria-pressed="currentOn ? 'true' : 'false'"
-                :aria-label="switchLabel"
-                :disabled="currentDisabled"
-                :class="[`${baseCss}-power`]"
-                @click="toggle">
-                <span :class="[`${baseCss}-power-rocker`]" aria-hidden="true" />
-              </button>
-              <span :class="[`${baseCss}-caption`, 'select-none']" aria-hidden="true" v-text="currentLabels.power" />
-            </span>
-            <bc-stomp-box-control
-              v-for="(control, index) in controls"
-              :key="controlKey(control, index)"
-              :control="control"
-              :defaults="KNOB_DEFAULTS"
-              :knob-props="knobProps"
-              :ticks="ticks"
-              :led-ticks="ledTicks"
-              :disabled="currentDisabled || !!control.disabled"
-              :value="currentValues[controlKey(control, index)]"
-              @input="onControlInput(control, index, $event)"
-              @change="onControlChange(control, index, $event)" />
+            <!-- the controls' own column: they wrap inside it, never below the plate -->
+            <div :class="[`${baseCss}-dialog-column`]">
+              <!-- an amp's pilot jewel and power switch (v-model:on) -->
+              <span v-if="isAmp" :class="[`${baseCss}-power-group`]">
+                <span :class="[`${baseCss}-jewel`]" aria-hidden="true" />
+                <button
+                  type="button"
+                  :aria-pressed="currentOn ? 'true' : 'false'"
+                  :aria-label="switchLabel"
+                  :disabled="currentDisabled"
+                  :class="[`${baseCss}-power`]"
+                  @click="toggle">
+                  <span :class="[`${baseCss}-power-rocker`]" aria-hidden="true" />
+                </button>
+                <span :class="[`${baseCss}-caption`, 'select-none']" aria-hidden="true" v-text="currentLabels.power" />
+              </span>
+              <bc-stomp-box-control
+                v-for="(control, index) in controls"
+                :key="controlKey(control, index)"
+                :control="control"
+                :defaults="KNOB_DEFAULTS"
+                :knob-props="currentKnobProps"
+                :ticks="ticks"
+                :led-ticks="ledTicks"
+                :disabled="currentDisabled || !!control.disabled"
+                :value="currentValues[controlKey(control, index)]"
+                @input="onControlInput(control, index, $event)"
+                @change="onControlChange(control, index, $event)" />
+            </div>
           </div>
         </div>
       </bc-dialog-box>
@@ -293,6 +296,9 @@ const SCREWS = [
 ]
 
 // the knobs of a pedal: small caps without an arc, labelled above
+// modern: the knobs' cap
+const MODERN_CAP_COLOR = '#24272d'
+
 const KNOB_DEFAULTS = {
   size: 'xs',
   min: 0,
@@ -570,12 +576,34 @@ export default {
         this.isExpression ? `${baseCss}-expression` : null,
         this.isAmp ? `${baseCss}-head` : null,
         this.isCabinet ? `${baseCss}-cab` : null,
+        this.isModern ? `${baseCss}-modern` : null,
         this.disabled && !this.inert ? 'disabled' : null,
         this.silent && !this.disabled ? `${baseCss}-silent` : null,
         'inline-flex',
         'align-items-start',
         'vertical-align-top'
       ]
+    },
+    // the board's modern look (sleek, plugin-like); pedals live only in a board
+    isModern () {
+      return !!this.chain?.modern
+    },
+    // battle-worn wear belongs to the classic look only
+    isWorn () {
+      return this.battleWorn && !this.isModern
+    },
+    // modern: knobs with a value arc around a dark cap whose pointer is the accent; the app's knob-props still win
+    currentKnobProps () {
+      if (!this.isModern) {
+        return this.knobProps
+      }
+      return {
+        capArc: true,
+        capColor: MODERN_CAP_COLOR,
+        capPointerColor: 'var(--bc-stomp-box-accent)',
+        thickness: 3,
+        ...this.knobProps
+      }
     },
     // image: a pedal's enclosure painted with artwork (not an amp's or cabinet's tolex)
     hasImage () {
@@ -592,8 +620,8 @@ export default {
         `${baseCss}-body`,
         this.isAmp || this.isCabinet ? `${baseCss}-body-${this.type}` : null,
         this.hasImage ? `${baseCss}-body-image` : null,
-        this.battleWorn ? `${baseCss}-worn` : null,
-        this.battleWorn ? `${baseCss}-wear-${this.wearPattern}` : null,
+        this.isWorn ? `${baseCss}-worn` : null,
+        this.isWorn ? `${baseCss}-wear-${this.wearPattern}` : null,
         'relative',
         'flex',
         'flex-column',
@@ -1384,10 +1412,34 @@ button.bc-stomp-box-grille:disabled
 }
 
 /* the dialog's logo plate (a cabinet's) */
-.bc-stomp-box .bc-stomp-box-dialog-logo
+/* at most a third of the screen (not a percentage: the row is sized by its content), so on a phone the controls'
+   column keeps room for two or more in a row; a longer name or model ends in an ellipsis (the faceplate class: it beats
+   the modern title's max-width) */
+.bc-stomp-box.bc-stomp-box-faceplate .bc-stomp-box-title.bc-stomp-box-dialog-logo
 {
+  flex: none;
   align-self: center;
-  margin-right: 0.5em;
+  max-width: min(16em, 33vw);
+  text-align: center;
+}
+
+.bc-stomp-box .bc-stomp-box-dialog-logo > *,
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-title > .bc-stomp-box-name,
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-title > .bc-stomp-box-caption
+{
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 576px)
+{
+  .bc-stomp-box .bc-stomp-box-dialog-logo .bc-stomp-box-name
+  {
+    font-size: 0.85em;
+    letter-spacing: 0.08em;
+  }
 }
 
 /* the cabinet's speaker, showing through the cloth */
@@ -1440,30 +1492,30 @@ button.bc-stomp-box-grille:disabled
   box-shadow: inset 0 0 0 0.08em rgba(0, 0, 0, 0.35);
 }
 
-/* the controls in the dialog: one row, wrapping only where the screen runs out of room. The dialog's card is fixed at
-   left 50%, so it would only take half the screen's width: the row's max-content width (capped below the screen's,
-   less the dialog's and faceplate's padding) widens it; in a dialog wider than the row (its min-width), the row still
-   fills it: the logo plate stays on the left and the controls are centered in the room to its right (the auto margins
-   of the first and last control take the free space in equal parts) */
+/* the controls in the dialog: the logo plate on the left, the controls in one row in a column of their own to its
+   right, wrapping only inside that column where the screen runs out of room (never below the plate). The dialog's
+   card is fixed at left 50%, so it would only take half the screen's width: the row's max-content width (capped below
+   the screen's, less the dialog's and faceplate's padding) widens it; in a dialog wider than the row (its min-width),
+   the controls are centered in the room to the plate's right */
 .bc-stomp-box.bc-stomp-box-faceplate .bc-stomp-box-dialog-controls
 {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1em 1.25em;
+  align-items: center;
+  gap: 1.25em;
   width: max-content;
   min-width: 100%;
   max-width: calc(96vw - 6em);
 }
 
-.bc-stomp-box.bc-stomp-box-faceplate .bc-stomp-box-dialog-logo + *
+.bc-stomp-box.bc-stomp-box-faceplate .bc-stomp-box-dialog-column
 {
-  margin-left: auto;
-}
-
-.bc-stomp-box.bc-stomp-box-faceplate .bc-stomp-box-dialog-controls > :last-child:not(.bc-stomp-box-dialog-logo)
-{
-  margin-right: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1em 1.25em;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 /* a tuner's screen: a dark LCD with the note and a row of LED segments, the middle one green */
@@ -2104,12 +2156,455 @@ button.bc-stomp-box-grille:disabled
   box-shadow: 0 0 0 0.1875em var(--bc-stomp-box-text);
 }
 
+/* modern (the board's modern): a sleek, plugin-like look. A dark satin enclosure tinted with the pedal's color, which
+   becomes the accent: a light line along the top edge, the knobs' value arcs and pointers, the LED, the model and the
+   footswitch's glow. No screws; flat, soft-touch switches; dark jacks. The CSS of the classic look stays as it is and
+   these rules override it */
+.bc-stomp-box.bc-stomp-box-modern
+{
+  --bc-stomp-box-accent: color-mix(in oklab, var(--bc-stomp-box-color), white 14%);
+  --bc-stomp-box-modern-text: #e9ebef;
+  --bc-stomp-box-modern-muted: rgba(233, 235, 239, 0.55);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-body
+{
+  color: var(--bc-stomp-box-modern-text);
+  border-radius: 1em;
+  background:
+    linear-gradient(90deg, transparent, var(--bc-stomp-box-accent) 50%, transparent) 50% 0 / 72% 0.12em no-repeat,
+    radial-gradient(120% 55% at 50% 0%, color-mix(in oklab, var(--bc-stomp-box-color) 38%, transparent), transparent 72%),
+    linear-gradient(180deg, color-mix(in oklab, var(--bc-stomp-box-color) 22%, #1b1d22), color-mix(in oklab, var(--bc-stomp-box-color) 12%, #16181c));
+  box-shadow:
+    inset 0 0 0 0.0625em rgba(255, 255, 255, 0.07),
+    inset 0 0.0625em 0 rgba(255, 255, 255, 0.12),
+    0 0 0 0.0625em rgba(0, 0, 0, 0.55),
+    0 0.875em 1.75em rgba(0, 0, 0, 0.45),
+    0 0.125em 0.25em rgba(0, 0, 0, 0.35);
+}
+
+/* artwork: darkened under the same finish, so the controls and lettering stay readable */
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-body.bc-stomp-box-body-image
+{
+  background:
+    linear-gradient(90deg, transparent, var(--bc-stomp-box-accent) 50%, transparent) 50% 0 / 72% 0.12em no-repeat,
+    linear-gradient(180deg, rgba(13, 14, 17, 0.35), rgba(13, 14, 17, 0.8)),
+    var(--bc-stomp-box-image) center / cover no-repeat,
+    #15171b;
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-body .bc-stomp-box-screw
+{
+  display: none;
+}
+
+/* the LED, name and model sit just above the footswitch (the LED row's auto margin takes all the free room, the
+   footswitches' is dropped), so they line up across a row of pedals whatever their controls; an expression pedal's
+   treadle still grows into that room */
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-led-row
+{
+  margin-top: auto;
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-switches
+{
+  margin-top: 0;
+}
+
+/* the name slightly see-through, so it takes on the enclosure's tint */
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-name
+{
+  color: color-mix(in srgb, var(--bc-stomp-box-modern-text) 72%, transparent);
+  font-weight: 600;
+  font-size: 1.1em;
+  letter-spacing: 0.15em;
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-caption
+{
+  color: var(--bc-stomp-box-accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62em;
+  letter-spacing: 0.14em;
+  opacity: 1;
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-jack-label,
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-led-row .bc-stomp-box-caption
+{
+  color: var(--bc-stomp-box-modern-muted);
+}
+
+/* a long name ends in an ellipsis instead of leaving the enclosure */
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-title
+{
+  max-width: 100%;
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-title-button:focus-visible
+{
+  box-shadow: 0 0 0 0.12em var(--bc-stomp-box-accent);
+}
+
+/* the knobs: a value arc in the accent around a dark cap, on a faint track; light, quiet labels */
+.bc-stomp-box.bc-stomp-box-modern .bc-knob .bc-knob-track
+{
+  stroke: rgba(255, 255, 255, 0.09);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-knob .bc-knob-value
+{
+  stroke: var(--bc-stomp-box-accent);
+  filter: drop-shadow(0 0 1.5px var(--bc-stomp-box-accent));
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-knob .bc-knob-tick,
+.bc-stomp-box.bc-stomp-box-modern .bc-knob .bc-knob-tick.bc-knob-tick-active
+{
+  stroke: var(--bc-stomp-box-modern-muted);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-controls .bc-knob .bc-knob-label,
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-control .bc-stomp-box-control-label
+{
+  color: var(--bc-stomp-box-modern-muted);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-controls .bc-knob .bc-knob-dial:focus-visible
+{
+  box-shadow: 0 0 0 0.125em var(--bc-stomp-box-accent);
+}
+
+/* the other controls: a dark rocker for the toggle, a slim fader with a glowing line */
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-control .bc-stomp-box-control-lever-slot
+{
+  background: radial-gradient(circle, #0b0c0e 0 0.22em, transparent 0.26em), linear-gradient(180deg, #34373e, #1c1e23);
+  box-shadow: inset 0 0 0 0.06em rgba(255, 255, 255, 0.1), 0 0.1em 0.2em rgba(0, 0, 0, 0.5);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-control .bc-stomp-box-control-lever
+{
+  background: linear-gradient(90deg, #3a3d44, #5b5f68 45%, #2d3036);
+  box-shadow: inset 0 0.25em 0 -0.12em var(--bc-stomp-box-accent), 0 0.08em 0.12em rgba(0, 0, 0, 0.5);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-control .bc-stomp-box-control-stop.bc-stomp-box-control-stop-active,
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-control .bc-stomp-box-control-toggle-option.bc-stomp-box-control-toggle-option-active
+{
+  color: var(--bc-stomp-box-accent);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-control .bc-stomp-box-control-fader-slot
+{
+  width: 0.2em;
+  margin-left: -0.1em;
+  background: rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 0 0 0.04em rgba(255, 255, 255, 0.06);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-control .bc-stomp-box-control-fader-cap
+{
+  border-radius: 0.2em;
+  background:
+    linear-gradient(180deg, transparent 42%, var(--bc-stomp-box-accent) 42% 58%, transparent 58%),
+    linear-gradient(180deg, #3b3e45, #23252a);
+  box-shadow: inset 0 0 0 0.05em rgba(255, 255, 255, 0.1), 0 0.12em 0.25em rgba(0, 0, 0, 0.55);
+}
+
+/* the LED: a slim light bar in the accent */
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-led
+{
+  width: 1.75em;
+  height: 0.25em;
+  border-radius: 0.125em;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0.04em 0.08em rgba(0, 0, 0, 0.6);
+}
+
+.bc-stomp-box.bc-stomp-box-modern.bc-stomp-box-on .bc-stomp-box-led
+{
+  background: var(--bc-stomp-box-accent);
+  box-shadow: 0 0 0.5em 0.06em var(--bc-stomp-box-accent), 0 0 1.25em color-mix(in srgb, var(--bc-stomp-box-accent) 45%, transparent);
+}
+
+.bc-stomp-box.bc-stomp-box-modern.bc-stomp-box-on .bc-stomp-box-led.bc-stomp-box-led-blink
+{
+  animation-name: bc-stomp-box-modern-blink;
+}
+
+@keyframes bc-stomp-box-modern-blink
+{
+  50%
+  {
+    filter: brightness(0.35);
+    box-shadow: none;
+  }
+}
+
+/* the footswitch: a flat soft-touch pad in a dark bezel, the bezel's ring glowing in the accent while on */
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-switch
+{
+  width: 4.25em;
+  height: 3.25em;
+  border-radius: 0.9em;
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-switch::before
+{
+  clip-path: none;
+  border-radius: 0.9em;
+  transform: translateY(0.25em);
+  filter: blur(0.3em);
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-switch-nut
+{
+  clip-path: none;
+  border-radius: 0.9em;
+  background: linear-gradient(180deg, #0f1013, #1b1d22);
+  box-shadow: inset 0 0 0 0.0625em rgba(255, 255, 255, 0.06), inset 0 0.125em 0.25em rgba(0, 0, 0, 0.7);
+  transition: box-shadow 0.15s;
+}
+
+.bc-stomp-box.bc-stomp-box-modern.bc-stomp-box-on .bc-stomp-box-switch-nut
+{
+  box-shadow:
+    inset 0 0 0 0.09em var(--bc-stomp-box-accent),
+    inset 0 0 0.6em color-mix(in srgb, var(--bc-stomp-box-accent) 35%, transparent),
+    0 0 0.9em color-mix(in srgb, var(--bc-stomp-box-accent) 35%, transparent);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-switch-cap
+{
+  inset: 0.28em;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-radius: 0.7em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, #34373e, #24262b);
+  box-shadow:
+    inset 0 0.0625em 0 rgba(255, 255, 255, 0.16),
+    inset 0 -0.0625em 0 rgba(0, 0, 0, 0.4),
+    0 0.125em 0.25em rgba(0, 0, 0, 0.5);
+}
+
+.bc-stomp-box.bc-stomp-box-modern.bc-stomp-box-on .bc-stomp-box-switch-cap
+{
+  transform: translateY(0.06em) scale(0.985);
+  box-shadow:
+    inset 0 0.0625em 0 rgba(255, 255, 255, 0.12),
+    inset 0 -0.0625em 0 rgba(0, 0, 0, 0.4),
+    0 0.0625em 0.125em rgba(0, 0, 0, 0.5);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-switch:focus-visible
+{
+  box-shadow: 0 0 0 0.15em var(--bc-stomp-box-accent);
+}
+
+/* dark anodized jacks; the plugs' collars in the accent */
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-jack
+{
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 0.0625em, transparent 0.0625em 0.1875em),
+    linear-gradient(180deg, #4a4e57, #2a2d33 45%, #151619);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-jack::after
+{
+  background: linear-gradient(180deg, #3d4048, #24262c 40%, #30333a 60%, #121316);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-jack-left .bc-stomp-box-plug
+{
+  border-right-color: var(--bc-stomp-box-accent);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-jack-right .bc-stomp-box-plug
+{
+  border-left-color: var(--bc-stomp-box-accent);
+}
+
+/* the tuner: a large OLED screen edged in the accent, a big glowing note, tall segments dim until lit */
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-screen
+{
+  justify-content: center;
+  gap: 0.9em;
+  min-height: 10.5em;
+  margin-top: 0.1em;
+  padding: 1em 0.6em;
+  border-radius: 0.6em;
+  background:
+    radial-gradient(90% 70% at 50% 40%, color-mix(in srgb, var(--bc-stomp-box-accent) 12%, transparent), transparent 75%),
+    #050607;
+  box-shadow:
+    inset 0 0 0 0.0625em color-mix(in srgb, var(--bc-stomp-box-accent) 35%, transparent),
+    inset 0 0.15em 0.6em rgba(0, 0, 0, 0.9),
+    0 0 0 0.25em rgba(0, 0, 0, 0.45),
+    0 0.0625em 0 0.25em rgba(255, 255, 255, 0.06);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-screen-note
+{
+  font-size: 3.6em;
+  color: #f4f6f8;
+  font-weight: 500;
+  text-shadow: 0 0 0.3em rgba(255, 255, 255, 0.4);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-screen-offset
+{
+  font-size: 0.26em;
+  opacity: 0.6;
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-segment
+{
+  width: 0.32em;
+  height: 1.2em;
+  border-radius: 0.16em;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-segment.bc-stomp-box-segment-center
+{
+  height: 1.7em;
+}
+
+/* lit: amber while off pitch, green in tune (as on real tuners, whatever the enclosure's color) */
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-segment.bc-stomp-box-segment-lit
+{
+  background: #ff8a3d;
+  box-shadow: 0 0 0.5em #ff8a3d;
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-segment.bc-stomp-box-segment-lit.bc-stomp-box-segment-in-tune
+{
+  background: #3ee08f;
+  box-shadow: 0 0 0.5em #3ee08f;
+}
+
+/* the expression pedal: a matte treadle with fine grooves, the name on a glass plate edged in the accent */
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-treadle
+{
+  border-radius: 0.8em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) var(--bc-stomp-box-treadle-light), rgba(0, 0, 0, 0.35)),
+    repeating-linear-gradient(180deg, #1d1f24 0 0.25em, #121317 0.25em 0.4em);
+  box-shadow: 0 0.6em 1em rgba(0, 0, 0, 0.45), inset 0 0 0 0.0625em rgba(255, 255, 255, 0.07);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-treadle:focus-visible
+{
+  box-shadow: 0 0 0 0.15em var(--bc-stomp-box-accent), 0 0.6em 1em rgba(0, 0, 0, 0.45);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-treadle-plate
+{
+  color: var(--bc-stomp-box-modern-text);
+  background: rgba(10, 11, 13, 0.75);
+  box-shadow: inset 0 0 0 0.0625em color-mix(in srgb, var(--bc-stomp-box-accent) 60%, transparent), 0 0.25em 0.6em rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(0.25em);
+  backdrop-filter: blur(0.25em);
+}
+
+/* an amp head and a cabinet: the same dark enclosure (no tolex, no metal corners), a fine perforated metal grille
+   with a hairline frame; the head's strip and the logos in the accent */
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-body.bc-stomp-box-body-amp,
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-body.bc-stomp-box-body-cabinet
+{
+  color: var(--bc-stomp-box-modern-text);
+  background:
+    linear-gradient(90deg, transparent, var(--bc-stomp-box-accent) 50%, transparent) 50% 0 / 60% 0.1em no-repeat,
+    linear-gradient(180deg, #1f2126, #17191d);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-handle
+{
+  background: linear-gradient(180deg, #2c2f35, #111215);
+  box-shadow: inset 0 0.06em 0 rgba(255, 255, 255, 0.1), 0 0.1em 0.2em rgba(0, 0, 0, 0.5);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-grille
+{
+  border-radius: 0.5em;
+  background:
+    radial-gradient(circle, rgba(0, 0, 0, 0.85) 0 0.07em, transparent 0.085em) 0 0 / 0.26em 0.26em,
+    linear-gradient(180deg, #2a2d33, #17181c);
+  box-shadow: inset 0 0 0 0.0625em rgba(255, 255, 255, 0.1), inset 0 0.4em 0.8em rgba(0, 0, 0, 0.45);
+}
+
+.bc-stomp-box.bc-stomp-box-modern button.bc-stomp-box-grille:focus-visible
+{
+  box-shadow: 0 0 0 0.15em var(--bc-stomp-box-accent), inset 0 0 0 0.0625em rgba(255, 255, 255, 0.1);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-speaker
+{
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.55) 0 13%, rgba(0, 0, 0, 0.25) 14% 56%, rgba(255, 255, 255, 0.05) 57% 60%, rgba(0, 0, 0, 0.12) 61% 70%, transparent 71%);
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-head-strip
+{
+  height: 0.3em;
+  border-radius: 0.15em;
+  left: 30%;
+  right: 30%;
+  bottom: 0.5em;
+  background: var(--bc-stomp-box-accent);
+  box-shadow: 0 0 0.6em var(--bc-stomp-box-accent);
+  opacity: 0.35;
+  transition: opacity 0.15s;
+}
+
+.bc-stomp-box.bc-stomp-box-modern.bc-stomp-box-on .bc-stomp-box-head-strip
+{
+  opacity: 1;
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-logo
+{
+  color: var(--bc-stomp-box-modern-text);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 0.0625em color-mix(in srgb, var(--bc-stomp-box-accent) 55%, transparent);
+}
+
+/* the dialog: the controls on a dark panel */
+.bc-stomp-box.bc-stomp-box-modern.bc-stomp-box-faceplate
+{
+  color: var(--bc-stomp-box-modern-text);
+  background:
+    linear-gradient(90deg, transparent, var(--bc-stomp-box-accent) 50%, transparent) 50% 0 / 60% 0.1em no-repeat,
+    radial-gradient(100% 70% at 50% 0%, color-mix(in oklab, var(--bc-stomp-box-color) 25%, transparent), transparent 75%),
+    linear-gradient(180deg, #1d1f24, #17191d);
+  box-shadow: none;
+}
+
+.bc-stomp-box.bc-stomp-box-modern .bc-stomp-box-jewel
+{
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0 0 0.08em rgba(255, 255, 255, 0.12);
+}
+
+.bc-stomp-box.bc-stomp-box-modern.bc-stomp-box-on .bc-stomp-box-jewel
+{
+  background: var(--bc-stomp-box-accent);
+  box-shadow: 0 0 0.8em 0.15em color-mix(in srgb, var(--bc-stomp-box-accent) 70%, transparent);
+}
+
 @media (prefers-reduced-motion: reduce)
 {
   .bc-stomp-box .bc-stomp-box-led,
   .bc-stomp-box .bc-stomp-box-jewel,
   .bc-stomp-box .bc-stomp-box-power-rocker,
   .bc-stomp-box .bc-stomp-box-switch-cap,
+  .bc-stomp-box .bc-stomp-box-switch-nut,
+  .bc-stomp-box .bc-stomp-box-head-strip,
   .bc-stomp-box .bc-stomp-box-treadle
   {
     transition: none;

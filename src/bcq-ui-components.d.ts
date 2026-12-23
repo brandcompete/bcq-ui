@@ -1826,6 +1826,8 @@ export interface BcKnobProps {
   angleRange?: number
   /** @default 'arc' */
   appearance?: string
+  /** @default false */
+  capArc?: boolean
   capColor?: string
   capPointerColor?: string
   /** @default 'primary' */
@@ -2415,6 +2417,8 @@ export interface BcPedalboardProps {
   /** @default 'guitar-electric' */
   inputIcon?: string
   labels?: Record<string, any>
+  /** @default true */
+  modern?: boolean
   /** @default 'speaker-multiple' */
   outputIcon?: string
   /** @default false */

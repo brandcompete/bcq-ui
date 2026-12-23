@@ -47,6 +47,9 @@
               <bc-checkbox v-model:checked="config.ledTicks" label="led-ticks" :block="false" :disabled="config.appearance[0] !== 'cap'" />
             </bc-grid-col>
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.capArc" label="cap-arc" :block="false" :disabled="config.appearance[0] !== 'cap'" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.minMaxLabels" label="min-max-labels" :block="false" />
             </bc-grid-col>
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
@@ -72,6 +75,7 @@
                   :size="config.size[0]"
                   :drag-mode="config.dragMode[0]"
                   :appearance="config.appearance[0]"
+                  :cap-arc="config.capArc"
                   :cap-color="config.capColors[config.capColor[0]]"
                   :cap-pointer-color="config.capPointerColors[config.capPointerColor[0]]"
                   :label="config.label ? item.label : null"

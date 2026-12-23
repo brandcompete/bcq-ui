@@ -171,13 +171,16 @@ const en = {
   cssVariablesEditorEditing: 'Editing',
   skipToContent: 'Skip to content',
   backToTop: 'Back to top',
+  // section-md with visible-sections (the release notes); {count} is the number of hidden sections
+  showOlderSections: 'Show older versions ({count})',
   // the stomp box demo page and the home page: an effect chain in the usual effect colors, from the guitar (a volume
   // pedal first) to the amp
-  // the small pedalboard (the home page): in the color picked there, followed by the amp and cabinet of stompBoxes
+  // the small pedalboard (the home page): a color of its own per pedal, followed by the amp and cabinet of stompBoxes
   stompBoxesSmall: [
     {
       name: 'Pitch',
       model: 'BQ-PS9',
+      color: '#8b5cf6',
       type: 'expression',
       on: true,
       expression: 50,
@@ -189,6 +192,7 @@ const en = {
     {
       name: 'Tremolo',
       model: 'BQ-TR4',
+      color: '#06b6d4',
       on: true,
       tapTempo: true,
       tempo: 120,
@@ -201,6 +205,7 @@ const en = {
     {
       name: 'Boost',
       model: 'BQ-BS1',
+      color: '#f43f5e',
       on: false,
       footswitch: 'momentary',
       controls: [
@@ -210,6 +215,7 @@ const en = {
     {
       name: 'Gate',
       model: 'BQ-NG3',
+      color: '#10b981',
       on: true,
       controls: [
         { name: 'threshold', label: 'Thresh', value: 4 },
@@ -686,7 +692,7 @@ const en = {
       }]
     }],
     pedalboardTitle: 'Pedalboard',
-    pedalboardHint: 'Stomp the footswitches, rock the pitch pedal, tap a tempo and click a name for the controls: the pedals take the color picked above.',
+    pedalboardHint: 'Stomp the footswitches, rock the pitch pedal, tap a tempo and click a name for the controls, and watch the signal flow through the cables.',
     overlays: {
       hint: 'Dialogs, sheets, toasts, notifications, a command palette and popovers, one click each.',
       dialog: 'Dialog',

@@ -41,7 +41,7 @@
               <bc-checkbox v-model:checked="config.ledTicks" label="led-ticks" :block="false" />
             </bc-grid-col>
             <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
-              <bc-checkbox v-model:checked="config.battleWorn" label="battle-worn" :block="false" />
+              <bc-checkbox v-model:checked="config.battleWorn" label="battle-worn" :block="false" :disabled="config.modern" />
             </bc-grid-col>
             <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.inputJack" label="input-jack" :block="false" />
@@ -51,6 +51,9 @@
             </bc-grid-col>
             <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.disabled" label="disabled" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.modern" label="modern" :block="false" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>
@@ -78,6 +81,7 @@
           <teleport :to="`#stomp-box-demo-dialog-board-${boardDialogCount}`" :disabled="!boardInDialog">
           <bc-pedalboard
             ref="board"
+            :modern="config.modern"
             :size="config.size[0]"
             :direction="config.direction[0]"
             :cables="config.cables"
@@ -196,6 +200,7 @@
         <bc-container :class="['stomp-box-demo-board', 'py-4']">
           <bc-pedalboard
             ref="splitBoard"
+            :modern="config.modern"
             :size="config.splitSize[0]"
             :direction="config.splitDirection[0]"
             :signal-flow="config.splitSignalFlow"
@@ -237,7 +242,7 @@
               <bc-checkbox v-model:checked="config.artImages" label="image" :block="false" />
             </bc-grid-col>
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
-              <bc-checkbox v-model:checked="config.artBattleWorn" label="battle-worn" :block="false" />
+              <bc-checkbox v-model:checked="config.artBattleWorn" label="battle-worn" :block="false" :disabled="config.modern" />
             </bc-grid-col>
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="4" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.artSignalFlow" label="signal-flow" :block="false" />
@@ -245,7 +250,7 @@
           </bc-grid>
         </toolbar>
         <bc-container :class="['stomp-box-demo-board', 'py-4']">
-          <bc-pedalboard :size="config.size[0]" :columns="3" :signal-flow="config.artSignalFlow" reorderable @reorder="artPedals = $event.order.map(index => artPedals[index])">
+          <bc-pedalboard :size="config.size[0]" :columns="3" :modern="config.modern" :signal-flow="config.artSignalFlow" reorderable @reorder="artPedals = $event.order.map(index => artPedals[index])">
             <bc-stomp-box
               v-for="pedal in artPedals"
               :key="pedal.name"
@@ -277,7 +282,7 @@
           </bc-grid>
         </toolbar>
         <bc-container :class="['stomp-box-demo-board', 'p-3']">
-          <bc-pedalboard :size="config.size[0]" :columns="3" :cable-color="config.cableColor">
+          <bc-pedalboard :size="config.size[0]" :columns="3" :modern="config.modern" :cable-color="config.cableColor">
             <bc-stomp-box
               v-model:on="pitch.on"
               v-model:expression="pitch.expression"

@@ -75,7 +75,10 @@
         :min="0"
         :max="10"
         :step="0.1"
-        :thickness="2"
+        :thickness="isModern ? 3 : 2"
+        :cap-arc="isModern"
+        :cap-color="isModern ? '#24272d' : null"
+        :cap-pointer-color="isModern ? 'var(--bc-pedalboard-split-accent)' : null"
         labels-uppercase
         :label="currentLabels.mix"
         :value="currentMix"
@@ -201,6 +204,10 @@ export default {
         '--bc-pedalboard-split-led': this.ledColor
       }
     },
+    // the board's modern look
+    isModern () {
+      return !!this.chain?.modern
+    },
     componentCssClasses () {
       const baseCss = this.baseCss
       return [
@@ -208,6 +215,7 @@ export default {
         `${baseCss}-${this.currentDirection === 'rtl' ? 'rtl' : 'ltr'}`,
         this.silent && !this.disabled ? `${baseCss}-silent` : null,
         this.disabled ? `${baseCss}-disabled` : null,
+        this.isModern ? `${baseCss}-modern` : null,
         'relative',
         'flex',
         'align-items-center'
@@ -676,11 +684,122 @@ export default {
   border-left: 0.2em solid #c9c9c9;
 }
 
+/* modern (the board's modern): the boxes as the modern pedals, the LED color as the accent */
+.bc-pedalboard-split.bc-pedalboard-split-modern
+{
+  --bc-pedalboard-split-accent: var(--bc-pedalboard-split-led);
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-unit
+{
+  color: #e9ebef;
+  border-radius: 1em;
+  background:
+    linear-gradient(90deg, transparent, var(--bc-pedalboard-split-accent) 50%, transparent) 50% 0 / 60% 0.12em no-repeat,
+    linear-gradient(180deg, color-mix(in oklab, var(--bc-pedalboard-split-color) 22%, #1b1d22), color-mix(in oklab, var(--bc-pedalboard-split-color) 12%, #16181c));
+  box-shadow:
+    inset 0 0 0 0.0625em rgba(255, 255, 255, 0.07),
+    inset 0 0.0625em 0 rgba(255, 255, 255, 0.12),
+    0 0 0 0.0625em rgba(0, 0, 0, 0.55),
+    0 0.875em 1.75em rgba(0, 0, 0, 0.45);
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-name
+{
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-switch-label,
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-mix-ends,
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-unit .bc-knob .bc-knob-label
+{
+  color: rgba(233, 235, 239, 0.55);
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-led
+{
+  width: 1.2em;
+  height: 0.22em;
+  border-radius: 0.11em;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0.04em 0.08em rgba(0, 0, 0, 0.6);
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-led.bc-pedalboard-split-led-on
+{
+  background: var(--bc-pedalboard-split-accent);
+  box-shadow: 0 0 0.45em 0.05em var(--bc-pedalboard-split-accent);
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-switch
+{
+  width: 2.6em;
+  height: 2.1em;
+  border-radius: 0.6em;
+  background: linear-gradient(180deg, #0f1013, #1b1d22);
+  box-shadow: inset 0 0 0 0.0625em rgba(255, 255, 255, 0.06), inset 0 0.1em 0.2em rgba(0, 0, 0, 0.7);
+  transition: box-shadow 0.15s;
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-switch.bc-pedalboard-split-switch-on
+{
+  box-shadow: inset 0 0 0 0.08em var(--bc-pedalboard-split-accent), 0 0 0.7em color-mix(in srgb, var(--bc-pedalboard-split-accent) 35%, transparent);
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-switch-cap
+{
+  inset: 0.22em;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-radius: 0.45em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, #34373e, #24262b);
+  box-shadow: inset 0 0.0625em 0 rgba(255, 255, 255, 0.16), 0 0.1em 0.2em rgba(0, 0, 0, 0.5);
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-switch-on .bc-pedalboard-split-switch-cap
+{
+  transform: translateY(0.05em) scale(0.985);
+  box-shadow: inset 0 0.0625em 0 rgba(255, 255, 255, 0.12), 0 0.05em 0.1em rgba(0, 0, 0, 0.5);
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-switch:focus-visible
+{
+  box-shadow: 0 0 0 0.15em var(--bc-pedalboard-split-accent);
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-unit .bc-knob .bc-knob-track
+{
+  stroke: rgba(255, 255, 255, 0.09);
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-unit .bc-knob .bc-knob-value
+{
+  stroke: var(--bc-pedalboard-split-accent);
+  filter: drop-shadow(0 0 1.5px var(--bc-pedalboard-split-accent));
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-jack
+{
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.35) 0 0.0625em, transparent 0.0625em 0.1875em),
+    linear-gradient(180deg, #4a4e57, #2a2d33 45%, #151619);
+}
+
+.bc-pedalboard-split.bc-pedalboard-split-modern .bc-pedalboard-split-jack::after
+{
+  background: linear-gradient(180deg, #3d4048, #24262c 40%, #30333a 60%, #121316);
+}
+
 @media (prefers-reduced-motion: reduce)
 {
   .bc-pedalboard-split .bc-pedalboard-split-path,
   .bc-pedalboard-split .bc-pedalboard-split-led,
-  .bc-pedalboard-split .bc-pedalboard-split-switch-cap
+  .bc-pedalboard-split .bc-pedalboard-split-switch-cap,
+  .bc-pedalboard-split .bc-pedalboard-split-switch
   {
     transition: none;
   }

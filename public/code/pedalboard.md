@@ -13,6 +13,7 @@
   icon-provider="String"
   input-icon="String"
   :labels="Object"
+  :modern="Boolean"
   output-icon="String"
   :removable="Boolean"
   remove-icon="String"

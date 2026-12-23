@@ -13,6 +13,7 @@ The `knob` [component](https://bcq-ui.brandcompete.com/forms/) is a rotary contr
 | `v-model:value` | Number |  | undefined | The value, clamped between `min` and `max` and snapped to `step`; without one the knob starts at `min` |
 | `angle-range` | Number |  | 270 | Degrees of travel from `min` to `max`, centered at the top (up to 360) |
 | `appearance` | String |  | 'arc' | `'arc'`: a track with the value arc and a thumb, in `color`/`variant`. `'cap'`: a physical knob (a knurled cap with a pointer) turning with the value, the active `ticks` still in the color, the value text hidden (the default slot still shows). The colors are `cap-color` and `cap-pointer-color` |
+| `cap-arc` | Boolean |  | false | With `appearance="cap"`, also draws the track and the value arc (in `color`/`variant`) around the cap, as on audio plugins; the cap gets smaller to leave room for it |
 | `cap-color` | String |  | undefined | With `appearance="cap"`, the cap's color, any CSS color (e.g. `'#8b1a1a'`); its shading, ridges and highlight follow it. A dark cap by default |
 | `cap-pointer-color` | String |  | undefined | With `appearance="cap"`, the color of the cap's pointer line, any CSS color. Cream by default; a thin dark edge keeps it visible on light caps |
 | `color` | String |  | 'primary' | Color of the value arc, thumb and active ticks. One of the UI [colors](https://bcq-ui.brandcompete.com/content/colors/) |

@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.32.0
+ * Becquerel UI for Vue 3 v3.33.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -1833,6 +1833,8 @@ export interface BcKnobProps {
   angleRange?: number
   /** @default 'arc' */
   appearance?: string
+  /** @default false */
+  capArc?: boolean
   capColor?: string
   capPointerColor?: string
   /** @default 'primary' */
@@ -2422,6 +2424,8 @@ export interface BcPedalboardProps {
   /** @default 'guitar-electric' */
   inputIcon?: string
   labels?: Record<string, any>
+  /** @default true */
+  modern?: boolean
   /** @default 'speaker-multiple' */
   outputIcon?: string
   /** @default false */

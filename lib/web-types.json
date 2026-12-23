@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.32.0",
+  "version": "3.33.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -7389,6 +7389,12 @@
               "description": "<code>'arc'</code>: a track with the value arc and a thumb, in <code>color</code>/<code>variant</code>. <code>'cap'</code>: a physical knob (a knurled cap with a pointer) turning with the value, the active <code>ticks</code> still in the color, the value text hidden (the default slot still shows). The colors are <code>cap-color</code> and <code>cap-pointer-color</code>"
             },
             {
+              "name": "cap-arc",
+              "type": "boolean",
+              "default": "false",
+              "description": "With <code>appearance=\"cap\"</code>, also draws the track and the value arc (in <code>color</code>/<code>variant</code>) around the cap, as on audio plugins; the cap gets smaller to leave room for it"
+            },
+            {
               "name": "cap-color",
               "type": "string",
               "description": "With <code>appearance=\"cap\"</code>, the cap's color, any CSS color (e.g. <code>'#8b1a1a'</code>); its shading, ridges and highlight follow it. A dark cap by default"
@@ -9808,7 +9814,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcPedalboard"
           },
-          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots, and a <code>&lt;bc-pedalboard-split&gt;</code> runs the signal through two parallel paths. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog, and <code>battle-worn</code> pedals have chipped paint and scratches.",
+          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots, and a <code>&lt;bc-pedalboard-split&gt;</code> runs the signal through two parallel paths. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog. The board looks sleek as an audio plugin (<code>modern</code>), or classic, with <code>battle-worn</code> pedals showing chipped paint and scratches.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/pedalboard/",
           "props": [
             {
@@ -9874,6 +9880,12 @@
               "type": "Record<string, any>",
               "default": "{}",
               "description": "Texts merged over the defaults: <code>{ cable: 'Cable into {name}', cables: 'Cables', chain: 'Effect chain', input: 'Input', output: 'Output', outputCable: 'Cable to the output', plugTip: '{cable}: click to plug it in', remove: 'Drop here to remove', slot: 'Empty slot {number}', unplugTip: '{cable}: click to pull it out' }</code> (the group's, the input/output buttons' and the selectable slots' names, the remove zone's text; with <code>unpluggable</code>, the cables' and their group's names and the tooltips)"
+            },
+            {
+              "name": "modern",
+              "type": "boolean",
+              "default": "true",
+              "description": "The modern look, sleek as an audio plugin: dark satin enclosures tinted with each pedal's <code>color</code>, which becomes the accent (the knobs' value arcs, the LED bar, the model and the footswitch's glow), flat soft-touch footswitches, no screws; for every unit, split box and controls dialog of the board. <code>false</code> gives the classic look: painted metal, chrome footswitches and screws, with <code>battle-worn</code>"
             },
             {
               "name": "output-icon",
@@ -10015,7 +10027,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcPedalboardSplit"
           },
-          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots, and a <code>&lt;bc-pedalboard-split&gt;</code> runs the signal through two parallel paths. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog, and <code>battle-worn</code> pedals have chipped paint and scratches.",
+          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots, and a <code>&lt;bc-pedalboard-split&gt;</code> runs the signal through two parallel paths. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog. The board looks sleek as an audio plugin (<code>modern</code>), or classic, with <code>battle-worn</code> pedals showing chipped paint and scratches.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/pedalboard/",
           "props": [
             {
@@ -10040,7 +10052,7 @@
               "name": "led-color",
               "type": "string",
               "default": "'#3ddc84'",
-              "description": "Any CSS color, for the paths' LEDs"
+              "description": "Any CSS color, for the paths' LEDs; on a <code>modern</code> board also the boxes' accent (the LED bars, the footswitches' glow, the mix knob's arc)"
             },
             {
               "name": "mix",
@@ -13350,7 +13362,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcStompBox"
           },
-          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots, and a <code>&lt;bc-pedalboard-split&gt;</code> runs the signal through two parallel paths. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog, and <code>battle-worn</code> pedals have chipped paint and scratches.",
+          "description": "The <code>pedalboard</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to another place, off the board or onto it from a palette, into numbered empty slots, and a <code>&lt;bc-pedalboard-split&gt;</code> runs the signal through two parallel paths. Each <code>&lt;bc-stomp-box&gt;</code> has a name, a model, a color, jacks, an LED and a footswitch (<code>v-model:on</code>, also momentary or with tap tempo), and its <code>controls</code> are <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knobs</a>, selectors, toggles or faders. Expression pedals have a rocking treadle, tuners a screen, amps open their controls in a dialog. The board looks sleek as an audio plugin (<code>modern</code>), or classic, with <code>battle-worn</code> pedals showing chipped paint and scratches.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/pedalboard/",
           "props": [
             {
@@ -13362,7 +13374,7 @@
               "name": "battle-worn",
               "type": "boolean",
               "default": "false",
-              "description": "Chipped paint, scratches, rubbed edges, boot wear around the footswitch and a partly rubbed-off name"
+              "description": "Chipped paint, scratches, rubbed edges, boot wear around the footswitch and a partly rubbed-off name; the classic look only (ignored on a <code>modern</code> board)"
             },
             {
               "name": "cents",
@@ -13438,7 +13450,7 @@
               "name": "led-color",
               "type": "string",
               "default": "'#ff3b1f'",
-              "description": "Any CSS color, for the LED and the knobs' <code>led-ticks</code>"
+              "description": "Any CSS color, for the LED and the knobs' <code>led-ticks</code> in the classic look (on a <code>modern</code> board the LED bar is in the pedal's <code>color</code>)"
             },
             {
               "name": "led-ticks",

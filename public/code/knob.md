@@ -2,6 +2,7 @@
   v-model:value="Number"
   :angle-range="Number"
   :appearance="String"
+  :cap-arc="Boolean"
   :cap-color="String"
   :cap-pointer-color="String"
   :color="String"

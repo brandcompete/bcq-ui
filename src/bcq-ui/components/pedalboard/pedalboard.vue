@@ -494,6 +494,7 @@ export default {
         this.surfaceName ? `${baseCss}-surface` : null,
         this.surfaceName ? `${baseCss}-surface-${this.surfaceName}` : null,
         this.reorderable ? `${baseCss}-reorderable` : null,
+        this.modern ? `${baseCss}-modern` : null,
         this.endCables && (this.inputIcon || this.outputIcon) ? `${baseCss}-with-ends` : null,
         'relative',
         'flex',
@@ -555,6 +556,10 @@ export default {
       default () {
         return {}
       }
+    },
+    modern: {
+      type: Boolean,
+      default: true
     },
     outputIcon: {
       type: String,

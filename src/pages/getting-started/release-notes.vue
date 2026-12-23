@@ -1,7 +1,7 @@
 <template>
   <bc-grid v-if="config">
     <bc-grid-col>
-      <section-md :use-router="false" link-components :slug="config.changelogSlug" />
+      <section-md :use-router="false" link-components :slug="config.changelogSlug" :visible-sections="config.visibleVersions" />
     </bc-grid-col>
   </bc-grid>
 </template>

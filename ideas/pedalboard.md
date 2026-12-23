@@ -22,7 +22,7 @@ numbered slots, the board-level `change` event, parallel paths (`<bc-pedalboard-
   of connections.
 - Signal level: `signal-flow` pulses brighter/faster after a boost or overdrive, quieter after a gate, from a level the
   app passes per pedal.
-- Board looks: a power supply with daisy-chain cables to each pedal (the surfaces are done: slats, velcro, wood,
+- Board looks (`modern`, the plugin-like look and the default, is done; the classic look stays with `:modern="false"`): a power supply with daisy-chain cables to each pedal (the surfaces are done: slats, velcro, wood,
   perforated, rails, flight-case, diamond-plate, stage, the-shining).
 - A text summary for screen readers: the chain in order with each pedal's state.
 

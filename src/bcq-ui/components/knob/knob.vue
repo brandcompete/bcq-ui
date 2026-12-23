@@ -35,10 +35,11 @@
         <template v-else-if="showTicks">
           <line v-for="tick in tickMarks" :key="tick.key" :x1="tick.x1" :y1="tick.y1" :x2="tick.x2" :y2="tick.y2" :class="[`${baseCss}-tick`, tick.active ? `${baseCss}-tick-active` : null]" />
         </template>
-        <template v-if="!isCap">
+        <!-- cap-arc: the track and the value arc around the cap, without the thumb -->
+        <template v-if="!isCap || hasCapArc">
           <path :d="trackPath" :stroke-width="thickness" :class="[`${baseCss}-track`]" />
           <path v-if="valuePath" :d="valuePath" :stroke-width="thickness" :class="[`${baseCss}-value`]" />
-          <circle :cx="thumb.x" :cy="thumb.y" :r="thumbRadius" :class="[`${baseCss}-thumb`]" />
+          <circle v-if="!isCap" :cx="thumb.x" :cy="thumb.y" :r="thumbRadius" :class="[`${baseCss}-thumb`]" />
         </template>
       </svg>
       <!-- appearance cap: a physical knob turning with the value, its pointer at the value's angle -->
@@ -78,6 +79,8 @@ const TICK_LENGTH = 4
 // led-ticks: an LED's dot and its glow, centered where a tick's middle would be
 const LED_RADIUS = 2.5
 const LED_GLOW_RADIUS = 4.2
+// cap-arc: the room between the arc's inner edge and the cap
+const CAP_ARC_GAP = 4
 // vertical dragging: pixels of movement for the whole range (Shift: ten times finer)
 const DRAG_DISTANCE = 200
 const FINE_FACTOR = 10
@@ -180,9 +183,14 @@ export default {
     hasTicks () {
       return this.showTicks || this.hasLeds
     },
-    // the cap fills the dial up to where the arc's outer edge would be (inside the ticks)
+    // cap-arc: the arc drawn around a cap knob
+    hasCapArc () {
+      return this.capArc && this.isCap
+    },
+    // the cap fills the dial up to where the arc's outer edge would be (inside the ticks); with cap-arc it stays inside
+    // the arc, with a gap
     capStyle () {
-      const size = (this.radius + this.reach) / CENTER
+      const size = (this.hasCapArc ? this.radius - this.thickness / 2 - CAP_ARC_GAP : this.radius + this.reach) / CENTER
       return {
         inset: `${round((1 - size) * 50)}%`,
         transform: `rotate(${round(this.valueAngle)}deg)`,
@@ -306,6 +314,10 @@ export default {
           'cap'
         ].includes(value)
       }
+    },
+    capArc: {
+      type: Boolean,
+      default: false
     },
     capColor: {
       type: String

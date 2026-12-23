@@ -10,7 +10,8 @@
     ]
   },
   "config": {
-    "changelogSlug": "CHANGELOG.md"
+    "changelogSlug": "CHANGELOG.md",
+    "visibleVersions": 3
   },
   "documentation": null
 }

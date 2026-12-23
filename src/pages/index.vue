@@ -354,11 +354,11 @@
             </bc-card>
             <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.orgChartHint }}</p>
           </bc-card>
-          <!-- a small pedalboard (the pedalboard page's second demo), every unit in the chosen color -->
+          <!-- a small pedalboard (the pedalboard page's second demo) in the modern look, a color per unit, the signal flowing -->
           <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
             <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.pedalboardTitle }}</h3>
             <bc-container :class="[`${baseCss}-pedalboard`]">
-              <bc-pedalboard size="xs" :columns="4">
+              <bc-pedalboard size="xs" :columns="4" signal-flow>
                 <bc-stomp-box
                   v-for="pedal in pedals"
                   :key="pedal.name"
@@ -371,7 +371,7 @@
                   :footswitch="pedal.footswitch || 'latch'"
                   :name="pedal.name"
                   :model="pedal.model"
-                  :color="accent" />
+                  :color="pedal.color || accent" />
               </bc-pedalboard>
             </bc-container>
             <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.pedalboardHint }}</p>
