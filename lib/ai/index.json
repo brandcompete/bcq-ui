@@ -1,5 +1,5 @@
 {
-  "version": "3.31.0",
+  "version": "3.32.0",
   "site": "https://bcq-ui.brandcompete.com/",
   "pages": [
     {
@@ -1342,6 +1342,19 @@
       ],
       "summary": "The `knob` component is a rotary control for values in a range, such as volume, gain or a thermostat.",
       "url": "https://bcq-ui.brandcompete.com/forms/knob/"
+    },
+    {
+      "file": "mention.md",
+      "title": "Mention",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-mention"
+      ],
+      "summary": "The `mention` component adds @mentions to a text field, single-line or `multiline`: typing the trigger opens a menu of names right at the caret, filtered as the user goes on…",
+      "url": "https://bcq-ui.brandcompete.com/forms/mention/"
     },
     {
       "file": "number-field.md",

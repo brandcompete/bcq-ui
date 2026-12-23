@@ -1,6 +1,6 @@
-# Becquerel UI 3.31.0: reference for AI coding assistants
+# Becquerel UI 3.32.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 136 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 137 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -199,6 +199,7 @@ app.use(BcqUi)
 - [Dropdown](dropdown.md) `bc-dropdown`: The `dropdown` component is used for collecting user provided information from a list of options, allowing single or multiple selection, filtering and much more.
 - [Rich Text Editor (WYSIWYG)](editor.md) `bc-editor`: The `editor` form component is a rich text (WYSIWYG) editor without dependencies.
 - [Knob](knob.md) `bc-knob`: The `knob` component is a rotary control for values in a range, such as volume, gain or a thermostat.
+- [Mention](mention.md) `bc-mention`: The `mention` component adds @mentions to a text field, single-line or `multiline`: typing the trigger opens a menu of names right at the caret, filtered as the user goes on…
 - [Number Field](number-field.md) `bc-number-field`: `Number Field` is a form component for numbers: quantities, prices, percentages and measurements.
 - [OTP Input](otp-input.md) `bc-otp-input`: The `otp-input` component is for one-time passwords and verification codes, such as the codes sent by SMS or email: one square text field per character, bound with `v-model:value`.
 - [Radio Group](radio-group.md) `bc-radio-group`, `bc-radio`: A radio button is a graphical control element that allows the user to choose only one of a predefined set of mutually exclusive options.

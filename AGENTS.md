@@ -180,6 +180,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `layout.md`: `<bc-layout>`
 - `loading-overlay.md`: `<bc-loading-overlay>`
 - `marquee.md`: `<bc-marquee>`
+- `mention.md`: `<bc-mention>`, `mention/caret.js`
 - `number-field.md`: `<bc-number-field>`
 - `number-ticker.md`: `<bc-number-ticker>`
 - `org-chart.md`: `<bc-org-chart>`

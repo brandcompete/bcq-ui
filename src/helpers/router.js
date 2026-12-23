@@ -125,6 +125,7 @@ const PageBcDateTimePicker = () => import('../pages/forms/date-time-picker.vue')
 const PageBcDropdown = () => import('../pages/forms/dropdown.vue')
 const PageBcEditor = () => import('../pages/forms/editor.vue')
 const PageBcKnob = () => import('../pages/forms/knob.vue')
+const PageBcMention = () => import('../pages/forms/mention.vue')
 const PageBcNumberField = () => import('../pages/forms/number-field.vue')
 const PageBcOtpInput = () => import('../pages/forms/otp-input.vue')
 const PageBcRadioGroup = () => import('../pages/forms/radio-group.vue')
@@ -1190,6 +1191,14 @@ const routes = [{
   icon: 'rotate-right',
   name: 'PageBcKnob',
   meta: meta.knob
+}, {
+  path: '/forms/mention',
+  component: PageBcMention,
+  render: true,
+  category: 'forms',
+  icon: 'at',
+  name: 'PageBcMention',
+  meta: meta.mention
 }, {
   path: '/forms/number-field',
   component: PageBcNumberField,

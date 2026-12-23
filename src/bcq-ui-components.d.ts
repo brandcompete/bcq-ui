@@ -2072,6 +2072,40 @@ export interface BcMarqueeProps {
   /** @default false */
   vertical?: boolean
 }
+export interface BcMentionProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default 250 */
+  debounce?: number
+  /** @default false */
+  disabled?: boolean
+  /** @default true */
+  filter?: boolean | ((...args: any[]) => any)
+  /** @default true */
+  highlight?: boolean
+  /** @default 'mdi' */
+  iconProvider?: string
+  itemText?: (...args: any[]) => any
+  itemValue?: (...args: any[]) => any
+  items?: any[] | Record<string, any>
+  labels?: Record<string, any>
+  loadItems?: (...args: any[]) => any
+  /** @default false */
+  loading?: boolean
+  /** @default 8 */
+  maxResults?: number
+  /** @default 0 */
+  minChars?: number
+  /** @default 'bottom-start' */
+  placement?: string
+  popoverProps?: Record<string, any>
+  /** @default 'sm' */
+  roundness?: string
+  /** @default '@' */
+  trigger?: string | any[]
+  /** @default 6 */
+  visibleItems?: number
+}
 export interface BcMeterGroupProps {
   clickable?: boolean
   /** @default '6px' */
@@ -4051,6 +4085,7 @@ export interface BcqComponentDefaults {
   BcLoadingOverlay?: Partial<BcLoadingOverlayProps>
   BcLoremIpsum?: Partial<BcLoremIpsumProps>
   BcMarquee?: Partial<BcMarqueeProps>
+  BcMention?: Partial<BcMentionProps>
   BcMeterGroup?: Partial<BcMeterGroupProps>
   BcMeterGroupItem?: Partial<BcMeterGroupItemProps>
   BcMultilineEllipsis?: Partial<BcMultilineEllipsisProps>
@@ -4310,6 +4345,11 @@ declare module 'vue' {
     }>
     BcLoremIpsum: DefineComponent<BcLoremIpsumProps>
     BcMarquee: DefineComponent<BcMarqueeProps>
+    BcMention: DefineComponent<BcMentionProps & {
+      onSelect?: (...args: any[]) => any
+      onSearch?: (...args: any[]) => any
+      onError?: (...args: any[]) => any
+    }>
     BcMeterGroup: DefineComponent<BcMeterGroupProps>
     BcMeterGroupItem: DefineComponent<BcMeterGroupItemProps & {
       onItemClick?: (...args: any[]) => any
@@ -4607,6 +4647,7 @@ export declare const BcListItemIcon: GlobalComponents['BcListItemIcon']
 export declare const BcLoadingOverlay: GlobalComponents['BcLoadingOverlay']
 export declare const BcLoremIpsum: GlobalComponents['BcLoremIpsum']
 export declare const BcMarquee: GlobalComponents['BcMarquee']
+export declare const BcMention: GlobalComponents['BcMention']
 export declare const BcMeterGroup: GlobalComponents['BcMeterGroup']
 export declare const BcMeterGroupItem: GlobalComponents['BcMeterGroupItem']
 export declare const BcMultilineEllipsis: GlobalComponents['BcMultilineEllipsis']

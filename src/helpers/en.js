@@ -829,6 +829,8 @@ const en = {
     'date-helpers': 'Showing and reading dates and times as the pickers do',
     'autocomplete-load-items': 'Loading suggestions from a server with load-items',
     'autocomplete-search-event': 'Loading suggestions yourself with the search event',
+    'mention-triggers': 'Several triggers, each with its own suggestions',
+    'mention-load-items': 'Loading people from a server with load-items',
     'pull-to-refresh-fetch': 'Refreshing data from a server',
     'axios-interceptors': 'Running the bar from axios interceptors and router navigations',
     'validation-rules': 'Validation rules',

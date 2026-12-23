@@ -1,0 +1,135 @@
+{
+  "meta": {
+    "pageTitle": "Mention for Vue 3",
+    "tags": ["inputs"],
+    "keywords": [
+      "mention",
+      "mentions",
+      "at mention",
+      "@mention",
+      "hashtag",
+      "tag users",
+      "user picker",
+      "textarea autocomplete",
+      "caret menu"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/mention.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/code/mention-triggers.md",
+      "title": "mention-triggers",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/code/mention-load-items.md",
+      "title": "mention-load-items",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/mention.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "primary"
+    ],
+    "minCharsOptions": [
+      "0",
+      "1",
+      "2"
+    ],
+    "minChars": [
+      "0"
+    ],
+    "maxResultsOptions": [
+      "5",
+      "8",
+      "20",
+      "0"
+    ],
+    "maxResults": [
+      "8"
+    ],
+    "multiline": true,
+    "highlight": true,
+    "disabled": false,
+    "users": [
+      { "value": "anna", "label": "Anna Berg", "subTitle": "Design", "icon": "account-circle-outline" },
+      { "value": "ben", "label": "Ben Novak", "subTitle": "Backend", "icon": "account-circle-outline" },
+      { "value": "chloe", "label": "Chloé Martin", "subTitle": "Product", "icon": "account-circle-outline" },
+      { "value": "david", "label": "David Ivanov", "subTitle": "Frontend", "icon": "account-circle-outline" },
+      { "value": "elena", "label": "Elena Petrova", "subTitle": "QA", "icon": "account-circle-outline" },
+      { "value": "felix", "label": "Felix Schmidt", "subTitle": "DevOps", "icon": "account-circle-outline" },
+      { "value": "grace", "label": "Grace Okafor", "subTitle": "Support", "icon": "account-circle-outline" },
+      { "value": "hugo", "label": "Hugo Lindqvist", "subTitle": "Marketing", "icon": "account-circle-outline" },
+      { "value": "iris", "label": "Iris Tanaka", "subTitle": "Data", "icon": "account-circle-outline" },
+      { "value": "jonas", "label": "Jonas Weber", "subTitle": "Sales", "icon": "account-off-outline", "disabled": true }
+    ],
+    "tags": [
+      { "value": "design", "label": "design", "icon": "pound" },
+      { "value": "frontend", "label": "frontend", "icon": "pound" },
+      { "value": "backend", "label": "backend", "icon": "pound" },
+      { "value": "release", "label": "release", "icon": "pound" },
+      { "value": "bug", "label": "bug", "icon": "pound" },
+      { "value": "accessibility", "label": "accessibility", "icon": "pound" }
+    ]
+  },
+  "documentation": {
+    "bc-mention": {
+      "props": {
+        "color": ["String", false, "primary", "The UI color of the active suggestion"],
+        "debounce": ["Number", false, 250, "Milliseconds without typing before <code>load-items</code> runs (and the <code>search</code> event, while <code>loading</code>); fixed <code>items</code> are searched at once"],
+        "disabled": ["Boolean", false, false, "Turns the suggestions off (the field stays usable)"],
+        "filter": ["Boolean|Function", false, true, "<code>true</code> filters the items by the typed name (its label, value and <code>subTitle</code>; accents and case ignored, the best matches first), <code>false</code> shows them as they are, a function <code>(item, query, trigger) => Boolean</code> decides itself. Loaded items (<code>load-items</code>) are never filtered by the built-in filter"],
+        "highlight": ["Boolean", false, true, "Highlights the typed name in the suggestions"],
+        "icon-provider": ["String", false, "mdi", "The icon font of the items' <code>icon</code>"],
+        "item-text": ["Function", false, "item => label", "Returns a suggestion's shown text; by default strings as they are, objects' <code>label</code>, <code>text</code> or <code>value</code>"],
+        "item-value": ["Function", false, "item => value", "Returns the text inserted after the trigger; by default strings as they are, objects' <code>value</code>, <code>label</code> or <code>text</code>"],
+        "items": ["Array|Object", false, "[]", "The suggestions: strings or objects (<code>{ value, label, avatar, icon, subTitle, disabled }</code>: <code>avatar</code> an image URL, <code>subTitle</code> a faded text on the right). An object of lists keyed by trigger (<code>{ '@': users, '#': tags }</code>) gives each trigger its own"],
+        "labels": ["Object", false, "{}", "Built-in texts, merged over the defaults: <code>{ suggestions: 'Suggestions', loading: 'Loading…', noResults: 'No results', result: '1 suggestion', results: '{count} suggestions' }</code> (<code>suggestions</code> names the list; <code>result</code> and <code>results</code> are announced to screen readers)"],
+        "load-items": ["Function", false, "undefined", "Loads the suggestions: <code>(query, trigger) => items</code> or a Promise of them. Runs after <code>debounce</code>, shows the loading state meanwhile, and drops answers to older queries; a rejection emits <code>error</code>"],
+        "loading": ["Boolean", false, false, "Shows the loading state, for suggestions loaded by the app itself (on the <code>search</code> event)"],
+        "max-results": ["Number", false, 8, "The most suggestions shown; 0 for all"],
+        "min-chars": ["Number", false, 0, "The characters to type after the trigger before suggestions show; 0 shows them right after it"],
+        "placement": ["String", false, "bottom-start", "Where the suggestions open next to the trigger, as <a href=\"/ui/popover\" v-link>popover</a> placements (they flip when there is no room)"],
+        "popover-props": ["Object", false, "{}", "More props for the suggestions' <code>bc-popover</code>"],
+        "roundness": ["String", false, "sm", "The panel's corner radius"],
+        "trigger": ["String|Array", false, "@", "The character (or characters) starting a mention, e.g. <code>['@', '#']</code>. It counts at the start of the text or after a space or an opening bracket or quote, so <code>mail@example.com</code> opens nothing; a space after it ends the mention"],
+        "visible-items": ["Number", false, 6, "The suggestions visible before the list scrolls"]
+      },
+      "slots": {
+        "default": ["The field: a <a href=\"/forms/text-field\" v-link>bc-text-field</a>, single-line or <code>multiline</code> (any input or textarea works)"],
+        "item": ["A suggestion, given <code>{ item, label, segments, active, index, trigger }</code> (<code>segments</code>: the label split into <code>{ text, match }</code> parts for highlighting)"],
+        "loading": ["The text while suggestions load"],
+        "no-results": ["The text when nothing matches, given <code>{ query, trigger }</code>"]
+      },
+      "events": {
+        "select": ["Object", "Emitted after a suggestion was inserted, with <code>{ item, trigger, query, text }</code> (<code>text</code>: what was inserted, e.g. <code>@anna</code>)"],
+        "search": ["Object", "Emitted with <code>{ query, trigger }</code> when the typed name changes: load suggestions here and pass them as <code>items</code> (with <code>:filter=\"false\"</code> and <code>loading</code>)"],
+        "error": ["Any", "Emitted when the Promise of <code>load-items</code> rejects"]
+      },
+      "methods": {
+        "insert(item)": ["undefined", "Replaces the mention being typed with the item, as picking it does"],
+        "close()": ["undefined", "Hides the suggestions"],
+        "focus()": ["undefined", "Focuses the field"]
+      }
+    }
+  }
+}

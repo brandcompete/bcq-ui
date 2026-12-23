@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.31.0
+ * Becquerel UI for Vue 3 v3.32.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -12074,6 +12074,61 @@ to
   {
     display: none;
 }
+}
+
+.bc-mention-panel
+{
+  min-width: 14em;
+  max-width: min(24em, 90vw);
+}
+.bc-mention-panel .bc-mention-list
+{
+  max-height: calc(var(--bc-mention-visible-items, 6) * 2.5em);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.bc-mention-panel .bc-mention-option
+{
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 2.5em;
+  padding: 0.25em 0.625em;
+  cursor: pointer;
+}
+.bc-mention-panel .bc-mention-option:not(.bc-mention-option-active):hover
+{
+  background-color: var(--dropdown-item\:hover-light);
+}
+.bc-app-theme-dark .bc-mention-panel .bc-mention-option:not(.bc-mention-option-active):hover
+{
+  background-color: var(--dropdown-item\:hover-dark);
+}
+.bc-mention-panel .bc-mention-option.disabled
+{
+  cursor: default;
+  opacity: 0.5;
+}
+.bc-mention-panel .bc-mention-avatar,
+.bc-mention-panel .bc-mention-icon
+{
+  flex-shrink: 0;
+}
+.bc-mention-panel .bc-mention-sub-title
+{
+  margin-left: auto;
+  padding-left: 0.5em;
+  font-size: 0.875em;
+}
+.bc-mention-panel .bc-mention-match
+{
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.bc-mention-panel .bc-mention-message
+{
+  padding: 0.5em 0.625em;
 }
 
 .bc-meter-group .bc-meter-group-item.col

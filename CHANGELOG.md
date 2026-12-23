@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.32.0] - 2026-12-23
+
+* bc-mention: new component, @mentions for a bc-text-field, single-line or multiline: typing a trigger opens a menu of names at the caret, filtered as you type, picked with the arrow keys and Enter or Tab; several triggers with their own lists (@ people, # topics), avatars, icons and sub-titles, load-items for names from a server, and the WAI-ARIA combobox pattern for screen readers
+
 ## [3.31.0] - 2026-12-23
 
 * bc-chart: new component, bar (vertical or horizontal, grouped or stacked), line, area, pie, donut and gauge charts drawn as SVG without a charting library, bars and pies also in 3D; series read from item keys, axis titles and min/max, a legend that hides and shows items or series, tooltips, keyboard navigation and screen reader names, and PNG, JPEG and SVG downloads with the page's web fonts embedded

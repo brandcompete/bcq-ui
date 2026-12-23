@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.31.0",
+  "version": "3.32.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -8446,6 +8446,171 @@
             {
               "name": "default",
               "description": "The content, its elements laid out in a row (a column when <code>vertical</code>). It is repeated as often as needed to fill the marquee; the copies are hidden from screen readers and their links and buttons are no Tab stops, but they can be clicked"
+            }
+          ]
+        },
+        {
+          "name": "BcMention",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcMention"
+          },
+          "description": "The <code>mention</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">component</a> adds @mentions to a <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text field</a>, single-line or <code>multiline</code>: typing the trigger opens a menu of names right at the caret, filtered as the user goes on typing. Arrow keys move through it, Enter or Tab inserts the name, Escape closes it. Names come from a list (one per trigger, e.g. <code>@</code> for people and <code>#</code> for topics) or from a server through <code>load-items</code>. The field keeps its own props and <code>v-model</code>, and the mention stays plain text, as <code>@anna</code>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/mention/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The UI color of the active suggestion"
+            },
+            {
+              "name": "debounce",
+              "type": "number",
+              "default": "250",
+              "description": "Milliseconds without typing before <code>load-items</code> runs (and the <code>search</code> event, while <code>loading</code>); fixed <code>items</code> are searched at once"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Turns the suggestions off (the field stays usable)"
+            },
+            {
+              "name": "filter",
+              "type": [
+                "boolean",
+                "(...args: any[]) => any"
+              ],
+              "default": "true",
+              "description": "<code>true</code> filters the items by the typed name (its label, value and <code>subTitle</code>; accents and case ignored, the best matches first), <code>false</code> shows them as they are, a function <code>(item, query, trigger) => Boolean</code> decides itself. Loaded items (<code>load-items</code>) are never filtered by the built-in filter"
+            },
+            {
+              "name": "highlight",
+              "type": "boolean",
+              "default": "true",
+              "description": "Highlights the typed name in the suggestions"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon font of the items' <code>icon</code>"
+            },
+            {
+              "name": "item-text",
+              "type": "(...args: any[]) => any",
+              "description": "Returns a suggestion's shown text; by default strings as they are, objects' <code>label</code>, <code>text</code> or <code>value</code>"
+            },
+            {
+              "name": "item-value",
+              "type": "(...args: any[]) => any",
+              "description": "Returns the text inserted after the trigger; by default strings as they are, objects' <code>value</code>, <code>label</code> or <code>text</code>"
+            },
+            {
+              "name": "items",
+              "type": [
+                "any[]",
+                "Record<string, any>"
+              ],
+              "default": "[]",
+              "description": "The suggestions: strings or objects (<code>{ value, label, avatar, icon, subTitle, disabled }</code>: <code>avatar</code> an image URL, <code>subTitle</code> a faded text on the right). An object of lists keyed by trigger (<code>{ '@': users, '#': tags }</code>) gives each trigger its own"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Built-in texts, merged over the defaults: <code>{ suggestions: 'Suggestions', loading: 'Loading…', noResults: 'No results', result: '1 suggestion', results: '{count} suggestions' }</code> (<code>suggestions</code> names the list; <code>result</code> and <code>results</code> are announced to screen readers)"
+            },
+            {
+              "name": "load-items",
+              "type": "(...args: any[]) => any",
+              "description": "Loads the suggestions: <code>(query, trigger) => items</code> or a Promise of them. Runs after <code>debounce</code>, shows the loading state meanwhile, and drops answers to older queries; a rejection emits <code>error</code>"
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the loading state, for suggestions loaded by the app itself (on the <code>search</code> event)"
+            },
+            {
+              "name": "max-results",
+              "type": "number",
+              "default": "8",
+              "description": "The most suggestions shown; 0 for all"
+            },
+            {
+              "name": "min-chars",
+              "type": "number",
+              "default": "0",
+              "description": "The characters to type after the trigger before suggestions show; 0 shows them right after it"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "'bottom-start'",
+              "description": "Where the suggestions open next to the trigger, as <a href=\"https://bcq-ui.brandcompete.com/ui/popover/\">popover</a> placements (they flip when there is no room)"
+            },
+            {
+              "name": "popover-props",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "More props for the suggestions' <code>bc-popover</code>"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'sm'",
+              "description": "The panel's corner radius"
+            },
+            {
+              "name": "trigger",
+              "type": [
+                "string",
+                "any[]"
+              ],
+              "default": "'@'",
+              "description": "The character (or characters) starting a mention, e.g. <code>['@', '#']</code>. It counts at the start of the text or after a space or an opening bracket or quote, so <code>mail@example.com</code> opens nothing; a space after it ends the mention"
+            },
+            {
+              "name": "visible-items",
+              "type": "number",
+              "default": "6",
+              "description": "The suggestions visible before the list scrolls"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "select",
+                "description": "Emitted after a suggestion was inserted, with <code>{ item, trigger, query, text }</code> (<code>text</code>: what was inserted, e.g. <code>@anna</code>)"
+              },
+              {
+                "name": "search",
+                "description": "Emitted with <code>{ query, trigger }</code> when the typed name changes: load suggestions here and pass them as <code>items</code> (with <code>:filter=\"false\"</code> and <code>loading</code>)"
+              },
+              {
+                "name": "error",
+                "description": "Emitted when the Promise of <code>load-items</code> rejects"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "The field: a <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">bc-text-field</a>, single-line or <code>multiline</code> (any input or textarea works)"
+            },
+            {
+              "name": "item",
+              "description": "A suggestion, given <code>{ item, label, segments, active, index, trigger }</code> (<code>segments</code>: the label split into <code>{ text, match }</code> parts for highlighting)"
+            },
+            {
+              "name": "loading",
+              "description": "The text while suggestions load"
+            },
+            {
+              "name": "no-results",
+              "description": "The text when nothing matches, given <code>{ query, trigger }</code>"
             }
           ]
         },

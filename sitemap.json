@@ -115,6 +115,7 @@
   "/forms/dropdown",
   "/forms/editor",
   "/forms/knob",
+  "/forms/mention",
   "/forms/number-field",
   "/forms/otp-input",
   "/forms/radio-group",

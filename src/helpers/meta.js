@@ -114,6 +114,7 @@ export { meta as dateTimePicker } from '../../public/data/pages/forms/date-time-
 export { meta as dropdown } from '../../public/data/pages/forms/dropdown.json'
 export { meta as editor } from '../../public/data/pages/forms/editor.json'
 export { meta as knob } from '../../public/data/pages/forms/knob.json'
+export { meta as mention } from '../../public/data/pages/forms/mention.json'
 export { meta as numberField } from '../../public/data/pages/forms/number-field.json'
 export { meta as otpInput } from '../../public/data/pages/forms/otp-input.json'
 export { meta as radioGroup } from '../../public/data/pages/forms/radio-group.json'
