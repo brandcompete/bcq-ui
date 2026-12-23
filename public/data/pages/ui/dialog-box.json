@@ -1,6 +1,6 @@
 {
   "meta": {
-    "pageTitle": "Dialog Box for Vue3",
+    "pageTitle": "Dialog Box for Vue 3",
     "tags": ["overlays"],
     "keywords": [
       "dialog",
@@ -20,7 +20,7 @@
     "persistent": true,
     "title-divider": true,
     "dismiss-button": true,
-    "title": "Becquerel UI for Vue3",
+    "title": "Becquerel UI for Vue 3",
     "content-height": null,
     "icon": "radioactive",
     "full-screen": false,

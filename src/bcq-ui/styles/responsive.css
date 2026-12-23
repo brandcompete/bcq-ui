@@ -1,0 +1,679 @@
+/* responsive variants of a few utilities, at the grid's breakpoints: xs: phones only, sm: to xl: from that size up
+   (mobile first, e.g. ['hidden', 'md:flex'] or ['mt-4', 'md:mt-0']). Loaded after the other utility files and
+   !important, so they win over the plain classes (.hidden is !important too). Kept small on purpose: display, flex
+   direction, text alignment and top/bottom margins */
+
+/* xs: phones only (below 576px) */
+
+@media (max-width: 575.98px)
+{
+  .xs\:hidden
+  {
+    display: none !important;
+  }
+
+  .xs\:block
+  {
+    display: block !important;
+  }
+
+  .xs\:flex
+  {
+    display: flex !important;
+  }
+
+  .xs\:flex-row
+  {
+    flex-direction: row !important;
+  }
+
+  .xs\:flex-column
+  {
+    flex-direction: column !important;
+  }
+
+  .xs\:text-left
+  {
+    text-align: left !important;
+  }
+
+  .xs\:text-center
+  {
+    text-align: center !important;
+  }
+
+  .xs\:text-right
+  {
+    text-align: right !important;
+  }
+
+  .xs\:mt-0
+  {
+    margin-top: 0 !important;
+  }
+
+  .xs\:mt-1
+  {
+    margin-top: 0.25rem !important;
+  }
+
+  .xs\:mt-2
+  {
+    margin-top: 0.5rem !important;
+  }
+
+  .xs\:mt-3
+  {
+    margin-top: 1rem !important;
+  }
+
+  .xs\:mt-4
+  {
+    margin-top: 1.5rem !important;
+  }
+
+  .xs\:mt-5
+  {
+    margin-top: 2rem !important;
+  }
+
+  .xs\:mt-6
+  {
+    margin-top: 3rem !important;
+  }
+
+  .xs\:mt-7
+  {
+    margin-top: 4rem !important;
+  }
+
+  .xs\:mt-8
+  {
+    margin-top: 5rem !important;
+  }
+
+  .xs\:mb-0
+  {
+    margin-bottom: 0 !important;
+  }
+
+  .xs\:mb-1
+  {
+    margin-bottom: 0.25rem !important;
+  }
+
+  .xs\:mb-2
+  {
+    margin-bottom: 0.5rem !important;
+  }
+
+  .xs\:mb-3
+  {
+    margin-bottom: 1rem !important;
+  }
+
+  .xs\:mb-4
+  {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .xs\:mb-5
+  {
+    margin-bottom: 2rem !important;
+  }
+
+  .xs\:mb-6
+  {
+    margin-bottom: 3rem !important;
+  }
+
+  .xs\:mb-7
+  {
+    margin-bottom: 4rem !important;
+  }
+
+  .xs\:mb-8
+  {
+    margin-bottom: 5rem !important;
+  }
+}
+
+/* sm: from 576px up */
+
+@media screen and (min-width: 576px)
+{
+  .sm\:hidden
+  {
+    display: none !important;
+  }
+
+  .sm\:block
+  {
+    display: block !important;
+  }
+
+  .sm\:flex
+  {
+    display: flex !important;
+  }
+
+  .sm\:flex-row
+  {
+    flex-direction: row !important;
+  }
+
+  .sm\:flex-column
+  {
+    flex-direction: column !important;
+  }
+
+  .sm\:text-left
+  {
+    text-align: left !important;
+  }
+
+  .sm\:text-center
+  {
+    text-align: center !important;
+  }
+
+  .sm\:text-right
+  {
+    text-align: right !important;
+  }
+
+  .sm\:mt-0
+  {
+    margin-top: 0 !important;
+  }
+
+  .sm\:mt-1
+  {
+    margin-top: 0.25rem !important;
+  }
+
+  .sm\:mt-2
+  {
+    margin-top: 0.5rem !important;
+  }
+
+  .sm\:mt-3
+  {
+    margin-top: 1rem !important;
+  }
+
+  .sm\:mt-4
+  {
+    margin-top: 1.5rem !important;
+  }
+
+  .sm\:mt-5
+  {
+    margin-top: 2rem !important;
+  }
+
+  .sm\:mt-6
+  {
+    margin-top: 3rem !important;
+  }
+
+  .sm\:mt-7
+  {
+    margin-top: 4rem !important;
+  }
+
+  .sm\:mt-8
+  {
+    margin-top: 5rem !important;
+  }
+
+  .sm\:mb-0
+  {
+    margin-bottom: 0 !important;
+  }
+
+  .sm\:mb-1
+  {
+    margin-bottom: 0.25rem !important;
+  }
+
+  .sm\:mb-2
+  {
+    margin-bottom: 0.5rem !important;
+  }
+
+  .sm\:mb-3
+  {
+    margin-bottom: 1rem !important;
+  }
+
+  .sm\:mb-4
+  {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .sm\:mb-5
+  {
+    margin-bottom: 2rem !important;
+  }
+
+  .sm\:mb-6
+  {
+    margin-bottom: 3rem !important;
+  }
+
+  .sm\:mb-7
+  {
+    margin-bottom: 4rem !important;
+  }
+
+  .sm\:mb-8
+  {
+    margin-bottom: 5rem !important;
+  }
+}
+
+/* md: from 768px up */
+
+@media screen and (min-width: 768px)
+{
+  .md\:hidden
+  {
+    display: none !important;
+  }
+
+  .md\:block
+  {
+    display: block !important;
+  }
+
+  .md\:flex
+  {
+    display: flex !important;
+  }
+
+  .md\:flex-row
+  {
+    flex-direction: row !important;
+  }
+
+  .md\:flex-column
+  {
+    flex-direction: column !important;
+  }
+
+  .md\:text-left
+  {
+    text-align: left !important;
+  }
+
+  .md\:text-center
+  {
+    text-align: center !important;
+  }
+
+  .md\:text-right
+  {
+    text-align: right !important;
+  }
+
+  .md\:mt-0
+  {
+    margin-top: 0 !important;
+  }
+
+  .md\:mt-1
+  {
+    margin-top: 0.25rem !important;
+  }
+
+  .md\:mt-2
+  {
+    margin-top: 0.5rem !important;
+  }
+
+  .md\:mt-3
+  {
+    margin-top: 1rem !important;
+  }
+
+  .md\:mt-4
+  {
+    margin-top: 1.5rem !important;
+  }
+
+  .md\:mt-5
+  {
+    margin-top: 2rem !important;
+  }
+
+  .md\:mt-6
+  {
+    margin-top: 3rem !important;
+  }
+
+  .md\:mt-7
+  {
+    margin-top: 4rem !important;
+  }
+
+  .md\:mt-8
+  {
+    margin-top: 5rem !important;
+  }
+
+  .md\:mb-0
+  {
+    margin-bottom: 0 !important;
+  }
+
+  .md\:mb-1
+  {
+    margin-bottom: 0.25rem !important;
+  }
+
+  .md\:mb-2
+  {
+    margin-bottom: 0.5rem !important;
+  }
+
+  .md\:mb-3
+  {
+    margin-bottom: 1rem !important;
+  }
+
+  .md\:mb-4
+  {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .md\:mb-5
+  {
+    margin-bottom: 2rem !important;
+  }
+
+  .md\:mb-6
+  {
+    margin-bottom: 3rem !important;
+  }
+
+  .md\:mb-7
+  {
+    margin-bottom: 4rem !important;
+  }
+
+  .md\:mb-8
+  {
+    margin-bottom: 5rem !important;
+  }
+}
+
+/* lg: from 992px up */
+
+@media screen and (min-width: 992px)
+{
+  .lg\:hidden
+  {
+    display: none !important;
+  }
+
+  .lg\:block
+  {
+    display: block !important;
+  }
+
+  .lg\:flex
+  {
+    display: flex !important;
+  }
+
+  .lg\:flex-row
+  {
+    flex-direction: row !important;
+  }
+
+  .lg\:flex-column
+  {
+    flex-direction: column !important;
+  }
+
+  .lg\:text-left
+  {
+    text-align: left !important;
+  }
+
+  .lg\:text-center
+  {
+    text-align: center !important;
+  }
+
+  .lg\:text-right
+  {
+    text-align: right !important;
+  }
+
+  .lg\:mt-0
+  {
+    margin-top: 0 !important;
+  }
+
+  .lg\:mt-1
+  {
+    margin-top: 0.25rem !important;
+  }
+
+  .lg\:mt-2
+  {
+    margin-top: 0.5rem !important;
+  }
+
+  .lg\:mt-3
+  {
+    margin-top: 1rem !important;
+  }
+
+  .lg\:mt-4
+  {
+    margin-top: 1.5rem !important;
+  }
+
+  .lg\:mt-5
+  {
+    margin-top: 2rem !important;
+  }
+
+  .lg\:mt-6
+  {
+    margin-top: 3rem !important;
+  }
+
+  .lg\:mt-7
+  {
+    margin-top: 4rem !important;
+  }
+
+  .lg\:mt-8
+  {
+    margin-top: 5rem !important;
+  }
+
+  .lg\:mb-0
+  {
+    margin-bottom: 0 !important;
+  }
+
+  .lg\:mb-1
+  {
+    margin-bottom: 0.25rem !important;
+  }
+
+  .lg\:mb-2
+  {
+    margin-bottom: 0.5rem !important;
+  }
+
+  .lg\:mb-3
+  {
+    margin-bottom: 1rem !important;
+  }
+
+  .lg\:mb-4
+  {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .lg\:mb-5
+  {
+    margin-bottom: 2rem !important;
+  }
+
+  .lg\:mb-6
+  {
+    margin-bottom: 3rem !important;
+  }
+
+  .lg\:mb-7
+  {
+    margin-bottom: 4rem !important;
+  }
+
+  .lg\:mb-8
+  {
+    margin-bottom: 5rem !important;
+  }
+}
+
+/* xl: from 1200px up */
+
+@media screen and (min-width: 1200px)
+{
+  .xl\:hidden
+  {
+    display: none !important;
+  }
+
+  .xl\:block
+  {
+    display: block !important;
+  }
+
+  .xl\:flex
+  {
+    display: flex !important;
+  }
+
+  .xl\:flex-row
+  {
+    flex-direction: row !important;
+  }
+
+  .xl\:flex-column
+  {
+    flex-direction: column !important;
+  }
+
+  .xl\:text-left
+  {
+    text-align: left !important;
+  }
+
+  .xl\:text-center
+  {
+    text-align: center !important;
+  }
+
+  .xl\:text-right
+  {
+    text-align: right !important;
+  }
+
+  .xl\:mt-0
+  {
+    margin-top: 0 !important;
+  }
+
+  .xl\:mt-1
+  {
+    margin-top: 0.25rem !important;
+  }
+
+  .xl\:mt-2
+  {
+    margin-top: 0.5rem !important;
+  }
+
+  .xl\:mt-3
+  {
+    margin-top: 1rem !important;
+  }
+
+  .xl\:mt-4
+  {
+    margin-top: 1.5rem !important;
+  }
+
+  .xl\:mt-5
+  {
+    margin-top: 2rem !important;
+  }
+
+  .xl\:mt-6
+  {
+    margin-top: 3rem !important;
+  }
+
+  .xl\:mt-7
+  {
+    margin-top: 4rem !important;
+  }
+
+  .xl\:mt-8
+  {
+    margin-top: 5rem !important;
+  }
+
+  .xl\:mb-0
+  {
+    margin-bottom: 0 !important;
+  }
+
+  .xl\:mb-1
+  {
+    margin-bottom: 0.25rem !important;
+  }
+
+  .xl\:mb-2
+  {
+    margin-bottom: 0.5rem !important;
+  }
+
+  .xl\:mb-3
+  {
+    margin-bottom: 1rem !important;
+  }
+
+  .xl\:mb-4
+  {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .xl\:mb-5
+  {
+    margin-bottom: 2rem !important;
+  }
+
+  .xl\:mb-6
+  {
+    margin-bottom: 3rem !important;
+  }
+
+  .xl\:mb-7
+  {
+    margin-bottom: 4rem !important;
+  }
+
+  .xl\:mb-8
+  {
+    margin-bottom: 5rem !important;
+  }
+}

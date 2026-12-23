@@ -2,9 +2,11 @@
 
 Utility CSS classes provide a fast and consistent way to apply common styles across applications built with the library. They cover frequently used properties such as typography, spacing (margins and paddings), elevation, sizing, and flex layouts. By using small, focused classes, developers can compose interfaces quickly while maintaining visual consistency and predictable behavior. This approach reduces the need for custom CSS and helps enforce a shared design language across all apps built with the library.
 
+The responsive section shows the `md:` classes; each one also exists for `xs:` (phones only), `sm:`, `lg:` and `xl:` (from that screen size up, the breakpoints of the [grid](https://bcq-ui.brandcompete.com/content/grid/)). They override the plain classes, e.g. `['hidden', 'md:flex']` or `['mt-4', 'md:mt-0']`.
+
 If you want to dive deeper to these predefined classes, also check our [css-animations](https://bcq-ui.brandcompete.com/content/css-animations/), [typography](https://bcq-ui.brandcompete.com/content/typography/) and [css-variables](https://bcq-ui.brandcompete.com/content/css-variables/).
 
-The classes that exist in Becquerel UI 3.30.0, by style file. Use only these: the library is not Tailwind.
+The classes that exist in Becquerel UI 3.31.0, by style file. Use only these: the library is not Tailwind.
 Responsive grid columns use breakpoint prefixes (`xs:col-12 md:col-6`). Colors and fonts are CSS variables
 (`variables.css`). Details: https://bcq-ui.brandcompete.com/content/utility-css-classes/
 
@@ -30,7 +32,7 @@ Responsive grid columns use breakpoint prefixes (`xs:col-12 md:col-6`). Colors a
 
 ## flexbox
 
-`-flex-order-1` `align-content-around` `align-content-between` `align-content-center` `align-content-end` `align-content-evenly` `align-content-start` `align-items-baseline` `align-items-center` `align-items-end` `align-items-start` `align-items-stretch` `align-self-auto` `align-self-baseline` `align-self-center` `align-self-end` `align-self-start` `align-self-stretch` `column-gap-0` `column-gap-1` `column-gap-2` `column-gap-3` `column-gap-4` `column-gap-5` `column-gap-6` `column-gap-7` `column-gap-8` `flex-1` `flex-auto` `flex-column` `flex-column-reverse` `flex-grow-0` `flex-grow-1` `flex-initial` `flex-none` `flex-nowrap` `flex-order-0` `flex-order-1` `flex-order-2` `flex-order-3` `flex-order-4` `flex-order-5` `flex-order-6` `flex-row` `flex-row-reverse` `flex-wrap` `flex-wrap-reverse` `gap-0` `gap-1` `gap-2` `gap-3` `gap-4` `gap-5` `gap-6` `gap-7` `gap-8` `justify-content-around` `justify-content-between` `justify-content-center` `justify-content-end` `justify-content-evenly` `justify-content-start` `row-gap-0` `row-gap-1` `row-gap-2` `row-gap-3` `row-gap-4` `row-gap-5` `row-gap-6` `row-gap-7` `row-gap-8`
+`-flex-order-1` `align-content-around` `align-content-between` `align-content-center` `align-content-end` `align-content-evenly` `align-content-start` `align-items-baseline` `align-items-center` `align-items-end` `align-items-start` `align-items-stretch` `align-self-auto` `align-self-baseline` `align-self-center` `align-self-end` `align-self-start` `align-self-stretch` `column-gap-0` `column-gap-1` `column-gap-2` `column-gap-3` `column-gap-4` `column-gap-5` `column-gap-6` `column-gap-7` `column-gap-8` `flex-1` `flex-auto` `flex-column` `flex-column-reverse` `flex-grow-0` `flex-grow-1` `flex-initial` `flex-none` `flex-nowrap` `flex-order-0` `flex-order-1` `flex-order-2` `flex-order-3` `flex-order-4` `flex-order-5` `flex-order-6` `flex-row` `flex-row-reverse` `flex-wrap` `flex-wrap-reverse` `gap-0` `gap-1` `gap-2` `gap-3` `gap-4` `gap-5` `gap-6` `gap-7` `gap-8` `justify-content-around` `justify-content-between` `justify-content-center` `justify-content-end` `justify-content-evenly` `justify-content-start` `justify-self-auto` `justify-self-center` `justify-self-end` `justify-self-start` `justify-self-stretch` `order-first` `order-last` `place-content-around` `place-content-between` `place-content-center` `place-content-end` `place-content-evenly` `place-content-start` `place-content-stretch` `place-items-baseline` `place-items-center` `place-items-end` `place-items-start` `place-items-stretch` `row-gap-0` `row-gap-1` `row-gap-2` `row-gap-3` `row-gap-4` `row-gap-5` `row-gap-6` `row-gap-7` `row-gap-8`
 
 ## grid
 
@@ -47,6 +49,10 @@ Responsive grid columns use breakpoint prefixes (`xs:col-12 md:col-6`). Colors a
 ## normalize
 
 `code`
+
+## responsive
+
+`lg:block` `lg:flex` `lg:flex-column` `lg:flex-row` `lg:hidden` `lg:mb-0` `lg:mb-1` `lg:mb-2` `lg:mb-3` `lg:mb-4` `lg:mb-5` `lg:mb-6` `lg:mb-7` `lg:mb-8` `lg:mt-0` `lg:mt-1` `lg:mt-2` `lg:mt-3` `lg:mt-4` `lg:mt-5` `lg:mt-6` `lg:mt-7` `lg:mt-8` `lg:text-center` `lg:text-left` `lg:text-right` `md:block` `md:flex` `md:flex-column` `md:flex-row` `md:hidden` `md:mb-0` `md:mb-1` `md:mb-2` `md:mb-3` `md:mb-4` `md:mb-5` `md:mb-6` `md:mb-7` `md:mb-8` `md:mt-0` `md:mt-1` `md:mt-2` `md:mt-3` `md:mt-4` `md:mt-5` `md:mt-6` `md:mt-7` `md:mt-8` `md:text-center` `md:text-left` `md:text-right` `sm:block` `sm:flex` `sm:flex-column` `sm:flex-row` `sm:hidden` `sm:mb-0` `sm:mb-1` `sm:mb-2` `sm:mb-3` `sm:mb-4` `sm:mb-5` `sm:mb-6` `sm:mb-7` `sm:mb-8` `sm:mt-0` `sm:mt-1` `sm:mt-2` `sm:mt-3` `sm:mt-4` `sm:mt-5` `sm:mt-6` `sm:mt-7` `sm:mt-8` `sm:text-center` `sm:text-left` `sm:text-right` `xl:block` `xl:flex` `xl:flex-column` `xl:flex-row` `xl:hidden` `xl:mb-0` `xl:mb-1` `xl:mb-2` `xl:mb-3` `xl:mb-4` `xl:mb-5` `xl:mb-6` `xl:mb-7` `xl:mb-8` `xl:mt-0` `xl:mt-1` `xl:mt-2` `xl:mt-3` `xl:mt-4` `xl:mt-5` `xl:mt-6` `xl:mt-7` `xl:mt-8` `xl:text-center` `xl:text-left` `xl:text-right` `xs:block` `xs:flex` `xs:flex-column` `xs:flex-row` `xs:hidden` `xs:mb-0` `xs:mb-1` `xs:mb-2` `xs:mb-3` `xs:mb-4` `xs:mb-5` `xs:mb-6` `xs:mb-7` `xs:mb-8` `xs:mt-0` `xs:mt-1` `xs:mt-2` `xs:mt-3` `xs:mt-4` `xs:mt-5` `xs:mt-6` `xs:mt-7` `xs:mt-8` `xs:text-center` `xs:text-left` `xs:text-right`
 
 ## sizing
 

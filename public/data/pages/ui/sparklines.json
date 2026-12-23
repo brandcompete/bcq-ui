@@ -1,6 +1,6 @@
 {
   "meta": {
-    "pageTitle": "Sparklines for Vue3",
+    "pageTitle": "Sparklines for Vue 3",
     "tags": ["data"],
     "keywords": [
       "sparklines",
@@ -29,6 +29,11 @@
     "height": "128px",
     "width": "100%",
     "strokeWidth": 2,
+    "markers": ["none", "last", "minmax", "all"],
+    "marker": ["last"],
+    "interactive": true,
+    "fill": true,
+    "fixedScale": false,
     "items": [
       {
         "iterations": 50,
@@ -54,17 +59,37 @@
   "documentation": {
     "bc-sparklines": {
       "props": {
-        "color": ["String", false, "'#ababab'", "Line color, any supported CSS <a href='/content/colors' v-link>color</a> values (hex, named, rgb(0), hsl(a), etc.)"],
+        "color": ["String", false, "'primary'", "Line color: a theme color (<code>primary</code>, <code>success</code>, ...), which follows the light and dark theme, or any CSS <a href='/content/colors' v-link>color</a> value (hex, named, rgb(a), hsl(a), etc.)"],
+        "fill": ["Boolean", false, false, "Fills the area under the line with the color, fading out downwards"],
+        "fill-opacity": ["Number", false, 0.3, "The opacity of the fill at the top"],
+        "format": ["Function", false, "undefined", "<code>(value, index) => text</code> for the values in the tooltip and for screen readers, e.g. currencies or units"],
         "height": ["String", false, "'128px'", "Component height in any suitable CSS unit"],
+        "interactive": ["Boolean", false, false, "Hovering, touching or the arrow keys highlight the nearest point with a guide line, a dot and a tooltip with its value; adds the <code>hover</code> and <code>select</code> events"],
+        "labels": ["Object", false, "{}", "Texts merged over <code>{ summary: '{count} values from {min} to {max}, the last one {last}', empty: 'No data', point: 'Value {index} of {count}: {value}', pointLabeled: '{label}: {value}', hint: 'Use the arrow keys to read the values' }</code>: <code>summary</code> names the chart for screen readers, <code>point</code>/<code>pointLabeled</code> are announced while the arrow keys move, <code>hint</code> describes the keys"],
+        "marker-size": ["Number", false, 6, "The diameter of the marker dots in pixels"],
+        "markers": ["String", false, "'none'", "Dots on points: <code>none</code>, <code>last</code>, <code>minmax</code> (the lowest and highest value) or <code>all</code>"],
+        "max": ["Number", false, "undefined", "The top of the scale; the highest value by default. Set <code>min</code> and <code>max</code> to compare several sparklines on the same scale"],
+        "min": ["Number", false, "undefined", "The bottom of the scale; the lowest value by default"],
+        "point-labels": ["Array", false, "[]", "A label per series entry, e.g. dates, shown in the tooltip and read by screen readers"],
         "series": ["Array", false, "[]", "Series array, e.g: <code>[53.45, 98.07, 36.16, 28.10, 58.11]</code>"],
         "stroke-width": ["Number", false, 2, "Line width in pixels, the same along the whole line"],
+        "tooltip": ["Boolean", false, true, "With <code>interactive</code>, shows the highlighted value in a tooltip; turn it off to show it elsewhere through the <code>hover</code> event"],
         "width": ["String", false, "'100%'", "Component width in any suitable CSS unit"]
       },
-      "slots": {},
-      "events": {
-        "default": ["Default" ,"Default JavaScript events"]
+      "slots": {
+        "tooltip": ["The tooltip's content, with <code>{ value, index, label }</code>"]
       },
-      "methods": {}
+      "events": {
+        "hover": ["Object", "With <code>interactive</code>, emitted with <code>{ value, index, label }</code> when another point is highlighted or the highlighted one gets a new value, and with <code>null</code> when none is"],
+        "select": ["Object", "With <code>interactive</code>, emitted with <code>{ value, index, label }</code> when a point is clicked or chosen with Enter/Space"],
+        "default": ["Default", "Default JavaScript events"]
+      },
+      "methods": {
+        "download(fileName, format, scale, background)": ["Promise", "Saves the sparkline (line, fill and markers) as a file: <code>png</code> (the default), <code>jpeg</code> or <code>svg</code>, the images at <code>scale</code> times the size on the page (2); <code>background</code> a CSS color, transparent by default (jpeg: white, or black in the dark theme)"],
+        "toBlob(format, scale, background)": ["Promise", "The sparkline as a Blob, e.g. for an upload"],
+        "toDataURL(format, scale, background)": ["Promise", "The sparkline as a data URL"],
+        "toSVG(background)": ["String", "The sparkline as svg markup, its look inlined, so it shows the same outside the page"]
+      }
     }
   }
 }

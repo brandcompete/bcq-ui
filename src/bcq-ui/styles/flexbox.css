@@ -372,3 +372,106 @@
 {
   align-self: baseline;
 }
+
+/* justify self (grid items) */
+
+.justify-self-auto
+{
+  justify-self: auto;
+}
+
+.justify-self-start
+{
+  justify-self: start;
+}
+
+.justify-self-center
+{
+  justify-self: center;
+}
+
+.justify-self-end
+{
+  justify-self: end;
+}
+
+.justify-self-stretch
+{
+  justify-self: stretch;
+}
+
+/* order: first and last, whatever the others' order */
+
+.order-first
+{
+  order: -9999;
+}
+
+.order-last
+{
+  order: 9999;
+}
+
+/* place items: align-items and justify-items at once (grid) */
+
+.place-items-start
+{
+  place-items: start;
+}
+
+.place-items-center
+{
+  place-items: center;
+}
+
+.place-items-end
+{
+  place-items: end;
+}
+
+.place-items-stretch
+{
+  place-items: stretch;
+}
+
+.place-items-baseline
+{
+  place-items: baseline;
+}
+
+/* place content: align-content and justify-content at once */
+
+.place-content-start
+{
+  place-content: start;
+}
+
+.place-content-center
+{
+  place-content: center;
+}
+
+.place-content-end
+{
+  place-content: end;
+}
+
+.place-content-between
+{
+  place-content: space-between;
+}
+
+.place-content-around
+{
+  place-content: space-around;
+}
+
+.place-content-evenly
+{
+  place-content: space-evenly;
+}
+
+.place-content-stretch
+{
+  place-content: stretch;
+}

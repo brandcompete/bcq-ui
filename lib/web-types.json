@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.30.0",
+  "version": "3.31.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -2638,6 +2638,235 @@
             {
               "name": "default",
               "description": "The slide's content"
+            }
+          ]
+        },
+        {
+          "name": "BcChart",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcChart"
+          },
+          "description": "The chart <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> draws bar, line, area, pie, donut and gauge charts as SVG, with no charting library; for a small trend line inside text or a stat card, use the <a href=\"https://bcq-ui.brandcompete.com/ui/sparklines/\">sparklines</a>. Items carry their values under item keys, one per series, so bars can be grouped or stacked and lines can be stacked into areas, with axis titles. Bars and pies can be drawn in 3D, and the legend hides and shows items or series. Tooltips, keyboard navigation and screen reader names cover every bar, slice and point, and the chart downloads as PNG, JPEG or SVG with the page's fonts.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/chart/",
+          "props": [
+            {
+              "name": "animated",
+              "type": "boolean",
+              "default": "true",
+              "description": "Bars grow from the zero line, pies turn in, lines are drawn from the left and gauges fill after mounting; never under reduced motion"
+            },
+            {
+              "name": "category-title",
+              "type": "string",
+              "description": "Bars, lines and areas: a title along the category axis, e.g. <code>Month</code>"
+            },
+            {
+              "name": "colors",
+              "type": "any[]",
+              "default": "['info', 'success', 'caution', 'danger', 'discovery', 'secondary']",
+              "description": "The palette: theme colors, which follow the light and dark theme, or CSS colors; when there are more items or series than colors it repeats lighter. Series take one each; bars and lines without series the first one unless <code>vary-colors</code>"
+            },
+            {
+              "name": "depth",
+              "type": "number",
+              "default": "16",
+              "description": "With <code>three-d</code>: how deep the bars are, or how thick the pie is (px)"
+            },
+            {
+              "name": "format",
+              "type": "(...args: any[]) => any",
+              "description": "<code>(value, item) => text</code> for the values, the value axis (<code>item</code> undefined), the tooltip and screen readers; Intl.NumberFormat in the <code>locale</code> by default"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "default": "'320px'",
+              "description": "The height of the plot in any CSS unit; the legend comes below it"
+            },
+            {
+              "name": "hidden-items",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The indexes in <code>items</code> of the bars or slices left out; <code>toggle-legend</code> changes them"
+            },
+            {
+              "name": "hidden-series",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The indexes in <code>series</code> of the series left out; <code>toggle-legend</code> changes them"
+            },
+            {
+              "name": "inner-radius",
+              "type": "number",
+              "default": "0",
+              "description": "Pies: the hole of a donut chart as a share of the radius, 0 to 0.9"
+            },
+            {
+              "name": "item-color",
+              "type": "string",
+              "default": "'color'",
+              "description": "The item key of an item's own color (a theme or CSS color); bars and pies without <code>series</code>"
+            },
+            {
+              "name": "item-label",
+              "type": "string",
+              "default": "'label'",
+              "description": "The item key of the label"
+            },
+            {
+              "name": "item-value",
+              "type": "string",
+              "default": "'value'",
+              "description": "The item key of the value without <code>series</code> (with them every series names its own key); items without a number are left out, and pies also leave out zero and negative values"
+            },
+            {
+              "name": "items",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The data, one object per bar, slice or point, e.g. <code>[{ label: 'Jan', value: 42 }, { label: 'Feb', value: 38, color: 'danger' }]</code>; with <code>series</code> each holds a value per series under the series' keys, e.g. <code>{ label: 'Jan', y2025: 35, y2026: 42 }</code>; gauges show the first one"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over <code>{ chart: 'Chart', empty: 'No data', legend: 'Legend', item: '{label}: {value}', itemPercent: '{label}: {value}, {percent}', itemSeries: '{series}, {label}: {value}', itemValues: '{label}: {values}', seriesValue: '{series} {value}', gauge: '{label}: {value} of {max}' }</code>: <code>chart</code> names the chart for screen readers (set it to its title), <code>legend</code> names the legend's buttons (with <code>toggle-legend</code>), the others name the bars, slices, points (<code>itemValues</code> lists a category's <code>seriesValue</code>s) and gauges"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "The language of the numbers; the browser's by default"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "description": "The top of the value axis, e.g. 100 for percentages, rounded up from the highest value by default; gauges: the end of the range (100)"
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "description": "The bottom of the value axis; bars and areas include zero by default, lines fit their values; gauges: the start of the range (0)"
+            },
+            {
+              "name": "orientation",
+              "type": "string",
+              "default": "'vertical'",
+              "description": "Bars: <code>vertical</code> (columns) or <code>horizontal</code>"
+            },
+            {
+              "name": "series",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Bars, lines and areas: several values per item, <code>[{ key: 'y2025', label: '2025', color: 'info' }, ...]</code> (<code>key</code> the item key of the series' values, <code>label</code> and <code>color</code> optional) or just the keys, <code>['y2025', 'y2026']</code>; bars are grouped (or <code>stacked</code>), and the legend shows the series"
+            },
+            {
+              "name": "show-grid",
+              "type": "boolean",
+              "default": "true",
+              "description": "Bars, lines and areas: grid lines at the value axis' steps, on the back wall in 3d"
+            },
+            {
+              "name": "show-legend",
+              "type": "boolean",
+              "default": "true",
+              "description": "The legend below the plot, for pies, bars with <code>vary-colors</code> and charts with <code>series</code>"
+            },
+            {
+              "name": "show-points",
+              "type": "boolean",
+              "default": "true",
+              "description": "Lines and areas: a dot on every point; the hovered category's always show"
+            },
+            {
+              "name": "show-values",
+              "type": "boolean",
+              "default": "false",
+              "description": "Bars: the value at each bar's end (stacked: inside the segment, where it fits); pies: the share inside each slice (from 4%); lines without series: the value above each point"
+            },
+            {
+              "name": "smooth",
+              "type": "boolean",
+              "default": "false",
+              "description": "Lines and areas: curves through the points instead of straight segments"
+            },
+            {
+              "name": "stacked",
+              "type": "boolean",
+              "default": "false",
+              "description": "With <code>series</code>: the series' values on top of each other, bars as stacked segments, areas as layers"
+            },
+            {
+              "name": "three-d",
+              "type": "boolean",
+              "default": "false",
+              "description": "Draws the bars as boxes and the pie as a tilted disc"
+            },
+            {
+              "name": "tilt",
+              "type": "number",
+              "default": "55",
+              "description": "3d pies: the viewing angle in degrees, 0 from straight above"
+            },
+            {
+              "name": "toggle-legend",
+              "type": "boolean",
+              "default": "false",
+              "description": "The legend's entries become toggle buttons that hide and show their bars, slices or series (pies share out the shown ones); hidden ones stay in the legend, faded, and keep their colors"
+            },
+            {
+              "name": "tooltip",
+              "type": "boolean",
+              "default": "true",
+              "description": "A tooltip with the label and value (all series' values on lines and areas) of the hovered or focused item; turn it off to show them elsewhere through the <code>hover</code> event; gauges have none"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "default": "'bar'",
+              "description": "<code>bar</code>, <code>line</code>, <code>area</code>, <code>pie</code> or <code>gauge</code> (one value on a 240° arc from <code>min</code> to <code>max</code>)"
+            },
+            {
+              "name": "value-title",
+              "type": "string",
+              "description": "Bars, lines and areas: a title along the value axis, e.g. <code>Revenue (k€)</code>"
+            },
+            {
+              "name": "vary-colors",
+              "type": "boolean",
+              "default": "false",
+              "description": "Bars without <code>series</code>: a palette color per bar, with a legend (pies always vary them)"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "default": "'100%'",
+              "description": "Component width in any CSS unit"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "hover",
+                "description": "Emitted with <code>{ item, index, label, value, percent, series, values }</code> (<code>series</code> the bar's series; lines and areas: <code>values</code>, every series' <code>{ series, value }</code> of the category) when another bar, slice or category is hovered or focused, and with <code>null</code> when none is"
+              },
+              {
+                "name": "select",
+                "description": "Emitted with the same object when a bar, slice or category is clicked or chosen with Enter/Space"
+              },
+              {
+                "name": "update:hiddenItems",
+                "description": "Emitted on updating the <code>v-model:hidden-items</code>"
+              },
+              {
+                "name": "update:hiddenSeries",
+                "description": "Emitted on updating the <code>v-model:hidden-series</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "tooltip",
+              "description": "The tooltip's content, with <code>{ item, index, label, value, percent, series, values }</code> (<code>series</code> the bar's series; lines and areas: <code>values</code>, every series' <code>{ series, value }</code> of the category)"
             }
           ]
         },
@@ -12104,20 +12333,77 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcSparklines"
           },
-          "description": "The sparklines <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> can be used to create simple graphs, such as GitHub's contribution chart.",
+          "description": "The sparklines <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> draws a small, word-sized line chart of a series of numbers, for trends in stat cards, tables and dashboards; for pie, donut and bar charts with axes and a legend, use the <a href=\"https://bcq-ui.brandcompete.com/ui/chart/\">chart</a>. The line keeps its thickness at any size, takes a theme or CSS color, and can have a fading fill, dots on chosen points and a fixed scale. With <code>interactive</code>, hovering, touching or the arrow keys show a point's value and label in a tooltip. Screen readers hear a summary, and it downloads as PNG, JPEG or SVG.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/sparklines/",
           "props": [
             {
               "name": "color",
               "type": "string",
-              "default": "'#ababab'",
-              "description": "Line color, any supported CSS <a href='https://bcq-ui.brandcompete.com/content/colors/'>color</a> values (hex, named, rgb(0), hsl(a), etc.)"
+              "default": "'primary'",
+              "description": "Line color: a theme color (<code>primary</code>, <code>success</code>, ...), which follows the light and dark theme, or any CSS <a href='https://bcq-ui.brandcompete.com/content/colors/'>color</a> value (hex, named, rgb(a), hsl(a), etc.)"
+            },
+            {
+              "name": "fill",
+              "type": "boolean",
+              "default": "false",
+              "description": "Fills the area under the line with the color, fading out downwards"
+            },
+            {
+              "name": "fill-opacity",
+              "type": "number",
+              "default": "0.3",
+              "description": "The opacity of the fill at the top"
+            },
+            {
+              "name": "format",
+              "type": "(...args: any[]) => any",
+              "description": "<code>(value, index) => text</code> for the values in the tooltip and for screen readers, e.g. currencies or units"
             },
             {
               "name": "height",
               "type": "string",
               "default": "'128px'",
               "description": "Component height in any suitable CSS unit"
+            },
+            {
+              "name": "interactive",
+              "type": "boolean",
+              "default": "false",
+              "description": "Hovering, touching or the arrow keys highlight the nearest point with a guide line, a dot and a tooltip with its value; adds the <code>hover</code> and <code>select</code> events"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over <code>{ summary: '{count} values from {min} to {max}, the last one {last}', empty: 'No data', point: 'Value {index} of {count}: {value}', pointLabeled: '{label}: {value}', hint: 'Use the arrow keys to read the values' }</code>: <code>summary</code> names the chart for screen readers, <code>point</code>/<code>pointLabeled</code> are announced while the arrow keys move, <code>hint</code> describes the keys"
+            },
+            {
+              "name": "marker-size",
+              "type": "number",
+              "default": "6",
+              "description": "The diameter of the marker dots in pixels"
+            },
+            {
+              "name": "markers",
+              "type": "string",
+              "default": "'none'",
+              "description": "Dots on points: <code>none</code>, <code>last</code>, <code>minmax</code> (the lowest and highest value) or <code>all</code>"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "description": "The top of the scale; the highest value by default. Set <code>min</code> and <code>max</code> to compare several sparklines on the same scale"
+            },
+            {
+              "name": "min",
+              "type": "number",
+              "description": "The bottom of the scale; the lowest value by default"
+            },
+            {
+              "name": "point-labels",
+              "type": "any[]",
+              "default": "[]",
+              "description": "A label per series entry, e.g. dates, shown in the tooltip and read by screen readers"
             },
             {
               "name": "series",
@@ -12132,10 +12418,34 @@
               "description": "Line width in pixels, the same along the whole line"
             },
             {
+              "name": "tooltip",
+              "type": "boolean",
+              "default": "true",
+              "description": "With <code>interactive</code>, shows the highlighted value in a tooltip; turn it off to show it elsewhere through the <code>hover</code> event"
+            },
+            {
               "name": "width",
               "type": "string",
               "default": "'100%'",
               "description": "Component width in any suitable CSS unit"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "hover",
+                "description": "With <code>interactive</code>, emitted with <code>{ value, index, label }</code> when another point is highlighted or the highlighted one gets a new value, and with <code>null</code> when none is"
+              },
+              {
+                "name": "select",
+                "description": "With <code>interactive</code>, emitted with <code>{ value, index, label }</code> when a point is clicked or chosen with Enter/Space"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "tooltip",
+              "description": "The tooltip's content, with <code>{ value, index, label }</code>"
             }
           ]
         },

@@ -64,10 +64,8 @@ Noted on 2026-12-22. Marketing and PR are a company decision; this is the materi
 
 - Tests and a CI badge (section 1): "no test suite" is the first thing experienced developers look for.
 - A real demo app, e.g. the HR back office (`ideas/hr-backoffice-app.md`), so it is more than a component gallery.
-- Done (2026-12-22): the comparison page, `/getting-started/comparison` (Vuetify, PrimeVue, Naive UI, Element Plus,
-  Quasar; facts from npm and the libraries' docs, bundle sizes measured with the same 8-component app). Redo the numbers
-  for new major versions; PrimeVue 5 is no longer MIT (PrimeUI License). Each library now has an `llms.txt`, so AI docs
-  alone don't set Becquerel apart: the reference inside the package does.
+- Removed (2026-12-23): the library comparison page (`/getting-started/comparison`, from 3.28.0). Each big library
+  now has an `llms.txt` too, so AI docs alone don't set Becquerel apart: the reference inside the package does.
 
 **Where to announce it:**
 
@@ -92,7 +90,6 @@ with a bundled copy as the fallback; five tools (`list_components`, `get_compone
 
 **Follow-ups:**
 
-- Publish it with the next library release, then update the comparison page's "MCP server" cell if anything changed.
 - create-becquerel: an `.mcp.json` in new projects (so Claude Code finds the server by itself) and a line in the
   template's `AGENTS.md` for other agents; only once the package is on npm.
 - `check_template`: slot names (`#name`/`v-slot:name`, web-types has the slots), the library's directives (names

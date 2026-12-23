@@ -1,6 +1,6 @@
 {
   "meta": {
-    "pageTitle": "componentName for Vue3",
+    "pageTitle": "componentName for Vue 3",
     "tags": [],
     "keywords": [],
     "links": []

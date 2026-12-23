@@ -22,7 +22,7 @@ const methods = {
       })
     },
     removeForVue (string) {
-      return string.replace(' for Vue3', '')
+      return string.replace(' for Vue 3', '')
     },
     htmlToEntity (html) {
       return html

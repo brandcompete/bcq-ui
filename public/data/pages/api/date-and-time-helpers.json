@@ -1,6 +1,6 @@
 {
   "meta": {
-    "pageTitle": "Date and Time Helpers for Vue3",
+    "pageTitle": "Date and Time Helpers for Vue 3",
     "keywords": [
       "date", "time", "formatDate", "parseDate", "formatTime", "parseTime", "localeFormat", "date format", "locale", "iso date", "week number", "relative time", "formatRelativeTime", "time ago", "date utilities", "no date library"
     ],

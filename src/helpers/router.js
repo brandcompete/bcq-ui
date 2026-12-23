@@ -18,7 +18,6 @@ const PageBcRoadmap = () => import('../pages/getting-started/roadmap.vue')
 const PageBcProjectConfigurator = () => import('../pages/getting-started/project-configurator.vue')
 const PageBcAiAssistants = () => import('../pages/getting-started/ai-assistants.vue')
 const PageBcMcpServer = () => import('../pages/getting-started/mcp-server.vue')
-const PageBcComparison = () => import('../pages/getting-started/comparison.vue')
 
 // content
 const PageBcApp = () => import('../pages/content/app.vue')
@@ -57,6 +56,7 @@ const PageBcBtnGroup = () => import('../pages/ui/btn-group.vue')
 const PageBcCalendar = () => import('../pages/ui/calendar.vue')
 const PageBcCard = () => import('../pages/ui/card.vue')
 const PageBcCarousel = () => import('../pages/ui/carousel.vue')
+const PageBcChart = () => import('../pages/ui/chart.vue')
 const PageBcChatMessage = () => import('../pages/ui/chat-message.vue')
 const PageBcChip = () => import('../pages/ui/chip.vue')
 const PageBcCircularProgress = () => import('../pages/ui/circular-progress.vue')
@@ -212,14 +212,6 @@ const routes = [{
   icon: 'server-network',
   name: 'PageBcMcpServer',
   meta: meta.mcpServer
-}, {
-  path: '/getting-started/comparison',
-  component: PageBcComparison,
-  render: true,
-  category: 'getting-started',
-  icon: 'compare',
-  name: 'PageBcComparison',
-  meta: meta.comparison
 }, {
   path: '/content/app',
   component: PageBcApp,
@@ -605,6 +597,14 @@ const routes = [{
   icon: 'view-carousel',
   name: 'PageBcCarousel',
   meta: meta.carousel
+}, {
+  path: '/ui/chart',
+  component: PageBcChart,
+  render: true,
+  category: 'ui',
+  icon: 'chart-bar',
+  name: 'PageBcChart',
+  meta: meta.chart
 }, {
   path: '/ui/chat-message',
   component: PageBcChatMessage,

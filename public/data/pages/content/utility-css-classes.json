@@ -7,6 +7,20 @@
       "margin",
       "width",
       "height",
+      "flex-direction",
+      "flex-wrap",
+      "flex",
+      "flex-grow",
+      "gap",
+      "order",
+      "justify-content",
+      "align-content",
+      "align-items",
+      "align-self",
+      "justify-self",
+      "place-items",
+      "place-content",
+      "responsive",
       "position",
       "visibility",
       "opacity",
@@ -31,6 +45,20 @@
       "margin",
       "width",
       "height",
+      "flex-direction",
+      "flex-wrap",
+      "flex",
+      "flex-grow",
+      "gap",
+      "order",
+      "justify-content",
+      "align-content",
+      "align-items",
+      "align-self",
+      "justify-self",
+      "place-items",
+      "place-content",
+      "responsive",
       "position",
       "visibility",
       "opacity",
@@ -232,6 +260,178 @@
           "max-h-28rem",
           "max-h-29rem",
           "max-h-30rem"
+        ]
+      },
+      "flex-direction": {
+        "items": [
+          "flex-row",
+          "flex-row-reverse",
+          "flex-column",
+          "flex-column-reverse"
+        ]
+      },
+      "flex-wrap": {
+        "items": [
+          "flex-wrap",
+          "flex-wrap-reverse",
+          "flex-nowrap"
+        ]
+      },
+      "flex": {
+        "items": [
+          "flex-1",
+          "flex-auto",
+          "flex-initial",
+          "flex-none"
+        ]
+      },
+      "flex-grow": {
+        "items": [
+          "flex-grow-0",
+          "flex-grow-1"
+        ]
+      },
+      "gap": {
+        "items": [
+          "gap-0",
+          "gap-1",
+          "gap-2",
+          "gap-3",
+          "gap-4",
+          "gap-5",
+          "gap-6",
+          "gap-7",
+          "gap-8",
+          "row-gap-0",
+          "row-gap-1",
+          "row-gap-2",
+          "row-gap-3",
+          "row-gap-4",
+          "row-gap-5",
+          "row-gap-6",
+          "row-gap-7",
+          "row-gap-8",
+          "column-gap-0",
+          "column-gap-1",
+          "column-gap-2",
+          "column-gap-3",
+          "column-gap-4",
+          "column-gap-5",
+          "column-gap-6",
+          "column-gap-7",
+          "column-gap-8"
+        ]
+      },
+      "order": {
+        "items": [
+          "-flex-order-1",
+          "flex-order-0",
+          "flex-order-1",
+          "flex-order-2",
+          "flex-order-3",
+          "flex-order-4",
+          "flex-order-5",
+          "flex-order-6",
+          "order-first",
+          "order-last"
+        ]
+      },
+      "justify-content": {
+        "items": [
+          "justify-content-start",
+          "justify-content-end",
+          "justify-content-center",
+          "justify-content-between",
+          "justify-content-around",
+          "justify-content-evenly"
+        ]
+      },
+      "align-content": {
+        "items": [
+          "align-content-start",
+          "align-content-end",
+          "align-content-center",
+          "align-content-between",
+          "align-content-around",
+          "align-content-evenly"
+        ]
+      },
+      "align-items": {
+        "items": [
+          "align-items-stretch",
+          "align-items-start",
+          "align-items-center",
+          "align-items-end",
+          "align-items-baseline"
+        ]
+      },
+      "align-self": {
+        "items": [
+          "align-self-auto",
+          "align-self-stretch",
+          "align-self-start",
+          "align-self-center",
+          "align-self-end",
+          "align-self-baseline"
+        ]
+      },
+      "justify-self": {
+        "items": [
+          "justify-self-auto",
+          "justify-self-start",
+          "justify-self-center",
+          "justify-self-end",
+          "justify-self-stretch"
+        ]
+      },
+      "place-items": {
+        "items": [
+          "place-items-start",
+          "place-items-center",
+          "place-items-end",
+          "place-items-stretch",
+          "place-items-baseline"
+        ]
+      },
+      "place-content": {
+        "items": [
+          "place-content-start",
+          "place-content-center",
+          "place-content-end",
+          "place-content-between",
+          "place-content-around",
+          "place-content-evenly",
+          "place-content-stretch"
+        ]
+      },
+      "responsive": {
+        "items": [
+          "md:hidden",
+          "md:block",
+          "md:flex",
+          "md:flex-row",
+          "md:flex-column",
+          "md:text-left",
+          "md:text-center",
+          "md:text-right",
+          "md:mt-0",
+          "md:mt-1",
+          "md:mt-2",
+          "md:mt-3",
+          "md:mt-4",
+          "md:mt-5",
+          "md:mt-6",
+          "md:mt-7",
+          "md:mt-8",
+          "md:mb-0",
+          "md:mb-1",
+          "md:mb-2",
+          "md:mb-3",
+          "md:mb-4",
+          "md:mb-5",
+          "md:mb-6",
+          "md:mb-7",
+          "md:mb-8"
         ]
       },
       "position": {

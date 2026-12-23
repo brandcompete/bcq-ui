@@ -1,3 +1,10 @@
+## [3.31.0] - 2026-12-23
+
+* bc-chart: new component, bar (vertical or horizontal, grouped or stacked), line, area, pie, donut and gauge charts drawn as SVG without a charting library, bars and pies also in 3D; series read from item keys, axis titles and min/max, a legend that hides and shows items or series, tooltips, keyboard navigation and screen reader names, and PNG, JPEG and SVG downloads with the page's web fonts embedded
+* bc-sparklines: interactive highlights the nearest point on hover, touch or the arrow keys with a tooltip (point-labels, format, a tooltip slot) and hover and select events; markers (last, minmax, all), fill, fixed scales through min and max; color takes theme colors (now primary by default), screen readers hear a summary of the values (labels), and download(), toBlob(), toDataURL() and toSVG() save it as PNG, JPEG or SVG
+* Utility classes: justify-self-*, order-first, order-last, place-items-* and place-content-*, and responsive variants (xs: to xl:) of hidden, block, flex, flex-row, flex-column, text-left/center/right and mt-*/mb-*
+* Docs: the library comparison page is removed
+
 ## [3.30.0] - 2026-12-23
 
 * bc-slider: the value tooltip follows the thumb; persistent-tooltip shows it all the time; vertical renders the slider upright (length sets its height); show-thumb="false" hides the thumb
@@ -329,7 +336,7 @@
 
 ## [3.0.0] - 2026-03-13
 
-Version 3.0.0 is a major update of Becquerel UI introducing support for Vue3 
+Version 3.0.0 is a major update of Becquerel UI introducing support for Vue 3 
 
 [//]: # (### Added)
 

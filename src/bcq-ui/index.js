@@ -17,6 +17,8 @@ import './styles/colors.css'
 import './styles/tooltip.css'
 import './styles/css-slider.css'
 import './styles/liquid-glass.css'
+// last: the responsive variants override the plain utility classes
+import './styles/responsive.css'
 import Installer from './components/bcq-ui.js'
 import * as components from './components'
 import { setAppDefaults } from './utils/defaults.js'

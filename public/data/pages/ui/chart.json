@@ -1,0 +1,137 @@
+{
+  "meta": {
+    "pageTitle": "Chart for Vue 3",
+    "tags": ["data"],
+    "keywords": [
+      "chart",
+      "pie chart",
+      "donut chart",
+      "bar chart",
+      "3d chart",
+      "svg",
+      "graph"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/chart.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/chart.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "types": ["bar", "line", "area", "pie", "gauge"],
+    "type": ["bar"],
+    "orientations": ["vertical", "horizontal"],
+    "orientation": ["vertical"],
+    "formats": ["png", "jpeg", "svg"],
+    "threeD": true,
+    "depth": 16,
+    "tilt": 55,
+    "innerRadius": 0,
+    "showValues": true,
+    "showGrid": true,
+    "varyColors": true,
+    "withSeries": false,
+    "stacked": false,
+    "smooth": false,
+    "axisTitles": false,
+    "series": [
+      { "key": "y2025", "label": "2025", "color": "info" },
+      { "key": "y2026", "label": "2026", "color": "success" }
+    ],
+    "gauge": [
+      { "label": "of 100 points", "value": 87 }
+    ],
+    "months": [
+      { "label": "Jan", "value": 42, "y2025": 35, "y2026": 42 },
+      { "label": "Feb", "value": 38, "y2025": 31, "y2026": 38 },
+      { "label": "Mar", "value": 51, "y2025": 40, "y2026": 51 },
+      { "label": "Apr", "value": 47, "y2025": 44, "y2026": 47 },
+      { "label": "May", "value": 63, "y2025": 49, "y2026": 63 },
+      { "label": "Jun", "value": 58, "y2025": 52, "y2026": 58 },
+      { "label": "Jul", "value": 71, "y2025": 57, "y2026": 71 },
+      { "label": "Aug", "value": 66, "y2025": 55, "y2026": 66 },
+      { "label": "Sep", "value": 54, "y2025": 50, "y2026": 54 },
+      { "label": "Oct", "value": 60, "y2025": 53, "y2026": 60 },
+      { "label": "Nov", "value": 74, "y2025": 61, "y2026": 74 },
+      { "label": "Dec", "value": 82, "y2025": 66, "y2026": 82 }
+    ],
+    "sources": [
+      { "label": "Search", "value": 4210 },
+      { "label": "Direct", "value": 2380 },
+      { "label": "Social", "value": 1460 },
+      { "label": "Referral", "value": 920 },
+      { "label": "Email", "value": 610 },
+      { "label": "Ads", "value": 340 }
+    ]
+  },
+  "documentation": {
+    "bc-chart": {
+      "props": {
+        "<code>v-model:</code>hidden-items": ["Array", false, "[]", "The indexes in <code>items</code> of the bars or slices left out; <code>toggle-legend</code> changes them"],
+        "<code>v-model:</code>hidden-series": ["Array", false, "[]", "The indexes in <code>series</code> of the series left out; <code>toggle-legend</code> changes them"],
+        "animated": ["Boolean", false, true, "Bars grow from the zero line, pies turn in, lines are drawn from the left and gauges fill after mounting; never under reduced motion"],
+        "category-title": ["String", false, "undefined", "Bars, lines and areas: a title along the category axis, e.g. <code>Month</code>"],
+        "colors": ["Array", false, "['info', 'success', 'caution', 'danger', 'discovery', 'secondary']", "The palette: theme colors, which follow the light and dark theme, or CSS colors; when there are more items or series than colors it repeats lighter. Series take one each; bars and lines without series the first one unless <code>vary-colors</code>"],
+        "depth": ["Number", false, 16, "With <code>three-d</code>: how deep the bars are, or how thick the pie is (px)"],
+        "format": ["Function", false, "undefined", "<code>(value, item) => text</code> for the values, the value axis (<code>item</code> undefined), the tooltip and screen readers; Intl.NumberFormat in the <code>locale</code> by default"],
+        "height": ["String", false, "'320px'", "The height of the plot in any CSS unit; the legend comes below it"],
+        "inner-radius": ["Number", false, 0, "Pies: the hole of a donut chart as a share of the radius, 0 to 0.9"],
+        "item-color": ["String", false, "'color'", "The item key of an item's own color (a theme or CSS color); bars and pies without <code>series</code>"],
+        "item-label": ["String", false, "'label'", "The item key of the label"],
+        "item-value": ["String", false, "'value'", "The item key of the value without <code>series</code> (with them every series names its own key); items without a number are left out, and pies also leave out zero and negative values"],
+        "items": ["Array", false, "[]", "The data, one object per bar, slice or point, e.g. <code>[{ label: 'Jan', value: 42 }, { label: 'Feb', value: 38, color: 'danger' }]</code>; with <code>series</code> each holds a value per series under the series' keys, e.g. <code>{ label: 'Jan', y2025: 35, y2026: 42 }</code>; gauges show the first one"],
+        "labels": ["Object", false, "{}", "Texts merged over <code>{ chart: 'Chart', empty: 'No data', legend: 'Legend', item: '{label}: {value}', itemPercent: '{label}: {value}, {percent}', itemSeries: '{series}, {label}: {value}', itemValues: '{label}: {values}', seriesValue: '{series} {value}', gauge: '{label}: {value} of {max}' }</code>: <code>chart</code> names the chart for screen readers (set it to its title), <code>legend</code> names the legend's buttons (with <code>toggle-legend</code>), the others name the bars, slices, points (<code>itemValues</code> lists a category's <code>seriesValue</code>s) and gauges"],
+        "locale": ["String", false, "undefined", "The language of the numbers; the browser's by default"],
+        "max": ["Number", false, "undefined", "The top of the value axis, e.g. 100 for percentages, rounded up from the highest value by default; gauges: the end of the range (100)"],
+        "min": ["Number", false, "undefined", "The bottom of the value axis; bars and areas include zero by default, lines fit their values; gauges: the start of the range (0)"],
+        "orientation": ["String", false, "'vertical'", "Bars: <code>vertical</code> (columns) or <code>horizontal</code>"],
+        "series": ["Array", false, "[]", "Bars, lines and areas: several values per item, <code>[{ key: 'y2025', label: '2025', color: 'info' }, ...]</code> (<code>key</code> the item key of the series' values, <code>label</code> and <code>color</code> optional) or just the keys, <code>['y2025', 'y2026']</code>; bars are grouped (or <code>stacked</code>), and the legend shows the series"],
+        "show-grid": ["Boolean", false, true, "Bars, lines and areas: grid lines at the value axis' steps, on the back wall in 3d"],
+        "show-legend": ["Boolean", false, true, "The legend below the plot, for pies, bars with <code>vary-colors</code> and charts with <code>series</code>"],
+        "show-points": ["Boolean", false, true, "Lines and areas: a dot on every point; the hovered category's always show"],
+        "show-values": ["Boolean", false, false, "Bars: the value at each bar's end (stacked: inside the segment, where it fits); pies: the share inside each slice (from 4%); lines without series: the value above each point"],
+        "smooth": ["Boolean", false, false, "Lines and areas: curves through the points instead of straight segments"],
+        "stacked": ["Boolean", false, false, "With <code>series</code>: the series' values on top of each other, bars as stacked segments, areas as layers"],
+        "three-d": ["Boolean", false, false, "Draws the bars as boxes and the pie as a tilted disc"],
+        "tilt": ["Number", false, 55, "3d pies: the viewing angle in degrees, 0 from straight above"],
+        "toggle-legend": ["Boolean", false, false, "The legend's entries become toggle buttons that hide and show their bars, slices or series (pies share out the shown ones); hidden ones stay in the legend, faded, and keep their colors"],
+        "tooltip": ["Boolean", false, true, "A tooltip with the label and value (all series' values on lines and areas) of the hovered or focused item; turn it off to show them elsewhere through the <code>hover</code> event; gauges have none"],
+        "type": ["String", false, "'bar'", "<code>bar</code>, <code>line</code>, <code>area</code>, <code>pie</code> or <code>gauge</code> (one value on a 240° arc from <code>min</code> to <code>max</code>)"],
+        "value-title": ["String", false, "undefined", "Bars, lines and areas: a title along the value axis, e.g. <code>Revenue (k€)</code>"],
+        "vary-colors": ["Boolean", false, false, "Bars without <code>series</code>: a palette color per bar, with a legend (pies always vary them)"],
+        "width": ["String", false, "'100%'", "Component width in any CSS unit"]
+      },
+      "slots": {
+        "tooltip": ["The tooltip's content, with <code>{ item, index, label, value, percent, series, values }</code> (<code>series</code> the bar's series; lines and areas: <code>values</code>, every series' <code>{ series, value }</code> of the category)"]
+      },
+      "events": {
+        "hover": ["Object", "Emitted with <code>{ item, index, label, value, percent, series, values }</code> (<code>series</code> the bar's series; lines and areas: <code>values</code>, every series' <code>{ series, value }</code> of the category) when another bar, slice or category is hovered or focused, and with <code>null</code> when none is"],
+        "select": ["Object", "Emitted with the same object when a bar, slice or category is clicked or chosen with Enter/Space"],
+        "update:hidden-items": ["Array", "Emitted on updating the <code>v-model:hidden-items</code>"],
+        "update:hidden-series": ["Array", "Emitted on updating the <code>v-model:hidden-series</code>"],
+        "default": ["Default", "Default JavaScript events"]
+      },
+      "methods": {
+        "download(fileName, format, scale, background)": ["Promise", "Saves the chart with its legend as a file: <code>png</code> (the default), <code>jpeg</code> or <code>svg</code>, the images at <code>scale</code> times the size on the page (2); <code>background</code> a CSS color, transparent by default (jpeg: the theme's background); the page's web fonts are embedded, from stylesheets of the same origin"],
+        "toBlob(format, scale, background)": ["Promise", "The chart as a Blob, e.g. for an upload"],
+        "toDataURL(format, scale, background)": ["Promise", "The chart as a data URL"],
+        "toggleItem(index)": ["undefined", "Hides or shows the item at that index in <code>items</code>, as a legend click does"],
+        "toggleSeries(index)": ["undefined", "Hides or shows the series at that index in <code>series</code>, as a legend click does"],
+        "toSVG(background, css)": ["String", "The chart as svg markup, its look inlined, so it shows the same outside the page; <code>css</code> goes in its style element (web fonts are only embedded by the other methods, which are asynchronous)"]
+      }
+    }
+  }
+}

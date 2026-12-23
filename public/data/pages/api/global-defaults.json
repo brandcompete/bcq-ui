@@ -1,6 +1,6 @@
 {
   "meta": {
-    "pageTitle": "Global Defaults for Vue3",
+    "pageTitle": "Global Defaults for Vue 3",
     "keywords": [
       "defaults", "global defaults", "app.use", "options", "locale", "translation", "i18n", "labels", "rule messages", "validation messages", "BcqDefaults", "configuration", "theme defaults"
     ],

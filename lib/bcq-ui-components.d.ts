@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue3 v3.30.0
+ * Becquerel UI for Vue 3 v3.31.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -652,6 +652,62 @@ export interface BcCarouselProps {
 }
 export interface BcCarouselSlideProps {
   label?: string
+}
+export interface BcChartProps {
+  /** @default true */
+  animated?: boolean
+  categoryTitle?: string
+  colors?: any[]
+  /** @default 16 */
+  depth?: number
+  format?: (...args: any[]) => any
+  /** @default '320px' */
+  height?: string
+  hiddenItems?: any[]
+  hiddenSeries?: any[]
+  /** @default 0 */
+  innerRadius?: number
+  /** @default 'color' */
+  itemColor?: string
+  /** @default 'label' */
+  itemLabel?: string
+  /** @default 'value' */
+  itemValue?: string
+  items?: any[]
+  labels?: Record<string, any>
+  locale?: string
+  max?: number
+  min?: number
+  /** @default 'vertical' */
+  orientation?: string
+  series?: any[]
+  /** @default true */
+  showGrid?: boolean
+  /** @default true */
+  showLegend?: boolean
+  /** @default true */
+  showPoints?: boolean
+  /** @default false */
+  showValues?: boolean
+  /** @default false */
+  smooth?: boolean
+  /** @default false */
+  stacked?: boolean
+  /** @default false */
+  threeD?: boolean
+  /** @default 55 */
+  tilt?: number
+  /** @default false */
+  toggleLegend?: boolean
+  /** @default true */
+  tooltip?: boolean
+  /** @default 'bar' */
+  type?: string
+  valueTitle?: string
+  /** @default false */
+  varyColors?: boolean
+  /** @default '100%' */
+  width?: string
 }
 export interface BcChatMessageProps {
   avatar?: string
@@ -2977,13 +3033,30 @@ export interface BcSnackbarProps {
   zIndex?: number
 }
 export interface BcSparklinesProps {
-  /** @default '#ababab' */
+  /** @default 'primary' */
   color?: string
+  /** @default false */
+  fill?: boolean
+  /** @default 0.3 */
+  fillOpacity?: number
+  format?: (...args: any[]) => any
   /** @default '128px' */
   height?: string
+  /** @default false */
+  interactive?: boolean
+  labels?: Record<string, any>
+  /** @default 6 */
+  markerSize?: number
+  /** @default 'none' */
+  markers?: string
+  max?: number
+  min?: number
+  pointLabels?: any[]
   series?: any[]
   /** @default 2 */
   strokeWidth?: number
+  /** @default true */
+  tooltip?: boolean
   /** @default '100%' */
   width?: string
 }
@@ -3939,6 +4012,7 @@ export interface BcqComponentDefaults {
   BcCardTitle?: Partial<BcCardTitleProps>
   BcCarousel?: Partial<BcCarouselProps>
   BcCarouselSlide?: Partial<BcCarouselSlideProps>
+  BcChart?: Partial<BcChartProps>
   BcChatMessage?: Partial<BcChatMessageProps>
   BcChatTyping?: Partial<BcChatTypingProps>
   BcCheckbox?: Partial<BcCheckboxProps>
@@ -4114,6 +4188,12 @@ declare module 'vue' {
       'onUpdate:slide'?: (...args: any[]) => any
     }>
     BcCarouselSlide: DefineComponent<BcCarouselSlideProps>
+    BcChart: DefineComponent<BcChartProps & {
+      onHover?: (...args: any[]) => any
+      onSelect?: (...args: any[]) => any
+      'onUpdate:hiddenItems'?: (...args: any[]) => any
+      'onUpdate:hiddenSeries'?: (...args: any[]) => any
+    }>
     BcChatMessage: DefineComponent<BcChatMessageProps & {
       onAvatarClick?: (...args: any[]) => any
       onRetry?: (...args: any[]) => any
@@ -4349,7 +4429,10 @@ declare module 'vue' {
       'onUpdate:value'?: (...args: any[]) => any
     }>
     BcSnackbar: DefineComponent<BcSnackbarProps>
-    BcSparklines: DefineComponent<BcSparklinesProps>
+    BcSparklines: DefineComponent<BcSparklinesProps & {
+      onHover?: (...args: any[]) => any
+      onSelect?: (...args: any[]) => any
+    }>
     BcSpeedDial: DefineComponent<BcSpeedDialProps>
     BcSplitBtn: DefineComponent<BcSplitBtnProps & {
       'onUpdate:value'?: (...args: any[]) => any
@@ -4485,6 +4568,7 @@ export declare const BcCardText: GlobalComponents['BcCardText']
 export declare const BcCardTitle: GlobalComponents['BcCardTitle']
 export declare const BcCarousel: GlobalComponents['BcCarousel']
 export declare const BcCarouselSlide: GlobalComponents['BcCarouselSlide']
+export declare const BcChart: GlobalComponents['BcChart']
 export declare const BcChatMessage: GlobalComponents['BcChatMessage']
 export declare const BcChatTyping: GlobalComponents['BcChatTyping']
 export declare const BcCheckbox: GlobalComponents['BcCheckbox']

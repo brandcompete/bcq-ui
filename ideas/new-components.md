@@ -58,7 +58,7 @@ sidebar opens, to the left for the right one.
 - **Accessibility**: while pushed, the visible part of the content is `inert` and a click on it closes the sidebar,
   as the floating blocker does.
 
-### 5.2 `<bc-grid>`, `<bc-grid-col>` and the flex utilities
+### 5.2 `<bc-grid>` and `<bc-grid-col>`
 
 Noted on 2026-12-22, after moving every demo toolbar onto `<bc-grid>` (one `<bc-grid-col>` per control, all five
 sizes, `p-1`, `align-content-end` for a checkbox beside a labeled field).
@@ -83,12 +83,10 @@ sizes, `p-1`, `align-content-end` for a checkbox beside a labeled field).
 - **`span="auto"`**: as wide as the content, what `fixed` does under a less obvious name.
 - **Hidden per size** (`hidden-xs`-style), to drop a column on phones.
 
-**Flex utilities (`flexbox.css`)**
+**Done (2026-12-23)**: the flex utilities (`justify-self-*`, `order-first`/`order-last`, `place-items-*`,
+`place-content-*`) and the first responsive utilities (`responsive.css`: `{size}:hidden|block|flex`,
+`{size}:flex-row|flex-column`, `{size}:text-left|center|right`, `{size}:mt-*|mb-*`); more only when there is a use.
 
-- `justify-self-*`, `order-first`/`order-last`, `place-items-*`/`place-content-*`.
-- **Responsive variants**: only the grid columns have `xs:` to `xl:` classes today; flex, display (`hidden`, `block`)
-  and spacing have none (why a checkbox's `mt-4` couldn't be limited to large screens). Start small to keep the CSS
-  size down: `{size}:hidden`, `{size}:flex`, `{size}:flex-column`, `{size}:text-left|center`, `{size}:mt-*|mb-*`.
-
-**Order**: responsive offsets, `order` and `align` on columns; then the responsive utilities. Changes to the grid
+**Order**: responsive offsets, `order` and `align` on columns (`order-first`/`order-last` exist now). Changes to the grid
 reach every app using it: keep today's defaults and list them in the release notes.
+

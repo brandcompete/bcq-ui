@@ -1,4 +1,4 @@
-The Vue3 UI library developed by us at <a rel="noopener" href="https://www.brandcompete.com/" target="_blank">brandcompete GmbH</a> 
+The Vue 3 UI library developed by us at <a rel="noopener" href="https://www.brandcompete.com/" target="_blank">brandcompete GmbH</a> 
 provides a comprehensive and growing set of tools for building modern, consistent user interfaces. It includes a continuously 
 expanding collection of ready-to-use <a href="/ui" v-link>UI components</a>, flexible <a href="/forms" v-link>form controls</a>, 
 and versatile <a href="/content" v-link>layout elements</a>. In addition, the library offers practical <a href="/directives" v-link>directives</a>, 

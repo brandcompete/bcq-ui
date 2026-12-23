@@ -14,7 +14,7 @@
           <bc-icon :name="$icons.arrowRight" />
         </router-link>
         <img ref="logo" src="/images/icons/logo.svg" alt="" :class="[`${baseCss}-logo`, 'block', 'm-auto', 'mb-3']" />
-        <h1 id="page-heading" tabindex="-1" :class="[`${baseCss}-title`, 'font-bold', 'm-0']">{{ getConfig.appName.replace(' for Vue3', '') }}</h1>
+        <h1 id="page-heading" tabindex="-1" :class="[`${baseCss}-title`, 'font-bold', 'm-0']">{{ getConfig.appName.replace(' for Vue 3', '') }}</h1>
         <p :class="[`${baseCss}-tagline`, 'font-semibold', 'mt-2', 'mb-3']">{{ getLang.homePage.tagline }}</p>
         <p :class="[`${baseCss}-intro`, 'm-auto', 'mb-5', 'opacity-80']">{{ getLang.homePage.intro(componentCount, pageCount('forms'), directiveCount) }}</p>
         <bc-container :class="[`${baseCss}-actions`, 'mb-5']">
@@ -102,7 +102,7 @@
                 </bc-avatar-group>
               </bc-container>
             </bc-container>
-            <bc-sparklines :series="series" :color="sparklineColor" :stroke-width="3" height="120px" :class="['mt-2', 'cursor-pointer']" @click="shuffleSeries" />
+            <bc-sparklines :series="series" :color="sparklineColor" :stroke-width="3" height="120px" fill :class="['mt-2', 'cursor-pointer']" @click="shuffleSeries" />
             <bc-container :class="['flex', 'align-items-center', 'justify-content-between', 'flex-wrap', 'mt-2']">
               <bc-rating v-model:value="rating" half-increments :icons-size="1.5" :label="getLang.homePage.rating" />
               <bc-container :class="['flex', 'flex-wrap', `${baseCss}-chips`]">
@@ -173,6 +173,34 @@
             </bc-data-table>
             <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.tableSelected(tableSelected.length) }}</p>
           </bc-card>
+          <!-- the charts, three per row in a grid of their own: a 3d donut and 3d bars (a palette color each, the accent
+               first), lines, stacked areas and bars, a gauge; the legends toggle the items or series -->
+          <bc-container :class="[`${baseCss}-charts`]">
+            <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
+              <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.pieChartTitle }}</h3>
+              <bc-chart type="pie" :items="getLang.homePage.pieChartItems" :colors="chartColors" :inner-radius="0.45" :labels="{ chart: getLang.homePage.pieChartTitle }" height="240px" three-d show-values toggle-legend />
+            </bc-card>
+            <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
+              <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.barChartTitle }}</h3>
+              <bc-chart :items="getLang.homePage.barChartItems" :colors="chartColors" :labels="{ chart: getLang.homePage.barChartTitle }" height="240px" three-d show-values toggle-legend vary-colors />
+            </bc-card>
+            <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
+              <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.lineChartTitle }}</h3>
+              <bc-chart type="line" :items="getLang.homePage.lineChartItems" :series="getLang.homePage.lineChartSeries" :colors="chartColors" :labels="{ chart: getLang.homePage.lineChartTitle }" height="240px" smooth toggle-legend />
+            </bc-card>
+            <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
+              <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.areaChartTitle }}</h3>
+              <bc-chart type="area" :items="getLang.homePage.areaChartItems" :series="getLang.homePage.areaChartSeries" :colors="chartColors" :labels="{ chart: getLang.homePage.areaChartTitle }" height="240px" stacked toggle-legend />
+            </bc-card>
+            <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
+              <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.stackedChartTitle }}</h3>
+              <bc-chart :items="getLang.homePage.areaChartItems" :series="getLang.homePage.areaChartSeries" :colors="chartColors" :labels="{ chart: getLang.homePage.stackedChartTitle }" height="240px" stacked show-values toggle-legend />
+            </bc-card>
+            <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
+              <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.gaugeChartTitle }}</h3>
+              <bc-chart type="gauge" :items="getLang.homePage.gaugeChartItems" :colors="chartColors" :labels="{ chart: getLang.homePage.gaugeChartTitle }" height="240px" />
+            </bc-card>
+          </bc-container>
           <!-- a macOS window (working traffic lights) around a file tree; maximized, it takes the whole row -->
           <bc-card :class="[`${baseCss}-tile`, `${baseCss}-window-tile`, finder.maximized ? `${baseCss}-tile-full` : null, 'p-3']" elevation="none">
             <bc-container v-if="finder.open" :class="[`${baseCss}-window`, 'overflow-hidden']">
@@ -444,7 +472,7 @@ import PageMarquee from '../components/page-marquee/index.vue'
 const PARTICLE_COLORS = ['#42d392', '#5f8bef']
 const NEUTRAL_ACCENTS = ['primary', 'secondary']
 
-// the sparkline's color per UI color (it takes CSS colors, not UI color names); primary (black or white) gets the logo's green
+// the sparkline's color per UI color: the brand's shades, and the logo's green instead of primary's black or white
 const SPARKLINE_COLORS = {
   primary: '#42d392',
   secondary: '#8a8a8a',
@@ -606,6 +634,10 @@ export default {
     // every UI color of the library
     accentItems () {
       return this.getUiColors
+    },
+    // the charts' palette: the accent, then the other UI colors
+    chartColors () {
+      return [this.accent, ...this.getUiColors.filter(color => color !== this.accent && color !== 'secondary')]
     },
     sparklineColor () {
       return SPARKLINE_COLORS[this.accent]
@@ -1251,6 +1283,31 @@ export default {
 @media (max-width: 960px)
 {
   .home .home-bento-wide
+  {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* the charts: a full row of their own, three per row, two on medium screens, one on narrow ones */
+.home .home-charts
+{
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1200px)
+{
+  .home .home-charts
+  {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px)
+{
+  .home .home-charts
   {
     grid-template-columns: minmax(0, 1fr);
   }

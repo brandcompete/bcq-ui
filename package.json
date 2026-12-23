@@ -1,6 +1,6 @@
 {
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.30.0",
+  "version": "3.31.0",
   "license": "MIT",
   "type": "module",
   "private": false,
@@ -38,8 +38,8 @@
   "peerDependencies": {
     "vue": "^3.5.26"
   },
-  "appName": "Becquerel UI for Vue3",
-  "description": "The Vue3 UI library developed by us at brandcompete GmbH provides a comprehensive and growing set of tools for building modern, consistent user interfaces",
+  "appName": "Becquerel UI for Vue 3",
+  "description": "The Vue 3 UI library developed by us at brandcompete GmbH provides a comprehensive and growing set of tools for building modern, consistent user interfaces",
   "vendor": "brandcompete GmbH",
   "vendorUrl": "https://brandcompete.com/",
   "themeColor": "#212121",

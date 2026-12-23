@@ -1,6 +1,6 @@
 # ***************************************************************************************
 #     File:       /docker-compose.yaml
-#     Project:    brandcompete - Becquerel UI for Vue3 (https://bcq-ui.brandcompete.com)
+#     Project:    brandcompete - Becquerel UI for Vue 3 (https://bcq-ui.brandcompete.com)
 #     Purpose:    Documentation / demo site of the bcq-ui library: the Vite build served by nginx.
 #     History:    23.11.2026 - enabled Traefik, included basic auth, removed port
 #

@@ -125,8 +125,6 @@ const en = {
   twelveColumnGrid: '12 Column Grid',
   responsiveGrid: 'Responsive Grid (Resize the Viewport)',
   gridGutterAndAlignment: 'Gutter and Alignment',
-  comparisonAtAGlance: 'At a glance (npm registry and the libraries\' docs, 2026-12-22)',
-  comparisonBundleSize: 'Bundle size: the same app with 8 components, gzipped',
   gridGeneratedCode: 'Generated code',
   gridAddRow: 'add row',
   gridAddBox: 'add box',
@@ -459,6 +457,55 @@ const en = {
     ],
     editorTitle: 'Rich text editor',
     editorHtml: '<h3>Release notes</h3><p>Select some text and try the toolbar: <b>bold</b>, <i>italic</i>, <span style="color: #42d392;">colors</span>, lists, links and more. Switch to <b>HTML</b> below to see the markup.</p><ul><li>Undo and redo</li><li>Fonts, sizes and styles</li><li>Fullscreen and print</li></ul>',
+    pieChartTitle: 'Traffic sources, 3D donut',
+    pieChartItems: [
+      { label: 'Search', value: 4210 },
+      { label: 'Direct', value: 2380 },
+      { label: 'Social', value: 1460 },
+      { label: 'Referral', value: 920 },
+      { label: 'Email', value: 610 }
+    ],
+    barChartTitle: 'Revenue per quarter (k€), 3D bars',
+    barChartItems: [
+      { label: 'Q1', value: 131 },
+      { label: 'Q2', value: 168 },
+      { label: 'Q3', value: 191 },
+      { label: 'Q4', value: 216 },
+      { label: 'Q1 \'27', value: 238 }
+    ],
+    lineChartTitle: 'Active users (k), lines',
+    lineChartSeries: [
+      { key: 'web', label: 'Web' },
+      { key: 'mobile', label: 'Mobile' }
+    ],
+    lineChartItems: [
+      { label: 'Mon', web: 12.4, mobile: 8.1 },
+      { label: 'Tue', web: 14.2, mobile: 9.6 },
+      { label: 'Wed', web: 13.1, mobile: 11.2 },
+      { label: 'Thu', web: 16.8, mobile: 12.5 },
+      { label: 'Fri', web: 15.3, mobile: 14.9 },
+      { label: 'Sat', web: 9.7, mobile: 16.4 },
+      { label: 'Sun', web: 8.9, mobile: 15.1 }
+    ],
+    areaChartTitle: 'Support tickets per channel, stacked areas',
+    stackedChartTitle: 'Support tickets per channel, stacked bars',
+    areaChartSeries: [
+      { key: 'email', label: 'Email' },
+      { key: 'chat', label: 'Chat' },
+      { key: 'phone', label: 'Phone' }
+    ],
+    areaChartItems: [
+      { label: 'Jan', email: 42, chat: 28, phone: 15 },
+      { label: 'Feb', email: 38, chat: 34, phone: 14 },
+      { label: 'Mar', email: 45, chat: 41, phone: 12 },
+      { label: 'Apr', email: 40, chat: 47, phone: 11 },
+      { label: 'May', email: 36, chat: 55, phone: 10 },
+      { label: 'Jun', email: 33, chat: 61, phone: 9 }
+    ],
+    gaugeChartTitle: 'Uptime score, gauge',
+    gaugeChartItems: [
+      { label: 'of 100 points', value: 87 }
+    ],
     tableTitle (rows) {
       return `${rows.toLocaleString('en-US')} rows, virtual scrolling`
     },

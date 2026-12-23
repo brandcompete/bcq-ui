@@ -1,6 +1,6 @@
 {
   "meta": {
-    "pageTitle": "Event Bus for Vue3",
+    "pageTitle": "Event Bus for Vue 3",
     "keywords": [
       "event bus", "emitter", "this.$emitter", "mitt", "createEmitter", "events", "pub sub", "publish subscribe", "wildcard", "snackbar message", "show notification", "show tooltip"
     ],

@@ -1,5 +1,5 @@
 {
-  "version": "3.30.0",
+  "version": "3.31.0",
   "site": "https://bcq-ui.brandcompete.com/",
   "pages": [
     {
@@ -441,11 +441,25 @@
       "url": "https://bcq-ui.brandcompete.com/ui/carousel/"
     },
     {
+      "file": "chart.md",
+      "title": "Chart",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-chart"
+      ],
+      "summary": "The chart component draws bar, line, area, pie, donut and gauge charts as SVG, with no charting library; for a small trend line inside text or a stat card, use the sparklines.",
+      "url": "https://bcq-ui.brandcompete.com/ui/chart/"
+    },
+    {
       "file": "chat-message.md",
       "title": "Chat Message",
       "category": "ui",
       "tags": [
-        "data"
+        "data",
+        "ai"
       ],
       "components": [
         "bc-chat-message",
@@ -977,7 +991,7 @@
       "components": [
         "bc-sparklines"
       ],
-      "summary": "The sparklines component can be used to create simple graphs, such as GitHub's contribution chart.",
+      "summary": "The sparklines component draws a small, word-sized line chart of a series of numbers, for trends in stat cards, tables and dashboards; for pie, donut and bar charts with axes and…",
       "url": "https://bcq-ui.brandcompete.com/ui/sparklines/"
     },
     {

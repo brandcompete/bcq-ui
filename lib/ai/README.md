@@ -1,6 +1,6 @@
-# Becquerel UI 3.30.0: reference for AI coding assistants
+# Becquerel UI 3.31.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 135 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 136 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -129,6 +129,7 @@ app.use(BcqUi)
 - [Calendar](calendar.md) `bc-calendar`: The `calendar` component is an inline month view for picking a date, or with `range` a date range, bound with `v-model:value` as timezone-safe ISO strings (`'2026-12-02'`).
 - [Card](card.md) `bc-card`, `bc-card-title`, `bc-card-text`, `bc-card-actions`: The `card` component is a versatile component that can be used for anything from a panel to a static image.
 - [Carousel](carousel.md) `bc-carousel`, `bc-carousel-slide`: The `carousel` component shows its `<bc-carousel-slide>`s one at a time, or several side by side with `slides-per-view`, moving or fading between them.
+- [Chart](chart.md) `bc-chart`: The chart component draws bar, line, area, pie, donut and gauge charts as SVG, with no charting library; for a small trend line inside text or a stat card, use the sparklines.
 - [Chat Message](chat-message.md) `bc-chat-message`, `bc-chat-typing`: The `chat-message` component is one bubble of a chat or comment thread, for support widgets and AI assistants: received messages on the left, `sent` ones on the right.
 - [Chip](chip.md) `bc-chip`: Chips are compact elements that represent an input, attribute, or action.
 - [Circular Progress](circular-progress.md) `bc-circular-progress`: The `circular-progress` component is a ring version of the progressbar, for places too small for a bar: buttons, cards, list items or a loading overlay.
@@ -168,7 +169,7 @@ app.use(BcqUi)
 - [Scroll Progress](scroll-progress.md) `bc-scroll-progress`: The `scroll-progress` component is a thin bar showing how far a page has been read: the whole window, a scroll container, or only one element such as an article between its intro…
 - [Skeleton Loader](skeleton-loader.md) `bc-skeleton-loader`: Loader showing skeleton view while data is being loaded to improve UX.
 - [Snackbar](snackbar.md) `bc-snackbar`: A lightweight message with an action button which briefly displays at the bottom or top of the screen, sent from anywhere in the app through the event bus.
-- [Sparklines](sparklines.md) `bc-sparklines`: The sparklines component can be used to create simple graphs, such as GitHub's contribution chart.
+- [Sparklines](sparklines.md) `bc-sparklines`: The sparklines component draws a small, word-sized line chart of a series of numbers, for trends in stat cards, tables and dashboards; for pie, donut and bar charts with axes and…
 - [Speed Dial](speed-dial.md) `bc-speed-dial`: `Speed Dial` is a compact UI component that reveals a set of related actions when triggered, typically by a floating button.
 - [Split Button](split-btn.md) `bc-split-btn`: Our `split-button` is a Vue component that combines a primary action button with a secondary dropdown trigger.
 - [Splitter](splitter.md) `bc-splitter`, `bc-splitter-pane`: The `splitter` component shows panes side by side, or stacked with `horizontal`, with gutters between them that resize the panes by dragging or with the arrow keys.

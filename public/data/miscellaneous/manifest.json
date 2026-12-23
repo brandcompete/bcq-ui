@@ -1,7 +1,7 @@
 {
-  "name": "Becquerel UI for Vue3",
+  "name": "Becquerel UI for Vue 3",
   "short_name": "Becquerel UI",
-  "description": "The Vue3 UI library by brandcompete GmbH. We have a constantly growing collection of ready-to-use ui components, form controls and layout elements, useful directives, and a wide range of helpful typography and utility CSS classes. This website was built entirely with the library itself and serves as a complete reference, so start exploring now.",
+  "description": "The Vue 3 UI library by brandcompete GmbH. We have a constantly growing collection of ready-to-use ui components, form controls and layout elements, useful directives, and a wide range of helpful typography and utility CSS classes. This website was built entirely with the library itself and serves as a complete reference, so start exploring now.",
   "start_url": ".",
   "vendor": "brandcompete GmbH",
   "vendorUrl": "https://www.brandcompete.com/",
