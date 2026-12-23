@@ -37,3 +37,10 @@ loaded at the start of every session rather than read when Claude follows the li
 <pre><code>@node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/ai/README.md</code></pre>
 
 The reference arrived in version 3.23.0; update the library first if it is older.
+
+## MCP server
+
+Assistants that support the Model Context Protocol (Claude Code, Cursor, VS Code and others) can also ask the library
+instead of reading its files, and have the templates they write checked:
+<a href="/getting-started/mcp-server" v-link>the MCP server</a> answers from this same reference of the installed
+version and reports invented components, props and events before you see the code. One command sets it up.

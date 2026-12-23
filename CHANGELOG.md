@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.30.0] - 2026-12-23
+
+* bc-slider: the value tooltip follows the thumb; persistent-tooltip shows it all the time; vertical renders the slider upright (length sets its height); show-thumb="false" hides the thumb
+* bc-range-slider: each thumb gets its own tooltip that follows it; persistent-tooltip shows them all the time; vertical renders the slider upright (length sets its height); show-thumb="false" hides the thumbs
+* bcq-ui-mcp 1.0.0: new MCP server for AI coding assistants (npx @martin.ivanov.brandcompete/bcq-ui-mcp): looks up components, props, events and guides in the installed version, and check_template reports invented components, props and events and the plain v-model in generated templates
+* lib/ai: index.json, a machine-readable index of the reference with each page's purpose tags
+
 ## [3.29.0] - 2026-12-22
 
 * bc-auto-grid: new component, a CSS grid for cards, tiles and galleries that fits as many equal columns as the width allows, without breakpoints (min-item-width, max-columns, gap, fit, align)

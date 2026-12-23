@@ -8,6 +8,8 @@
  *                                     one file per docs page: its description, the props/events/slots/methods tables
  *                                     of each component on it, and its runnable example
  *   lib/ai/utility-css-classes.md     the utility classes that exist, read from src/bcq-ui/styles/*.css
+ *   lib/ai/index.json                 the same index for tools (the bcq-ui-mcp server): per page its file, title, category,
+ *                                     purpose tags (the docs sidebar filter), components/directive and summary
  *
  * Source of truth: the docs pages (public/data/pages/**.json, checked against the components by bcq:docs-check),
  * public/data/pages-md, public/examples, public/code/bcq-ui-main-js.md and src/helpers/config.js (common values).
@@ -128,6 +130,7 @@ function build () {
   fs.rmSync(outDir, { recursive: true, force: true })
   fs.mkdirSync(outDir, { recursive: true })
   const index = []
+  const pages = []
   let componentCount = 0
   let directiveCount = 0
   let utilityParagraphs = []
@@ -162,11 +165,21 @@ function build () {
       // links are noise in a one-line summary: their text only
       const summary = (paragraphs[0] || '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').split(/(?<=\.)\s/)[0]
       const shortSummary = summary.length > INDEX_DESCRIPTION_LENGTH ? `${summary.slice(0, INDEX_DESCRIPTION_LENGTH - 1).replace(/\s+\S*$/, '')}…` : summary
+      pages.push({
+        file: fileName,
+        title: pageTitle,
+        category,
+        tags: (page.meta || {}).tags || [],
+        components: tags,
+        summary: shortSummary,
+        url
+      })
       return `- [${pageTitle}](${fileName})${tags.length ? ` ${tags.map(tag => `\`${tag}\``).join(', ')}` : ''}${shortSummary ? `: ${shortSummary}` : ''}`
     })
     index.push(`### ${title}\n\n${entries.join('\n')}`)
   })
   fs.writeFileSync(path.join(outDir, 'utility-css-classes.md'), utilityClasses(utilityParagraphs))
+  fs.writeFileSync(path.join(outDir, 'index.json'), `${JSON.stringify({ version: pkg.version, site: siteUrl, pages }, null, 2)}\n`)
 
   const config = fs.readFileSync(path.join(root, 'src/helpers/config.js'), 'utf8')
   const listOf = key => {

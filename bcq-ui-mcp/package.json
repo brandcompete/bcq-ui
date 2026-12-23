@@ -1,0 +1,48 @@
+{
+  "name": "@martin.ivanov.brandcompete/bcq-ui-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for AI coding assistants: Becquerel UI's components, props, events and guides for the installed version, and a check of generated templates",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "bcq-ui-mcp": "index.js"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "data"
+  ],
+  "keywords": [
+    "becquerel",
+    "bcq-ui",
+    "vue",
+    "mcp",
+    "model-context-protocol",
+    "ai"
+  ],
+  "author": "brandcompete GmbH (https://brandcompete.com/)",
+  "homepage": "https://bcq-ui.brandcompete.com/getting-started/mcp-server/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/brandcompete/bcq-ui.git",
+    "directory": "bcq-ui-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/brandcompete/bcq-ui/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "sync": "node scripts/sync.js",
+    "prepublishOnly": "node scripts/sync.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@vue/compiler-dom": "^3.5.48",
+    "zod": "^4.6.7"
+  }
+}

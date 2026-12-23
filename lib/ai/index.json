@@ -1,0 +1,1751 @@
+{
+  "version": "3.30.0",
+  "site": "https://bcq-ui.brandcompete.com/",
+  "pages": [
+    {
+      "file": "app.md",
+      "title": "App Component",
+      "category": "content",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "bc-app"
+      ],
+      "summary": "The `app` component is required for all applications built with BCQ.",
+      "url": "https://bcq-ui.brandcompete.com/content/app/"
+    },
+    {
+      "file": "auto-grid.md",
+      "title": "Auto Grid",
+      "category": "content",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "bc-auto-grid"
+      ],
+      "summary": "Our `auto-grid` fits as many equal columns as the width allows, using CSS grid: you set how narrow an item may get with `min-item-width`, and the columns follow the space…",
+      "url": "https://bcq-ui.brandcompete.com/content/auto-grid/"
+    },
+    {
+      "file": "brand-color.md",
+      "title": "Brand Color",
+      "category": "content",
+      "tags": [
+        "styling"
+      ],
+      "components": [
+        "bc-brand-color"
+      ],
+      "summary": "A special renderless component that generates color schemes of 10 (or more) colors with lightness modifiers from a provided `hex` and `swatches` props, that can be used to brand…",
+      "url": "https://bcq-ui.brandcompete.com/content/brand-color/"
+    },
+    {
+      "file": "colors.md",
+      "title": "Colors",
+      "category": "content",
+      "tags": [
+        "styling"
+      ],
+      "components": [],
+      "summary": "Colors play a crucial role in an application's usability and overall user experience.",
+      "url": "https://bcq-ui.brandcompete.com/content/colors/"
+    },
+    {
+      "file": "container.md",
+      "title": "Container",
+      "category": "content",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "bc-container"
+      ],
+      "summary": "The `container` is similar to the Vue special element component with a few handy props.",
+      "url": "https://bcq-ui.brandcompete.com/content/container/"
+    },
+    {
+      "file": "css-animations.md",
+      "title": "CSS Animations",
+      "category": "content",
+      "tags": [
+        "effects",
+        "styling"
+      ],
+      "components": [],
+      "summary": "Animations are part of BCQ's utility css classes and you can check our skeleton-loader and loading-overlay components to see them in action.",
+      "url": "https://bcq-ui.brandcompete.com/content/css-animations/"
+    },
+    {
+      "file": "css-variables.md",
+      "title": "CSS Variables",
+      "category": "content",
+      "tags": [
+        "styling"
+      ],
+      "components": [],
+      "summary": "The `variables.css` file (download here) centralizes most configurable style values used throughout the library.",
+      "url": "https://bcq-ui.brandcompete.com/content/css-variables/"
+    },
+    {
+      "file": "elevation.md",
+      "title": "Elevation and Shadows",
+      "category": "content",
+      "tags": [
+        "styling"
+      ],
+      "components": [],
+      "summary": "Elevation and shadows play a key role in communicating hierarchy and depth in modern user interfaces.",
+      "url": "https://bcq-ui.brandcompete.com/content/elevation/"
+    },
+    {
+      "file": "grid.md",
+      "title": "Grid Layout",
+      "category": "content",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "bc-grid",
+        "bc-grid-col"
+      ],
+      "summary": "Our grid system is based on 12-column layout by 4 breakpoints, each one with another 12 columns.",
+      "url": "https://bcq-ui.brandcompete.com/content/grid/"
+    },
+    {
+      "file": "heading.md",
+      "title": "Heading",
+      "category": "content",
+      "tags": [
+        "text"
+      ],
+      "components": [
+        "bc-heading"
+      ],
+      "summary": "The `heading` component provides a consistent way to render titles using the predefined typography treatments of our design system.",
+      "url": "https://bcq-ui.brandcompete.com/content/heading/"
+    },
+    {
+      "file": "layout.md",
+      "title": "Layout Component",
+      "category": "content",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "bc-layout"
+      ],
+      "summary": "The `layout` component provides a flexible foundation for building application page structures.",
+      "url": "https://bcq-ui.brandcompete.com/content/layout/"
+    },
+    {
+      "file": "lorem-ipsum.md",
+      "title": "Lorem Ipsum",
+      "category": "content",
+      "tags": [
+        "text"
+      ],
+      "components": [
+        "bc-lorem-ipsum"
+      ],
+      "summary": "Quick and easy to use lorem ipsum generator that can be used for component testing and wire-framing.",
+      "url": "https://bcq-ui.brandcompete.com/content/lorem-ipsum/"
+    },
+    {
+      "file": "navigator-online.md",
+      "title": "Navigator Online",
+      "category": "content",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-navigator-online"
+      ],
+      "summary": "A renderless component that leverages the navigator.onLine property and browser `online`/`offline` events to track network connectivity status.",
+      "url": "https://bcq-ui.brandcompete.com/content/navigator-online/"
+    },
+    {
+      "file": "reactive-style.md",
+      "title": "Reactive Style",
+      "category": "content",
+      "tags": [
+        "styling"
+      ],
+      "components": [
+        "bc-reactive-style"
+      ],
+      "summary": "Our `reactive-style` component is an enhanced `style` tag that can be used directly in Vue templates allowing any rule, property or value to be reactive and respond to `data`,…",
+      "url": "https://bcq-ui.brandcompete.com/content/reactive-style/"
+    },
+    {
+      "file": "table-layout.md",
+      "title": "Table Layout",
+      "category": "content",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "bc-table-layout",
+        "bc-table-layout-row",
+        "bc-table-layout-cell"
+      ],
+      "summary": "Our `table-layout` component, along with its `row` and `cell` sub-components renders tables with a few handy props, making use of the utility classes and several table-only…",
+      "url": "https://bcq-ui.brandcompete.com/content/table-layout/"
+    },
+    {
+      "file": "theme.md",
+      "title": "Application Theme",
+      "category": "content",
+      "tags": [
+        "styling"
+      ],
+      "components": [],
+      "summary": "BCQ supports both light and dark themes, configured at the root application component - the app.",
+      "url": "https://bcq-ui.brandcompete.com/content/theme/"
+    },
+    {
+      "file": "typography.md",
+      "title": "Typography",
+      "category": "content",
+      "tags": [
+        "text"
+      ],
+      "components": [],
+      "summary": "Typography is essential for clear communication and visual hierarchy in applications.",
+      "url": "https://bcq-ui.brandcompete.com/content/typography/"
+    },
+    {
+      "file": "utility-css-classes.md",
+      "title": "Utility CSS Classes",
+      "category": "content",
+      "tags": [
+        "styling"
+      ],
+      "components": [],
+      "summary": "Utility CSS classes provide a fast and consistent way to apply common styles across applications built with the library.",
+      "url": "https://bcq-ui.brandcompete.com/content/utility-css-classes/"
+    },
+    {
+      "file": "activity-heatmap.md",
+      "title": "Activity Heatmap",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-activity-heatmap"
+      ],
+      "summary": "The `activity-heatmap` component shows a value per day as a grid of colored squares, one column per week, like a contribution graph: commits, workouts, practice time or sales.",
+      "url": "https://bcq-ui.brandcompete.com/ui/activity-heatmap/"
+    },
+    {
+      "file": "ajax-bar.md",
+      "title": "Ajax Bar",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-ajax-bar"
+      ],
+      "summary": "The `ajax-bar` component is a thin line at the top or bottom of the page that shows activity while requests run, as on YouTube or GitHub.",
+      "url": "https://bcq-ui.brandcompete.com/ui/ajax-bar/"
+    },
+    {
+      "file": "alert.md",
+      "title": "Alert",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-alert"
+      ],
+      "summary": "The `alert` component is used to convey important information to the user through the use contextual color and variant, similar to our empty and banner components, but more…",
+      "url": "https://bcq-ui.brandcompete.com/ui/alert/"
+    },
+    {
+      "file": "ambient-image.md",
+      "title": "Ambient Image",
+      "category": "ui",
+      "tags": [
+        "media",
+        "effects"
+      ],
+      "components": [
+        "bc-ambient-image"
+      ],
+      "summary": "Our `ambient-image` is a component that can be used to add colored shadows to images.",
+      "url": "https://bcq-ui.brandcompete.com/ui/ambient-image/"
+    },
+    {
+      "file": "avatar-group.md",
+      "title": "Avatar Group",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-avatar-group"
+      ],
+      "summary": "Avatar groups stack avatars together with overlapping edges and different configuration props.",
+      "url": "https://bcq-ui.brandcompete.com/ui/avatar-group/"
+    },
+    {
+      "file": "avatar.md",
+      "title": "Avatar",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-avatar"
+      ],
+      "summary": "The `avatar` component renders either text or image within a circular or tiled container.",
+      "url": "https://bcq-ui.brandcompete.com/ui/avatar/"
+    },
+    {
+      "file": "badge.md",
+      "title": "Badge",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-badge"
+      ],
+      "summary": "The `badge` component is a simple onscreen notification that can be added to virtually any suitable BCQ component as shown on the demo below.",
+      "url": "https://bcq-ui.brandcompete.com/ui/badge/"
+    },
+    {
+      "file": "banner.md",
+      "title": "Banner",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-banner"
+      ],
+      "summary": "A banner component is a prominent UI element, similar to alert and empty used to display important messages, announcements, or status updates at the top or within a section of an…",
+      "url": "https://bcq-ui.brandcompete.com/ui/banner/"
+    },
+    {
+      "file": "bottom-navigation.md",
+      "title": "Bottom Navigation",
+      "category": "ui",
+      "tags": [
+        "navigation"
+      ],
+      "components": [
+        "bc-bottom-navigation"
+      ],
+      "summary": "The `bottom-navigation` component is the bar of three to five main destinations at the bottom of mobile apps.",
+      "url": "https://bcq-ui.brandcompete.com/ui/bottom-navigation/"
+    },
+    {
+      "file": "bottom-sheet.md",
+      "title": "Bottom Sheet",
+      "category": "ui",
+      "tags": [
+        "overlays"
+      ],
+      "components": [
+        "bc-bottom-sheet"
+      ],
+      "summary": "The `bottom-sheet` component slides a panel up from the bottom of the screen, for actions, sharing, filters or details on mobile layouts.",
+      "url": "https://bcq-ui.brandcompete.com/ui/bottom-sheet/"
+    },
+    {
+      "file": "breadcrumbs.md",
+      "title": "Breadcrumbs",
+      "category": "ui",
+      "tags": [
+        "navigation"
+      ],
+      "components": [
+        "bc-breadcrumbs",
+        "bc-breadcrumbs-item"
+      ],
+      "summary": "The `breadcrumbs` component (or \"breadcrumb trail\") is a type of secondary navigation scheme that reveals the user's location in a website or application.",
+      "url": "https://bcq-ui.brandcompete.com/ui/breadcrumbs/"
+    },
+    {
+      "file": "btn-group.md",
+      "title": "Button Group",
+      "category": "ui",
+      "tags": [
+        "actions"
+      ],
+      "components": [
+        "bc-btn-group"
+      ],
+      "summary": "A versatile component that supports both mutually exclusive and multi-select interaction patterns.",
+      "url": "https://bcq-ui.brandcompete.com/ui/btn-group/"
+    },
+    {
+      "file": "btn.md",
+      "title": "Button",
+      "category": "ui",
+      "tags": [
+        "actions"
+      ],
+      "components": [
+        "bc-btn"
+      ],
+      "summary": "The `btn` component is just a normal HTML button on steroids, which is also used internally by our btn-group component.",
+      "url": "https://bcq-ui.brandcompete.com/ui/btn/"
+    },
+    {
+      "file": "calendar.md",
+      "title": "Calendar",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-calendar"
+      ],
+      "summary": "The `calendar` component is an inline month view for picking a date, or with `range` a date range, bound with `v-model:value` as timezone-safe ISO strings (`'2026-12-02'`).",
+      "url": "https://bcq-ui.brandcompete.com/ui/calendar/"
+    },
+    {
+      "file": "card.md",
+      "title": "Card",
+      "category": "ui",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "bc-card",
+        "bc-card-title",
+        "bc-card-text",
+        "bc-card-actions"
+      ],
+      "summary": "The `card` component is a versatile component that can be used for anything from a panel to a static image.",
+      "url": "https://bcq-ui.brandcompete.com/ui/card/"
+    },
+    {
+      "file": "carousel.md",
+      "title": "Carousel",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-carousel",
+        "bc-carousel-slide"
+      ],
+      "summary": "The `carousel` component shows its `<bc-carousel-slide>`s one at a time, or several side by side with `slides-per-view`, moving or fading between them.",
+      "url": "https://bcq-ui.brandcompete.com/ui/carousel/"
+    },
+    {
+      "file": "chat-message.md",
+      "title": "Chat Message",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-chat-message",
+        "bc-chat-typing"
+      ],
+      "summary": "The `chat-message` component is one bubble of a chat or comment thread, for support widgets and AI assistants: received messages on the left, `sent` ones on the right.",
+      "url": "https://bcq-ui.brandcompete.com/ui/chat-message/"
+    },
+    {
+      "file": "chip.md",
+      "title": "Chip",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-chip"
+      ],
+      "summary": "Chips are compact elements that represent an input, attribute, or action.",
+      "url": "https://bcq-ui.brandcompete.com/ui/chip/"
+    },
+    {
+      "file": "circular-progress.md",
+      "title": "Circular Progress",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-circular-progress"
+      ],
+      "summary": "The `circular-progress` component is a ring version of the progressbar, for places too small for a bar: buttons, cards, list items or a loading overlay.",
+      "url": "https://bcq-ui.brandcompete.com/ui/circular-progress/"
+    },
+    {
+      "file": "collapsible.md",
+      "title": "Collapsible",
+      "category": "ui",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "bc-collapsible",
+        "bc-collapsible-item"
+      ],
+      "summary": "The `collapsible` is a lightweight container that may either stand alone or be connected to a larger surface, such as card that replaces the standard HTML5 `details` and…",
+      "url": "https://bcq-ui.brandcompete.com/ui/collapsible/"
+    },
+    {
+      "file": "color-picker.md",
+      "title": "Color Picker",
+      "category": "ui",
+      "tags": [
+        "pickers",
+        "inputs"
+      ],
+      "components": [
+        "bc-color-picker"
+      ],
+      "summary": "The `color-picker` component opens a panel for choosing a color.",
+      "url": "https://bcq-ui.brandcompete.com/ui/color-picker/"
+    },
+    {
+      "file": "command-palette.md",
+      "title": "Command Palette",
+      "category": "ui",
+      "tags": [
+        "navigation",
+        "overlays"
+      ],
+      "components": [
+        "bc-command-palette"
+      ],
+      "summary": "The `command-palette` component is a ⌘ K / Ctrl K search dialog for jumping to pages or running actions from the keyboard.",
+      "url": "https://bcq-ui.brandcompete.com/ui/command-palette/"
+    },
+    {
+      "file": "context-menu.md",
+      "title": "Context Menu",
+      "category": "ui",
+      "tags": [
+        "overlays",
+        "actions"
+      ],
+      "components": [
+        "bc-context-menu"
+      ],
+      "summary": "Built on top of three other components - card, list and container, our context menu can be seamlessly integrated with any other component or HTMLElement and called via…",
+      "url": "https://bcq-ui.brandcompete.com/ui/context-menu/"
+    },
+    {
+      "file": "copy-btn.md",
+      "title": "Copy Button",
+      "category": "ui",
+      "tags": [
+        "actions"
+      ],
+      "components": [
+        "bc-copy-btn"
+      ],
+      "summary": "The `copy-btn` component is a button that copies a text to the clipboard: a fixed string, the result of a function, or the value or text of another element on the page.",
+      "url": "https://bcq-ui.brandcompete.com/ui/copy-btn/"
+    },
+    {
+      "file": "data-table.md",
+      "title": "Data Table",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-data-table"
+      ],
+      "summary": "Becquerel's `bc-data-table` is a flexible component for displaying large datasets in a responsive grid/table layout.",
+      "url": "https://bcq-ui.brandcompete.com/ui/data-table/"
+    },
+    {
+      "file": "dialog-box.md",
+      "title": "Dialog Box",
+      "category": "ui",
+      "tags": [
+        "overlays"
+      ],
+      "components": [
+        "bc-dialog-box"
+      ],
+      "summary": "The `dialog-box` component informs users about a specific task and may contain critical information, require decisions, or involve multiple tasks.",
+      "url": "https://bcq-ui.brandcompete.com/ui/dialog-box/"
+    },
+    {
+      "file": "divider.md",
+      "title": "Divider",
+      "category": "ui",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "bc-divider"
+      ],
+      "summary": "A thin horizontal line, with padding on either side.",
+      "url": "https://bcq-ui.brandcompete.com/ui/divider/"
+    },
+    {
+      "file": "empty.md",
+      "title": "Empty",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-empty"
+      ],
+      "summary": "Complementary component for displaying notifications about missing data, 404 pages, etc.",
+      "url": "https://bcq-ui.brandcompete.com/ui/empty/"
+    },
+    {
+      "file": "fab.md",
+      "title": "Floating Action Button (FAB)",
+      "category": "ui",
+      "tags": [
+        "actions"
+      ],
+      "components": [
+        "bc-fab"
+      ],
+      "summary": "The `fab` component, a floating action button, is the page's main action as a round button in a corner of the screen, such as \"New message\" or \"Add\".",
+      "url": "https://bcq-ui.brandcompete.com/ui/fab/"
+    },
+    {
+      "file": "flag.md",
+      "title": "Flag",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-flag"
+      ],
+      "summary": "The `flag` component is a quick and easy way to add beautiful flags to your projects.",
+      "url": "https://bcq-ui.brandcompete.com/ui/flag/"
+    },
+    {
+      "file": "icon.md",
+      "title": "Icon",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-icon"
+      ],
+      "summary": "The `icon` component renders a glyph from an icon font.",
+      "url": "https://bcq-ui.brandcompete.com/ui/icon/"
+    },
+    {
+      "file": "image-compare.md",
+      "title": "Image Compare",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-image-compare"
+      ],
+      "summary": "The `image-compare` component shows two images on top of each other with a divider between them, for before and after photos, edits, redesigns or light and dark themes.",
+      "url": "https://bcq-ui.brandcompete.com/ui/image-compare/"
+    },
+    {
+      "file": "kbd.md",
+      "title": "Kbd",
+      "category": "ui",
+      "tags": [
+        "text"
+      ],
+      "components": [
+        "bc-kbd"
+      ],
+      "summary": "You can use the `kbd` component to display a keyboard key.",
+      "url": "https://bcq-ui.brandcompete.com/ui/kbd/"
+    },
+    {
+      "file": "kpi.md",
+      "title": "KPI",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-kpi"
+      ],
+      "summary": "Our KPI component is a flexible UI element designed to display key performance indicators with rich visual context.",
+      "url": "https://bcq-ui.brandcompete.com/ui/kpi/"
+    },
+    {
+      "file": "lazy-image.md",
+      "title": "Lazy Image",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-lazy-image"
+      ],
+      "summary": "Extended HTML image tag with lazy loading and plenty of configuration options, used internally by our ambient-image component.",
+      "url": "https://bcq-ui.brandcompete.com/ui/lazy-image/"
+    },
+    {
+      "file": "list.md",
+      "title": "List",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-list",
+        "bc-list-item",
+        "bc-list-item-content",
+        "bc-list-item-content-sub-title",
+        "bc-list-item-content-title",
+        "bc-list-item-icon"
+      ],
+      "summary": "Lists present content in a way that makes it easy to identify a specific item in a collection.",
+      "url": "https://bcq-ui.brandcompete.com/ui/list/"
+    },
+    {
+      "file": "loading-overlay.md",
+      "title": "Loading Overlay",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-loading-overlay"
+      ],
+      "summary": "A loading indicator over the whole app, or with `contained` over one card, table or form while that part loads: placed inside the element (or teleported into a `target`), it…",
+      "url": "https://bcq-ui.brandcompete.com/ui/loading-overlay/"
+    },
+    {
+      "file": "marquee.md",
+      "title": "Marquee",
+      "category": "ui",
+      "tags": [
+        "effects",
+        "text"
+      ],
+      "components": [
+        "bc-marquee"
+      ],
+      "summary": "The `marquee` component moves its content sideways (or up and down) in an endless loop, for logo clouds, tickers or rows of links.",
+      "url": "https://bcq-ui.brandcompete.com/ui/marquee/"
+    },
+    {
+      "file": "meter-group.md",
+      "title": "Meter Group",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-meter-group",
+        "bc-meter-group-item"
+      ],
+      "summary": "Our `meter-group` component displays scalar measurements within a known range.",
+      "url": "https://bcq-ui.brandcompete.com/ui/meter-group/"
+    },
+    {
+      "file": "multiline-ellipsis.md",
+      "title": "Multiline Ellipsis",
+      "category": "ui",
+      "tags": [
+        "text"
+      ],
+      "components": [
+        "bc-multiline-ellipsis"
+      ],
+      "summary": "A useful component for achieving multiline ellipsis (...) for long text with an option to set root element `tag` and `line-clamp` number.",
+      "url": "https://bcq-ui.brandcompete.com/ui/multiline-ellipsis/"
+    },
+    {
+      "file": "notification.md",
+      "title": "Notification",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-notification"
+      ],
+      "summary": "Notifications provide short, timely, and relevant information about your app, sent from anywhere through the event bus.",
+      "url": "https://bcq-ui.brandcompete.com/ui/notification/"
+    },
+    {
+      "file": "number-ticker.md",
+      "title": "Number Ticker",
+      "category": "ui",
+      "tags": [
+        "data",
+        "effects"
+      ],
+      "components": [
+        "bc-number-ticker"
+      ],
+      "summary": "The `number-ticker` component animates a number to its value when it scrolls into view: counting up or down, or rolling each digit like an odometer.",
+      "url": "https://bcq-ui.brandcompete.com/ui/number-ticker/"
+    },
+    {
+      "file": "org-chart.md",
+      "title": "Org Chart",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-org-chart"
+      ],
+      "summary": "The `org-chart` component draws a hierarchy, such as a company's reporting lines, as boxes joined by lines, top down or left to right.",
+      "url": "https://bcq-ui.brandcompete.com/ui/org-chart/"
+    },
+    {
+      "file": "pager.md",
+      "title": "Pager",
+      "category": "ui",
+      "tags": [
+        "navigation"
+      ],
+      "components": [
+        "bc-pager"
+      ],
+      "summary": "The `pager` component is used to separate long sets of data so that it is easier for a user to consume information.",
+      "url": "https://bcq-ui.brandcompete.com/ui/pager/"
+    },
+    {
+      "file": "particles.md",
+      "title": "Particles",
+      "category": "ui",
+      "tags": [
+        "effects"
+      ],
+      "components": [
+        "bc-particles",
+        "$bcq",
+        "bc-confetti"
+      ],
+      "summary": "The `particles` component is a decorative canvas of soft dots drifting out of an element, now and then a faster burst with a ring, as behind the logo on the home page.",
+      "url": "https://bcq-ui.brandcompete.com/ui/particles/"
+    },
+    {
+      "file": "pedalboard.md",
+      "title": "Pedalboard",
+      "category": "ui",
+      "tags": [
+        "effects"
+      ],
+      "components": [
+        "bc-pedalboard",
+        "bc-pedalboard-split",
+        "bc-stomp-box"
+      ],
+      "summary": "The `pedalboard` component lines up guitar effect pedals, amps and cabinets and connects them with patch cables, which can show the signal flowing; pedals can be dragged to…",
+      "url": "https://bcq-ui.brandcompete.com/ui/pedalboard/"
+    },
+    {
+      "file": "popover.md",
+      "title": "Popover",
+      "category": "ui",
+      "tags": [
+        "overlays"
+      ],
+      "components": [
+        "bc-popover"
+      ],
+      "summary": "The `popover` component is a floating panel anchored to another element, for real content: text, forms, lists or pickers.",
+      "url": "https://bcq-ui.brandcompete.com/ui/popover/"
+    },
+    {
+      "file": "pricing-table.md",
+      "title": "Pricing Table",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-pricing-table",
+        "bc-pricing-plan"
+      ],
+      "summary": "The `pricing-table` component compares plans side by side, as on a pricing page, and lets one of them stand out as the most popular.",
+      "url": "https://bcq-ui.brandcompete.com/ui/pricing-table/"
+    },
+    {
+      "file": "progressbar.md",
+      "title": "Progressbar",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-progressbar"
+      ],
+      "summary": "The `progressbar` component is used to convey data visually to users.",
+      "url": "https://bcq-ui.brandcompete.com/ui/progressbar/"
+    },
+    {
+      "file": "pull-to-refresh.md",
+      "title": "Pull to Refresh",
+      "category": "ui",
+      "tags": [
+        "actions"
+      ],
+      "components": [
+        "bc-pull-to-refresh"
+      ],
+      "summary": "The `pull-to-refresh` component reloads its content when the user pulls it down at the top, as in mobile apps.",
+      "url": "https://bcq-ui.brandcompete.com/ui/pull-to-refresh/"
+    },
+    {
+      "file": "qr-code.md",
+      "title": "QR Code",
+      "category": "ui",
+      "tags": [
+        "media",
+        "data"
+      ],
+      "components": [
+        "bc-qr-code"
+      ],
+      "summary": "The `qr-code` UI component draws a QR code of a text, a URL, a Wi-Fi login or a phone number as a sharp SVG at any size.",
+      "url": "https://bcq-ui.brandcompete.com/ui/qr-code/"
+    },
+    {
+      "file": "relative-time.md",
+      "title": "Relative Time",
+      "category": "ui",
+      "tags": [
+        "data",
+        "text"
+      ],
+      "components": [
+        "bc-relative-time"
+      ],
+      "summary": "The `relative-time` component shows a time relative to now: \"3 minutes ago\", \"yesterday\", \"in 2 weeks\", in any language the browser knows (`Intl.RelativeTimeFormat`, no date…",
+      "url": "https://bcq-ui.brandcompete.com/ui/relative-time/"
+    },
+    {
+      "file": "scroll-progress.md",
+      "title": "Scroll Progress",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-scroll-progress"
+      ],
+      "summary": "The `scroll-progress` component is a thin bar showing how far a page has been read: the whole window, a scroll container, or only one element such as an article between its intro…",
+      "url": "https://bcq-ui.brandcompete.com/ui/scroll-progress/"
+    },
+    {
+      "file": "skeleton-loader.md",
+      "title": "Skeleton Loader",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-skeleton-loader"
+      ],
+      "summary": "Loader showing skeleton view while data is being loaded to improve UX.",
+      "url": "https://bcq-ui.brandcompete.com/ui/skeleton-loader/"
+    },
+    {
+      "file": "snackbar.md",
+      "title": "Snackbar",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-snackbar"
+      ],
+      "summary": "A lightweight message with an action button which briefly displays at the bottom or top of the screen, sent from anywhere in the app through the event bus.",
+      "url": "https://bcq-ui.brandcompete.com/ui/snackbar/"
+    },
+    {
+      "file": "sparklines.md",
+      "title": "Sparklines",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-sparklines"
+      ],
+      "summary": "The sparklines component can be used to create simple graphs, such as GitHub's contribution chart.",
+      "url": "https://bcq-ui.brandcompete.com/ui/sparklines/"
+    },
+    {
+      "file": "speed-dial.md",
+      "title": "Speed Dial",
+      "category": "ui",
+      "tags": [
+        "actions"
+      ],
+      "components": [
+        "bc-speed-dial"
+      ],
+      "summary": "`Speed Dial` is a compact UI component that reveals a set of related actions when triggered, typically by a floating button.",
+      "url": "https://bcq-ui.brandcompete.com/ui/speed-dial/"
+    },
+    {
+      "file": "split-btn.md",
+      "title": "Split Button",
+      "category": "ui",
+      "tags": [
+        "actions"
+      ],
+      "components": [
+        "bc-split-btn"
+      ],
+      "summary": "Our `split-button` is a Vue component that combines a primary action button with a secondary dropdown trigger.",
+      "url": "https://bcq-ui.brandcompete.com/ui/split-btn/"
+    },
+    {
+      "file": "splitter.md",
+      "title": "Splitter",
+      "category": "ui",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "bc-splitter",
+        "bc-splitter-pane"
+      ],
+      "summary": "The `splitter` component shows panes side by side, or stacked with `horizontal`, with gutters between them that resize the panes by dragging or with the arrow keys.",
+      "url": "https://bcq-ui.brandcompete.com/ui/splitter/"
+    },
+    {
+      "file": "status-dot.md",
+      "title": "Status Dot",
+      "category": "ui",
+      "tags": [
+        "feedback"
+      ],
+      "components": [
+        "bc-status-dot"
+      ],
+      "summary": "The `status-dot` component is a small dot for presence or health: online, away, busy and offline, each with its own color and shape (busy has a bar, offline is hollow), or…",
+      "url": "https://bcq-ui.brandcompete.com/ui/status-dot/"
+    },
+    {
+      "file": "stepper.md",
+      "title": "Stepper",
+      "category": "ui",
+      "tags": [
+        "navigation"
+      ],
+      "components": [
+        "bc-stepper",
+        "bc-stepper-step"
+      ],
+      "summary": "The `stepper` component guides users through a process one step at a time: sign-ups, checkouts, setup wizards or long forms split into parts.",
+      "url": "https://bcq-ui.brandcompete.com/ui/stepper/"
+    },
+    {
+      "file": "svg-icon.md",
+      "title": "SVG Icon",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-svg-icon"
+      ],
+      "summary": "Our `svg-icon` is a lightweight component designed to render icons from SVG sprites efficiently.",
+      "url": "https://bcq-ui.brandcompete.com/ui/svg-icon/"
+    },
+    {
+      "file": "system-bar.md",
+      "title": "System Bar",
+      "category": "ui",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "bc-system-bar"
+      ],
+      "summary": "The `system-bar` component draws the chrome of a window or a phone for mockups, screenshots and prototypes: the macOS window bar with its traffic lights, a Windows title bar with…",
+      "url": "https://bcq-ui.brandcompete.com/ui/system-bar/"
+    },
+    {
+      "file": "tabs.md",
+      "title": "Tabs",
+      "category": "ui",
+      "tags": [
+        "navigation"
+      ],
+      "components": [
+        "bc-tabs",
+        "bc-tabs-panel"
+      ],
+      "summary": "A `tabs` component is a user interface element that organizes content into multiple sections, allowing users to switch between them without leaving the page.",
+      "url": "https://bcq-ui.brandcompete.com/ui/tabs/"
+    },
+    {
+      "file": "terminal.md",
+      "title": "Terminal",
+      "category": "ui",
+      "tags": [
+        "effects"
+      ],
+      "components": [
+        "bc-terminal"
+      ],
+      "summary": "The `terminal` component shows shell commands and their output in a terminal window, for install instructions, tutorials and landing pages.",
+      "url": "https://bcq-ui.brandcompete.com/ui/terminal/"
+    },
+    {
+      "file": "theme-toggle.md",
+      "title": "Theme Toggle",
+      "category": "ui",
+      "tags": [
+        "styling",
+        "actions"
+      ],
+      "components": [
+        "bc-theme-toggle"
+      ],
+      "summary": "The `theme-toggle` component is a button switching between the light and the dark theme, its sun turning into a moon.",
+      "url": "https://bcq-ui.brandcompete.com/ui/theme-toggle/"
+    },
+    {
+      "file": "timeline.md",
+      "title": "Timeline",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-timeline"
+      ],
+      "summary": "The `timeline` component visually organizes events in chronological order, helping users quickly understand progression over time.",
+      "url": "https://bcq-ui.brandcompete.com/ui/timeline/"
+    },
+    {
+      "file": "toolbar.md",
+      "title": "Toolbar",
+      "category": "ui",
+      "tags": [
+        "navigation",
+        "actions"
+      ],
+      "components": [
+        "bc-toolbar",
+        "bc-toolbar-actions",
+        "bc-toolbar-icon",
+        "bc-toolbar-title"
+      ],
+      "summary": "The `toolbar` component is pivotal to any user interface, as it generally is the primary source of site navigation.",
+      "url": "https://bcq-ui.brandcompete.com/ui/toolbar/"
+    },
+    {
+      "file": "tooltip.md",
+      "title": "Tooltip",
+      "category": "ui",
+      "tags": [
+        "overlays"
+      ],
+      "components": [
+        "bc-tooltip"
+      ],
+      "summary": "Rich text tooltip, with support for color and variant, size, placement, manual dismissal and more, shown and hidden through the event bus.",
+      "url": "https://bcq-ui.brandcompete.com/ui/tooltip/"
+    },
+    {
+      "file": "tour.md",
+      "title": "Tour",
+      "category": "ui",
+      "tags": [
+        "overlays"
+      ],
+      "components": [
+        "bc-tour"
+      ],
+      "summary": "A guided tour, or product walkthrough, for onboarding users and introducing new features.",
+      "url": "https://bcq-ui.brandcompete.com/ui/tour/"
+    },
+    {
+      "file": "treeview.md",
+      "title": "Treeview",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-treeview"
+      ],
+      "summary": "The `treeview` component shows nested data such as folders and files as a tree that opens and closes.",
+      "url": "https://bcq-ui.brandcompete.com/ui/treeview/"
+    },
+    {
+      "file": "vid.md",
+      "title": "Video",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-vid"
+      ],
+      "summary": "A component that makes easy the seamless embedding of videos from multiple sources such as YouTube, Vimeo, Facebook or self-hosted files.",
+      "url": "https://bcq-ui.brandcompete.com/ui/vid/"
+    },
+    {
+      "file": "async-form.md",
+      "title": "Async Form",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-async-form"
+      ],
+      "summary": "Async-form is an HTML form on steroids and works perfectly with the rest of the form elements included in BCQ.",
+      "url": "https://bcq-ui.brandcompete.com/forms/async-form/"
+    },
+    {
+      "file": "autocomplete.md",
+      "title": "Autocomplete",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-autocomplete"
+      ],
+      "summary": "The `autocomplete` component is a text field that suggests values while the user types.",
+      "url": "https://bcq-ui.brandcompete.com/forms/autocomplete/"
+    },
+    {
+      "file": "checkbox-group.md",
+      "title": "Checkbox Group",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-checkbox-group"
+      ],
+      "summary": "The `checkbox-group` component is the multiple choice counterpart of the radio group: a list of checkboxes built from `items`, whose checked values are one array in…",
+      "url": "https://bcq-ui.brandcompete.com/forms/checkbox-group/"
+    },
+    {
+      "file": "checkbox.md",
+      "title": "Checkbox",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-checkbox"
+      ],
+      "summary": "The `checkbox` is a selection control component, similar to the switcher, allowing users to select a single option.",
+      "url": "https://bcq-ui.brandcompete.com/forms/checkbox/"
+    },
+    {
+      "file": "chip-input.md",
+      "title": "Chip Input",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-chip-input"
+      ],
+      "summary": "The `chip-input` component collects a list of short values, such as tags, keywords or email addresses, and shows each one as a chip in front of a text field.",
+      "url": "https://bcq-ui.brandcompete.com/forms/chip-input/"
+    },
+    {
+      "file": "date-picker.md",
+      "title": "Date Picker",
+      "category": "forms",
+      "tags": [
+        "pickers",
+        "inputs"
+      ],
+      "components": [
+        "bc-date-picker"
+      ],
+      "summary": "The `date-picker` component is a text field that opens a calendar in a popover, for a single date or with `range` a date range, bound with `v-model:value` as ISO strings.",
+      "url": "https://bcq-ui.brandcompete.com/forms/date-picker/"
+    },
+    {
+      "file": "date-time-picker.md",
+      "title": "Date Time Picker",
+      "category": "forms",
+      "tags": [
+        "pickers",
+        "inputs"
+      ],
+      "components": [
+        "bc-date-time-picker"
+      ],
+      "summary": "The `date-time-picker` component is a text field that opens a calendar and the time picker's clock (or columns) side by side, for one local date and time bound with…",
+      "url": "https://bcq-ui.brandcompete.com/forms/date-time-picker/"
+    },
+    {
+      "file": "dropdown.md",
+      "title": "Dropdown",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-dropdown"
+      ],
+      "summary": "The `dropdown` component is used for collecting user provided information from a list of options, allowing single or multiple selection, filtering and much more.",
+      "url": "https://bcq-ui.brandcompete.com/forms/dropdown/"
+    },
+    {
+      "file": "editor.md",
+      "title": "Rich Text Editor (WYSIWYG)",
+      "category": "forms",
+      "tags": [
+        "inputs",
+        "text"
+      ],
+      "components": [
+        "bc-editor"
+      ],
+      "summary": "The `editor` form component is a rich text (WYSIWYG) editor without dependencies.",
+      "url": "https://bcq-ui.brandcompete.com/forms/editor/"
+    },
+    {
+      "file": "knob.md",
+      "title": "Knob",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-knob"
+      ],
+      "summary": "The `knob` component is a rotary control for values in a range, such as volume, gain or a thermostat.",
+      "url": "https://bcq-ui.brandcompete.com/forms/knob/"
+    },
+    {
+      "file": "number-field.md",
+      "title": "Number Field",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-number-field"
+      ],
+      "summary": "`Number Field` is a form component for numbers: quantities, prices, percentages and measurements.",
+      "url": "https://bcq-ui.brandcompete.com/forms/number-field/"
+    },
+    {
+      "file": "otp-input.md",
+      "title": "OTP Input",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-otp-input"
+      ],
+      "summary": "The `otp-input` component is for one-time passwords and verification codes, such as the codes sent by SMS or email: one square text field per character, bound with `v-model:value`.",
+      "url": "https://bcq-ui.brandcompete.com/forms/otp-input/"
+    },
+    {
+      "file": "radio-group.md",
+      "title": "Radio Group",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-radio-group",
+        "bc-radio"
+      ],
+      "summary": "A radio button is a graphical control element that allows the user to choose only one of a predefined set of mutually exclusive options.",
+      "url": "https://bcq-ui.brandcompete.com/forms/radio-group/"
+    },
+    {
+      "file": "range-slider.md",
+      "title": "Range Slider",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-range-slider"
+      ],
+      "summary": "A customizable range slider component built on top of the native `input[type=\"range\"]`, extended to support two thumbs for selecting value intervals.",
+      "url": "https://bcq-ui.brandcompete.com/forms/range-slider/"
+    },
+    {
+      "file": "rating.md",
+      "title": "Rating",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-rating"
+      ],
+      "summary": "The rating component is a specialized but crucial piece in building user widgets.",
+      "url": "https://bcq-ui.brandcompete.com/forms/rating/"
+    },
+    {
+      "file": "segmented-control.md",
+      "title": "Segmented Control",
+      "category": "forms",
+      "tags": [
+        "inputs",
+        "actions"
+      ],
+      "components": [
+        "bc-segmented-control"
+      ],
+      "summary": "`Segmented Control` is a form component for choosing one of a few options shown side by side: a time range, a view, an alignment or a plan.",
+      "url": "https://bcq-ui.brandcompete.com/forms/segmented-control/"
+    },
+    {
+      "file": "shortcut-input.md",
+      "title": "Shortcut Input",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-shortcut-input"
+      ],
+      "summary": "The `shortcut-input` form component records a key combination for keyboard settings: click the field (or press Enter on it) and press the keys, which are shown as keys while they…",
+      "url": "https://bcq-ui.brandcompete.com/forms/shortcut-input/"
+    },
+    {
+      "file": "signature-pad.md",
+      "title": "Signature Pad",
+      "category": "forms",
+      "tags": [
+        "inputs",
+        "media"
+      ],
+      "components": [
+        "bc-signature-pad"
+      ],
+      "summary": "The `signature-pad` form component is a pad to sign on with a mouse, a finger or a pen: the ink is smoothed, thins out on fast strokes and follows a pen's pressure.",
+      "url": "https://bcq-ui.brandcompete.com/forms/signature-pad/"
+    },
+    {
+      "file": "slider.md",
+      "title": "Slider",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-slider"
+      ],
+      "summary": "The `slider` component is regarded as a better visualization of the number input.",
+      "url": "https://bcq-ui.brandcompete.com/forms/slider/"
+    },
+    {
+      "file": "switcher.md",
+      "title": "Switcher",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-switcher"
+      ],
+      "summary": "The `switcher` is an on/off selection control component, similar to the checkbox, allowing users to toggle a single option.",
+      "url": "https://bcq-ui.brandcompete.com/forms/switcher/"
+    },
+    {
+      "file": "text-field.md",
+      "title": "Text Field",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-text-field"
+      ],
+      "summary": "Our `bc-text-field component` is an HTML input/textarea on steroids, designed to handle almost any text-entry scenario with a single, consistent API.",
+      "url": "https://bcq-ui.brandcompete.com/forms/text-field/"
+    },
+    {
+      "file": "time-picker.md",
+      "title": "Time Picker",
+      "category": "forms",
+      "tags": [
+        "pickers",
+        "inputs"
+      ],
+      "components": [
+        "bc-time-picker"
+      ],
+      "summary": "The `time-picker` component is a text field that opens a clock face, or scrollable columns for hours, minutes and optionally seconds with `view=\"columns\"`, in a popover, bound…",
+      "url": "https://bcq-ui.brandcompete.com/forms/time-picker/"
+    },
+    {
+      "file": "tree-select.md",
+      "title": "Tree Select",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-tree-select"
+      ],
+      "summary": "`Tree Select` is a form component for choosing from a hierarchy: a category, a location, a team member or a folder.",
+      "url": "https://bcq-ui.brandcompete.com/forms/tree-select/"
+    },
+    {
+      "file": "upload.md",
+      "title": "Upload",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-upload"
+      ],
+      "summary": "The `upload` component picks files with a button or a drop zone they can be dragged onto (folders too) or pasted into, and lists them with image thumbnails or icons by type, as a…",
+      "url": "https://bcq-ui.brandcompete.com/forms/upload/"
+    },
+    {
+      "file": "v-aspect-ratio.md",
+      "title": "Aspect Ratio",
+      "category": "directives",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "v-aspect-ratio"
+      ],
+      "summary": "The `v-aspect-ratio` directive can be used to fix any section to a specific aspect ratio regardless of the screen size.",
+      "url": "https://bcq-ui.brandcompete.com/directives/aspect-ratio/"
+    },
+    {
+      "file": "v-blur.md",
+      "title": "Blur",
+      "category": "directives",
+      "tags": [
+        "effects"
+      ],
+      "components": [
+        "v-blur"
+      ],
+      "summary": "A lightweight directive that partially hides UI elements by applying a configurable blur effect and adjustable opacity.",
+      "url": "https://bcq-ui.brandcompete.com/directives/blur/"
+    },
+    {
+      "file": "v-click-outside.md",
+      "title": "Click Outside",
+      "category": "directives",
+      "tags": [
+        "overlays"
+      ],
+      "components": [
+        "v-click-outside"
+      ],
+      "summary": "The `v-click-outside` directive calls a function when the user presses anywhere outside the element, the usual way to close your own menus, inline editors and panels.",
+      "url": "https://bcq-ui.brandcompete.com/directives/click-outside/"
+    },
+    {
+      "file": "v-default-btn.md",
+      "title": "Default Button",
+      "category": "directives",
+      "tags": [
+        "actions"
+      ],
+      "components": [
+        "v-default-btn"
+      ],
+      "summary": "A useful directive for focusing a button, so the \"Enter\" and \"Space\" keystrokes are handled automatically.",
+      "url": "https://bcq-ui.brandcompete.com/directives/default-btn/"
+    },
+    {
+      "file": "v-gradient-text.md",
+      "title": "Gradient Text",
+      "category": "directives",
+      "tags": [
+        "text",
+        "effects"
+      ],
+      "components": [
+        "v-gradient-text"
+      ],
+      "summary": "A directive for creating gradient texts by `tilt` (`0-360` degrees) and array of colors.",
+      "url": "https://bcq-ui.brandcompete.com/directives/gradient-text/"
+    },
+    {
+      "file": "v-intersect.md",
+      "title": "Intersect",
+      "category": "directives",
+      "tags": [
+        "effects"
+      ],
+      "components": [
+        "v-intersect"
+      ],
+      "summary": "The `v-intersect` directive utilizes the Intersection Observer API.",
+      "url": "https://bcq-ui.brandcompete.com/directives/intersect/"
+    },
+    {
+      "file": "v-liquid-glass.md",
+      "title": "Liquid Glass",
+      "category": "directives",
+      "tags": [
+        "effects"
+      ],
+      "components": [
+        "v-liquid-glass"
+      ],
+      "summary": "A Vue directive that applies Apple-style liquid glass to any element by rendering a translucent, frosted surface with dynamic blur and subtle light refraction.",
+      "url": "https://bcq-ui.brandcompete.com/directives/liquid-glass/"
+    },
+    {
+      "file": "v-mask.md",
+      "title": "Mask",
+      "category": "directives",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "v-mask"
+      ],
+      "summary": "The `v-mask` directive formats what users type into a plain `` (or the first input inside the element): `v-mask=\"'##.##.####'\"` inserts the dots and skips characters that don't…",
+      "url": "https://bcq-ui.brandcompete.com/directives/mask/"
+    },
+    {
+      "file": "v-resize.md",
+      "title": "Resize",
+      "category": "directives",
+      "tags": [
+        "layout"
+      ],
+      "components": [
+        "v-resize"
+      ],
+      "summary": "Our `v-resize` directive can be used to execute specific code on `window.resize` and can be applied to any element.",
+      "url": "https://bcq-ui.brandcompete.com/directives/resize/"
+    },
+    {
+      "file": "v-ripple.md",
+      "title": "Ripple",
+      "category": "directives",
+      "tags": [
+        "effects",
+        "actions"
+      ],
+      "components": [
+        "v-ripple"
+      ],
+      "summary": "Ripples are visual representations used to communicate the status of a component or interactive element.",
+      "url": "https://bcq-ui.brandcompete.com/directives/ripple/"
+    },
+    {
+      "file": "v-scroll-lock.md",
+      "title": "Scroll Lock",
+      "category": "directives",
+      "tags": [
+        "overlays"
+      ],
+      "components": [
+        "v-scroll-lock"
+      ],
+      "summary": "This directive will help you prevent the `<body />` from scrolling when you have a modal opened.",
+      "url": "https://bcq-ui.brandcompete.com/directives/scroll-lock/"
+    },
+    {
+      "file": "v-shortcut.md",
+      "title": "Shortcut",
+      "category": "directives",
+      "tags": [
+        "actions"
+      ],
+      "components": [
+        "v-shortcut"
+      ],
+      "summary": "The `v-shortcut` directive gives an element a keyboard shortcut: `v-shortcut=\"'mod+s'\"` clicks a button, or focuses a field, and `mod` is ⌘ on macOS and Ctrl elsewhere.",
+      "url": "https://bcq-ui.brandcompete.com/directives/shortcut/"
+    },
+    {
+      "file": "v-tooltip.md",
+      "title": "Tooltip",
+      "category": "directives",
+      "tags": [
+        "overlays"
+      ],
+      "components": [
+        "v-tooltip"
+      ],
+      "summary": "The \"tooltip\", \"infotip\" or \"hint\" is a common graphical user interface element.",
+      "url": "https://bcq-ui.brandcompete.com/directives/tooltip/"
+    },
+    {
+      "file": "date-and-time-helpers.md",
+      "title": "Date and Time Helpers",
+      "category": "api",
+      "tags": [],
+      "components": [
+        "date and time helpers"
+      ],
+      "summary": "The functions the date, time and date-time pickers use to read and show their values, exported for your own code, so a date in a table or a summary looks exactly like the one in…",
+      "url": "https://bcq-ui.brandcompete.com/api/date-and-time-helpers/"
+    },
+    {
+      "file": "event-bus.md",
+      "title": "Event Bus",
+      "category": "api",
+      "tags": [],
+      "components": [
+        "$emitter"
+      ],
+      "summary": "The event bus, `this.$emitter`, drives the library's app-wide components: you show a snackbar, a notification, a tooltip or a context menu by emitting an event, and dropdowns or…",
+      "url": "https://bcq-ui.brandcompete.com/api/event-bus/"
+    },
+    {
+      "file": "global-defaults.md",
+      "title": "Global Defaults",
+      "category": "api",
+      "tags": [],
+      "components": [
+        "app.use(BcqUi, options)"
+      ],
+      "summary": "The options of `app.use(BcqUi, options)` set the app's defaults once instead of on every tag: a `locale` for every calendar, picker and number field, validation `ruleMessages`,…",
+      "url": "https://bcq-ui.brandcompete.com/api/global-defaults/"
+    },
+    {
+      "file": "messages-and-dialogs.md",
+      "title": "Messages and Dialogs",
+      "category": "api",
+      "tags": [
+        "overlays",
+        "feedback"
+      ],
+      "components": [
+        "$bcq",
+        "bc-confirm-dialog"
+      ],
+      "summary": "`this.$bcq` shows the app-wide components in one line: `snackbar('Saved')`, `notify({ title, text })`, `loading(true)`, `confetti()`, and the Promise-based `await…",
+      "url": "https://bcq-ui.brandcompete.com/api/messages-and-dialogs/"
+    },
+    {
+      "file": "theme-builder.md",
+      "title": "Theme Builder",
+      "category": "api",
+      "tags": [
+        "styling"
+      ],
+      "components": [
+        "theming"
+      ],
+      "summary": "`createTheme()` turns a few base colors into the 18 CSS variables each color has in `variables.css` (solid, soft, outline and ghost, light and dark), computed in OKLCH so the…",
+      "url": "https://bcq-ui.brandcompete.com/api/theme-builder/"
+    }
+  ]
+}

@@ -2,6 +2,7 @@ Below are a few simple steps to help you get started quickly with BCQ. Once youâ
 to review the following components and guides:
 
 - <a href="/getting-started/ai-assistants" v-link>AI Coding Assistants</a>
+- <a href="/getting-started/mcp-server" v-link>MCP Server</a>
 - <a href="/getting-started/project-configurator" v-link>Project Configurator</a>
 - <a href="/content/app" v-link>App Component</a>
 - <a href="/content/layout" v-link>Layout Component</a>
@@ -18,4 +19,4 @@ in your terminal and create the project silently by skipping the questions.
 
 
 Using an AI coding assistant such as Claude Code, Cursor or Copilot? See <a href="/getting-started/ai-assistants" v-link>AI Coding Assistants</a>:
-the package ships a reference written for them.
+the package ships a reference written for them, and the <a href="/getting-started/mcp-server" v-link>MCP server</a> lets them look components up and checks the templates they write.

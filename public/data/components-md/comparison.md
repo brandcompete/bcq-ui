@@ -3,7 +3,7 @@
 1. **PrimeVue 5** is licensed under the [PrimeUI License](https://primeui.dev/licenses): free under its Community License for individuals, students, non-profits, non-commercial open source and organizations under all of its limits (less than $1M yearly revenue, fewer than 5 developers and 10 employees, less than $3M funding), otherwise a paid Commercial License per developer. It needs a license key. PrimeVue 4 is MIT.
 2. The same app with eight components (button, text field, checkbox, select, date picker, dialog, tabs, card), measured as described below.
 3. Quasar's own CLI builds SSR apps; a community module brings it to Nuxt.
-4. Becquerel publishes `llms.txt` on this site and ships its reference for AI assistants inside the npm package (`lib/ai`), so it always matches the installed version. See [AI coding assistants](/getting-started/ai-assistants).
+4. Becquerel publishes `llms.txt` on this site and ships its reference for AI assistants inside the npm package (`lib/ai`), so it always matches the installed version; its [MCP server](/getting-started/mcp-server) answers from that installed reference and checks the templates an assistant writes. See [AI coding assistants](/getting-started/ai-assistants).
 
 ## Where Becquerel stands out
 

@@ -17,6 +17,7 @@ const PageBcReleaseNotes = () => import('../pages/getting-started/release-notes.
 const PageBcRoadmap = () => import('../pages/getting-started/roadmap.vue')
 const PageBcProjectConfigurator = () => import('../pages/getting-started/project-configurator.vue')
 const PageBcAiAssistants = () => import('../pages/getting-started/ai-assistants.vue')
+const PageBcMcpServer = () => import('../pages/getting-started/mcp-server.vue')
 const PageBcComparison = () => import('../pages/getting-started/comparison.vue')
 
 // content
@@ -203,6 +204,14 @@ const routes = [{
   icon: 'robot-outline',
   name: 'PageBcAiAssistants',
   meta: meta.aiAssistants
+}, {
+  path: '/getting-started/mcp-server',
+  component: PageBcMcpServer,
+  render: true,
+  category: 'getting-started',
+  icon: 'server-network',
+  name: 'PageBcMcpServer',
+  meta: meta.mcpServer
 }, {
   path: '/getting-started/comparison',
   component: PageBcComparison,

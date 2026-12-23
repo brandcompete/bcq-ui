@@ -32,8 +32,8 @@
         { "topic": "Runtime dependencies", "becquerel": "1 (@mdi/font)", "vuetify": "1", "primevue": "8", "naive": "18", "element": "15", "quasar": "0" },
         { "topic": "Bundle, 8 components (2)", "becquerel": "120.8 KB", "vuetify": "181.0 KB", "primevue": "141.0 KB", "naive": "166.2 KB", "element": "151.8 KB", "quasar": "129.0 KB" },
         { "topic": "Styles", "becquerel": "one CSS file", "vuetify": "CSS per component", "primevue": "in the JavaScript", "naive": "in the JavaScript", "element": "CSS per component", "quasar": "one CSS file (Sass)" },
-        { "topic": "SSR and Nuxt", "becquerel": "no", "vuetify": "Nuxt module (RC)", "primevue": "official Nuxt module", "naive": "SSR and Nuxt guides", "element": "official Nuxt module", "quasar": "Quasar CLI (3)" },
-        { "topic": "Docs for AI assistants", "becquerel": "llms.txt, in the package (4)", "vuetify": "llms.txt, MCP server", "primevue": "llms.txt, MCP server", "naive": "llms.txt", "element": "llms.txt", "quasar": "llms.txt" },
+        { "topic": "SSR and Nuxt", "becquerel": "upcoming", "vuetify": "Nuxt module (RC)", "primevue": "official Nuxt module", "naive": "SSR and Nuxt guides", "element": "official Nuxt module", "quasar": "Quasar CLI (3)" },
+        { "topic": "Docs for AI assistants", "becquerel": "llms.txt, in the package, MCP server (4)", "vuetify": "llms.txt, MCP server", "primevue": "llms.txt, MCP server", "naive": "llms.txt", "element": "llms.txt", "quasar": "llms.txt" },
         { "topic": "Project scaffolder", "becquerel": "npm create becquerel", "vuetify": "npm create vuetify", "primevue": "-", "naive": "-", "element": "-", "quasar": "npm init quasar" },
         { "topic": "Mobile and desktop apps", "becquerel": "-", "vuetify": "-", "primevue": "-", "naive": "-", "element": "-", "quasar": "Capacitor, Cordova, Electron" }
       ]
