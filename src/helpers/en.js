@@ -418,7 +418,7 @@ const en = {
     marqueeLabel: 'All components and directives',
     tagline: 'A Vue 3 Component Library',
     intro (components, formComponents, directives) {
-      return `${components} accessible components, ${formComponents} form elements and ${directives} directives, utility CSS classes, light and dark themes, comprehensive API, helpers, TypeScript types and a project scaffolder. Built and used every day at brandcompete, and this whole site runs on it.`
+      return `${components} accessible components, ${formComponents} form elements and ${directives} directives, utility CSS classes, light and dark themes, comprehensive API, helpers, TypeScript types, a project scaffolder, a reference for AI coding assistants and an MCP server. Built and used every day at brandcompete, and this whole site runs on it.`
     },
     getStarted: 'Get started',
     browseComponents: 'Browse components',
