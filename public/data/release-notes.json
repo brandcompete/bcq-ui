@@ -1,5 +1,16 @@
 [
   {
+    "version": "3.35.2",
+    "date": "2026-12-24",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-layout",
+        "text": "the sidebars are as tall as the visible screen (100dvh) and their content takes the height left under the toggle row, so content at the bottom of a sidebar is no longer cut off on tablets"
+      }
+    ]
+  },
+  {
     "version": "3.35.1",
     "date": "2026-12-24",
     "intro": "",

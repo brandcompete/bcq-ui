@@ -1,6 +1,15 @@
 <template>
+  <!-- phones: a button opening the settings in a modal bottom sheet (swipe down, Escape or the backdrop closes it), so the demo stays in view above it -->
+  <bc-container v-if="compact" :class="[baseCss, `${baseCss}-compact`, margin, 'px-2', 'pb-2']">
+    <bc-btn block variant="outline" size="sm" :icon-left="$icons.configurator" aria-haspopup="dialog" :aria-expanded="sheetVisible ? 'true' : 'false'" @click="toggleSheet">{{ getLang.toolbarTitle }}</bc-btn>
+    <bc-bottom-sheet v-model:visible="sheetVisible" :title="getLang.toolbarTitle" max-width="100%" :snap-points="['45%', '85%']" :content-padding="['px-3', 'pb-3']" :labels="{ dismiss: getLang.toolbarClose }" dismiss-button>
+      <bc-container role="region" :aria-label="getLang.toolbarTitle" :class="[`${baseCss}-sheet`]">
+        <slot />
+      </bc-container>
+    </bc-bottom-sheet>
+  </bc-container>
   <!-- the demo's settings, set apart from the demo itself as a recessed panel -->
-  <bc-container role="region" :aria-label="getLang.toolbarTitle" :class="[baseCss, margin]">
+  <bc-container v-else role="region" :aria-label="getLang.toolbarTitle" :class="[baseCss, margin]">
     <template v-if="title">
       <bc-container :class="[`${baseCss}-title`, 'text-center', 'small-caps', 'font-semibold', 'lowercase', 'pb-1', 'px-1']">
         <bc-icon :name="$icons.configurator" :class="['mr-1']" />{{ getLang.toolbarTitle }}
@@ -18,6 +27,9 @@
 <script>
 import computed from '@/mixins/computed.js'
 
+// phones: the width below which the controls move into a bottom sheet
+const COMPACT_QUERY = '(max-width: 576px)'
+
 export default {
   name: 'Toolbar',
   mixins: [
@@ -26,6 +38,10 @@ export default {
   data () {
     return {
       baseCss: 'toolbar',
+      // phones (COMPACT_QUERY): the settings in a bottom sheet
+      compact: false,
+      compactQuery: null,
+      sheetVisible: false
     }
   },
   props: {
@@ -52,6 +68,32 @@ export default {
       default () {
         // the controls' grid has gutter="1": its negative margins take 0.25rem of this back
         return ['px-3', 'pb-3']
+      }
+    }
+  },
+  mounted () {
+    this.compactQuery = window.matchMedia(COMPACT_QUERY)
+    this.compact = this.compactQuery.matches
+    this.compactQuery.addEventListener('change', this.onCompactChange)
+  },
+  beforeUnmount () {
+    this.compactQuery.removeEventListener('change', this.onCompactChange)
+  },
+  methods: {
+    // the modal sheet stops the page from scrolling, so first the demo (below the toolbar) is brought up under the
+    // site header, into the part of the screen the sheet leaves free
+    toggleSheet () {
+      if (!this.sheetVisible) {
+        const header = document.querySelector('.bc-layout-header')
+        const top = this.$el.getBoundingClientRect().bottom - (header ? header.getBoundingClientRect().bottom : 0)
+        window.scrollBy({ top, behavior: 'instant' })
+      }
+      this.sheetVisible = !this.sheetVisible
+    },
+    onCompactChange ($event) {
+      this.compact = $event.matches
+      if (!this.compact) {
+        this.sheetVisible = false
       }
     }
   }

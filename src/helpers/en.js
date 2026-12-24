@@ -149,6 +149,8 @@ const en = {
   addToCart: 'Add To Cart',
   noFlagsFound: `No flags found...`,
   toolbarTitle: 'Demo Configurator',
+  // phones: the close button of the bottom sheet holding a demo's settings
+  toolbarClose: 'Close the demo configurator',
   componentIsRequired: 'Component is always included',
   customBundler: 'Custom Bundler',
   bundleCode: 'Get Code',

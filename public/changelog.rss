@@ -8,6 +8,13 @@
     <language>en-us</language>
     <lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
+      <title>Becquerel UI 3.35.2</title>
+      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-35-2</link>
+      <guid isPermaLink="false">bcq-ui-3.35.2</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/content/layout/">bc-layout</a></strong>: the sidebars are as tall as the visible screen (100dvh) and their content takes the height left under the toggle row, so content at the bottom of a sidebar is no longer cut off on tablets</li></ul>]]></description>
+    </item>
+    <item>
       <title>Becquerel UI 3.35.1</title>
       <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-35-1</link>
       <guid isPermaLink="false">bcq-ui-3.35.1</guid>
@@ -139,13 +146,6 @@
       <guid isPermaLink="false">bcq-ui-3.22.0</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
       <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/fab/">bc-fab</a></strong>: new component, a floating action button for the page&#39;s main action, in a corner of the window or of its container; it can be extended with a label, slide away or fold to its icon while scrolling, be shown or hidden with visible, and work as a link or router link</li><li><a href="https://bcq-ui.brandcompete.com/ui/list/">bc-list-item-content-title</a>, <a href="https://bcq-ui.brandcompete.com/ui/list/">bc-list-item-content-sub-title</a>: truncated texts now get their ellipsis in narrow lists (they used to widen the list instead); set the text through the slot, as <code>v-text</code> replaces the element that carries the ellipsis</li></ul>]]></description>
-    </item>
-    <item>
-      <title>Becquerel UI 3.21.0</title>
-      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-21-0</link>
-      <guid isPermaLink="false">bcq-ui-3.21.0</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <description><![CDATA[<ul><li><strong>Smaller bundles</strong>: every component and directive can be imported by name (<code>import { BcBtn, vTooltip } from &#39;@martin.ivanov.brandcompete/bcq-ui&#39;</code>), and the new resolver (<code>@martin.ivanov.brandcompete/bcq-ui/resolver</code>) lets unplugin-vue-components import only what the templates use; <code>app.use(BcqUi)</code> works as before</li><li><strong>create-becquerel 1.3.0</strong>: new --auto-import option, for apps that bundle only the components they use</li></ul>]]></description>
     </item>
   </channel>
 </rss>

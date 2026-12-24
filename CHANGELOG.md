@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.35.2] - 2026-12-24
+
+* bc-layout: the sidebars are as tall as the visible screen (100dvh) and their content takes the height left under the toggle row, so content at the bottom of a sidebar is no longer cut off on tablets
+
 ## [3.35.1] - 2026-12-24
 
 * bc-chart: with more than 12 categories whose labels don't fit (e.g. a month of days), every n-th label is shown whole instead of all of them cut to an ellipsis

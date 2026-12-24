@@ -1,7 +1,7 @@
  <template>
   <bc-container :class="componentCssClasses">
     <aside v-if="ifSlotsSidebarLeft" :id="`${id}-left`" :aria-label="currentLabels.sidebarLeft" :class="sidebarLeftCssClasses" :style="dragStyle('left')">
-      <bc-container>
+      <bc-container :class="[`${baseCss}-sidebar-inner`]">
         <bc-table-layout role="none" y-align="middle" equal-cells>
           <bc-table-layout-row role="none">
             <bc-table-layout-cell role="none" x-align="left" :class="['p-2']" v-if="ifSlotsSidebarLeftControls">
@@ -90,7 +90,7 @@
       </bc-reactive-style>
     </main>
     <aside v-if="ifSlotsSidebarRight" :id="`${id}-right`" :aria-label="currentLabels.sidebarRight" :class="sidebarRightCssClasses" :style="dragStyle('right')">
-      <bc-container>
+      <bc-container :class="[`${baseCss}-sidebar-inner`]">
         <bc-table-layout role="none" y-align="middle" equal-cells>
           <bc-table-layout-row role="none">
             <bc-table-layout-cell role="none" x-align="left" :class="[`${baseCss}-sidebar-toggle-icon-cell`, 'p-2']">
@@ -340,8 +340,7 @@ export default {
         'left-0',
         'top-0',
         'right-0',
-        'bottom-0',
-        'h-dvh-full'
+        'bottom-0'
       ]
     },
     sidebarLeftToggleIcon () {
@@ -391,7 +390,7 @@ export default {
         'top-0',
         'right-0',
         'bottom-0',
-        'h-dvh-full',
+        'h-device',
         `shadow-${this.sidebarRightInternal.elevation}`,
         this.sidebarRightHidden ? `${baseCss}-sidebar-hidden` : null
       ]
@@ -417,8 +416,7 @@ export default {
         baseCss,
         this.floatingSidebars ? `${baseCss}-floating-sidebars` : null,
         this.swipeSidebars ? `${baseCss}-swipe` : null,
-        this.drag ? `${baseCss}-dragging` : null,
-        'h-dvh-full'
+        this.drag ? `${baseCss}-dragging` : null
       ]
     },
     sidebarLeftCssClasses () {
@@ -431,7 +429,7 @@ export default {
         'top-0',
         'left-0',
         'bottom-0',
-        'h-dvh-full',
+        'h-device',
         `shadow-${this.sidebarLeftInternal.elevation}`,
         this.sidebarLeftHidden ? `${baseCss}-sidebar-hidden` : null
       ]
@@ -794,9 +792,18 @@ export default {
   transition: none;
 }
 
-.bc-layout  .bc-layout-sidebar-slot
+/* the toggle row on top, the slot takes the rest of the sidebar's height, however tall the row is */
+.bc-layout .bc-layout-sidebar-inner
 {
-  height: calc(100dvh - 42px);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.bc-layout .bc-layout-sidebar-slot
+{
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .bc-layout .bc-layout-sidebar-left

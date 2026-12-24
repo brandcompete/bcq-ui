@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.35.1
+ * Becquerel UI for Vue 3 v3.35.2
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -11911,9 +11911,18 @@ to
 {
   transition: none;
 }
-.bc-layout  .bc-layout-sidebar-slot
+
+/* the toggle row on top, the slot takes the rest of the sidebar's height, however tall the row is */
+.bc-layout .bc-layout-sidebar-inner
 {
-  height: calc(100dvh - 42px);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.bc-layout .bc-layout-sidebar-slot
+{
+  flex: 1 1 auto;
+  min-height: 0;
 }
 .bc-layout .bc-layout-sidebar-left
 {

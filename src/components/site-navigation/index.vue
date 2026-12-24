@@ -1,5 +1,5 @@
 <template>
-  <bc-container :class="[baseCss]">
+  <bc-container display="flex" :class="[baseCss, 'flex-column']">
 <!--    <bc-container :class="['mb-2', `${baseCss}-search-field`]">-->
 <!--      <bc-text-field clearable :icon-left="$icons.search" :placeholder="getLang.search" v-model:value="search" size="sm" @focusin="showSearchResults" @focusout="hideSearchResults" />-->
 <!--    </bc-container>-->
@@ -285,20 +285,24 @@ export default {
 }
 </script>
 <style>
-.site-navigation
+/* the sidebar a column: the logo, the filter and the footer as tall as they are, the list takes the rest (no fixed
+   heights, which tablets, the filter's status line or a wrapped footer would overflow) */
+.bc-layout-sidebar-left .bc-layout-sidebar-slot:has(.site-navigation)
 {
-  --site-navigation-filter-height: 3.5rem;
+  display: flex;
+  flex-direction: column;
 }
 
-/* filtered: the status line under the dropdown takes room from the list */
-.site-navigation:has(.site-navigation-filtered)
+.site-navigation
 {
-  --site-navigation-filter-height: 5.5rem;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .site-navigation .site-navigation-search-results
 {
-  height: calc(100dvh - 229px - var(--site-navigation-filter-height));
+  flex: 1 1 auto;
+  min-height: 0;
   mask-image: linear-gradient(180deg, transparent, #000 var(--site-navigation-fade-top, 0px), #000 calc(100% - var(--site-navigation-fade-bottom, 0px)), transparent);
 }
 
@@ -316,9 +320,5 @@ export default {
     visibility: hidden;
   }
 
-  .site-navigation .site-navigation-search-results
-  {
-    height: calc(100dvh - 86px - var(--site-navigation-filter-height));
-  }
 }
 </style>
