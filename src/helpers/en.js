@@ -177,6 +177,9 @@ const en = {
   // the release notes: how many versions the timeline shows
   releaseNotesShown: 'versions shown',
   releaseNotesAll: count => `all (${count})`,
+  // the sidebar footer: the release notes feed (public/changelog.rss, written by bcq-cli/release-notes.cjs)
+  rssFeed: 'RSS feed of the release notes',
+  rssFeedTitle: 'Becquerel UI release notes as an RSS feed: new versions with their new components, props and changes',
   // the stomp box demo page and the home page: an effect chain in the usual effect colors, from the guitar (a volume
   // pedal first) to the amp
   // the small pedalboard (the home page): a color of its own per pedal, followed by the amp and cabinet of stompBoxes

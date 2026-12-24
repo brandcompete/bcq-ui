@@ -8,6 +8,7 @@ const icons = {
   particles: 'atom',
   speed: 'speedometer',
   history: 'history',
+  rss: 'rss-box',
   language: 'translate',
   layout: 'page-layout-sidebar-left',
   home: 'radioactive',

@@ -4,6 +4,7 @@
     <bc-container :class="['pt-2']">
       &copy;{{ date.getFullYear() }} <a :class="['hover:underline']" :href="getConfig.website" rel="noopener" target="_blank" v-text="getConfig.vendor" />&nbsp;
       <router-link to="/sitemap" :class="['underline']" :title="getLang.sitemap">{{ getConfig.version }}</router-link>
+      <bc-icon tag="a" href="/changelog.rss" type="application/rss+xml" target="_blank" rel="noopener" :name="$icons.rss" :size="1.4" :aria-label="getLang.rssFeed" :title="getLang.rssFeedTitle" :class="['ml-3']" />
     </bc-container>
   </bc-container>
 </template>

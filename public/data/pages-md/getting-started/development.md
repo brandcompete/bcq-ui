@@ -23,7 +23,7 @@ The repository holds three things: the component library in <code>src/bcq-ui/</c
 
 ## Building
 
-<code>npm run build</code> is the one full build. It copies the changelog (<code>npm run bcq:changelog</code>), turns it into <code>public/data/release-notes.json</code> (<code>npm run bcq:release-notes</code>), copies the CSS variables (<code>npm run bcq:variables</code>), builds the website into <code>dist/</code> (including <code>sitemap.xml</code>), writes <code>dist/llms.txt</code> (<code>npm run bcq:llms</code>) and the pre-rendered pages (<code>npm run bcq:ssr</code>), and finally builds the npm bundle (<code>npm run build:bundle</code>).
+<code>npm run build</code> is the one full build. It copies the changelog (<code>npm run bcq:changelog</code>), turns it into <code>public/data/release-notes.json</code> and the RSS feed (<code>npm run bcq:release-notes</code>), copies the CSS variables (<code>npm run bcq:variables</code>), builds the website into <code>dist/</code> (including <code>sitemap.xml</code>), writes <code>dist/llms.txt</code> (<code>npm run bcq:llms</code>) and the pre-rendered pages (<code>npm run bcq:ssr</code>), and finally builds the npm bundle (<code>npm run build:bundle</code>).
 
 <code>npm run build:bundle</code> builds only the library, for a quick rebuild after changing something in <code>src/bcq-ui/</code>. It empties <code>lib/</code> and fills it with:
 
@@ -80,7 +80,7 @@ Replaces a page's thumbnail with a picture of the page: its title and its first 
 
 ### Copies: <code>npm run bcq:changelog</code>, <code>npm run bcq:release-notes</code> and <code>npm run bcq:variables</code>
 
-<code>npm run bcq:changelog</code> copies <code>public/data/components-md/CHANGELOG.md</code>, the changelog shown in the <a href="/getting-started/release-notes" v-link>release notes</a>, over the root <code>CHANGELOG.md</code>. <code>npm run bcq:release-notes</code> turns that changelog into <code>public/data/release-notes.json</code>, one entry per version, which the release notes and the home page show; the dev server rewrites it whenever the changelog changes. <code>npm run bcq:variables</code> copies <code>src/bcq-ui/styles/variables.css</code> to <code>public/code/variables.css</code>, so this website always shows the current CSS variables. Edit only the originals; the copies are overwritten at the start of <code>npm run build</code>.
+<code>npm run bcq:changelog</code> copies <code>public/data/components-md/CHANGELOG.md</code>, the changelog shown in the <a href="/getting-started/release-notes" v-link>release notes</a>, over the root <code>CHANGELOG.md</code>. <code>npm run bcq:release-notes</code> turns that changelog into <code>public/data/release-notes.json</code>, one entry per version, which the release notes and the home page show, and into <code>public/changelog.rss</code>, the <a href="/changelog.rss" target="_blank" rel="noopener">RSS feed</a> of the newest versions; the dev server rewrites it whenever the changelog changes. <code>npm run bcq:variables</code> copies <code>src/bcq-ui/styles/variables.css</code> to <code>public/code/variables.css</code>, so this website always shows the current CSS variables. Edit only the originals; the copies are overwritten at the start of <code>npm run build</code>.
 
 ### Search engines and LLMs: <code>npm run bcq:ssr</code> and <code>npm run bcq:llms</code>
 

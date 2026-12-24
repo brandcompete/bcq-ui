@@ -29,8 +29,8 @@ Brainstorm (2026-12-09), nothing decided. There is no mailing list; channels tha
 2. **Dependabot / Renovate** in the projects using the library: update pull requests as soon as a version is on npm,
    the way most developers actually notice updates. Recommend it in the docs (quick start, `create-becquerel` README)
    and ship a `.github/dependabot.yml` in the `create-becquerel` template.
-3. **A release notes feed on the docs site**: `dist/feed.xml` generated from the changelog at build time (next to
-   `llms.txt` and the sitemap), for readers without a GitHub account.
+3. **A release notes feed on the docs site**: done (2026-12-24), `/changelog.rss`, written with `release-notes.json` by
+   `bcq-cli/release-notes.cjs` and linked in the sidebar footer (see `docs/architecture/build.md`).
 4. **"What's new" on the docs site**: a dot next to Release Notes in the navigation, or a one-line banner ("3.9.0 is
    out: ..."), until the visitor opens the release notes (the last seen version in localStorage).
 5. **Announcement posts** (LinkedIn, X) linking to the changed component pages, whose previews now show the demo

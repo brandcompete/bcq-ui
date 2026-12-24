@@ -89,12 +89,32 @@ export default {
       this.narrowQuery = window.matchMedia('(max-width: 576px)')
       this.narrow = this.narrowQuery.matches
       this.narrowQuery.addEventListener('change', this.onNarrowChange)
-      this.getPageMeta().then(data => {
+      Promise.all([
+        this.getPageMeta(),
+        loadReleaseNotes(this.$http, this.rnd())
+      ]).then(([data, releases]) => {
         this.config = data.config
-        this.shown = [data.config.visibleVersions || 5]
-      })
-      loadReleaseNotes(this.$http, this.rnd()).then(releases => {
         this.releases = releases
+        this.shown = [data.config.visibleVersions || 5]
+        this.showLinkedRelease()
+      })
+    },
+    // a link to one version (#release-3-20-0, e.g. from the rss feed): enough versions shown to reach it, then scrolled to
+    showLinkedRelease () {
+      const index = this.releases.findIndex(release => `#${this.headingId(release)}` === window.location.hash)
+      if (index < 0) {
+        return
+      }
+      const option = this.shownOptions.find(item => item.value > index)
+      if (option && option.value > this.shown[0]) {
+        this.shown = [option.value]
+      }
+      this.$nextTick(() => {
+        const heading = document.getElementById(this.headingId(this.releases[index]))
+        if (heading) {
+          heading.scrollIntoView({ block: 'start' })
+          heading.focus({ preventScroll: true })
+        }
       })
     },
     // component names linked to their pages, with the trailing slash of every page url
