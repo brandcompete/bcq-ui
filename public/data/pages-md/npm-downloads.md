@@ -1,0 +1,1 @@
+How often the three packages are downloaded from npm: the component library, the project scaffolder and the MCP server. Pick a date range and how to group the days; every package shows its total, its daily average, its best day and the change against the period before, with a chart over time and the average per weekday. This page is not linked anywhere on the site.

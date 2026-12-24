@@ -1,3 +1,7 @@
+## [3.35.1] - 2026-12-24
+
+* bc-chart: with more than 12 categories whose labels don't fit (e.g. a month of days), every n-th label is shown whole instead of all of them cut to an ellipsis
+
 ## [3.35.0] - 2026-12-24
 
 * bc-timeline: bar-style (solid, dashed or dotted) and bar-color, also per segment (an item's barStyle and barColor), position (sections on both sides, left, right or alternating) and horizontal (a left-to-right timeline that scrolls sideways); markers are filled or hollow (marker-filled, an item's filled), round by default (marker-roundness 'full') and sized with marker-size (xs to xl or a CSS length, also per item), and their icons scale with them (an item's iconSize is gone); marker-elevation has no default shadow; label and event slots for richer sections, label-width for a narrow label side, and marker-y-align to line the markers up with the top of long ones

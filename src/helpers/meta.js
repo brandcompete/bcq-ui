@@ -10,6 +10,7 @@ export { meta as publishing } from '../../public/data/pages/getting-started/publ
 export { meta as releaseNotes } from '../../public/data/pages/getting-started/release-notes.json'
 export { meta as roadmap } from '../../public/data/pages/getting-started/roadmap.json'
 export { meta as sitemap } from '../../public/data/pages/sitemap.json'
+export { meta as npmDownloads } from '../../public/data/pages/npm-downloads.json'
 
 export { meta as app } from '../../public/data/pages/content/app.json'
 export { meta as autoGrid } from '../../public/data/pages/content/auto-grid.json'

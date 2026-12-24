@@ -1,5 +1,16 @@
 [
   {
+    "version": "3.35.1",
+    "date": "2026-12-24",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-chart",
+        "text": "with more than 12 categories whose labels don't fit (e.g. a month of days), every n-th label is shown whole instead of all of them cut to an ellipsis"
+      }
+    ]
+  },
+  {
     "version": "3.35.0",
     "date": "2026-12-24",
     "intro": "",

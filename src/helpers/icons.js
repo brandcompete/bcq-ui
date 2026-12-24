@@ -96,6 +96,8 @@ const icons = {
   inputType: 'text-box',
   github: 'github',
   npm: 'npm',
+  chartLine: 'chart-line',
+  groupBy: 'format-list-group',
   vuejs: 'vuejs',
   accessibility: 'human',
   treeShaking: 'pine-tree',

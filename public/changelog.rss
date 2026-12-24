@@ -8,6 +8,13 @@
     <language>en-us</language>
     <lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
+      <title>Becquerel UI 3.35.1</title>
+      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-35-1</link>
+      <guid isPermaLink="false">bcq-ui-3.35.1</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/chart/">bc-chart</a></strong>: with more than 12 categories whose labels don&#39;t fit (e.g. a month of days), every n-th label is shown whole instead of all of them cut to an ellipsis</li></ul>]]></description>
+    </item>
+    <item>
       <title>Becquerel UI 3.35.0</title>
       <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-35-0</link>
       <guid isPermaLink="false">bcq-ui-3.35.0</guid>
@@ -139,13 +146,6 @@
       <guid isPermaLink="false">bcq-ui-3.21.0</guid>
       <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
       <description><![CDATA[<ul><li><strong>Smaller bundles</strong>: every component and directive can be imported by name (<code>import { BcBtn, vTooltip } from &#39;@martin.ivanov.brandcompete/bcq-ui&#39;</code>), and the new resolver (<code>@martin.ivanov.brandcompete/bcq-ui/resolver</code>) lets unplugin-vue-components import only what the templates use; <code>app.use(BcqUi)</code> works as before</li><li><strong>create-becquerel 1.3.0</strong>: new --auto-import option, for apps that bundle only the components they use</li></ul>]]></description>
-    </item>
-    <item>
-      <title>Becquerel UI 3.20.0</title>
-      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-20-0</link>
-      <guid isPermaLink="false">bcq-ui-3.20.0</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/ajax-bar/">bc-ajax-bar</a></strong>: new component, a thin bar at the top or bottom of the page while requests run, driven by event-bus events (e.g. from axios interceptors) or its methods; it counts parallel requests and stays hidden for quick ones</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/circular-progress/">bc-circular-progress</a></strong>: new component, a ring version of <a href="https://bcq-ui.brandcompete.com/ui/progressbar/">bc-progressbar</a> for buttons, cards and loading states, with the percentage or any content in the middle and an indeterminate spinner</li><li><strong><a href="https://bcq-ui.brandcompete.com/forms/knob/">bc-knob</a></strong>: new appearance prop: cap draws a physical knob (a knurled cap with a pointer) turning with the value, its colors set by the new cap-color and cap-pointer-color props</li></ul>]]></description>
     </item>
   </channel>
 </rss>

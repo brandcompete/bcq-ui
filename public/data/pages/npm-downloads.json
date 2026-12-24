@@ -1,0 +1,50 @@
+{
+  "meta": {
+    "pageTitle": "npm Downloads",
+    "keywords": [
+      "npm",
+      "downloads",
+      "statistics"
+    ],
+    "links": []
+  },
+  "config": {
+    "packages": [{
+      "name": "@martin.ivanov.brandcompete/bcq-ui",
+      "title": "Becquerel UI",
+      "description": "The component library",
+      "key": "library",
+      "color": "info",
+      "since": "2026-10-19"
+    }, {
+      "name": "create-becquerel",
+      "title": "create becquerel",
+      "description": "The project scaffolder",
+      "key": "scaffolder",
+      "npx": true,
+      "color": "success",
+      "since": "2026-11-23"
+    }, {
+      "name": "@martin.ivanov.brandcompete/bcq-ui-mcp",
+      "title": "MCP Server",
+      "description": "The MCP server for AI coding assistants",
+      "key": "mcp",
+      "npx": true,
+      "color": "discovery",
+      "since": "2026-12-23"
+    }],
+    "defaultDays": 30,
+    "groupings": [
+      "auto",
+      "day",
+      "week",
+      "month"
+    ],
+    "chartTypes": [
+      "area",
+      "line",
+      "bar"
+    ]
+  },
+  "documentation": null
+}

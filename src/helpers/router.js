@@ -6,6 +6,8 @@ import {
 import icons from './icons.js'
 
 import PageIndex from '../pages/index.vue'
+// private, at the root: not in the navigation, the site search or sitemap.json (so no snapshot), and noindex
+const PageBcNpmDownloads = () => import('../pages/npm-downloads.vue')
 import * as meta from './meta.js'
 
 // getting-started
@@ -178,6 +180,15 @@ const routes = [{
   icon: icons.home,
   name: 'PageIndex',
   meta: meta.index
+}, {
+  // before /:category, which would take it for a category
+  path: '/npm-downloads',
+  component: PageBcNpmDownloads,
+  render: false,
+  category: null,
+  icon: 'chart-line',
+  name: 'PageBcNpmDownloads',
+  meta: meta.npmDownloads
 }, {
   path: '/:category',
   component: PageBcCategoryPage,

@@ -424,6 +424,43 @@ const en = {
       ]
     }
   ],
+  // the private npm downloads page (/npm-downloads)
+  npmDownloads: {
+    range: 'date range',
+    groupBy: 'group by',
+    chartType: 'chart type',
+    groupings: {
+      auto: 'automatic',
+      day: 'day',
+      week: 'week',
+      month: 'month'
+    },
+    presets: {
+      week: 'last 7 days',
+      month: 'last 30 days',
+      quarter: 'last 90 days',
+      year: 'last 12 months',
+      thisYear: 'this year',
+      all: 'all time'
+    },
+    overview: 'All packages',
+    overviewChart: 'Downloads of all packages',
+    share: 'Share of the downloads',
+    total: 'downloads',
+    average: 'per day',
+    best: (day) => `best day (${day})`,
+    bestNone: 'best day',
+    comparison: days => `% vs. the ${days} days before`,
+    weekdays: 'Average downloads per weekday',
+    weekdayNames: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    openOnNpm: 'npm',
+    loading: 'Loading the download counts…',
+    noData: 'No download counts yet: npm adds new packages to its statistics a day or two after their first version.',
+    failed: 'The download counts could not be loaded from npm.',
+    // packages run with npx (config.packages[].npx)
+    npxNote: 'Downloads are not runs: npx keeps the package in its cache, so a machine downloads it again only for a new version, a cleared cache or a fresh environment (e.g. CI). The count is closer to the number of machines and updates; it says little about how often it runs.',
+    source: 'Counts from api.npmjs.org (every download, CI runs and mirrors included), by UTC day, up to yesterday.'
+  },
   homePage: {
     whatsNew: 'What\'s new',
     marqueeLabel: 'All components and directives',
