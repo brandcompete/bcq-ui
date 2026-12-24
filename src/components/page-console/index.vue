@@ -3,7 +3,7 @@
     <bc-table-layout y-align="middle">
       <bc-table-layout-row>
         <bc-table-layout-cell :class="['w-full', 'relative']">
-          <bc-speed-dial @item-click="onItemClick" v-if="!expanded" color="secondary" position="absolute" :label="getLang.share" :items="SocialBarServices" :class="['-mt-1', '-ml-2']" />
+          <bc-speed-dial @item-click="onItemClick" v-if="!expanded" color="secondary" position="absolute" direction="up" show-labels :label="getLang.share" :items="SocialBarServices" :class="['-mt-1', '-ml-2']" />
           <bc-card v-else>
             <bc-card-text>
               <bc-checkbox size="xs" v-model:checked="clearOnRoutePath" :label="getLang.clearConsoleOnPathChange" :block="false" />
@@ -209,6 +209,49 @@ export default {
 }
 </script>
 <style>
+/* the share dial's services in their brand colors (email keeps the theme's) */
+.page-console .bc-btn.social-share-x
+{
+  background: rgb(0, 0, 0);
+  color: rgb(255, 255, 255);
+}
+
+.bc-app-theme-dark .page-console .bc-btn.social-share-x
+{
+  background: rgb(255, 255, 255);
+  color: rgb(0, 0, 0);
+}
+
+.page-console .bc-btn.social-share-facebook
+{
+  background: rgb(8, 102, 255);
+  color: rgb(255, 255, 255);
+}
+
+.page-console .bc-btn.social-share-pinterest
+{
+  background: rgb(230, 0, 35);
+  color: rgb(255, 255, 255);
+}
+
+.page-console .bc-btn.social-share-linkedin
+{
+  background: rgb(10, 102, 194);
+  color: rgb(255, 255, 255);
+}
+
+.page-console .bc-btn.social-share-reddit
+{
+  background: rgb(255, 69, 0);
+  color: rgb(255, 255, 255);
+}
+
+.page-console .bc-btn.social-share-whatsapp
+{
+  background: rgb(37, 211, 102);
+  color: rgb(255, 255, 255);
+}
+
 .page-console .page-console-message code
 {
   font-size: 0.9em;

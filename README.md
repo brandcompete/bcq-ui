@@ -159,7 +159,7 @@ Builds the npm bundle (`npm run build:bundle`), then starts the dev server with 
 npm run build
 ```
 
-Builds everything: updates the root `CHANGELOG.md` (`npm run bcq:changelog`), copies the CSS variables to `public/code/variables.css` (`npm run bcq:variables`), builds the docs site into `dist/` (including the sitemap), generates `dist/llms.txt` and the pre-rendered static pages in `snapshots/`, then runs `npm run build:bundle` (component types + the npm bundle in `lib/`).
+Builds everything: updates the root `CHANGELOG.md` (`npm run bcq:changelog`), writes `public/data/release-notes.json` from it (`npm run bcq:release-notes`), copies the CSS variables to `public/code/variables.css` (`npm run bcq:variables`), builds the docs site into `dist/` (including the sitemap), generates `dist/llms.txt` and the pre-rendered static pages in `snapshots/`, then runs `npm run build:bundle` (component types + the npm bundle in `lib/`).
 
 ```sh
 npm run build:bundle
@@ -199,6 +199,7 @@ The workflow for adding a component and every tool below are described in detail
 - `npm run bcq:thumbnail -- <kebab-name> [--force]` - generates a random social-sharing thumbnail for a page
 - `npm run bcq:screenshot --<kebab-name> | --all` - replaces a page's thumbnail with its title and demo (needs Google Chrome)
 - `npm run bcq:changelog` - copies `public/data/components-md/CHANGELOG.md` over the root `CHANGELOG.md` (part of `build`)
+- `npm run bcq:release-notes` - parses that changelog into `public/data/release-notes.json`, shown on the release notes page (part of `build`)
 - `npm run bcq:variables` - copies `src/bcq-ui/styles/variables.css` to `public/code/variables.css` (part of `build`)
 - `npm run bcq:llms` - regenerates `dist/llms.txt` (part of `build`)
 - `npm run bcq:ssr` - regenerates the pre-rendered static pages in `snapshots/` (part of `build`)

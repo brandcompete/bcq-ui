@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.34.0",
+  "version": "3.35.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -13037,9 +13037,15 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcSpeedDial"
           },
-          "description": "<code>Speed Dial</code> is a compact <a href=\"https://bcq-ui.brandcompete.com/ui/\">UI component</a> that reveals a set of related actions when triggered, typically by a floating button. It helps keep interfaces clean by hiding secondary options until they are needed, while still making them quickly accessible. Actions are usually displayed with smooth transitions. It is especially useful for grouping frequent or context-specific tasks in a minimal space.",
+          "description": "<code>Speed Dial</code> is a compact <a href=\"https://bcq-ui.brandcompete.com/ui/\">UI component</a> that reveals a set of related actions when triggered, typically by a floating button. It helps keep interfaces clean by hiding secondary options until they are needed, while still making them quickly accessible. The actions open up, down, left or right, or fan out in a circle, with optional visible labels, a backdrop and opening on hover, and work with the keyboard. It is especially useful for grouping frequent or context-specific tasks in a minimal space.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/speed-dial/",
           "props": [
+            {
+              "name": "backdrop",
+              "type": "boolean",
+              "default": "false",
+              "description": "Dims the page behind the open actions; a click on it closes them. Its color is <code>--bc-speed-dial-backdrop</code> in <code>variables.css</code>"
+            },
             {
               "name": "color",
               "type": "string",
@@ -13047,10 +13053,21 @@
               "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>"
             },
             {
+              "name": "direction",
+              "type": "string",
+              "description": "Where the actions open: <code>'up'</code>, <code>'down'</code>, <code>'left'</code> or <code>'right'</code>. Without it: <code>vertical</code> opens down (up when positioned at the bottom), otherwise away from the <code>x-align</code> side"
+            },
+            {
               "name": "elevation",
               "type": "string",
               "default": "'md'",
               "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+            },
+            {
+              "name": "expanded",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the actions are open, for <code>v-model:expanded</code>"
             },
             {
               "name": "icon",
@@ -13088,10 +13105,27 @@
               "description": "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ toggle: 'Actions' }</code>, the name of the trigger button when there is no <code>label</code>"
             },
             {
+              "name": "open-on-hover",
+              "type": "boolean",
+              "default": "false",
+              "description": "Opens when the pointer is over the trigger and closes shortly after it leaves; a click or tap on the trigger then only opens"
+            },
+            {
               "name": "position",
               "type": "string",
               "default": "'static'",
-              "description": "One of <code>'static'</code>, <code>'relative'</code>, <code>'absolute'</code>, <code>'fixed'</code> or <code>'sticky'</code>"
+              "description": "One of <code>'static'</code>, <code>'relative'</code>, <code>'absolute'</code>, <code>'fixed'</code> or <code>'sticky'</code>. Static and relative dials stay in the flow, aligned with <code>x-align</code>; the others sit at their <code>x-align</code> and <code>y-align</code> edges"
+            },
+            {
+              "name": "radial",
+              "type": "boolean",
+              "default": "false",
+              "description": "Fans the actions out around the trigger: a quarter circle from a corner (positioned with <code>x-align</code> and <code>y-align</code>), a half circle otherwise, centered on <code>direction</code> when it is set"
+            },
+            {
+              "name": "radius",
+              "type": "number",
+              "description": "The <code>radial</code> distance from the trigger in pixels; without it, far enough for the actions not to overlap"
             },
             {
               "name": "rotate-icon-on-expand",
@@ -13100,10 +13134,22 @@
               "description": "Rotate the trigger icon to 45 degrees when actions are expanded"
             },
             {
+              "name": "rotate-labels",
+              "type": "boolean",
+              "default": "false",
+              "description": "With <code>radial</code> and <code>show-labels</code>: turns each label along its action's angle, reading outward from the trigger (none upside down), all as wide as the longest. It looks good but is harder to read; screen readers use the actions' names either way"
+            },
+            {
               "name": "roundness",
               "type": "string",
               "default": "'full'",
               "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "show-labels",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows each action's <code>label</code> beside its button, away from the dial's edge (above or below it for <code>'left'</code> and <code>'right'</code>); with <code>radial</code> outside each action, along its angle"
             },
             {
               "name": "size",
@@ -13121,7 +13167,7 @@
               "name": "vertical",
               "type": "boolean",
               "default": "false",
-              "description": "Render the actions list vertically"
+              "description": "Opens the actions vertically when there is no <code>direction</code>"
             },
             {
               "name": "x-align",
@@ -13133,20 +13179,24 @@
               "name": "y-align",
               "type": "string",
               "default": "'top'",
-              "description": "Vertical alignment, one of <code>'top'</code>, <code>'middle'</code> or <code>'bottom'</code>"
+              "description": "Vertical alignment for <code>absolute</code>, <code>fixed</code> and <code>sticky</code> dials, one of <code>'top'</code>, <code>'middle'</code> or <code>'bottom'</code>"
             },
             {
               "name": "z-index",
               "type": "number",
               "default": "1000",
-              "description": "Component CSS <code>z-index</code>"
+              "description": "Component CSS <code>z-index</code>; the backdrop is one below it"
             }
           ],
           "js": {
             "events": [
               {
                 "name": "item-click",
-                "description": "Еmitted on item click, returns an <code>item</code> object"
+                "description": "Emitted on item click, returns an <code>item</code> object"
+              },
+              {
+                "name": "update:expanded",
+                "description": "Emitted when the actions open or close, for <code>v-model:expanded</code>"
               }
             ]
           }
@@ -15346,26 +15396,60 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcTimeline"
           },
-          "description": "The <code>timeline</code> component visually organizes events in chronological order, helping users quickly understand progression over time. It can display milestones, statuses, or activities using vertical or horizontal layouts with clear markers and connectors. Ideal for histories, workflows, or roadmaps, it improves readability and adds structure to sequential information. If you are looking for a real-life integration of the component, check our <a href=\"https://bcq-ui.brandcompete.com/getting-started/roadmap/\">roadmap</a> page.",
+          "description": "The <code>timeline</code> component lays out events in chronological order: milestones, statuses or activities with a date, a tagline and a text beside a bar of markers, round or square, filled or hollow, with or without an icon. The bar is solid, dashed or dotted, the sections sit on both sides of it, on one side or alternating, and the timeline runs top to bottom or, with <code>horizontal</code>, from left to right. Ideal for histories, workflows, order tracking or roadmaps.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/timeline/",
           "props": [
+            {
+              "name": "bar-color",
+              "type": "string",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a> for the bar (its solid shade, in the light and the dark theme); an item's <code>barColor</code> sets its own segment. Without it the bar has the theme's border color"
+            },
+            {
+              "name": "bar-style",
+              "type": "string",
+              "default": "'solid'",
+              "description": "The bar's line: <code>solid</code>, <code>dashed</code> or <code>dotted</code>; an item's <code>barStyle</code> sets its own segment"
+            },
             {
               "name": "bar-width",
               "type": "number",
               "default": "4",
-              "description": "Timeline bar width"
+              "description": "Timeline bar width in pixels"
             },
             {
               "name": "color",
               "type": "string",
               "default": "'primary'",
-              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>"
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the markers"
+            },
+            {
+              "name": "horizontal",
+              "type": "boolean",
+              "default": "false",
+              "description": "Lays the timeline out from left to right: the bar runs across, the sections sit above and below it, and the timeline scrolls sideways when the items don't fit"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon font of the markers' icons, see <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a>"
+            },
+            {
+              "name": "item-min-width",
+              "type": "string",
+              "default": "'12rem'",
+              "description": "The narrowest an item gets when <code>horizontal</code>; wider timelines share the space equally"
             },
             {
               "name": "items",
               "type": "any[]",
               "default": "[]",
-              "description": "Timeline items array: <code>[{ label: {  date: String, dateSize: String, tagline: String, taglineSize: String,  icon: String,  iconSize: String }, event: {  text: String }]</code>"
+              "description": "Timeline items array: <code>[{ label: { date: String, dateSize: String, tagline: String, taglineSize: String, icon: String }, event: { text: String }, barColor: String, barStyle: String, filled: Boolean, markerSize: String }]</code>; <code>barColor</code>, <code>barStyle</code>, <code>filled</code> and <code>markerSize</code> override <code>bar-color</code>, <code>bar-style</code>, <code>marker-filled</code> and <code>marker-size</code> for the item's segment of the bar and its marker; <code>icon</code> puts an icon in the marker, scaled with it, so it suits the larger sizes"
+            },
+            {
+              "name": "label-width",
+              "type": "string",
+              "description": "A fixed width (CSS length) for the label side of a vertical timeline with <code>position</code> <code>both</code> or <code>alternate</code>; the event side takes the rest. Without it both sides are equally wide"
             },
             {
               "name": "marker-clickable",
@@ -15376,14 +15460,31 @@
             {
               "name": "marker-elevation",
               "type": "string",
-              "default": "'sm'",
-              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes; no shadow when not set"
+            },
+            {
+              "name": "marker-filled",
+              "type": "boolean",
+              "default": "true",
+              "description": "Filled markers take the <code>color</code> and <code>variant</code>; hollow ones are a ring in the color around <code>--timeline-marker-hollow-background</code> (light) and <code>--timeline-marker-hollow-background-dark</code> in <code>variables.css</code>, the card background by default"
             },
             {
               "name": "marker-roundness",
               "type": "string",
-              "default": "'sm'",
-              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+              "default": "'full'",
+              "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>: circles by default, squares with <code>none</code>"
+            },
+            {
+              "name": "marker-size",
+              "type": "string",
+              "default": "'md'",
+              "description": "<code>xs</code> (10px), <code>sm</code> (12px), <code>md</code> (16px), <code>lg</code> (20px), <code>xl</code> (24px) or any CSS length; an item's <code>markerSize</code> sets its own marker"
+            },
+            {
+              "name": "marker-yalign",
+              "type": "string",
+              "default": "'middle'",
+              "description": "Where the markers sit beside their sections in a vertical timeline: <code>'middle'</code>, or <code>'top'</code> to line them and the sections up at the top, for long sections"
             },
             {
               "name": "padding",
@@ -15395,7 +15496,13 @@
               "name": "padding-vertical",
               "type": "any[]",
               "default": "[ 'pt-4', 'pb-4' ]",
-              "description": "First and last item paddings, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+              "description": "First and last item paddings (vertical timelines), available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "position",
+              "type": "string",
+              "default": "'both'",
+              "description": "Where the sections go: <code>both</code> (date left, text right), <code>left</code> or <code>right</code> of the bar (date and text together), or <code>alternate</code> (the sides swap every other item); above the bar for <code>left</code> and below it for <code>right</code> when <code>horizontal</code>"
             },
             {
               "name": "unselectable",
@@ -15407,7 +15514,7 @@
               "name": "variant",
               "type": "string",
               "default": "'solid'",
-              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants"
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants, for the markers"
             }
           ],
           "js": {
@@ -15417,7 +15524,17 @@
                 "description": "Emitted on marker click"
               }
             ]
-          }
+          },
+          "slots": [
+            {
+              "name": "label",
+              "description": "An item's label section instead of its <code>date</code> and <code>tagline</code>. Slot props: <code>item</code> and <code>index</code>"
+            },
+            {
+              "name": "event",
+              "description": "An item's event section instead of its <code>text</code>, e.g. for links and lists (the item needs no <code>event</code> then), with the same slot props"
+            }
+          ]
         },
         {
           "name": "BcTimePicker",

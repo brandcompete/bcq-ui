@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module'
 import { fileURLToPath, URL } from 'node:url'
 import Sitemap from 'vite-plugin-sitemap'
 import { defineConfig } from 'vite'
@@ -45,9 +46,29 @@ function useLibraryBundle () {
   }
 }
 
+// the dev server keeps public/data/release-notes.json in step with the changelog (npm run build writes it too)
+function writeReleaseNotesOnChange () {
+  const { source, writeReleaseNotes } = createRequire(import.meta.url)('./bcq-cli/release-notes.cjs')
+
+  return {
+    name: 'bcq-release-notes',
+    apply: 'serve',
+    configureServer (server) {
+      writeReleaseNotes()
+      server.watcher.add(source)
+      server.watcher.on('change', file => {
+        if (file === source) {
+          writeReleaseNotes()
+        }
+      })
+    }
+  }
+}
+
 export default defineConfig(({ mode }) => ({
   plugins: [
     mode === 'bundle' && useLibraryBundle(),
+    writeReleaseNotesOnChange(),
     vue(),
     vueDevTools(),
     Sitemap({

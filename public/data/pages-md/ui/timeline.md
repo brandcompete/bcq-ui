@@ -1,6 +1,4 @@
-The <code>timeline</code> component visually organizes events in chronological order, helping users quickly understand 
-progression over time. It can display milestones, statuses, or activities using vertical or horizontal layouts 
-with clear markers and connectors. Ideal for histories, workflows, or roadmaps, it improves readability 
-and adds structure to sequential information. If you are looking for a real-life integration of the component, 
-check our <a href="/getting-started/roadmap" v-link>roadmap</a> page.
-
+The <code>timeline</code> component lays out events in chronological order: milestones, statuses or activities 
+with a date, a tagline and a text beside a bar of markers, round or square, filled or hollow, with or without an icon. The bar is solid, 
+dashed or dotted, the sections sit on both sides of it, on one side or alternating, and the timeline runs top to 
+bottom or, with <code>horizontal</code>, from left to right. Ideal for histories, workflows, order tracking or roadmaps.

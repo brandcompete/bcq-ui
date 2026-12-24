@@ -16,18 +16,16 @@
         "date": "APRIL 2026",
         "tagline": "Lorem",
         "dateSize": "lg",
-        "icon": "navigation-variant-outline",
-        "iconSize": "xl"
+        "icon": "rocket-launch-outline"
       },
+      "markerSize": "xl",
       "event": {
         "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
       }
     }, {
       "label": {
         "date": "MARCH 2026",
-        "dateSize": "sm",
-        "icon": "vuejs",
-        "iconSize": "sm"
+        "dateSize": "sm"
       },
       "event": {
         "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
@@ -36,9 +34,7 @@
       "label": {
         "date": "2025",
         "tagline": "Ipsum",
-        "dateSize": "sm",
-        "icon": "cat",
-        "iconSize": "lg"
+        "dateSize": "sm"
       },
       "event": {
         "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
@@ -64,8 +60,11 @@
       "label": {
         "date": "June",
         "dateSize": "lg",
-        "icon": "bullseye-arrow"
+        "icon": "flag-checkered"
       },
+      "barStyle": "dashed",
+      "filled": false,
+      "markerSize": "xl",
       "event": {
         "text": "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
       }
@@ -90,25 +89,84 @@
     "color": [
       "success"
     ],
+    "barStyles": [
+      "solid",
+      "dashed",
+      "dotted"
+    ],
+    "barStyle": [
+      "solid"
+    ],
+    "positions": [
+      "both",
+      "left",
+      "right",
+      "alternate"
+    ],
+    "position": [
+      "both"
+    ],
+    "roundnesses": [
+      "none",
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "full"
+    ],
+    "markerRoundness": [
+      "full"
+    ],
+    "markerSizes": [
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "markerSize": [
+      "md"
+    ],
+    "markers": [
+      "filled",
+      "ring"
+    ],
+    "marker": [
+      "filled"
+    ],
+    "horizontal": false,
     "variant": [
-      "soft"
+      "solid"
     ]
   },
   "documentation": {
     "bc-timeline": {
       "props": {
-        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
-        "bar-width": ["Number", false, 4, "Timeline bar width"],
-        "items": ["Array", false, "[]", "Timeline items array: <code>[{ label: {  date: String, dateSize: String, tagline: String, taglineSize: String,  icon: String,  iconSize: String }, event: {  text: String }]</code>"],
+        "bar-color": ["String", false, "undefined", "One of the <a href='/content/colors' v-link>UI colors</a> for the bar (its solid shade, in the light and the dark theme); an item's <code>barColor</code> sets its own segment. Without it the bar has the theme's border color"],
+        "bar-style": ["String", false, "'solid'", "The bar's line: <code>solid</code>, <code>dashed</code> or <code>dotted</code>; an item's <code>barStyle</code> sets its own segment"],
+        "bar-width": ["Number", false, 4, "Timeline bar width in pixels"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the markers"],
+        "horizontal": ["Boolean", false, false, "Lays the timeline out from left to right: the bar runs across, the sections sit above and below it, and the timeline scrolls sideways when the items don't fit"],
+        "icon-provider": ["String", false, "'mdi'", "The icon font of the markers' icons, see <a href='/ui/icon' v-link>icon</a>"],
+        "item-min-width": ["String", false, "'12rem'", "The narrowest an item gets when <code>horizontal</code>; wider timelines share the space equally"],
+        "items": ["Array", false, "[]", "Timeline items array: <code>[{ label: { date: String, dateSize: String, tagline: String, taglineSize: String, icon: String }, event: { text: String }, barColor: String, barStyle: String, filled: Boolean, markerSize: String }]</code>; <code>barColor</code>, <code>barStyle</code>, <code>filled</code> and <code>markerSize</code> override <code>bar-color</code>, <code>bar-style</code>, <code>marker-filled</code> and <code>marker-size</code> for the item's segment of the bar and its marker; <code>icon</code> puts an icon in the marker, scaled with it, so it suits the larger sizes"],
+        "label-width": ["String", false, "undefined", "A fixed width (CSS length) for the label side of a vertical timeline with <code>position</code> <code>both</code> or <code>alternate</code>; the event side takes the rest. Without it both sides are equally wide"],
         "marker-clickable": ["Boolean", false, false, "Applies <code>cursor: pointer</code> to the markers"],
-        "marker-elevation": ["String", false, "'sm'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
-        "marker-roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "marker-elevation": ["String", false, "undefined", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes; no shadow when not set"],
+        "marker-filled": ["Boolean", false, true, "Filled markers take the <code>color</code> and <code>variant</code>; hollow ones are a ring in the color around <code>--timeline-marker-hollow-background</code> (light) and <code>--timeline-marker-hollow-background-dark</code> in <code>variables.css</code>, the card background by default"],
+        "marker-roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>: circles by default, squares with <code>none</code>"],
+        "marker-size": ["String", false, "'md'", "<code>xs</code> (10px), <code>sm</code> (12px), <code>md</code> (16px), <code>lg</code> (20px), <code>xl</code> (24px) or any CSS length; an item's <code>markerSize</code> sets its own marker"],
+        "marker-y-align": ["String", false, "'middle'", "Where the markers sit beside their sections in a vertical timeline: <code>'middle'</code>, or <code>'top'</code> to line them and the sections up at the top, for long sections"],
         "padding": ["Array", false, "['p-1']", "An array of CSS padding classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
-        "padding-vertical": ["Array", false, "['pt-4', 'pb-4']", "First and last item paddings, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "padding-vertical": ["Array", false, "['pt-4', 'pb-4']", "First and last item paddings (vertical timelines), available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "position": ["String", false, "'both'", "Where the sections go: <code>both</code> (date left, text right), <code>left</code> or <code>right</code> of the bar (date and text together), or <code>alternate</code> (the sides swap every other item); above the bar for <code>left</code> and below it for <code>right</code> when <code>horizontal</code>"],
         "unselectable": ["Boolean", false, true, "Applies <code>user-select: none</code> to the root element"],
-        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"]
+        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, for the markers"]
       },
-      "slots": {},
+      "slots": {
+        "label": ["An item's label section instead of its <code>date</code> and <code>tagline</code>. Slot props: <code>item</code> and <code>index</code>"],
+        "event": ["An item's event section instead of its <code>text</code>, e.g. for links and lists (the item needs no <code>event</code> then), with the same slot props"]
+      },
       "events": {
         "marker-click": ["Object" ,"Emitted on marker click"],
         "default": ["Default" ,"Default JavaScript events"]

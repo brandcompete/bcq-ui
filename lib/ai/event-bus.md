@@ -28,7 +28,7 @@ Apps that set up a `mitt()` bus before 3.26.0 keep it: it has the same API, so t
 | `bc-collapsible-item:collapse` | Object \| null | Emitted by an item opening in a collapsible without `multiple`: `{ id, collapsible }` closes that collapsible's other items, `null` every item |
 | `bc-dropdown-hide` | Event | Closes the open [dropdowns](https://bcq-ui.brandcompete.com/forms/dropdown/) the event's target isn't in; emitted by a [dialog box](https://bcq-ui.brandcompete.com/ui/dialog-box/) on clicks in its body |
 | `bc-split-btn:hide` | undefined | Emitted by a [split button](https://bcq-ui.brandcompete.com/ui/split-btn/) opening: the others close |
-| `bc-speed-dial:hide` | String | Emitted by a [speed dial](https://bcq-ui.brandcompete.com/ui/speed-dial/) toggling, with its id: the others close |
+| `bc-speed-dial:hide` | String | Emitted by a [speed dial](https://bcq-ui.brandcompete.com/ui/speed-dial/) opening, with its id: the others close |
 
 ### Methods
 

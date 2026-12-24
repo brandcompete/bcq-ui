@@ -1,5 +1,5 @@
 {
-  "version": "3.34.0",
+  "version": "3.35.0",
   "site": "https://bcq-ui.brandcompete.com/",
   "pages": [
     {
@@ -1193,7 +1193,7 @@
       "components": [
         "bc-timeline"
       ],
-      "summary": "The `timeline` component visually organizes events in chronological order, helping users quickly understand progression over time.",
+      "summary": "The `timeline` component lays out events in chronological order: milestones, statuses or activities with a date, a tagline and a text beside a bar of markers, round or square,…",
       "url": "https://bcq-ui.brandcompete.com/ui/timeline/"
     },
     {

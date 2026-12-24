@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.34.0
+ * Becquerel UI for Vue 3 v3.35.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -223,6 +223,7 @@
 
   /* <bc-speed-dial /> */
   --bc-speed-dial-transition: all .250s cubic-bezier(0.18, 1.89, 0.32, 1.28);
+  --bc-speed-dial-backdrop: rgba(0, 0, 0, .4);
 
   /* <bc-tabs /> */
   --bg-tab-button: rgb(250, 250, 250);
@@ -284,6 +285,10 @@
   /* sticky columns in <data-table />: an opaque background (the scrolled cells pass under them), the table's surroundings */
   --data-table-sticky-background: var(--card-background-light);
   --data-table-sticky-background-dark: var(--card-background-dark);
+
+  /* hollow markers of <bc-timeline />: the ring is filled with the background the timeline usually sits on, a card */
+  --timeline-marker-hollow-background: var(--card-background-light);
+  --timeline-marker-hollow-background-dark: var(--card-background-dark);
 
   /* <bc-terminal />: dark in both themes, like a real terminal */
   --terminal-background: rgb(24, 24, 27);

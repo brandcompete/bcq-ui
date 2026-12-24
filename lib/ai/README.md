@@ -1,4 +1,4 @@
-# Becquerel UI 3.34.0: reference for AI coding assistants
+# Becquerel UI 3.35.0: reference for AI coding assistants
 
 Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 142 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
@@ -184,7 +184,7 @@ app.use(BcqUi)
 - [Tabs](tabs.md) `bc-tabs`, `bc-tabs-panel`: A `tabs` component is a user interface element that organizes content into multiple sections, allowing users to switch between them without leaving the page.
 - [Terminal](terminal.md) `bc-terminal`: The `terminal` component shows shell commands and their output in a terminal window, for install instructions, tutorials and landing pages.
 - [Theme Toggle](theme-toggle.md) `bc-theme-toggle`: The `theme-toggle` component is a button switching between the light and the dark theme, its sun turning into a moon.
-- [Timeline](timeline.md) `bc-timeline`: The `timeline` component visually organizes events in chronological order, helping users quickly understand progression over time.
+- [Timeline](timeline.md) `bc-timeline`: The `timeline` component lays out events in chronological order: milestones, statuses or activities with a date, a tagline and a text beside a bar of markers, round or square,…
 - [Toolbar](toolbar.md) `bc-toolbar`, `bc-toolbar-actions`, `bc-toolbar-icon`, `bc-toolbar-title`: The `toolbar` component is pivotal to any user interface, as it generally is the primary source of site navigation.
 - [Tooltip](tooltip.md) `bc-tooltip`: Rich text tooltip, with support for color and variant, size, placement, manual dismissal and more, shown and hidden through the event bus.
 - [Tour](tour.md) `bc-tour`: A guided tour, or product walkthrough, for onboarding users and introducing new features.

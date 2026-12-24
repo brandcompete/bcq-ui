@@ -35,6 +35,7 @@ const icons = {
   size: 'arrow-split-horizontal',
   status: 'circle-medium',
   thickness: 'format-line-weight',
+  lineStyle: 'border-style',
   platform: 'monitor-cellphone',
   signal: 'signal-cellular-3',
   battery: 'battery-60',

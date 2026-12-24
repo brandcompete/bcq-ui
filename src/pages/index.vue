@@ -483,6 +483,7 @@ import computed from '../mixins/computed.js'
 import props from '../mixins/props.js'
 import * as directives from '../bcq-ui/directives/index.js'
 import { linkComponentNames } from '../helpers/changelog-links.js'
+import { loadReleaseNotes } from '../helpers/release-notes.js'
 import { toTerminalLines } from '../helpers/terminal-lines.js'
 import PageMarquee from '../components/page-marquee/index.vue'
 import { EUROPE, SVG_MAPS_ATTRIBUTION, formatVisitors, madeUpVisitors, mapLoader } from '../helpers/svg-maps.js'
@@ -811,21 +812,20 @@ export default {
       })
       this.loadRelease()
     },
-    // the newest section of the release notes, its component names linked to their pages
+    // the newest release (public/data/release-notes.json, written from the changelog), its component names linked to their pages
     loadRelease () {
-      this.$http(`/data/components-md/CHANGELOG.md?${this.rnd()}`).then(response => {
-        const section = response.data.split(/^## /m)[1]
-        if (!section) {
+      loadReleaseNotes(this.$http, this.rnd()).then(releases => {
+        const release = releases[0]
+        if (!release) {
           return
         }
-        const [heading, ...body] = section.split('\n')
-        const match = heading.match(/\[([^\]]+)\]\s*-\s*(.+)/)
         const paths = this.getRoutes.filter(route => route.render !== false).map(route => route.path)
+        const markdown = [release.intro, release.items.map(item => `* ${item.title ? `${item.title}: ` : ''}${item.text}`).join('\n')].filter(Boolean).join('\n\n')
         this.release = {
-          version: match ? match[1] : heading,
-          date: match ? match[2].trim() : '',
+          version: release.version,
+          date: release.date,
           // the links get the trailing slash of every page url
-          html: linkComponentNames(marked(body.join('\n')), paths).replace(/href="(\/[^"]*[^/"])" v-link/g, 'href="$1/" v-link')
+          html: linkComponentNames(marked(markdown), paths).replace(/href="(\/[^"]*[^/"])" v-link/g, 'href="$1/" v-link')
         }
       })
     },

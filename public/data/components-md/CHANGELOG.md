@@ -1,3 +1,8 @@
+## [3.35.0] - 2026-12-24
+
+* bc-timeline: bar-style (solid, dashed or dotted) and bar-color, also per segment (an item's barStyle and barColor), position (sections on both sides, left, right or alternating) and horizontal (a left-to-right timeline that scrolls sideways); markers are filled or hollow (marker-filled, an item's filled), round by default (marker-roundness 'full') and sized with marker-size (xs to xl or a CSS length, also per item), and their icons scale with them (an item's iconSize is gone); marker-elevation has no default shadow; label and event slots for richer sections, label-width for a narrow label side, and marker-y-align to line the markers up with the top of long ones
+* bc-speed-dial: direction (up, down, left, right; a dial at the bottom now opens up), show-labels, radial (a quarter circle from a corner, a half circle elsewhere, always into the container, with radius and rotate-labels), backdrop, open-on-hover and v-model:expanded with show(), hide() and toggle(); an item's class goes to its button (e.g. brand colors); the actions overlay the page instead of pushing it, relative dials stay in the flow like static ones, and arrow keys, Home, End and Escape work
+
 ## [3.34.0] - 2026-12-24
 
 * bc-svg-map: new component, interactive maps in the svg-maps format, loaded e.g. from a CDN only when shown (the library ships no map data), with selection, values on a color scale with a legend, tooltips, zoom and panning; the colors follow the light and dark theme, and keyboard and screen readers are supported
@@ -5,7 +10,6 @@
 * bc-chip-group: new component, chips to pick from (filters, tags, a compact single choice), one or several at a time, with mandatory, max, max-visible (a "+n more" chip) and dismissible chips through v-model:items; a radiogroup with arrow keys for a single choice, toggle buttons for several
 * bc-parallax: new component, a section whose background image (or slot) moves slower than the page, with bc-parallax-layer for layers at their own speeds, an overlay for readable text and the layers following the mouse (pointer); only transforms move, and nothing does with reduced motion
 * bc-chip: selected (with selected-icon and selected-variant) draws a chip as selected, e.g. as a toggle
-* Docs: the home page shows a map of Europe in the brand's blue and green, loaded when it scrolls into view
 
 ## [3.33.0] - 2026-12-23
 
@@ -13,7 +17,6 @@
 * bc-stomp-box: on a modern board, flat soft-touch footswitches, a large tuner screen, long names ending in an ellipsis and battle-worn ignored; the controls dialog keeps the logo plate beside the controls, which wrap only in their own column
 * bc-pedalboard-split: the split and mix boxes follow the board's modern look
 * bc-knob: cap-arc draws the value arc around a cap knob
-* Docs: the home page pedalboard has a color per pedal and shows the signal flowing
 
 ## [3.32.0] - 2026-12-23
 
@@ -24,7 +27,6 @@
 * bc-chart: new component, bar (vertical or horizontal, grouped or stacked), line, area, pie, donut and gauge charts drawn as SVG without a charting library, bars and pies also in 3D; series read from item keys, axis titles and min/max, a legend that hides and shows items or series, tooltips, keyboard navigation and screen reader names, and PNG, JPEG and SVG downloads with the page's web fonts embedded
 * bc-sparklines: interactive highlights the nearest point on hover, touch or the arrow keys with a tooltip (point-labels, format, a tooltip slot) and hover and select events; markers (last, minmax, all), fill, fixed scales through min and max; color takes theme colors (now primary by default), screen readers hear a summary of the values (labels), and download(), toBlob(), toDataURL() and toSVG() save it as PNG, JPEG or SVG
 * Utility classes: justify-self-\*, order-first, order-last, place-items-\* and place-content-\*, and responsive variants (xs: to xl:) of hidden, block, flex, flex-row, flex-column, text-left/center/right and mt-\*/mb-\*
-* Docs: the library comparison page is removed
 
 ## [3.30.0] - 2026-12-23
 
@@ -236,7 +238,7 @@
 
 * bc-range-slider: clicking the track moves the nearer thumb there, and dragging from the click moves it on (only the thumbs could be dragged before)
 * bc-data-table: sticky-columns keeps the first columns (and the selection column) in view while scrolling sideways; expandable-rows opens a detail panel under a row (expanded slot, v-model:expanded, single-expand, expand-on-click, setRowExpanded()/collapseRows()), with pagination and virtual scrolling
-* bc-treeview: finished and on the docs site: items as an array of { value, label, icon, children } nodes, v-model:opened, v-model:selected (checking a folder checks its contents, or selection-mode "independent") and v-model:active, keyboard navigation, search, lazy loading (load-children), prepend/label/append slots and expandAll()/collapseAll(); it no longer writes into the items, and the old format still works
+* bc-treeview: finished: items as an array of { value, label, icon, children } nodes, v-model:opened, v-model:selected (checking a folder checks its contents, or selection-mode "independent") and v-model:active, keyboard navigation, search, lazy loading (load-children), prepend/label/append slots and expandAll()/collapseAll(); it no longer writes into the items, and the old format still works
 * New bc-checkbox-group form component: checkboxes from items with an array v-model:value, vertical or in a row, an optional select all checkbox with a partly checked state, disabled items and a max
 * New bc-bottom-navigation component: a bar of main destinations with icons, labels (always, selected or never), active icons and badges; items switch a v-model:value or are vue-router or plain links, and the bar can be fixed and hide on scroll
 * New bc-bottom-sheet component: a panel sliding up from the bottom, closed by dragging or flinging it down, with optional snap points (v-model:snap), modal or non-modal, persistent, and header/footer slots
@@ -259,7 +261,6 @@
 * v-intersect: the root, rootMargin, scrollMargin and threshold options are read from the directive value (they were ignored), and the observer disconnects when the element unmounts
 * v-resize: the window listener is removed when the element unmounts (it used a Vue 2 hook), and a new callback replaces the old one
 * v-aspect-ratio, v-gradient-text: they update when their value changes
-* docs: every component and directive page has a runnable example, which opens in StackBlitz from the sidebar; corrected code samples and docs tables (multiline-ellipsis, split-btn, context-menu, meter-group, progressbar, rating, heading, brand-color, layout, pager)
 
 ## [3.9.0] - 2026-12-08
 
@@ -275,7 +276,6 @@
 * bc-popover: new border-width prop; the panel gets --bc-popover-anchor-x/-y, the anchor's center relative to the panel, e.g. for arrows
 * bc-btn: every size now has its own paddings, growing with the font size (base had none, xs to md shared one); icons keep a distance from the button's edge, and icon-only and loading buttons are square
 * bc-data-table: column filters (new filterable prop), shown under each header's label and sort icon: text (contains), number (min/max), select (checkboxes of the column's values), date (a date range) or boolean (any/yes/no) per header, custom filter functions, v-model:filters and a public clearFilters() method; they combine with the search, apply before sorting and paging, and select-all covers the filtered rows. The visible columns menu (toggle-columns) is now a bc-popover: it stays in the viewport, isn't clipped, closes on Escape or an outside click, opens with the context menu key and can be used with the keyboard; new visible-columns-label prop (its aria-label); the visible-columns-context-menu-z-index default is now 1100 (the menu is teleported, so it must be above a dialog box)
-* docs: the bc-rating page moved from the UI components to the form components (/forms/rating; /ui/rating redirects there)
 
 ## [3.7.1] - 2026-12-07
 

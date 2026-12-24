@@ -17,8 +17,22 @@
     "zIndex": 800,
     "elevation": "md",
     "roundness": "full",
-    "vertical": false,
     "rotateIconOnExpand": true,
+    "showLabels": true,
+    "radial": false,
+    "backdrop": false,
+    "openOnHover": false,
+    "rotateLabels": false,
+    "directions": [
+      "auto",
+      "up",
+      "down",
+      "left",
+      "right"
+    ],
+    "direction": [
+      "up"
+    ],
     "color": [
       "discovery"
     ],
@@ -26,16 +40,16 @@
       "solid"
     ],
     "xAlign": [
-      "left"
+      "right"
     ],
     "yAlign": [
-      "top"
+      "bottom"
     ],
     "size": [
       "sm"
     ],
     "position": [
-      "static"
+      "absolute"
     ],
     "dials": [{
       "items": [{
@@ -111,31 +125,44 @@
   "documentation": {
     "bc-speed-dial": {
       "props": {
+        "backdrop": ["Boolean", false, false, "Dims the page behind the open actions; a click on it closes them. Its color is <code>--bc-speed-dial-backdrop</code> in <code>variables.css</code>"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
+        "direction": ["String", false, "undefined", "Where the actions open: <code>'up'</code>, <code>'down'</code>, <code>'left'</code> or <code>'right'</code>. Without it: <code>vertical</code> opens down (up when positioned at the bottom), otherwise away from the <code>x-align</code> side"],
         "elevation": ["String", false, "'md'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "expanded": ["Boolean", false, false, "Whether the actions are open, for <code>v-model:expanded</code>"],
         "icon": ["String", false, "'plus'", "Item <a href='/ui/icon' v-link>icon</a>"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "items": ["Array", false, "[]", "Items array (check the example above)"],
         "items-padding": ["Array", false, "['p-1']", "An array of CSS padding classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "label": ["String", false, "undefined", "Optional trigger icon hint"],
         "labels": ["Object", false, "{}", "Texts for screen readers and tooltips, merged over the defaults (so a partial object works, e.g. for translations): <code>{ toggle: 'Actions' }</code>, the name of the trigger button when there is no <code>label</code>"],
-        "position": ["String", false, "'static'", "One of <code>'static'</code>, <code>'relative'</code>, <code>'absolute'</code>, <code>'fixed'</code> or <code>'sticky'</code>"],
+        "open-on-hover": ["Boolean", false, false, "Opens when the pointer is over the trigger and closes shortly after it leaves; a click or tap on the trigger then only opens"],
+        "position": ["String", false, "'static'", "One of <code>'static'</code>, <code>'relative'</code>, <code>'absolute'</code>, <code>'fixed'</code> or <code>'sticky'</code>. Static and relative dials stay in the flow, aligned with <code>x-align</code>; the others sit at their <code>x-align</code> and <code>y-align</code> edges"],
+        "radial": ["Boolean", false, false, "Fans the actions out around the trigger: a quarter circle from a corner (positioned with <code>x-align</code> and <code>y-align</code>), a half circle otherwise, centered on <code>direction</code> when it is set"],
+        "radius": ["Number", false, "undefined", "The <code>radial</code> distance from the trigger in pixels; without it, far enough for the actions not to overlap"],
         "rotate-icon-on-expand": ["Boolean", false, true, "Rotate the trigger icon to 45 degrees when actions are expanded"],
+        "rotate-labels": ["Boolean", false, false, "With <code>radial</code> and <code>show-labels</code>: turns each label along its action's angle, reading outward from the trigger (none upside down), all as wide as the longest. It looks good but is harder to read; screen readers use the actions' names either way"],
         "roundness": ["String", false, "'full'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "show-labels": ["Boolean", false, false, "Shows each action's <code>label</code> beside its button, away from the dial's edge (above or below it for <code>'left'</code> and <code>'right'</code>); with <code>radial</code> outside each action, along its angle"],
         "size": ["String", false, "'sm'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "variant": ["String", false, "'solid'", "Color variant, check <a href='/content/colors' v-link>UI colors</a>"],
-        "vertical": ["Boolean", false, false, "Render the actions list vertically"],
+        "vertical": ["Boolean", false, false, "Opens the actions vertically when there is no <code>direction</code>"],
         "x-align": ["String", false, "'left'", "Horizontal alignment, one of <code>'left'</code>, <code>'center'</code> or <code>'right'</code>"],
-        "y-align": ["String", false, "'top'", "Vertical alignment, one of <code>'top'</code>, <code>'middle'</code> or <code>'bottom'</code>"],
-        "z-index": ["Number", false, 1000, "Component CSS <code>z-index</code>"]
+        "y-align": ["String", false, "'top'", "Vertical alignment for <code>absolute</code>, <code>fixed</code> and <code>sticky</code> dials, one of <code>'top'</code>, <code>'middle'</code> or <code>'bottom'</code>"],
+        "z-index": ["Number", false, 1000, "Component CSS <code>z-index</code>; the backdrop is one below it"]
       },
       "slots": {},
       "events": {
-        "item-click": ["Object", "Еmitted on item click, returns an <code>item</code> object"],
-        "bc-speed-dial:hide": ["String", "<a href='/api/event-bus' v-link>Event bus</a>, emitted and listened to: a speed dial toggling emits its id, and the others close"],
+        "item-click": ["Object", "Emitted on item click, returns an <code>item</code> object"],
+        "update:expanded": ["Boolean", "Emitted when the actions open or close, for <code>v-model:expanded</code>"],
+        "bc-speed-dial:hide": ["String", "<a href='/api/event-bus' v-link>Event bus</a>, emitted and listened to: a speed dial opening emits its id, and the others close"],
         "default": ["Default" ,"Default JavaScript events"]
       },
-      "methods": {}
+      "methods": {
+        "show()": ["-", "Opens the actions"],
+        "hide()": ["-", "Closes the actions"],
+        "toggle()": ["-", "Opens or closes the actions"]
+      }
     }
   }
 }

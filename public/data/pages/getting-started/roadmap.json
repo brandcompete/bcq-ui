@@ -14,8 +14,7 @@
     "timeline": [{
       "label": {
         "date": "bc-btn",
-        "tagline": "components",
-        "icon": "button-cursor"
+        "tagline": "components"
       },
       "event": {
         "text": "Finalize the different sizing and spacing"
@@ -24,8 +23,7 @@
     }, {
       "label": {
         "date": "bc-data-table",
-        "tagline": "components, website",
-        "icon": "grid"
+        "tagline": "components, website"
       },
       "event": {
         "text": "Implement pagination and virtual scrolling"
@@ -34,8 +32,7 @@
     }, {
       "label": {
         "date": "bc-snackbar",
-        "tagline": "components",
-        "icon": "notification-clear-all"
+        "tagline": "components"
       },
       "event": {
         "text": "Expand to 100% on extra small screens"
@@ -44,8 +41,7 @@
     }, {
       "label": {
         "date": "bc-notification",
-        "tagline": "components",
-        "icon": "message-badge-outline"
+        "tagline": "components"
       },
       "event": {
         "text": "Expand to 100% on extra small screens"
@@ -54,8 +50,7 @@
     }, {
       "label": {
         "date": "bc-treeview",
-        "tagline": "components",
-        "icon": "file-tree"
+        "tagline": "components"
       },
       "event": {
         "text": "Fully implement the component"
@@ -64,8 +59,7 @@
     }, {
       "label": {
         "date": "bc-dropdown",
-        "tagline": "forms, website",
-        "icon": "chevron-down"
+        "tagline": "forms, website"
       },
       "event": {
         "text": "Dynamic dropdown position, finalize the demo page"
@@ -74,8 +68,7 @@
     }, {
       "label": {
         "date": "bc-rating",
-        "tagline": "components",
-        "icon": "star"
+        "tagline": "components"
       },
       "event": {
         "text": "Add option for half star rating"
@@ -84,8 +77,7 @@
     }, {
       "label": {
         "date": "bc-switcher",
-        "tagline": "forms, website",
-        "icon": "toggle-switch"
+        "tagline": "forms, website"
       },
       "event": {
         "text": "Finalize the demo page"
@@ -94,8 +86,7 @@
     }, {
       "label": {
         "date": "bc-text-field",
-        "tagline": "forms, website",
-        "icon": "form-textbox"
+        "tagline": "forms, website"
       },
       "event": {
         "text": "Finalize the demo page, add documentation and code examples"
@@ -104,8 +95,7 @@
     }, {
       "label": {
         "date": "bc-icon demo page",
-        "tagline": "website",
-        "icon": "emoticon"
+        "tagline": "website"
       },
       "event": {
         "text": "Add lazy loading for the Material Design Icons list"
@@ -114,8 +104,7 @@
     }, {
       "label": {
         "date": "bc-dialog-box demo page",
-        "tagline": "website",
-        "icon": "window-restore"
+        "tagline": "website"
       },
       "event": {
         "text": "Add documentation and code examples"

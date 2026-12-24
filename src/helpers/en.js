@@ -174,6 +174,9 @@ const en = {
   backToTop: 'Back to top',
   // section-md with visible-sections (the release notes); {count} is the number of hidden sections
   showOlderSections: 'Show older versions ({count})',
+  // the release notes: how many versions the timeline shows
+  releaseNotesShown: 'versions shown',
+  releaseNotesAll: count => `all (${count})`,
   // the stomp box demo page and the home page: an effect chain in the usual effect colors, from the guitar (a volume
   // pedal first) to the amp
   // the small pedalboard (the home page): a color of its own per pedal, followed by the amp and cabinet of stompBoxes

@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.34.0
+ * Becquerel UI for Vue 3 v3.35.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -14170,9 +14170,145 @@ to
   opacity: 0.75;
 }
 
-.bc-speed-dial li:not(:first-of-type)
+.bc-speed-dial .bc-speed-dial-item
 {
   transition: var(--bc-speed-dial-transition);
+}
+
+/* linear: the list starts at the trigger's edge, centered on it */
+.bc-speed-dial .bc-speed-dial-actions
+{
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bc-speed-dial .bc-speed-dial-actions-up
+{
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column-reverse;
+}
+.bc-speed-dial .bc-speed-dial-actions-down
+{
+  top: 100%;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+}
+.bc-speed-dial .bc-speed-dial-actions-left
+{
+  right: 100%;
+  top: 0;
+  bottom: 0;
+  flex-direction: row-reverse;
+}
+.bc-speed-dial .bc-speed-dial-actions-right
+{
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  flex-direction: row;
+}
+
+/* radial: every action starts at the trigger's center and moves out along its angle (itemStyle) */
+.bc-speed-dial .bc-speed-dial-actions-radial
+{
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.bc-speed-dial .bc-speed-dial-actions-radial .bc-speed-dial-item
+{
+  top: 50%;
+  left: 50%;
+}
+
+/* the labels sit outside their buttons, so the buttons stay lined up with the trigger */
+.bc-speed-dial .bc-speed-dial-label
+{
+  background: var(--card-background-light);
+  line-height: 1.2;
+}
+.bc-app-theme-dark .bc-speed-dial .bc-speed-dial-label
+{
+  background: var(--card-background-dark);
+}
+.bc-speed-dial .bc-speed-dial-label-left
+{
+  right: 100%;
+  margin-right: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.bc-speed-dial .bc-speed-dial-label-right
+{
+  left: 100%;
+  margin-left: 0.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.bc-speed-dial .bc-speed-dial-label-top
+{
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.bc-speed-dial .bc-speed-dial-label-bottom
+{
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* plain radial labels: from the action's center, moved out along its angle (labelStyle) */
+.bc-speed-dial .bc-speed-dial-label-radial
+{
+  top: 50%;
+  left: 50%;
+}
+
+/* rotated radial labels: turned around the action's center (labelStyle) */
+.bc-speed-dial .bc-speed-dial-label-rotated-end
+{
+  top: 50%;
+  left: 50%;
+  transform-origin: 0 50%;
+}
+.bc-speed-dial .bc-speed-dial-label-rotated-start
+{
+  top: 50%;
+  right: 50%;
+  transform-origin: 100% 50%;
+}
+
+/* a row of actions with labels: each action is a column of button and label, lined up on the trigger's edge so the buttons stay in line with it */
+.bc-speed-dial .bc-speed-dial-actions-labels-top
+{
+  align-items: flex-end;
+}
+.bc-speed-dial .bc-speed-dial-actions-labels-bottom
+{
+  align-items: flex-start;
+}
+.bc-speed-dial .bc-speed-dial-actions-labels-top .bc-speed-dial-item,
+.bc-speed-dial .bc-speed-dial-actions-labels-bottom .bc-speed-dial-item
+{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+.bc-speed-dial .bc-speed-dial-actions-labels-top .bc-speed-dial-item
+{
+  flex-direction: column-reverse;
+}
+.bc-speed-dial-backdrop
+{
+  background: var(--bc-speed-dial-backdrop);
 }
 
 .bc-splitter
@@ -16704,21 +16840,44 @@ to
   mix-blend-mode: normal;
 }
 
-.bc-timeline .bc-timeline-bar,
-.bc-timeline .bc-timeline-marker.bc-timeline-marker-no-icon
+.bc-timeline .bc-timeline-bar
 {
-  background: var(--border-color-light);
+  border-color: var(--bc-timeline-bar-color, var(--border-color-light));
 }
-.bc-app-theme-dark .bc-timeline .bc-timeline-bar,
-.bc-app-theme-dark .bc-timeline .bc-timeline-marker.bc-timeline-marker-no-icon
+.bc-app-theme-dark .bc-timeline .bc-timeline-bar
 {
-  background: var(--border-color-dark);
+  border-color: var(--bc-timeline-bar-color-dark, var(--border-color-dark));
+}
+.bc-timeline .bc-timeline-marker.bc-timeline-marker-hollow
+{
+  background: var(--timeline-marker-hollow-background);
+  border: var(--bc-timeline-ring-width) solid var(--bc-timeline-ring-color);
+  color: var(--bc-timeline-ring-color);
+}
+.bc-app-theme-dark .bc-timeline .bc-timeline-marker.bc-timeline-marker-hollow
+{
+  background: var(--timeline-marker-hollow-background-dark);
+  border-color: var(--bc-timeline-ring-color-dark);
+  color: var(--bc-timeline-ring-color-dark);
+}
+
+/* horizontal: one grid of three rows (sections, markers, sections), each item a column; the items' wrappers drop out of the layout */
+.bc-timeline.bc-timeline-horizontal .bc-timeline-track
+{
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: auto auto auto;
+  grid-auto-columns: minmax(var(--bc-timeline-item-min-width), 1fr);
+}
+.bc-timeline.bc-timeline-horizontal .bc-timeline-item
+{
+  display: contents;
 }
 @media screen and (max-width: 576px)
 {
-.bc-timeline .bc-timeline-side-right
+.bc-timeline.bc-timeline-vertical .bc-timeline-side
   {
-    word-break: break-all;
+    word-break: break-word;
 }
 }
 

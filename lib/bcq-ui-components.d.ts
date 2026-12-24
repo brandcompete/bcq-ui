@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.34.0
+ * Becquerel UI for Vue 3 v3.35.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -3200,10 +3200,15 @@ export interface BcSparklinesProps {
   width?: string
 }
 export interface BcSpeedDialProps {
+  /** @default false */
+  backdrop?: boolean
   /** @default 'primary' */
   color?: string
+  direction?: string
   /** @default 'md' */
   elevation?: string
+  /** @default false */
+  expanded?: boolean
   /** @default 'plus' */
   icon?: string
   /** @default 'mdi' */
@@ -3212,12 +3217,21 @@ export interface BcSpeedDialProps {
   itemsPadding?: any[]
   label?: string
   labels?: Record<string, any>
+  /** @default false */
+  openOnHover?: boolean
   /** @default 'static' */
   position?: string
+  /** @default false */
+  radial?: boolean
+  radius?: number
   /** @default true */
   rotateIconOnExpand?: boolean
+  /** @default false */
+  rotateLabels?: boolean
   /** @default 'full' */
   roundness?: string
+  /** @default false */
+  showLabels?: boolean
   /** @default 'sm' */
   size?: string
   /** @default 'solid' */
@@ -3743,18 +3757,36 @@ export interface BcThemeToggleProps {
   viewTransition?: boolean
 }
 export interface BcTimelineProps {
-  /** @default 'primary' */
-  color?: string
+  barColor?: string
+  /** @default 'solid' */
+  barStyle?: string
   /** @default 4 */
   barWidth?: number
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  horizontal?: boolean
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default '12rem' */
+  itemMinWidth?: string
   items?: any[]
+  labelWidth?: string
   /** @default false */
   markerClickable?: boolean
-  /** @default 'sm' */
   markerElevation?: string
+  /** @default true */
+  markerFilled?: boolean
+  /** @default 'full' */
   markerRoundness?: string
+  /** @default 'md' */
+  markerSize?: string
+  /** @default 'middle' */
+  markerYAlign?: string
   padding?: any[]
   paddingVertical?: any[]
+  /** @default 'both' */
+  position?: string
   /** @default true */
   unselectable?: boolean
   /** @default 'solid' */
@@ -4632,7 +4664,10 @@ declare module 'vue' {
       onHover?: (...args: any[]) => any
       onSelect?: (...args: any[]) => any
     }>
-    BcSpeedDial: DefineComponent<BcSpeedDialProps>
+    BcSpeedDial: DefineComponent<BcSpeedDialProps & {
+      onItemClick?: (...args: any[]) => any
+      'onUpdate:expanded'?: (...args: any[]) => any
+    }>
     BcSplitBtn: DefineComponent<BcSplitBtnProps & {
       'onUpdate:value'?: (...args: any[]) => any
     }>
@@ -4705,7 +4740,9 @@ declare module 'vue' {
     BcThemeToggle: DefineComponent<BcThemeToggleProps & {
       'onUpdate:dark'?: (...args: any[]) => any
     }>
-    BcTimeline: DefineComponent<BcTimelineProps>
+    BcTimeline: DefineComponent<BcTimelineProps & {
+      onMarkerClick?: (...args: any[]) => any
+    }>
     BcTimePicker: DefineComponent<BcTimePickerProps & {
       onChange?: (...args: any[]) => any
       onInvalid?: (...args: any[]) => any

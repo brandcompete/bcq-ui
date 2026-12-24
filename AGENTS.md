@@ -69,7 +69,7 @@ Match the existing code; when in doubt, copy the nearest similar component or pa
 
 ```sh
 npm run dev          # vite dev server for the docs site
-npm run build        # the one full build: changelog copy, variables.css copy, docs site (dist/, incl. sitemap), llms.txt, SSR'd snapshots, then build:bundle (types + npm bundle)
+npm run build        # the one full build: changelog copy, release-notes.json, variables.css copy, docs site (dist/, incl. sitemap), llms.txt, SSR'd snapshots, then build:bundle (types + npm bundle)
 npm run preview      # preview the production build
 npm run build:bundle # check the local registrations, then build the npm bundle -> lib/bcq-ui[.min].js (ESM) + lib/bcq-ui[.min].css + lib/variables.css + lib/bcq-ui[.min].d.ts + lib/web-types.json + lib/resolver.js; last, sync the create-becquerel template
 npm run dev:bundle   # build the bundle, then run the docs site against it instead of the sources (BCQ_BUNDLE=full for the non-minified files)
@@ -82,7 +82,8 @@ npm run bcq:registrations # check that every component registers the bc-* compon
 npm run bcq:thumbnail -- <kebab-name> [--force] # random 1200x630 social-sharing PNG -> public/images/thumbnails/<kebab-name>.png; also runs in bcq:create
 npm run bcq:screenshot --<kebab-name> [--<kebab-name> ...] | --all # replace a page's thumbnail with its title + first demo card (needs Google Chrome; not part of build)
 npm run bcq:changelog # copy public/data/components-md/CHANGELOG.md over the root CHANGELOG.md; first step of build
-npm run bcq:variables # copy src/bcq-ui/styles/variables.css to public/code/variables.css; second step of build
+npm run bcq:release-notes # parse that changelog into public/data/release-notes.json (src/helpers/release-notes.js), read by the release notes and home pages; second step of build, and the dev server rewrites it whenever the changelog changes
+npm run bcq:variables # copy src/bcq-ui/styles/variables.css to public/code/variables.css; third step of build
 npm run bcq:llms     # regenerate dist/llms.txt from public/data/pages-md
 npm run bcq:ssr      # regenerate static SSR'd HTML snapshots in snapshots/
 npm run bcq:docs-check # report differences between the docs tables (public/data/pages/**.json) and the components, then ask whether to fix them
@@ -129,8 +130,8 @@ Run `npm run bcq:create`, pick a category (`content`/`ui`/`forms`), a `SentenceC
 
 ### Build outputs
 
-- The changelog is maintained only in `public/data/components-md/CHANGELOG.md` (shown on the docs site); `bcq-cli/changelog.cjs` copies it over the root `CHANGELOG.md` at the start of `npm run build`. Never edit the root `CHANGELOG.md` directly. Release notes have one bullet point per component (`* bc-name: ...`), with all of that component's changes in the version merged into it; keep each bullet short (one or two sentences: the new props/features by name and user-visible changes, no implementation details or full explanations, which belong in the docs); changes that aren't about one component (utility classes, types) get a bullet each. Component and directive names (`bc-range-slider`, `v-ripple`) are linked to their docs pages when shown, on the release notes page (`section-md`'s `link-components`, from the router's rendered routes) and in its snapshot (from `sitemap.json`), by `linkComponentNames()` in `src/helpers/changelog-links.js`: sub-components go to the longest name with a page (`bc-card-title` → `/ui/card`), components documented on a page of another name through `OTHER_PAGES` (`bc-confirm-dialog` → `/api/messages-and-dialogs`), each name is linked once per bullet, never inside `<code>`/links, and names without a page (`v-model`, CSS variables like `--bc-popover-anchor-x`) stay text; so write names plainly, without backticks, to get links.
-- Generated files, never edited by hand: `lib/**`, the root `CHANGELOG.md`, `public/code/variables.css`, `src/bcq-ui-components.d.ts`, `snapshots/`, `dist/`. How each is built: `docs/architecture/build.md`.
+- The changelog is maintained only in `public/data/components-md/CHANGELOG.md` (shown on the docs site); `bcq-cli/changelog.cjs` copies it over the root `CHANGELOG.md` at the start of `npm run build`. Never edit the root `CHANGELOG.md` directly. Release notes have one bullet point per component (`* bc-name: ...`), with all of that component's changes in the version merged into it; keep each bullet short (one or two sentences: the new props/features by name and user-visible changes, no implementation details or full explanations, which belong in the docs); changes that aren't about one component (utility classes, types) get a bullet each. The changelog covers the library (and its packages) only: no entries for the docs site. Component and directive names (`bc-range-slider`, `v-ripple`) are linked to their docs pages when shown, on the release notes page (`section-md`'s `link-components`, from the router's rendered routes) and in its snapshot (from `sitemap.json`), by `linkComponentNames()` in `src/helpers/changelog-links.js`: sub-components go to the longest name with a page (`bc-card-title` → `/ui/card`), components documented on a page of another name through `OTHER_PAGES` (`bc-confirm-dialog` → `/api/messages-and-dialogs`), each name is linked once per bullet, never inside `<code>`/links, and names without a page (`v-model`, CSS variables like `--bc-popover-anchor-x`) stay text; so write names plainly, without backticks, to get links.
+- Generated files, never edited by hand: `lib/**`, the root `CHANGELOG.md`, `public/data/release-notes.json`, `public/code/variables.css`, `src/bcq-ui-components.d.ts`, `snapshots/`, `dist/`. How each is built: `docs/architecture/build.md`.
 - `lib/` holds only the generated npm bundle files. The readable pass of `build:bundle` empties it first, so never put hand-written files there.
 - `lib/` is build output but is committed to git and must always be present and up to date. It is regenerated by `npm run build:bundle`, which also runs at the end of `build`, in `dev:bundle` and in `prepublishOnly`. After changing anything under `src/bcq-ui/`, rebuild it before committing. The docs site itself does not import it (it uses `src/lib.js`), except in `dev:bundle` mode.
 
@@ -201,6 +202,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `signature-pad.md`: `<bc-signature-pad>`
 - `sparklines.md`: `<bc-sparklines>`
 - `split-btn.md`: `<bc-split-btn>`
+- `speed-dial.md`: `<bc-speed-dial>`
 - `splitter.md`: `<bc-splitter>`, `<bc-splitter-pane>`
 - `status-dot.md`: `<bc-status-dot>`, `<bc-avatar>` status
 - `stepper.md`: `<bc-stepper>`, `<bc-stepper-step>`
@@ -211,6 +213,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `text-field.md`: `<bc-text-field>` masks, password extras
 - `theme-toggle.md`: `<bc-theme-toggle>`
 - `time-picker.md`: `<bc-time-picker>`, `time-panel.vue`
+- `timeline.md`: `<bc-timeline>`
 - `tooltip.md`: `<bc-tooltip>`
 - `tour.md`: `<bc-tour>`
 - `tree-select.md`: `<bc-tree-select>`

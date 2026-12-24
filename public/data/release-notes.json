@@ -1,0 +1,1176 @@
+[
+  {
+    "version": "3.35.0",
+    "date": "2026-12-24",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-timeline",
+        "text": "bar-style (solid, dashed or dotted) and bar-color, also per segment (an item's barStyle and barColor), position (sections on both sides, left, right or alternating) and horizontal (a left-to-right timeline that scrolls sideways); markers are filled or hollow (marker-filled, an item's filled), round by default (marker-roundness 'full') and sized with marker-size (xs to xl or a CSS length, also per item), and their icons scale with them (an item's iconSize is gone); marker-elevation has no default shadow; label and event slots for richer sections, label-width for a narrow label side, and marker-y-align to line the markers up with the top of long ones"
+      },
+      {
+        "title": "bc-speed-dial",
+        "text": "direction (up, down, left, right; a dial at the bottom now opens up), show-labels, radial (a quarter circle from a corner, a half circle elsewhere, always into the container, with radius and rotate-labels), backdrop, open-on-hover and v-model:expanded with show(), hide() and toggle(); an item's class goes to its button (e.g. brand colors); the actions overlay the page instead of pushing it, relative dials stay in the flow like static ones, and arrow keys, Home, End and Escape work"
+      }
+    ]
+  },
+  {
+    "version": "3.34.0",
+    "date": "2026-12-24",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-svg-map",
+        "text": "new component, interactive maps in the svg-maps format, loaded e.g. from a CDN only when shown (the library ships no map data), with selection, values on a color scale with a legend, tooltips, zoom and panning; the colors follow the light and dark theme, and keyboard and screen readers are supported"
+      },
+      {
+        "title": "bc-highlight",
+        "text": "new component, marks the matches of a search in a text as native mark elements: one phrase, every word on its own or several terms in their own colors, optionally case-sensitive, ignoring accents or whole words only, with v-model:active-index (also set by clicking a mark) and scrollToMatch() for find next / previous"
+      },
+      {
+        "title": "bc-chip-group",
+        "text": "new component, chips to pick from (filters, tags, a compact single choice), one or several at a time, with mandatory, max, max-visible (a \"+n more\" chip) and dismissible chips through v-model:items; a radiogroup with arrow keys for a single choice, toggle buttons for several"
+      },
+      {
+        "title": "bc-parallax",
+        "text": "new component, a section whose background image (or slot) moves slower than the page, with bc-parallax-layer for layers at their own speeds, an overlay for readable text and the layers following the mouse (pointer); only transforms move, and nothing does with reduced motion"
+      },
+      {
+        "title": "bc-chip",
+        "text": "selected (with selected-icon and selected-variant) draws a chip as selected, e.g. as a toggle"
+      }
+    ]
+  },
+  {
+    "version": "3.33.0",
+    "date": "2026-12-23",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-pedalboard",
+        "text": "modern, a sleek look like an audio plugin and now the default: dark enclosures tinted with each pedal's color, which lights the knobs' value arcs, the LED bar and the footswitch, with the names lined up above the footswitches; :modern=\"false\" brings back the classic look"
+      },
+      {
+        "title": "bc-stomp-box",
+        "text": "on a modern board, flat soft-touch footswitches, a large tuner screen, long names ending in an ellipsis and battle-worn ignored; the controls dialog keeps the logo plate beside the controls, which wrap only in their own column"
+      },
+      {
+        "title": "bc-pedalboard-split",
+        "text": "the split and mix boxes follow the board's modern look"
+      },
+      {
+        "title": "bc-knob",
+        "text": "cap-arc draws the value arc around a cap knob"
+      }
+    ]
+  },
+  {
+    "version": "3.32.0",
+    "date": "2026-12-23",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-mention",
+        "text": "new component, @mentions for a bc-text-field, single-line or multiline: typing a trigger opens a menu of names at the caret, filtered as you type, picked with the arrow keys and Enter or Tab; several triggers with their own lists (@ people, # topics), avatars, icons and sub-titles, load-items for names from a server, and the WAI-ARIA combobox pattern for screen readers"
+      }
+    ]
+  },
+  {
+    "version": "3.31.0",
+    "date": "2026-12-23",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-chart",
+        "text": "new component, bar (vertical or horizontal, grouped or stacked), line, area, pie, donut and gauge charts drawn as SVG without a charting library, bars and pies also in 3D; series read from item keys, axis titles and min/max, a legend that hides and shows items or series, tooltips, keyboard navigation and screen reader names, and PNG, JPEG and SVG downloads with the page's web fonts embedded"
+      },
+      {
+        "title": "bc-sparklines",
+        "text": "interactive highlights the nearest point on hover, touch or the arrow keys with a tooltip (point-labels, format, a tooltip slot) and hover and select events; markers (last, minmax, all), fill, fixed scales through min and max; color takes theme colors (now primary by default), screen readers hear a summary of the values (labels), and download(), toBlob(), toDataURL() and toSVG() save it as PNG, JPEG or SVG"
+      },
+      {
+        "title": "Utility classes",
+        "text": "justify-self-\\*, order-first, order-last, place-items-\\* and place-content-\\*, and responsive variants (xs: to xl:) of hidden, block, flex, flex-row, flex-column, text-left/center/right and mt-\\*/mb-\\*"
+      }
+    ]
+  },
+  {
+    "version": "3.30.0",
+    "date": "2026-12-23",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-slider",
+        "text": "the value tooltip follows the thumb; persistent-tooltip shows it all the time; vertical renders the slider upright (length sets its height); show-thumb=\"false\" hides the thumb"
+      },
+      {
+        "title": "bc-range-slider",
+        "text": "each thumb gets its own tooltip that follows it; persistent-tooltip shows them all the time; vertical renders the slider upright (length sets its height); show-thumb=\"false\" hides the thumbs"
+      },
+      {
+        "title": "bcq-ui-mcp 1.0.0",
+        "text": "new MCP server for AI coding assistants (npx @martin.ivanov.brandcompete/bcq-ui-mcp): looks up components, props, events and guides in the installed version, and check_template reports invented components, props and events and the plain v-model in generated templates"
+      },
+      {
+        "title": "lib/ai",
+        "text": "index.json, a machine-readable index of the reference with each page's purpose tags"
+      }
+    ]
+  },
+  {
+    "version": "3.29.0",
+    "date": "2026-12-22",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-auto-grid",
+        "text": "new component, a CSS grid for cards, tiles and galleries that fits as many equal columns as the width allows, without breakpoints (min-item-width, max-columns, gap, fit, align)"
+      }
+    ]
+  },
+  {
+    "version": "3.28.0",
+    "date": "2026-12-22",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-text-field",
+        "text": "mask-case=\"upper\" or \"lower\" changes the case of the letters typed into a mask, e.g. an IBAN's country code"
+      },
+      {
+        "title": "bc-date-picker",
+        "text": "month and year pickers (type=\"month\" or \"year\"); presets for one-click values such as \"Last 7 days\"; formats with month names (MMM, MMMM) in the locale's language; mask makes typed dates follow an input mask built from the format; day-class, focusCalendar() and an invalid event for rejected typed text"
+      },
+      {
+        "title": "bc-calendar",
+        "text": "type=\"month\" or \"year\" shows only the months or years; multiple selects several dates, readonly shows them without changing them, day-class styles single days; goTo(), goToToday() and clear() for code"
+      },
+      {
+        "title": "bc-time-picker",
+        "text": "range picks a from–to time in two panels (separator), disabled-times blocks times or intervals such as a lunch break; an invalid event for rejected typed text"
+      },
+      {
+        "title": "bc-date-time-picker",
+        "text": "range picks a start and an end date and time (range-separator), disabled-times blocks times on every day, month names in the format; an invalid event for rejected typed text"
+      },
+      {
+        "title": "Date helpers",
+        "text": "formatDate() and parseDate() take a locale and understand month names (MMM, MMMM)"
+      },
+      {
+        "title": "v-mask",
+        "text": "new directive, the text field's input masks for plain inputs, with v-model, a letter case, a placeholder and a mask-complete event"
+      },
+      {
+        "title": "Validation",
+        "text": "bc-rating, bc-slider, bc-range-slider, bc-knob and bc-color-picker take rules, validate-on, error and validate() like the other form fields; every field says \"Checking…\" while a slow async rule runs (the checking message, translatable), and validate-debounce waits for a pause in typing before checking"
+      },
+      {
+        "title": "bc-rating",
+        "text": "name sends the value with a native form submit (a hidden input)"
+      },
+      {
+        "title": "bc-chip-input",
+        "text": "validateField() checks its rules from code (its validate prop already has the name validate)"
+      },
+      {
+        "title": "bc-grid",
+        "text": "gutter (0 to 3) spaces the columns evenly, align and justify place them in the row, fill makes them share the row equally; no-gutter=\"false\" now pads the columns as well (it only shifted the grid before)"
+      },
+      {
+        "title": "bc-grid-col",
+        "text": "a column sized with md:col no longer gets extra padding at that width"
+      },
+      {
+        "title": "Utility classes",
+        "text": "align-self-auto, -start, -center, -end, -stretch and -baseline (the align self classes repeated the align-items ones)"
+      },
+      {
+        "title": "$bcq",
+        "text": "isDarkTheme() tells whether bc-app shows the dark theme, reactive in templates ($bcq.isDarkTheme() ? 'a' : 'b')"
+      },
+      {
+        "title": "bc-async-form",
+        "text": "the invalid event no longer gives the color picker's label as true"
+      },
+      {
+        "title": "create-becquerel 1.6.0",
+        "text": "a new layout step (--layout) picks the header, left and right sidebars and footer of the app, or no bc-layout at all, so new projects no longer start with empty sidebars and footer, --git initializes a git repository, and importing only the used components is the default answer; the project configurator includes them"
+      }
+    ]
+  },
+  {
+    "version": "3.27.0",
+    "date": "2026-12-21",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-pedalboard-split",
+        "text": "new component, parallel paths inside bc-pedalboard: an A/B/Y box sends the signal through two rows of pedals (v-model:mode) and a merge box mixes them again (v-model:mix); splits nest, paths wrap, and pedals and splits can be moved, removed and dragged in anywhere"
+      },
+      {
+        "title": "bc-pedalboard",
+        "text": "unpluggable cables (v-model:unplugged): a click on a cable or its plug pulls it out (with a tooltip saying so), disabling the units after it; the reorder, remove and insert events say which list (fromList, toList, list), and units the app renders through a component of its own are followed too; laid out again once a dialog it is in has scaled in"
+      },
+      {
+        "title": "bc-stomp-box",
+        "text": "image paints a pedal's enclosure with artwork (a URL or CSS image, color as the fallback); the 4x12 cabinet stands straight, its upper speakers no longer slanted; public openDialog() and remove() methods, e.g. for a context menu; led-ticks turns the knobs' ticks into LED rings in the led-color; the controls dialog keeps the logo plate on the left, the controls centered beside it"
+      },
+      {
+        "title": "bc-qr-code",
+        "text": "new component, a sharp SVG QR code of a text, URL, Wi-Fi login or phone number, encoded by the library itself (no dependency); four error correction levels, square, rounded or dotted modules in any color, a logo image or slot in the middle, and download(), toBlob(), toDataURL() and toSVG() for PNG and SVG files"
+      },
+      {
+        "title": "bc-knob",
+        "text": "led-ticks (with appearance=\"cap\") turns the ticks into a ring of LEDs, lit up to the value with a glow, in the led-color (else the color)"
+      }
+    ]
+  },
+  {
+    "version": "3.26.0",
+    "date": "2026-12-18",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-pedalboard",
+        "text": "new component, a board of guitar effect pedals, amps and cabinets (bc-stomp-box) joined by patch cables, with input and output buttons and the signal flowing; pedals have knobs, selectors, toggles or faders, footswitches, tap tempo, expression treadles or a tuner screen, and can be moved, dragged in from a palette of your own or off into a remove zone, with numbered empty slots, on one of nine board surfaces (slats, velcro, wood, perforated, rails, flight case, diamond plate, stage, the-shining), scaled down to fit narrow screens; one change event carries every pedal event"
+      },
+      {
+        "title": "bc-org-chart",
+        "text": "new component, an organization chart drawn from a JSON feed of nested children, flat items with parent keys, or both; top down or left to right, with avatars or a custom node slot, several people in one node (members), collapsible nodes that can load their children, single or multiple selection, zoom, mouse panning, reveal() and keyboard navigation"
+      },
+      {
+        "title": "bc-particles",
+        "text": "new component, a decorative canvas of soft dots drifting out of an element with now and then a burst and a ring, as on the home page, or paper confetti with mode=\"confetti\"; CSS or theme colors (weighted), on all the time or only while active (e.g. hovered), burst() on demand; nothing moves under reduced motion"
+      },
+      {
+        "title": "bc-confetti",
+        "text": "new app-wide component, confetti over the whole window from an element, a click or a point, through this.$bcq.confetti() or its burst()"
+      },
+      {
+        "title": "bc-marquee",
+        "text": "new component, content moving sideways or up and down in an endless loop at a set speed, faded at the edges and paused on hover; links inside stay reachable with the keyboard, and under reduced motion it only scrolls"
+      },
+      {
+        "title": "bc-theme-toggle",
+        "text": "new component, a light and dark theme button whose sun turns into a moon (v-model:dark); it can remember the choice (storage-key), follow the system setting, and spread the new theme from the button in a circle (view-transition)"
+      },
+      {
+        "title": "bc-relative-time",
+        "text": "new component, \"3 minutes ago\", \"yesterday\", \"in 2 weeks\" in any language (Intl.RelativeTimeFormat), moving on by itself with one timer for the page, the exact date on hover, in a <time> element; min-unit, max-unit, absolute-after-days and a now prop; formatRelativeTime() gives the same text in code"
+      },
+      {
+        "title": "bc-scroll-progress",
+        "text": "new component, a thin reading-progress bar for the window, a scroll container (scroll-target) or one element such as an article (content); fixed at the top or bottom of the window or in the flow, with a track, a progress event and a label that makes it a progressbar for screen readers"
+      },
+      {
+        "title": "bc-image-compare",
+        "text": "new component, a before and after image comparison with a draggable divider (or press anywhere, or follow-pointer), horizontal or vertical, v-model:position, labels on the images, any content in the before and after slots; the handle is a slider for the keyboard and screen readers"
+      },
+      {
+        "title": "bc-activity-heatmap",
+        "text": "new component, a contribution-graph grid of days colored by value (levels mixed from a theme or CSS color, or thresholds), any date range, month and weekday names from Intl, a legend, tooltips, a summary slot and selectable days; a keyboard-navigable grid whose days screen readers hear with their values"
+      },
+      {
+        "title": "bc-status-dot",
+        "text": "new component, a presence or health dot (online, away, busy with a bar, offline hollow, or statuses of your own with any color and label), with pulse, ring, a visible label and a name for screen readers"
+      },
+      {
+        "title": "bc-avatar",
+        "text": "status and status-props put a status dot in the corner, sized with the avatar; it stays visible in a bc-avatar-group"
+      },
+      {
+        "title": "bc-number-ticker",
+        "text": "new component, a number counting up or down to its value, or rolling each digit like an odometer (mode=\"roll\"), when it scrolls into view; Intl.NumberFormat formats and locales, easing, delay, a new value animates from the one shown; screen readers get the final value"
+      },
+      {
+        "title": "bc-shortcut-input",
+        "text": "new form component recording a key combination for keyboard settings, in the command palette's notation (mod+shift+k); keys shown while held, Escape cancels, Backspace clears, require-modifier, use-mod, validation rules, the shortcut spoken in words to screen readers"
+      },
+      {
+        "title": "bc-signature-pad",
+        "text": "new form component to sign with a mouse, finger or pen (smoothed ink that thins on fast strokes and follows pen pressure), undo and clear, a typed name in a handwriting font for keyboard users; the value is a PNG, SVG or JPEG data URL, toBlob() gives a file, validation rules work as in other fields"
+      },
+      {
+        "title": "Event bus",
+        "text": "built in, `app.use(BcqUi)` creates `this.$emitter` unless the app has set one, so apps no longer set up a bus of their own; `createEmitter()` is a new named export; documented on the new API page, the first of a new API category, and in the events tables of the components that use it; the snackbar, notification and speed dial remove their listeners when unmounted (an existing mitt() bus keeps working)"
+      },
+      {
+        "title": "bc-confirm-dialog",
+        "text": "new component, the dialog that answers this.$bcq.alert(), confirm() and prompt(), one at a time; appearance=\"macos\" gives it the macOS alert look, with a big icon for each kind of call (icons)"
+      },
+      {
+        "title": "this.$bcq",
+        "text": "new, one-line calls for the app-wide components: snackbar(), notify(), loading(), confetti() and the Promise-based alert(), confirm() and prompt(); createBcqApi() for apps without app.use(BcqUi); documented on the new Messages and Dialogs page"
+      },
+      {
+        "title": "bc-upload",
+        "text": "rewritten: v-model:files, a drop-zone (folders, pasting), adding to the list with multiple and max-files, files that fail mime-types (now with wildcards and extensions), max-file-size or max-files listed with a message and a reject event instead of being passed on, icons by file type, a grid layout, max-image-dimension scaling photos down, an upload function with per-file progress, cancel and retry, validation rules, a file slot; it no longer renders a form of its own, so it works inside bc-async-form"
+      },
+      {
+        "title": null,
+        "text": "bc-dialog-box, bc-bottom-sheet, bc-command-palette, bc-popover: while closing, the fading overlay no longer blocks clicks and the page can scroll again at once (the dialog box blocked the page for a second)"
+      },
+      {
+        "title": "bc-loading-overlay",
+        "text": "new event-bus prop, so $bcq.loading() can show and hide it"
+      },
+      {
+        "title": "bc-snackbar",
+        "text": "a message with a color but no variant is shown in that color (solid) instead of without a background"
+      },
+      {
+        "title": "Date and time helpers",
+        "text": "formatDate(), parseDate(), localeFormat(), formatTime(), parseTime(), formatRelativeTime(), toDate(), toIso(), addDays(), addMonths(), daysBetween() and isoWeek() are exported, the pickers' own parsing and formatting; documented on the new Date and Time Helpers page"
+      },
+      {
+        "title": "Global defaults",
+        "text": "app.use(BcqUi, options) takes the app's locale, validation messages and prop defaults by component (or '*' for all), translated labels merged under a tag's own; BcqDefaults for apps without the plugin; documented on the new Global Defaults page"
+      },
+      {
+        "title": "Theming",
+        "text": "createTheme() generates every variable of a color (solid, soft, outline, ghost, light and dark) from one base color with WCAG AA contrast, also for custom colors such as brand; applyTheme(), themeToCss() and the theme option of app.use(); documented on the new Theme Builder page"
+      },
+      {
+        "title": "variables.css",
+        "text": "the theme colors regenerated with createTheme(), so every text reaches 4.5:1 in both themes: info, success and caution solids keep white text on slightly darker backgrounds, the dark theme gets lighter text and outlines, error messages a lighter red; the unused --tabs-bg-* variables are gone (update your copy)"
+      },
+      {
+        "title": "Types",
+        "text": "every component's props as an exported interface (BcBtnProps, ...)"
+      },
+      {
+        "title": "create-becquerel 1.5.0",
+        "text": "new projects render the app-wide snackbar, notification, loading overlay and confirm dialog, so this.$bcq works out of the box, with a snackbar and confirm example on the hello-world page; AGENTS.md describes the project as created (options, TypeScript, package manager)"
+      }
+    ]
+  },
+  {
+    "version": "3.25.1",
+    "date": "2026-12-17",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-data-table",
+        "text": "the row checkboxes have names (new select-row-label, \"Select row {row}\"), and the virtual scroller's resize detector no longer breaks the table structure for screen readers"
+      },
+      {
+        "title": "bc-dropdown",
+        "text": "the options are announced as plain options (no table rows inside them), and the virtual scroller's resize detector is hidden from screen readers"
+      }
+    ]
+  },
+  {
+    "version": "3.25.0",
+    "date": "2026-12-17",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-date-time-picker",
+        "text": "new component, a date and a time in one field: a calendar and the time picker's clock (or columns) side by side, the value a local 'YYYY-MM-DDTHH:mm' string; min and max are full date-times, a picked day keeps its time or gets default-time, and dates and times can be typed"
+      },
+      {
+        "title": "bc-chat-message",
+        "text": "new component, a chat or comment bubble for support widgets and AI assistants: sent and received messages, grouped by sender (first, last), avatar or initials, time, delivery status with Retry, sanitized HTML and an actions slot; bc-chat-typing shows the typing dots and announces them to screen readers"
+      },
+      {
+        "title": "bc-tour",
+        "text": "new component, a guided product tour: step by step it dims the page around one element and explains it in a panel next to it with a callout arrow (placement, flipping, scrolling into view), with before-show for steps that need a section opened first, keyboard navigation and a focus-trapping dialog"
+      },
+      {
+        "title": "v-click-outside",
+        "text": "new directive, calls a function on a press outside the element (pointerdown, so text selections starting inside don't count), with include for toggle buttons, disabled and an optional focus mode for keyboard users"
+      },
+      {
+        "title": "v-shortcut",
+        "text": "new directive, a keyboard shortcut that clicks an element or focuses a field (mod is ⌘ on macOS, Ctrl elsewhere), or calls a handler; skips disabled, hidden and inert elements, single keys don't fire while typing, and the element gets aria-keyshortcuts"
+      },
+      {
+        "title": "bc-loading-overlay",
+        "text": "can now cover a single card, table or form (contained, or target to place it in another element), with the content behind it inert while loading; new delay, blur, message and a slot for custom content"
+      },
+      {
+        "title": "bc-dropdown",
+        "text": "new clearable prop, a clear button in the header while something is selected (also Delete or Backspace), plus icon-clear and a clear() method"
+      },
+      {
+        "title": "bc-data-table",
+        "text": "the clear button of the select column filters works again and no longer opens the list"
+      }
+    ]
+  },
+  {
+    "version": "3.24.3",
+    "date": "2026-12-16",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-bottom-navigation",
+        "text": "with hide-on-scroll, a bar in the page flow no longer flickers in and out at the end of the scrolled content"
+      }
+    ]
+  },
+  {
+    "version": "3.24.2",
+    "date": "2026-12-16",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-avatar-group",
+        "text": "avatars past the limit stay hidden when they re-render (e.g. after a color change), and the \"+\" count follows avatars added or removed"
+      },
+      {
+        "title": "bc-sparklines",
+        "text": "redraws when any prop changes (color, stroke-width), keeps decimal values, and draws an evenly thick line: stroke-width is now in pixels (default 2)"
+      }
+    ]
+  },
+  {
+    "version": "3.24.1",
+    "date": "2026-12-16",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-tabs",
+        "text": "tabs that don't fit now scroll sideways between arrow buttons instead of truncating their labels (new scrollable prop, on by default; also previous-icon, next-icon and labels), and the selected tab is scrolled into view; horizontal tabs can go below the panels (placement=\"bottom\")"
+      },
+      {
+        "title": "bc-text-field",
+        "text": "new strength-meter prop, a gradient bar that grows from red to green as a new password gets stronger, with its level as text (a built-in estimate without dependencies, or your own strength function; strength-colors, strength-change event), and caps-lock-warning, a hint while Caps Lock is on"
+      },
+      {
+        "title": "bc-color-picker",
+        "text": "the format dropdown is disabled when there is only one format to choose from (formats)"
+      },
+      {
+        "title": "bc-dropdown",
+        "text": "a disabled dropdown is now aria-disabled, so screen readers say so"
+      },
+      {
+        "title": "Validation",
+        "text": "new minStrength rule, requiring a password strength level (the same estimate as the text field's strength meter)"
+      }
+    ]
+  },
+  {
+    "version": "3.24.0",
+    "date": "2026-12-15",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-copy-btn",
+        "text": "new component, a button that copies a text, a function's result or another element's value or text to the clipboard, then briefly shows a check mark and announces it to screen readers; icon-only or with a label, and it also works on plain http pages"
+      },
+      {
+        "title": "bc-terminal",
+        "text": "new interactive mode: an input line running commands of your own (functions returning text or a Promise), with history, Tab completion, built-in help and clear, and a command event to handle input in the app; the copy button now also works on plain http pages"
+      },
+      {
+        "title": "bc-tabs",
+        "text": "new swipeable prop: the panels slide when the tab changes, swiping a panel selects the next or previous tab, and the panels take the current one's height"
+      },
+      {
+        "title": "bc-carousel",
+        "text": "new auto-height (the current slide's height, animated), keyboard, mouse-drag and carousel-role props"
+      },
+      {
+        "title": "bc-rating",
+        "text": "new half-increments prop for ratings in half stars; values between the steps, such as an average of 3.7, are now drawn as partly filled stars"
+      }
+    ]
+  },
+  {
+    "version": "3.23.0",
+    "date": "2026-12-15",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-editor",
+        "text": "back, rewritten without Quill and dependencies: a configurable toolbar with shortcuts, own tools and a more button on narrow widths, sanitized HTML as its value, an optional HTML view, translatable through labels"
+      },
+      {
+        "title": "bc-dropdown",
+        "text": "items take a style object for their label in the list"
+      },
+      {
+        "title": "bc-dialog-box",
+        "text": "never larger than the screen: min-width is capped at its width, and taller content scrolls below the title bar"
+      },
+      {
+        "title": "AI coding assistants",
+        "text": "the package ships a reference for them in lib/ai/ (setup, conventions, one file per component with its API and an example, the utility classes), generated from the docs for each version"
+      },
+      {
+        "title": "create-becquerel 1.4.0",
+        "text": "new projects get an AGENTS.md pointing AI coding assistants at that reference, and a CLAUDE.md that loads it into every Claude Code session"
+      }
+    ]
+  },
+  {
+    "version": "3.22.0",
+    "date": "2026-12-14",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-fab",
+        "text": "new component, a floating action button for the page's main action, in a corner of the window or of its container; it can be extended with a label, slide away or fold to its icon while scrolling, be shown or hidden with visible, and work as a link or router link"
+      },
+      {
+        "title": null,
+        "text": "bc-list-item-content-title, bc-list-item-content-sub-title: truncated texts now get their ellipsis in narrow lists (they used to widen the list instead); set the text through the slot, as `v-text` replaces the element that carries the ellipsis"
+      }
+    ]
+  },
+  {
+    "version": "3.21.0",
+    "date": "2026-12-14",
+    "intro": "",
+    "items": [
+      {
+        "title": "Smaller bundles",
+        "text": "every component and directive can be imported by name (`import { BcBtn, vTooltip } from '@martin.ivanov.brandcompete/bcq-ui'`), and the new resolver (`@martin.ivanov.brandcompete/bcq-ui/resolver`) lets unplugin-vue-components import only what the templates use; `app.use(BcqUi)` works as before"
+      },
+      {
+        "title": "create-becquerel 1.3.0",
+        "text": "new --auto-import option, for apps that bundle only the components they use"
+      }
+    ]
+  },
+  {
+    "version": "3.20.0",
+    "date": "2026-12-14",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-ajax-bar",
+        "text": "new component, a thin bar at the top or bottom of the page while requests run, driven by event-bus events (e.g. from axios interceptors) or its methods; it counts parallel requests and stays hidden for quick ones"
+      },
+      {
+        "title": "bc-circular-progress",
+        "text": "new component, a ring version of bc-progressbar for buttons, cards and loading states, with the percentage or any content in the middle and an indeterminate spinner"
+      },
+      {
+        "title": "bc-knob",
+        "text": "new appearance prop: cap draws a physical knob (a knurled cap with a pointer) turning with the value, its colors set by the new cap-color and cap-pointer-color props"
+      }
+    ]
+  },
+  {
+    "version": "3.19.0",
+    "date": "2026-12-13",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-tree-select",
+        "text": "new field for choosing from a hierarchy in a treeview panel: one item (leaves only, or folders-selectable; show-path) or several (multiple, with fully checked folders shown as one label), searchable, lazy folders (load-children), validation rules"
+      },
+      {
+        "title": "bc-segmented-control",
+        "text": "new field for choosing one of a few options side by side (labels, icons or both), built on an exclusive bc-btn-group, with a label, a hint and validation rules"
+      },
+      {
+        "title": "bc-treeview",
+        "text": "new activatable-folders prop (off: only leaves become active)"
+      },
+      {
+        "title": "bc-btn",
+        "text": "a visible focus ring for keyboard focus"
+      },
+      {
+        "title": "bc-btn-group",
+        "text": "new selected-variant prop; exclusive groups are radio groups (one Tab stop, arrow keys choose) and don't emit the same selection again; disabled disables every button for the keyboard too; unselecting no longer changes the bound selection array in place"
+      },
+      {
+        "title": "bc-data-table",
+        "text": "the boolean column filter is named by its column for screen readers"
+      }
+    ]
+  },
+  {
+    "version": "3.18.1",
+    "date": "2026-12-12",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-color-picker",
+        "text": "channel sliders with striped (out-of-sRGB) ranges explain them in a tooltip (new outOfGamut text in labels)"
+      }
+    ]
+  },
+  {
+    "version": "3.18.0",
+    "date": "2026-12-12",
+    "intro": "",
+    "items": [
+      {
+        "title": "Form validation",
+        "text": "bc-text-field, bc-number-field, bc-autocomplete, bc-date-picker, bc-time-picker, bc-dropdown, bc-chip-input, bc-otp-input, bc-checkbox, bc-checkbox-group, bc-radio-group and bc-switcher take a rules prop (required, min/max, minLength/maxLength, minItems/maxItems, pattern, email, functions and async functions) and validate-on (blur, input or submit), show the failed rule's message in the hint area and have validate() and resetValidation()"
+      },
+      {
+        "title": "bc-number-field",
+        "text": "new field for numbers, formatted for the locale with Intl.NumberFormat (format-options for currency, percent, decimals; prefix and suffix) and read back when typed, with up and down buttons (stacked, side by side, split or none, repeating while held), arrow and Page keys, min, max, step and large-step, announced as a spin button"
+      },
+      {
+        "title": "bc-async-form",
+        "text": "checks its fields' rules before submitting, focuses the first invalid field and emits invalid instead of submit; novalidate, rule-messages (e.g. translations), validate() and resetValidation()"
+      },
+      {
+        "title": "bc-text-field",
+        "text": "a field showing an error is no longer dimmed while unfocused"
+      }
+    ]
+  },
+  {
+    "version": "3.17.0",
+    "date": "2026-12-11",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-autocomplete",
+        "text": "new text field suggesting values while typing, from a list (filtered and highlighted) or loaded from a server (load-items or the search event, debounced, with a loading state), with free-text, min-chars, max-results and an item slot"
+      },
+      {
+        "title": "bc-pull-to-refresh",
+        "text": "new component reloading its content when pulled down at the top, for lists in scroll containers and installed web apps, with a refresh event and done callback, v-model:refreshing, trigger(), a custom indicator slot and optional mouse pulling"
+      },
+      {
+        "title": "bc-system-bar",
+        "text": "new component drawing a macOS or Windows window bar or an iOS or Android status bar (time, signal, Wi-Fi, battery) for mockups and prototypes, with a light/dark theme, UI colors, left/right/default slots, and window buttons that can emit close, minimize and maximize"
+      }
+    ]
+  },
+  {
+    "version": "3.16.1",
+    "date": "2026-12-11",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-knob",
+        "text": "dragging a knob on a touch screen no longer opens or closes the sidebars of a bc-layout with swipe-sidebars"
+      }
+    ]
+  },
+  {
+    "version": "3.16.0",
+    "date": "2026-12-11",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-knob",
+        "text": "new rotary control for values in a range (volume, gain, thermostats), turned by dragging around its center or up and down (drag-mode), the mouse wheel or the keyboard, with a v-model, steps, a formatted value in the middle (value-template or the default slot), tick marks, min/max labels and sizes"
+      }
+    ]
+  },
+  {
+    "version": "3.15.0",
+    "date": "2026-12-11",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-carousel, bc-carousel-slide",
+        "text": "new components showing slides one at a time or several side by side (slides-per-view, gap), sliding or fading, with arrows, dots, swiping, keyboard support, loop, autoplay with a play/pause button, and a v-model for the current slide"
+      }
+    ]
+  },
+  {
+    "version": "3.14.0",
+    "date": "2026-12-11",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-splitter, bc-splitter-pane",
+        "text": "new components for resizable panes side by side or stacked (horizontal), with min/max sizes, collapsible panes, a v-model for the sizes, lazy resizing, push-other-panes, nesting, and keyboard and screen reader support"
+      },
+      {
+        "title": "bc-pricing-table, bc-pricing-plan",
+        "text": "new components comparing plans side by side, with a featured plan, a monthly/yearly period switch, prices formatted in a currency and locale, and included/excluded features"
+      },
+      {
+        "title": "bc-tabs",
+        "text": "vertical tabs (vertical, placement, tabs-width) with Up/Down arrow keys, and wrap-below to show them horizontally on narrow screens"
+      }
+    ]
+  },
+  {
+    "version": "3.13.2",
+    "date": "2026-12-11",
+    "intro": "",
+    "items": [
+      {
+        "title": "accessibility",
+        "text": "keyboard support and screen reader semantics following the WAI-ARIA patterns across the library (focusable controls and named buttons, dialogs and focus handling, announcements, form labels and hints); components with built-in screen reader texts get a labels prop for translations; icons are hidden from screen readers unless they are links or have a name, so give icon-only buttons an aria-label or title"
+      },
+      {
+        "title": "bc-popover",
+        "text": "new dialog-below prop, which shows the panel as a centered dialog (90% of the visible screen at most, over a backdrop) on narrow screens"
+      },
+      {
+        "title": "bc-dropdown",
+        "text": "on touch screens the list opens on a tap, so scrolling the page from a dropdown no longer opens it; on phones the list opens as a centered dialog"
+      },
+      {
+        "title": "bc-color-picker",
+        "text": "on phones the panel opens as a centered dialog"
+      },
+      {
+        "title": "bc-layout",
+        "text": "sidebars slide at their full width instead of shrinking, with a softer easing (--sidebars-easing, now .4s; update your copy of variables.css) and no animation under prefers-reduced-motion"
+      },
+      {
+        "title": "v-scroll-lock",
+        "text": "nested locks keep the page locked until the last one is removed"
+      },
+      {
+        "title": "utility classes",
+        "text": "new sr-only class, which hides an element visually but keeps it for screen readers"
+      }
+    ]
+  },
+  {
+    "version": "3.13.1",
+    "date": "2026-12-11",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-layout",
+        "text": "swiped sidebars follow the finger and snap open or closed on release (a quick flick decides by its direction), with the floating sidebars' backdrop fading along; swipes work anywhere on the page (the browser keeps only vertical scrolling and pinch zoom), and sidebars clip their content while narrow, so it no longer spills over the header; on touch screens a closed sidebar can be pulled in from an invisible strip at the screen edge, and drags starting on the sidebar icons no longer freeze"
+      },
+      {
+        "title": "bc-collapsible-item",
+        "text": "long labels and sub-labels are truncated with an ellipsis instead of widening the header"
+      }
+    ]
+  },
+  {
+    "version": "3.13.0",
+    "date": "2026-12-10",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-layout",
+        "text": "collapsed sidebars disappear by default (sidebars-collapsed-width is 0, was 42), and their expand icons move into the header, on the left or right; set sidebars-collapsed-width to 42 for the previous look. Touch swipes open and close the sidebars (swipe-sidebars)"
+      },
+      {
+        "title": "bc-terminal",
+        "text": "a long title is truncated instead of widening the terminal and its container (it caused a horizontal scrollbar on narrow screens)"
+      }
+    ]
+  },
+  {
+    "version": "3.12.0",
+    "date": "2026-12-10",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-color-picker",
+        "text": "lch() and oklch() values and formats, with lightness, chroma and hue sliders; colors beyond sRGB keep their values, are shown clipped, and the out-of-sRGB parts of the lab, lch and oklch sliders are hatched; the channel sliders are labeled with full words (Red, Lightness, ...), translatable through labels and upper case unless labels-uppercase is off"
+      }
+    ]
+  },
+  {
+    "version": "3.11.1",
+    "date": "2026-12-10",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-collapsible-item",
+        "text": "emitting bc-collapsible-item:collapse without a payload closes every item again instead of throwing (broken since 3.9.1)"
+      }
+    ]
+  },
+  {
+    "version": "3.11.0",
+    "date": "2026-12-10",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-range-slider",
+        "text": "clicking the track moves the nearer thumb there, and dragging from the click moves it on (only the thumbs could be dragged before)"
+      },
+      {
+        "title": "bc-data-table",
+        "text": "sticky-columns keeps the first columns (and the selection column) in view while scrolling sideways; expandable-rows opens a detail panel under a row (expanded slot, v-model:expanded, single-expand, expand-on-click, setRowExpanded()/collapseRows()), with pagination and virtual scrolling"
+      },
+      {
+        "title": "bc-treeview",
+        "text": "finished: items as an array of { value, label, icon, children } nodes, v-model:opened, v-model:selected (checking a folder checks its contents, or selection-mode \"independent\") and v-model:active, keyboard navigation, search, lazy loading (load-children), prepend/label/append slots and expandAll()/collapseAll(); it no longer writes into the items, and the old format still works"
+      },
+      {
+        "title": "New bc-checkbox-group form component",
+        "text": "checkboxes from items with an array v-model:value, vertical or in a row, an optional select all checkbox with a partly checked state, disabled items and a max"
+      },
+      {
+        "title": "New bc-bottom-navigation component",
+        "text": "a bar of main destinations with icons, labels (always, selected or never), active icons and badges; items switch a v-model:value or are vue-router or plain links, and the bar can be fixed and hide on scroll"
+      },
+      {
+        "title": "New bc-bottom-sheet component",
+        "text": "a panel sliding up from the bottom, closed by dragging or flinging it down, with optional snap points (v-model:snap), modal or non-modal, persistent, and header/footer slots"
+      },
+      {
+        "title": "bc-color-picker",
+        "text": "a custom panel instead of the browser's color input: saturation/brightness area, hue and alpha sliders, per-format sliders for fine tuning, a text field, named colors, swatches and an eye dropper. The v-model accepts hex, rgb(a), hsl(a), lab and named colors, its format is detected and kept, and a dropdown converts it (allow-format-change); new change event and open()/close()/toggle() methods"
+      }
+    ]
+  },
+  {
+    "version": "3.10.0",
+    "date": "2026-12-09",
+    "intro": "",
+    "items": [
+      {
+        "title": "New bc-terminal component",
+        "text": "shell commands and their output in a terminal window, with a prompt that can't be selected, colored output, comment, success, warning and error lines, a title bar, a copy button for the commands only and an optional typing animation (typing, restart())"
+      }
+    ]
+  },
+  {
+    "version": "3.9.1",
+    "date": "2026-12-09",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-tabs",
+        "text": "panels written out one by one work (they crashed unless they came from a v-for), and a valueless disabled attribute disables a tab"
+      },
+      {
+        "title": "bc-avatar-group",
+        "text": "the default limit 0 shows every avatar without the \"+\" avatar, and limit 1 shows one avatar plus \"+N\" (it hid them all)"
+      },
+      {
+        "title": "bc-breadcrumbs",
+        "text": "without vue-router the items are plain links, even with use-router left at its default"
+      },
+      {
+        "title": "bc-collapsible",
+        "text": "in single mode, opening an item only closes the items of the same collapsible; the items remove their event listeners when they unmount"
+      },
+      {
+        "title": "bc-navigator-online",
+        "text": "removes its online/offline listeners when it unmounts"
+      },
+      {
+        "title": "bc-meter-group",
+        "text": "items written out one by one (not from a v-for) no longer crash it"
+      },
+      {
+        "title": "bc-loading-overlay, bc-meter-group-item",
+        "text": "visible and value are plain props; their never-emitted update:visible and update:value events are gone (an existing v-model still works)"
+      },
+      {
+        "title": "bc-heading",
+        "text": "divider-margin is typed as an Array"
+      },
+      {
+        "title": "v-intersect",
+        "text": "the root, rootMargin, scrollMargin and threshold options are read from the directive value (they were ignored), and the observer disconnects when the element unmounts"
+      },
+      {
+        "title": "v-resize",
+        "text": "the window listener is removed when the element unmounts (it used a Vue 2 hook), and a new callback replaces the old one"
+      },
+      {
+        "title": "v-aspect-ratio, v-gradient-text",
+        "text": "they update when their value changes"
+      }
+    ]
+  },
+  {
+    "version": "3.9.0",
+    "date": "2026-12-08",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-text-field",
+        "text": "input masks (new mask prop, plus mask-placeholder, unmasked-value, mask-complete and isMaskComplete()); the clear icon is hidden while the field is empty and not focused"
+      },
+      {
+        "title": "bc-data-table",
+        "text": "resizable columns (resizable-columns, v-model:column-widths) and drag-and-drop column reordering (reorderable-columns, v-model:column-order); sortable columns always show both sort arrows, the inactive one dimmed; zebra, hovered and selected rows are visible in the dark theme (new -dark variables)"
+      }
+    ]
+  },
+  {
+    "version": "3.8.0",
+    "date": "2026-12-08",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-dropdown",
+        "text": "the items list is now a bc-popover under the header, as wide as it: containers with overflow: hidden no longer clip it, it flips above the header when there is no room below, and Escape closes it; the items-z-index default is now 1100 (the list is teleported, so it must be above a dialog box); expanded dropdowns still show the list inline; keyboard support: the header is a Tab stop (a combobox), Enter/Space/arrow keys open the list, arrow keys, Home/End and PageUp/PageDown move through the items (skipping disabled ones), Enter/Space select (a single-select dropdown closes, a multiple one stays open), Escape/Tab close, typing jumps to the matching item (type-ahead), searchable dropdowns move the focus to the search field, expanded dropdowns get the same keys on their list; picking a multiple dropdown's item no longer mutates the value prop"
+      },
+      {
+        "title": "bc-split-btn",
+        "text": "the items list is now a bc-popover, as wide as the buttons by default: containers with overflow: hidden no longer clip it, it flips above the buttons when there is no room below, and Escape closes it; the items-z-index default is now 1100 (the list is teleported, so it must be above a dialog box). The elevation shadow follows the buttons' roundness (it was drawn around a square box), clicking the arrow of an open split button closes it again, and removing a split button no longer stops the others from closing each other; keyboard support: the arrow button is a menu button (new toggle-label prop for its accessible name), Enter/Space/ArrowDown open the items with the first one focused (ArrowUp: the last one), arrow keys, Home/End and type-ahead move through them (skipping disabled ones), Enter/Space pick, Escape and Tab close and return the focus to the arrow button"
+      },
+      {
+        "title": "bc-context-menu",
+        "text": "the menu is now a bc-popover at the pointer: it flips and stays in the viewport, Escape closes it, scrolling the page closes it instead of locking the page scroll (the scrollbar no longer disappears while it is open), a second right click moves it, icons-provider now applies to the item icons, and its event listener is removed when it unmounts"
+      },
+      {
+        "title": "bc-tooltip",
+        "text": "now a bc-popover anchored to the target: it flips to the opposite side when there is no room, stays in the viewport (its callout still points at the target's center), and Escape closes it; the z-index default is now 1300 (above dialog boxes, popovers and the command palette), and its event listeners are removed when it unmounts"
+      },
+      {
+        "title": "bc-popover",
+        "text": "new border-width prop; the panel gets --bc-popover-anchor-x/-y, the anchor's center relative to the panel, e.g. for arrows"
+      },
+      {
+        "title": "bc-btn",
+        "text": "every size now has its own paddings, growing with the font size (base had none, xs to md shared one); icons keep a distance from the button's edge, and icon-only and loading buttons are square"
+      },
+      {
+        "title": "bc-data-table",
+        "text": "column filters (new filterable prop), shown under each header's label and sort icon: text (contains), number (min/max), select (checkboxes of the column's values), date (a date range) or boolean (any/yes/no) per header, custom filter functions, v-model:filters and a public clearFilters() method; they combine with the search, apply before sorting and paging, and select-all covers the filtered rows. The visible columns menu (toggle-columns) is now a bc-popover: it stays in the viewport, isn't clipped, closes on Escape or an outside click, opens with the context menu key and can be used with the keyboard; new visible-columns-label prop (its aria-label); the visible-columns-context-menu-z-index default is now 1100 (the menu is teleported, so it must be above a dialog box)"
+      }
+    ]
+  },
+  {
+    "version": "3.7.1",
+    "date": "2026-12-07",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-layout",
+        "text": "on small screens (floating sidebars), a collapsed sidebar no longer leaves an empty gap when the layout has no such sidebar (e.g. no sidebar-right slot)"
+      }
+    ]
+  },
+  {
+    "version": "3.7.0",
+    "date": "2026-12-07",
+    "intro": "",
+    "items": [
+      {
+        "title": null,
+        "text": "New bc-calendar component, an inline month view for picking a date or a date range (v-model:value as ISO strings): min, max and disabled dates, min-range and max-range, several months side by side, a month/year picker for distant dates, localized names, week numbers, a day slot and keyboard navigation"
+      },
+      {
+        "title": null,
+        "text": "New bc-date-picker component, a text field that opens a bc-calendar in a bc-popover, for a single date or a range: dates can be typed (in the locale's format or a custom one) or picked, every calendar option, clearable, a footer slot for presets and a change event for final values"
+      },
+      {
+        "title": null,
+        "text": "New bc-time-picker component, a text field that opens a clock face or scrollable hour, minute and optional second columns in a bc-popover (v-model:value as 'HH:mm'): typed or picked times, the locale's 12- or 24-hour clock and AM/PM words, min, max, minute and second steps, a footer slot and a change event"
+      },
+      {
+        "title": null,
+        "text": "New bc-command-palette component, a ⌘K / Ctrl+K search dialog for pages and actions: grouped items with icons, descriptions and shortcut keys, accent-insensitive and optional fuzzy search with highlighted matches, full keyboard support, and item, empty and footer slots"
+      },
+      {
+        "title": null,
+        "text": "Fixed the mx-auto utility class, which set only the right margin"
+      },
+      {
+        "title": "bc-popover",
+        "text": "new match-anchor-width prop (the panel at least as wide as its anchor); Escape no longer closes the popover when its content already handled the key (e.g. a calendar cancelling a range)"
+      },
+      {
+        "title": "TypeScript types",
+        "text": "props accepting both a function and another type (e.g. disabled-dates) produced invalid TypeScript"
+      }
+    ]
+  },
+  {
+    "version": "3.6.0",
+    "date": "2026-12-04",
+    "intro": "",
+    "items": [
+      {
+        "title": null,
+        "text": "New bc-popover component, a floating panel anchored to another element, for rich content such as forms and lists: 12 placements with flipping and viewport clamping, click, hover, focus or manual triggers, teleported so overflow doesn't clip it, nested popovers and keyboard focus handling"
+      }
+    ]
+  },
+  {
+    "version": "3.5.0",
+    "date": "2026-12-03",
+    "intro": "",
+    "items": [
+      {
+        "title": null,
+        "text": "New bc-otp-input component, for one-time passwords and verification codes: one field per character, auto-advance while typing, pasting or SMS autofill fills every field, numeric/alphabetic/custom characters, separators between groups and a complete event once the code is filled"
+      },
+      {
+        "title": "bc-text-field",
+        "text": "max-length and min-length now set the HTML maxlength and minlength attributes (they set max and min, so the length wasn't limited)"
+      }
+    ]
+  },
+  {
+    "version": "3.4.0",
+    "date": "2026-12-03",
+    "intro": "",
+    "items": [
+      {
+        "title": null,
+        "text": "New bc-chip-input component, for entering a list of values (tags, keywords, emails) as chips: separator keys and pasting add chips, Backspace or the dismiss icon removes them, duplicate check, max, validation and editable chips"
+      },
+      {
+        "title": "bc-text-field",
+        "text": "the keydown and keyup events were swapped (keydown was emitted on key-up and the other way round)"
+      }
+    ]
+  },
+  {
+    "version": "3.3.2",
+    "date": "2026-12-02",
+    "intro": "",
+    "items": [
+      {
+        "title": "JetBrains IDEs",
+        "text": "lib/web-types.json now links every component to its export in the package (source), which JetBrains IDEs need to offer completion for library components"
+      }
+    ]
+  },
+  {
+    "version": "3.3.1",
+    "date": "2026-12-02",
+    "intro": "",
+    "items": [
+      {
+        "title": null,
+        "text": "JetBrains IDEs (WebStorm, PhpStorm, IntelliJ): autocomplete and documentation on hover for all components (props, events, slots) and directives, from the new lib/web-types.json; bc-* tags are no longer reported as unknown HTML tags"
+      }
+    ]
+  },
+  {
+    "version": "3.3.0",
+    "date": "2026-12-02",
+    "intro": "",
+    "items": [
+      {
+        "title": null,
+        "text": "New bc-stepper and bc-stepper-step components, for multi-step flows and wizards (v-model:step): built-in previous/next buttons, step validation (valid or an async before-leave), completed and error states, editable and non-linear navigation, a vertical layout and keep-alive steps"
+      }
+    ]
+  },
+  {
+    "version": "3.2.1",
+    "date": "2026-12-02",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-async-form",
+        "text": "the form-data default is an empty object (it returned undefined)"
+      },
+      {
+        "title": "TypeScript declarations",
+        "text": "props defined in mixins are now included, for bc-card, bc-card-actions, bc-card-text, bc-card-title, bc-kpi, bc-slider and bc-range-slider"
+      },
+      {
+        "title": "bc-snackbar",
+        "text": "removed an unused mitt import"
+      },
+      {
+        "title": null,
+        "text": "Updated the documentation URL in the bundle file headers"
+      }
+    ]
+  },
+  {
+    "version": "3.2.0",
+    "date": "2026-12-01",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-data-table",
+        "text": "virtual scrolling of the rows (vue-virtual-scroller), for large data sets; new row-height prop"
+      },
+      {
+        "title": "bc-data-table",
+        "text": "pagination (paginated-rows, v-model:page, v-model:items-per-page, items-per-page-options, items-per-page-label, page-info-label, pager-props)"
+      },
+      {
+        "title": "bc-data-table",
+        "text": "selectable rows with a select-all header checkbox (selectable-rows, v-model:selected, item-key, select-all-label) and the getSelectedRows() method"
+      },
+      {
+        "title": "bc-data-table",
+        "text": "color and variant props"
+      },
+      {
+        "title": "bc-data-table",
+        "text": "per-column sorting options in headers (sortType: 'auto', 'number', 'date' or 'string', or a custom sort function); empty values sort last"
+      },
+      {
+        "title": "bc-data-table",
+        "text": "the search only matches visible columns (headers can opt out with searchable: false)"
+      },
+      {
+        "title": "bc-data-table",
+        "text": "the scrollbars stay visible on tables with many columns"
+      },
+      {
+        "title": "bc-data-table",
+        "text": "toggling columns no longer modifies the visible-columns array passed in"
+      },
+      {
+        "title": "bc-pager",
+        "text": "visible-pages and ellipsis props, for showing many pages as 1 … 4 5 6 … 100"
+      },
+      {
+        "title": null,
+        "text": "bc-data-table now requires RecycleScroller (vue-virtual-scroller) to be registered globally, like bc-dropdown"
+      }
+    ]
+  },
+  {
+    "version": "3.1.2",
+    "date": "2026-11-26",
+    "intro": "",
+    "items": [
+      {
+        "title": null,
+        "text": "Variables editor and variables.css fix"
+      }
+    ]
+  },
+  {
+    "version": "3.1.1",
+    "date": "2026-11-23",
+    "intro": "",
+    "items": [
+      {
+        "title": null,
+        "text": "Fixed the \"Plugin has already been applied to target app\" warning on app.use(BcqUi)"
+      }
+    ]
+  },
+  {
+    "version": "3.1.0",
+    "date": "2026-11-18",
+    "intro": "",
+    "items": [
+      {
+        "title": null,
+        "text": "Bundled distribution"
+      },
+      {
+        "title": null,
+        "text": "TypeScript Declaration File"
+      }
+    ]
+  },
+  {
+    "version": "3.0.1",
+    "date": "2026-11-17",
+    "intro": "",
+    "items": [
+      {
+        "title": null,
+        "text": "Removed Quill and bc-editor"
+      },
+      {
+        "title": null,
+        "text": "Toolchain updates"
+      }
+    ]
+  },
+  {
+    "version": "3.0.0",
+    "date": "2026-03-13",
+    "intro": "Version 3.0.0 is a major update of Becquerel UI introducing support for Vue 3",
+    "items": []
+  }
+]
