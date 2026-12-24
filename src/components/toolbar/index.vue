@@ -1,8 +1,8 @@
 <template>
-  <!-- phones: a button opening the settings in a modal bottom sheet (swipe down, Escape or the backdrop closes it), so the demo stays in view above it -->
+  <!-- phones: a button opening the settings in a bottom sheet without a backdrop (swipe down or the close button closes it), so the demo stays in view and usable above it -->
   <bc-container v-if="compact" :class="[baseCss, `${baseCss}-compact`, margin, 'px-2', 'pb-2']">
     <bc-btn block variant="outline" size="sm" :icon-left="$icons.configurator" aria-haspopup="dialog" :aria-expanded="sheetVisible ? 'true' : 'false'" @click="toggleSheet">{{ getLang.toolbarTitle }}</bc-btn>
-    <bc-bottom-sheet v-model:visible="sheetVisible" :title="getLang.toolbarTitle" max-width="100%" :snap-points="['45%', '85%']" :content-padding="['px-3', 'pb-3']" :labels="{ dismiss: getLang.toolbarClose }" dismiss-button>
+    <bc-bottom-sheet v-model:visible="sheetVisible" :title="getLang.toolbarTitle" :modal="false" max-width="100%" :snap-points="['45%', '85%']" :content-padding="['px-3', 'pb-3']" :labels="{ dismiss: getLang.toolbarClose }" dismiss-button>
       <bc-container role="region" :aria-label="getLang.toolbarTitle" :class="[`${baseCss}-sheet`]">
         <slot />
       </bc-container>
@@ -72,23 +72,29 @@ export default {
     }
   },
   mounted () {
+    this.$emitter.on('toolbar:close', this.closeSheet)
     this.compactQuery = window.matchMedia(COMPACT_QUERY)
     this.compact = this.compactQuery.matches
     this.compactQuery.addEventListener('change', this.onCompactChange)
   },
   beforeUnmount () {
+    this.$emitter.off('toolbar:close', this.closeSheet)
     this.compactQuery.removeEventListener('change', this.onCompactChange)
   },
   methods: {
-    // the modal sheet stops the page from scrolling, so first the demo (below the toolbar) is brought up under the
-    // site header, into the part of the screen the sheet leaves free
+    // the demo (below the toolbar) glides up under the site header, into the part of the screen the sheet leaves free;
+    // the page keeps scrolling while the sheet is open
     toggleSheet () {
       if (!this.sheetVisible) {
         const header = document.querySelector('.bc-layout-header')
         const top = this.$el.getBoundingClientRect().bottom - (header ? header.getBoundingClientRect().bottom : 0)
-        window.scrollBy({ top, behavior: 'instant' })
+        window.scrollBy({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
       }
       this.sheetVisible = !this.sheetVisible
+    },
+    // App.vue sends toolbar:close when a sidebar opens
+    closeSheet () {
+      this.sheetVisible = false
     },
     onCompactChange ($event) {
       this.compact = $event.matches

@@ -272,11 +272,18 @@ export default {
         this.onResize()
       })
     },
-    'sidebarLeft.expanded' () {
+    // an opened sidebar also closes the demo configurator's bottom sheet on phones (toolbar)
+    'sidebarLeft.expanded' (expanded) {
       this.toggleSidebarsZIndexes('Left')
+      if (expanded) {
+        this.$emitter.emit('toolbar:close')
+      }
     },
-    'sidebarRight.expanded' () {
+    'sidebarRight.expanded' (expanded) {
       this.toggleSidebarsZIndexes('Right')
+      if (expanded) {
+        this.$emitter.emit('toolbar:close')
+      }
     },
     // leaving the home page with its floating sidebar open: the sidebar stays expanded (no watcher above runs) but stops
     // floating, so the page scroll lock it set must go too
