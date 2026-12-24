@@ -72,12 +72,9 @@ export default {
     defaultFileName () {
       return this.url.replace('/code/', '')
     },
-    // the theme colors' variables are left to the theme builder (it keeps a color's variables in step and checks their
-    // contrast); blocks with nothing else are hidden
+    // blocks with nothing but theme colors are hidden; the blocks themselves (not copies), so v-model:expanded opens them
     shownBlocks () {
-      return (this.variables || [])
-        .map(block => ({ ...block, shown: block.variables.filter(variable => !THEME_VARIABLE.test(variable.name)) }))
-        .filter(block => block.shown.length)
+      return (this.variables || []).filter(block => block.shown.length)
     }
   },
   props: {
@@ -106,9 +103,14 @@ export default {
       this.fileName = fileName
       this.variables = this.parseCssVariables(text).root || []
       // the values as read, to write back only what was edited
-      this.variables.forEach(block => block.variables.forEach(variable => {
-        variable.original = variable.value
-      }))
+      this.variables.forEach(block => {
+        // the theme colors' variables are left to the theme builder (it keeps a color's variables in step and checks
+        // their contrast)
+        block.shown = block.variables.filter(variable => !THEME_VARIABLE.test(variable.name))
+        block.variables.forEach(variable => {
+          variable.original = variable.value
+        })
+      })
     },
     openFile () {
       this.$refs.file.value = ''

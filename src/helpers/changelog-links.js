@@ -82,3 +82,7 @@ export const linkComponentNames = (html, paths) => {
     })
   }).join('')
 }
+
+// the page of one component (its name without bc-, e.g. data-table or card-title), null without one; used by the
+// home page's component links
+export const findComponentPage = (name, paths) => findPage(`bc-${name}`, makePageMaps(paths))

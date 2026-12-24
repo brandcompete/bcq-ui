@@ -1,7 +1,7 @@
 <template>
   <bc-grid>
     <bc-grid-col v-if="config" :span="12">
-      <flat-card :margin="[]">
+      <flat-card :margin="['mb-4']">
         <toolbar :margin="[]" :divider="false">
           <bc-grid :gutter="1">
             <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">

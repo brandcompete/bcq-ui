@@ -64,6 +64,8 @@
             <span :class="[`${baseCss}-swatch-caption`, 'text-xs', 'mt-1', 'opacity-70']">{{ getLang.homePage.theme }}</span>
           </button>
         </bc-container>
+        <!-- every tile: an h3 title, the demo, then <component-links> as its last child, naming the components it is built
+             with (without bc-, the main ones, at most four or so; pages are found like the release notes' links) -->
         <bc-container :class="[`${baseCss}-bento`]">
           <!-- a sign-up form -->
           <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
@@ -72,6 +74,7 @@
             <bc-text-field v-model:value="form.password" :label="getLang.homePage.password" type="password" reveal strength-meter caps-lock-warning autocomplete="new-password" :class="['mb-2']" />
             <bc-switcher v-model:checked="form.newsletter" :label="getLang.homePage.newsletter" :class="['mb-3']" />
             <bc-btn block :color="accent" :loading="form.sending" :icon-left="form.sent ? $icons.done : null" @click="createAccount">{{ form.sent ? getLang.homePage.accountCreated : getLang.homePage.createAccount }}</bc-btn>
+            <component-links :names="['text-field', 'switcher', 'btn']" />
           </bc-card>
           <!-- linked controls: the knob, the ring and the sliders share their values -->
           <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
@@ -83,11 +86,13 @@
             </bc-container>
             <bc-slider v-model:value="mixer.bass" :label="getLang.homePage.bass" :color="accent" :min="-12" :max="12" :class="['mb-2']" />
             <bc-slider v-model:value="mixer.treble" :label="getLang.homePage.treble" :color="accent" :min="-12" :max="12" />
+            <component-links :names="['knob', 'circular-progress', 'slider']" />
           </bc-card>
           <!-- a range calendar -->
           <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
             <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.schedule }}</h3>
             <bc-calendar v-model:value="trip" range block :color="accent" />
+            <component-links :names="['calendar']" />
           </bc-card>
           <!-- numbers -->
           <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-wide`, 'p-3']" elevation="none">
@@ -109,6 +114,7 @@
                 <bc-chip v-for="chip in chips" :key="chip" :color="accent" variant="soft" roundness="full" font-size="xs" :dismissible="false">{{ chip }}</bc-chip>
               </bc-container>
             </bc-container>
+            <component-links :names="['sparklines', 'avatar-group', 'rating', 'chip']" />
           </bc-card>
           <!-- tabs with tasks and a progress bar -->
           <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
@@ -119,31 +125,37 @@
               </bc-tabs-panel>
             </bc-tabs>
             <bc-progressbar :value="tasksDone" :comparator="taskCount" :progress-color="accent" :class="['mt-3']" />
+            <component-links :names="['tabs', 'checkbox', 'progressbar']" />
           </bc-card>
         </bc-container>
-        <!-- key figures: the first two in the chosen color, the others in colors of their own -->
-        <bc-container :class="[`${baseCss}-kpis`, 'mt-3']">
-          <bc-kpi
-            v-for="kpi in kpis"
-            :key="kpi.label"
-            :label="kpi.label"
-            :label-icon="kpi.icon"
-            :value="kpi.value"
-            :prefix="kpi.prefix"
-            :postfix="kpi.postfix"
-            :decimals="kpi.decimals"
-            :trend="kpi.trend"
-            :comparison-label="getLang.homePage.kpiComparison"
-            :color="kpi.color || accent"
-            :variant="kpi.variant"
-            roundness="lg" />
-        </bc-container>
+        <!-- key figures, in one tile: the first two in the chosen color, the others in colors of their own -->
+        <bc-card :class="[`${baseCss}-tile`, 'p-3', 'mt-3']" elevation="none">
+          <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.kpiTitle }}</h3>
+          <bc-container :class="[`${baseCss}-kpis`]">
+            <bc-kpi
+              v-for="kpi in kpis"
+              :key="kpi.label"
+              :label="kpi.label"
+              :label-icon="kpi.icon"
+              :value="kpi.value"
+              :prefix="kpi.prefix"
+              :postfix="kpi.postfix"
+              :decimals="kpi.decimals"
+              :trend="kpi.trend"
+              :comparison-label="getLang.homePage.kpiComparison"
+              :color="kpi.color || accent"
+              :variant="kpi.variant"
+              roundness="lg" />
+          </bc-container>
+          <component-links :names="['kpi']" />
+        </bc-card>
         <!-- the bigger components, two per row -->
         <bc-container :class="[`${baseCss}-bento`, `${baseCss}-bento-wide`, 'mt-3']">
           <!-- the editor with every tool -->
           <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
             <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.editorTitle }}</h3>
             <bc-editor v-model:value="editorHtml" :color="accent" :labels="{ area: getLang.homePage.editorTitle }" :toolbar-rows="2" min-height="220px" max-height="320px" code-view @upload-image="onUploadImage" />
+            <component-links :names="['editor']" />
           </bc-card>
           <!-- the data table with its features on -->
           <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
@@ -172,6 +184,7 @@
               </template>
             </bc-data-table>
             <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.tableSelected(tableSelected.length) }}</p>
+            <component-links :names="['data-table']" />
           </bc-card>
           <!-- the charts, three per row in a grid of their own: a 3d donut and 3d bars (a palette color each, the accent
                first), lines, stacked areas and bars, a gauge; the legends toggle the items or series -->
@@ -179,26 +192,32 @@
             <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
               <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.pieChartTitle }}</h3>
               <bc-chart type="pie" :items="getLang.homePage.pieChartItems" :colors="chartColors" :inner-radius="0.45" :labels="{ chart: getLang.homePage.pieChartTitle }" height="240px" three-d show-values toggle-legend />
+              <component-links :names="['chart']" />
             </bc-card>
             <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
               <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.barChartTitle }}</h3>
               <bc-chart :items="getLang.homePage.barChartItems" :colors="chartColors" :labels="{ chart: getLang.homePage.barChartTitle }" height="240px" three-d show-values toggle-legend vary-colors />
+              <component-links :names="['chart']" />
             </bc-card>
             <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
               <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.lineChartTitle }}</h3>
               <bc-chart type="line" :items="getLang.homePage.lineChartItems" :series="getLang.homePage.lineChartSeries" :colors="chartColors" :labels="{ chart: getLang.homePage.lineChartTitle }" height="240px" smooth toggle-legend />
+              <component-links :names="['chart']" />
             </bc-card>
             <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
               <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.areaChartTitle }}</h3>
               <bc-chart type="area" :items="getLang.homePage.areaChartItems" :series="getLang.homePage.areaChartSeries" :colors="chartColors" :labels="{ chart: getLang.homePage.areaChartTitle }" height="240px" stacked toggle-legend />
+              <component-links :names="['chart']" />
             </bc-card>
             <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
               <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.stackedChartTitle }}</h3>
               <bc-chart :items="getLang.homePage.areaChartItems" :series="getLang.homePage.areaChartSeries" :colors="chartColors" :labels="{ chart: getLang.homePage.stackedChartTitle }" height="240px" stacked show-values toggle-legend />
+              <component-links :names="['chart']" />
             </bc-card>
             <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
               <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.gaugeChartTitle }}</h3>
               <bc-chart type="gauge" :items="getLang.homePage.gaugeChartItems" :colors="chartColors" :labels="{ chart: getLang.homePage.gaugeChartTitle }" height="240px" />
+              <component-links :names="['chart']" />
             </bc-card>
           </bc-container>
           <!-- a macOS window (working traffic lights) around a file tree; maximized, it takes the whole row -->
@@ -224,6 +243,7 @@
             <bc-container v-else :class="['flex', 'align-items-center', 'justify-content-center', 'h-full']">
               <bc-btn :color="accent" variant="soft" roundness="full" icon-left="application-outline" @click="reopenFinder">{{ getLang.homePage.reopenWindow }}</bc-btn>
             </bc-container>
+            <component-links :names="['system-bar', 'treeview', 'text-field']" />
           </bc-card>
           <!-- a FAQ -->
           <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
@@ -233,6 +253,7 @@
                 {{ item.answer }}
               </bc-collapsible-item>
             </bc-collapsible>
+            <component-links :names="['collapsible']" />
           </bc-card>
           <!-- a list -->
           <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
@@ -251,6 +272,7 @@
                 </bc-list-item-icon>
               </bc-list-item>
             </bc-list>
+            <component-links :names="['list', 'avatar']" />
           </bc-card>
           <!-- meter groups -->
           <bc-card :class="[`${baseCss}-tile`, 'p-3']" elevation="none">
@@ -264,6 +286,7 @@
               </template>
               <bc-meter-group-item v-for="item in group.items" :key="item.label" :value="item.value" :color="item.color" :label="item.label" />
             </bc-meter-group>
+            <component-links :names="['meter-group']" />
           </bc-card>
           <!-- a phone: status bar, pull to refresh, a floating button and a bottom navigation -->
           <bc-card :class="[`${baseCss}-tile`, 'p-3', 'flex', 'flex-column', 'align-items-center']" elevation="none">
@@ -286,6 +309,7 @@
               <bc-bottom-navigation v-model:value="phone.tab" :items="getLang.homePage.phoneTabs" :color="accent" hide-on-scroll scroll-target="#home-phone-feed" />
             </bc-container>
             <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0', 'text-center']">{{ getLang.homePage.phoneHint }}</p>
+            <component-links :names="['system-bar', 'pull-to-refresh', 'fab', 'bottom-navigation']" :class="['w-full']" />
           </bc-card>
           <!-- a small IDE: resizable panes, a file tree, the file's code and an interactive terminal -->
           <bc-card :class="[`${baseCss}-tile`, 'p-3', 'flex', 'flex-column']" elevation="none">
@@ -306,6 +330,7 @@
               </bc-splitter-pane>
             </bc-splitter>
             <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.ideHint }}</p>
+            <component-links :names="['splitter', 'treeview', 'terminal']" />
           </bc-card>
           <!-- overlays, one click each -->
           <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
@@ -337,6 +362,7 @@
               </bc-container>
             </bc-bottom-sheet>
             <bc-command-palette v-model:visible="overlays.palette" :items="getLang.homePage.overlays.commands" :shortcut="null" :placeholder="getLang.homePage.overlays.palettePlaceholder" @select="onPaletteSelect" />
+            <component-links :names="['dialog-box', 'bottom-sheet', 'snackbar', 'notification', 'command-palette', 'popover']" />
           </bc-card>
           <!-- an org chart: pan, zoom, fold teams, select a person -->
           <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
@@ -353,6 +379,7 @@
                 height="460px" />
             </bc-card>
             <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.orgChartHint }}</p>
+            <component-links :names="['org-chart']" />
           </bc-card>
           <!-- Europe (the svg-map page's default map) in the brand's blue, the selected countries in its green; the world
                map is imported from the CDN once the tile comes near the viewport -->
@@ -371,6 +398,7 @@
               legend
               @load="mapValues = madeUpVisitors($event)" />
             <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.mapHint(mapSelected.length) }}</p>
+            <component-links :names="['svg-map']" />
           </bc-card>
           <!-- a small pedalboard (the pedalboard page's second demo) in the modern look, a color per unit, the signal flowing -->
           <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
@@ -393,6 +421,7 @@
               </bc-pedalboard>
             </bc-container>
             <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.pedalboardHint }}</p>
+            <component-links :names="['pedalboard']" />
           </bc-card>
         </bc-container>
       </bc-container>
@@ -486,6 +515,7 @@ import { linkComponentNames } from '../helpers/changelog-links.js'
 import { loadReleaseNotes } from '../helpers/release-notes.js'
 import { toTerminalLines } from '../helpers/terminal-lines.js'
 import PageMarquee from '../components/page-marquee/index.vue'
+import ComponentLinks from '../components/component-links/index.vue'
 import { EUROPE, SVG_MAPS_ATTRIBUTION, formatVisitors, madeUpVisitors, mapLoader } from '../helpers/svg-maps.js'
 
 // the brand's green and blue; primary (black or white) and secondary (grey) keep them
@@ -541,6 +571,7 @@ const makeSeries = () => {
 export default {
   name: 'PageIndex',
   components: {
+    ComponentLinks,
     PageMarquee
   },
   mixins: [
@@ -1466,6 +1497,12 @@ export default {
   font-size: 1rem;
   font-weight: 600;
   margin: 0 0 0.75rem;
+}
+
+/* the component links at the bottom of a tile */
+.home .home-tile .component-links
+{
+  margin-top: 1rem;
 }
 
 .home .home-tile-number

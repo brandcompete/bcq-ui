@@ -466,6 +466,8 @@ const en = {
   homePage: {
     whatsNew: 'What\'s new',
     marqueeLabel: 'All components and directives',
+    // before the component links under a showcase tile's title (screen readers only)
+    builtWith: 'Built with',
     tagline: 'A Vue 3 Component Library',
     intro (components, formComponents, directives) {
       return `${components} accessible components, ${formComponents} form elements and ${directives} directives, utility CSS classes, light and dark themes, comprehensive API, helpers, TypeScript types, a project scaffolder, a reference for AI coding assistants and an MCP server. Built and used every day at brandcompete, and this whole site runs on it.`
@@ -500,6 +502,7 @@ const en = {
     rating: 'Rate the library',
     tasks: 'Tasks',
     taskTabs: ['Design', 'Build', 'Ship'],
+    kpiTitle: 'Key figures',
     kpiComparison: 'vs. last week',
     kpis: [
       { label: 'Visitors', icon: 'account-multiple', value: 0, decimals: 0, trend: 12.4, variant: 'solid', live: true },
