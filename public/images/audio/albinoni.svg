@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a3412"/>
+      <stop offset="1" stop-color="#451a03"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#a)"/>
+  <g stroke="#fed7aa" stroke-width="2" opacity="0.8">
+    <line x1="30" y1="110" x2="270" y2="110"/>
+    <line x1="30" y1="125" x2="270" y2="125"/>
+    <line x1="30" y1="140" x2="270" y2="140"/>
+    <line x1="30" y1="155" x2="270" y2="155"/>
+    <line x1="30" y1="170" x2="270" y2="170"/>
+  </g>
+  <g fill="#fed7aa">
+    <ellipse cx="80" cy="148" rx="9" ry="7"/>
+    <ellipse cx="130" cy="133" rx="9" ry="7"/>
+    <ellipse cx="180" cy="118" rx="9" ry="7"/>
+    <ellipse cx="230" cy="141" rx="9" ry="7"/>
+  </g>
+  <text x="24" y="270" font-family="Georgia, serif" font-size="26" fill="#fed7aa">Op. 9 No. 2</text>
+</svg>

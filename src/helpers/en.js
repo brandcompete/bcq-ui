@@ -18,6 +18,17 @@ const en = {
   forms: 'Form Elements',
   directives: 'Directives',
   api: 'API',
+  about: 'About',
+  contributorsPage: {
+    commits (count) {
+      return `${count} ${count === 1 ? 'commit' : 'commits'}`
+    },
+    period (first, last) {
+      return first === last ? first : `${first} – ${last}`
+    },
+    note: 'From the git history, merges left out.',
+    graph: 'All contributions on GitHub'
+  },
   checked: 'Checked',
   value: 'Value',
   sitemap: 'Sitemap',
@@ -853,7 +864,8 @@ const en = {
       ui: 'Buttons, cards, dialogs, tables, tabs, pickers and much more.',
       forms: 'Text fields, pickers, selects, sliders and validation.',
       directives: 'Tooltips, ripples, scroll locking, resizing and more.',
-      api: 'The event bus, global defaults, a theme builder, one-line messages and dialogs, and date and time helpers for your code.'
+      api: 'The event bus, global defaults, a theme builder, one-line messages and dialogs, and date and time helpers for your code.',
+      about: 'The people behind the library, the code of conduct and the license.'
     },
     pages (count) {
       return `${count} ${count === 1 ? 'page' : 'pages'}`
@@ -912,6 +924,8 @@ const en = {
     'split-btn-items': 'Split button items array',
     'dropdown-items': 'Dropdown items array',
     'timeline-items': 'Timeline items array',
+    'audio-player-tracks': 'Tracks array: titles, art, chapters',
+    'video-player-data': 'Sources, captions and chapters arrays',
     'speed-dial-items': 'Speed Dial items array',
     'data-table-headers-items-visible-columns': 'Headers, Items and Visible Columns Props',
     'svg-icon-sprite': 'Example of SVG icon sprite component to use with <code>&lt;bc-svg-icon /&gt;</code>',
@@ -966,7 +980,7 @@ const en = {
     return `${position} Tooltip`
   },
   uiCategoryPageTitle (category, items, slug) {
-    if (slug === 'api') {
+    if (['api', 'about'].includes(slug)) {
       return `${items} ${category} ${items === 1 ? 'page' : 'pages'}`
     }
     return `${items} ${category}${['content', 'getting-started'].includes(slug) ? ' items' : ''}`

@@ -15,7 +15,8 @@
       "ui",
       "forms",
       "directives",
-      "api"
+      "api",
+      "about"
     ]
   },
   "config": null,

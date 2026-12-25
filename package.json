@@ -1,6 +1,6 @@
 {
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.35.2",
+  "version": "3.36.0",
   "license": "MIT",
   "type": "module",
   "private": false,
@@ -60,7 +60,7 @@
   "homepage": "https://github.com/brandcompete/bcq-ui.git",
   "scripts": {
     "dev": "vite",
-    "build": "node bcq-cli/changelog.cjs && node bcq-cli/release-notes.cjs && node bcq-cli/variables.cjs && vite build && node bcq-cli/llms.cjs && node bcq-cli/ssr.cjs && npm run build:bundle",
+    "build": "node bcq-cli/changelog.cjs && node bcq-cli/release-notes.cjs && node bcq-cli/about.cjs && node bcq-cli/variables.cjs && vite build && node bcq-cli/llms.cjs && node bcq-cli/ssr.cjs && npm run build:bundle",
     "preview": "vite preview",
     "bcq:create": "node bcq-cli/create.cjs",
     "bcq:llms": "node bcq-cli/llms.cjs",
@@ -77,6 +77,7 @@
     "bcq:docs-fix": "node bcq-cli/docs-check.cjs --fix",
     "bcq:changelog": "node bcq-cli/changelog.cjs",
     "bcq:release-notes": "node bcq-cli/release-notes.cjs",
+    "bcq:about": "node bcq-cli/about.cjs",
     "bcq:variables": "node bcq-cli/variables.cjs",
     "bcq:thumbnail": "node bcq-cli/thumbnail.cjs",
     "bcq:screenshot": "node --experimental-websocket bcq-cli/screenshot.cjs"

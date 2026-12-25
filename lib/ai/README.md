@@ -1,6 +1,6 @@
-# Becquerel UI 3.35.2: reference for AI coding assistants
+# Becquerel UI 3.36.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 142 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 144 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -118,6 +118,7 @@ app.use(BcqUi)
 - [Ajax Bar](ajax-bar.md) `bc-ajax-bar`: The `ajax-bar` component is a thin line at the top or bottom of the page that shows activity while requests run, as on YouTube or GitHub.
 - [Alert](alert.md) `bc-alert`: The `alert` component is used to convey important information to the user through the use contextual color and variant, similar to our empty and banner components, but more…
 - [Ambient Image](ambient-image.md) `bc-ambient-image`: Our `ambient-image` is a component that can be used to add colored shadows to images.
+- [Audio Player](audio-player.md) `bc-audio-player`: The `audio-player` component plays self-hosted audio files: music, podcasts, audiobooks or voice messages.
 - [Avatar Group](avatar-group.md) `bc-avatar-group`: Avatar groups stack avatars together with overlapping edges and different configuration props.
 - [Avatar](avatar.md) `bc-avatar`: The `avatar` component renders either text or image within a circular or tiled container.
 - [Badge](badge.md) `bc-badge`: The `badge` component is a simple onscreen notification that can be added to virtually any suitable BCQ component as shown on the demo below.
@@ -190,6 +191,7 @@ app.use(BcqUi)
 - [Tour](tour.md) `bc-tour`: A guided tour, or product walkthrough, for onboarding users and introducing new features.
 - [Treeview](treeview.md) `bc-treeview`: The `treeview` component shows nested data such as folders and files as a tree that opens and closes.
 - [Video](vid.md) `bc-vid`: A component that makes easy the seamless embedding of videos from multiple sources such as YouTube, Vimeo, Facebook or self-hosted files.
+- [Video Player](video-player.md) `bc-video-player`: The `video-player` component plays self-hosted videos with controls of its own: play/pause, skip back and forward, a seeker with chapter marks, time, volume, captions, a settings…
 
 ### Form elements
 

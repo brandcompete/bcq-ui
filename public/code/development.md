@@ -24,6 +24,7 @@ $ npm run bcq:resolver
 $ npm run bcq:ai-docs
 $ npm run bcq:changelog
 $ npm run bcq:release-notes
+$ npm run bcq:about
 $ npm run bcq:variables
 $ npm run bcq:llms
 $ npm run bcq:ssr

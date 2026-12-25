@@ -47,6 +47,7 @@ const PageBcActivityHeatmap = () => import('../pages/ui/activity-heatmap.vue')
 const PageBcAjaxBar = () => import('../pages/ui/ajax-bar.vue')
 const PageBcAlert = () => import('../pages/ui/alert.vue')
 const PageBcAmbientImage = () => import('../pages/ui/ambient-image.vue')
+const PageBcAudioPlayer = () => import('../pages/ui/audio-player.vue')
 const PageBcAvatar = () => import('../pages/ui/avatar.vue')
 const PageBcAvatarGroup = () => import('../pages/ui/avatar-group.vue')
 const PageBcBadge = () => import('../pages/ui/badge.vue')
@@ -119,6 +120,7 @@ const PageBcTooltip = () => import('../pages/ui/tooltip.vue')
 const PageBcTour = () => import('../pages/ui/tour.vue')
 const PageBcTreeview = () => import('../pages/ui/treeview.vue')
 const PageBcVid = () => import('../pages/ui/vid.vue')
+const PageBcVideoPlayer = () => import('../pages/ui/video-player.vue')
 
 // form components
 const PageBcAsyncForm = () => import('../pages/forms/async-form.vue')
@@ -168,6 +170,11 @@ const PageBcEventBus = () => import('../pages/api/event-bus.vue')
 const PageBcGlobalDefaults = () => import('../pages/api/global-defaults.vue')
 const PageBcMessagesAndDialogs = () => import('../pages/api/messages-and-dialogs.vue')
 const PageBcThemeBuilder = () => import('../pages/api/theme-builder.vue')
+
+// about
+const PageBcContributors = () => import('../pages/about/contributors.vue')
+const PageBcCodeOfConduct = () => import('../pages/about/code-of-conduct.vue')
+const PageBcLicense = () => import('../pages/about/license.vue')
 
 // category pages
 import PageBcCategoryPage from '../pages/category.vue'
@@ -517,6 +524,14 @@ const routes = [{
   icon: 'apps',
   name: 'PageBcApp',
   meta: meta.app
+}, {
+  path: '/ui/audio-player',
+  component: PageBcAudioPlayer,
+  render: true,
+  category: 'ui',
+  icon: 'music-circle-outline',
+  name: 'PageBcAudioPlayer',
+  meta: meta.audioPlayer
 }, {
   path: '/ui/avatar',
   component: PageBcAvatar,
@@ -1150,6 +1165,14 @@ const routes = [{
   name: 'PageBcVid',
   meta: meta.vid
 }, {
+  path: '/ui/video-player',
+  component: PageBcVideoPlayer,
+  render: true,
+  category: 'ui',
+  icon: 'play-box-outline',
+  name: 'PageBcVideoPlayer',
+  meta: meta.videoPlayer
+}, {
   path: '/forms/async-form',
   component: PageBcAsyncForm,
   render: true,
@@ -1510,6 +1533,30 @@ const routes = [{
   icon: 'palette-outline',
   name: 'PageBcThemeBuilder',
   meta: meta.themeBuilder
+}, {
+  path: '/about/contributors',
+  component: PageBcContributors,
+  render: true,
+  category: 'about',
+  icon: 'account-group-outline',
+  name: 'PageBcContributors',
+  meta: meta.contributors
+}, {
+  path: '/about/code-of-conduct',
+  component: PageBcCodeOfConduct,
+  render: true,
+  category: 'about',
+  icon: 'handshake-outline',
+  name: 'PageBcCodeOfConduct',
+  meta: meta.codeOfConduct
+}, {
+  path: '/about/license',
+  component: PageBcLicense,
+  render: true,
+  category: 'about',
+  icon: 'scale-balance',
+  name: 'PageBcLicense',
+  meta: meta.license
 }, {
   // moved from the ui category (3.23.0)
   path: '/ui/editor',

@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@martin.ivanov.brandcompete/bcq-ui": "^3.35.2",
+    "@martin.ivanov.brandcompete/bcq-ui": "^3.36.0",
     "@mdi/font": "^7.4.47",
     "vue": "^3.5.26",
     "vue-virtual-scroller": "^2.0.0"

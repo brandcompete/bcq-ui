@@ -1,5 +1,5 @@
 {
-  "version": "3.35.2",
+  "version": "3.36.0",
   "site": "https://bcq-ui.brandcompete.com/",
   "pages": [
     {
@@ -291,6 +291,19 @@
       ],
       "summary": "Our `ambient-image` is a component that can be used to add colored shadows to images.",
       "url": "https://bcq-ui.brandcompete.com/ui/ambient-image/"
+    },
+    {
+      "file": "audio-player.md",
+      "title": "Audio Player",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-audio-player"
+      ],
+      "summary": "The `audio-player` component plays self-hosted audio files: music, podcasts, audiobooks or voice messages.",
+      "url": "https://bcq-ui.brandcompete.com/ui/audio-player/"
     },
     {
       "file": "avatar-group.md",
@@ -1264,6 +1277,19 @@
       ],
       "summary": "A component that makes easy the seamless embedding of videos from multiple sources such as YouTube, Vimeo, Facebook or self-hosted files.",
       "url": "https://bcq-ui.brandcompete.com/ui/vid/"
+    },
+    {
+      "file": "video-player.md",
+      "title": "Video Player",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-video-player"
+      ],
+      "summary": "The `video-player` component plays self-hosted videos with controls of its own: play/pause, skip back and forward, a seeker with chapter marks, time, volume, captions, a settings…",
+      "url": "https://bcq-ui.brandcompete.com/ui/video-player/"
     },
     {
       "file": "async-form.md",

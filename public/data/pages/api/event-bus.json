@@ -49,7 +49,8 @@
         "bc-collapsible-item:collapse": ["Object | null", "Emitted by an item opening in a collapsible without <code>multiple</code>: <code>{ id, collapsible }</code> closes that collapsible's other items, <code>null</code> every item"],
         "bc-dropdown-hide": ["Event", "Closes the open <a href='/forms/dropdown' v-link>dropdowns</a> the event's target isn't in; emitted by a <a href='/ui/dialog-box' v-link>dialog box</a> on clicks in its body"],
         "bc-split-btn:hide": ["undefined", "Emitted by a <a href='/ui/split-btn' v-link>split button</a> opening: the others close"],
-        "bc-speed-dial:hide": ["String", "Emitted by a <a href='/ui/speed-dial' v-link>speed dial</a> opening, with its id: the others close"]
+        "bc-speed-dial:hide": ["String", "Emitted by a <a href='/ui/speed-dial' v-link>speed dial</a> opening, with its id: the others close"],
+        "bc-media:play": ["Object", "Emitted by an <a href='/ui/audio-player' v-link>audio player</a> or a <a href='/ui/video-player' v-link>video player</a> starting to play, with <code>{ id }</code>: the other players with <code>exclusive</code> pause"]
       },
       "methods": {
         "on(type, handler)": ["undefined", "Calls <code>handler(data)</code> on every <code>emit(type, data)</code>; with the type <code>'*'</code>, on every event as <code>handler(type, data)</code>"],

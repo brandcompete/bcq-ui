@@ -2,53 +2,49 @@
 
 ## Our Pledge
 
-We are committed to making participation in this project a welcoming and respectful experience for everyone, regardless of experience level, background, identity, or personal circumstances.
+We want taking part in Becquerel UI to be a welcoming and respectful experience for everyone, whatever their experience level, background, identity or personal circumstances.
 
-We pledge to act and interact in ways that contribute to an open, inclusive, and collaborative community.
+We pledge to act and interact in ways that contribute to an open, inclusive and collaborative community.
 
 ## Expected Behavior
 
-Examples of behavior that contribute to a positive environment include:
-
-* Being respectful and considerate in discussions.
-* Giving and receiving constructive feedback gracefully.
-* Focusing on what is best for the project and its community.
-* Helping newcomers learn and contribute.
-* Showing empathy toward other community members.
+* Be respectful and considerate in discussions, also when you disagree.
+* Give constructive feedback, and take it gracefully.
+* Focus on what is best for the project and its community.
+* Help newcomers find their way and contribute.
+* Show empathy toward other members of the community.
+* Own your mistakes, apologize to those affected and learn from them.
 
 ## Unacceptable Behavior
 
-Examples of unacceptable behavior include:
-
-* Harassment, discrimination, or personal attacks.
-* Trolling, insulting, or derogatory comments.
-* Public or private intimidation.
-* Publishing private information without permission.
+* Harassment, discrimination or personal attacks, in public or in private.
+* Trolling, insults or derogatory comments.
+* Sexualized language or imagery, and unwelcome advances.
+* Publishing others' private information, such as a postal or e-mail address, without their explicit permission.
 * Deliberately disrupting discussions or project activities.
-* Any conduct that would reasonably be considered inappropriate in a professional setting.
+* Any other conduct that would reasonably be considered inappropriate in a professional setting.
 
 ## Scope
 
-This Code of Conduct applies to all project spaces, including:
-
-* GitHub issues
-* Pull requests
-* Discussions
-* Documentation contributions
-* Community communication channels
-
-## Enforcement
-
-Project maintainers are responsible for clarifying and enforcing this Code of Conduct.
-
-Instances of unacceptable behavior may result in warnings, removal of comments, temporary restrictions, or permanent bans from participation, depending on the severity of the violation.
+This Code of Conduct applies in all project spaces: GitHub issues, pull requests and discussions, code reviews, documentation contributions and any other channel of the project. It also applies when someone officially represents the project elsewhere.
 
 ## Reporting
 
-If you experience or witness unacceptable behavior, please contact the maintainers through GitHub Issues or by email.
+If you experience or witness unacceptable behavior, tell the maintainers **privately**: please don't report it in a public issue. Use the [contact form of brandcompete GmbH](https://www.brandcompete.com/contact-us), which maintains the project, and mention Becquerel UI, or GitHub's "Report content" option on the comment, issue or pull request.
 
-All reports will be reviewed and handled in a fair and respectful manner.
+Every report is reviewed promptly and fairly. The maintainers keep the reporter's identity and the details of the report confidential, and nobody is penalized for a report made in good faith.
+
+## Enforcement
+
+The maintainers are responsible for clarifying and enforcing this Code of Conduct. Depending on how serious and how repeated the behavior is, they may:
+
+1. **Correct**: a private note explaining why the behavior was inappropriate, possibly with a request for a public apology.
+2. **Warn**: a warning with consequences for continued behavior, and no interaction with the people involved for a while.
+3. **Ban temporarily**: no interaction or contributions in the project's spaces for a set time.
+4. **Ban permanently**: for a pattern of violations, harassment of an individual, or aggression toward or disparagement of groups of people.
+
+Comments, commits, code, issues and other contributions that don't follow this Code of Conduct may be edited or removed.
 
 ## Attribution
 
-This Code of Conduct is inspired by the Contributor Covenant and adapted for this project.
+This Code of Conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 2.1, available at [https://www.contributor-covenant.org/version/2/1/code_of_conduct.html](https://www.contributor-covenant.org/version/2/1/code_of_conduct.html).

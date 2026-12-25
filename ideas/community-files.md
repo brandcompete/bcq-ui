@@ -20,10 +20,9 @@ Review of 2026-12-16; nothing changed yet. The files exist and are a good base, 
 
 ## CODE_OF_CONDUCT.md
 
-- Reporting says "through GitHub Issues or by email" without an address, and nobody reports harassment in a public
-  issue: it needs a private contact address.
-- Attribution "inspired by the Contributor Covenant" has no link or version; its license asks for one when adapted.
-  Simpler: adopt Contributor Covenant 2.1 as is, with the contact address filled in.
+Done on 2026-12-25 (also shown on the docs site's /about/code-of-conduct): adapted from Contributor Covenant 2.1
+with a link and version, private reporting (brandcompete's contact form at https://www.brandcompete.com/contact-us or GitHub's
+"Report content", never a public issue), confidentiality, enforcement steps.
 
 ## Files to add
 
@@ -46,6 +45,6 @@ took over its role, so it can probably go.
 
 ## Open questions
 
-1. The private contact address for conduct and security reports.
+1. The private contact for security reports (the code of conduct uses brandcompete's contact form).
 2. Should contributors commit `lib/` in pull requests? If they do, any two pull requests conflict there; the
    alternative is "don't commit `lib/`, the maintainers rebuild it".

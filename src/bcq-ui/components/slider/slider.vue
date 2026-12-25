@@ -5,7 +5,7 @@
       <bc-container v-if="minMaxLabels" aria-hidden="true" :class="minMaxLabelsCssClasses" v-text="max" />
       <bc-container :class="[`${baseCss}-rail`, 'relative', 'm-1']" :style="verticalRailStyle">
         <input type="range" aria-orientation="vertical" v-bind="inputAttributes" @input="onInput" :class="inputSliderCssClasses" :style="verticalInputStyle" />
-        <span v-if="tooltip" aria-hidden="true" :class="tooltipCssClasses" :style="tooltipStyle(value)" v-text="value" />
+        <span v-if="tooltip" aria-hidden="true" :class="tooltipCssClasses" :style="tooltipStyle(value)" v-text="formattedValue" />
         <bc-container :style="verticalRangeStyle(null, value)" :class="[...rangeCssClasses, 'absolute']" v-if="showSelectedRange" />
       </bc-container>
       <bc-container v-if="minMaxLabels" aria-hidden="true" :class="minMaxLabelsCssClasses" v-text="min" />
@@ -24,7 +24,7 @@
         <bc-table-layout-cell role="none" :class="['w-full', 'p-1']" :style="trackCellStyle">
           <bc-container :class="[`${baseCss}-rail`, 'relative']">
             <input type="range" v-bind="inputAttributes" @input="onInput" :class="inputSliderCssClasses" />
-            <span v-if="tooltip" aria-hidden="true" :class="tooltipCssClasses" :style="tooltipStyle(value)" v-text="value" />
+            <span v-if="tooltip" aria-hidden="true" :class="tooltipCssClasses" :style="tooltipStyle(value)" v-text="formattedValue" />
             <bc-container :style="rangeStyle" :class="rangeCssClasses" v-if="showSelectedRange" />
           </bc-container>
         </bc-table-layout-cell>
@@ -127,19 +127,32 @@ export default {
     'update:value'
   ],
   props: {
+    // the input's name when there is no visible label (e.g. a seek bar); the attribute would otherwise land on the root
+    ariaLabel: {
+      type: String
+    },
     value: {
       type: [
         Number,
         String
       ],
       default: 0
+    },
+    // the shown value (tooltip) and the spoken one (aria-valuetext), e.g. value => `${value}%`
+    valueTemplate: {
+      type: Function
     }
   },
   computed: {
+    formattedValue () {
+      return this.valueTemplate ? String(this.valueTemplate(this.value)) : this.value
+    },
     // the attributes of the input, the same in both orientations
     inputAttributes () {
       return {
         'aria-labelledby': this.label ? `${this.id}-label` : null,
+        'aria-label': this.label ? null : this.ariaLabel,
+        'aria-valuetext': this.valueTemplate ? this.formattedValue : null,
         'aria-describedby': this.shownHint ? `${this.id}-hint` : null,
         'aria-invalid': this.isInvalid ? 'true' : null,
         name: this.name,

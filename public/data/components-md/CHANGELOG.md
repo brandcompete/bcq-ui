@@ -1,3 +1,9 @@
+## [3.36.0] - 2026-12-25
+
+* bc-audio-player: new component for self-hosted audio with a playlist (track art, artist, album), previous/next, skip, a seeker or waveform, chapters and a vertical volume slider; it shows tracks that can't be played and fills the lock screen's media controls
+* bc-video-player: new component for self-hosted video with poster, aspect ratio, start-at, skip, chapters, WebVTT captions, a settings panel (speed, captions, quality), full screen, keyboard shortcuts, a badge or gate overlay, an error state and a youtube look; audio and video players pause each other
+* bc-slider: aria-label names the input when there is no visible label, and value-template formats the tooltip and the value screen readers announce
+
 ## [3.35.2] - 2026-12-24
 
 * bc-layout: the sidebars are as tall as the visible screen (100dvh) and their content takes the height left under the toggle row, so content at the bottom of a sidebar is no longer cut off on tablets

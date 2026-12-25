@@ -17,6 +17,7 @@ const icons = {
   forms: 'form-select',
   directives: 'apps',
   api: 'api',
+  about: 'information-variant-circle-outline',
   props: 'code-tags',
   slots: 'application',
   events: 'lightning-bolt',

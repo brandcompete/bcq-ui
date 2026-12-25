@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e3a8a"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#g)"/>
+  <g fill="none" stroke="#fde68a" stroke-width="3" opacity="0.9">
+    <circle cx="150" cy="150" r="40"/>
+    <circle cx="150" cy="150" r="70" opacity="0.7"/>
+    <circle cx="150" cy="150" r="100" opacity="0.5"/>
+    <circle cx="150" cy="150" r="130" opacity="0.3"/>
+  </g>
+  <circle cx="150" cy="150" r="14" fill="#fde68a"/>
+  <text x="24" y="276" font-family="Georgia, serif" font-size="26" fill="#fde68a">BWV 988</text>
+</svg>

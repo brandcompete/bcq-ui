@@ -232,6 +232,10 @@ export default {
         icon: 'api',
         path: '/api',
         category: 'api'
+      }, {
+        icon: 'about',
+        path: '/about',
+        category: 'about'
       }],
       sidebarLeft: {
         width: 280,

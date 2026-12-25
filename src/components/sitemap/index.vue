@@ -84,7 +84,8 @@ export default {
           'ui',
           'forms',
           'directives',
-          'api'
+          'api',
+          'about'
         ]
       }
     }

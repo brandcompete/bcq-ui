@@ -84,6 +84,7 @@
     "bc-slider": {
       "props": {
         "<code>v-model</code>:value": ["Number | String", false, 0, "Input <code>value</code> attribute"],
+        "aria-label": ["String", false, "undefined", "The input's name for screen readers when there is no visible <code>label</code>, e.g. a seek bar"],
         "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
         "color": ["String", false, "'primary'", "Thumbs and selected range color. One of the <a href='/content/colors' v-link>UI colors</a>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
@@ -108,6 +109,7 @@
         "tooltip": ["Boolean", false, true, "Show the value in a tooltip that follows the thumb, on hover, keyboard focus and drag (always with <code>persistent-tooltip</code>)"],
         "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
         "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on focus out, <code>'input'</code> on every change (also while dragging), <code>'submit'</code> only by the form or <code>validate()</code>. While a message is shown, every change checks again"],
+        "value-template": ["Function", false, "undefined", "Formats the value shown in the tooltip and read by screen readers (<code>aria-valuetext</code>), e.g. <code>value =&gt; `${value}%`</code>"],
         "variant": ["String", false, "'solid'", "Thumbs and selected range color variant. One of the <a href='/content/colors' v-link>UI color</a> variants"],
         "vertical": ["Boolean", false, false, "Render the slider upright, the minimum at the bottom (Up/Down arrows move the thumb); the length comes from <code>length</code>, the tooltip shows on the right"],
         "width": ["String", false, "undefined", "Optional CSS <code>width</code> in any unit"]

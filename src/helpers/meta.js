@@ -9,6 +9,11 @@ export { meta as deployment } from '../../public/data/pages/getting-started/depl
 export { meta as publishing } from '../../public/data/pages/getting-started/publishing.json'
 export { meta as releaseNotes } from '../../public/data/pages/getting-started/release-notes.json'
 export { meta as roadmap } from '../../public/data/pages/getting-started/roadmap.json'
+
+// about
+export { meta as contributors } from '../../public/data/pages/about/contributors.json'
+export { meta as codeOfConduct } from '../../public/data/pages/about/code-of-conduct.json'
+export { meta as license } from '../../public/data/pages/about/license.json'
 export { meta as sitemap } from '../../public/data/pages/sitemap.json'
 export { meta as npmDownloads } from '../../public/data/pages/npm-downloads.json'
 
@@ -36,6 +41,7 @@ export { meta as activityHeatmap } from '../../public/data/pages/ui/activity-hea
 export { meta as ajaxBar } from '../../public/data/pages/ui/ajax-bar.json'
 export { meta as alert } from '../../public/data/pages/ui/alert.json'
 export { meta as ambientImage } from '../../public/data/pages/ui/ambient-image.json'
+export { meta as audioPlayer } from '../../public/data/pages/ui/audio-player.json'
 export { meta as avatar } from '../../public/data/pages/ui/avatar.json'
 export { meta as avatarGroup } from '../../public/data/pages/ui/avatar-group.json'
 export { meta as badge } from '../../public/data/pages/ui/badge.json'
@@ -106,6 +112,7 @@ export { meta as timeline } from '../../public/data/pages/ui/timeline.json'
 export { meta as toolbar } from '../../public/data/pages/ui/toolbar.json'
 export { meta as tooltip } from '../../public/data/pages/ui/tooltip.json'
 export { meta as tour } from '../../public/data/pages/ui/tour.json'
+export { meta as videoPlayer } from '../../public/data/pages/ui/video-player.json'
 export { meta as treeview } from '../../public/data/pages/ui/treeview'
 export { meta as vid } from '../../public/data/pages/ui/vid'
 

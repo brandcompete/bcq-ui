@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.35.2",
+  "version": "3.36.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -624,6 +624,263 @@
             {
               "name": "bottom",
               "description": "Bottom slot"
+            }
+          ]
+        },
+        {
+          "name": "BcAudioPlayer",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcAudioPlayer"
+          },
+          "description": "The <code>audio-player</code> component plays self-hosted audio files: music, podcasts, audiobooks or voice messages. It has play/pause, previous/next and skip buttons, a seeker (a slider, or the track's waveform), elapsed and total or remaining time and a vertical volume slider. Tracks bring their title, artist, album and art; two or more make a playlist, and chapters mark the seeker and list themselves. It follows the color, variant and theme, shows tracks that can't be played, pauses other players and fills the lock screen's media controls.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/audio-player/",
+          "props": [
+            {
+              "name": "autoplay",
+              "type": "boolean",
+              "default": "false",
+              "description": "Starts playing when mounted, if the browser allows it"
+            },
+            {
+              "name": "chapter-list",
+              "type": "boolean",
+              "default": "true",
+              "description": "Lists the current track's chapters below the controls (a press jumps to a chapter); the marks on the seeker and the current chapter's title stay without it"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The color of the play button, the seeker, the volume slider, the waveform's played part, the current chapter and list item"
+            },
+            {
+              "name": "current-track",
+              "type": "number",
+              "default": "0",
+              "description": "The index of the current track in <code>tracks</code>"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables every control"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'sm'",
+              "description": "The shadow of the player"
+            },
+            {
+              "name": "exclusive",
+              "type": "boolean",
+              "default": "true",
+              "description": "Only one player of the app plays at a time: one starting pauses the others (through the <a href='https://bcq-ui.brandcompete.com/api/event-bus/'>event bus</a>)"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon provider of the control icons"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the whole player inert"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers and the built-in texts, merged over the defaults: <code>chapters</code>, <code>error</code> (<code>{title}</code>), <code>loop</code>, <code>mute</code>, <code>next</code>, <code>nowPlaying</code> (<code>{title}</code>), <code>pause</code>, <code>play</code>, <code>player</code>, <code>playlist</code>, <code>previous</code>, <code>remainingTime</code>, <code>seek</code>, <code>seekValue</code> (<code>{time} of {duration}</code>), <code>skipBack</code>, <code>skipForward</code> (<code>{seconds}</code>), <code>trackError</code>, <code>untitled</code>, <code>volume</code>"
+            },
+            {
+              "name": "loop",
+              "type": "boolean",
+              "default": "false",
+              "description": "Repeats: after the last track the first one plays again (a single track starts over). The repeat button toggles it"
+            },
+            {
+              "name": "loop-control",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the repeat button"
+            },
+            {
+              "name": "media-session",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the playing track (title, artist, album, art) on the lock screen and in the browser's media controls, and lets their buttons and the media keys play, pause, skip and seek (Media Session API)"
+            },
+            {
+              "name": "muted",
+              "type": "boolean",
+              "default": "false",
+              "description": "Mutes the audio; the mute button in the volume panel toggles it"
+            },
+            {
+              "name": "playing",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the audio plays; set it to start or stop the player. Browsers refuse to play before the user has interacted with the page: then it goes back to <code>false</code>"
+            },
+            {
+              "name": "playlist",
+              "type": "boolean",
+              "default": "true",
+              "description": "Lists the tracks below the controls when there are two or more: art, title, artist and album, duration; a press plays a track"
+            },
+            {
+              "name": "playlist-height",
+              "type": "string",
+              "description": "A maximum height for the playlist (e.g. <code>240px</code>), which then scrolls"
+            },
+            {
+              "name": "preload",
+              "type": "string",
+              "default": "'metadata'",
+              "description": "The audio element's <code>preload</code>: <code>none</code>, <code>metadata</code> (the duration) or <code>auto</code>"
+            },
+            {
+              "name": "remaining-time",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the remaining time instead of the duration on the right; pressing the time toggles it"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'lg'",
+              "description": "The roundness of the player"
+            },
+            {
+              "name": "seeker-height",
+              "type": "number",
+              "default": "6",
+              "description": "The height of the seeker's track in px (its thumb is twice as high)"
+            },
+            {
+              "name": "seeker-thumb",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the seeker's thumb; without it the seeker still takes presses and drags"
+            },
+            {
+              "name": "skip-back",
+              "type": "number",
+              "default": "10",
+              "description": "Seconds the back button rewinds; <code>0</code> hides it. 5, 10, 15, 30, 45 and 60 get an icon with the number"
+            },
+            {
+              "name": "skip-forward",
+              "type": "number",
+              "default": "10",
+              "description": "Seconds the forward button skips; <code>0</code> hides it"
+            },
+            {
+              "name": "track-art",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the tracks' art (a note icon for tracks without one)"
+            },
+            {
+              "name": "tracks",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The tracks: <code>[{ src, title, artist, album, art, duration, chapters: [{ time, title }], peaks }]</code>. Only <code>src</code> is needed (the file name stands in for a missing title); <code>duration</code> (seconds) shows in the playlist before the file is loaded; <code>chapters</code> start at <code>time</code> seconds; <code>peaks</code>, an array of numbers, draws the waveform without decoding the file. Previous/next and the playlist show with two or more tracks"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "The variant of the play button"
+            },
+            {
+              "name": "volume",
+              "type": "number",
+              "default": "100",
+              "description": "The volume, 0 to 100. Phones may ignore it (iOS leaves the volume to the device's buttons)"
+            },
+            {
+              "name": "volume-control",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the volume button, which opens a vertical volume slider with a mute button"
+            },
+            {
+              "name": "waveform",
+              "type": "boolean",
+              "default": "false",
+              "description": "Replaces the seeker with the track's waveform (its played part in <code>color</code>). The file is fetched and decoded in the browser, so it must be on the same origin or sent with CORS headers; files that can't be read get the seeker. For long files pass precomputed <code>peaks</code> instead"
+            },
+            {
+              "name": "waveform-bars",
+              "type": "number",
+              "default": "100",
+              "description": "The number of bars in the waveform"
+            },
+            {
+              "name": "waveform-height",
+              "type": "string",
+              "default": "'56px'",
+              "description": "The height of the waveform"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "description": "The width of the player (e.g. <code>420px</code>); without it, the width of its container"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "ended",
+                "description": "A track played to its end: <code>{ track, index }</code>; the next one starts (or the first, with <code>loop</code>)"
+              },
+              {
+                "name": "error",
+                "description": "A track can't be played (not found, unsupported format): <code>{ track, index, error }</code>, <code>error</code> being the audio element's <code>MediaError</code>"
+              },
+              {
+                "name": "pause",
+                "description": "The audio paused: <code>{ track, index }</code>"
+              },
+              {
+                "name": "play",
+                "description": "The audio started playing: <code>{ track, index }</code>"
+              },
+              {
+                "name": "time-update",
+                "description": "The playing position moved: <code>{ currentTime, duration }</code> in seconds, a few times a second"
+              },
+              {
+                "name": "update:current-track",
+                "description": "Emitted on updating the <code>v-model:current-track</code>"
+              },
+              {
+                "name": "update:loop",
+                "description": "Emitted on updating the <code>v-model:loop</code>"
+              },
+              {
+                "name": "update:muted",
+                "description": "Emitted on updating the <code>v-model:muted</code>"
+              },
+              {
+                "name": "update:playing",
+                "description": "Emitted on updating the <code>v-model:playing</code>"
+              },
+              {
+                "name": "update:volume",
+                "description": "Emitted on updating the <code>v-model:volume</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "error",
+              "description": "The message of a track that can't be played, with <code>{ track, index }</code>"
             }
           ]
         },
@@ -12650,6 +12907,11 @@
           "doc-url": "https://bcq-ui.brandcompete.com/forms/slider/",
           "props": [
             {
+              "name": "aria-label",
+              "type": "string",
+              "description": "The input's name for screen readers when there is no visible <code>label</code>, e.g. a seek bar"
+            },
+            {
               "name": "block",
               "type": "boolean",
               "default": "true",
@@ -12804,6 +13066,11 @@
               ],
               "default": "0",
               "description": "Input <code>value</code> attribute"
+            },
+            {
+              "name": "value-template",
+              "type": "(...args: any[]) => any",
+              "description": "Formats the value shown in the tooltip and read by screen readers (<code>aria-valuetext</code>), e.g. <code>value =&gt; `${value}%`</code>"
             },
             {
               "name": "variant",
@@ -17142,6 +17409,323 @@
               }
             ]
           }
+        },
+        {
+          "name": "BcVideoPlayer",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcVideoPlayer"
+          },
+          "description": "The <code>video-player</code> component plays self-hosted videos with controls of its own: play/pause, skip back and forward, a seeker with chapter marks, time, volume, captions, a settings panel (speed, captions, quality, chapters), picture in picture and full screen. It keeps the video's aspect ratio, shows a poster before playing, can start at a set time and covers the video with an overlay, a short note or a warning to pass first. It follows the color, variant, roundness and theme, shows videos that can't be played and works with the keyboard. For YouTube or Vimeo, use <a href=\"https://bcq-ui.brandcompete.com/ui/vid/\">vid</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/video-player/",
+          "props": [
+            {
+              "name": "aspect-ratio",
+              "type": "string",
+              "default": "'16 / 9'",
+              "description": "The shape of the player (a CSS <code>aspect-ratio</code>); a video of another shape is letterboxed"
+            },
+            {
+              "name": "autoplay",
+              "type": "boolean",
+              "default": "false",
+              "description": "Starts playing when mounted, if the browser allows it (usually only <code>muted</code>)"
+            },
+            {
+              "name": "captions",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Caption or subtitle tracks, WebVTT files: <code>[{ src, srclang, label, kind, default }]</code>. The player draws them above its controls; <code>default</code> turns a track on at the start, the CC button and the settings switch them. Files on another origin need <code>crossorigin</code>"
+            },
+            {
+              "name": "chapters",
+              "type": "any[]",
+              "default": "[]",
+              "description": "<code>[{ time, title }]</code>, <code>time</code> in seconds: marks on the seeker, the current chapter's title in the controls and a chapter list in the settings"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The color of the play buttons, the seeker, the volume slider and the selected settings"
+            },
+            {
+              "name": "controls-timeout",
+              "type": "number",
+              "default": "2500",
+              "description": "Milliseconds without the pointer or keys before the controls hide while playing"
+            },
+            {
+              "name": "crossorigin",
+              "type": "string",
+              "description": "The video element's <code>crossorigin</code> (<code>anonymous</code> or <code>use-credentials</code>), for captions from another origin, which has to send CORS headers"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables every control"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'sm'",
+              "description": "The shadow of the player"
+            },
+            {
+              "name": "exclusive",
+              "type": "boolean",
+              "default": "true",
+              "description": "Only one player of the app plays at a time: one starting pauses the others, <a href='https://bcq-ui.brandcompete.com/ui/audio-player/'>audio players</a> too (through the <a href='https://bcq-ui.brandcompete.com/api/event-bus/'>event bus</a>)"
+            },
+            {
+              "name": "fullscreen-control",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the full screen button (also F and a double click). The whole player goes full screen, with its controls and captions; on iPhones the video does, with the system's controls"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon provider of the control icons"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the whole player inert"
+            },
+            {
+              "name": "keyboard",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shortcuts while the focus is in the player: Space or K play/pause, Left/Right skip, Up/Down the volume, M mute, F full screen, C captions"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers and the built-in texts, merged over the defaults: <code>captions</code>, <code>captionsOff</code>, <code>chapters</code>, <code>continue</code>, <code>error</code>, <code>fullscreen</code>, <code>mute</code>, <code>normalSpeed</code>, <code>pause</code>, <code>pictureInPicture</code>, <code>play</code>, <code>player</code>, <code>quality</code>, <code>retry</code>, <code>seek</code>, <code>seekValue</code> (<code>{time} of {duration}</code>), <code>settings</code>, <code>skipBack</code>, <code>skipForward</code> (<code>{seconds}</code>), <code>speed</code>, <code>volume</code>"
+            },
+            {
+              "name": "loop",
+              "type": "boolean",
+              "default": "false",
+              "description": "Starts over at the end"
+            },
+            {
+              "name": "media-session",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the playing video (title, poster) on the lock screen and in the browser's media controls, and lets their buttons and the media keys play, pause, skip and seek (Media Session API)"
+            },
+            {
+              "name": "muted",
+              "type": "boolean",
+              "default": "false",
+              "description": "Mutes the video; the mute button in the volume panel (and the M key) toggle it"
+            },
+            {
+              "name": "overlay",
+              "type": "string",
+              "description": "A note over the video, e.g. <i>Viewer discretion is advised</i>; the <code>overlay</code> slot for richer content"
+            },
+            {
+              "name": "overlay-duration",
+              "type": "number",
+              "default": "5",
+              "description": "Seconds the badge overlay shows once the video plays"
+            },
+            {
+              "name": "overlay-mode",
+              "type": "string",
+              "default": "'badge'",
+              "description": "<code>badge</code>: the overlay shows in a corner for <code>overlay-duration</code> seconds when the video first plays. <code>gate</code>: it covers the player until the viewer presses Continue, e.g. an age or content warning"
+            },
+            {
+              "name": "picture-in-picture-control",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the picture in picture button where the browser supports it"
+            },
+            {
+              "name": "playback-rates",
+              "type": "any[]",
+              "default": "[0.5, 0.75, 1, 1.25, 1.5, 2]",
+              "description": "The speeds in the settings; one or none leaves the speed out"
+            },
+            {
+              "name": "playing",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the video plays; set it to start or stop the player. Browsers refuse to play with sound before the user has interacted with the page: then it goes back to <code>false</code> (muted videos may autoplay)"
+            },
+            {
+              "name": "poster",
+              "type": "string",
+              "description": "An image shown before the video plays (the thumbnail), also the lock screen's artwork"
+            },
+            {
+              "name": "preload",
+              "type": "string",
+              "default": "'metadata'",
+              "description": "The video element's <code>preload</code>: <code>none</code>, <code>metadata</code> or <code>auto</code>"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'lg'",
+              "description": "The roundness of the player (none in full screen)"
+            },
+            {
+              "name": "seeker-height",
+              "type": "number",
+              "default": "4",
+              "description": "The height of the seeker's track in px (its thumb is twice as high)"
+            },
+            {
+              "name": "seeker-thumb",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the seeker's thumb; without it the seeker still takes presses and drags"
+            },
+            {
+              "name": "settings",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the settings button, a panel with the speed, the captions, the quality (with two or more <code>sources</code>) and the chapters"
+            },
+            {
+              "name": "skip-back",
+              "type": "number",
+              "default": "10",
+              "description": "Seconds the back button (and Left) rewinds; <code>0</code> hides the button. 5, 10, 15, 30, 45 and 60 get an icon with the number"
+            },
+            {
+              "name": "skip-forward",
+              "type": "number",
+              "default": "10",
+              "description": "Seconds the forward button (and Right) skips; <code>0</code> hides the button"
+            },
+            {
+              "name": "sources",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The video in several qualities or formats: <code>[{ src, type, label }]</code>. Sources whose <code>type</code> the browser can't play are left out; the first one plays, the settings switch between them (by <code>label</code>) at the same time"
+            },
+            {
+              "name": "src",
+              "type": "string",
+              "description": "The video's url, for a single file"
+            },
+            {
+              "name": "start-at",
+              "type": "number",
+              "default": "0",
+              "description": "Seconds into the video where it starts"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "description": "Shown at the top while the controls show, the player's name for screen readers and on the lock screen"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "The variant of the play buttons"
+            },
+            {
+              "name": "volume",
+              "type": "number",
+              "default": "100",
+              "description": "The volume, 0 to 100. Phones may ignore it (iOS leaves the volume to the device's buttons)"
+            },
+            {
+              "name": "volume-control",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the volume button, which opens a vertical volume slider with a mute button"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "description": "The width of the player (e.g. <code>640px</code>); without it, the width of its container"
+            },
+            {
+              "name": "youtube",
+              "type": "boolean",
+              "default": "false",
+              "description": "YouTube's look and feel: full-width controls on a dark gradient (in both themes), a thin red seeker (the <code>danger</code> color, instead of <code>color</code>) whose thumb shows on hover, a volume slider sliding out beside the mute button, a dark big play button turning red on hover and a red bar under the CC button while captions are on"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "ended",
+                "description": "The video played to its end"
+              },
+              {
+                "name": "error",
+                "description": "The video can't be played (not found, unsupported format): <code>{ error, src }</code>, <code>error</code> being the video element's <code>MediaError</code>"
+              },
+              {
+                "name": "fullscreen-change",
+                "description": "The player went into or out of full screen"
+              },
+              {
+                "name": "overlay-continue",
+                "description": "The viewer passed the gate overlay"
+              },
+              {
+                "name": "pause",
+                "description": "The video paused"
+              },
+              {
+                "name": "play",
+                "description": "The video started playing"
+              },
+              {
+                "name": "time-update",
+                "description": "The playing position moved: <code>{ currentTime, duration }</code> in seconds, a few times a second"
+              },
+              {
+                "name": "update:muted",
+                "description": "Emitted on updating the <code>v-model:muted</code>"
+              },
+              {
+                "name": "update:playing",
+                "description": "Emitted on updating the <code>v-model:playing</code>"
+              },
+              {
+                "name": "update:volume",
+                "description": "Emitted on updating the <code>v-model:volume</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "title",
+              "description": "The top bar's content (instead of <code>title</code>)"
+            },
+            {
+              "name": "default",
+              "description": "Layers over the video, e.g. a logo or an end screen"
+            },
+            {
+              "name": "overlay",
+              "description": "The overlay's content (instead of <code>overlay</code>), with <code>{ mode }</code>"
+            },
+            {
+              "name": "error",
+              "description": "The message when the video can't be played, with <code>{ error }</code>"
+            },
+            {
+              "name": "controls",
+              "description": "Buttons of your own in the control bar, before the captions and settings, with <code>{ playing, currentTime, duration }</code>"
+            }
+          ]
         }
       ],
       "vue-directives": [

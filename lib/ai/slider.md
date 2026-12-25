@@ -11,6 +11,7 @@ The `slider` component is regarded as a better visualization of the number [inpu
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `v-model:value` | Number \| String |  | 0 | Input `value` attribute |
+| `aria-label` | String |  | undefined | The input's name for screen readers when there is no visible `label`, e.g. a seek bar |
 | `block` | Boolean |  | true | Render as `block` or `inline-block` level element |
 | `color` | String |  | 'primary' | Thumbs and selected range color. One of the [UI colors](https://bcq-ui.brandcompete.com/content/colors/) |
 | `disabled` | Boolean |  | false | Sets the component to disabled |
@@ -35,6 +36,7 @@ The `slider` component is regarded as a better visualization of the number [inpu
 | `tooltip` | Boolean |  | true | Show the value in a tooltip that follows the thumb, on hover, keyboard focus and drag (always with `persistent-tooltip`) |
 | `validate-debounce` | Number |  | 0 | Milliseconds to wait after the last change before the rules are checked on input (`validate-on="input"`, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and `validate()` check at once |
 | `validate-on` | String |  | 'blur' | When the rules are checked: `'blur'` on focus out, `'input'` on every change (also while dragging), `'submit'` only by the form or `validate()`. While a message is shown, every change checks again |
+| `value-template` | Function |  | undefined | Formats the value shown in the tooltip and read by screen readers (`aria-valuetext`), e.g. `value => `${value}%`` |
 | `variant` | String |  | 'solid' | Thumbs and selected range color variant. One of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants |
 | `vertical` | Boolean |  | false | Render the slider upright, the minimum at the bottom (Up/Down arrows move the thumb); the length comes from `length`, the tooltip shows on the right |
 | `width` | String |  | undefined | Optional CSS `width` in any unit |

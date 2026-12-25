@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "pageTitle": "Video Player for Vue 3",
+    "tags": ["media"],
+    "keywords": [
+      "video player",
+      "html5 video",
+      "captions",
+      "subtitles",
+      "chapters",
+      "fullscreen",
+      "picture in picture"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/video-player.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/code/video-player-data.md",
+      "title": "video-player-data",
+      "language": "javascript",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/video-player.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": ["primary"],
+    "variant": ["solid"],
+    "roundness": ["lg"],
+    "roundnesses": ["none", "xs", "sm", "md", "lg", "xl"],
+    "aspectRatio": ["16 / 9"],
+    "aspectRatios": ["16 / 9", "21 / 9", "4 / 3", "1 / 1"],
+    "skip": 10,
+    "propControls": {
+      "checkboxes": [
+        { "label": "captions", "model:checked": "showCaptions" },
+        { "label": "chapters", "model:checked": "showChapters" },
+        { "label": "poster", "model:checked": "showPoster" },
+        { "label": "title", "model:checked": "showTitle" },
+        { "label": "seeker-thumb", "model:checked": "seekerThumb" },
+        { "label": "settings", "model:checked": "settings" },
+        { "label": "picture-in-picture-control", "model:checked": "pictureInPictureControl" },
+        { "label": "volume-control", "model:checked": "volumeControl" },
+        { "label": "youtube", "model:checked": "youtube" }
+      ]
+    },
+    "showCaptions": true,
+    "showChapters": true,
+    "showPoster": true,
+    "showTitle": true,
+    "seekerThumb": true,
+    "settings": true,
+    "pictureInPictureControl": true,
+    "volumeControl": true,
+    "youtube": false,
+    "title": "Big Buck Bunny (the first two minutes)",
+    "poster": "/images/video/big-buck-bunny.jpg",
+    "sources": [{
+      "src": "/video/big-buck-bunny.mp4",
+      "type": "video/mp4",
+      "label": "Standard"
+    }, {
+      "src": "/video/big-buck-bunny-small.mp4",
+      "type": "video/mp4",
+      "label": "Data saver"
+    }],
+    "captions": [{
+      "src": "/video/big-buck-bunny-en.vtt",
+      "srclang": "en",
+      "label": "English",
+      "default": true
+    }, {
+      "src": "/video/big-buck-bunny-de.vtt",
+      "srclang": "de",
+      "label": "Deutsch"
+    }],
+    "chapters": [
+      { "time": 0, "title": "Morning in the meadow" },
+      { "time": 20, "title": "The burrow" },
+      { "time": 56, "title": "Flowers" },
+      { "time": 70, "title": "A butterfly" },
+      { "time": 78, "title": "The apple" },
+      { "time": 110, "title": "Three rodents" }
+    ]
+  },
+  "documentation": {
+    "bc-video-player": {
+      "props": {
+        "<code>v-model:</code>muted": ["Boolean", false, false, "Mutes the video; the mute button in the volume panel (and the M key) toggle it"],
+        "<code>v-model:</code>playing": ["Boolean", false, false, "Whether the video plays; set it to start or stop the player. Browsers refuse to play with sound before the user has interacted with the page: then it goes back to <code>false</code> (muted videos may autoplay)"],
+        "<code>v-model:</code>volume": ["Number", false, 100, "The volume, 0 to 100. Phones may ignore it (iOS leaves the volume to the device's buttons)"],
+        "aspect-ratio": ["String", false, "16 / 9", "The shape of the player (a CSS <code>aspect-ratio</code>); a video of another shape is letterboxed"],
+        "autoplay": ["Boolean", false, false, "Starts playing when mounted, if the browser allows it (usually only <code>muted</code>)"],
+        "captions": ["Array", false, "[]", "Caption or subtitle tracks, WebVTT files: <code>[{ src, srclang, label, kind, default }]</code>. The player draws them above its controls; <code>default</code> turns a track on at the start, the CC button and the settings switch them. Files on another origin need <code>crossorigin</code>"],
+        "chapters": ["Array", false, "[]", "<code>[{ time, title }]</code>, <code>time</code> in seconds: marks on the seeker, the current chapter's title in the controls and a chapter list in the settings"],
+        "color": ["String", false, "primary", "The color of the play buttons, the seeker, the volume slider and the selected settings"],
+        "controls-timeout": ["Number", false, 2500, "Milliseconds without the pointer or keys before the controls hide while playing"],
+        "crossorigin": ["String", false, "undefined", "The video element's <code>crossorigin</code> (<code>anonymous</code> or <code>use-credentials</code>), for captions from another origin, which has to send CORS headers"],
+        "disabled": ["Boolean", false, false, "Disables every control"],
+        "elevation": ["String", false, "sm", "The shadow of the player"],
+        "exclusive": ["Boolean", false, true, "Only one player of the app plays at a time: one starting pauses the others, <a href='/ui/audio-player' v-link>audio players</a> too (through the <a href='/api/event-bus' v-link>event bus</a>)"],
+        "fullscreen-control": ["Boolean", false, true, "Shows the full screen button (also F and a double click). The whole player goes full screen, with its controls and captions; on iPhones the video does, with the system's controls"],
+        "icon-provider": ["String", false, "mdi", "The icon provider of the control icons"],
+        "inert": ["Boolean", false, false, "Makes the whole player inert"],
+        "keyboard": ["Boolean", false, true, "Shortcuts while the focus is in the player: Space or K play/pause, Left/Right skip, Up/Down the volume, M mute, F full screen, C captions"],
+        "labels": ["Object", false, "{}", "Texts for screen readers and the built-in texts, merged over the defaults: <code>captions</code>, <code>captionsOff</code>, <code>chapters</code>, <code>continue</code>, <code>error</code>, <code>fullscreen</code>, <code>mute</code>, <code>normalSpeed</code>, <code>pause</code>, <code>pictureInPicture</code>, <code>play</code>, <code>player</code>, <code>quality</code>, <code>retry</code>, <code>seek</code>, <code>seekValue</code> (<code>{time} of {duration}</code>), <code>settings</code>, <code>skipBack</code>, <code>skipForward</code> (<code>{seconds}</code>), <code>speed</code>, <code>volume</code>"],
+        "loop": ["Boolean", false, false, "Starts over at the end"],
+        "media-session": ["Boolean", false, true, "Shows the playing video (title, poster) on the lock screen and in the browser's media controls, and lets their buttons and the media keys play, pause, skip and seek (Media Session API)"],
+        "overlay": ["String", false, "undefined", "A note over the video, e.g. <i>Viewer discretion is advised</i>; the <code>overlay</code> slot for richer content"],
+        "overlay-duration": ["Number", false, 5, "Seconds the badge overlay shows once the video plays"],
+        "overlay-mode": ["String", false, "badge", "<code>badge</code>: the overlay shows in a corner for <code>overlay-duration</code> seconds when the video first plays. <code>gate</code>: it covers the player until the viewer presses Continue, e.g. an age or content warning"],
+        "picture-in-picture-control": ["Boolean", false, true, "Shows the picture in picture button where the browser supports it"],
+        "playback-rates": ["Array", false, "[0.5, 0.75, 1, 1.25, 1.5, 2]", "The speeds in the settings; one or none leaves the speed out"],
+        "poster": ["String", false, "undefined", "An image shown before the video plays (the thumbnail), also the lock screen's artwork"],
+        "preload": ["String", false, "metadata", "The video element's <code>preload</code>: <code>none</code>, <code>metadata</code> or <code>auto</code>"],
+        "roundness": ["String", false, "lg", "The roundness of the player (none in full screen)"],
+        "seeker-height": ["Number", false, 4, "The height of the seeker's track in px (its thumb is twice as high)"],
+        "seeker-thumb": ["Boolean", false, true, "Shows the seeker's thumb; without it the seeker still takes presses and drags"],
+        "settings": ["Boolean", false, true, "Shows the settings button, a panel with the speed, the captions, the quality (with two or more <code>sources</code>) and the chapters"],
+        "skip-back": ["Number", false, 10, "Seconds the back button (and Left) rewinds; <code>0</code> hides the button. 5, 10, 15, 30, 45 and 60 get an icon with the number"],
+        "skip-forward": ["Number", false, 10, "Seconds the forward button (and Right) skips; <code>0</code> hides the button"],
+        "sources": ["Array", false, "[]", "The video in several qualities or formats: <code>[{ src, type, label }]</code>. Sources whose <code>type</code> the browser can't play are left out; the first one plays, the settings switch between them (by <code>label</code>) at the same time"],
+        "src": ["String", false, "undefined", "The video's url, for a single file"],
+        "start-at": ["Number", false, 0, "Seconds into the video where it starts"],
+        "title": ["String", false, "undefined", "Shown at the top while the controls show, the player's name for screen readers and on the lock screen"],
+        "variant": ["String", false, "solid", "The variant of the play buttons"],
+        "volume-control": ["Boolean", false, true, "Shows the volume button, which opens a vertical volume slider with a mute button"],
+        "width": ["String", false, "undefined", "The width of the player (e.g. <code>640px</code>); without it, the width of its container"],
+        "youtube": ["Boolean", false, false, "YouTube's look and feel: full-width controls on a dark gradient (in both themes), a thin red seeker (the <code>danger</code> color, instead of <code>color</code>) whose thumb shows on hover, a volume slider sliding out beside the mute button, a dark big play button turning red on hover and a red bar under the CC button while captions are on"]
+      },
+      "slots": {
+        "default": ["Layers over the video, e.g. a logo or an end screen"],
+        "controls": ["Buttons of your own in the control bar, before the captions and settings, with <code>{ playing, currentTime, duration }</code>"],
+        "error": ["The message when the video can't be played, with <code>{ error }</code>"],
+        "overlay": ["The overlay's content (instead of <code>overlay</code>), with <code>{ mode }</code>"],
+        "title": ["The top bar's content (instead of <code>title</code>)"]
+      },
+      "events": {
+        "update:muted": ["Boolean", "Emitted on updating the <code>v-model:muted</code>"],
+        "update:playing": ["Boolean", "Emitted on updating the <code>v-model:playing</code>"],
+        "update:volume": ["Number", "Emitted on updating the <code>v-model:volume</code>"],
+        "play": ["undefined", "The video started playing"],
+        "pause": ["undefined", "The video paused"],
+        "ended": ["undefined", "The video played to its end"],
+        "error": ["Object", "The video can't be played (not found, unsupported format): <code>{ error, src }</code>, <code>error</code> being the video element's <code>MediaError</code>"],
+        "time-update": ["Object", "The playing position moved: <code>{ currentTime, duration }</code> in seconds, a few times a second"],
+        "fullscreen-change": ["Boolean", "The player went into or out of full screen"],
+        "overlay-continue": ["undefined", "The viewer passed the gate overlay"],
+        "bc-media:play": ["Object", "<a href='/api/event-bus' v-link>Event bus</a>, emitted and listened to: a player starting to play emits <code>{ id }</code>, and the other audio and video players with <code>exclusive</code> pause"]
+      },
+      "methods": {
+        "pause()": ["undefined", "Pauses"],
+        "play()": ["Promise", "Starts playing; resolves once it plays or the browser refused"],
+        "seek(seconds)": ["undefined", "Jumps to a time"],
+        "setCaptions(index)": ["undefined", "Shows a caption track by its index in <code>captions</code>, <code>-1</code> none"],
+        "setPlaybackRate(rate)": ["undefined", "Changes the speed"],
+        "setQuality(index)": ["undefined", "Switches to another of the <code>sources</code>, at the same time"],
+        "skip(seconds)": ["undefined", "Moves by a number of seconds (negative: back)"],
+        "toggle()": ["undefined", "Plays or pauses"],
+        "toggleCaptions()": ["undefined", "Turns the captions on (the last chosen track) or off"],
+        "toggleFullscreen()": ["undefined", "Goes into or out of full screen"],
+        "togglePictureInPicture()": ["undefined", "Goes into or out of picture in picture"]
+      }
+    }
+  }
+}

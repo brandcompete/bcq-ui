@@ -146,6 +146,70 @@ export interface BcAsyncFormProps {
   /** @default 'GET' */
   method?: string
 }
+export interface BcAudioPlayerProps {
+  /** @default false */
+  autoplay?: boolean
+  /** @default true */
+  chapterList?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default 0 */
+  currentTrack?: number
+  /** @default false */
+  disabled?: boolean
+  /** @default 'sm' */
+  elevation?: string
+  /** @default true */
+  exclusive?: boolean
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  labels?: Record<string, any>
+  /** @default false */
+  loop?: boolean
+  /** @default true */
+  loopControl?: boolean
+  /** @default true */
+  mediaSession?: boolean
+  /** @default false */
+  muted?: boolean
+  /** @default false */
+  playing?: boolean
+  /** @default true */
+  playlist?: boolean
+  playlistHeight?: string
+  /** @default 'metadata' */
+  preload?: string
+  /** @default false */
+  remainingTime?: boolean
+  /** @default 'lg' */
+  roundness?: string
+  /** @default 6 */
+  seekerHeight?: number
+  /** @default true */
+  seekerThumb?: boolean
+  /** @default 10 */
+  skipBack?: number
+  /** @default 10 */
+  skipForward?: number
+  /** @default true */
+  trackArt?: boolean
+  tracks?: any[]
+  /** @default 'solid' */
+  variant?: string
+  /** @default 100 */
+  volume?: number
+  /** @default true */
+  volumeControl?: boolean
+  /** @default false */
+  waveform?: boolean
+  /** @default 100 */
+  waveformBars?: number
+  /** @default '56px' */
+  waveformHeight?: string
+  width?: string
+}
 export interface BcAutocompleteProps {
   rules?: any[]
   /** @default 'blur' */
@@ -3139,8 +3203,10 @@ export interface BcSliderProps {
   /** @default false */
   vertical?: boolean
   width?: string
+  ariaLabel?: string
   /** @default 0 */
   value?: number | string
+  valueTemplate?: (...args: any[]) => any
 }
 export interface BcSnackbarProps {
   /** @default true */
@@ -4184,6 +4250,79 @@ export interface BcVidProps {
   /** @default 314 */
   height?: number
 }
+export interface BcVideoPlayerProps {
+  /** @default '16 / 9' */
+  aspectRatio?: string
+  /** @default false */
+  autoplay?: boolean
+  captions?: any[]
+  chapters?: any[]
+  /** @default 'primary' */
+  color?: string
+  crossorigin?: string
+  /** @default 2500 */
+  controlsTimeout?: number
+  /** @default false */
+  disabled?: boolean
+  /** @default 'sm' */
+  elevation?: string
+  /** @default true */
+  exclusive?: boolean
+  /** @default true */
+  fullscreenControl?: boolean
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  /** @default true */
+  keyboard?: boolean
+  labels?: Record<string, any>
+  /** @default false */
+  loop?: boolean
+  /** @default true */
+  mediaSession?: boolean
+  /** @default false */
+  muted?: boolean
+  overlay?: string
+  /** @default 5 */
+  overlayDuration?: number
+  /** @default 'badge' */
+  overlayMode?: string
+  /** @default true */
+  pictureInPictureControl?: boolean
+  playbackRates?: any[]
+  /** @default false */
+  playing?: boolean
+  poster?: string
+  /** @default 'metadata' */
+  preload?: string
+  /** @default 'lg' */
+  roundness?: string
+  /** @default 4 */
+  seekerHeight?: number
+  /** @default true */
+  seekerThumb?: boolean
+  /** @default true */
+  settings?: boolean
+  /** @default 10 */
+  skipBack?: number
+  /** @default 10 */
+  skipForward?: number
+  sources?: any[]
+  src?: string
+  /** @default 0 */
+  startAt?: number
+  title?: string
+  /** @default 'solid' */
+  variant?: string
+  /** @default 100 */
+  volume?: number
+  /** @default true */
+  volumeControl?: boolean
+  width?: string
+  /** @default false */
+  youtube?: boolean
+}
 
 /** The app's defaults by component: app.use(BcqUi, { defaults: { BcBtn: { roundness: 'sm' } } }) */
 export interface BcqComponentDefaults {
@@ -4193,6 +4332,7 @@ export interface BcqComponentDefaults {
   BcAmbientImage?: Partial<BcAmbientImageProps>
   BcApp?: Partial<BcAppProps>
   BcAsyncForm?: Partial<BcAsyncFormProps>
+  BcAudioPlayer?: Partial<BcAudioPlayerProps>
   BcAutocomplete?: Partial<BcAutocompleteProps>
   BcAutoGrid?: Partial<BcAutoGridProps>
   BcAvatar?: Partial<BcAvatarProps>
@@ -4330,6 +4470,7 @@ export interface BcqComponentDefaults {
   BcTreeview?: Partial<BcTreeviewProps>
   BcUpload?: Partial<BcUploadProps>
   BcVid?: Partial<BcVidProps>
+  BcVideoPlayer?: Partial<BcVideoPlayerProps>
 }
 
 declare module 'vue' {
@@ -4351,6 +4492,18 @@ declare module 'vue' {
       onInvalid?: (...args: any[]) => any
       onSubmit?: (...args: any[]) => any
       onReset?: (...args: any[]) => any
+    }>
+    BcAudioPlayer: DefineComponent<BcAudioPlayerProps & {
+      onEnded?: (...args: any[]) => any
+      onError?: (...args: any[]) => any
+      onPause?: (...args: any[]) => any
+      onPlay?: (...args: any[]) => any
+      onTimeUpdate?: (...args: any[]) => any
+      'onUpdate:currentTrack'?: (...args: any[]) => any
+      'onUpdate:loop'?: (...args: any[]) => any
+      'onUpdate:muted'?: (...args: any[]) => any
+      'onUpdate:playing'?: (...args: any[]) => any
+      'onUpdate:volume'?: (...args: any[]) => any
     }>
     BcAutocomplete: DefineComponent<BcAutocompleteProps & {
       'onUpdate:value'?: (...args: any[]) => any
@@ -4775,6 +4928,18 @@ declare module 'vue' {
       onUploadComplete?: (...args: any[]) => any
     }>
     BcVid: DefineComponent<BcVidProps>
+    BcVideoPlayer: DefineComponent<BcVideoPlayerProps & {
+      onEnded?: (...args: any[]) => any
+      onError?: (...args: any[]) => any
+      onFullscreenChange?: (...args: any[]) => any
+      onOverlayContinue?: (...args: any[]) => any
+      onPause?: (...args: any[]) => any
+      onPlay?: (...args: any[]) => any
+      onTimeUpdate?: (...args: any[]) => any
+      'onUpdate:muted'?: (...args: any[]) => any
+      'onUpdate:playing'?: (...args: any[]) => any
+      'onUpdate:volume'?: (...args: any[]) => any
+    }>
   }
 }
 
@@ -4785,6 +4950,7 @@ export declare const BcAlert: GlobalComponents['BcAlert']
 export declare const BcAmbientImage: GlobalComponents['BcAmbientImage']
 export declare const BcApp: GlobalComponents['BcApp']
 export declare const BcAsyncForm: GlobalComponents['BcAsyncForm']
+export declare const BcAudioPlayer: GlobalComponents['BcAudioPlayer']
 export declare const BcAutocomplete: GlobalComponents['BcAutocomplete']
 export declare const BcAutoGrid: GlobalComponents['BcAutoGrid']
 export declare const BcAvatar: GlobalComponents['BcAvatar']
@@ -4922,6 +5088,7 @@ export declare const BcTreeSelect: GlobalComponents['BcTreeSelect']
 export declare const BcTreeview: GlobalComponents['BcTreeview']
 export declare const BcUpload: GlobalComponents['BcUpload']
 export declare const BcVid: GlobalComponents['BcVid']
+export declare const BcVideoPlayer: GlobalComponents['BcVideoPlayer']
 export declare const vAspectRatio: Directive
 export declare const vBlur: Directive
 export declare const vClickOutside: Directive

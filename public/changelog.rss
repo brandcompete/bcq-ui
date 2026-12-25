@@ -6,7 +6,14 @@
     <atom:link href="https://bcq-ui.brandcompete.com/changelog.rss" rel="self" type="application/rss+xml" />
     <description>New versions of Becquerel UI, the Vue 3 component library: new components, props and changes.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Becquerel UI 3.36.0</title>
+      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-36-0</link>
+      <guid isPermaLink="false">bcq-ui-3.36.0</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/audio-player/">bc-audio-player</a></strong>: new component for self-hosted audio with a playlist (track art, artist, album), previous/next, skip, a seeker or waveform, chapters and a vertical volume slider; it shows tracks that can&#39;t be played and fills the lock screen&#39;s media controls</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/video-player/">bc-video-player</a></strong>: new component for self-hosted video with poster, aspect ratio, start-at, skip, chapters, WebVTT captions, a settings panel (speed, captions, quality), full screen, keyboard shortcuts, a badge or gate overlay, an error state and a youtube look; audio and video players pause each other</li><li><strong><a href="https://bcq-ui.brandcompete.com/forms/slider/">bc-slider</a></strong>: aria-label names the input when there is no visible label, and value-template formats the tooltip and the value screen readers announce</li></ul>]]></description>
+    </item>
     <item>
       <title>Becquerel UI 3.35.2</title>
       <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-35-2</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="false">bcq-ui-3.23.0</guid>
       <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
       <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/forms/editor/">bc-editor</a></strong>: back, rewritten without Quill and dependencies: a configurable toolbar with shortcuts, own tools and a more button on narrow widths, sanitized HTML as its value, an optional HTML view, translatable through labels</li><li><strong><a href="https://bcq-ui.brandcompete.com/forms/dropdown/">bc-dropdown</a></strong>: items take a style object for their label in the list</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/dialog-box/">bc-dialog-box</a></strong>: never larger than the screen: min-width is capped at its width, and taller content scrolls below the title bar</li><li><strong>AI coding assistants</strong>: the package ships a reference for them in lib/ai/ (setup, conventions, one file per component with its API and an example, the utility classes), generated from the docs for each version</li><li><strong>create-becquerel 1.4.0</strong>: new projects get an AGENTS.md pointing AI coding assistants at that reference, and a CLAUDE.md that loads it into every Claude Code session</li></ul>]]></description>
-    </item>
-    <item>
-      <title>Becquerel UI 3.22.0</title>
-      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-22-0</link>
-      <guid isPermaLink="false">bcq-ui-3.22.0</guid>
-      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
-      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/fab/">bc-fab</a></strong>: new component, a floating action button for the page&#39;s main action, in a corner of the window or of its container; it can be extended with a label, slide away or fold to its icon while scrolling, be shown or hidden with visible, and work as a link or router link</li><li><a href="https://bcq-ui.brandcompete.com/ui/list/">bc-list-item-content-title</a>, <a href="https://bcq-ui.brandcompete.com/ui/list/">bc-list-item-content-sub-title</a>: truncated texts now get their ellipsis in narrow lists (they used to widen the list instead); set the text through the slot, as <code>v-text</code> replaces the element that carries the ellipsis</li></ul>]]></description>
     </item>
   </channel>
 </rss>

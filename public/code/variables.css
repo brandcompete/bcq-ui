@@ -294,6 +294,34 @@
   --terminal-success: rgb(74, 222, 128);
   --terminal-warning: rgb(250, 204, 21);
   --terminal-error: rgb(248, 113, 113);
+
+  /* <bc-audio-player />: its surface, secondary text (and the waveform's unplayed bars), hovered and pressed controls */
+  --audio-player-background-light: var(--bg-theme-light);
+  --audio-player-background-dark: var(--bg-theme-dark);
+  --audio-player-border-light: var(--border-color-light);
+  --audio-player-border-dark: var(--border-color-dark);
+  --audio-player-text-light: var(--text-theme-light);
+  --audio-player-text-dark: var(--text-theme-dark);
+  --audio-player-muted-light: rgb(96, 98, 108);
+  --audio-player-muted-dark: rgb(168, 170, 180);
+  --audio-player-hover-light: rgba(0, 0, 0, .06);
+  --audio-player-hover-dark: rgba(255, 255, 255, .09);
+
+  /* <bc-video-player />: the letterbox behind the picture, the floating control bar and its panels (translucent, blurred),
+     secondary text, hovered controls; captions are light on dark in both themes */
+  --video-player-stage-background: rgb(0, 0, 0);
+  --video-player-bar-light: rgba(255, 255, 255, .82);
+  --video-player-bar-dark: rgba(24, 24, 24, .72);
+  --video-player-panel-light: rgba(255, 255, 255, .94);
+  --video-player-panel-dark: rgba(32, 32, 32, .94);
+  --video-player-text-light: rgb(17, 17, 17);
+  --video-player-text-dark: rgb(255, 255, 255);
+  --video-player-muted-light: rgb(82, 84, 94);
+  --video-player-muted-dark: rgb(178, 180, 190);
+  --video-player-hover-light: rgba(0, 0, 0, .08);
+  --video-player-hover-dark: rgba(255, 255, 255, .12);
+  --video-player-caption-background: rgba(0, 0, 0, .78);
+  --video-player-caption-text: rgb(255, 255, 255);
 }
 
 /* the dark theme's error color: the dark page needs a lighter red */

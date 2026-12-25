@@ -6,7 +6,7 @@ The responsive section shows the `md:` classes; each one also exists for `xs:` (
 
 If you want to dive deeper to these predefined classes, also check our [css-animations](https://bcq-ui.brandcompete.com/content/css-animations/), [typography](https://bcq-ui.brandcompete.com/content/typography/) and [css-variables](https://bcq-ui.brandcompete.com/content/css-variables/).
 
-The classes that exist in Becquerel UI 3.35.2, by style file. Use only these: the library is not Tailwind.
+The classes that exist in Becquerel UI 3.36.0, by style file. Use only these: the library is not Tailwind.
 Responsive grid columns use breakpoint prefixes (`xs:col-12 md:col-6`). Colors and fonts are CSS variables
 (`variables.css`). Details: https://bcq-ui.brandcompete.com/content/utility-css-classes/
 
