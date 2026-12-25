@@ -29,7 +29,7 @@
         </toolbar>
         <bc-container :class="['relative-time-demo-list', 'p-3']">
           <template v-for="item in samples" :key="item.label">
-            <span :class="['text-sm', 'opacity-70']">{{ item.label }}</span>
+            <span :class="['text-sm', 'opacity-70', 'text-right']">{{ item.label }}</span>
             <bc-relative-time
               :value="item.value"
               :locale="currentLocale"
@@ -144,7 +144,8 @@ export default {
 .relative-time-demo-list
 {
   display: grid;
-  grid-template-columns: max-content 1fr;
+  /* two halves meeting in the middle: the labels right-aligned, the values left-aligned */
+  grid-template-columns: 1fr 1fr;
   gap: 10px 24px;
   align-items: baseline;
   max-width: 560px;

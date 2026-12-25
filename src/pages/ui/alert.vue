@@ -27,7 +27,7 @@
         <bc-alert
           v-model:visible="config['model:visible']"
           :size="config.size[0]"
-          :class="['m-1']"
+          :class="['m-1', 'mt-2']"
           :color="config.color[0]"
           :variant="config.variant[0]"
           :dismissible="config.dismissible"

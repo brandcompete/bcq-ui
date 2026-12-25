@@ -60,7 +60,7 @@
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
         <bc-heading :margin="['mx-2', 'mt-2']">{{ getLang.activityHeatmapMore }}</bc-heading>
-        <bc-container :class="['p-3']">
+        <bc-container :class="['p-3', 'text-center']">
           <p :class="['text-sm', 'mb-2', 'opacity-70']">start/end (one quarter), thresholds [1, 30, 60, 120] (minutes), a CSS color, format-value, first-day-of-week 1</p>
           <bc-activity-heatmap
             :values="minutes"
@@ -72,7 +72,8 @@
             :first-day-of-week="1"
             roundness="full"
             :labels="{ grid: 'Practice time', less: 'None', more: '2 h +' }"
-            :format-value="formatMinutes">
+            :format-value="formatMinutes"
+            :class="['text-left']">
             <template v-slot:summary="{ total, days }">
               {{ Math.round(total / 60) }} hours of practice on {{ days }} days
             </template>

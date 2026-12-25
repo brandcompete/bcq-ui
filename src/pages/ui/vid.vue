@@ -1,8 +1,7 @@
 <template>
   <bc-grid v-if="config">
-    <code-files :code-files="config.codeFiles" />
     <bc-grid-col :span="12">
-      <flat-card :margin="[]">
+      <flat-card>
         <bc-grid>
           <bc-grid-col v-for="video in config.videos" :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['p-1']">
             <bc-card elevation="none">
@@ -14,6 +13,7 @@
         </bc-grid>
       </flat-card>
     </bc-grid-col>
+    <code-files :code-files="config.codeFiles" />
   </bc-grid>
 </template>
 <script>
