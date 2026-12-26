@@ -3,9 +3,11 @@
  * - public/data/pages-md/about/code-of-conduct.md: CODE_OF_CONDUCT.md without its heading (the page has a title), its
  *   links to other sites opening in a new tab
  * - public/data/pages-md/about/license.md: LICENSE, as it is, in a text block
- * - public/data/contributors.json: the git contributors ([{ name, commits, first, last }], most commits first; names
- *   only, no e-mail addresses; a .mailmap in the root merges identities). Without git (the Docker build has no .git),
- *   the committed file is kept.
+ * - public/data/contributors.json: the git contributors ([{ name, commits, first, last, login }], most commits first;
+ *   names and github logins only, no e-mail addresses; a .mailmap in the root merges identities and gives real names).
+ *   The login comes from a github noreply address or from github's api (the author of the person's latest commit); the
+ *   contributors page adds avatars, profile links and current counts from github in the browser. Without git (the
+ *   Docker build has no .git), the committed file is kept.
  *
  * Run: npm run bcq:about (also part of npm run build)
  */
@@ -34,22 +36,57 @@ writeIfChanged('public/data/pages-md/about/code-of-conduct.md', conduct)
 const license = read('LICENSE').trim()
 writeIfChanged('public/data/pages-md/about/license.md', `Becquerel UI is open source under the ${license.split('\n')[0]}: you can use, change and share it, also in commercial projects, as long as the copyright notice and this text come along.\n\n\`\`\`text\n${license}\n\`\`\`\n`)
 
+// the github repository (owner/name) from package.json, for the contributors' logins
+const REPOSITORY = (require('../package.json').repository.url.match(/github\.com[/:]([^/]+\/[^/.]+)/) || [])[1]
+// github's address for commits made on its website or with a hidden e-mail address: [id+]login@users.noreply.github.com
+const NOREPLY = /^(?:\d+\+)?([^@]+)@users\.noreply\.github\.com$/i
+const CONTRIBUTORS_FILE = 'public/data/contributors.json'
+
+// the login of a commit's author on github (the e-mail address it was made with is linked to an account), or null
+function githubLogin (sha) {
+  if (!REPOSITORY || typeof fetch !== 'function') {
+    return Promise.resolve(null)
+  }
+  return fetch(`https://api.github.com/repos/${REPOSITORY}/commits/${sha}`, {
+    headers: { accept: 'application/vnd.github+json' },
+    signal: AbortSignal.timeout(10000)
+  }).then(response => response.ok ? response.json() : null).then(data => (data && data.author && data.author.login) || null).catch(() => null)
+}
+
 let log = null
 try {
-  // %aN: the author's name after .mailmap; merges left out
-  log = execFileSync('git', ['log', '--no-merges', '--format=%aN%x09%ad', '--date=short', 'HEAD'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
+  // %aN: the author's name after .mailmap; %ae and %H only to find the github login, never written out; merges left out
+  log = execFileSync('git', ['log', '--no-merges', '--format=%aN%x09%ad%x09%ae%x09%H', '--date=short', 'HEAD'], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })
 } catch (e) {
-  console.log('no git history: public/data/contributors.json kept')
+  console.log('no git history: ' + CONTRIBUTORS_FILE + ' kept')
 }
 if (log) {
   const people = {}
+  // newest commit first: a person's first line is their latest commit
   log.trim().split('\n').filter(Boolean).forEach(line => {
-    const [name, date] = line.split('\t')
-    const person = people[name] || (people[name] = { name, commits: 0, first: date, last: date })
+    const [name, date, email, sha] = line.split('\t')
+    const person = people[name] || (people[name] = { name, commits: 0, first: date, last: date, sha, login: null })
     person.commits++
     person.first = date < person.first ? date : person.first
     person.last = date > person.last ? date : person.last
+    const noreply = email.match(NOREPLY)
+    person.login = person.login || (noreply ? noreply[1] : null)
   })
-  const contributors = Object.values(people).sort((a, b) => b.commits - a.commits || a.name.localeCompare(b.name))
-  writeIfChanged('public/data/contributors.json', `${JSON.stringify(contributors, null, 2)}\n`)
+  // the logins found before, when github doesn't answer now (offline, rate limit)
+  let previous = []
+  try {
+    previous = JSON.parse(read(CONTRIBUTORS_FILE))
+  } catch (e) {}
+  const known = name => (previous.find(item => item.name === name) || {}).login || null
+  const list = Object.values(people)
+  Promise.all(list.map(person => person.login ? person.login : githubLogin(person.sha).then(login => login || known(person.name)))).then(logins => {
+    const contributors = list.map((person, index) => {
+      const item = { name: person.name, commits: person.commits, first: person.first, last: person.last }
+      if (logins[index]) {
+        item.login = logins[index]
+      }
+      return item
+    }).sort((a, b) => b.commits - a.commits || a.name.localeCompare(b.name))
+    writeIfChanged(CONTRIBUTORS_FILE, `${JSON.stringify(contributors, null, 2)}\n`)
+  })
 }

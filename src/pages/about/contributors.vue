@@ -7,17 +7,18 @@
           <li v-for="(contributor, index) in contributors" :key="contributor.name">
             <bc-divider v-if="index" />
             <div :class="['flex', 'align-items-center', 'p-2']">
-              <bc-avatar :color="avatarColor(contributor.name)" variant="soft" aria-hidden="true" :class="['contributors-avatar', 'font-semibold', 'mr-3']">{{ initials(contributor.name) }}</bc-avatar>
+              <bc-avatar :src="contributor.avatar || null" :color="avatarColor(contributor.name)" variant="soft" aria-hidden="true" :class="['contributors-avatar', 'font-semibold', 'mr-3']">{{ contributor.avatar ? '' : initials(contributor.name) }}</bc-avatar>
               <span :class="['block', 'min-w-0']">
-                <span :class="['block', 'font-semibold', 'truncate']">{{ contributor.name }}</span>
-                <span :class="['block', 'text-sm', 'opacity-70']">{{ getLang.contributorsPage.commits(contributor.commits) }} · {{ getLang.contributorsPage.period(formatMonth(contributor.first), formatMonth(contributor.last)) }}</span>
+                <a v-if="contributor.profile" :href="contributor.profile" target="_blank" rel="noopener" :class="['contributors-name', 'block', 'font-semibold', 'truncate']">{{ contributor.name }}</a>
+                <span v-else :class="['block', 'font-semibold', 'truncate']">{{ contributor.name }}</span>
+                <span :class="['block', 'text-sm', 'opacity-70']">{{ getLang.contributorsPage.commits(contributor.commits) }}<template v-if="contributor.first"> · {{ getLang.contributorsPage.period(formatMonth(contributor.first), formatMonth(contributor.last)) }}</template></span>
               </span>
             </div>
           </li>
         </ul>
         <bc-divider />
         <p :class="['text-xs', 'opacity-50', 'mt-2', 'mb-0', 'px-2']">
-          {{ getLang.contributorsPage.note }}
+          {{ fromGitHub ? getLang.contributorsPage.noteGitHub : getLang.contributorsPage.note }}
           <a :href="graphUrl" target="_blank" rel="noopener" :class="['underline']">{{ getLang.contributorsPage.graph }}</a>
         </p>
       </flat-card>
@@ -49,11 +50,18 @@ export default {
   data () {
     return {
       config: null,
-      // written by bcq:about from the git history (names and commit counts only)
-      contributors: []
+      // written by bcq:about from the git history: names, commit counts, dates, github logins
+      contributors: [],
+      // the current data from github (avatars, profiles, counts) was merged in
+      fromGitHub: false
     }
   },
   computed: {
+    // owner/name of the github repository
+    repository () {
+      const match = this.getConfig.repository.url.match(/github\.com[/:]([^/]+\/[^/.]+)/)
+      return match ? match[1] : null
+    },
     graphUrl () {
       return `${this.getConfig.repository.url.replace(/\.git$/, '')}/graphs/contributors`
     }
@@ -68,6 +76,34 @@ export default {
       })
       this.$http({ url: `/data/contributors.json?${this.rnd()}` }).then(response => {
         this.contributors = Array.isArray(response.data) ? response.data : []
+      }).catch(() => {}).then(() => {
+        this.loadFromGitHub()
+      })
+    },
+    // the build's list first (real names, dates; shown at once and when github doesn't answer), then github's current
+    // data merged in by login: avatars, profile links, counts, and people who contributed since the last build
+    loadFromGitHub () {
+      if (!this.repository) {
+        return
+      }
+      this.$http({ url: `https://api.github.com/repos/${this.repository}/contributors?per_page=100` }).then(response => {
+        const people = Array.isArray(response.data) ? response.data.filter(item => item.type === 'User') : []
+        if (!people.length) {
+          return
+        }
+        const known = this.contributors.map(item => ({ ...item }))
+        people.forEach(item => {
+          const login = item.login.toLowerCase()
+          const contributor = known.find(person => (person.login || '').toLowerCase() === login)
+          const data = { avatar: item.avatar_url, profile: item.html_url, commits: item.contributions }
+          if (contributor) {
+            Object.assign(contributor, data)
+          } else {
+            known.push({ name: item.login, login: item.login, ...data })
+          }
+        })
+        this.contributors = known.sort((a, b) => b.commits - a.commits || a.name.localeCompare(b.name))
+        this.fromGitHub = true
       }).catch(() => {})
     },
     // "Dominique Kraus-Ahma" -> DK, "martin-ivanov-bc" -> MI (a login: its first two parts)
@@ -89,5 +125,16 @@ export default {
 .contributors-avatar
 {
   flex-shrink: 0;
+}
+
+.contributors-name
+{
+  color: inherit;
+  text-decoration: none;
+}
+
+.contributors-name:hover
+{
+  text-decoration: underline;
 }
 </style>

@@ -27,6 +27,7 @@ const en = {
       return first === last ? first : `${first} – ${last}`
     },
     note: 'From the git history, merges left out.',
+    noteGitHub: 'Names from the git history, avatars and commit counts from GitHub.',
     graph: 'All contributions on GitHub'
   },
   checked: 'Checked',
