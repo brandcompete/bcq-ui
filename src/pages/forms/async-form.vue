@@ -5,8 +5,18 @@
 <!--        <template v-slot:top>top</template>-->
 <!--        <template v-slot:bottom>bottom</template>-->
         <flat-card>
+          <!-- the fields in labeled sections (config.sections, which also sets their widths) -->
+          <bc-fieldset
+            v-for="(section, index) in formSections"
+            :key="section.legend"
+            variant="ghost"
+            :legend="section.legend"
+            :icon="section.icon"
+            :description="section.description"
+            :badge="section.badge"
+            :class="['px-3', index ? 'mt-4' : 'mt-3']">
           <bc-grid>
-            <bc-grid-col :class="['p-1']" :xl="field.span" :lg="field.span" :sm="12" :xs="12" :md="field.span" v-for="(field, name) in config.formData" :key="name">
+            <bc-grid-col :class="['p-1']" :xl="span" :lg="span" :sm="12" :xs="12" :md="span" v-for="{ name, field, span } in section.fields" :key="name">
               <bc-card elevation="none" :class="['h-full', 'flex', 'flex-column']">
                 <!-- the field fills the card above its v-model and the link to its component's page -->
                 <bc-card-text :class="['flex-grow-1', 'flex', 'flex-column']">
@@ -238,6 +248,7 @@
               </bc-card>
             </bc-grid-col>
           </bc-grid>
+          </bc-fieldset>
           <bc-divider />
           <bc-card-actions :class="['align-right', 'p-2']">
             <bc-btn :class="['w-2', 'ml-2']" v-for="button in config.buttons" :color="button.color" :key="button" :type="button.type">{{ button.label }}</bc-btn>
@@ -268,6 +279,23 @@ export default {
       config: null,
       // the form data as loaded, for the reset button
       initialFormData: null
+    }
+  },
+  computed: {
+    // the sections with their fields ({ name, field, span }); a field no section lists goes into a last one, so none
+    // is lost when fields are added
+    formSections () {
+      const formData = this.config.formData
+      const listed = []
+      const sections = (this.config.sections || []).map(section => {
+        const fields = Object.entries(section.fields).filter(([name]) => formData[name]).map(([name, span]) => {
+          listed.push(name)
+          return { name, field: formData[name], span }
+        })
+        return { ...section, fields }
+      })
+      const rest = Object.keys(formData).filter(name => !listed.includes(name)).map(name => ({ name, field: formData[name], span: formData[name].span }))
+      return rest.length ? sections.concat({ legend: this.getLang.moreFields, icon: 'dots-horizontal', fields: rest }) : sections
     }
   },
   mounted () {

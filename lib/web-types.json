@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.36.0",
+  "version": "3.37.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -528,7 +528,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcAsyncForm"
           },
-          "description": "Async-form is an HTML form on steroids and works perfectly with the rest of the <a href=\"https://bcq-ui.brandcompete.com/forms/\">form elements</a> included in BCQ. Its fields can have validation <code>rules</code>: each field checks them on focus out and shows the first failed rule's message in its hint area, and on submitting the form checks them all, focuses the first invalid field and emits <code>invalid</code> instead of <code>submit</code>. The demo below uses the <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/autocomplete/\">autocomplete</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/number-field/\">number-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/tree-select/\">tree-select</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/segmented-control/\">segmented-control</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-time-picker/\">date-time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/otp-input/\">otp-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/chip-input/\">chip-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/editor/\">editor</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/rating/\">rating</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/slider/\">slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/range-slider/\">range-slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knob</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">upload</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/switcher/\">switcher</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio-group</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">btn-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/shortcut-input/\">shortcut-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/signature-pad/\">signature-pad</a> and <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkbox</a>.",
+          "description": "Async-form is an HTML form on steroids and works perfectly with the rest of the <a href=\"https://bcq-ui.brandcompete.com/forms/\">form elements</a> included in BCQ. Its fields can have validation <code>rules</code>: each field checks them on focus out and shows the first failed rule's message in its hint area, and on submitting the form checks them all, focuses the first invalid field and emits <code>invalid</code> instead of <code>submit</code>. The demo below uses the <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/autocomplete/\">autocomplete</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/number-field/\">number-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/tree-select/\">tree-select</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/segmented-control/\">segmented-control</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-time-picker/\">date-time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/otp-input/\">otp-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/chip-input/\">chip-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/editor/\">editor</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/rating/\">rating</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/slider/\">slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/range-slider/\">range-slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knob</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">upload</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/switcher/\">switcher</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio-group</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">btn-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/shortcut-input/\">shortcut-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/signature-pad/\">signature-pad</a> and <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkbox</a>, grouped into labeled sections with <a href=\"https://bcq-ui.brandcompete.com/forms/fieldset/\">fieldset</a>. To build such a form from data (JSON) instead of markup, use the <a href=\"https://bcq-ui.brandcompete.com/forms/schema-form/\">schema-form</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/forms/async-form/",
           "props": [
             {
@@ -7273,6 +7273,135 @@
           ]
         },
         {
+          "name": "BcFieldset",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcFieldset"
+          },
+          "description": "The <code>fieldset</code> component groups related form fields into a section with a title, built on the native <code>&lt;fieldset&gt;</code> and <code>&lt;legend&gt;</code>, so screen readers announce the group by its name and <code>disabled</code> turns off every field inside at once. It adds an icon, a description, a badge such as \"Optional\", buttons in the header, a footer, an error for rules over several fields and a collapsible mode for long forms. It comes in three looks, outlined, tinted or as a plain heading, and shows which section has the focus.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/fieldset/",
+          "props": [
+            {
+              "name": "badge",
+              "type": "string",
+              "description": "A small pill after the legend, e.g. <code>Optional</code> or <code>Required</code>"
+            },
+            {
+              "name": "collapsible",
+              "type": "boolean",
+              "default": "false",
+              "description": "Turns the legend into a button that opens and closes the fields (<code>aria-expanded</code>); closed fields are <code>inert</code>, so Tab skips them, and stay in the form"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The accent of the icon and of the focus highlight: one of the <a href=\"https://bcq-ui.brandcompete.com/content/ui-colors/\">UI colors</a>"
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "description": "A short text under the legend, read after the group's name (<code>aria-describedby</code>); the <code>description</code> slot replaces it"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables every field inside at once, as the native <code>&lt;fieldset disabled&gt;</code> does (the legend's toggle stays usable)"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "description": "The shadow of the <code>outline</code> and <code>soft</code> variants: <code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code>"
+            },
+            {
+              "name": "error",
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "default": "false",
+              "description": "Marks the section red; a text is shown under the legend and announced to screen readers, e.g. for a rule over several fields"
+            },
+            {
+              "name": "expanded",
+              "type": "boolean",
+              "default": "true",
+              "description": "Whether a <code>collapsible</code> fieldset is open; the legend toggles it"
+            },
+            {
+              "name": "focus-accent",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows where the focus is: the border (<code>outline</code>), a bar at the start (<code>soft</code>) or the line under the header (<code>ghost</code>) take the accent while a field inside has the focus"
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "description": "An icon before the legend, in the accent color"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The icon font of <code>icon</code>"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the fieldset and its fields <code>inert</code>"
+            },
+            {
+              "name": "legend",
+              "type": "string",
+              "description": "The section's title, a real <code>&lt;legend&gt;</code> that names the group for screen readers; the <code>legend</code> slot replaces it"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "The corners of the <code>outline</code> and <code>soft</code> variants: <code>none</code>, <code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'outline'",
+              "description": "<code>outline</code>: a border; <code>soft</code>: a background tinted with the color; <code>ghost</code>: no box, a line under the header (for long forms)"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:expanded",
+                "description": "Emitted on updating the <code>v-model:expanded</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "legend",
+              "description": "The legend's content, instead of <code>legend</code> (keep it short: it is the group's name)"
+            },
+            {
+              "name": "actions",
+              "description": "Buttons at the end of the header, e.g. Reset or Copy from billing address"
+            },
+            {
+              "name": "description",
+              "description": "The text under the legend, instead of <code>description</code>"
+            },
+            {
+              "name": "default",
+              "description": "The fields; lay them out with <a href=\"https://bcq-ui.brandcompete.com/content/grid/\">bc-grid</a> or <a href=\"https://bcq-ui.brandcompete.com/content/auto-grid/\">bc-auto-grid</a>"
+            },
+            {
+              "name": "footer",
+              "description": "A row under the fields, right-aligned, e.g. Save for this section; it closes with the fields"
+            }
+          ]
+        },
+        {
           "name": "BcFlag",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -12159,6 +12288,118 @@
             {
               "name": "default",
               "description": "The content instead of the text, scoped with <code>{ text, date, absolute }</code> (the relative text, the value as a <code>Date</code>, the formatted date)"
+            }
+          ]
+        },
+        {
+          "name": "BcSchemaForm",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcSchemaForm"
+          },
+          "description": "The <code>schema-form</code> component builds a whole form from data: an object of sections, each a <a href=\"https://bcq-ui.brandcompete.com/forms/fieldset/\">fieldset</a>, with fields keyed by name, their component, label, icon, width, default and validation <code>rules</code>, all of which can come from JSON. Fields can depend on others (<code>when</code>), sections can collapse, and the values are one <code>v-model:values</code> object. It validates and submits through <a href=\"https://bcq-ui.brandcompete.com/forms/async-form/\">async-form</a>, takes any field component (also your own) and only bundles the fields you pass or register.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/schema-form/",
+          "props": [
+            {
+              "name": "collapsible",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes every section with a legend collapsible (a section's own <code>collapsible</code> wins); closed sections with invalid fields open on submitting"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The submit button's color and the sections' accent: one of the <a href=\"https://bcq-ui.brandcompete.com/content/ui-colors/\">UI colors</a>"
+            },
+            {
+              "name": "components",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "The field components by name (<code>{ BcTextField, BcDropdown }</code>, or keyed by type), for apps that import components one by one; with <code>app.use(BcqUi)</code> the globally registered ones are used. A field type without a component is left out with a console warning"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables every field and the buttons"
+            },
+            {
+              "name": "gutter",
+              "type": [
+                "number",
+                "string"
+              ],
+              "default": "2",
+              "description": "The space between the fields, as in <a href=\"https://bcq-ui.brandcompete.com/content/grid/\">bc-grid</a>"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the form <code>inert</code>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "The buttons' texts, merged over the defaults (so a partial object works, e.g. for translations): <code>{ submit: 'Submit', reset: 'Reset' }</code>"
+            },
+            {
+              "name": "reset-button",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a reset button, which restores the values the form started with"
+            },
+            {
+              "name": "schema",
+              "type": "Record<string, any>",
+              "required": true,
+              "description": "The form: an object of sections (<code>{ key: { legend, icon, description, badge, collapsible, expanded, variant, color, fields } }</code>), each shown as a <a href=\"https://bcq-ui.brandcompete.com/forms/fieldset/\">fieldset</a> when it has a legend, or <code>{ fields }</code> for one section. Fields are keyed by name: <code>{ type, label, icon, rules, span, default, when, inputType, ... }</code>; see the schema in the code tab"
+            },
+            {
+              "name": "submit-button",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the submit button"
+            },
+            {
+              "name": "values",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "The values by field name; fields without a value start with their <code>default</code>, else with their component's own default"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'outline'",
+              "description": "The sections' look: <code>outline</code>, <code>soft</code> or <code>ghost</code> (a section's own <code>variant</code> wins)"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:values",
+                "description": "Emitted on updating the <code>v-model:values</code>"
+              },
+              {
+                "name": "submit",
+                "description": "Emitted when the form is submitted and every shown field is valid, with the values of the shown fields (fields hidden by <code>when</code> are left out)"
+              },
+              {
+                "name": "invalid",
+                "description": "Emitted instead of <code>submit</code> when fields are invalid: <code>[{ name, label, message }]</code>; closed sections with invalid fields open"
+              },
+              {
+                "name": "reset",
+                "description": "Emitted after the reset button restored the values"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "actions",
+              "description": "Buttons of your own instead of submit and reset, with <code>{ values, disabled }</code>; use <code>type=\"submit\"</code> to submit"
             }
           ]
         },

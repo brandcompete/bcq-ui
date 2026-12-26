@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "pageTitle": "Schema Form for Vue 3",
+    "tags": ["inputs", "layout"],
+    "keywords": [
+      "schema form",
+      "json form",
+      "dynamic form",
+      "form generator",
+      "form from json",
+      "form builder",
+      "programmatic form"
+    ],
+    "links": [
+      "documentation",
+      "async-form",
+      "fieldset"
+    ]
+  },
+  "config": {
+    "color": ["primary"],
+    "variant": ["outline"],
+    "variants": ["outline", "soft", "ghost"],
+    "submitButton": true,
+    "resetButton": true,
+    "disabled": false,
+    "collapsible": false,
+    "propControls": {
+      "checkboxes": [
+        { "label": "collapsible", "model:checked": "collapsible" },
+        { "label": "submit-button", "model:checked": "submitButton" },
+        { "label": "reset-button", "model:checked": "resetButton" },
+        { "label": "disabled", "model:checked": "disabled" }
+      ]
+    },
+    "schema": {
+      "attendee": {
+        "legend": "Attendee",
+        "icon": "account-outline",
+        "description": "Who is coming",
+        "fields": {
+          "name": { "type": "text-field", "label": "Full name", "icon": "account", "rules": ["required", { "minLength": 2 }], "span": 6, "autocomplete": "name" },
+          "email": { "type": "text-field", "inputType": "email", "label": "E-mail", "icon": "email-outline", "rules": ["required", "email"], "span": 6, "autocomplete": "email" },
+          "billing": { "type": "segmented-control", "label": "Billed to", "default": "private", "items": [{ "value": "private", "label": "Myself", "icon": "account-outline" }, { "value": "company", "label": "A company", "icon": "domain" }], "span": 6 },
+          "vatNumber": { "type": "text-field", "label": "VAT number", "icon": "file-certificate-outline", "rules": ["required"], "hint": "Only shown for companies", "span": 6, "when": { "field": "billing", "equals": "company" } }
+        }
+      },
+      "ticket": {
+        "legend": "Ticket",
+        "icon": "ticket-outline",
+        "description": "Pick your day and workshops",
+        "fields": {
+          "ticketType": { "type": "dropdown", "label": "Ticket", "icon": "ticket-confirmation-outline", "default": ["standard"], "items": [{ "label": "Standard", "value": "standard" }, { "label": "Student", "value": "student" }, { "label": "Supporter", "value": "supporter" }], "rules": ["required"], "span": 4 },
+          "quantity": { "type": "number-field", "label": "Tickets", "icon": "counter", "default": 1, "min": 1, "max": 10, "rules": [{ "min": 1 }, { "max": 10 }], "span": 4 },
+          "day": { "type": "date-picker", "label": "Day", "rules": ["required"], "span": 4 },
+          "workshops": { "type": "checkbox-group", "label": "Workshops", "items": ["Vue 3 basics", "Accessibility", "Testing", "Design systems"], "span": 6 },
+          "diet": { "type": "radio-group", "label": "Lunch", "default": "any", "items": [{ "value": "any", "label": "Anything" }, { "value": "vegetarian", "label": "Vegetarian" }, { "value": "vegan", "label": "Vegan" }], "span": 6 }
+        }
+      },
+      "extras": {
+        "legend": "Extras",
+        "icon": "star-outline",
+        "description": "Nothing here is required",
+        "badge": "Optional",
+        "collapsible": true,
+        "expanded": false,
+        "fields": {
+          "newsletter": { "type": "switcher", "label": "Send me the newsletter", "span": 6 },
+          "tshirt": { "type": "segmented-control", "label": "T-shirt size", "items": [{ "value": "s", "label": "S" }, { "value": "m", "label": "M" }, { "value": "l", "label": "L" }, { "value": "xl", "label": "XL" }], "span": 6 },
+          "notes": { "type": "text-field", "label": "Anything else?", "multiline": true, "rows": 3, "rules": [{ "maxLength": 300 }] }
+        }
+      },
+      "consent": {
+        "legend": "Consent",
+        "icon": "shield-check-outline",
+        "fields": {
+          "terms": { "type": "checkbox", "label": "I accept the code of conduct", "rules": [{ "required": true, "message": "Accept the code of conduct to register" }] }
+        }
+      }
+    },
+    "codeFiles": [{
+      "uri": "/code/schema-form.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/code/schema-form-schema.md",
+      "title": "schema-form-schema",
+      "language": "javascript",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/schema-form.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-schema-form": {
+      "props": {
+        "<code>v-model:</code>values": ["Object", false, "{}", "The values by field name; fields without a value start with their <code>default</code>, else with their component's own default"],
+        "collapsible": ["Boolean", false, false, "Makes every section with a legend collapsible (a section's own <code>collapsible</code> wins); closed sections with invalid fields open on submitting"],
+        "color": ["String", false, "primary", "The submit button's color and the sections' accent: one of the <a href=\"/content/ui-colors\" v-link>UI colors</a>"],
+        "components": ["Object", false, "{}", "The field components by name (<code>{ BcTextField, BcDropdown }</code>, or keyed by type), for apps that import components one by one; with <code>app.use(BcqUi)</code> the globally registered ones are used. A field type without a component is left out with a console warning"],
+        "disabled": ["Boolean", false, false, "Disables every field and the buttons"],
+        "gutter": ["Number|String", false, 2, "The space between the fields, as in <a href=\"/content/grid\" v-link>bc-grid</a>"],
+        "inert": ["Boolean", false, false, "Makes the form <code>inert</code>"],
+        "labels": ["Object", false, "{}", "The buttons' texts, merged over the defaults (so a partial object works, e.g. for translations): <code>{ submit: 'Submit', reset: 'Reset' }</code>"],
+        "reset-button": ["Boolean", false, false, "Shows a reset button, which restores the values the form started with"],
+        "schema": ["Object", true, "undefined", "The form: an object of sections (<code>{ key: { legend, icon, description, badge, collapsible, expanded, variant, color, fields } }</code>), each shown as a <a href=\"/forms/fieldset\" v-link>fieldset</a> when it has a legend, or <code>{ fields }</code> for one section. Fields are keyed by name: <code>{ type, label, icon, rules, span, default, when, inputType, ... }</code>; see the schema in the code tab"],
+        "submit-button": ["Boolean", false, true, "Shows the submit button"],
+        "variant": ["String", false, "outline", "The sections' look: <code>outline</code>, <code>soft</code> or <code>ghost</code> (a section's own <code>variant</code> wins)"]
+      },
+      "slots": {
+        "field:<name>": ["A field of your own instead of the generated one, with <code>{ fieldName, field, value, update }</code>: call <code>update(value)</code> to set its value"],
+        "actions": ["Buttons of your own instead of submit and reset, with <code>{ values, disabled }</code>; use <code>type=\"submit\"</code> to submit"]
+      },
+      "events": {
+        "update:values": ["Object", "Emitted on updating the <code>v-model:values</code>"],
+        "submit": ["Object", "Emitted when the form is submitted and every shown field is valid, with the values of the shown fields (fields hidden by <code>when</code> are left out)"],
+        "invalid": ["Array", "Emitted instead of <code>submit</code> when fields are invalid: <code>[{ name, label, message }]</code>; closed sections with invalid fields open"],
+        "reset": ["undefined", "Emitted after the reset button restored the values"]
+      },
+      "methods": {
+        "validate()": ["Promise<Boolean>", "Checks every shown field's <code>rules</code> (showing all messages, opening closed sections with invalid fields); resolves to whether all passed"],
+        "resetValidation()": ["undefined", "Hides every field's message"],
+        "reset()": ["undefined", "Restores the values the form started with"]
+      }
+    }
+  }
+}

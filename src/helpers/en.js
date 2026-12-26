@@ -19,6 +19,7 @@ const en = {
   directives: 'Directives',
   api: 'API',
   about: 'About',
+  moreFields: 'More fields',
   contributorsPage: {
     commits (count) {
       return `${count} ${count === 1 ? 'commit' : 'commits'}`
@@ -927,6 +928,7 @@ const en = {
     'timeline-items': 'Timeline items array',
     'audio-player-tracks': 'Tracks array: titles, art, chapters',
     'video-player-data': 'Sources, captions and chapters arrays',
+    'schema-form-schema': 'The schema: sections, fields and the components prop',
     'speed-dial-items': 'Speed Dial items array',
     'data-table-headers-items-visible-columns': 'Headers, Items and Visible Columns Props',
     'svg-icon-sprite': 'Example of SVG icon sprite component to use with <code>&lt;bc-svg-icon /&gt;</code>',

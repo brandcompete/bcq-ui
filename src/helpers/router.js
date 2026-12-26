@@ -132,6 +132,7 @@ const PageBcDatePicker = () => import('../pages/forms/date-picker.vue')
 const PageBcDateTimePicker = () => import('../pages/forms/date-time-picker.vue')
 const PageBcDropdown = () => import('../pages/forms/dropdown.vue')
 const PageBcEditor = () => import('../pages/forms/editor.vue')
+const PageBcFieldset = () => import('../pages/forms/fieldset.vue')
 const PageBcKnob = () => import('../pages/forms/knob.vue')
 const PageBcMention = () => import('../pages/forms/mention.vue')
 const PageBcNumberField = () => import('../pages/forms/number-field.vue')
@@ -139,6 +140,7 @@ const PageBcOtpInput = () => import('../pages/forms/otp-input.vue')
 const PageBcRadioGroup = () => import('../pages/forms/radio-group.vue')
 const PageBcRangeSlider = () => import('../pages/forms/range-slider.vue')
 const PageBcRating = () => import('../pages/forms/rating.vue')
+const PageBcSchemaForm = () => import('../pages/forms/schema-form.vue')
 const PageBcSegmentedControl = () => import('../pages/forms/segmented-control.vue')
 const PageBcShortcutInput = () => import('../pages/forms/shortcut-input.vue')
 const PageBcSignaturePad = () => import('../pages/forms/signature-pad.vue')
@@ -1254,6 +1256,14 @@ const routes = [{
   name: 'PageBcDropdown',
   meta: meta.dropdown
 }, {
+  path: '/forms/fieldset',
+  component: PageBcFieldset,
+  render: true,
+  category: 'forms',
+  icon: 'select-group',
+  name: 'PageBcFieldset',
+  meta: meta.fieldset
+}, {
   path: '/forms/knob',
   component: PageBcKnob,
   render: true,
@@ -1317,6 +1327,14 @@ const routes = [{
   icon: 'text-box-edit-outline',
   name: 'PageBcEditor',
   meta: meta.editor
+}, {
+  path: '/forms/schema-form',
+  component: PageBcSchemaForm,
+  render: true,
+  category: 'forms',
+  icon: 'code-json',
+  name: 'PageBcSchemaForm',
+  meta: meta.schemaForm
 }, {
   path: '/forms/segmented-control',
   component: PageBcSegmentedControl,

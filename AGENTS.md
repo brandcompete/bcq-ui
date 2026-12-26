@@ -180,6 +180,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `dropdown.md`: `<bc-dropdown>`
 - `editor.md`: `<bc-editor>`
 - `fab.md`: `<bc-fab>`
+- `fieldset.md`: `<bc-fieldset>`
 - `highlight.md`: `<bc-highlight>`
 - `image-compare.md`: `<bc-image-compare>`
 - `knob.md`: `<bc-knob>`
@@ -198,6 +199,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `pull-to-refresh.md`: `<bc-pull-to-refresh>`
 - `qr-code.md`: `<bc-qr-code>`, `qr-code/encoder.js`
 - `relative-time.md`: `<bc-relative-time>`
+- `schema-form.md`: `<bc-schema-form>`
 - `scroll-progress.md`: `<bc-scroll-progress>`
 - `segmented-control.md`: `<bc-segmented-control>`
 - `shortcut-input.md`: `<bc-shortcut-input>`

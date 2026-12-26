@@ -306,6 +306,8 @@
   --audio-player-muted-dark: rgb(168, 170, 180);
   --audio-player-hover-light: rgba(0, 0, 0, .06);
   --audio-player-hover-dark: rgba(255, 255, 255, .09);
+  --fieldset-border-light: var(--border-color-light);
+  --fieldset-border-dark: var(--border-color-dark);
 
   /* <bc-video-player />: the letterbox behind the picture, the floating control bar and its panels (translucent, blurred),
      secondary text, hovered controls; captions are light on dark in both themes */

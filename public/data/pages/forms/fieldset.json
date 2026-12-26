@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "pageTitle": "Fieldset for Vue 3",
+    "tags": ["inputs", "layout"],
+    "keywords": [
+      "fieldset",
+      "legend",
+      "form section",
+      "form group",
+      "group fields",
+      "collapsible section",
+      "form layout"
+    ],
+    "links": [
+      "documentation",
+      "async-form",
+      "text-field",
+      "checkbox-group"
+    ]
+  },
+  "config": {
+    "color": ["primary"],
+    "variant": ["outline"],
+    "variants": ["outline", "soft", "ghost"],
+    "roundness": ["md"],
+    "roundnesses": ["none", "xs", "sm", "md", "lg", "xl"],
+    "elevation": ["none"],
+    "elevations": ["none", "xs", "sm", "md", "lg"],
+    "showIcon": true,
+    "showDescription": true,
+    "showBadge": false,
+    "collapsible": false,
+    "showError": false,
+    "disabled": false,
+    "focusAccent": true,
+    "showActions": true,
+    "showFooter": false,
+    "propControls": {
+      "checkboxes": [
+        { "label": "icon", "model:checked": "showIcon" },
+        { "label": "description", "model:checked": "showDescription" },
+        { "label": "badge", "model:checked": "showBadge" },
+        { "label": "collapsible", "model:checked": "collapsible" },
+        { "label": "error", "model:checked": "showError" },
+        { "label": "disabled", "model:checked": "disabled" },
+        { "label": "focus-accent", "model:checked": "focusAccent" },
+        { "label": "actions slot", "model:checked": "showActions" },
+        { "label": "footer slot", "model:checked": "showFooter" }
+      ]
+    },
+    "codeFiles": [{
+      "uri": "/code/fieldset.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/fieldset.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-fieldset": {
+      "props": {
+        "<code>v-model:</code>expanded": ["Boolean", false, true, "Whether a <code>collapsible</code> fieldset is open; the legend toggles it"],
+        "badge": ["String", false, "undefined", "A small pill after the legend, e.g. <code>Optional</code> or <code>Required</code>"],
+        "collapsible": ["Boolean", false, false, "Turns the legend into a button that opens and closes the fields (<code>aria-expanded</code>); closed fields are <code>inert</code>, so Tab skips them, and stay in the form"],
+        "color": ["String", false, "primary", "The accent of the icon and of the focus highlight: one of the <a href=\"/content/ui-colors\" v-link>UI colors</a>"],
+        "description": ["String", false, "undefined", "A short text under the legend, read after the group's name (<code>aria-describedby</code>); the <code>description</code> slot replaces it"],
+        "disabled": ["Boolean", false, false, "Disables every field inside at once, as the native <code>&lt;fieldset disabled&gt;</code> does (the legend's toggle stays usable)"],
+        "elevation": ["String", false, "undefined", "The shadow of the <code>outline</code> and <code>soft</code> variants: <code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code>"],
+        "error": ["Boolean|String", false, false, "Marks the section red; a text is shown under the legend and announced to screen readers, e.g. for a rule over several fields"],
+        "focus-accent": ["Boolean", false, true, "Shows where the focus is: the border (<code>outline</code>), a bar at the start (<code>soft</code>) or the line under the header (<code>ghost</code>) take the accent while a field inside has the focus"],
+        "icon": ["String", false, "undefined", "An icon before the legend, in the accent color"],
+        "icon-provider": ["String", false, "mdi", "The icon font of <code>icon</code>"],
+        "inert": ["Boolean", false, false, "Makes the fieldset and its fields <code>inert</code>"],
+        "legend": ["String", false, "undefined", "The section's title, a real <code>&lt;legend&gt;</code> that names the group for screen readers; the <code>legend</code> slot replaces it"],
+        "roundness": ["String", false, "md", "The corners of the <code>outline</code> and <code>soft</code> variants: <code>none</code>, <code>xs</code>, <code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>"],
+        "variant": ["String", false, "outline", "<code>outline</code>: a border; <code>soft</code>: a background tinted with the color; <code>ghost</code>: no box, a line under the header (for long forms)"]
+      },
+      "slots": {
+        "default": ["The fields; lay them out with <a href=\"/content/grid\" v-link>bc-grid</a> or <a href=\"/content/auto-grid\" v-link>bc-auto-grid</a>"],
+        "legend": ["The legend's content, instead of <code>legend</code> (keep it short: it is the group's name)"],
+        "description": ["The text under the legend, instead of <code>description</code>"],
+        "actions": ["Buttons at the end of the header, e.g. Reset or Copy from billing address"],
+        "footer": ["A row under the fields, right-aligned, e.g. Save for this section; it closes with the fields"]
+      },
+      "events": {
+        "update:expanded": ["Boolean", "Emitted on updating the <code>v-model:expanded</code>"]
+      },
+      "methods": {
+        "toggle()": ["undefined", "Opens or closes a <code>collapsible</code> fieldset"],
+        "expand()": ["undefined", "Opens it"],
+        "collapse()": ["undefined", "Closes it"]
+      }
+    }
+  }
+}

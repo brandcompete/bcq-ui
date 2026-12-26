@@ -36,6 +36,43 @@
       "stackblitz": true,
       "margin": []
     }],
+    "sections": [{
+      "legend": "Personal details",
+      "icon": "account-outline",
+      "description": "Who you are and where you live",
+      "fields": { "firstName": 6, "lastName": 6, "birthday": 4, "age": 4, "city": 4, "photo": 12 }
+    }, {
+      "legend": "Contact",
+      "icon": "card-account-phone-outline",
+      "description": "How and when we can reach you",
+      "fields": { "email": 4, "phoneNumber": 4, "verificationCode": 4, "contactMethod": 6, "callbackTime": 6 }
+    }, {
+      "legend": "Skills and experience",
+      "icon": "briefcase-outline",
+      "description": "What you bring to the team",
+      "fields": { "mainLanguage": 6, "yearsOfExperience": 6, "team": 6, "skills": 6, "frameworks": 6, "tools": 6, "languages": 12 }
+    }, {
+      "legend": "Work preferences",
+      "icon": "calendar-clock-outline",
+      "description": "How and when you would like to work",
+      "fields": { "workMode": 12, "hourlyRate": 6, "workingHours": 6, "month": 6, "interviewSlot": 6, "vacation": 12 }
+    }, {
+      "legend": "Your application",
+      "icon": "file-document-edit-outline",
+      "description": "Tell us about yourself",
+      "fields": { "message": 12, "coverLetter": 12 }
+    }, {
+      "legend": "Just for fun",
+      "icon": "emoticon-happy-outline",
+      "description": "Nothing here counts for the application",
+      "badge": "Optional",
+      "fields": { "favoriteColor": 6, "rating": 6, "callVolume": 6, "pushToTalk": 6 }
+    }, {
+      "legend": "Consent",
+      "icon": "draw-pen",
+      "description": "Almost done: read the terms and sign",
+      "fields": { "subscribeToMailingList": 6, "agreeToTos": 6, "signature": 12 }
+    }],
     "formData": {
       "firstName": {
         "rules": ["required", { "minLength": 2 }],

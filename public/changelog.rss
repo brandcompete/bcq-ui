@@ -6,7 +6,14 @@
     <atom:link href="https://bcq-ui.brandcompete.com/changelog.rss" rel="self" type="application/rss+xml" />
     <description>New versions of Becquerel UI, the Vue 3 component library: new components, props and changes.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Becquerel UI 3.37.0</title>
+      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-37-0</link>
+      <guid isPermaLink="false">bcq-ui-3.37.0</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/forms/fieldset/">bc-fieldset</a></strong>: new component, a native fieldset and legend with an icon, description, badge, header actions, a footer, an error state, collapsible sections (v-model:expanded) and three looks (outline, soft, ghost) that show which section has the focus</li><li><strong><a href="https://bcq-ui.brandcompete.com/forms/schema-form/">bc-schema-form</a></strong>: new component, a form built from data: sections as fieldsets (collapsible), fields with their component, label, icon, width, default, validation rules and conditions (when), v-model:values, field slots and a components prop, so only the fields used are bundled</li></ul>]]></description>
+    </item>
     <item>
       <title>Becquerel UI 3.36.0</title>
       <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-36-0</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="false">bcq-ui-3.24.0</guid>
       <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
       <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/copy-btn/">bc-copy-btn</a></strong>: new component, a button that copies a text, a function&#39;s result or another element&#39;s value or text to the clipboard, then briefly shows a check mark and announces it to screen readers; icon-only or with a label, and it also works on plain http pages</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/terminal/">bc-terminal</a></strong>: new interactive mode: an input line running commands of your own (functions returning text or a Promise), with history, Tab completion, built-in help and clear, and a command event to handle input in the app; the copy button now also works on plain http pages</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/tabs/">bc-tabs</a></strong>: new swipeable prop: the panels slide when the tab changes, swiping a panel selects the next or previous tab, and the panels take the current one&#39;s height</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/carousel/">bc-carousel</a></strong>: new auto-height (the current slide&#39;s height, animated), keyboard, mouse-drag and carousel-role props</li><li><strong><a href="https://bcq-ui.brandcompete.com/forms/rating/">bc-rating</a></strong>: new half-increments prop for ratings in half stars; values between the steps, such as an average of 3.7, are now drawn as partly filled stars</li></ul>]]></description>
-    </item>
-    <item>
-      <title>Becquerel UI 3.23.0</title>
-      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-23-0</link>
-      <guid isPermaLink="false">bcq-ui-3.23.0</guid>
-      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
-      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/forms/editor/">bc-editor</a></strong>: back, rewritten without Quill and dependencies: a configurable toolbar with shortcuts, own tools and a more button on narrow widths, sanitized HTML as its value, an optional HTML view, translatable through labels</li><li><strong><a href="https://bcq-ui.brandcompete.com/forms/dropdown/">bc-dropdown</a></strong>: items take a style object for their label in the list</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/dialog-box/">bc-dialog-box</a></strong>: never larger than the screen: min-width is capped at its width, and taller content scrolls below the title bar</li><li><strong>AI coding assistants</strong>: the package ships a reference for them in lib/ai/ (setup, conventions, one file per component with its API and an example, the utility classes), generated from the docs for each version</li><li><strong>create-becquerel 1.4.0</strong>: new projects get an AGENTS.md pointing AI coding assistants at that reference, and a CLAUDE.md that loads it into every Claude Code session</li></ul>]]></description>
     </item>
   </channel>
 </rss>

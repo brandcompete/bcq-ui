@@ -1,5 +1,5 @@
 {
-  "version": "3.36.0",
+  "version": "3.37.0",
   "site": "https://bcq-ui.brandcompete.com/",
   "pages": [
     {
@@ -1412,6 +1412,20 @@
       "url": "https://bcq-ui.brandcompete.com/forms/editor/"
     },
     {
+      "file": "fieldset.md",
+      "title": "Fieldset",
+      "category": "forms",
+      "tags": [
+        "inputs",
+        "layout"
+      ],
+      "components": [
+        "bc-fieldset"
+      ],
+      "summary": "The `fieldset` component groups related form fields into a section with a title, built on the native `<fieldset>` and `<legend>`, so screen readers announce the group by its name…",
+      "url": "https://bcq-ui.brandcompete.com/forms/fieldset/"
+    },
+    {
       "file": "knob.md",
       "title": "Knob",
       "category": "forms",
@@ -1502,6 +1516,20 @@
       ],
       "summary": "The rating component is a specialized but crucial piece in building user widgets.",
       "url": "https://bcq-ui.brandcompete.com/forms/rating/"
+    },
+    {
+      "file": "schema-form.md",
+      "title": "Schema Form",
+      "category": "forms",
+      "tags": [
+        "inputs",
+        "layout"
+      ],
+      "components": [
+        "bc-schema-form"
+      ],
+      "summary": "The `schema-form` component builds a whole form from data: an object of sections, each a fieldset, with fields keyed by name, their component, label, icon, width, default and…",
+      "url": "https://bcq-ui.brandcompete.com/forms/schema-form/"
     },
     {
       "file": "segmented-control.md",

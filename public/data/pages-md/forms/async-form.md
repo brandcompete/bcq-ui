@@ -13,4 +13,6 @@ The demo below uses the <a href="/forms/text-field" v-link>text-field</a>, <a hr
 <a href="/forms/radio-group" v-link>radio-group</a>, <a href="/forms/checkbox-group" v-link>checkbox-group</a>,
 <a href="/ui/btn-group" v-link>btn-group</a>, <a href="/ui/calendar" v-link>calendar</a>,
 <a href="/forms/shortcut-input" v-link>shortcut-input</a>, <a href="/forms/signature-pad" v-link>signature-pad</a> and
-<a href="/forms/checkbox" v-link>checkbox</a>.
+<a href="/forms/checkbox" v-link>checkbox</a>,
+grouped into labeled sections with <a href="/forms/fieldset" v-link>fieldset</a>.
+To build such a form from data (JSON) instead of markup, use the <a href="/forms/schema-form" v-link>schema-form</a>.

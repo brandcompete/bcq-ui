@@ -1,6 +1,6 @@
-# Becquerel UI 3.36.0: reference for AI coding assistants
+# Becquerel UI 3.37.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 144 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 146 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -204,6 +204,7 @@ app.use(BcqUi)
 - [Date Time Picker](date-time-picker.md) `bc-date-time-picker`: The `date-time-picker` component is a text field that opens a calendar and the time picker's clock (or columns) side by side, for one local date and time bound with…
 - [Dropdown](dropdown.md) `bc-dropdown`: The `dropdown` component is used for collecting user provided information from a list of options, allowing single or multiple selection, filtering and much more.
 - [Rich Text Editor (WYSIWYG)](editor.md) `bc-editor`: The `editor` form component is a rich text (WYSIWYG) editor without dependencies.
+- [Fieldset](fieldset.md) `bc-fieldset`: The `fieldset` component groups related form fields into a section with a title, built on the native `<fieldset>` and `<legend>`, so screen readers announce the group by its name…
 - [Knob](knob.md) `bc-knob`: The `knob` component is a rotary control for values in a range, such as volume, gain or a thermostat.
 - [Mention](mention.md) `bc-mention`: The `mention` component adds @mentions to a text field, single-line or `multiline`: typing the trigger opens a menu of names right at the caret, filtered as the user goes on…
 - [Number Field](number-field.md) `bc-number-field`: `Number Field` is a form component for numbers: quantities, prices, percentages and measurements.
@@ -211,6 +212,7 @@ app.use(BcqUi)
 - [Radio Group](radio-group.md) `bc-radio-group`, `bc-radio`: A radio button is a graphical control element that allows the user to choose only one of a predefined set of mutually exclusive options.
 - [Range Slider](range-slider.md) `bc-range-slider`: A customizable range slider component built on top of the native `input[type="range"]`, extended to support two thumbs for selecting value intervals.
 - [Rating](rating.md) `bc-rating`: The rating component is a specialized but crucial piece in building user widgets.
+- [Schema Form](schema-form.md) `bc-schema-form`: The `schema-form` component builds a whole form from data: an object of sections, each a fieldset, with fields keyed by name, their component, label, icon, width, default and…
 - [Segmented Control](segmented-control.md) `bc-segmented-control`: `Segmented Control` is a form component for choosing one of a few options shown side by side: a time range, a view, an alignment or a plan.
 - [Shortcut Input](shortcut-input.md) `bc-shortcut-input`: The `shortcut-input` form component records a key combination for keyboard settings: click the field (or press Enter on it) and press the keys, which are shown as keys while they…
 - [Signature Pad](signature-pad.md) `bc-signature-pad`: The `signature-pad` form component is a pad to sign on with a mouse, a finger or a pen: the ink is smoothed, thins out on fast strokes and follows a pen's pressure.

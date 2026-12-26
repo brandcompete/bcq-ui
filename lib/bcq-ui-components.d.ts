@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.36.0
+ * Becquerel UI for Vue 3 v3.37.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -1806,6 +1806,33 @@ export interface BcFabProps {
   /** @default 900 */
   zIndex?: number
 }
+export interface BcFieldsetProps {
+  badge?: string
+  /** @default false */
+  collapsible?: boolean
+  /** @default 'primary' */
+  color?: string
+  description?: string
+  /** @default false */
+  disabled?: boolean
+  elevation?: string
+  /** @default false */
+  error?: boolean | string
+  /** @default true */
+  expanded?: boolean
+  /** @default true */
+  focusAccent?: boolean
+  icon?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default false */
+  inert?: boolean
+  legend?: string
+  /** @default 'md' */
+  roundness?: string
+  /** @default 'outline' */
+  variant?: string
+}
 export interface BcFlagProps {
   /** @default false */
   block?: boolean
@@ -2967,6 +2994,28 @@ export interface BcRelativeTimeProps {
   /** @default true */
   tooltip?: boolean
   value: string | number | Date
+}
+export interface BcSchemaFormProps {
+  /** @default false */
+  collapsible?: boolean
+  /** @default 'primary' */
+  color?: string
+  components?: Record<string, any>
+  /** @default false */
+  disabled?: boolean
+  /** @default 2 */
+  gutter?: number | string
+  /** @default false */
+  inert?: boolean
+  labels?: Record<string, any>
+  /** @default false */
+  resetButton?: boolean
+  schema: Record<string, any>
+  /** @default true */
+  submitButton?: boolean
+  values?: Record<string, any>
+  /** @default 'outline' */
+  variant?: string
 }
 export interface BcScrollProgressProps {
   /** @default 'primary' */
@@ -4387,6 +4436,7 @@ export interface BcqComponentDefaults {
   BcEditor?: Partial<BcEditorProps>
   BcEmpty?: Partial<BcEmptyProps>
   BcFab?: Partial<BcFabProps>
+  BcFieldset?: Partial<BcFieldsetProps>
   BcFlag?: Partial<BcFlagProps>
   BcGrid?: Partial<BcGridProps>
   BcGridCol?: Partial<BcGridColProps>
@@ -4436,6 +4486,7 @@ export interface BcqComponentDefaults {
   BcRating?: Partial<BcRatingProps>
   BcReactiveStyle?: Partial<BcReactiveStyleProps>
   BcRelativeTime?: Partial<BcRelativeTimeProps>
+  BcSchemaForm?: Partial<BcSchemaFormProps>
   BcScrollProgress?: Partial<BcScrollProgressProps>
   BcSegmentedControl?: Partial<BcSegmentedControlProps>
   BcShortcutInput?: Partial<BcShortcutInputProps>
@@ -4660,6 +4711,9 @@ declare module 'vue' {
     BcFab: DefineComponent<BcFabProps & {
       onClick?: (...args: any[]) => any
     }>
+    BcFieldset: DefineComponent<BcFieldsetProps & {
+      'onUpdate:expanded'?: (...args: any[]) => any
+    }>
     BcFlag: DefineComponent<BcFlagProps>
     BcGrid: DefineComponent<BcGridProps>
     BcGridCol: DefineComponent<BcGridColProps>
@@ -4789,6 +4843,12 @@ declare module 'vue' {
     }>
     BcReactiveStyle: DefineComponent<BcReactiveStyleProps>
     BcRelativeTime: DefineComponent<BcRelativeTimeProps>
+    BcSchemaForm: DefineComponent<BcSchemaFormProps & {
+      'onUpdate:values'?: (...args: any[]) => any
+      onSubmit?: (...args: any[]) => any
+      onInvalid?: (...args: any[]) => any
+      onReset?: (...args: any[]) => any
+    }>
     BcScrollProgress: DefineComponent<BcScrollProgressProps & {
       onProgress?: (...args: any[]) => any
     }>
@@ -5005,6 +5065,7 @@ export declare const BcDropdown: GlobalComponents['BcDropdown']
 export declare const BcEditor: GlobalComponents['BcEditor']
 export declare const BcEmpty: GlobalComponents['BcEmpty']
 export declare const BcFab: GlobalComponents['BcFab']
+export declare const BcFieldset: GlobalComponents['BcFieldset']
 export declare const BcFlag: GlobalComponents['BcFlag']
 export declare const BcGrid: GlobalComponents['BcGrid']
 export declare const BcGridCol: GlobalComponents['BcGridCol']
@@ -5054,6 +5115,7 @@ export declare const BcRangeSlider: GlobalComponents['BcRangeSlider']
 export declare const BcRating: GlobalComponents['BcRating']
 export declare const BcReactiveStyle: GlobalComponents['BcReactiveStyle']
 export declare const BcRelativeTime: GlobalComponents['BcRelativeTime']
+export declare const BcSchemaForm: GlobalComponents['BcSchemaForm']
 export declare const BcScrollProgress: GlobalComponents['BcScrollProgress']
 export declare const BcSegmentedControl: GlobalComponents['BcSegmentedControl']
 export declare const BcShortcutInput: GlobalComponents['BcShortcutInput']

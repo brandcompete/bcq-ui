@@ -1,3 +1,8 @@
+## [3.37.0] - 2026-12-26
+
+* bc-fieldset: new component, a native fieldset and legend with an icon, description, badge, header actions, a footer, an error state, collapsible sections (v-model:expanded) and three looks (outline, soft, ghost) that show which section has the focus
+* bc-schema-form: new component, a form built from data: sections as fieldsets (collapsible), fields with their component, label, icon, width, default, validation rules and conditions (when), v-model:values, field slots and a components prop, so only the fields used are bundled
+
 ## [3.36.0] - 2026-12-25
 
 * bc-audio-player: new component for self-hosted audio with a playlist (track art, artist, album), previous/next, skip, a seeker or waveform, chapters and a vertical volume slider; it shows tracks that can't be played and fills the lock screen's media controls
