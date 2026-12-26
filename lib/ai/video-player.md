@@ -15,6 +15,7 @@ The demo clip is the beginning of [Big Buck Bunny](https://peach.blender.org) (Â
 | `v-model:muted` | Boolean |  | false | Mutes the video; the mute button in the volume panel (and the M key) toggle it |
 | `v-model:playing` | Boolean |  | false | Whether the video plays; set it to start or stop the player. Browsers refuse to play with sound before the user has interacted with the page: then it goes back to `false` (muted videos may autoplay) |
 | `v-model:volume` | Number |  | 100 | The volume, 0 to 100. Phones may ignore it (iOS leaves the volume to the device's buttons) |
+| `appearance` | String |  | default | The look: `default`, or `youtube` for YouTube's look and feel: full-width controls on a dark gradient (in both themes), a thin red seeker (the `danger` color, instead of `color`) whose thumb shows on hover, a volume slider sliding out beside the mute button, a dark big play button turning red on hover and a red bar under the CC button while captions are on |
 | `aspect-ratio` | String |  | 16 / 9 | The shape of the player (a CSS `aspect-ratio`); a video of another shape is letterboxed |
 | `autoplay` | Boolean |  | false | Starts playing when mounted, if the browser allows it (usually only `muted`) |
 | `captions` | Array |  | [] | Caption or subtitle tracks, WebVTT files: `[{ src, srclang, label, kind, default }]`. The player draws them above its controls; `default` turns a track on at the start, the CC button and the settings switch them. Files on another origin need `crossorigin` |
@@ -52,7 +53,6 @@ The demo clip is the beginning of [Big Buck Bunny](https://peach.blender.org) (Â
 | `variant` | String |  | solid | The variant of the play buttons |
 | `volume-control` | Boolean |  | true | Shows the volume button, which opens a vertical volume slider with a mute button |
 | `width` | String |  | undefined | The width of the player (e.g. `640px`); without it, the width of its container |
-| `youtube` | Boolean |  | false | YouTube's look and feel: full-width controls on a dark gradient (in both themes), a thin red seeker (the `danger` color, instead of `color`) whose thumb shows on hover, a volume slider sliding out beside the mute button, a dark big play button turning red on hover and a red bar under the CC button while captions are on |
 
 ### Events
 

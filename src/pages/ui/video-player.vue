@@ -4,17 +4,15 @@
       <flat-card>
         <toolbar :margin="[]" :divider="false">
           <bc-grid :gutter="1">
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-              <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
-            </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-              <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="getUiColorVariants.length" :items="mapToDropdownArray(getUiColorVariants)" />
-            </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-              <bc-dropdown :icon="$icons.roundness" v-model:value="config.roundness" label="roundness" :visible-items="config.roundnesses.length" :items="mapToDropdownArray(config.roundnesses)" />
-            </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-              <bc-dropdown :icon="$icons.size" v-model:value="config.aspectRatio" label="aspect-ratio" :visible-items="config.aspectRatios.length" :items="mapToDropdownArray(config.aspectRatios)" />
+            <!-- five dropdowns in one row: 12 columns can't split into five, so an auto-grid -->
+            <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12">
+              <bc-auto-grid min-item-width="120px" :max-columns="5" :gap="2">
+                <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
+                <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="getUiColorVariants.length" :items="mapToDropdownArray(getUiColorVariants)" />
+                <bc-dropdown :icon="$icons.roundness" v-model:value="config.roundness" label="roundness" :visible-items="config.roundnesses.length" :items="mapToDropdownArray(config.roundnesses)" />
+                <bc-dropdown :icon="$icons.size" v-model:value="config.aspectRatio" label="aspect-ratio" :visible-items="config.aspectRatios.length" :items="mapToDropdownArray(config.aspectRatios)" />
+                <bc-dropdown :icon="$icons.appearance" v-model:value="config.appearance" label="appearance" :visible-items="config.appearances.length" :items="mapToDropdownArray(config.appearances)" />
+              </bc-auto-grid>
             </bc-grid-col>
             <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12">
               <bc-slider v-model:value="config.skip" :label="makeSliderLabel('skip-back, skip-forward', 'skip')" :min="0" :max="30" :step="5" />
@@ -42,7 +40,7 @@
             :settings="config.settings"
             :picture-in-picture-control="config.pictureInPictureControl"
             :volume-control="config.volumeControl"
-            :youtube="config.youtube"
+            :appearance="config.appearance[0]"
             @play="lastEvent = 'play'"
             @pause="lastEvent = 'pause'"
             @ended="lastEvent = 'ended'"
@@ -52,8 +50,8 @@
       </flat-card>
     </bc-grid-col>
     <bc-grid-col :span="12">
-      <flat-card title="youtube: the look and feel of YouTube's player">
-        <bc-video-player :sources="config.sources" :poster="config.poster" :captions="config.captions" :chapters="config.chapters" title="Big Buck Bunny" youtube :class="['m-1']" />
+      <flat-card title="appearance youtube: the look and feel of YouTube's player">
+        <bc-video-player :sources="config.sources" :poster="config.poster" :captions="config.captions" :chapters="config.chapters" title="Big Buck Bunny" appearance="youtube" :class="['m-1']" />
       </flat-card>
     </bc-grid-col>
     <!-- the cards side by side as high as each other: the columns stretch in the row, the cards fill them -->

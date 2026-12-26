@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.37.0",
+  "version": "3.37.1",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -636,6 +636,12 @@
           "description": "The <code>audio-player</code> component plays self-hosted audio files: music, podcasts, audiobooks or voice messages. It has play/pause, previous/next and skip buttons, a seeker (a slider, or the track's waveform), elapsed and total or remaining time and a vertical volume slider. Tracks bring their title, artist, album and art; two or more make a playlist, and chapters mark the seeker and list themselves. It follows the color, variant and theme, shows tracks that can't be played, pauses other players and fills the lock screen's media controls.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/audio-player/",
           "props": [
+            {
+              "name": "appearance",
+              "type": "string",
+              "default": "'default'",
+              "description": "The look: <code>default</code>, or <code>winamp</code> for the look of the classic desktop player, the same in both themes: a dark beveled body, a black screen with the title, the time in big green digits and a spectrum moving while it plays, square gray beveled buttons, a green seeker (the <code>success</code> color, instead of <code>color</code>) and a black playlist with the current track white on blue"
+            },
             {
               "name": "autoplay",
               "type": "boolean",
@@ -17661,6 +17667,12 @@
           "doc-url": "https://bcq-ui.brandcompete.com/ui/video-player/",
           "props": [
             {
+              "name": "appearance",
+              "type": "string",
+              "default": "'default'",
+              "description": "The look: <code>default</code>, or <code>youtube</code> for YouTube's look and feel: full-width controls on a dark gradient (in both themes), a thin red seeker (the <code>danger</code> color, instead of <code>color</code>) whose thumb shows on hover, a volume slider sliding out beside the mute button, a dark big play button turning red on hover and a red bar under the CC button while captions are on"
+            },
+            {
               "name": "aspect-ratio",
               "type": "string",
               "default": "'16 / 9'",
@@ -17893,12 +17905,6 @@
               "name": "width",
               "type": "string",
               "description": "The width of the player (e.g. <code>640px</code>); without it, the width of its container"
-            },
-            {
-              "name": "youtube",
-              "type": "boolean",
-              "default": "false",
-              "description": "YouTube's look and feel: full-width controls on a dark gradient (in both themes), a thin red seeker (the <code>danger</code> color, instead of <code>color</code>) whose thumb shows on hover, a volume slider sliding out beside the mute button, a dark big play button turning red on hover and a red bar under the CC button while captions are on"
             }
           ],
           "js": {

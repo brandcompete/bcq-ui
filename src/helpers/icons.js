@@ -5,6 +5,7 @@ const icons = {
   dark: 'weather-night',
   light: 'white-balance-sunny',
   theme: 'theme-light-dark',
+  appearance: 'brush-variant',
   particles: 'atom',
   speed: 'speedometer',
   history: 'history',

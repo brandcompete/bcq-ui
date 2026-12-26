@@ -17,6 +17,7 @@ The demo clips are public domain and CC0 recordings from [Musopen](https://musop
 | `v-model:muted` | Boolean |  | false | Mutes the audio; the mute button in the volume panel toggles it |
 | `v-model:playing` | Boolean |  | false | Whether the audio plays; set it to start or stop the player. Browsers refuse to play before the user has interacted with the page: then it goes back to `false` |
 | `v-model:volume` | Number |  | 100 | The volume, 0 to 100. Phones may ignore it (iOS leaves the volume to the device's buttons) |
+| `appearance` | String |  | default | The look: `default`, or `winamp` for the look of the classic desktop player, the same in both themes: a dark beveled body, a black screen with the title, the time in big green digits and a spectrum moving while it plays, square gray beveled buttons, a green seeker (the `success` color, instead of `color`) and a black playlist with the current track white on blue |
 | `autoplay` | Boolean |  | false | Starts playing when mounted, if the browser allows it |
 | `chapter-list` | Boolean |  | true | Lists the current track's chapters below the controls (a press jumps to a chapter); the marks on the seeker and the current chapter's title stay without it |
 | `color` | String |  | primary | The color of the play button, the seeker, the volume slider, the waveform's played part, the current chapter and list item |

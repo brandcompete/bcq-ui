@@ -4,14 +4,17 @@
       <flat-card>
         <toolbar :margin="[]" :divider="false">
           <bc-grid :gutter="1">
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.variant" v-model:value="config.variant" label="variant" :visible-items="getUiColorVariants.length" :items="mapToDropdownArray(getUiColorVariants)" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.roundness" v-model:value="config.roundness" label="roundness" :visible-items="config.roundnesses.length" :items="mapToDropdownArray(config.roundnesses)" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
+              <bc-dropdown :icon="$icons.appearance" v-model:value="config.appearance" label="appearance" :visible-items="config.appearances.length" :items="mapToDropdownArray(config.appearances)" />
             </bc-grid-col>
             <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-slider v-model:value="config.skipBack" :label="makeSliderLabel('skip-back', 'skipBack')" :min="0" :max="60" :step="5" />
@@ -29,6 +32,7 @@
             v-model:current-track="currentTrack"
             v-model:playing="playing"
             :tracks="config.tracks"
+            :appearance="config.appearance[0]"
             :color="config.color[0]"
             :variant="config.variant[0]"
             :roundness="config.roundness[0]"
@@ -64,6 +68,11 @@
           </flat-card>
         </bc-grid-col>
       </bc-grid>
+    </bc-grid-col>
+    <bc-grid-col :span="12" :class="['mb-4']">
+      <flat-card title="appearance winamp: the look of the classic desktop player" :margin="[]">
+        <bc-audio-player :tracks="config.tracks" appearance="winamp" roundness="none" :track-art="false" :skip-back="0" :skip-forward="0" playlist-height="9rem" :class="['m-1']" />
+      </flat-card>
     </bc-grid-col>
     <code-files :code-files="config.codeFiles" />
   </bc-grid>

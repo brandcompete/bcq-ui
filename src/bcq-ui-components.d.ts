@@ -147,6 +147,8 @@ export interface BcAsyncFormProps {
   method?: string
 }
 export interface BcAudioPlayerProps {
+  /** @default 'default' */
+  appearance?: string
   /** @default false */
   autoplay?: boolean
   /** @default true */
@@ -4300,6 +4302,8 @@ export interface BcVidProps {
   height?: number
 }
 export interface BcVideoPlayerProps {
+  /** @default 'default' */
+  appearance?: string
   /** @default '16 / 9' */
   aspectRatio?: string
   /** @default false */
@@ -4369,8 +4373,6 @@ export interface BcVideoPlayerProps {
   /** @default true */
   volumeControl?: boolean
   width?: string
-  /** @default false */
-  youtube?: boolean
 }
 
 /** The app's defaults by component: app.use(BcqUi, { defaults: { BcBtn: { roundness: 'sm' } } }) */

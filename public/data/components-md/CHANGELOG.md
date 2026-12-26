@@ -1,3 +1,8 @@
+## [3.37.1] - 2026-12-26
+
+* bc-audio-player: new appearance prop for skins: default, or winamp, the look of the classic desktop player (a beveled body, a green screen with the time and a moving spectrum, gray buttons, a black playlist)
+* bc-video-player: the youtube prop became appearance="youtube" (default or youtube), so more skins can follow; replace youtube with appearance="youtube"
+
 ## [3.37.0] - 2026-12-26
 
 * bc-fieldset: new component, a native fieldset and legend with an icon, description, badge, header actions, a footer, an error state, collapsible sections (v-model:expanded) and three looks (outline, soft, ghost) that show which section has the focus

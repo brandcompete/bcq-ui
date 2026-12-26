@@ -38,6 +38,8 @@
     "variant": ["solid"],
     "roundness": ["lg"],
     "roundnesses": ["none", "xs", "sm", "md", "lg", "xl"],
+    "appearance": ["default"],
+    "appearances": ["default", "winamp"],
     "skipBack": 10,
     "skipForward": 10,
     "propControls": {
@@ -137,6 +139,7 @@
         "<code>v-model:</code>muted": ["Boolean", false, false, "Mutes the audio; the mute button in the volume panel toggles it"],
         "<code>v-model:</code>playing": ["Boolean", false, false, "Whether the audio plays; set it to start or stop the player. Browsers refuse to play before the user has interacted with the page: then it goes back to <code>false</code>"],
         "<code>v-model:</code>volume": ["Number", false, 100, "The volume, 0 to 100. Phones may ignore it (iOS leaves the volume to the device's buttons)"],
+        "appearance": ["String", false, "default", "The look: <code>default</code>, or <code>winamp</code> for the look of the classic desktop player, the same in both themes: a dark beveled body, a black screen with the title, the time in big green digits and a spectrum moving while it plays, square gray beveled buttons, a green seeker (the <code>success</code> color, instead of <code>color</code>) and a black playlist with the current track white on blue"],
         "autoplay": ["Boolean", false, false, "Starts playing when mounted, if the browser allows it"],
         "chapter-list": ["Boolean", false, true, "Lists the current track's chapters below the controls (a press jumps to a chapter); the marks on the seeker and the current chapter's title stay without it"],
         "color": ["String", false, "primary", "The color of the play button, the seeker, the volume slider, the waveform's played part, the current chapter and list item"],

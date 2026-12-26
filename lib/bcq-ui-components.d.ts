@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.37.0
+ * Becquerel UI for Vue 3 v3.37.1
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -154,6 +154,8 @@ export interface BcAsyncFormProps {
   method?: string
 }
 export interface BcAudioPlayerProps {
+  /** @default 'default' */
+  appearance?: string
   /** @default false */
   autoplay?: boolean
   /** @default true */
@@ -4307,6 +4309,8 @@ export interface BcVidProps {
   height?: number
 }
 export interface BcVideoPlayerProps {
+  /** @default 'default' */
+  appearance?: string
   /** @default '16 / 9' */
   aspectRatio?: string
   /** @default false */
@@ -4376,8 +4380,6 @@ export interface BcVideoPlayerProps {
   /** @default true */
   volumeControl?: boolean
   width?: string
-  /** @default false */
-  youtube?: boolean
 }
 
 /** The app's defaults by component: app.use(BcqUi, { defaults: { BcBtn: { roundness: 'sm' } } }) */

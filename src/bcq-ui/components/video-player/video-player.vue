@@ -118,7 +118,7 @@
           </button>
           <!-- the volume: a button opening a vertical slider with a mute button -->
           <!-- the youtube look: a mute button with a slider sliding out beside it on hover or focus -->
-          <div v-if="volumeControl && youtube" :class="[`${baseCss}-volume-inline`, 'flex', 'align-items-center']">
+          <div v-if="volumeControl && isYoutube" :class="[`${baseCss}-volume-inline`, 'flex', 'align-items-center']">
             <button type="button" :aria-pressed="currentMuted ? 'true' : 'false'" :aria-label="currentLabels.mute" :title="currentLabels.mute" :disabled="disabled" :class="controlCssClasses()" @click="setMuted(!currentMuted)">
               <bc-icon :name="volumeIcon" :provider="iconProvider" />
             </button>
@@ -271,6 +271,12 @@ const DEFAULT_LABELS = {
 // the volume change of the up and down arrows
 const VOLUME_STEP = 5
 
+// the looks (skins): default, then the ones imitating other players, each with its own css under bc-video-player-<name>
+const APPEARANCES = [
+  'default',
+  'youtube'
+]
+
 export default {
   name: 'BcVideoPlayer',
   components: {
@@ -370,12 +376,15 @@ export default {
     currentSrc () {
       return this.qualities[this.qualityIndex]?.src || null
     },
+    isYoutube () {
+      return this.appearance === 'youtube'
+    },
     // the youtube look has its own red (the danger color) and a thin seeker
     accentColor () {
-      return this.youtube ? 'danger' : this.color
+      return this.isYoutube ? 'danger' : this.color
     },
     trackHeight () {
-      return this.youtube ? 3 : this.seekerHeight
+      return this.isYoutube ? 3 : this.seekerHeight
     },
     sortedChapters () {
       return sortChapters(this.chapters)
@@ -423,7 +432,7 @@ export default {
         this.disabled && !this.inert ? 'disabled' : null,
         this.currentPlaying ? `${baseCss}-playing` : null,
         this.controlsVisible ? null : `${baseCss}-idle`,
-        this.youtube ? `${baseCss}-youtube` : null,
+        this.appearance === 'default' ? null : `${baseCss}-${this.appearance}`,
         'block',
         'relative',
         'overflow-hidden'
@@ -451,7 +460,7 @@ export default {
       return [
         `${this.baseCss}-big-play`,
         // the youtube look: a dark rounded rectangle, red on hover (its own css)
-        this.youtube ? null : this.makeUiColorVariant(this.color, this.variant),
+        this.isYoutube ? null : this.makeUiColorVariant(this.color, this.variant),
         'absolute',
         'flex',
         'align-items-center',
@@ -462,6 +471,12 @@ export default {
     }
   },
   props: {
+    // the look: default, or youtube (full-width controls on a dark gradient, a thin red seeker, a sliding volume)
+    appearance: {
+      type: String,
+      default: 'default',
+      validator: value => APPEARANCES.includes(value)
+    },
     aspectRatio: {
       type: String,
       default: '16 / 9'
@@ -632,11 +647,6 @@ export default {
     width: {
       type: String
     },
-    // the look of YouTube's player: full-width controls on a dark gradient, a thin red seeker, a sliding volume
-    youtube: {
-      type: Boolean,
-      default: false
-    }
   },
   mounted () {
     this.init()

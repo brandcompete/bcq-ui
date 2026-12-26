@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.37.0
+ * Becquerel UI for Vue 3 v3.37.1
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -313,6 +313,19 @@
   --audio-player-muted-dark: rgb(168, 170, 180);
   --audio-player-hover-light: rgba(0, 0, 0, .06);
   --audio-player-hover-dark: rgba(255, 255, 255, .09);
+  /* <bc-audio-player appearance="winamp" />: the same in both themes: the body and its bevels, the screen, its digits, the buttons */
+  --audio-player-winamp-body: rgb(41, 41, 57);
+  --audio-player-winamp-bevel-light: rgb(96, 97, 122);
+  --audio-player-winamp-bevel-dark: rgb(14, 14, 22);
+  --audio-player-winamp-screen: rgb(0, 0, 0);
+  --audio-player-winamp-text: rgb(0, 226, 0);
+  --audio-player-winamp-text-dim: rgb(0, 138, 0);
+  --audio-player-winamp-current: rgb(255, 255, 255);
+  --audio-player-winamp-selected: rgb(0, 0, 198);
+  --audio-player-winamp-button: rgb(190, 191, 202);
+  --audio-player-winamp-button-text: rgb(30, 30, 40);
+  --audio-player-winamp-peak-mid: rgb(222, 206, 0);
+  --audio-player-winamp-peak-high: rgb(222, 52, 0);
   --fieldset-border-light: var(--border-color-light);
   --fieldset-border-dark: var(--border-color-dark);
 

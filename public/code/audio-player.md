@@ -5,6 +5,7 @@
   v-model:muted="Boolean"
   v-model:playing="Boolean"
   v-model:volume="Number"
+  appearance="String"
   :autoplay="Boolean"
   :chapter-list="Boolean"
   color="String"

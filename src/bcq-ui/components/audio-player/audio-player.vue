@@ -25,6 +25,14 @@
         <div v-if="trackSubtitle" :class="[`${baseCss}-subtitle`, 'text-sm', 'truncate']">{{ trackSubtitle }}</div>
         <div v-if="currentChapter" :class="[`${baseCss}-chapter`, 'text-xs', 'truncate']">{{ currentChapter.title }}</div>
       </div>
+      <!-- the winamp look: the elapsed time in big digits and a spectrum moving while it plays (decorative: the times row
+           and the seeker carry the time for screen readers, and a real spectrum would need audio the page may read) -->
+      <div v-if="isWinamp" aria-hidden="true" :class="[`${baseCss}-lcd`, 'flex', 'flex-column', 'align-items-end']">
+        <span :class="[`${baseCss}-lcd-time`]">{{ formatTime(currentTime) }}</span>
+        <span :class="[`${baseCss}-spectrum`, 'flex', 'align-items-end']">
+          <span v-for="bar in 16" :key="bar" />
+        </span>
+      </div>
     </div>
     <!-- the seeker: a waveform (a transparent native range over the bars, which keeps the keyboard and screen readers)
          or a slider; the chapters as marks on it -->
@@ -61,8 +69,8 @@
           :value="currentTime"
           :max="duration || 0"
           :step="1"
-          :color="color"
-          :height="seekerHeight"
+          :color="accentColor"
+          :height="isWinamp ? 6 : seekerHeight"
           :show-thumb="seekerThumb"
           :min-max-labels="false"
           :aria-label="currentLabels.seek"
@@ -141,7 +149,7 @@
             <bc-slider
               vertical
               :value="currentMuted ? 0 : currentVolume"
-              :color="color"
+              :color="accentColor"
               :height="6"
               :min-max-labels="false"
               :aria-label="currentLabels.volume"
@@ -247,6 +255,12 @@ const DEFAULT_LABELS = {
 
 // a press on previous after this many seconds restarts the track instead
 const RESTART_AFTER = 3
+
+// the looks (skins): default, then the ones imitating other players, each with its own css under bc-audio-player-<name>
+const APPEARANCES = [
+  'default',
+  'winamp'
+]
 
 // the bar heights (0 to 100) of decoded files, per src and bar count: decoded once per page, whatever the players
 const peaksCache = new Map()
@@ -391,6 +405,13 @@ export default {
     }
   },
   computed: {
+    isWinamp () {
+      return this.appearance === 'winamp'
+    },
+    // the winamp look has its own green (the success color)
+    accentColor () {
+      return this.isWinamp ? 'success' : this.color
+    },
     currentLabels () {
       return {
         ...DEFAULT_LABELS,
@@ -457,6 +478,7 @@ export default {
         this.makeElevation(this.elevation),
         this.disabled && !this.inert ? 'disabled' : null,
         this.currentPlaying ? `${baseCss}-playing` : null,
+        this.appearance === 'default' ? null : `${baseCss}-${this.appearance}`,
         'block',
         'relative'
       ]
@@ -465,19 +487,20 @@ export default {
     componentStyle () {
       return {
         width: this.width,
-        '--bc-audio-player-accent-light': `var(--bg-${this.color}-solid)`,
-        '--bc-audio-player-accent-dark': `var(--bg-${this.color}-solid-dark)`
+        '--bc-audio-player-accent-light': `var(--bg-${this.accentColor}-solid)`,
+        '--bc-audio-player-accent-dark': `var(--bg-${this.accentColor}-solid-dark)`
       }
     },
     playCssClasses () {
       return [
         `${this.baseCss}-play`,
-        this.makeUiColorVariant(this.color, this.variant),
+        // the winamp look: a beveled gray button like the others (its own css)
+        this.isWinamp ? null : this.makeUiColorVariant(this.color, this.variant),
         'flex',
         'align-items-center',
         'justify-content-center',
         'cursor-pointer',
-        'border-round-full'
+        this.isWinamp ? 'border-round-xs' : 'border-round-full'
       ]
     },
     waveformStyle () {
@@ -492,6 +515,12 @@ export default {
     }
   },
   props: {
+    // the look: default, or winamp (a dark beveled body, a black screen with green digits and a spectrum, gray buttons)
+    appearance: {
+      type: String,
+      default: 'default',
+      validator: value => APPEARANCES.includes(value)
+    },
     autoplay: {
       type: Boolean,
       default: false
@@ -683,7 +712,7 @@ export default {
         'align-items-center',
         'justify-content-center',
         'cursor-pointer',
-        'border-round-full'
+        this.isWinamp ? 'border-round-xs' : 'border-round-full'
       ]
     },
     itemCssClasses (current) {
@@ -1358,6 +1387,239 @@ export default {
   .bc-audio-player .bc-audio-player-waveform-loading
   {
     animation: none;
+  }
+}
+
+/* the winamp look: the same in both themes: a dark beveled body, black screens with green text, square gray buttons */
+.bc-audio-player.bc-audio-player-winamp,
+.bc-app-theme-dark .bc-audio-player.bc-audio-player-winamp
+{
+  padding: 0.5rem;
+  background: var(--audio-player-winamp-body);
+  border: 1px solid var(--audio-player-winamp-bevel-dark);
+  box-shadow: inset 1px 1px 0 var(--audio-player-winamp-bevel-light), inset -1px -1px 0 var(--audio-player-winamp-bevel-dark);
+  color: var(--audio-player-winamp-text);
+  --bc-audio-player-muted: var(--audio-player-winamp-text-dim);
+  --bc-audio-player-hover: rgba(255, 255, 255, 0.08);
+}
+
+/* the screen: the track, the big time and the spectrum */
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-head
+{
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  background: var(--audio-player-winamp-screen);
+  box-shadow: inset 1px 1px 0 var(--audio-player-winamp-bevel-dark), inset -1px -1px 0 var(--audio-player-winamp-bevel-light);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-title
+{
+  font-weight: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-chapter
+{
+  color: var(--audio-player-winamp-text-dim);
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-art,
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-item-art
+{
+  border-radius: 0;
+  background: rgba(0, 226, 0, 0.1);
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-lcd
+{
+  flex-shrink: 0;
+  gap: 0.25rem;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-lcd-time
+{
+  font-size: 1.75rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 6px rgba(0, 226, 0, 0.5);
+}
+
+/* the spectrum: green, yellow and red from the bottom, moving while it plays */
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-spectrum
+{
+  gap: 1px;
+  height: 1.5rem;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-spectrum span
+{
+  width: 4px;
+  height: 8%;
+  background: linear-gradient(to top, var(--audio-player-winamp-text) 0, var(--audio-player-winamp-text) 0.75rem, var(--audio-player-winamp-peak-mid) 1.125rem, var(--audio-player-winamp-peak-high) 1.5rem) bottom / 100% 1.5rem no-repeat;
+}
+
+.bc-audio-player.bc-audio-player-winamp.bc-audio-player-playing .bc-audio-player-spectrum span
+{
+  animation: bc-audio-player-spectrum 0.8s ease-in-out infinite alternate;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-spectrum span:nth-child(3n + 1)
+{
+  animation-duration: 0.55s;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-spectrum span:nth-child(3n + 2)
+{
+  animation-duration: 0.7s;
+  animation-delay: -0.3s;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-spectrum span:nth-child(4n)
+{
+  animation-duration: 0.95s;
+  animation-delay: -0.5s;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-spectrum span:nth-child(5n)
+{
+  animation-delay: -0.15s;
+}
+
+@keyframes bc-audio-player-spectrum
+{
+  0%
+  {
+    height: 15%;
+  }
+
+  50%
+  {
+    height: 85%;
+  }
+
+  100%
+  {
+    height: 35%;
+  }
+}
+
+/* the times and the seeker: green on the body */
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-times
+{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* the buttons: square, gray and beveled, pressed in while pressed */
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-control,
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-play
+{
+  width: 2.25rem;
+  height: 1.75rem;
+  margin: 0;
+  background: var(--audio-player-winamp-button);
+  color: var(--audio-player-winamp-button-text);
+  font-size: 1.125rem;
+  box-shadow: inset 1px 1px 0 rgb(255, 255, 255), inset -1px -1px 0 rgb(90, 90, 104);
+  transition: none;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-play
+{
+  width: 2.75rem;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-control:hover:not(:disabled),
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-play:hover:not(:disabled)
+{
+  background: rgb(210, 211, 222);
+  filter: none;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-control:active:not(:disabled),
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-play:active:not(:disabled),
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-control-pressed
+{
+  background: rgb(160, 161, 174);
+  color: var(--audio-player-winamp-button-text);
+  box-shadow: inset 1px 1px 0 rgb(90, 90, 104), inset -1px -1px 0 rgb(255, 255, 255);
+  transform: none;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-controls-center
+{
+  gap: 2px;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-control:focus-visible,
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-play:focus-visible,
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-time-toggle:focus-visible,
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-item:focus-visible,
+.bc-app-theme-dark .bc-audio-player.bc-audio-player-winamp .bc-audio-player-control:focus-visible,
+.bc-app-theme-dark .bc-audio-player.bc-audio-player-winamp .bc-audio-player-play:focus-visible,
+.bc-app-theme-dark .bc-audio-player.bc-audio-player-winamp .bc-audio-player-time-toggle:focus-visible,
+.bc-app-theme-dark .bc-audio-player.bc-audio-player-winamp .bc-audio-player-item:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--audio-player-winamp-body), 0 0 0 4px var(--audio-player-winamp-text);
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-volume-panel,
+.bc-app-theme-dark .bc-audio-player.bc-audio-player-winamp .bc-audio-player-volume-panel
+{
+  border-radius: 2px;
+  background: var(--audio-player-winamp-body);
+  border-color: var(--audio-player-winamp-bevel-dark);
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-mark,
+.bc-app-theme-dark .bc-audio-player.bc-audio-player-winamp .bc-audio-player-mark
+{
+  background: var(--audio-player-winamp-body);
+}
+
+/* the chapters and the playlist: a black screen, the current one white on blue */
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-list-block
+{
+  margin-top: 0.5rem;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-list
+{
+  padding: 2px;
+  background: var(--audio-player-winamp-screen);
+  box-shadow: inset 1px 1px 0 var(--audio-player-winamp-bevel-dark), inset -1px -1px 0 var(--audio-player-winamp-bevel-light);
+  font-size: 0.8125rem;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-item
+{
+  gap: 0.5rem;
+  padding: 0.25rem 0.375rem;
+  border-radius: 0;
+  transition: none;
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-item-current,
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-item-current:hover:not(:disabled)
+{
+  background: var(--audio-player-winamp-selected);
+}
+
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-item-current .bc-audio-player-item-title,
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-item-current .bc-audio-player-item-subtitle,
+.bc-audio-player.bc-audio-player-winamp .bc-audio-player-item-current .bc-audio-player-item-time
+{
+  color: var(--audio-player-winamp-current);
+  font-weight: normal;
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+  .bc-audio-player.bc-audio-player-winamp.bc-audio-player-playing .bc-audio-player-spectrum span
+  {
+    animation: none;
+    height: 50%;
   }
 }
 </style>

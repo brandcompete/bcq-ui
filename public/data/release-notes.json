@@ -1,5 +1,20 @@
 [
   {
+    "version": "3.37.1",
+    "date": "2026-12-26",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-audio-player",
+        "text": "new appearance prop for skins: default, or winamp, the look of the classic desktop player (a beveled body, a green screen with the time and a moving spectrum, gray buttons, a black playlist)"
+      },
+      {
+        "title": "bc-video-player",
+        "text": "the youtube prop became appearance=\"youtube\" (default or youtube), so more skins can follow; replace youtube with appearance=\"youtube\""
+      }
+    ]
+  },
+  {
     "version": "3.37.0",
     "date": "2026-12-26",
     "intro": "",
