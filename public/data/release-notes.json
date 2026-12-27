@@ -11,6 +11,10 @@
       {
         "title": "bc-video-player",
         "text": "the youtube prop became appearance=\"youtube\" (default or youtube), so more skins can follow; replace youtube with appearance=\"youtube\""
+      },
+      {
+        "title": "bc-app",
+        "text": "scrollbars follow the light and dark theme in browsers that support scrollbar-color; change them with the new --scrollbar-thumb-light, --scrollbar-thumb-dark, --scrollbar-track-light and --scrollbar-track-dark variables"
       }
     ]
   },

@@ -5,6 +5,7 @@
     :root
     {
       color-scheme: {{ dark ? 'dark' : 'light' }};
+      scrollbar-color: {{ dark ? 'var(--scrollbar-thumb-dark) var(--scrollbar-track-dark)' : 'var(--scrollbar-thumb-light) var(--scrollbar-track-light)' }};
     }
 
     body,

@@ -3,8 +3,8 @@
     <bc-grid-col :span="12">
       <flat-card>
         <!-- one contributor per row -->
-        <ul v-if="contributors.length" :class="['list-none', 'p-0', 'm-0']">
-          <li v-for="(contributor, index) in contributors" :key="contributor.name">
+        <ul v-if="activeContributors.length" :class="['list-none', 'p-0', 'm-0']">
+          <li v-for="(contributor, index) in activeContributors" :key="contributor.name">
             <bc-divider v-if="index" />
             <div :class="['flex', 'align-items-center', 'p-2']">
               <bc-avatar :src="contributor.avatar || null" :color="avatarColor(contributor.name)" variant="soft" aria-hidden="true" :class="['contributors-avatar', 'font-semibold', 'mr-3']">{{ contributor.avatar ? '' : initials(contributor.name) }}</bc-avatar>
@@ -57,6 +57,10 @@ export default {
     }
   },
   computed: {
+    // accounts without commits (github can list them with 0) are not shown
+    activeContributors () {
+      return this.contributors.filter(item => item.commits > 0)
+    },
     // owner/name of the github repository
     repository () {
       const match = this.getConfig.repository.url.match(/github\.com[/:]([^/]+\/[^/.]+)/)

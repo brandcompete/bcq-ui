@@ -31,6 +31,12 @@
   --border-color-light: rgb(222, 224, 230);
   --border-color-dark: rgb(48, 50, 55);
 
+  /* scrollbars (set on the page by <bc-app />) */
+  --scrollbar-thumb-light: rgba(13, 13, 13, .5);
+  --scrollbar-thumb-dark: rgba(255, 255, 255, .4);
+  --scrollbar-track-light: transparent;
+  --scrollbar-track-dark: transparent;
+
   /* <bc-card /> */
   --card-background-light: rgb(249, 249,	249);
   --card-background-dark: rgb(24, 24, 24);

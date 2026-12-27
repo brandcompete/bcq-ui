@@ -2,6 +2,7 @@
 
 * bc-audio-player: new appearance prop for skins: default, or winamp, the look of the classic desktop player (a beveled body, a green screen with the time and a moving spectrum, gray buttons, a black playlist)
 * bc-video-player: the youtube prop became appearance="youtube" (default or youtube), so more skins can follow; replace youtube with appearance="youtube"
+* bc-app: scrollbars follow the light and dark theme in browsers that support scrollbar-color; change them with the new --scrollbar-thumb-light, --scrollbar-thumb-dark, --scrollbar-track-light and --scrollbar-track-dark variables
 
 ## [3.37.0] - 2026-12-26
 
