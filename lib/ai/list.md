@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/list/
 
-Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The `list` component is used to display information. It can contain [icons](https://bcq-ui.brandcompete.com/ui/icon/), [divider](https://bcq-ui.brandcompete.com/ui/divider/), sub-titles and much more.
+Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The `list` component is used to display information. It can contain [icons](https://bcq-ui.brandcompete.com/ui/icon/), [divider](https://bcq-ui.brandcompete.com/ui/divider/), sub-titles and much more. For items with actions behind a swipe, use the [swipeable list](https://bcq-ui.brandcompete.com/ui/swipeable-list/).
 
 ## `<bc-list>`
 

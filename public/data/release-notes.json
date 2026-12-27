@@ -1,5 +1,20 @@
 [
   {
+    "version": "3.39.0",
+    "date": "2026-12-27",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-swipeable-list",
+        "text": "new component, a bc-list whose items are swiped left or right to show actions (color, icon, label, variant), with touch, mouse, trackpad or keyboard; an event per direction, full-swipe, disabled and inert items, and removed items collapse"
+      },
+      {
+        "title": "bc-carousel",
+        "text": "content with swipes of its own (a bc-swipeable-list, another carousel, anything with data-no-swipe) no longer moves the slides too, also in swipeable bc-tabs"
+      }
+    ]
+  },
+  {
     "version": "3.38.0",
     "date": "2026-12-27",
     "intro": "",

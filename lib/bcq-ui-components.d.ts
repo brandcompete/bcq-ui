@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.38.0
+ * Becquerel UI for Vue 3 v3.39.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -3651,6 +3651,50 @@ export interface BcSvgMapProps {
   /** @default true */
   zoomControls?: boolean
 }
+export interface BcSwipeableListProps {
+  /** @default false */
+  clickable?: boolean
+  /** @default true */
+  closeOnAction?: boolean
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  divider?: boolean
+  /** @default 'none' */
+  elevation?: string
+  /** @default false */
+  fullSwipe?: boolean
+  /** @default false */
+  hoverable?: boolean
+  /** @default false */
+  inert?: boolean
+  maxHeight?: string
+  /** @default true */
+  mouseDrag?: boolean
+  /** @default null */
+  swipeLeft?: Record<string, any> | any[]
+  /** @default null */
+  swipeRight?: Record<string, any> | any[]
+  /** @default true */
+  trackpadSwipe?: boolean
+}
+export interface BcSwipeableListItemProps {
+  /** @default false */
+  disabled?: boolean
+  href?: string
+  /** @default false */
+  inert?: boolean
+  /** @default '' */
+  opened?: string
+  /** @default null */
+  swipeLeft?: Record<string, any> | any[] | boolean
+  /** @default null */
+  swipeRight?: Record<string, any> | any[] | boolean
+  /** @default 'div' */
+  tag?: string
+  to?: string
+  value?: string | number | Record<string, any>
+}
 export interface BcSwitcherProps {
   rules?: any[]
   /** @default 'blur' */
@@ -4632,6 +4676,8 @@ export interface BcqComponentDefaults {
   BcStompBox?: Partial<BcStompBoxProps>
   BcSvgIcon?: Partial<BcSvgIconProps>
   BcSvgMap?: Partial<BcSvgMapProps>
+  BcSwipeableList?: Partial<BcSwipeableListProps>
+  BcSwipeableListItem?: Partial<BcSwipeableListItemProps>
   BcSwitcher?: Partial<BcSwitcherProps>
   BcSystemBar?: Partial<BcSystemBarProps>
   BcTableLayout?: Partial<BcTableLayoutProps>
@@ -5052,6 +5098,17 @@ declare module 'vue' {
       'onUpdate:selected'?: (...args: any[]) => any
       'onUpdate:zoom'?: (...args: any[]) => any
     }>
+    BcSwipeableList: DefineComponent<BcSwipeableListProps & {
+      onAction?: (...args: any[]) => any
+      onSwipeLeft?: (...args: any[]) => any
+      onSwipeRight?: (...args: any[]) => any
+    }>
+    BcSwipeableListItem: DefineComponent<BcSwipeableListItemProps & {
+      onAction?: (...args: any[]) => any
+      onSwipeLeft?: (...args: any[]) => any
+      onSwipeRight?: (...args: any[]) => any
+      'onUpdate:opened'?: (...args: any[]) => any
+    }>
     BcSwitcher: DefineComponent<BcSwitcherProps & {
       'onUpdate:checked'?: (...args: any[]) => any
     }>
@@ -5274,6 +5331,8 @@ export declare const BcStepperStep: GlobalComponents['BcStepperStep']
 export declare const BcStompBox: GlobalComponents['BcStompBox']
 export declare const BcSvgIcon: GlobalComponents['BcSvgIcon']
 export declare const BcSvgMap: GlobalComponents['BcSvgMap']
+export declare const BcSwipeableList: GlobalComponents['BcSwipeableList']
+export declare const BcSwipeableListItem: GlobalComponents['BcSwipeableListItem']
 export declare const BcSwitcher: GlobalComponents['BcSwitcher']
 export declare const BcSystemBar: GlobalComponents['BcSystemBar']
 export declare const BcTableLayout: GlobalComponents['BcTableLayout']

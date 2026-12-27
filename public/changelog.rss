@@ -8,6 +8,13 @@
     <language>en-us</language>
     <lastBuildDate>Sun, 27 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
+      <title>Becquerel UI 3.39.0</title>
+      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-39-0</link>
+      <guid isPermaLink="false">bcq-ui-3.39.0</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/swipeable-list/">bc-swipeable-list</a></strong>: new component, a <a href="https://bcq-ui.brandcompete.com/ui/list/">bc-list</a> whose items are swiped left or right to show actions (color, icon, label, variant), with touch, mouse, trackpad or keyboard; an event per direction, full-swipe, disabled and inert items, and removed items collapse</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/carousel/">bc-carousel</a></strong>: content with swipes of its own (a <a href="https://bcq-ui.brandcompete.com/ui/swipeable-list/">bc-swipeable-list</a>, another carousel, anything with data-no-swipe) no longer moves the slides too, also in swipeable <a href="https://bcq-ui.brandcompete.com/ui/tabs/">bc-tabs</a></li></ul>]]></description>
+    </item>
+    <item>
       <title>Becquerel UI 3.38.0</title>
       <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-38-0</link>
       <guid isPermaLink="false">bcq-ui-3.38.0</guid>
@@ -139,13 +146,6 @@
       <guid isPermaLink="false">bcq-ui-3.24.2</guid>
       <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
       <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/avatar-group/">bc-avatar-group</a></strong>: avatars past the limit stay hidden when they re-render (e.g. after a color change), and the &quot;+&quot; count follows avatars added or removed</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/sparklines/">bc-sparklines</a></strong>: redraws when any prop changes (color, stroke-width), keeps decimal values, and draws an evenly thick line: stroke-width is now in pixels (default 2)</li></ul>]]></description>
-    </item>
-    <item>
-      <title>Becquerel UI 3.24.1</title>
-      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-24-1</link>
-      <guid isPermaLink="false">bcq-ui-3.24.1</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/tabs/">bc-tabs</a></strong>: tabs that don&#39;t fit now scroll sideways between arrow buttons instead of truncating their labels (new scrollable prop, on by default; also previous-icon, next-icon and labels), and the selected tab is scrolled into view; horizontal tabs can go below the panels (placement=&quot;bottom&quot;)</li><li><strong><a href="https://bcq-ui.brandcompete.com/forms/text-field/">bc-text-field</a></strong>: new strength-meter prop, a gradient bar that grows from red to green as a new password gets stronger, with its level as text (a built-in estimate without dependencies, or your own strength function; strength-colors, strength-change event), and caps-lock-warning, a hint while Caps Lock is on</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/color-picker/">bc-color-picker</a></strong>: the format dropdown is disabled when there is only one format to choose from (formats)</li><li><strong><a href="https://bcq-ui.brandcompete.com/forms/dropdown/">bc-dropdown</a></strong>: a disabled dropdown is now aria-disabled, so screen readers say so</li><li><strong>Validation</strong>: new minStrength rule, requiring a password strength level (the same estimate as the text field&#39;s strength meter)</li></ul>]]></description>
     </item>
   </channel>
 </rss>

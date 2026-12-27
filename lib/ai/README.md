@@ -1,6 +1,6 @@
-# Becquerel UI 3.38.0: reference for AI coding assistants
+# Becquerel UI 3.39.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 149 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 151 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -181,6 +181,7 @@ app.use(BcqUi)
 - [Stepper](stepper.md) `bc-stepper`, `bc-stepper-step`: The `stepper` component guides users through a process one step at a time: sign-ups, checkouts, setup wizards or long forms split into parts.
 - [SVG Icon](svg-icon.md) `bc-svg-icon`: Our `svg-icon` is a lightweight component designed to render icons from SVG sprites efficiently.
 - [SVG Map](svg-map.md) `bc-svg-map`: An interactive SVG map of countries, states or regions, with selection, zoom and values.
+- [Swipeable List](swipeable-list.md) `bc-swipeable-list`, `bc-swipeable-list-item`: The `swipeable-list` component is a list whose items move aside when swiped left or right, each direction with its own event and its own actions: one or several, with a color,…
 - [System Bar](system-bar.md) `bc-system-bar`: The `system-bar` component draws the chrome of a window or a phone for mockups, screenshots and prototypes: the macOS window bar with its traffic lights, a Windows title bar with…
 - [Tabs](tabs.md) `bc-tabs`, `bc-tabs-panel`: A `tabs` component is a user interface element that organizes content into multiple sections, allowing users to switch between them without leaving the page.
 - [Terminal](terminal.md) `bc-terminal`: The `terminal` component shows shell commands and their output in a terminal window, for install instructions, tutorials and landing pages.

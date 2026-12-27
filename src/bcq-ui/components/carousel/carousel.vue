@@ -643,6 +643,10 @@ export default {
       if (!this.canSwipe || this.press || ($event.pointerType === 'mouse' && (!this.mouseDrag || $event.button !== 0)) || $event.target.closest(`.${this.baseCss}-arrow, .${this.baseCss}-controls, ${EDITABLE}`)) {
         return
       }
+      // content with swipes of its own (bc-swipeable-list, another carousel)
+      if ($event.target.closest('[data-no-swipe]') !== this.$refs.viewport) {
+        return
+      }
       this.press = {
         pointerId: $event.pointerId,
         x: $event.clientX,

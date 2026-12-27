@@ -212,6 +212,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `status-dot.md`: `<bc-status-dot>`, `<bc-avatar>` status
 - `stepper.md`: `<bc-stepper>`, `<bc-stepper-step>`
 - `svg-map.md`: `<bc-svg-map>` (maps from the svg-maps packages, loaded from a CDN)
+- `swipeable-list.md`: `<bc-swipeable-list>`, `<bc-swipeable-list-item>`
 - `system-bar.md`: `<bc-system-bar>`
 - `tabs.md`: `<bc-tabs>`, `<bc-tabs-panel>`
 - `terminal.md`: `<bc-terminal>`

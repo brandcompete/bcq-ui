@@ -108,6 +108,7 @@ const PageBcStatusDot = () => import('../pages/ui/status-dot.vue')
 const PageBcStepper = () => import('../pages/ui/stepper.vue')
 const PageBcSvgIcon = () => import('../pages/ui/svg-icon.vue')
 const PageBcSvgMap = () => import('../pages/ui/svg-map.vue')
+const PageBcSwipeableList = () => import('../pages/ui/swipeable-list.vue')
 const PageBcSystemBar = () => import('../pages/ui/system-bar.vue')
 const PageBcTabs = () => import('../pages/ui/tabs.vue')
 const PageBcTerminal = () => import('../pages/ui/terminal.vue')
@@ -1077,6 +1078,14 @@ const routes = [{
   icon: 'map-outline',
   name: 'PageBcSvgMap',
   meta: meta.svgMap
+}, {
+  path: '/ui/swipeable-list',
+  component: PageBcSwipeableList,
+  render: true,
+  category: 'ui',
+  icon: 'gesture-swipe-horizontal',
+  name: 'PageBcSwipeableList',
+  meta: meta.swipeableList
 }, {
   path: '/ui/system-bar',
   component: PageBcSystemBar,

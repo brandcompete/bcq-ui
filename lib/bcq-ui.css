@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.38.0
+ * Becquerel UI for Vue 3 v3.39.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -17113,6 +17113,173 @@ to
 .bc-svg-map .bc-svg-map-spinner
   {
     animation-duration: 2.4s;
+}
+}
+
+/* bc-list draws its divider on the bc-list-item, here the only one in its own table */
+.bc-list.bc-list-divider .bc-swipeable-list-item:not(:last-child)
+{
+  border-bottom: solid 1px var(--border-color-light);
+}
+.bc-app-theme-dark .bc-list.bc-list-divider .bc-swipeable-list-item:not(:last-child)
+{
+  border-bottom-color: var(--border-color-dark);
+}
+
+.bc-swipeable-list-item
+{
+  --bc-swipeable-list-item-action-width: 5rem;
+  --bc-swipeable-list-item-gap: .75rem;
+}
+
+/* clip, not hidden: focusing an action outside the item must not scroll it. the grid row collapses removed items */
+.bc-swipeable-list-item .bc-swipeable-list-item-viewport
+{
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr;
+  overflow: hidden;
+  overflow: clip;
+}
+
+/* sideways moves belong to the item, the page keeps scrolling up and down */
+.bc-swipeable-list-item.bc-swipeable-list-item-swipeable .bc-swipeable-list-item-viewport
+{
+  touch-action: pan-y pinch-zoom;
+}
+.bc-swipeable-list-item .bc-swipeable-list-item-track
+{
+  position: relative;
+  min-height: 0;
+  transition: transform .25s ease;
+}
+.bc-swipeable-list-item.bc-swipeable-list-item-dragging .bc-swipeable-list-item-track
+{
+  transition: none;
+  user-select: none;
+}
+.bc-swipeable-list-item .bc-swipeable-list-item-content
+{
+  outline: none;
+}
+
+/* see centerLines() */
+.bc-swipeable-list-item .bc-list-item-content-title,
+.bc-swipeable-list-item .bc-list-item-content-sub-title
+{
+  transition: transform .25s ease;
+}
+
+/* as wide as the item, so the outermost action fills whatever a swipe uncovers */
+.bc-swipeable-list-item .bc-swipeable-list-item-actions
+{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+}
+.bc-swipeable-list-item .bc-swipeable-list-item-actions-right
+{
+  right: calc(100% + var(--bc-swipeable-list-item-gap));
+  justify-content: flex-end;
+}
+.bc-swipeable-list-item .bc-swipeable-list-item-actions-left
+{
+  left: calc(100% + var(--bc-swipeable-list-item-gap));
+}
+.bc-swipeable-list-item .bc-swipeable-list-item-action
+{
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  overflow: hidden;
+  max-width: 100%;
+}
+.bc-swipeable-list-item .bc-swipeable-list-item-actions-right .bc-swipeable-list-item-action:first-child
+{
+  flex-grow: 1;
+  justify-content: flex-end;
+}
+.bc-swipeable-list-item .bc-swipeable-list-item-actions-left .bc-swipeable-list-item-action:last-child
+{
+  flex-grow: 1;
+  justify-content: flex-start;
+}
+.bc-swipeable-list-item .bc-swipeable-list-item-action-bordered
+{
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.bc-swipeable-list-item .bc-swipeable-list-item-action-inner
+{
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .125rem;
+  box-sizing: border-box;
+  min-width: var(--bc-swipeable-list-item-action-width);
+  max-width: 10rem;
+  padding: .25rem .5rem;
+  text-align: center;
+}
+
+/* a full swipe about to run the outermost action: it takes the others' place */
+.bc-swipeable-list-item .bc-swipeable-list-item-actions-right.bc-swipeable-list-item-actions-armed .bc-swipeable-list-item-action:not(:first-child),
+.bc-swipeable-list-item .bc-swipeable-list-item-actions-left.bc-swipeable-list-item-actions-armed .bc-swipeable-list-item-action:not(:last-child)
+{
+  max-width: 0;
+}
+
+/* inset: the item clips what is around it */
+.bc-swipeable-list-item .bc-swipeable-list-item-action:focus-visible,
+.bc-swipeable-list-item .bc-swipeable-list-item-content:focus-visible
+{
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* added and removed items (the list is their transition group, which reads the length from the item itself) */
+.bc-swipeable-list-item.bc-swipeable-list-item-enter-active,
+.bc-swipeable-list-item.bc-swipeable-list-item-leave-active
+{
+  transition: opacity .25s ease;
+}
+.bc-swipeable-list-item.bc-swipeable-list-item-enter-active .bc-swipeable-list-item-viewport,
+.bc-swipeable-list-item.bc-swipeable-list-item-leave-active .bc-swipeable-list-item-viewport
+{
+  transition: grid-template-rows .25s ease;
+}
+.bc-swipeable-list-item.bc-swipeable-list-item-leave-active
+{
+  pointer-events: none;
+}
+.bc-swipeable-list-item.bc-swipeable-list-item-enter-from,
+.bc-swipeable-list-item.bc-swipeable-list-item-leave-to
+{
+  opacity: 0;
+}
+.bc-swipeable-list-item.bc-swipeable-list-item-enter-from .bc-swipeable-list-item-viewport,
+.bc-swipeable-list-item.bc-swipeable-list-item-leave-to .bc-swipeable-list-item-viewport
+{
+  grid-template-rows: 0fr;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-swipeable-list-item .bc-swipeable-list-item-track,
+  .bc-swipeable-list-item .bc-list-item-content-title,
+  .bc-swipeable-list-item .bc-list-item-content-sub-title,
+  .bc-swipeable-list-item.bc-swipeable-list-item-enter-active,
+  .bc-swipeable-list-item.bc-swipeable-list-item-leave-active,
+  .bc-swipeable-list-item.bc-swipeable-list-item-enter-active .bc-swipeable-list-item-viewport,
+  .bc-swipeable-list-item.bc-swipeable-list-item-leave-active .bc-swipeable-list-item-viewport
+  {
+    transition: none;
 }
 }
 

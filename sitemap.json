@@ -98,6 +98,7 @@
   "/ui/stepper",
   "/ui/svg-icon",
   "/ui/svg-map",
+  "/ui/swipeable-list",
   "/ui/system-bar",
   "/ui/tabs",
   "/ui/terminal",

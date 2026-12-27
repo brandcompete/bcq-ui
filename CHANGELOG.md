@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.39.0] - 2026-12-27
+
+* bc-swipeable-list: new component, a bc-list whose items are swiped left or right to show actions (color, icon, label, variant), with touch, mouse, trackpad or keyboard; an event per direction, full-swipe, disabled and inert items, and removed items collapse
+* bc-carousel: content with swipes of its own (a bc-swipeable-list, another carousel, anything with data-no-swipe) no longer moves the slides too, also in swipeable bc-tabs
+
 ## [3.38.0] - 2026-12-27
 
 * bc-transfer: new component, two lists to move items between (a dual listbox): checkboxes with select all, search, a maximum, a reorderable target list, an item slot, full keyboard control and form validation; the lists stack in narrow places

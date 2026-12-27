@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.38.0",
+  "version": "3.39.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -8875,7 +8875,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcList"
           },
-          "description": "Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The <code>list</code> component is used to display information. It can contain <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icons</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/divider/\">divider</a>, sub-titles and much more.",
+          "description": "Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The <code>list</code> component is used to display information. It can contain <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icons</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/divider/\">divider</a>, sub-titles and much more. For items with actions behind a swipe, use the <a href=\"https://bcq-ui.brandcompete.com/ui/swipeable-list/\">swipeable list</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/list/",
           "props": [
             {
@@ -8933,7 +8933,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcListItem"
           },
-          "description": "Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The <code>list</code> component is used to display information. It can contain <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icons</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/divider/\">divider</a>, sub-titles and much more.",
+          "description": "Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The <code>list</code> component is used to display information. It can contain <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icons</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/divider/\">divider</a>, sub-titles and much more. For items with actions behind a swipe, use the <a href=\"https://bcq-ui.brandcompete.com/ui/swipeable-list/\">swipeable list</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/list/",
           "props": [
             {
@@ -8978,7 +8978,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcListItemContent"
           },
-          "description": "Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The <code>list</code> component is used to display information. It can contain <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icons</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/divider/\">divider</a>, sub-titles and much more.",
+          "description": "Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The <code>list</code> component is used to display information. It can contain <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icons</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/divider/\">divider</a>, sub-titles and much more. For items with actions behind a swipe, use the <a href=\"https://bcq-ui.brandcompete.com/ui/swipeable-list/\">swipeable list</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/list/",
           "props": [
             {
@@ -9001,7 +9001,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcListItemContentSubTitle"
           },
-          "description": "Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The <code>list</code> component is used to display information. It can contain <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icons</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/divider/\">divider</a>, sub-titles and much more.",
+          "description": "Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The <code>list</code> component is used to display information. It can contain <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icons</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/divider/\">divider</a>, sub-titles and much more. For items with actions behind a swipe, use the <a href=\"https://bcq-ui.brandcompete.com/ui/swipeable-list/\">swipeable list</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/list/",
           "props": [
             {
@@ -9036,7 +9036,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcListItemContentTitle"
           },
-          "description": "Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The <code>list</code> component is used to display information. It can contain <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icons</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/divider/\">divider</a>, sub-titles and much more.",
+          "description": "Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The <code>list</code> component is used to display information. It can contain <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icons</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/divider/\">divider</a>, sub-titles and much more. For items with actions behind a swipe, use the <a href=\"https://bcq-ui.brandcompete.com/ui/swipeable-list/\">swipeable list</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/list/",
           "props": [
             {
@@ -9071,7 +9071,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcListItemIcon"
           },
-          "description": "Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The <code>list</code> component is used to display information. It can contain <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icons</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/divider/\">divider</a>, sub-titles and much more.",
+          "description": "Lists present content in a way that makes it easy to identify a specific item in a collection. They provide consistent styling for organizing groups of text and images. The <code>list</code> component is used to display information. It can contain <a href=\"https://bcq-ui.brandcompete.com/ui/icon/\">icons</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/divider/\">divider</a>, sub-titles and much more. For items with actions behind a swipe, use the <a href=\"https://bcq-ui.brandcompete.com/ui/swipeable-list/\">swipeable list</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/list/",
           "props": [
             {
@@ -14949,6 +14949,222 @@
             {
               "name": "attribution",
               "description": "Content of the bottom corner, replacing <code>attribution</code>"
+            }
+          ]
+        },
+        {
+          "name": "BcSwipeableList",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcSwipeableList"
+          },
+          "description": "The <code>swipeable-list</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is a <a href=\"https://bcq-ui.brandcompete.com/ui/list/\">list</a> whose items move aside when swiped left or right, each direction with its own event and its own actions: one or several, with a color, icon, label and variant. It works with touch, the mouse, a trackpad and the keyboard, and a full swipe can run the outermost action at once. The items take everything a <code>list-item</code> does (icons, titles, links), and the sidebars of the <a href=\"https://bcq-ui.brandcompete.com/content/layout/\">layout</a> stay put while an item is swiped.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/swipeable-list/",
+          "props": [
+            {
+              "name": "clickable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Apply <code>cursor-pointer</code> class to the root element"
+            },
+            {
+              "name": "close-on-action",
+              "type": "boolean",
+              "default": "true",
+              "description": "Hides an item's actions once one was clicked"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled: no item can be swiped"
+            },
+            {
+              "name": "divider",
+              "type": "boolean",
+              "default": "false",
+              "description": "Render divider between list items"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'none'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>shadow</a> utility CSS classes"
+            },
+            {
+              "name": "full-swipe",
+              "type": "boolean",
+              "default": "false",
+              "description": "Swiping an item over more than 60% of its width runs the outermost action on release. The item then slides out, and comes back unless your <code>action</code> listener removes it. Not with a trackpad, whose momentum would run it by accident"
+            },
+            {
+              "name": "hoverable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Apply CSS hover classes to the list items"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the component without a visual clue"
+            },
+            {
+              "name": "max-height",
+              "type": "string",
+              "description": "Apply CSS <code>max-height</code> and <code>overflow: auto</code> to the root element"
+            },
+            {
+              "name": "mouse-drag",
+              "type": "boolean",
+              "default": "true",
+              "description": "Swiping with the mouse; <code>false</code> leaves it to touch, pens, trackpads and the keyboard"
+            },
+            {
+              "name": "swipe-left",
+              "type": [
+                "Record<string, any>",
+                "any[]"
+              ],
+              "default": "null",
+              "description": "The action(s) shown by swiping an item to the left, at its right side: <code>{ label, icon, color, variant, disabled, title, iconProvider }</code>, plus any keys of your own (e.g. a <code>name</code>), or an array of them, the outermost first. <code>color</code> is one of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a> (default <code>'primary'</code>), <code>variant</code> <code>'solid'</code> (default), <code>'soft'</code>, <code>'outline'</code> or <code>'ghost'</code>; an action without a label needs a <code>title</code>, its name for screen readers"
+            },
+            {
+              "name": "swipe-right",
+              "type": [
+                "Record<string, any>",
+                "any[]"
+              ],
+              "default": "null",
+              "description": "The action(s) shown by swiping an item to the right, at its left side; like <code>swipe-left</code>"
+            },
+            {
+              "name": "trackpad-swipe",
+              "type": "boolean",
+              "default": "true",
+              "description": "Swiping with two fingers on a trackpad (or <code>Shift</code> and the mouse wheel)"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "action",
+                "description": "Emitted when an action of any item is clicked or run by a full swipe: <code>{ value, direction, action, full }</code>, with the item's <code>value</code>, the action object and <code>full</code> for a full swipe"
+              },
+              {
+                "name": "swipe-left",
+                "description": "Emitted when an item was swiped to the left far enough to show its actions: <code>{ value, direction, full }</code>. Not for actions shown with the keyboard, <code>opened</code> or <code>open()</code>"
+              },
+              {
+                "name": "swipe-right",
+                "description": "The same for a swipe to the right"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "The items: <code>&lt;bc-swipeable-list-item&gt;</code>s with a <code>key</code>. Plain <code>&lt;bc-list-item&gt;</code>s work too, without swiping"
+            }
+          ]
+        },
+        {
+          "name": "BcSwipeableListItem",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcSwipeableListItem"
+          },
+          "description": "The <code>swipeable-list</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is a <a href=\"https://bcq-ui.brandcompete.com/ui/list/\">list</a> whose items move aside when swiped left or right, each direction with its own event and its own actions: one or several, with a color, icon, label and variant. It works with touch, the mouse, a trackpad and the keyboard, and a full swipe can run the outermost action at once. The items take everything a <code>list-item</code> does (icons, titles, links), and the sidebars of the <a href=\"https://bcq-ui.brandcompete.com/content/layout/\">layout</a> stay put while an item is swiped.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/swipeable-list/",
+          "props": [
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the item to disabled: it can't be swiped, clicked or focused"
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "description": "HTML <code>href</code> attribute if the <code>tag</code> prop is <code>'a'</code>"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the item without a visual clue"
+            },
+            {
+              "name": "opened",
+              "type": "string",
+              "default": "''",
+              "description": "The direction whose actions are shown: <code>'left'</code>, <code>'right'</code> or <code>''</code>. They hide by swiping back, clicking the item or anything outside of it, <code>Escape</code>, or opening another item"
+            },
+            {
+              "name": "swipe-left",
+              "type": [
+                "Record<string, any>",
+                "any[]",
+                "boolean"
+              ],
+              "default": "null",
+              "description": "The item's own action(s) instead of the list's <code>swipe-left</code>; <code>false</code> for none"
+            },
+            {
+              "name": "swipe-right",
+              "type": [
+                "Record<string, any>",
+                "any[]",
+                "boolean"
+              ],
+              "default": "null",
+              "description": "The item's own action(s) instead of the list's <code>swipe-right</code>; <code>false</code> for none"
+            },
+            {
+              "name": "tag",
+              "type": "string",
+              "default": "'div'",
+              "description": "HTML tag of the <code>&lt;bc-list-item&gt;</code>, e.g. <code>'a'</code> or <code>'router-link'</code>; other attributes and listeners (<code>@click</code>) go to it too"
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "description": "Vue <code>to</code> prop if the <code>tag</code> prop is <code>'router-link'</code>"
+            },
+            {
+              "name": "value",
+              "type": [
+                "string",
+                "number",
+                "Record<string, any>"
+              ],
+              "description": "Identifies the item in the events, e.g. its id or the object itself"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "action",
+                "description": "Emitted when one of the item's actions is clicked or run by a full swipe: <code>{ value, direction, action, full }</code>"
+              },
+              {
+                "name": "swipe-left",
+                "description": "Emitted when the item was swiped to the left far enough to show its actions: <code>{ value, direction, full }</code>"
+              },
+              {
+                "name": "swipe-right",
+                "description": "The same for a swipe to the right"
+              },
+              {
+                "name": "update:opened",
+                "description": "Emitted on updating the <code>v-model:opened</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "The content of a <a href='https://bcq-ui.brandcompete.com/ui/list/'>list item</a>: <code>&lt;bc-list-item-icon&gt;</code>, <code>&lt;bc-list-item-content&gt;</code> with its title and sub-title. Slot props: <code>opened</code>, <code>open(direction)</code> and <code>close()</code>, e.g. for a button that shows the actions"
             }
           ]
         },

@@ -1,5 +1,5 @@
 {
-  "version": "3.38.0",
+  "version": "3.39.0",
   "site": "https://bcq-ui.brandcompete.com/",
   "pages": [
     {
@@ -1141,6 +1141,21 @@
       ],
       "summary": "An interactive SVG map of countries, states or regions, with selection, zoom and values.",
       "url": "https://bcq-ui.brandcompete.com/ui/svg-map/"
+    },
+    {
+      "file": "swipeable-list.md",
+      "title": "Swipeable List",
+      "category": "ui",
+      "tags": [
+        "data",
+        "actions"
+      ],
+      "components": [
+        "bc-swipeable-list",
+        "bc-swipeable-list-item"
+      ],
+      "summary": "The `swipeable-list` component is a list whose items move aside when swiped left or right, each direction with its own event and its own actions: one or several, with a color,…",
+      "url": "https://bcq-ui.brandcompete.com/ui/swipeable-list/"
     },
     {
       "file": "system-bar.md",

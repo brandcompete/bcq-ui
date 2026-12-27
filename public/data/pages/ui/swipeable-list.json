@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "pageTitle": "Swipeable List for Vue 3",
+    "tags": ["data", "actions"],
+    "keywords": [
+      "swipeable list",
+      "swipe to delete",
+      "swipe actions",
+      "slide actions",
+      "list",
+      "swipe left",
+      "swipe right",
+      "full swipe"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/swipeable-list.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/ui/swipeable-list.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "variant": [
+      "solid"
+    ],
+    "elevation": [
+      "none"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "fullSwipe": true,
+    "mouseDrag": true,
+    "trackpadSwipe": true,
+    "closeOnAction": true,
+    "divider": true,
+    "hoverable": false,
+    "messages": [
+      { "id": 1, "from": "Ada Novak", "subject": "The new landing page is ready for review", "time": "09:41", "icon": "email-outline" },
+      { "id": 2, "from": "Ben Fischer", "subject": "Invoice 2026-118", "time": "08:15", "icon": "email-outline" },
+      { "id": 3, "from": "Chloé Martin", "subject": "Lunch on Friday?", "time": "Yesterday", "icon": "email-open-outline" },
+      { "id": 4, "from": "David Okafor", "subject": "Disabled: it can't be swiped", "time": "Yesterday", "icon": "email-lock-outline", "disabled": true },
+      { "id": 5, "from": "Elena Rossi", "subject": "Inert: the same, without the disabled look", "time": "Monday", "icon": "email-open-outline", "inert": true }
+    ]
+  },
+  "documentation": {
+    "bc-swipeable-list": {
+      "props": {
+        "clickable": ["Boolean", false, false, "Apply <code>cursor-pointer</code> class to the root element"],
+        "close-on-action": ["Boolean", false, true, "Hides an item's actions once one was clicked"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled: no item can be swiped"],
+        "divider": ["Boolean", false, false, "Render divider between list items"],
+        "elevation": ["String", false, "'none'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
+        "full-swipe": ["Boolean", false, false, "Swiping an item over more than 60% of its width runs the outermost action on release. The item then slides out, and comes back unless your <code>action</code> listener removes it. Not with a trackpad, whose momentum would run it by accident"],
+        "hoverable": ["Boolean", false, false, "Apply CSS hover classes to the list items"],
+        "inert": ["Boolean", false, false, "Disables the component without a visual clue"],
+        "max-height": ["String", false, "undefined", "Apply CSS <code>max-height</code> and <code>overflow: auto</code> to the root element"],
+        "mouse-drag": ["Boolean", false, true, "Swiping with the mouse; <code>false</code> leaves it to touch, pens, trackpads and the keyboard"],
+        "swipe-left": ["Object|Array", false, "null", "The action(s) shown by swiping an item to the left, at its right side: <code>{ label, icon, color, variant, disabled, title, iconProvider }</code>, plus any keys of your own (e.g. a <code>name</code>), or an array of them, the outermost first. <code>color</code> is one of the <a href='/content/colors' v-link>UI colors</a> (default <code>'primary'</code>), <code>variant</code> <code>'solid'</code> (default), <code>'soft'</code>, <code>'outline'</code> or <code>'ghost'</code>; an action without a label needs a <code>title</code>, its name for screen readers"],
+        "swipe-right": ["Object|Array", false, "null", "The action(s) shown by swiping an item to the right, at its left side; like <code>swipe-left</code>"],
+        "trackpad-swipe": ["Boolean", false, true, "Swiping with two fingers on a trackpad (or <code>Shift</code> and the mouse wheel)"]
+      },
+      "slots": {
+        "default": ["The items: <code>&lt;bc-swipeable-list-item&gt;</code>s with a <code>key</code>. Plain <code>&lt;bc-list-item&gt;</code>s work too, without swiping"]
+      },
+      "events": {
+        "action": ["Object", "Emitted when an action of any item is clicked or run by a full swipe: <code>{ value, direction, action, full }</code>, with the item's <code>value</code>, the action object and <code>full</code> for a full swipe"],
+        "swipe-left": ["Object", "Emitted when an item was swiped to the left far enough to show its actions: <code>{ value, direction, full }</code>. Not for actions shown with the keyboard, <code>opened</code> or <code>open()</code>"],
+        "swipe-right": ["Object", "The same for a swipe to the right"]
+      },
+      "methods": {
+        "close()": ["undefined", "Hides the actions of the opened item (one at a time is open)"]
+      }
+    },
+    "bc-swipeable-list-item": {
+      "props": {
+        "<code>v-model:</code>opened": ["String", false, "''", "The direction whose actions are shown: <code>'left'</code>, <code>'right'</code> or <code>''</code>. They hide by swiping back, clicking the item or anything outside of it, <code>Escape</code>, or opening another item"],
+        "disabled": ["Boolean", false, false, "Sets the item to disabled: it can't be swiped, clicked or focused"],
+        "href": ["String", false, "undefined", "HTML <code>href</code> attribute if the <code>tag</code> prop is <code>'a'</code>"],
+        "inert": ["Boolean", false, false, "Disables the item without a visual clue"],
+        "swipe-left": ["Object|Array|Boolean", false, "null", "The item's own action(s) instead of the list's <code>swipe-left</code>; <code>false</code> for none"],
+        "swipe-right": ["Object|Array|Boolean", false, "null", "The item's own action(s) instead of the list's <code>swipe-right</code>; <code>false</code> for none"],
+        "tag": ["String", false, "'div'", "HTML tag of the <code>&lt;bc-list-item&gt;</code>, e.g. <code>'a'</code> or <code>'router-link'</code>; other attributes and listeners (<code>@click</code>) go to it too"],
+        "to": ["String", false, "undefined", "Vue <code>to</code> prop if the <code>tag</code> prop is <code>'router-link'</code>"],
+        "value": ["String|Number|Object", false, "undefined", "Identifies the item in the events, e.g. its id or the object itself"]
+      },
+      "slots": {
+        "default": ["The content of a <a href='/ui/list' v-link>list item</a>: <code>&lt;bc-list-item-icon&gt;</code>, <code>&lt;bc-list-item-content&gt;</code> with its title and sub-title. Slot props: <code>opened</code>, <code>open(direction)</code> and <code>close()</code>, e.g. for a button that shows the actions"]
+      },
+      "events": {
+        "action": ["Object", "Emitted when one of the item's actions is clicked or run by a full swipe: <code>{ value, direction, action, full }</code>"],
+        "default": ["Default" ,"Default JavaScript events, from the <code>&lt;bc-list-item&gt;</code>"],
+        "swipe-left": ["Object", "Emitted when the item was swiped to the left far enough to show its actions: <code>{ value, direction, full }</code>"],
+        "swipe-right": ["Object", "The same for a swipe to the right"],
+        "update:opened": ["String", "Emitted on updating the <code>v-model:opened</code>"]
+      },
+      "methods": {
+        "open(direction)": ["undefined", "Shows the actions of a swipe to the <code>'left'</code> or <code>'right'</code>"],
+        "close()": ["undefined", "Hides the actions"]
+      }
+    }
+  }
+}
