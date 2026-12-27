@@ -1,6 +1,6 @@
-# Becquerel UI 3.37.1: reference for AI coding assistants
+# Becquerel UI 3.38.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 146 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 149 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -192,6 +192,7 @@ app.use(BcqUi)
 - [Treeview](treeview.md) `bc-treeview`: The `treeview` component shows nested data such as folders and files as a tree that opens and closes.
 - [Video](vid.md) `bc-vid`: A component that makes easy the seamless embedding of videos from multiple sources such as YouTube, Vimeo, Facebook or self-hosted files.
 - [Video Player](video-player.md) `bc-video-player`: The `video-player` component plays self-hosted videos with controls of its own: play/pause, skip back and forward, a seeker with chapter marks, time, volume, captions, a settings…
+- [Watermark](watermark.md) `bc-watermark`: The `watermark` component repeats a text or a logo over content: "Confidential", "Draft", or the name of the person looking.
 
 ### Form elements
 
@@ -205,6 +206,7 @@ app.use(BcqUi)
 - [Dropdown](dropdown.md) `bc-dropdown`: The `dropdown` component is used for collecting user provided information from a list of options, allowing single or multiple selection, filtering and much more.
 - [Rich Text Editor (WYSIWYG)](editor.md) `bc-editor`: The `editor` form component is a rich text (WYSIWYG) editor without dependencies.
 - [Fieldset](fieldset.md) `bc-fieldset`: The `fieldset` component groups related form fields into a section with a title, built on the native `<fieldset>` and `<legend>`, so screen readers announce the group by its name…
+- [Inline Edit](inline-edit.md) `bc-inline-edit`: The `inline-edit` component shows a value as text and turns it into a field when clicked: Enter or leaving the field saves, Escape cancels.
 - [Knob](knob.md) `bc-knob`: The `knob` component is a rotary control for values in a range, such as volume, gain or a thermostat.
 - [Mention](mention.md) `bc-mention`: The `mention` component adds @mentions to a text field, single-line or `multiline`: typing the trigger opens a menu of names right at the caret, filtered as the user goes on…
 - [Number Field](number-field.md) `bc-number-field`: `Number Field` is a form component for numbers: quantities, prices, percentages and measurements.
@@ -220,6 +222,7 @@ app.use(BcqUi)
 - [Switcher](switcher.md) `bc-switcher`: The `switcher` is an on/off selection control component, similar to the checkbox, allowing users to toggle a single option.
 - [Text Field](text-field.md) `bc-text-field`: Our `bc-text-field component` is an HTML input/textarea on steroids, designed to handle almost any text-entry scenario with a single, consistent API.
 - [Time Picker](time-picker.md) `bc-time-picker`: The `time-picker` component is a text field that opens a clock face, or scrollable columns for hours, minutes and optionally seconds with `view="columns"`, in a popover, bound…
+- [Transfer](transfer.md) `bc-transfer`: The `transfer` component (also known as a dual listbox or pick list) shows two lists side by side and moves items from one to the other: check some and use the buttons, double…
 - [Tree Select](tree-select.md) `bc-tree-select`: `Tree Select` is a form component for choosing from a hierarchy: a category, a location, a team member or a folder.
 - [Upload](upload.md) `bc-upload`: The `upload` component picks files with a button or a drop zone they can be dragged onto (folders too) or pasted into, and lists them with image thumbnails or icons by type, as a…
 

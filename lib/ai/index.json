@@ -1,5 +1,5 @@
 {
-  "version": "3.37.1",
+  "version": "3.38.0",
   "site": "https://bcq-ui.brandcompete.com/",
   "pages": [
     {
@@ -1292,6 +1292,19 @@
       "url": "https://bcq-ui.brandcompete.com/ui/video-player/"
     },
     {
+      "file": "watermark.md",
+      "title": "Watermark",
+      "category": "ui",
+      "tags": [
+        "styling"
+      ],
+      "components": [
+        "bc-watermark"
+      ],
+      "summary": "The `watermark` component repeats a text or a logo over content: \"Confidential\", \"Draft\", or the name of the person looking.",
+      "url": "https://bcq-ui.brandcompete.com/ui/watermark/"
+    },
+    {
       "file": "async-form.md",
       "title": "Async Form",
       "category": "forms",
@@ -1424,6 +1437,19 @@
       ],
       "summary": "The `fieldset` component groups related form fields into a section with a title, built on the native `<fieldset>` and `<legend>`, so screen readers announce the group by its name…",
       "url": "https://bcq-ui.brandcompete.com/forms/fieldset/"
+    },
+    {
+      "file": "inline-edit.md",
+      "title": "Inline Edit",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-inline-edit"
+      ],
+      "summary": "The `inline-edit` component shows a value as text and turns it into a field when clicked: Enter or leaving the field saves, Escape cancels.",
+      "url": "https://bcq-ui.brandcompete.com/forms/inline-edit/"
     },
     {
       "file": "knob.md",
@@ -1624,6 +1650,19 @@
       ],
       "summary": "The `time-picker` component is a text field that opens a clock face, or scrollable columns for hours, minutes and optionally seconds with `view=\"columns\"`, in a popover, bound…",
       "url": "https://bcq-ui.brandcompete.com/forms/time-picker/"
+    },
+    {
+      "file": "transfer.md",
+      "title": "Transfer",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-transfer"
+      ],
+      "summary": "The `transfer` component (also known as a dual listbox or pick list) shows two lists side by side and moves items from one to the other: check some and use the buttons, double…",
+      "url": "https://bcq-ui.brandcompete.com/forms/transfer/"
     },
     {
       "file": "tree-select.md",

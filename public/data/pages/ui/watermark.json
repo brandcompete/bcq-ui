@@ -1,0 +1,77 @@
+{
+  "meta": {
+    "pageTitle": "Watermark for Vue 3",
+    "tags": ["styling"],
+    "keywords": [
+      "watermark",
+      "confidential",
+      "draft",
+      "stamp",
+      "print",
+      "overlay"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/watermark.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/watermark.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "text": "Becquerel UI",
+    "color": [
+      "primary"
+    ],
+    "size": [
+      "xl"
+    ],
+    "opacity": 0.12,
+    "rotate": -22,
+    "gap": 80,
+    "staggered": true,
+    "page": false,
+    "photos": [
+      { "src": "/images/guitars/strandberg-boden-prog-7/image-01.jpg", "alt": "A Strandberg Boden Prog 7 guitar" },
+      { "src": "/images/guitars/aurellia-egotalker-iii/image-02.jpg", "alt": "An Aurellia Egotalker III guitar" }
+    ],
+    "image": "/images/icons/logo.svg"
+  },
+  "documentation": {
+    "bc-watermark": {
+      "props": {
+        "color": ["String", false, "'primary'", "Color of the text. One of the <a href='/content/colors' v-link>UI colors</a>"],
+        "font-weight": ["String", false, "'semibold'", "One of the font weight <a href='/content/typography' v-link>typography</a> CSS classes"],
+        "gap": ["Number | Array", false, 80, "Pixels between the marks, or <code>[horizontal, vertical]</code>"],
+        "image": ["String", false, "undefined", "URL of an image, e.g. a logo, shown above the text or alone; any origin works"],
+        "image-height": ["Number", false, 40, "Height of the image in pixels; the image keeps its proportions inside this box"],
+        "image-width": ["Number", false, 120, "Width of the image in pixels"],
+        "opacity": ["Number", false, 0.12, "Opacity of the watermark, from 0 to 1"],
+        "page": ["Boolean", false, false, "Covers the whole window, above everything including dialogs, and is repeated on every printed page"],
+        "rotate": ["Number", false, -22, "Angle in degrees"],
+        "size": ["String", false, "'xl'", "Font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "staggered": ["Boolean", false, true, "Shifts every second row by half a mark"],
+        "target": ["String", false, "undefined", "CSS selector of an element to cover, instead of wrapping content in the slot"],
+        "teleport-to": ["String | Boolean", false, "'.bc-app'", "Selector of the element a <code>page</code> watermark is moved into, so no parent can cover it; <code>false</code> leaves it in place"],
+        "text": ["String | Array", false, "undefined", "The text; for several lines, an array or a text with line breaks"],
+        "z-index": ["Number", false, "undefined", "Its <code>z-index</code>; by default 1, and 9999 with <code>page</code>"]
+      },
+      "slots": {
+        "default": ["The content under the watermark. Without it (and without <code>target</code> or <code>page</code>), the watermark covers its parent element"]
+      },
+      "events": {},
+      "methods": {}
+    }
+  }
+}

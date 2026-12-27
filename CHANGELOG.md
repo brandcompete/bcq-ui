@@ -1,7 +1,10 @@
 # Changelog
 
-## [3.37.1] - 2026-12-26
+## [3.38.0] - 2026-12-27
 
+* bc-transfer: new component, two lists to move items between (a dual listbox): checkboxes with select all, search, a maximum, a reorderable target list, an item slot, full keyboard control and form validation; the lists stack in narrow places
+* bc-inline-edit: new component, a text that turns into a field when clicked: Enter or leaving saves, Escape cancels; with rules, a save function for servers, several lines and a slot for other fields
+* bc-watermark: new component, a repeated text or logo (Confidential, Draft, a name) over its content, an existing element or the whole page, sharp at any zoom and also in print
 * bc-audio-player: new appearance prop for skins: default, or winamp, the look of the classic desktop player (a beveled body, a green screen with the time and a moving spectrum, gray buttons, a black playlist)
 * bc-video-player: the youtube prop became appearance="youtube" (default or youtube), so more skins can follow; replace youtube with appearance="youtube"
 * bc-app: scrollbars follow the light and dark theme in browsers that support scrollbar-color; change them with the new --scrollbar-thumb-light, --scrollbar-thumb-dark, --scrollbar-track-light and --scrollbar-track-dark variables

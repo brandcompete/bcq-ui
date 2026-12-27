@@ -109,6 +109,7 @@
   "/ui/treeview",
   "/ui/vid",
   "/ui/video-player",
+  "/ui/watermark",
 
   "/forms",
   "/forms/async-form",
@@ -121,6 +122,7 @@
   "/forms/dropdown",
   "/forms/editor",
   "/forms/fieldset",
+  "/forms/inline-edit",
   "/forms/knob",
   "/forms/mention",
   "/forms/number-field",
@@ -136,6 +138,7 @@
   "/forms/switcher",
   "/forms/text-field",
   "/forms/time-picker",
+  "/forms/transfer",
   "/forms/tree-select",
   "/forms/upload",
 

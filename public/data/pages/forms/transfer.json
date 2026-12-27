@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "pageTitle": "Transfer for Vue 3",
+    "tags": ["inputs"],
+    "keywords": [
+      "transfer",
+      "transfer list",
+      "dual listbox",
+      "pick list",
+      "shuttle",
+      "move items between lists"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "validationDescription": "The rules check the array of values in the target list, here at least two (<code>required</code>, then <code>minItems</code>: like the other built-in rules, <code>minItems</code> lets an empty value through).",
+    "validationCode": "/code/transfer-validation.md",
+    "codeFiles": [{
+      "uri": "/code/transfer.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": ["mb-4"]
+    }, {
+      "uri": "/examples/forms/transfer.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "model:value": [
+      "name",
+      "email",
+      "department"
+    ],
+    "labels": {
+      "source": "Available columns",
+      "target": "Shown columns"
+    },
+    "color": [
+      "primary"
+    ],
+    "size": [
+      "sm"
+    ],
+    "max": [
+      "no max"
+    ],
+    "maxOptions": [
+      "no max",
+      "4",
+      "6"
+    ],
+    "filterable": true,
+    "reorderable": true,
+    "selectAll": true,
+    "vertical": false,
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "columns": [
+      { "value": "name", "label": "Name" },
+      { "value": "email", "label": "Email" },
+      { "value": "phone", "label": "Phone" },
+      { "value": "department", "label": "Department" },
+      { "value": "manager", "label": "Manager" },
+      { "value": "location", "label": "Location" },
+      { "value": "start-date", "label": "Start date" },
+      { "value": "contract", "label": "Contract" },
+      { "value": "salary", "label": "Salary (no access)", "disabled": true },
+      { "value": "vacation", "label": "Vacation days" },
+      { "value": "birthday", "label": "Birthday" }
+    ],
+    "team": [
+      3
+    ],
+    "people": [
+      { "value": 1, "label": "Ada Novak", "description": "Design", "initials": "AN" },
+      { "value": 2, "label": "Ben Fischer", "description": "Development", "initials": "BF" },
+      { "value": 3, "label": "Chloé Martin", "description": "Product", "initials": "CM" },
+      { "value": 4, "label": "David Okafor", "description": "Development", "initials": "DO" },
+      { "value": 5, "label": "Elena Rossi", "description": "Marketing", "initials": "ER" }
+    ]
+  },
+  "documentation": {
+    "bc-transfer": {
+      "props": {
+        "<code>v-model:</code>value": ["Array", false, "[]", "The values of the items in the target list, in its order. Added items go to its end; values no item has are kept"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>: the buttons, the checked items and the focus"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "error": ["Boolean", false, false, "Marks the field invalid"],
+        "filterable": ["Boolean", false, false, "Adds a search field to each list, matching labels and descriptions without case and accents. Select all then means the items shown; checked items stay checked while hidden and are moved too"],
+        "height": ["String", false, "'16rem'", "CSS height of each list"],
+        "hint": ["String", false, "undefined", "A text below the lists, replaced by a failed rule's message"],
+        "icon-add": ["String", false, "'chevron-right'", "Icon of the button adding the checked items; turned to point down when the lists are stacked"],
+        "icon-checked": ["String", false, "'checkbox-marked-outline'", "Icon of a checked item"],
+        "icon-down": ["String", false, "'arrow-down'", "Icon of the move down button"],
+        "icon-provider": ["String", false, "'mdi'", "The <a href='/ui/icon' v-link>icon</a> <code>provider</code>"],
+        "icon-remove": ["String", false, "'chevron-left'", "Icon of the button removing the checked items; turned to point up when the lists are stacked"],
+        "icon-search": ["String", false, "'magnify'", "Icon of the search fields"],
+        "icon-unchecked": ["String", false, "'checkbox-blank-outline'", "Icon of an unchecked item"],
+        "icon-up": ["String", false, "'arrow-up'", "Icon of the move up button"],
+        "inert": ["Boolean", false, false, "Sets the HTML <code>inert</code> attribute: the lists can't be clicked or focused, without the disabled look"],
+        "items": ["Array", false, "[]", "All items of both lists: strings/numbers, or <code>{ value, label, description, disabled }</code> objects (more keys reach the <code>item</code> slot). A disabled item can't be checked or moved"],
+        "label": ["String", false, "undefined", "The field's label; without one, name it with <code>aria-label</code>"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>{ source: 'Available', target: 'Selected', add: 'Add the checked items', remove: 'Remove the checked items', max: 'At most {max} items can be selected', selectAll: 'Select all', search: 'Search', empty: 'No items', noResults: 'No matches', moveUp: 'Move up', moveDown: 'Move down', moved: '{count} moved to {list}' }</code>; <code>source</code> and <code>target</code> are the lists' titles"],
+        "max": ["Number", false, "undefined", "Maximum number of items in the target list: checking more than fit disables the add button"],
+        "name": ["String", false, "undefined", "The field's name in the <code>invalid</code> event of an <a href='/forms/async-form' v-link>async form</a>"],
+        "reorderable": ["Boolean", false, false, "Adds buttons (and <code>Alt</code> + arrow keys) that move the checked items of the target list up and down; not while it is searched"],
+        "roundness": ["String", false, "'md'", "Border radius of the lists. One of the border-round CSS classes"],
+        "rules": ["Array", false, "[]", "Validation rules for the array of target values, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
+        "select-all": ["Boolean", false, true, "A select all checkbox on top of each list, indeterminate while only some items are checked"],
+        "size": ["String", false, "'sm'", "Font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
+        "vertical": ["Boolean", false, false, "Always stacks the lists; they also stack by themselves when the component is at most 480px wide"]
+      },
+      "slots": {
+        "item": ["The content of an item, next to its checkbox. Slot props: <code>item</code> (your object, or <code>{ value, label }</code>), <code>side</code> (<code>'source'</code> or <code>'target'</code>) and <code>checked</code>"]
+      },
+      "events": {
+        "move": ["Object", "Emitted when items change lists: <code>{ values, to }</code>, <code>to</code> being <code>'source'</code> or <code>'target'</code>"],
+        "update:value": ["Array", "Emitted on updating the <code>v-model:value</code>"]
+      },
+      "methods": {
+        "focus()": ["undefined", "Focuses the source list, or the target list when the source is empty"],
+        "move(values, to)": ["undefined", "Moves the items with these values to <code>'source'</code> or <code>'target'</code>, within <code>max</code>"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
+      }
+    }
+  }
+}

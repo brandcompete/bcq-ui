@@ -183,6 +183,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `fieldset.md`: `<bc-fieldset>`
 - `highlight.md`: `<bc-highlight>`
 - `image-compare.md`: `<bc-image-compare>`
+- `inline-edit.md`: `<bc-inline-edit>`
 - `knob.md`: `<bc-knob>`
 - `layout.md`: `<bc-layout>`
 - `loading-overlay.md`: `<bc-loading-overlay>`
@@ -220,7 +221,9 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `timeline.md`: `<bc-timeline>`
 - `tooltip.md`: `<bc-tooltip>`
 - `tour.md`: `<bc-tour>`
+- `transfer.md`: `<bc-transfer>`
 - `tree-select.md`: `<bc-tree-select>`
 - `treeview.md`: `<bc-treeview>`
 - `upload.md`: `<bc-upload>`
 - `video-player.md`: `<bc-video-player>`, `utils/media.js` (shared with `<bc-audio-player>`)
+- `watermark.md`: `<bc-watermark>`

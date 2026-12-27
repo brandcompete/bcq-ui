@@ -1954,6 +1954,51 @@ export interface BcImageCompareProps {
   /** @default false */
   vertical?: boolean
 }
+export interface BcInlineEditProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
+  /** @default true */
+  actions?: boolean
+  /** @default 'save' */
+  blurAction?: string
+  /** @default true */
+  block?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  editing?: boolean
+  /** @default 'normal' */
+  fontWeight?: string
+  hint?: string
+  /** @default 'pencil-outline' */
+  icon?: string
+  /** @default 'close' */
+  iconCancel?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'check' */
+  iconSave?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  maxLength?: number
+  /** @default false */
+  multiline?: boolean
+  name?: string
+  placeholder?: string
+  save?: (...args: any[]) => any
+  /** @default 'sm' */
+  size?: string
+  /** @default 'text' */
+  type?: string
+  value?: string | number | any[] | Record<string, any>
+}
 export interface BcKbdProps {
   /** @default 'primary' */
   color?: string
@@ -4075,6 +4120,58 @@ export interface BcTourProps {
   /** @default 1050 */
   zIndex?: number
 }
+export interface BcTransferProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  error?: boolean
+  /** @default false */
+  filterable?: boolean
+  /** @default '16rem' */
+  height?: string
+  hint?: string
+  /** @default 'chevron-right' */
+  iconAdd?: string
+  /** @default 'checkbox-marked-outline' */
+  iconChecked?: string
+  /** @default 'arrow-down' */
+  iconDown?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'chevron-left' */
+  iconRemove?: string
+  /** @default 'magnify' */
+  iconSearch?: string
+  /** @default 'checkbox-blank-outline' */
+  iconUnchecked?: string
+  /** @default 'arrow-up' */
+  iconUp?: string
+  /** @default false */
+  inert?: boolean
+  items?: any[]
+  label?: string
+  labels?: Record<string, any>
+  max?: number
+  name?: string
+  /** @default false */
+  reorderable?: boolean
+  /** @default 'md' */
+  roundness?: string
+  /** @default true */
+  selectAll?: boolean
+  /** @default 'sm' */
+  size?: string
+  value?: any[]
+  /** @default false */
+  vertical?: boolean
+}
 export interface BcTreeSelectProps {
   rules?: any[]
   /** @default 'blur' */
@@ -4374,6 +4471,33 @@ export interface BcVideoPlayerProps {
   volumeControl?: boolean
   width?: string
 }
+export interface BcWatermarkProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default 'semibold' */
+  fontWeight?: string
+  /** @default 80 */
+  gap?: number | any[]
+  image?: string
+  /** @default 40 */
+  imageHeight?: number
+  /** @default 120 */
+  imageWidth?: number
+  /** @default 0.12 */
+  opacity?: number
+  /** @default false */
+  page?: boolean
+  rotate?: number
+  /** @default 'xl' */
+  size?: string
+  /** @default true */
+  staggered?: boolean
+  target?: string
+  /** @default '.bc-app' */
+  teleportTo?: string | boolean
+  text?: string | any[]
+  zIndex?: number
+}
 
 /** The app's defaults by component: app.use(BcqUi, { defaults: { BcBtn: { roundness: 'sm' } } }) */
 export interface BcqComponentDefaults {
@@ -4439,6 +4563,7 @@ export interface BcqComponentDefaults {
   BcHighlight?: Partial<BcHighlightProps>
   BcIcon?: Partial<BcIconProps>
   BcImageCompare?: Partial<BcImageCompareProps>
+  BcInlineEdit?: Partial<BcInlineEditProps>
   BcKbd?: Partial<BcKbdProps>
   BcKnob?: Partial<BcKnobProps>
   BcKpi?: Partial<BcKpiProps>
@@ -4519,11 +4644,13 @@ export interface BcqComponentDefaults {
   BcToolbarTitle?: Partial<BcToolbarTitleProps>
   BcTooltip?: Partial<BcTooltipProps>
   BcTour?: Partial<BcTourProps>
+  BcTransfer?: Partial<BcTransferProps>
   BcTreeSelect?: Partial<BcTreeSelectProps>
   BcTreeview?: Partial<BcTreeviewProps>
   BcUpload?: Partial<BcUploadProps>
   BcVid?: Partial<BcVidProps>
   BcVideoPlayer?: Partial<BcVideoPlayerProps>
+  BcWatermark?: Partial<BcWatermarkProps>
 }
 
 declare module 'vue' {
@@ -4722,6 +4849,11 @@ declare module 'vue' {
     BcImageCompare: DefineComponent<BcImageCompareProps & {
       'onUpdate:position'?: (...args: any[]) => any
       onChange?: (...args: any[]) => any
+    }>
+    BcInlineEdit: DefineComponent<BcInlineEditProps & {
+      onCancel?: (...args: any[]) => any
+      'onUpdate:editing'?: (...args: any[]) => any
+      'onUpdate:value'?: (...args: any[]) => any
     }>
     BcKbd: DefineComponent<BcKbdProps>
     BcKnob: DefineComponent<BcKnobProps & {
@@ -4968,6 +5100,10 @@ declare module 'vue' {
       'onUpdate:step'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
     }>
+    BcTransfer: DefineComponent<BcTransferProps & {
+      onMove?: (...args: any[]) => any
+      'onUpdate:value'?: (...args: any[]) => any
+    }>
     BcTreeSelect: DefineComponent<BcTreeSelectProps & {
       onChange?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
@@ -5002,6 +5138,7 @@ declare module 'vue' {
       'onUpdate:playing'?: (...args: any[]) => any
       'onUpdate:volume'?: (...args: any[]) => any
     }>
+    BcWatermark: DefineComponent<BcWatermarkProps>
   }
 }
 
@@ -5068,6 +5205,7 @@ export declare const BcHeading: GlobalComponents['BcHeading']
 export declare const BcHighlight: GlobalComponents['BcHighlight']
 export declare const BcIcon: GlobalComponents['BcIcon']
 export declare const BcImageCompare: GlobalComponents['BcImageCompare']
+export declare const BcInlineEdit: GlobalComponents['BcInlineEdit']
 export declare const BcKbd: GlobalComponents['BcKbd']
 export declare const BcKnob: GlobalComponents['BcKnob']
 export declare const BcKpi: GlobalComponents['BcKpi']
@@ -5148,11 +5286,13 @@ export declare const BcToolbarIcon: GlobalComponents['BcToolbarIcon']
 export declare const BcToolbarTitle: GlobalComponents['BcToolbarTitle']
 export declare const BcTooltip: GlobalComponents['BcTooltip']
 export declare const BcTour: GlobalComponents['BcTour']
+export declare const BcTransfer: GlobalComponents['BcTransfer']
 export declare const BcTreeSelect: GlobalComponents['BcTreeSelect']
 export declare const BcTreeview: GlobalComponents['BcTreeview']
 export declare const BcUpload: GlobalComponents['BcUpload']
 export declare const BcVid: GlobalComponents['BcVid']
 export declare const BcVideoPlayer: GlobalComponents['BcVideoPlayer']
+export declare const BcWatermark: GlobalComponents['BcWatermark']
 export declare const vAspectRatio: Directive
 export declare const vBlur: Directive
 export declare const vClickOutside: Directive

@@ -6,13 +6,13 @@
     <atom:link href="https://bcq-ui.brandcompete.com/changelog.rss" rel="self" type="application/rss+xml" />
     <description>New versions of Becquerel UI, the Vue 3 component library: new components, props and changes.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 12:00:00 GMT</lastBuildDate>
     <item>
-      <title>Becquerel UI 3.37.1</title>
-      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-37-1</link>
-      <guid isPermaLink="false">bcq-ui-3.37.1</guid>
-      <pubDate>Sat, 26 Dec 2026 12:00:00 GMT</pubDate>
-      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/audio-player/">bc-audio-player</a></strong>: new appearance prop for skins: default, or winamp, the look of the classic desktop player (a beveled body, a green screen with the time and a moving spectrum, gray buttons, a black playlist)</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/video-player/">bc-video-player</a></strong>: the youtube prop became appearance=&quot;youtube&quot; (default or youtube), so more skins can follow; replace youtube with appearance=&quot;youtube&quot;</li><li><strong><a href="https://bcq-ui.brandcompete.com/content/app/">bc-app</a></strong>: scrollbars follow the light and dark theme in browsers that support scrollbar-color; change them with the new --scrollbar-thumb-light, --scrollbar-thumb-dark, --scrollbar-track-light and --scrollbar-track-dark variables</li></ul>]]></description>
+      <title>Becquerel UI 3.38.0</title>
+      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-38-0</link>
+      <guid isPermaLink="false">bcq-ui-3.38.0</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/forms/transfer/">bc-transfer</a></strong>: new component, two lists to move items between (a dual listbox): checkboxes with select all, search, a maximum, a reorderable target list, an item slot, full keyboard control and form validation; the lists stack in narrow places</li><li><strong><a href="https://bcq-ui.brandcompete.com/forms/inline-edit/">bc-inline-edit</a></strong>: new component, a text that turns into a field when clicked: Enter or leaving saves, Escape cancels; with rules, a save function for servers, several lines and a slot for other fields</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/watermark/">bc-watermark</a></strong>: new component, a repeated text or logo (Confidential, Draft, a name) over its content, an existing element or the whole page, sharp at any zoom and also in print</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/audio-player/">bc-audio-player</a></strong>: new appearance prop for skins: default, or winamp, the look of the classic desktop player (a beveled body, a green screen with the time and a moving spectrum, gray buttons, a black playlist)</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/video-player/">bc-video-player</a></strong>: the youtube prop became appearance=&quot;youtube&quot; (default or youtube), so more skins can follow; replace youtube with appearance=&quot;youtube&quot;</li><li><strong><a href="https://bcq-ui.brandcompete.com/content/app/">bc-app</a></strong>: scrollbars follow the light and dark theme in browsers that support scrollbar-color; change them with the new --scrollbar-thumb-light, --scrollbar-thumb-dark, --scrollbar-track-light and --scrollbar-track-dark variables</li></ul>]]></description>
     </item>
     <item>
       <title>Becquerel UI 3.37.0</title>

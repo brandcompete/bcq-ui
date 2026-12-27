@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.37.1
+ * Becquerel UI for Vue 3 v3.38.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -12420,6 +12420,91 @@ fieldset:where(.bc-fieldset.bc-fieldset-ghost)
 }
 }
 
+.bc-inline-edit
+{
+  min-width: 0;
+}
+
+/* as high as the field, with the text in the same place, so nothing moves when it opens */
+.bc-inline-edit .bc-inline-edit-display
+{
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--bc-inline-edit-height, 2.0625rem);
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+.bc-inline-edit .bc-inline-edit-value
+{
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bc-inline-edit .bc-inline-edit-display-multiline
+{
+  align-items: flex-start;
+}
+.bc-inline-edit .bc-inline-edit-display-multiline .bc-inline-edit-value
+{
+  white-space: pre-wrap;
+}
+.bc-inline-edit .bc-inline-edit-icon
+{
+  flex-shrink: 0;
+  font-size: 1.15em;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+
+/* with a mouse the pencil only shows on the text under it */
+@media (hover: hover)
+{
+.bc-inline-edit .bc-inline-edit-icon
+  {
+    opacity: 0;
+}
+.bc-inline-edit .bc-inline-edit-display:hover
+  {
+    background: color-mix(in srgb, currentColor 7%, transparent);
+}
+}
+.bc-inline-edit .bc-inline-edit-display:hover .bc-inline-edit-icon,
+.bc-inline-edit .bc-inline-edit-display:focus-visible .bc-inline-edit-icon
+{
+  opacity: 0.8;
+}
+.bc-inline-edit .bc-inline-edit-display:focus-visible
+{
+  box-shadow: 0 0 0 2px currentColor;
+}
+.bc-inline-edit .bc-inline-edit-editor
+{
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.bc-inline-edit .bc-inline-edit-field
+{
+  flex: 1;
+  min-width: 0;
+}
+.bc-inline-edit .bc-inline-edit-actions
+{
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  min-height: 2.0625rem;
+}
+.bc-inline-edit.bc-inline-edit-invalid .bc-inline-edit-message
+{
+  color: var(--text-field-color-error);
+}
+
 .bc-knob
 {
   --bc-knob-fill: var(--bc-knob-fill-light);
@@ -17850,6 +17935,157 @@ to
 }
 }
 
+.bc-transfer
+{
+  --bc-transfer-accent: var(--bc-transfer-accent-light);
+  --bc-transfer-border: var(--border-color-light);
+}
+.bc-app-theme-dark .bc-transfer
+{
+  --bc-transfer-accent: var(--bc-transfer-accent-dark);
+  --bc-transfer-border: var(--border-color-dark);
+}
+
+/* the lists stack by the width the component gets, not the screen's */
+.bc-transfer .bc-transfer-container
+{
+  container-type: inline-size;
+}
+.bc-transfer .bc-transfer-lists
+{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.75rem;
+}
+.bc-transfer .bc-transfer-buttons
+{
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.bc-transfer .bc-transfer-panel
+{
+  border: 1px solid var(--bc-transfer-border);
+  overflow: hidden;
+}
+.bc-transfer.bc-transfer-invalid .bc-transfer-target
+{
+  border-color: var(--text-field-color-error);
+}
+.bc-transfer.bc-transfer-invalid .bc-transfer-message
+{
+  color: var(--text-field-color-error);
+}
+.bc-transfer .bc-transfer-header
+{
+  gap: 0.25rem;
+  /* fixed: the same with and without the reorder buttons, so the two lists line up */
+  height: 2.5rem;
+  flex-shrink: 0;
+  padding: 0 0.75rem;
+}
+.bc-transfer .bc-transfer-count
+{
+  margin-left: auto;
+  white-space: nowrap;
+}
+.bc-transfer .bc-transfer-reorder
+{
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: none;
+  color: inherit;
+  font-size: 1.125rem;
+}
+.bc-transfer .bc-transfer-reorder:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--bc-transfer-accent);
+}
+.bc-transfer .bc-transfer-select-all
+{
+  padding: 0 0.4375rem;
+  border-top: 1px solid var(--bc-transfer-border);
+}
+.bc-transfer .bc-transfer-list
+{
+  height: var(--bc-transfer-height);
+  border-top: 1px solid var(--bc-transfer-border);
+  outline: none;
+}
+.bc-transfer .bc-transfer-option
+{
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+}
+.bc-transfer .bc-transfer-option-icon
+{
+  flex-shrink: 0;
+  font-size: 1.25em;
+}
+.bc-transfer .bc-transfer-option-content
+{
+  flex: 1;
+  min-width: 0;
+}
+@media (hover: hover)
+{
+.bc-transfer .bc-transfer-option:not([aria-selected="true"]):hover
+  {
+    background: color-mix(in srgb, currentColor 6%, transparent);
+}
+}
+
+/* the focus is on the list, the ring on its active option (inset: the list would cut it off) */
+.bc-transfer .bc-transfer-list:focus-visible .bc-transfer-option-active
+{
+  box-shadow: inset 0 0 0 2px var(--bc-transfer-accent);
+}
+
+/* an empty list has no option to show the ring on */
+.bc-transfer .bc-transfer-list:focus-visible:not(:has(.bc-transfer-option-active))
+{
+  box-shadow: inset 0 0 0 2px var(--bc-transfer-accent);
+}
+
+/* over the empty list, which keeps its height (a listbox may only contain options) */
+.bc-transfer .bc-transfer-empty
+{
+  height: 0;
+  padding: 0 0.75rem;
+  transform: translateY(calc(var(--bc-transfer-height) / -2 - 0.75em));
+  pointer-events: none;
+}
+
+/* stacked: the target below the source, the buttons in a row pointing down and up */
+.bc-transfer.bc-transfer-vertical .bc-transfer-lists
+{
+  grid-template-columns: minmax(0, 1fr);
+}
+.bc-transfer.bc-transfer-vertical .bc-transfer-buttons
+{
+  flex-direction: row;
+}
+.bc-transfer.bc-transfer-vertical .bc-transfer-move .bc-icon
+{
+  transform: rotate(90deg);
+}
+@container (max-width: 480px)
+{
+.bc-transfer .bc-transfer-lists
+  {
+    grid-template-columns: minmax(0, 1fr);
+}
+.bc-transfer .bc-transfer-buttons
+  {
+    flex-direction: row;
+}
+.bc-transfer .bc-transfer-move .bc-icon
+  {
+    transform: rotate(90deg);
+}
+}
+
 .bc-treeview .bc-treeview-row
 {
   min-height: 2em;
@@ -18466,5 +18702,54 @@ to
   .bc-video-player .bc-video-player-big-play
   {
     transition: none;
+}
+}
+
+.bc-watermark .bc-watermark-svg
+{
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  color: var(--bc-watermark-color-light);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bc-app-theme-dark .bc-watermark .bc-watermark-svg
+{
+  color: var(--bc-watermark-color-dark);
+}
+.bc-watermark-cover,
+.bc-watermark-page
+{
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* the element it covers must be positioned; :where: any position of its own wins */
+:where(:has(> .bc-watermark-cover))
+{
+  position: relative;
+}
+
+/* above everything of the page, dialogs included; a printed page repeats it on every sheet */
+.bc-watermark-page
+{
+  position: fixed;
+  z-index: 9999;
+}
+
+/* paper is white: the light theme's color */
+@media print
+{
+.bc-app-theme-dark .bc-watermark .bc-watermark-svg
+  {
+    color: var(--bc-watermark-color-light);
 }
 }

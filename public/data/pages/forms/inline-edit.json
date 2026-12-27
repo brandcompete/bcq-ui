@@ -1,0 +1,111 @@
+{
+  "meta": {
+    "pageTitle": "Inline Edit for Vue 3",
+    "tags": ["inputs"],
+    "keywords": [
+      "inline edit",
+      "click to edit",
+      "edit in place",
+      "editable text"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/inline-edit.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/inline-edit.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "size": [
+      "sm"
+    ],
+    "color": [
+      "primary"
+    ],
+    "blurAction": [
+      "save"
+    ],
+    "blurActions": [
+      "save",
+      "cancel",
+      "stay"
+    ],
+    "actions": true,
+    "disabled": false,
+    "departments": [
+      "Design",
+      "Development",
+      "Marketing",
+      "Sales"
+    ],
+    "person": {
+      "name": "Ada Novak",
+      "email": "ada@example.com",
+      "department": "Design",
+      "phone": "",
+      "notes": "Works from Berlin.\nPrefers calls in the morning."
+    },
+    "project": "Website relaunch"
+  },
+  "documentation": {
+    "bc-inline-edit": {
+      "props": {
+        "<code>v-model:</code>editing": ["Boolean", false, false, "Whether the field is open; setting it opens the field, or closes it without saving"],
+        "<code>v-model:</code>value": ["String | Number | Array | Object", false, "undefined", "The value; only changes once it is saved"],
+        "actions": ["Boolean", false, true, "Shows the save and cancel buttons; without them, use the keyboard or leave the field"],
+        "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
+        "blur-action": ["String", false, "'save'", "What leaving the built-in field does: <code>'save'</code>, <code>'cancel'</code> or <code>'stay'</code> (keeps it open). Fields in the <code>editor</code> slot always stay open"],
+        "color": ["String", false, "'primary'", "Color of the buttons. One of the <a href='/content/colors' v-link>UI colors</a>"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "font-weight": ["String", false, "'normal'", "Font weight of the text. One of the <a href='/content/typography' v-link>typography</a> font-weight treatments"],
+        "hint": ["String", false, "undefined", "A text below, replaced by a failed rule's message or a failed save's error"],
+        "icon": ["String", false, "'pencil-outline'", "Icon after the text; with a mouse it only shows on hover and keyboard focus"],
+        "icon-cancel": ["String", false, "'close'", "Icon of the cancel button"],
+        "icon-provider": ["String", false, "'mdi'", "The <a href='/ui/icon' v-link>icon</a> <code>provider</code>"],
+        "icon-save": ["String", false, "'check'", "Icon of the save button"],
+        "inert": ["Boolean", false, false, "Sets the HTML <code>inert</code> attribute, without the disabled look"],
+        "label": ["String", false, "undefined", "The label above; without one, name it with <code>aria-label</code>"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>{ edit: 'Edit', empty: 'Empty', save: 'Save', cancel: 'Cancel', saved: 'Saved', failed: 'Saving failed, please try again' }</code>"],
+        "max-length": ["Number", false, "undefined", "Maximum number of characters in the built-in field"],
+        "multiline": ["Boolean", false, false, "Several lines: Enter adds a line, Ctrl/Cmd + Enter saves"],
+        "name": ["String", false, "undefined", "The <code>name</code> of the built-in field"],
+        "placeholder": ["String", false, "undefined", "Shown when there is no value, instead of <code>labels.empty</code>"],
+        "rules": ["Array", false, "[]", "Validation rules for the value being saved, checked in order; the first failed rule's message replaces the hint, and the value is not saved. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
+        "save": ["Function", false, "undefined", "<code>(value, previous) => Promise</code>, called before the value changes, e.g. to store it on a server. The field shows that it is saving; when the Promise is rejected, it stays open with the error's message"],
+        "size": ["String", false, "'sm'", "Font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "type": ["String", false, "'text'", "Type of the built-in field, e.g. <code>'email'</code> or <code>'number'</code> (whose value is a number, <code>null</code> when empty)"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
+        "validate-on": ["String", false, "'blur'", "The rules are always checked when saving; <code>'input'</code> also checks them while typing"]
+      },
+      "slots": {
+        "default": ["The text when not editing, e.g. a formatted value; no links or buttons, since it is inside a button. Slot props: <code>value</code> and <code>empty</code>"],
+        "editor": ["Another field instead of the text field. Slot props: <code>value</code> (being edited), <code>update(value)</code>, <code>save(value)</code> (the value is optional: saves a choice at once), <code>cancel()</code>, <code>invalid</code> and <code>saving</code>"]
+      },
+      "events": {
+        "cancel": ["undefined", "Emitted when editing is cancelled"],
+        "update:editing": ["Boolean", "Emitted when the field opens or closes"],
+        "update:value": ["Any", "Emitted once a changed value is saved"]
+      },
+      "methods": {
+        "cancel()": ["undefined", "Closes the field without saving"],
+        "commit()": ["Promise<Boolean>", "Saves and closes the field; resolves to whether it was saved"],
+        "edit()": ["undefined", "Opens the field"],
+        "focus()": ["undefined", "Focuses the field, or the text when it is closed"],
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
+      }
+    }
+  }
+}

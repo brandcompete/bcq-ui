@@ -119,6 +119,7 @@ const PageBcTour = () => import('../pages/ui/tour.vue')
 const PageBcTreeview = () => import('../pages/ui/treeview.vue')
 const PageBcVid = () => import('../pages/ui/vid.vue')
 const PageBcVideoPlayer = () => import('../pages/ui/video-player.vue')
+const PageBcWatermark = () => import('../pages/ui/watermark.vue')
 
 // form components
 const PageBcAsyncForm = () => import('../pages/forms/async-form.vue')
@@ -131,6 +132,7 @@ const PageBcDateTimePicker = () => import('../pages/forms/date-time-picker.vue')
 const PageBcDropdown = () => import('../pages/forms/dropdown.vue')
 const PageBcEditor = () => import('../pages/forms/editor.vue')
 const PageBcFieldset = () => import('../pages/forms/fieldset.vue')
+const PageBcInlineEdit = () => import('../pages/forms/inline-edit.vue')
 const PageBcKnob = () => import('../pages/forms/knob.vue')
 const PageBcMention = () => import('../pages/forms/mention.vue')
 const PageBcNumberField = () => import('../pages/forms/number-field.vue')
@@ -146,6 +148,7 @@ const PageBcSlider = () => import('../pages/forms/slider.vue')
 const PageBcSwitcher = () => import('../pages/forms/switcher.vue')
 const PageBcTextField = () => import('../pages/forms/text-field.vue')
 const PageBcTimePicker = () => import('../pages/forms/time-picker.vue')
+const PageBcTransfer = () => import('../pages/forms/transfer.vue')
 const PageBcTreeSelect = () => import('../pages/forms/tree-select.vue')
 const PageBcUpload = () => import('../pages/forms/upload.vue')
 
@@ -190,7 +193,7 @@ const routes = [{
   name: 'PageIndex',
   meta: meta.index
 }, {
-  // moved to about (3.37.1); before /:category, which would take it for a category
+  // moved to about (3.38.0); before /:category, which would take it for a category
   path: '/npm-downloads',
   redirect: '/about/npm-downloads',
   render: false
@@ -1171,6 +1174,14 @@ const routes = [{
   name: 'PageBcVideoPlayer',
   meta: meta.videoPlayer
 }, {
+  path: '/ui/watermark',
+  component: PageBcWatermark,
+  render: true,
+  category: 'ui',
+  icon: 'watermark',
+  name: 'PageBcWatermark',
+  meta: meta.watermark
+}, {
   path: '/forms/async-form',
   component: PageBcAsyncForm,
   render: true,
@@ -1259,6 +1270,14 @@ const routes = [{
   icon: 'select-group',
   name: 'PageBcFieldset',
   meta: meta.fieldset
+}, {
+  path: '/forms/inline-edit',
+  component: PageBcInlineEdit,
+  render: true,
+  category: 'forms',
+  icon: 'pencil-outline',
+  name: 'PageBcInlineEdit',
+  meta: meta.inlineEdit
 }, {
   path: '/forms/knob',
   component: PageBcKnob,
@@ -1387,6 +1406,14 @@ const routes = [{
   icon: 'clock-outline',
   name: 'PageBcTimePicker',
   meta: meta.timePicker
+}, {
+  path: '/forms/transfer',
+  component: PageBcTransfer,
+  render: true,
+  category: 'forms',
+  icon: 'swap-horizontal',
+  name: 'PageBcTransfer',
+  meta: meta.transfer
 }, {
   path: '/forms/tree-select',
   component: PageBcTreeSelect,

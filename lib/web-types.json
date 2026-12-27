@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.37.1",
+  "version": "3.38.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -7945,6 +7945,197 @@
             {
               "name": "handle",
               "description": "The handle's content instead of the arrows icon"
+            }
+          ]
+        },
+        {
+          "name": "BcInlineEdit",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcInlineEdit"
+          },
+          "description": "The <code>inline-edit</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">component</a> shows a value as text and turns it into a field when clicked: Enter or leaving the field saves, Escape cancels. It suits detail pages and lists, where a whole form would be too much for changing one thing. The built-in field is for text and numbers, and the <code>editor</code> slot takes any other, such as a <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>. Values can be checked with rules and saved on a server first: the field stays open when that fails.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/inline-edit/",
+          "props": [
+            {
+              "name": "actions",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the save and cancel buttons; without them, use the keyboard or leave the field"
+            },
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "true",
+              "description": "Render as <code>block</code> or <code>inline-block</code> level element"
+            },
+            {
+              "name": "blur-action",
+              "type": "string",
+              "default": "'save'",
+              "description": "What leaving the built-in field does: <code>'save'</code>, <code>'cancel'</code> or <code>'stay'</code> (keeps it open). Fields in the <code>editor</code> slot always stay open"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "Color of the buttons. One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "editing",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the field is open; setting it opens the field, or closes it without saving"
+            },
+            {
+              "name": "font-weight",
+              "type": "string",
+              "default": "'normal'",
+              "description": "Font weight of the text. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-weight treatments"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "A text below, replaced by a failed rule's message or a failed save's error"
+            },
+            {
+              "name": "icon",
+              "type": "string",
+              "default": "'pencil-outline'",
+              "description": "Icon after the text; with a mouse it only shows on hover and keyboard focus"
+            },
+            {
+              "name": "icon-cancel",
+              "type": "string",
+              "default": "'close'",
+              "description": "Icon of the cancel button"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>"
+            },
+            {
+              "name": "icon-save",
+              "type": "string",
+              "default": "'check'",
+              "description": "Icon of the save button"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the HTML <code>inert</code> attribute, without the disabled look"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The label above; without one, name it with <code>aria-label</code>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>{ edit: 'Edit', empty: 'Empty', save: 'Save', cancel: 'Cancel', saved: 'Saved', failed: 'Saving failed, please try again' }</code>"
+            },
+            {
+              "name": "max-length",
+              "type": "number",
+              "description": "Maximum number of characters in the built-in field"
+            },
+            {
+              "name": "multiline",
+              "type": "boolean",
+              "default": "false",
+              "description": "Several lines: Enter adds a line, Ctrl/Cmd + Enter saves"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The <code>name</code> of the built-in field"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "description": "Shown when there is no value, instead of <code>labels.empty</code>"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the value being saved, checked in order; the first failed rule's message replaces the hint, and the value is not saved. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
+              "name": "save",
+              "type": "(...args: any[]) => any",
+              "description": "<code>(value, previous) => Promise</code>, called before the value changes, e.g. to store it on a server. The field shows that it is saving; when the Promise is rejected, it stays open with the error's message"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "default": "'text'",
+              "description": "Type of the built-in field, e.g. <code>'email'</code> or <code>'number'</code> (whose value is a number, <code>null</code> when empty)"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "The rules are always checked when saving; <code>'input'</code> also checks them while typing"
+            },
+            {
+              "name": "value",
+              "type": [
+                "string",
+                "number",
+                "any[]",
+                "Record<string, any>"
+              ],
+              "description": "The value; only changes once it is saved"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "cancel",
+                "description": "Emitted when editing is cancelled"
+              },
+              {
+                "name": "update:editing",
+                "description": "Emitted when the field opens or closes"
+              },
+              {
+                "name": "update:value",
+                "description": "Emitted once a changed value is saved"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "editor",
+              "description": "Another field instead of the text field. Slot props: <code>value</code> (being edited), <code>update(value)</code>, <code>save(value)</code> (the value is optional: saves a choice at once), <code>cancel()</code>, <code>invalid</code> and <code>saving</code>"
+            },
+            {
+              "name": "default",
+              "description": "The text when not editing, e.g. a formatted value; no links or buttons, since it is inside a button. Slot props: <code>value</code> and <code>empty</code>"
             }
           ]
         },
@@ -16737,6 +16928,205 @@
           ]
         },
         {
+          "name": "BcTransfer",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcTransfer"
+          },
+          "description": "The <code>transfer</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">component</a> (also known as a dual listbox or pick list) shows two lists side by side and moves items from one to the other: check some and use the buttons, double click one, or do it all with the keyboard. The chosen values are one array in <code>v-model:value</code>, in the order of the target list, which can be made reorderable. Lists can be searched and limited, and stack in narrow places. For a handful of options, use a <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox group</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/transfer/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>: the buttons, the checked items and the focus"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Marks the field invalid"
+            },
+            {
+              "name": "filterable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds a search field to each list, matching labels and descriptions without case and accents. Select all then means the items shown; checked items stay checked while hidden and are moved too"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "default": "'16rem'",
+              "description": "CSS height of each list"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "A text below the lists, replaced by a failed rule's message"
+            },
+            {
+              "name": "icon-add",
+              "type": "string",
+              "default": "'chevron-right'",
+              "description": "Icon of the button adding the checked items; turned to point down when the lists are stacked"
+            },
+            {
+              "name": "icon-checked",
+              "type": "string",
+              "default": "'checkbox-marked-outline'",
+              "description": "Icon of a checked item"
+            },
+            {
+              "name": "icon-down",
+              "type": "string",
+              "default": "'arrow-down'",
+              "description": "Icon of the move down button"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>"
+            },
+            {
+              "name": "icon-remove",
+              "type": "string",
+              "default": "'chevron-left'",
+              "description": "Icon of the button removing the checked items; turned to point up when the lists are stacked"
+            },
+            {
+              "name": "icon-search",
+              "type": "string",
+              "default": "'magnify'",
+              "description": "Icon of the search fields"
+            },
+            {
+              "name": "icon-unchecked",
+              "type": "string",
+              "default": "'checkbox-blank-outline'",
+              "description": "Icon of an unchecked item"
+            },
+            {
+              "name": "icon-up",
+              "type": "string",
+              "default": "'arrow-up'",
+              "description": "Icon of the move up button"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the HTML <code>inert</code> attribute: the lists can't be clicked or focused, without the disabled look"
+            },
+            {
+              "name": "items",
+              "type": "any[]",
+              "default": "[]",
+              "description": "All items of both lists: strings/numbers, or <code>{ value, label, description, disabled }</code> objects (more keys reach the <code>item</code> slot). A disabled item can't be checked or moved"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The field's label; without one, name it with <code>aria-label</code>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>{ source: 'Available', target: 'Selected', add: 'Add the checked items', remove: 'Remove the checked items', max: 'At most {max} items can be selected', selectAll: 'Select all', search: 'Search', empty: 'No items', noResults: 'No matches', moveUp: 'Move up', moveDown: 'Move down', moved: '{count} moved to {list}' }</code>; <code>source</code> and <code>target</code> are the lists' titles"
+            },
+            {
+              "name": "max",
+              "type": "number",
+              "description": "Maximum number of items in the target list: checking more than fit disables the add button"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The field's name in the <code>invalid</code> event of an <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a>"
+            },
+            {
+              "name": "reorderable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds buttons (and <code>Alt</code> + arrow keys) that move the checked items of the target list up and down; not while it is searched"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "Border radius of the lists. One of the border-round CSS classes"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the array of target values, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
+              "name": "select-all",
+              "type": "boolean",
+              "default": "true",
+              "description": "A select all checkbox on top of each list, indeterminate while only some items are checked"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
+            },
+            {
+              "name": "value",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The values of the items in the target list, in its order. Added items go to its end; values no item has are kept"
+            },
+            {
+              "name": "vertical",
+              "type": "boolean",
+              "default": "false",
+              "description": "Always stacks the lists; they also stack by themselves when the component is at most 480px wide"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "move",
+                "description": "Emitted when items change lists: <code>{ values, to }</code>, <code>to</code> being <code>'source'</code> or <code>'target'</code>"
+              },
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "item",
+              "description": "The content of an item, next to its checkbox. Slot props: <code>item</code> (your object, or <code>{ value, label }</code>), <code>side</code> (<code>'source'</code> or <code>'target'</code>) and <code>checked</code>"
+            }
+          ]
+        },
+        {
           "name": "BcTreeSelect",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -17971,6 +18361,118 @@
             {
               "name": "controls",
               "description": "Buttons of your own in the control bar, before the captions and settings, with <code>{ playing, currentTime, duration }</code>"
+            }
+          ]
+        },
+        {
+          "name": "BcWatermark",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcWatermark"
+          },
+          "description": "The <code>watermark</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> repeats a text or a logo over content: \"Confidential\", \"Draft\", or the name of the person looking. It wraps what is in its slot, covers an existing element (<code>target</code>) or the whole <code>page</code>. Color, opacity, angle and spacing are yours to set, and the content below stays clickable and selectable. The marks are drawn as SVG, so they are sharp at any zoom and also appear in print. A watermark discourages sharing but doesn't prevent it: anyone can remove it with the browser's developer tools.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/watermark/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "Color of the text. One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>"
+            },
+            {
+              "name": "font-weight",
+              "type": "string",
+              "default": "'semibold'",
+              "description": "One of the font weight <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> CSS classes"
+            },
+            {
+              "name": "gap",
+              "type": [
+                "number",
+                "any[]"
+              ],
+              "default": "80",
+              "description": "Pixels between the marks, or <code>[horizontal, vertical]</code>"
+            },
+            {
+              "name": "image",
+              "type": "string",
+              "description": "URL of an image, e.g. a logo, shown above the text or alone; any origin works"
+            },
+            {
+              "name": "image-height",
+              "type": "number",
+              "default": "40",
+              "description": "Height of the image in pixels; the image keeps its proportions inside this box"
+            },
+            {
+              "name": "image-width",
+              "type": "number",
+              "default": "120",
+              "description": "Width of the image in pixels"
+            },
+            {
+              "name": "opacity",
+              "type": "number",
+              "default": "0.12",
+              "description": "Opacity of the watermark, from 0 to 1"
+            },
+            {
+              "name": "page",
+              "type": "boolean",
+              "default": "false",
+              "description": "Covers the whole window, above everything including dialogs, and is repeated on every printed page"
+            },
+            {
+              "name": "rotate",
+              "type": "number",
+              "default": "-22",
+              "description": "Angle in degrees"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'xl'",
+              "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "staggered",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shifts every second row by half a mark"
+            },
+            {
+              "name": "target",
+              "type": "string",
+              "description": "CSS selector of an element to cover, instead of wrapping content in the slot"
+            },
+            {
+              "name": "teleport-to",
+              "type": [
+                "string",
+                "boolean"
+              ],
+              "default": "'.bc-app'",
+              "description": "Selector of the element a <code>page</code> watermark is moved into, so no parent can cover it; <code>false</code> leaves it in place"
+            },
+            {
+              "name": "text",
+              "type": [
+                "string",
+                "any[]"
+              ],
+              "description": "The text; for several lines, an array or a text with line breaks"
+            },
+            {
+              "name": "z-index",
+              "type": "number",
+              "description": "Its <code>z-index</code>; by default 1, and 9999 with <code>page</code>"
+            }
+          ],
+          "slots": [
+            {
+              "name": "default",
+              "description": "The content under the watermark. Without it (and without <code>target</code> or <code>page</code>), the watermark covers its parent element"
             }
           ]
         }
