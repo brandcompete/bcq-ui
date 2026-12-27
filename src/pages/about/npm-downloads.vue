@@ -81,9 +81,9 @@
   </bc-grid>
 </template>
 <script>
-import methods from '../mixins/methods.js'
-import computed from '../mixins/computed.js'
-import props from '../mixins/props.js'
+import methods from '../../mixins/methods.js'
+import computed from '../../mixins/computed.js'
+import props from '../../mixins/props.js'
 
 const API = 'https://api.npmjs.org/downloads/range'
 // npm serves at most 18 months per request; longer ranges are loaded in parts of a year

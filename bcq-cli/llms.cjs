@@ -8,6 +8,8 @@ const HOSTNAME = packageJson.hostname
 const DESCRIPTION = packageJson.description
 const SPECIAL_WORDS = ['javascript', 'html', 'css', 'ui', 'svg', 'xml', 'js']
 const SKIP_FILES = ['_page.md', 'index.md']
+// pages reachable only by their address
+const PRIVATE_FILES = ['about/npm-downloads.md']
 const FILE_NAME = path.join(__dirname, '../dist/llms.txt')
 
 let md = `# ${packageJson.appName}\n\n> ${DESCRIPTION}\n\n[${packageJson.appName}](${HOSTNAME}): ${DESCRIPTION}\n\n`
@@ -50,6 +52,9 @@ function renderLlmsTxt (dir) {
       }
       if (entry.isFile() && entry.name.endsWith('.md')) {
         if ((dir === BASE_DIR && entry.name === SKIP_FILES[0]) || (dir === BASE_DIR && entry.name === SKIP_FILES[1])) {
+          return Promise.resolve()
+        }
+        if (PRIVATE_FILES.includes(path.relative(BASE_DIR, fullPath).replace(/\\/g, '/'))) {
           return Promise.resolve()
         }
         return fs.promises.readFile(fullPath, 'utf8').then(raw => {

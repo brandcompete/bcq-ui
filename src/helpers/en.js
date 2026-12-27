@@ -439,7 +439,7 @@ const en = {
       ]
     }
   ],
-  // the private npm downloads page (/npm-downloads)
+  // the private npm downloads page (/about/npm-downloads)
   npmDownloads: {
     range: 'date range',
     groupBy: 'group by',

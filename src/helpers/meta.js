@@ -14,8 +14,8 @@ export { meta as roadmap } from '../../public/data/pages/getting-started/roadmap
 export { meta as contributors } from '../../public/data/pages/about/contributors.json'
 export { meta as codeOfConduct } from '../../public/data/pages/about/code-of-conduct.json'
 export { meta as license } from '../../public/data/pages/about/license.json'
+export { meta as npmDownloads } from '../../public/data/pages/about/npm-downloads.json'
 export { meta as sitemap } from '../../public/data/pages/sitemap.json'
-export { meta as npmDownloads } from '../../public/data/pages/npm-downloads.json'
 
 export { meta as app } from '../../public/data/pages/content/app.json'
 export { meta as autoGrid } from '../../public/data/pages/content/auto-grid.json'

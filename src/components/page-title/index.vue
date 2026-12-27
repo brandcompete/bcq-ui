@@ -51,18 +51,6 @@
       </bc-container>
     </bc-grid-col>
   </bc-grid>
-  <bc-reactive-style v-if="breadcrumbs.length > 3">
-  .page-title .bc-breadcrumbs li:nth-of-type(4),
-  .page-title .bc-breadcrumbs li:nth-of-type(3) span
-  {
-    display: none;
-  }
-  .page-title .bc-breadcrumbs li:nth-of-type(3)
-  {
-    pointer-events: none;
-    opacity: .5;
-  }
-  </bc-reactive-style>
 </template>
 <script>
 import methods from '../../mixins/methods.js'
@@ -165,7 +153,8 @@ export default {
       window.open(`${this.getConfig.repository.url.replace('.git', '')}/${path}`, '_blank', 'noopener')
     },
     setBreadcrumbs () {
-      const parts = this.$route.path.split('/')
+      // without the trailing slash of a first load, which would add an empty last part
+      const parts = this.getCurrentPath.split('/')
       const breadcrumbs = []
       const lang = this.getLang
       if (this.$route.path === '/') {
@@ -192,6 +181,18 @@ export default {
 .page-title .page-title-tags
 {
   gap: 0.5rem;
+}
+
+/* the last breadcrumb is the current page */
+.page-title .bc-breadcrumbs li:last-of-type
+{
+  pointer-events: none;
+  opacity: .5;
+}
+
+.page-title .bc-breadcrumbs li:last-of-type .bc-breadcrumbs-item-divider
+{
+  display: none;
 }
 
 @media (max-width: 575.98px) {

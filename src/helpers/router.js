@@ -6,8 +6,6 @@ import {
 import icons from './icons.js'
 
 import PageIndex from '../pages/index.vue'
-// private, at the root: not in the navigation, the site search or sitemap.json (so no snapshot), and noindex
-const PageBcNpmDownloads = () => import('../pages/npm-downloads.vue')
 import * as meta from './meta.js'
 
 // getting-started
@@ -177,6 +175,8 @@ const PageBcThemeBuilder = () => import('../pages/api/theme-builder.vue')
 const PageBcContributors = () => import('../pages/about/contributors.vue')
 const PageBcCodeOfConduct = () => import('../pages/about/code-of-conduct.vue')
 const PageBcLicense = () => import('../pages/about/license.vue')
+// private: not in the navigation, the site search, sitemap.json (so no snapshot) or llms.txt, and noindex
+const PageBcNpmDownloads = () => import('../pages/about/npm-downloads.vue')
 
 // category pages
 import PageBcCategoryPage from '../pages/category.vue'
@@ -190,14 +190,10 @@ const routes = [{
   name: 'PageIndex',
   meta: meta.index
 }, {
-  // before /:category, which would take it for a category
+  // moved to about (3.37.1); before /:category, which would take it for a category
   path: '/npm-downloads',
-  component: PageBcNpmDownloads,
-  render: false,
-  category: null,
-  icon: 'chart-line',
-  name: 'PageBcNpmDownloads',
-  meta: meta.npmDownloads
+  redirect: '/about/npm-downloads',
+  render: false
 }, {
   path: '/:category',
   component: PageBcCategoryPage,
@@ -1575,6 +1571,15 @@ const routes = [{
   icon: 'scale-balance',
   name: 'PageBcLicense',
   meta: meta.license
+}, {
+  // private: no category, or the about page would have it (hidden) in its html
+  path: '/about/npm-downloads',
+  component: PageBcNpmDownloads,
+  render: false,
+  category: null,
+  icon: 'chart-line',
+  name: 'PageBcNpmDownloads',
+  meta: meta.npmDownloads
 }, {
   // moved from the ui category (3.23.0)
   path: '/ui/editor',
