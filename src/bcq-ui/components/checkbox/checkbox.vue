@@ -22,7 +22,7 @@
           <bc-icon :provider="iconProvider" :name="icons" />
         </bc-table-layout-cell>
         <bc-table-layout-cell role="none" :class="['p-1', 'pl-0', label ? null : ['pointer-events-none', 'invisible']]">
-          <bc-container :id="`${uid}-label`" :class="labelCssClasses" v-text="label" />
+          <bc-container :id="`${uid}-label`" :class="labelCssClasses">{{ label }}</bc-container>
         </bc-table-layout-cell>
       </bc-table-layout-row>
     </bc-table-layout>

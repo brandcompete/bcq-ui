@@ -9,7 +9,7 @@
             <bc-icon :provider="parent.iconProvider" :name="icon" />
           </bc-table-layout-cell>
           <bc-table-layout-cell role="none" :class="['p-1', 'pl-0', 'text-left', `${baseCss}-label`]">
-            <bc-container :class="labelCssClasses" v-text="label" />
+            <bc-container :class="labelCssClasses">{{ label }}</bc-container>
           </bc-table-layout-cell>
         </bc-table-layout-row>
       </bc-table-layout>

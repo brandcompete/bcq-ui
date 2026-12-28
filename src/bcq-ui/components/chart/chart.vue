@@ -107,6 +107,7 @@
 import methods from '../../mixins/methods'
 import BcContainer from '../container/container.vue'
 import { embedFonts, exportBlob, exportDataURL, inlineSvg, saveBlob, svgDocument, svgText, toRgb } from '../../utils/svg-export.js'
+import { isCssColor } from '../../utils/css-color.js'
 
 const DEFAULT_LABELS = {
   chart: 'Chart',
@@ -1078,8 +1079,7 @@ export default {
       const palette = this.colors.length ? this.colors : ['info']
       const own = isSet(color) && color !== ''
       const base = own ? color : (vary ? palette[index % palette.length] : palette[0])
-      const isCssColor = typeof CSS !== 'undefined' && CSS.supports ? CSS.supports('color', base) : false
-      const isThemeColor = /^[a-z][a-z0-9-]*$/.test(base) && !isCssColor
+      const isThemeColor = /^[a-z][a-z0-9-]*$/.test(base) && !isCssColor(base)
       const lap = own || !vary ? 0 : Math.floor(index / palette.length)
       const lighten = value => lap ? `color-mix(in srgb, ${value} ${Math.max(100 - lap * 30, 25)}%, #fff)` : value
       return {

@@ -1,13 +1,13 @@
 <template>
   <bc-container :inert="inert" :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="componentStyle" @focusout="onFocusOut">
-    <bc-text-field-label v-if="label" :id="`bc-rating-${id}-label`" :text="label" :class="labelsCssClasses()" />
+    <bc-text-field-label v-if="label" :id="`${id}-label`" :text="label" :class="labelsCssClasses()" />
     <!-- a radio group with one Tab stop: a radio per star, or per half star with half-increments; the stars are filled
          from shownValue (the hovered value, else the value), a colored copy of the icon clipped to the filled part -->
     <bc-container
       role="radiogroup"
-      :aria-labelledby="label ? `bc-rating-${id}-label` : null"
+      :aria-labelledby="label ? `${id}-label` : null"
       :aria-label="label ? null : currentLabels.rating"
-      :aria-describedby="shownHint ? `bc-rating-${id}-hint` : null"
+      :aria-describedby="shownHint ? `${id}-hint` : null"
       :aria-invalid="isInvalid ? 'true' : null"
       :aria-required="isRequired ? 'true' : null"
       :aria-disabled="disabled ? 'true' : null"
@@ -43,7 +43,7 @@
     </bc-container>
     <!-- the value in a native form submit (empty without a rating) -->
     <input v-if="name" type="hidden" :name="name" :value="value ? value : ''">
-    <bc-text-field-label v-if="shownHint" :id="`bc-rating-${id}-hint`" :text="shownHint" :class="labelsCssClasses(false)" />
+    <bc-text-field-label v-if="shownHint" :id="`${id}-hint`" :text="shownHint" :class="labelsCssClasses(false)" />
   </bc-container>
 </template>
 <script>
@@ -74,7 +74,7 @@ export default {
   validatesOnChange: true,
   data () {
     return {
-      id: this.uuid(),
+      id: `bc-rating-${this.uuid()}`,
       baseCss: this.componentBaseCss('rating'),
       hoverValue: null
     }

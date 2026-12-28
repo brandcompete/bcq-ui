@@ -2,7 +2,7 @@
   <bc-container :class="componentCssClasses" :style="componentStyle">
     <bc-alert v-model:visible="notification.visible" @click="onNotificationClick(notification)" :data-notification-id="notification.id" :class="alertCssClasses" :color="notification.color || 'primary'" :variant="notification.variant || 'solid'" :dismissible="notification.dismissible" :icon="notification.icon" :elevation="elevation" v-for="(notification, index) in notifications">
       <bc-heading v-if="notification.title" font-size="sm" :divider="false" :margin="['mb-1']">{{ notification.title }}</bc-heading>
-      <bc-container v-text="notification.text" v-if="notification.text" />
+      <bc-container v-if="notification.text">{{ notification.text }}</bc-container>
       <bc-reactive-style>
       .bc-notification.bc-notification-{{ right ? 'right' : 'left' }} .bc-alert[data-notification-id="{{ notification.id }}"].bc-notification-dismissed
       {

@@ -2,7 +2,7 @@
   <bc-container :class="componentCssClasses">
     <aside v-if="ifSlotsSidebarLeft" :id="`${id}-left`" :aria-label="currentLabels.sidebarLeft" :class="sidebarLeftCssClasses" :style="dragStyle('left')">
       <bc-container :class="[`${baseCss}-sidebar-inner`]">
-        <bc-table-layout role="none" y-align="middle" equal-cells>
+        <bc-table-layout role="none" y-align="middle" equal-cells :class="[`${baseCss}-sidebar-toggle-row`]">
           <bc-table-layout-row role="none">
             <bc-table-layout-cell role="none" x-align="left" :class="['p-2']" v-if="ifSlotsSidebarLeftControls">
               <slot name="sidebar-left-controls" />
@@ -91,7 +91,7 @@
     </main>
     <aside v-if="ifSlotsSidebarRight" :id="`${id}-right`" :aria-label="currentLabels.sidebarRight" :class="sidebarRightCssClasses" :style="dragStyle('right')">
       <bc-container :class="[`${baseCss}-sidebar-inner`]">
-        <bc-table-layout role="none" y-align="middle" equal-cells>
+        <bc-table-layout role="none" y-align="middle" equal-cells :class="[`${baseCss}-sidebar-toggle-row`]">
           <bc-table-layout-row role="none">
             <bc-table-layout-cell role="none" x-align="left" :class="[`${baseCss}-sidebar-toggle-icon-cell`, 'p-2']">
               <button type="button" :id="`${id}-right-toggle`" :aria-label="currentLabels.sidebarRight" :aria-expanded="isOpenOrDragged('right') ? 'true' : 'false'" :aria-controls="`${id}-right`" :class="[`${baseCss}-toggle`, 'cursor-pointer']" @click="toggleSidebar('sidebarRight')"><bc-icon :provider="iconsProvider" :name="sidebarRightToggleIcon" /></button>
@@ -129,6 +129,10 @@
     .{{ baseCss }} .{{ baseCss }}-sidebar-toggle-icon-cell
     {
       width: {{ sidebarsCollapsedWidthInternal || toggleCellWidth }}px;
+    }
+    .{{ baseCss }} .{{ baseCss }}-sidebar-toggle-row
+    {
+      height: {{ headerHeight }}px;
     }
     .{{ baseCss }} .{{ baseCss }}-header
     {
@@ -331,10 +335,17 @@ export default {
       }
       return { opacity: (drag.width - drag.min) / (drag.max - drag.min) }
     },
+    // a sidebar without a slot isn't there, whatever its expanded (true by default) says
+    hasOpenSidebar () {
+      return Boolean(
+        (this.$slots['sidebar-left'] && this.sidebarLeftInternal.expanded) ||
+        (this.$slots['sidebar-right'] && this.sidebarRightInternal.expanded)
+      )
+    },
     floatingSidebarsBlockerCssClasses () {
       return [
         `${this.baseCss}-floating-sidebars-blocker`,
-        this.floatingSidebars && (this.sidebarLeftInternal.expanded || this.sidebarRightInternal.expanded) ? 'opacity-100' : ['opacity-0', 'pointer-events-none'],
+        this.floatingSidebars && this.hasOpenSidebar ? 'opacity-100' : ['opacity-0', 'pointer-events-none'],
         this.floatingSidebarsBlockerBlur ? `${this.baseCss}-floating-sidebars-blocker-blur` : null,
         'fixed',
         'left-0',
@@ -468,8 +479,11 @@ export default {
       ]
     }
   },
-  mounted () {
+  // not in mounted(), which doesn't run on a server: the layout would render empty there
+  created () {
     this.init()
+  },
+  mounted () {
     this.$el.addEventListener('touchstart', this.onTouchStart, { passive: true })
   },
   beforeUnmount () {
@@ -484,12 +498,6 @@ export default {
       this.headerInternal = this.header
       this.footerInternal = this.footer
       this.sidebarsCollapsedWidthInternal = this.sidebarsCollapsedWidth
-      if (!this.$slots['sidebar-left']) {
-        this.sidebarLeftInternal.width = 0
-      }
-      if (!this.$slots['sidebar-right']) {
-        this.sidebarRightInternal.width = 0
-      }
     },
     // a one-finger touch that may become a swipe: not near the screen edges, not on form fields or content
     // that scrolls sideways itself
@@ -710,7 +718,7 @@ export default {
 .bc-layout .bc-layout-sidebar
 {
   overflow: hidden;
-  transition: transform var(--sidebars-easing), visibility var(--sidebars-easing);
+  transition: transform var(--sidebars-easing);
 }
 
 /* horizontal touch moves belong to the sidebar drag, not the browser (which would take the touch over and stop
@@ -722,11 +730,13 @@ export default {
 }
 
 /* slid out completely (collapsed to 0): no border line or shadow at the edge, and hidden once the transition ends
-   (visibility stays visible while it runs) */
+   (visibility stays visible while it runs). Only closing animates visibility: an opening sidebar is visible at once,
+   as toggleSidebar() moves the focus into it, which a hidden element can't take */
 .bc-layout .bc-layout-sidebar.bc-layout-sidebar-hidden
 {
   border-width: 0;
   overflow: hidden;
+  transition: transform var(--sidebars-easing), visibility var(--sidebars-easing);
   visibility: hidden;
 }
 
@@ -773,6 +783,7 @@ export default {
 @media (prefers-reduced-motion: reduce)
 {
   .bc-layout .bc-layout-sidebar,
+  .bc-layout .bc-layout-sidebar.bc-layout-sidebar-hidden,
   .bc-layout:not(.bc-layout-floating-sidebars) .bc-layout-main,
   .bc-layout .bc-layout-header,
   .bc-layout .bc-layout-footer,
@@ -790,6 +801,13 @@ export default {
 .bc-layout.bc-layout-dragging .bc-layout-floating-sidebars-blocker
 {
   transition: none;
+}
+
+/* as tall as the header (the reactive style), so the toggles in both line up; a table's height is a minimum: taller
+   controls still fit */
+.bc-layout .bc-layout-sidebar-toggle-row
+{
+  flex: none;
 }
 
 /* the toggle row on top, the slot takes the rest of the sidebar's height, however tall the row is */

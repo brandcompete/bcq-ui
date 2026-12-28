@@ -34,7 +34,7 @@
                   <bc-popover ref="filterPopovers" trigger="manual" placement="bottom-start" match-anchor-width max-height="260px" :visible="openFilter === header.value" :anchor="`#${id}-filter-${index} .bc-text-field-wrapper`" :class="['p-2']" @update:visible="setFilterOpen(header.value, $event)">
                     <bc-container :data-filter-options="header.value" :class="['flex', 'flex-column', 'gap-1', makeFontSize(itemsFontSize)]">
                       <bc-checkbox v-for="option in filterOptions(header)" :key="option" :label="option" :checked="isFilterOptionChecked(header.value, option)" :icon-provider="iconProvider" @update:checked="setFilterOption(header.value, option, $event)" />
-                      <bc-container v-if="!filterOptions(header).length" v-text="noMatchingRecordsFoundLabel" :class="['p-1', 'opacity-50']" />
+                      <bc-container v-if="!filterOptions(header).length" :class="['p-1', 'opacity-50']">{{ noMatchingRecordsFoundLabel }}</bc-container>
                     </bc-container>
                   </bc-popover>
                 </template>
@@ -69,7 +69,7 @@
               <slot name="expanded" :item="row.item" :index="row.key" />
             </div>
           </div>
-          <bc-container v-if="!rows.length" v-text="noMatchingRecordsFoundLabel" :class="['text-center', 'p-3', 'opacity-50', 'text-xs', 'uppercase', 'font-semibold']" />
+          <bc-container v-if="!rows.length" :class="['text-center', 'p-3', 'opacity-50', 'text-xs', 'uppercase', 'font-semibold']">{{ noMatchingRecordsFoundLabel }}</bc-container>
         </div>
         <!-- virtual scrolling: RecycleScroller (vue-virtual-scroller) must be registered globally by the host app -->
         <recycle-scroller
@@ -106,7 +106,7 @@
             </div>
           </template>
           <template v-if="!rows.length" v-slot:after>
-            <bc-container v-text="noMatchingRecordsFoundLabel" :class="['text-center', 'p-3', 'opacity-50', 'text-xs', 'uppercase', 'font-semibold']" />
+            <bc-container :class="['text-center', 'p-3', 'opacity-50', 'text-xs', 'uppercase', 'font-semibold']">{{ noMatchingRecordsFoundLabel }}</bc-container>
           </template>
         </recycle-scroller>
       </div>

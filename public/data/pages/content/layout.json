@@ -46,11 +46,11 @@
   "documentation": {
     "bc-layout": {
       "props": {
-        "floating-sidebars": ["Boolean", false, false, "Set sidebars to floating, i.e. cover the content area and making it not clickable via modal overlay. This feature can be used, for example on smaller screens"],
+        "floating-sidebars": ["Boolean", false, false, "Set sidebars to floating, i.e. cover the content area and making it not clickable via modal overlay. This feature can be used, for example on smaller screens. With server-side rendering, set it after mounting when it depends on the screen width, which a server doesn't know"],
         "floating-sidebars-blocker-blur": ["Boolean", false, true, "Blurred modal overlay modal when <code>floating-sidebars</code> is true"],
         "footer-height": ["Number", false, 42, "Height of the footer slot in pixels"],
         "header": ["Object", false, "{ elevation: 'none', zIndex: 800 }", "Header slot configuration"],
-        "header-height": ["Number", false, 42, "Height of the header slot in pixels"],
+        "header-height": ["Number", false, 42, "Height of the header slot in pixels, also the minimum height of the row with the toggle icon in the sidebars, so the icons line up"],
         "icons-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): <code>{ sidebarLeft: 'Left sidebar', sidebarRight: 'Right sidebar' }</code>, the names of the sidebars and of their toggle buttons"],
         "main": ["Object", false, "{ maxWidth: '960px', minWidth: '200px' }", "Main slot configuration"],

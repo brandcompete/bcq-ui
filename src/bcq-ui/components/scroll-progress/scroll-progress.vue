@@ -2,7 +2,7 @@
   <!-- fixed: moved into .bc-app (teleport-to), as a fixed bar inside a parent with its own stacking context (z-index,
        transform) would be covered by the layout's sidebars and footer. Decorative unless it has a label: then a
        progressbar screen readers can ask for -->
-  <teleport :to="teleportTo || 'body'" :disabled="!fixed || !teleportTo" defer>
+  <teleport :to="teleportTo || 'body'" :disabled="!mounted || !fixed || !teleportTo" defer>
     <div
       v-bind="$attrs"
       :role="label ? 'progressbar' : null"
@@ -33,7 +33,9 @@ export default {
     return {
       baseCss: this.componentBaseCss('scroll-progress'),
       // whole percent, for aria-valuenow and the progress event; the bar itself follows the exact value
-      percent: 0
+      percent: 0,
+      // in place until mounted, then in its target: a server can't render into another element of the page
+      mounted: false
     }
   },
   emits: [
@@ -145,6 +147,7 @@ export default {
     }
   },
   mounted () {
+    this.mounted = this.hasTeleportTarget(this.teleportTo)
     // not reactive: listeners and the pending frame
     this.frame = null
     this.scrollElement = null

@@ -15,6 +15,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import { isCssColor } from '../../utils/css-color.js'
 
 const DEFAULT_LABELS = {
   online: 'Online',
@@ -67,8 +68,7 @@ export default {
     // the color for both themes: a theme color's solid shades, or one CSS color
     componentStyle () {
       const color = this.color || STATUS_COLORS[this.status] || 'secondary'
-      const isCssColor = typeof CSS !== 'undefined' && CSS.supports ? CSS.supports('color', color) : false
-      const isTheme = THEME_COLOR.test(color) && !isCssColor
+      const isTheme = THEME_COLOR.test(color) && !isCssColor(color)
       return {
         '--bc-status-dot-size': SIZES[this.size] || this.size,
         '--bc-status-dot-color-light': isTheme ? `var(--bg-${color}-solid)` : color,

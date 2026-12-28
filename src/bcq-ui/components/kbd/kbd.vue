@@ -1,5 +1,5 @@
 <template>
-  <bc-container v-aspect-ratio="1/1" :display="display" tag="kbd" :class="componentCssClasses" v-text="value" />
+  <bc-container v-aspect-ratio="1/1" :display="display" tag="kbd" :class="componentCssClasses">{{ value }}</bc-container>
 </template>
 <script>
 import methods from '../../mixins/methods'

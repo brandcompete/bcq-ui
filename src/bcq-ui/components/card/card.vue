@@ -1,5 +1,5 @@
 <template>
-  <bc-container :tag="tag" :class="componentCssClasses" :style="style" :to="to" :href="href">
+  <bc-container :tag="tag" :class="componentCssClasses" :style="style" :to="to" v-bind="makeHref(href)">
     <slot />
   </bc-container>
 </template>

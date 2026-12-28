@@ -18,7 +18,7 @@
                   <bc-icon :name="icon" :provider="iconProvider" @dblclick="dismiss" :class="['cursor-pointer']" />
                 </bc-table-layout-cell>
                 <bc-table-layout-cell :class="['px-1', 'w-full']">
-                  <bc-container :id="`${id}-title`" v-text="title" :class="['truncate']" />
+                  <bc-container :id="`${id}-title`" :class="['truncate']">{{ title }}</bc-container>
                 </bc-table-layout-cell>
                 <bc-table-layout-cell x-align="center" :class="[`${baseCss}-title-bar-icon-cell`]" v-if="dismissButton">
                   <button type="button" :title="currentLabels.dismiss" :aria-label="currentLabels.dismiss" :class="[`${baseCss}-dismiss`, 'cursor-pointer']" @click="dismiss">

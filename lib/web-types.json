@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.39.0",
+  "version": "3.40.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -8661,7 +8661,7 @@
               "name": "floating-sidebars",
               "type": "boolean",
               "default": "false",
-              "description": "Set sidebars to floating, i.e. cover the content area and making it not clickable via modal overlay. This feature can be used, for example on smaller screens"
+              "description": "Set sidebars to floating, i.e. cover the content area and making it not clickable via modal overlay. This feature can be used, for example on smaller screens. With server-side rendering, set it after mounting when it depends on the screen width, which a server doesn't know"
             },
             {
               "name": "floating-sidebars-blocker-blur",
@@ -8691,7 +8691,7 @@
               "name": "header-height",
               "type": "number",
               "default": "42",
-              "description": "Height of the header slot in pixels"
+              "description": "Height of the header slot in pixels, also the minimum height of the row with the toggle icon in the sidebars, so the icons line up"
             },
             {
               "name": "icons-provider",

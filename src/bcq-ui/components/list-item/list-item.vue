@@ -1,6 +1,6 @@
 <template>
   <!-- a link stays a link (a role would hide that); other items are plain content of the layout table -->
-  <component :role="isLink ? null : 'none'" :inert="inert" :is="tag" :to="to" :href="href" :class="componentCssClasses">
+  <component :role="isLink ? null : 'none'" :inert="inert" :is="tag" :to="to" v-bind="makeHref(href)" :class="componentCssClasses">
     <slot />
   </component>
 </template>

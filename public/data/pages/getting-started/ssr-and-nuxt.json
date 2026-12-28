@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "pageTitle": "SSR and Nuxt",
+    "keywords": [
+      "ssr",
+      "server-side rendering",
+      "nuxt",
+      "nuxt plugin",
+      "hydration",
+      "hydration mismatch",
+      "pre-rendering",
+      "static site generation",
+      "ssg"
+    ],
+    "links": [
+      "getting-started"
+    ]
+  },
+  "config": {},
+  "documentation": null
+}

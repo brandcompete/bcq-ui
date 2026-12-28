@@ -14,8 +14,8 @@
               <!-- the slots get the item and its index, for content richer than the label and text -->
               <slot v-if="section === 'label'" name="label" :item="item" :index="index">
                 <template v-if="item.label">
-                  <bc-container v-if="item.label.date" v-text="item.label.date" :class="dateCssClasses(item)" />
-                  <bc-container v-if="item.label.tagline" v-text="item.label.tagline" :class="['opacity-50', 'truncate', `text-${item.label.taglineSize || 'sm'}`]" />
+                  <bc-container v-if="item.label.date" :class="dateCssClasses(item)">{{ item.label.date }}</bc-container>
+                  <bc-container v-if="item.label.tagline" :class="['opacity-50', 'truncate', `text-${item.label.taglineSize || 'sm'}`]">{{ item.label.tagline }}</bc-container>
                 </template>
               </slot>
               <bc-container v-else-if="section === 'event' && (item.event || $slots.event)" :class="eventCssClasses(index, cell)">

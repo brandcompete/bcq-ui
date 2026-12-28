@@ -22,6 +22,7 @@ $ npm run bcq:types
 $ npm run bcq:web-types
 $ npm run bcq:resolver
 $ npm run bcq:ai-docs
+$ npm run bcq:import-check
 $ npm run bcq:changelog
 $ npm run bcq:release-notes
 $ npm run bcq:about

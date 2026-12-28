@@ -36,7 +36,7 @@
               <!-- the marker on the edge facing the panels: above the label on bottom tabs -->
               <bc-container aria-hidden="true" v-if="isBottom" :style="selectedTabMarkerStyle" :class="selectedTabMarkerCssClasses" />
               <bc-container :class="tabButtonWrapperCssClasses">
-                <bc-container :class="tabButtonLabelCssClasses" v-text="tabPanel.label" />
+                <bc-container :class="tabButtonLabelCssClasses">{{ tabPanel.label }}</bc-container>
                 <bc-container :class="tabButtonIconCssClasses" v-if="tabPanel.icon">
                   <bc-icon :name="tabPanel.icon" :provider="iconsProvider" />
                 </bc-container>

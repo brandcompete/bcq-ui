@@ -2,13 +2,13 @@
   <bc-container :data-name="name" :data-slider-id="id" :inert="inert" :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="componentStyle" @focusout="onFocusOut">
     <bc-container v-if="vertical" display="flex" :class="['flex-column', 'align-items-center']">
       <bc-text-field-label v-if="label" :id="`${id}-label`" :text="label" :class="[...labelCssClasses, 'p-1']" />
-      <bc-container v-if="minMaxLabels" aria-hidden="true" :class="minMaxLabelsCssClasses" v-text="max" />
+      <bc-container v-if="minMaxLabels" aria-hidden="true" :class="minMaxLabelsCssClasses">{{ max }}</bc-container>
       <bc-container :class="[`${baseCss}-rail`, 'relative', 'm-1']" :style="verticalRailStyle">
         <input type="range" aria-orientation="vertical" v-bind="inputAttributes" @input="onInput" :class="inputSliderCssClasses" :style="verticalInputStyle" />
         <span v-if="tooltip" aria-hidden="true" :class="tooltipCssClasses" :style="tooltipStyle(value)" v-text="formattedValue" />
         <bc-container :style="verticalRangeStyle(null, value)" :class="[...rangeCssClasses, 'absolute']" v-if="showSelectedRange" />
       </bc-container>
-      <bc-container v-if="minMaxLabels" aria-hidden="true" :class="minMaxLabelsCssClasses" v-text="min" />
+      <bc-container v-if="minMaxLabels" aria-hidden="true" :class="minMaxLabelsCssClasses">{{ min }}</bc-container>
       <bc-text-field-label v-if="shownHint" :id="`${id}-hint`" :text="shownHint" :class="[...hintCssClasses, 'p-1']" />
     </bc-container>
     <bc-table-layout v-else role="none" y-align="middle">
@@ -20,7 +20,7 @@
         <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />
       </bc-table-layout-row>
       <bc-table-layout-row role="none">
-        <bc-table-layout-cell role="none" aria-hidden="true" x-align="right" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" :style="trackCellStyle" v-text="min" />
+        <bc-table-layout-cell role="none" aria-hidden="true" x-align="right" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" :style="trackCellStyle">{{ min }}</bc-table-layout-cell>
         <bc-table-layout-cell role="none" :class="['w-full', 'p-1']" :style="trackCellStyle">
           <bc-container :class="[`${baseCss}-rail`, 'relative']">
             <input type="range" v-bind="inputAttributes" @input="onInput" :class="inputSliderCssClasses" />
@@ -28,7 +28,7 @@
             <bc-container :style="rangeStyle" :class="rangeCssClasses" v-if="showSelectedRange" />
           </bc-container>
         </bc-table-layout-cell>
-        <bc-table-layout-cell role="none" aria-hidden="true" x-align="left" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" :style="trackCellStyle" v-text="max" />
+        <bc-table-layout-cell role="none" aria-hidden="true" x-align="left" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" :style="trackCellStyle">{{ max }}</bc-table-layout-cell>
       </bc-table-layout-row>
       <bc-table-layout-row role="none" v-if="shownHint">
         <bc-table-layout-cell role="none" v-if="minMaxLabels" :class="minMaxLabelsCssClasses" />

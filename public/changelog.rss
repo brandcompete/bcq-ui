@@ -6,7 +6,14 @@
     <atom:link href="https://bcq-ui.brandcompete.com/changelog.rss" rel="self" type="application/rss+xml" />
     <description>New versions of Becquerel UI, the Vue 3 component library: new components, props and changes.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Becquerel UI 3.40.0</title>
+      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-40-0</link>
+      <guid isPermaLink="false">bcq-ui-3.40.0</guid>
+      <pubDate>Mon, 28 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul><li><strong>Server-side rendering</strong>: the library can be imported and rendered in Node, with the same element ids on the server and in the browser; several Vue apps on one page each need their own app.config.idPrefix</li><li>Links with tag=&quot;router-link&quot; (<a href="https://bcq-ui.brandcompete.com/ui/btn/">bc-btn</a>, <a href="https://bcq-ui.brandcompete.com/ui/card/">bc-card</a>, <a href="https://bcq-ui.brandcompete.com/content/heading/">bc-heading</a>, <a href="https://bcq-ui.brandcompete.com/ui/list/">bc-list-item</a>, <a href="https://bcq-ui.brandcompete.com/ui/kpi/">bc-kpi</a>, <a href="https://bcq-ui.brandcompete.com/ui/lazy-image/">bc-lazy-image</a>, <a href="https://bcq-ui.brandcompete.com/ui/ambient-image/">bc-ambient-image</a>, <a href="https://bcq-ui.brandcompete.com/ui/flag/">bc-flag</a>) have their href again, so they work with the keyboard and open in a new tab; <a href="https://bcq-ui.brandcompete.com/ui/breadcrumbs/">bc-breadcrumbs-item</a> links respect the router&#39;s base</li><li><strong><a href="https://bcq-ui.brandcompete.com/content/layout/">bc-layout</a></strong>: floating-sidebars no longer blurs the page when only one sidebar is used, the sidebars&#39; toggle icons line up with the header at any header-height, the keyboard focus follows the toggle when a sidebar opens, and it renders on a server</li><li><strong><a href="https://bcq-ui.brandcompete.com/content/reactive-style/">bc-reactive-style</a></strong>: selectors with &gt; or quotes work when rendered on a server</li><li>CSS colors (#f00, rgb(), names) in <a href="https://bcq-ui.brandcompete.com/ui/chart/">bc-chart</a>, <a href="https://bcq-ui.brandcompete.com/ui/sparklines/">bc-sparklines</a>, <a href="https://bcq-ui.brandcompete.com/ui/status-dot/">bc-status-dot</a>, <a href="https://bcq-ui.brandcompete.com/ui/activity-heatmap/">bc-activity-heatmap</a>, <a href="https://bcq-ui.brandcompete.com/ui/svg-map/">bc-svg-map</a> and bc-stomp-box are the same when rendered on a server</li><li><strong>create-becquerel 1.7.0</strong>: new --nuxt option (off by default) for a server-rendered Nuxt project with the library set up, with the theme, layout, TypeScript, axios, Pinia and auto-import options</li></ul>]]></description>
+    </item>
     <item>
       <title>Becquerel UI 3.39.0</title>
       <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-39-0</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="false">bcq-ui-3.24.3</guid>
       <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
       <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/bottom-navigation/">bc-bottom-navigation</a></strong>: with hide-on-scroll, a bar in the page flow no longer flickers in and out at the end of the scrolled content</li></ul>]]></description>
-    </item>
-    <item>
-      <title>Becquerel UI 3.24.2</title>
-      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-24-2</link>
-      <guid isPermaLink="false">bcq-ui-3.24.2</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/avatar-group/">bc-avatar-group</a></strong>: avatars past the limit stay hidden when they re-render (e.g. after a color change), and the &quot;+&quot; count follows avatars added or removed</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/sparklines/">bc-sparklines</a></strong>: redraws when any prop changes (color, stroke-width), keeps decimal values, and draws an evenly thick line: stroke-width is now in pixels (default 2)</li></ul>]]></description>
     </item>
   </channel>
 </rss>

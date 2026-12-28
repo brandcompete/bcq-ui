@@ -52,7 +52,7 @@
         </template>
       </li>
     </ul>
-    <bc-container v-if="searching && visibleRows.length === 0" :class="['p-2', 'opacity-70']" v-text="currentLabels.noResults" />
+    <bc-container v-if="searching && visibleRows.length === 0" :class="['p-2', 'opacity-70']">{{ currentLabels.noResults }}</bc-container>
   </bc-container>
 </template>
 <script>

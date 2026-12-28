@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.39.0
+ * Becquerel UI for Vue 3 v3.40.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -12707,7 +12707,7 @@ fieldset:where(.bc-fieldset.bc-fieldset-ghost)
 .bc-layout .bc-layout-sidebar
 {
   overflow: hidden;
-  transition: transform var(--sidebars-easing), visibility var(--sidebars-easing);
+  transition: transform var(--sidebars-easing);
 }
 
 /* horizontal touch moves belong to the sidebar drag, not the browser (which would take the touch over and stop
@@ -12719,11 +12719,13 @@ fieldset:where(.bc-fieldset.bc-fieldset-ghost)
 }
 
 /* slid out completely (collapsed to 0): no border line or shadow at the edge, and hidden once the transition ends
-   (visibility stays visible while it runs) */
+   (visibility stays visible while it runs). Only closing animates visibility: an opening sidebar is visible at once,
+   as toggleSidebar() moves the focus into it, which a hidden element can't take */
 .bc-layout .bc-layout-sidebar.bc-layout-sidebar-hidden
 {
   border-width: 0;
   overflow: hidden;
+  transition: transform var(--sidebars-easing), visibility var(--sidebars-easing);
   visibility: hidden;
 }
 .bc-layout:not(.bc-layout-floating-sidebars) .bc-layout-main,
@@ -12767,6 +12769,7 @@ fieldset:where(.bc-fieldset.bc-fieldset-ghost)
 @media (prefers-reduced-motion: reduce)
 {
 .bc-layout .bc-layout-sidebar,
+  .bc-layout .bc-layout-sidebar.bc-layout-sidebar-hidden,
   .bc-layout:not(.bc-layout-floating-sidebars) .bc-layout-main,
   .bc-layout .bc-layout-header,
   .bc-layout .bc-layout-footer,
@@ -12784,6 +12787,13 @@ fieldset:where(.bc-fieldset.bc-fieldset-ghost)
 .bc-layout.bc-layout-dragging .bc-layout-floating-sidebars-blocker
 {
   transition: none;
+}
+
+/* as tall as the header (the reactive style), so the toggles in both line up; a table's height is a minimum: taller
+   controls still fit */
+.bc-layout .bc-layout-sidebar-toggle-row
+{
+  flex: none;
 }
 
 /* the toggle row on top, the slot takes the rest of the sidebar's height, however tall the row is */

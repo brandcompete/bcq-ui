@@ -1,5 +1,5 @@
 <template>
-  <bc-container :class="componentCssClasses" v-aspect-ratio="aspectRatio" :href="href" :tag="tag" :to="to" :style="componentStyle">
+  <bc-container :class="componentCssClasses" v-aspect-ratio="aspectRatio" v-bind="makeHref(href)" :tag="tag" :to="to" :style="componentStyle">
     <bc-container v-aspect-ratio="aspectRatio" :class="innerWrapperCssClasses" :style="innerWrapperStyles">
       <bc-container v-aspect-ratio="aspectRatio" :style="ambienceStyles" :class="ambienceClasses" />
       <bc-lazy-image

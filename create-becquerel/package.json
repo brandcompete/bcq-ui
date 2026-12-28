@@ -1,7 +1,7 @@
 {
   "name": "create-becquerel",
-  "version": "1.6.3",
-  "description": "Scaffold a new Vue 3 + Vite project with Becquerel UI preconfigured",
+  "version": "1.7.0",
+  "description": "Scaffold a new Vue 3 + Vite or Nuxt project with Becquerel UI preconfigured",
   "license": "MIT",
   "type": "module",
   "bin": {
@@ -10,6 +10,7 @@
   "files": [
     "index.js",
     "template",
+    "template-nuxt",
     "overlays",
     "!template/node_modules",
     "!template/dist",
@@ -17,13 +18,22 @@
     "!template/pnpm-lock.yaml",
     "!template/yarn.lock",
     "!template/bun.lock",
-    "!template/bun.lockb"
+    "!template/bun.lockb",
+    "!template-nuxt/node_modules",
+    "!template-nuxt/.nuxt",
+    "!template-nuxt/.output",
+    "!template-nuxt/package-lock.json",
+    "!template-nuxt/pnpm-lock.yaml",
+    "!template-nuxt/yarn.lock",
+    "!template-nuxt/bun.lock",
+    "!template-nuxt/bun.lockb"
   ],
   "keywords": [
     "becquerel",
     "bcq-ui",
     "vue",
     "vite",
+    "nuxt",
     "create",
     "scaffold",
     "starter",

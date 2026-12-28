@@ -1,6 +1,6 @@
 <template>
   <bc-container :class="componentCssClasses">
-    <component :is="tag" :to="to" :href="href" :class="[`text-${fontSize}`, 'block', `font-${fontWeight}`, padding, truncate ? 'truncate' : null]">
+    <component :is="tag" :to="to" v-bind="makeHref(href)" :class="[`text-${fontSize}`, 'block', `font-${fontWeight}`, padding, truncate ? 'truncate' : null]">
       <slot />
     </component>
     <bc-divider v-if="divider" :class="dividerMargin" />

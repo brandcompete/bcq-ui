@@ -1,5 +1,5 @@
 <template>
-  <bc-container :class="componentCssClasses" v-text="text" />
+  <bc-container :class="componentCssClasses">{{ text }}</bc-container>
 </template>
 <script>
 import methods from '../../mixins/methods'

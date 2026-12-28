@@ -1,5 +1,5 @@
 <template>
-  <bc-container :tag="tag" :to="to" :href="href" :display="block ? 'block' : 'inline-block'" :style="componentStyle" :class="componentCssClasses">
+  <bc-container :tag="tag" :to="to" v-bind="makeHref(href)" :display="block ? 'block' : 'inline-block'" :style="componentStyle" :class="componentCssClasses">
     <div v-if="loading || error" :class="['flex', 'align-items-center', 'justify-content-center', 'h-full']">
       <bc-icon :size="iconsSize" :provider="iconsProvider" :name="loading ? loadingIcon : errorIcon" :class="loadingIconCssClasses" />
     </div>

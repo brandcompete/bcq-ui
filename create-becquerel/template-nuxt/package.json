@@ -1,0 +1,20 @@
+{
+  "name": "becquerel-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@martin.ivanov.brandcompete/bcq-ui": "^3.40.0",
+    "@mdi/font": "^7.4.47",
+    "nuxt": "^4.4.5",
+    "vue": "^3.5.26",
+    "vue-virtual-scroller": "^2.0.0"
+  }
+}

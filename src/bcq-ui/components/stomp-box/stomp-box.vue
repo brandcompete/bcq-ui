@@ -238,6 +238,8 @@ import BcContainer from '../container/container.vue'
 import BcDialogBox from '../dialog-box/dialog-box.vue'
 import BcStompBoxControl from './stomp-box-control.vue'
 import AspectRatio from '../../directives/aspect-ratio.js'
+import { parseColor } from '../color-picker/colors.js'
+import { isCssColor } from '../../utils/css-color.js'
 
 const DEFAULT_LABELS = {
   pedal: 'pedal',
@@ -329,6 +331,11 @@ function hash (text) {
 // light or dark lettering for a CSS color, by its relative luminance: the browser normalizes the color to rgb(); values
 // it can't resolve on a detached element (var(), etc.) get white
 function textColorOn (value) {
+  // hex, rgb(), named, ... are read here, so a server gets the same lettering
+  const parsed = parseColor(value)
+  if (parsed) {
+    return luminanceText([parsed.color.r, parsed.color.g, parsed.color.b])
+  }
   if (typeof document === 'undefined') {
     return '#ffffff'
   }
@@ -534,8 +541,7 @@ export default {
       return this.size || this.chain?.size || 'md'
     },
     isUiColor () {
-      const isCssColor = typeof CSS !== 'undefined' && CSS.supports ? CSS.supports('color', this.color) : true
-      return UI_COLORS.includes(this.color) || !isCssColor
+      return UI_COLORS.includes(this.color) || !isCssColor(this.color)
     },
     wearPattern () {
       const seed = this.seed ?? hash(`${this.name}|${this.model}|${this.color}`)

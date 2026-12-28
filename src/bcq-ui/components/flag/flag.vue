@@ -1,5 +1,5 @@
 <template>
-  <bc-container :tag="tag" :to="to" :href="href" :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="componentStyle" />
+  <bc-container :tag="tag" :to="to" v-bind="makeHref(href)" :display="block ? 'block' : 'inline-block'" :class="componentCssClasses" :style="componentStyle" />
 </template>
 <script>
 import methods from '../../mixins/methods'

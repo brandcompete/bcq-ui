@@ -16,7 +16,7 @@
           <bc-icon v-if="icon" :name="icon" :provider="iconProvider" :class="iconCssClasses" />
         </bc-container>
       </bc-container>
-      <bc-container v-if="label" display="inline-block" v-text="value" :class="labelCssClasses" />
+      <bc-container v-if="label" display="inline-block" :class="labelCssClasses">{{ value }}</bc-container>
     </button>
     <bc-text-field-label v-if="shownHint" :id="`${id}-hint`" :text="shownHint" :truncate="false" :class="hintCssClasses" />
     <!-- anchored to the trigger button; opened and closed by the color picker itself -->

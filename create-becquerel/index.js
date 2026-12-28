@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// create-becquerel: scaffolds a new Vue 3 + Vite project with Becquerel UI preconfigured.
+// create-becquerel: scaffolds a new Vue 3 + Vite (or Nuxt) project with Becquerel UI preconfigured.
 // Usage: npm create becquerel@latest [dir] | pnpm create becquerel [dir] | yarn create becquerel [dir] | bun create becquerel [dir]
 import { existsSync, readdirSync, mkdirSync, copyFileSync, rmSync, readFileSync, writeFileSync, statSync, renameSync } from 'node:fs'
 import { basename, join, relative, resolve } from 'node:path'
@@ -10,27 +10,22 @@ import * as p from '@clack/prompts'
 
 const DEFAULT_NAME = 'becquerel-app'
 const DOCS_URL = 'https://bcq-ui.brandcompete.com/'
-const TEMPLATE_DIR = fileURLToPath(new URL('./template', import.meta.url))
 // files allowed in a target folder that otherwise counts as empty
 const IGNORED_EXISTING = ['.git', '.DS_Store', 'Thumbs.db']
 // local leftovers in template/ that must never be copied into a new project
-const SKIPPED_TEMPLATE_FILES = ['node_modules', 'dist', 'package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'bun.lock', 'bun.lockb']
+const SKIPPED_TEMPLATE_FILES = ['node_modules', 'dist', '.nuxt', '.output', '.data', 'package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'bun.lock', 'bun.lockb']
 const RENAMED_TEMPLATE_FILES = { _gitignore: '.gitignore' }
 
 // Optional features, applied on top of the base template: the files in overlays/<name>/ are copied over the project,
 // `dependencies` are added to its package.json and `edits` ([find, replace] pairs) are applied to its files.
 // An edit whose `find` text is missing throws, so changes to the template that break a feature don't go unnoticed.
 const OVERLAYS_DIR = fileURLToPath(new URL('./overlays', import.meta.url))
-// Anchor comments in template/src/pages/hello-world.vue: features insert their lines before them,
-// then the CLI removes them (see ANCHOR_LINES).
+// Anchor comments in the starter page (hello-world.vue, index.vue with Nuxt): features insert their lines before them,
+// then the CLI removes them (see removeAnchorLines()).
 const INSTALLED_ANCHOR = '<!-- installed options -->'
 const EXAMPLES_ANCHOR = '<!-- examples -->'
 // anchor comment in template/AGENTS.md: features add their notes for AI coding assistants before it
 const PROJECT_NOTES_ANCHOR = '<!-- project notes -->'
-const ANCHOR_LINES = {
-  'src/pages/hello-world.vue': [INSTALLED_ANCHOR, EXAMPLES_ANCHOR],
-  'AGENTS.md': [PROJECT_NOTES_ANCHOR]
-}
 
 // edit that adds a line to the "What's installed" list of hello-world.vue
 function installedLine (html) {
@@ -155,7 +150,120 @@ const FEATURES = [
   }
 ]
 
-// The areas of <bc-layout> in template/src/App.vue: the template passes every slot (with a comment), and the layout
+// The features of a Nuxt project, on top of template-nuxt/. No router: vue-router is part of
+// Nuxt, which creates it from app/pages/.
+const NUXT_MODULES_ANCHOR = '    // more Nuxt modules go here\n'
+const NUXT_FEATURES = [
+  {
+    name: 'axios',
+    message: 'Add axios?',
+    // off: Nuxt's own useFetch() covers most apps
+    initialValue: false,
+    dependencies: { axios: '^1.21.1' },
+    // a plugin instead of vue-axios: Nuxt types this.$axios by itself, and every request on the server gets its own instance
+    overlay: { from: 'axios-nuxt', to: '.' },
+    edits: {
+      'app/pages/index.vue': [
+        installedLine('<span :class="[\'font-semibold\']">axios</span>: make HTTP requests with <code>this.$axios</code> in any component, set up in <code>app/plugins/axios.js</code>')
+      ],
+      'AGENTS.md': [
+        agentsLine('axios: `this.$axios` in components, `useNuxtApp().$axios` elsewhere (`app/plugins/axios.js`). Use it for requests\n  after user actions; for a page\'s own data wrap it, `useAsyncData(\'users\', () => $axios.get(url).then(({ data }) => data))`,\n  or it is requested twice, on the server and again in the browser.')
+      ]
+    }
+  },
+  {
+    name: 'pinia',
+    message: 'Add Pinia?',
+    initialValue: true,
+    dependencies: { pinia: '^4.1.1', '@pinia/nuxt': '^1.0.4', '@vue/devtools-api': '^8.2.1' },
+    // the same store and component as in a Vite project, in Nuxt's app/ folder
+    overlay: { from: 'pinia/src', to: 'app' },
+    edits: {
+      'nuxt.config.js': [
+        [NUXT_MODULES_ANCHOR, `    // state management, stores live in app/stores\n    '@pinia/nuxt',\n${NUXT_MODULES_ANCHOR}`]
+      ],
+      'app/stores/counter.js': [
+        ['src/components/', 'app/components/']
+      ],
+      'app/components/pinia-counter.vue': [
+        ['src/stores/', 'app/stores/']
+      ],
+      'app/pages/index.vue': [
+        installedLine('<span :class="[\'font-semibold\']">Pinia</span>: stores in <code>app/stores/</code>, see the counter example below'),
+        [EXAMPLES_ANCHOR, `<pinia-counter />\n    ${EXAMPLES_ANCHOR}`]
+      ],
+      'AGENTS.md': [
+        agentsLine('State shared between pages goes into Pinia stores in `app/stores/` (`app/stores/counter.js` is an example,\n  used by `app/components/pinia-counter.vue`).')
+      ]
+    }
+  },
+  {
+    name: 'auto-import',
+    message: 'Import only the Becquerel UI components you use (smaller bundle)?',
+    initialValue: true,
+    devDependencies: { 'unplugin-vue-components': '^32.1.0' },
+    edits: {
+      'app/plugins/bcq-ui.js': [
+        ["import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'\n", "import { BcqDefaults, createBcqApi, createEmitter } from '@martin.ivanov.brandcompete/bcq-ui'\n"],
+        ["  // the locale of dates and times: without one the server's could differ from the visitor's\n  app.use(BcqUi, { locale: 'en-US' })\n", "  // Becquerel UI: no app.use(BcqUi), the components and directives your templates use are imported at build time\n  // (unplugin-vue-components in nuxt.config.js), so the bundle only contains those. What app.use(BcqUi) would create:\n  // the event bus (this.$emitter) and this.$bcq (this.$bcq.snackbar('Saved'), await this.$bcq.confirm('Delete?'), ...)\n  app.config.globalProperties.$emitter = createEmitter()\n  app.config.globalProperties.$bcq = createBcqApi(app)\n\n  // the locale of dates and times: without one the server's could differ from the visitor's\n  app.use(BcqDefaults, { locale: 'en-US' })\n"]
+      ],
+      'nuxt.config.js': [
+        ['// https://nuxt.com/docs', "import { BcqUiResolver } from '@martin.ivanov.brandcompete/bcq-ui/resolver'\n\n// https://nuxt.com/docs"],
+        // dirs: [] leaves the app's own components to Nuxt
+        [NUXT_MODULES_ANCHOR, `    // <bc-*> components and v-* directives in templates import themselves from Becquerel UI\n    ['unplugin-vue-components/nuxt', { dirs: [], dts: false, resolvers: [BcqUiResolver()] }],\n${NUXT_MODULES_ANCHOR}`]
+      ],
+      'app/pages/index.vue': [
+        installedLine('<span :class="[\'font-semibold\']">auto-import</span>: the Becquerel UI components and directives your templates use are imported at build time, nothing else ends up in the bundle')
+      ],
+      'AGENTS.md': [
+        ['`app/plugins/bcq-ui.js` installs\n  the library with `app.use(BcqUi)` (which creates the `this.$emitter` event bus and `this.$bcq`) and registers\n  `RecycleScroller`. Keep that setup.', '`app/plugins/bcq-ui.js` creates\n  the `this.$emitter` event bus and `this.$bcq` and registers `RecycleScroller`. There is no `app.use(BcqUi)`:\n  `unplugin-vue-components` (`nuxt.config.js`) imports the `<bc-*>` components and `v-*` directives templates use,\n  so use them without importing or registering them. App-wide settings go to `app.use(BcqDefaults, ...)`. Keep that\n  setup.']
+      ]
+    }
+  }
+]
+
+// The two kinds of projects: their template and where the parts the CLI edits are in it. pageTag: what renders the page
+// in the main slot (with Vite: once the router feature is applied)
+const PROJECTS = {
+  vite: {
+    label: 'Vue 3 + Vite',
+    templateDir: fileURLToPath(new URL('./template', import.meta.url)),
+    app: 'src/App.vue',
+    page: 'src/pages/hello-world.vue',
+    title: ['index.html', '<title>Becquerel App</title>', (name) => `<title>${name}</title>`],
+    pageTag: '<router-view />',
+    features: FEATURES,
+    typescript: {
+      overlay: 'typescript',
+      types: 'src/env.d.ts',
+      check: 'vue-tsc --noEmit',
+      renamed: ['src/main.js', 'vite.config.js', 'src/router/index.js', 'src/stores/counter.js']
+    }
+  },
+  nuxt: {
+    label: 'Nuxt',
+    templateDir: fileURLToPath(new URL('./template-nuxt', import.meta.url)),
+    app: 'app/app.vue',
+    page: 'app/pages/index.vue',
+    title: ['nuxt.config.js', "title: 'Becquerel App'", (name) => `title: '${name}'`],
+    pageTag: '<NuxtPage />',
+    features: NUXT_FEATURES,
+    typescript: {
+      overlay: 'typescript-nuxt',
+      types: 'app/types/bcq-ui.d.ts',
+      check: 'nuxt typecheck',
+      renamed: ['nuxt.config.js', 'app/plugins/bcq-ui.js', 'app/plugins/axios.js', 'app/stores/counter.js']
+    }
+  }
+}
+
+// the Node versions the newest Nuxt runs on (its "engines"): ^22.22.3 || ^24.15.0 || >=26
+function runsNewestNuxt (version = process.versions.node) {
+  const [major, minor, patch] = version.split('.').map(Number)
+  return major >= 26 || (major === 24 && minor >= 15) || (major === 22 && (minor > 22 || (minor === 22 && patch >= 3)))
+}
+
+// The areas of <bc-layout> in the templates' App.vue: the template passes every slot (with a comment), and the layout
 // renders an area whenever its slot is passed, even an empty one, so the slots of the areas not chosen are removed.
 // No area at all: no <bc-layout>, the page renders in a plain <main>.
 const LAYOUT_AREAS = [
@@ -184,8 +292,8 @@ function listAreas (areas) {
 
 // after the features (the router changes what the main slot holds): keeps the chosen areas' slots, puts the project
 // name into the header, or replaces the whole <bc-layout> with <main> when no area was chosen
-function applyLayout (root, areas, projectName) {
-  const appPath = join(root, 'src/App.vue')
+function applyLayout (root, project, areas, projectName) {
+  const appPath = join(root, project.app)
   let app = readFileSync(appPath, 'utf8')
   const agentsPath = join(root, 'AGENTS.md')
   let agents = readFileSync(agentsPath, 'utf8')
@@ -200,7 +308,7 @@ function applyLayout (root, areas, projectName) {
       for (const slot of area.slots) {
         const line = new RegExp(`^ *<template v-slot:${slot}>.*</template>\\n`, 'm')
         if (!line.test(app)) {
-          throw new Error(`Layout: the ${slot} slot not found in src/App.vue`)
+          throw new Error(`Layout: the ${slot} slot not found in ${project.app}`)
         }
         if (!areas.includes(area.value)) {
           app = app.replace(line, '')
@@ -208,30 +316,30 @@ function applyLayout (root, areas, projectName) {
       }
     }
     if (areas.includes('header')) {
-      app = replaceOnce(app, '<template v-slot:header><!-- header --></template>', `<template v-slot:header>${projectName}</template>`, 'src/App.vue')
+      app = replaceOnce(app, '<template v-slot:header><!-- header --></template>', `<template v-slot:header>${projectName}</template>`, project.app)
     }
-    agents = replaceOnce(agents, PROJECT_NOTES_ANCHOR, `- The layout is \`<bc-layout>\` in \`src/App.vue\` with ${listAreas(areas)}. It shows an area whenever its slot\n  is passed, even an empty one: add an area by adding its slot (e.g. \`v-slot:footer\`, or \`v-slot:sidebar-right\`\n  and \`v-slot:sidebar-right-controls\`), remove one by deleting its slots.\n${PROJECT_NOTES_ANCHOR}`, 'AGENTS.md')
+    agents = replaceOnce(agents, PROJECT_NOTES_ANCHOR, `- The layout is \`<bc-layout>\` in \`${project.app}\` with ${listAreas(areas)}. It shows an area whenever its slot\n  is passed, even an empty one: add an area by adding its slot (e.g. \`v-slot:footer\`, or \`v-slot:sidebar-right\`\n  and \`v-slot:sidebar-right-controls\`), remove one by deleting its slots.\n${PROJECT_NOTES_ANCHOR}`, 'AGENTS.md')
   } else {
     const block = /( *)<bc-layout>\n[\s\S]*?<template v-slot:main>([\s\S]*?)<\/template>\n[\s\S]*?<\/bc-layout>\n/
     if (!block.test(app)) {
-      throw new Error('Layout: no <bc-layout> block with a main slot found in src/App.vue')
+      throw new Error(`Layout: no <bc-layout> block with a main slot found in ${project.app}`)
     }
     app = app.replace(block, (all, indent, main) => `${indent}<main>${main}</main>\n`)
-    agents = replaceOnce(agents, 'and laid out with `<bc-layout>` (`src/App.vue`);', '(`src/App.vue`, without `<bc-layout>`);', 'AGENTS.md')
+    agents = replaceOnce(agents, `and laid out with \`<bc-layout>\` (\`${project.app}\`);`, `(\`${project.app}\`, without \`<bc-layout>\`);`, 'AGENTS.md')
     // the sentence about where pages render, as the router feature left it or not
-    const routed = 'the current page in the main slot of `<bc-layout>` (`<router-view />` in `src/App.vue`).'
+    const routed = `the current page in the main slot of \`<bc-layout>\` (\`${project.pageTag}\` in \`${project.app}\`).`
     agents = agents.includes(routed)
-      ? agents.replace(routed, () => 'the current page in the `<main>` element of `src/App.vue` (`<router-view />`).')
+      ? agents.replace(routed, () => `the current page in the \`<main>\` element of \`${project.app}\` (\`${project.pageTag}\`).`)
       : replaceOnce(agents, 'rendered in the main slot of\n  `<bc-layout>` in `src/App.vue`.', 'rendered in the `<main>` element of\n  `src/App.vue`.', 'AGENTS.md')
-    agents = replaceOnce(agents, PROJECT_NOTES_ANCHOR, `- There is no \`<bc-layout>\`: the pages render in \`<main>\` in \`src/App.vue\`. For a header, sidebars or a\n  footer, wrap it in \`<bc-layout>\` (read \`lib/ai/layout.md\` of the library first).\n${PROJECT_NOTES_ANCHOR}`, 'AGENTS.md')
+    agents = replaceOnce(agents, PROJECT_NOTES_ANCHOR, `- There is no \`<bc-layout>\`: the pages render in \`<main>\` in \`${project.app}\`. For a header, sidebars or a\n  footer, wrap it in \`<bc-layout>\` (read \`lib/ai/layout.md\` of the library first).\n${PROJECT_NOTES_ANCHOR}`, 'AGENTS.md')
   }
   writeFileSync(appPath, app)
   writeFileSync(agentsPath, agents)
   applyEdits(root, {
-    'src/pages/hello-world.vue': [
+    [project.page]: [
       installedLine(areas.length
-        ? `<span :class="['font-semibold']">Layout</span>: <code>&lt;bc-layout&gt;</code> in <code>src/App.vue</code> with ${listAreas(areas)}`
-        : `<span :class="['font-semibold']">No layout</span>: this page renders in <code>&lt;main&gt;</code> in <code>src/App.vue</code>, add <code>&lt;bc-layout&gt;</code> there for a header or sidebars`)
+        ? `<span :class="['font-semibold']">Layout</span>: <code>&lt;bc-layout&gt;</code> in <code>${project.app}</code> with ${listAreas(areas)}`
+        : `<span :class="['font-semibold']">No layout</span>: this page renders in <code>&lt;main&gt;</code> in <code>${project.app}</code>, add <code>&lt;bc-layout&gt;</code> there for a header or sidebars`)
     ]
   }, 'Layout')
 }
@@ -252,7 +360,7 @@ function canInitGit (root) {
 
 const HELP = `Usage: create-becquerel [dir] [options]
 
-Scaffold a new Vue 3 + Vite project with Becquerel UI preconfigured.
+Scaffold a new Vue 3 + Vite (or Nuxt) project with Becquerel UI preconfigured.
 Use "." as dir to scaffold into the current folder.
 
 Options:
@@ -261,9 +369,12 @@ Options:
                    or "none" for no <bc-layout> (default: header,left)
   --ts             TypeScript project, without asking
   --js             JavaScript project, without asking (default)
+  --nuxt           Nuxt project (server-side rendering) instead of Vite, without asking; vue-router is always
+                   part of it, so --router and --no-router don't apply
+  --no-nuxt        Vue 3 + Vite project, without asking (default)
   --router         add vue-router without asking
   --no-router      don't add vue-router
-  --axios          add axios + vue-axios without asking
+  --axios          add axios + vue-axios (with --nuxt: axios as this.$axios) without asking
   --no-axios       don't add axios + vue-axios
   --pinia          add Pinia without asking
   --no-pinia       don't add Pinia
@@ -290,6 +401,8 @@ function parseCliArgs () {
       'no-git': { type: 'boolean' },
       theme: { type: 'string' },
       layout: { type: 'string' },
+      nuxt: { type: 'boolean' },
+      'no-nuxt': { type: 'boolean' },
       ts: { type: 'boolean' },
       js: { type: 'boolean' },
       force: { type: 'boolean', short: 'f' },
@@ -306,6 +419,8 @@ function parseCliArgs () {
     theme: values.theme === undefined ? undefined : values.theme.trim().toLowerCase(),
     // the raw --layout value, checked by parseLayout() in main()
     layout: values.layout,
+    // true (--nuxt), false (--no-nuxt) or undefined (ask)
+    nuxt: values['no-nuxt'] ? false : values.nuxt,
     // true (--ts), false (--js) or undefined (ask)
     typescript: values.js ? false : values.ts,
     force: Boolean(values.force),
@@ -345,8 +460,12 @@ const THEMES = ['dark', 'light']
 const INVALID_NAME = 'Please use letters or digits, e.g. my-app'
 
 // removes the lines that hold only an anchor comment (they're for the CLI, not for the new project)
-function removeAnchorLines (root) {
-  for (const [file, anchors] of Object.entries(ANCHOR_LINES)) {
+function removeAnchorLines (root, project) {
+  const anchorLines = {
+    [project.page]: [INSTALLED_ANCHOR, EXAMPLES_ANCHOR],
+    'AGENTS.md': [PROJECT_NOTES_ANCHOR]
+  }
+  for (const [file, anchors] of Object.entries(anchorLines)) {
     const path = join(root, file)
     const lines = readFileSync(path, 'utf8').split('\n')
     writeFileSync(path, lines.filter((line) => !anchors.includes(line.trim())).join('\n'))
@@ -396,9 +515,10 @@ function copyDir (from, to) {
 }
 
 function applyFeature (root, feature, pkg) {
-  const overlay = join(OVERLAYS_DIR, feature.name)
+  // overlays/<name>/ over the project, or the part of another overlay a feature names
+  const overlay = join(OVERLAYS_DIR, feature.overlay ? feature.overlay.from : feature.name)
   if (existsSync(overlay)) {
-    copyDir(overlay, root)
+    copyDir(overlay, feature.overlay ? join(root, feature.overlay.to) : root)
   }
   Object.assign(pkg.dependencies, feature.dependencies)
   if (feature.devDependencies) {
@@ -408,8 +528,7 @@ function applyFeature (root, feature, pkg) {
 }
 
 // TypeScript is applied last, after the features: it converts whatever the project ended up with.
-// Files renamed from .js to .ts when they exist (mentions of their paths in the project's files are updated too).
-const TS_RENAMED_FILES = ['src/main.js', 'vite.config.js', 'src/router/index.js', 'src/stores/counter.js']
+// The project's typescript.renamed files go from .js to .ts when they exist (mentions of their paths are updated too).
 // TypeScript 7 (the native compiler) has no JS API, which vue-tsc 3 needs, so stay on 6.x until vue-tsc supports 7
 const TS_DEV_DEPENDENCIES = { typescript: '^6.0.3', 'vue-tsc': '^3.3.14' }
 // file types in which paths of renamed files are updated
@@ -425,9 +544,9 @@ function listFiles (dir) {
   })
 }
 
-function convertToTypeScript (root, pkg) {
-  // tsconfig.json, src/env.d.ts; tsconfig.json replaces the template's jsconfig.json
-  copyDir(join(OVERLAYS_DIR, 'typescript'), root)
+function convertToTypeScript (root, project, pkg) {
+  // tsconfig.json and the types of this.$emitter; tsconfig.json replaces the template's jsconfig.json
+  copyDir(join(OVERLAYS_DIR, project.typescript.overlay), root)
   rmSync(join(root, 'jsconfig.json'), { force: true })
   // vue-axios's own types break the other packages' types for `this` (see the comment in this file),
   // so tsconfig.json points 'vue-axios' to corrected types (types only, Vite still uses the real package)
@@ -439,7 +558,7 @@ function convertToTypeScript (root, pkg) {
     writeFileSync(tsconfigPath, `${JSON.stringify(tsconfig, null, 2)}\n`)
   }
 
-  const renamed = TS_RENAMED_FILES.filter((file) => existsSync(join(root, file)))
+  const renamed = project.typescript.renamed.filter((file) => existsSync(join(root, file)))
   for (const file of renamed) {
     renameSync(join(root, file), join(root, file.replace(/\.js$/, '.ts')))
   }
@@ -473,17 +592,17 @@ function convertToTypeScript (root, pkg) {
   }
 
   applyEdits(root, {
-    'src/pages/hello-world.vue': [
+    [project.page]: [
       installedLine('<span :class="[\'font-semibold\']">TypeScript</span>: types are checked by <code>vue-tsc</code> when you build, settings in <code>tsconfig.json</code>')
     ],
     'AGENTS.md': [
       ['- Components use the Options API, like the starter files;', '- Components use the Options API in `<script lang="ts">` with `defineComponent()`, like the starter files;'],
-      agentsLine('TypeScript: the build runs `vue-tsc --noEmit` first, so type errors fail it. `this.$emitter` is typed in\n  `src/env.d.ts`; settings are in `tsconfig.json`.')
+      agentsLine(`TypeScript: the build runs \`${project.typescript.check}\` first, so type errors fail it. \`this.$emitter\` is typed in\n  \`${project.typescript.types}\`; settings are in \`tsconfig.json\`.`)
     ]
   }, 'TypeScript')
 
   pkg.devDependencies = sortKeys({ ...pkg.devDependencies, ...TS_DEV_DEPENDENCIES })
-  pkg.scripts.build = `vue-tsc --noEmit && ${pkg.scripts.build}`
+  pkg.scripts.build = `${project.typescript.check} && ${pkg.scripts.build}`
 }
 
 function sortKeys (object) {
@@ -513,7 +632,7 @@ async function main () {
   const pm = detectPackageManager()
   const commands = commandsFor(pm)
 
-  p.intro('Becquerel UI: new Vue 3 + Vite project')
+  p.intro('Becquerel UI: new Vue 3 project')
 
   // 1. project name = target folder
   let dir = args.dir
@@ -573,7 +692,24 @@ async function main () {
     }
   }
 
-  // 3. theme (<bc-app :dark="dark"> in App.vue)
+  // 3. Vite or Nuxt
+  let nuxt = args.nuxt
+  if (nuxt === undefined) {
+    nuxt = interactive
+      ? cancelled(await p.confirm({ message: 'Use Nuxt (server-side rendering)?', initialValue: false }))
+      : false
+  }
+  const project = nuxt ? PROJECTS.nuxt : PROJECTS.vite
+  if (nuxt) {
+    if (args.features.router !== undefined) {
+      p.log.info('vue-router is always part of Nuxt: every file in app/pages is a route.')
+    }
+    if (!runsNewestNuxt()) {
+      p.log.warn(`The newest Nuxt needs Node.js 22.22.3, 24.15 or 26 and later (this is ${process.versions.node}). npm installs an older Nuxt 4 that runs here; other package managers may stop or warn.`)
+    }
+  }
+
+  // 4. theme (<bc-app :dark="dark"> in App.vue)
   let theme = args.theme
   if (theme !== undefined && !THEMES.includes(theme)) {
     p.cancel(`Unknown theme "${args.theme}". Use ${THEMES.map((name) => `--theme ${name}`).join(' or ')}.`)
@@ -592,7 +728,7 @@ async function main () {
       : 'dark'
   }
 
-  // 4. layout areas (<bc-layout> in App.vue; none: no layout)
+  // 5. layout areas (<bc-layout> in App.vue; none: no layout)
   let layout = DEFAULT_LAYOUT
   if (args.layout !== undefined) {
     layout = parseLayout(args.layout)
@@ -609,7 +745,7 @@ async function main () {
     }))
   }
 
-  // 5. JavaScript or TypeScript
+  // 6. JavaScript or TypeScript
   let typescript = args.typescript
   if (typescript === undefined) {
     typescript = interactive
@@ -624,9 +760,9 @@ async function main () {
       : false
   }
 
-  // 6. optional features (non-interactive: only the ones passed as flags)
+  // 7. optional features (non-interactive: only the ones passed as flags)
   const features = []
-  for (const feature of FEATURES) {
+  for (const feature of project.features) {
     let enabled = args.features[feature.name]
     if (enabled === undefined) {
       enabled = interactive
@@ -638,7 +774,7 @@ async function main () {
     }
   }
 
-  // 7. install now?
+  // 8. install now?
   let install = args.install
   if (install === undefined) {
     install = interactive
@@ -646,7 +782,7 @@ async function main () {
       : false
   }
 
-  // 8. git repository? (non-interactive: only with --git; no question when it can't be done)
+  // 9. git repository? (non-interactive: only with --git; no question when it can't be done)
   let git = args.git
   if (git !== false) {
     const possible = canInitGit(root)
@@ -659,17 +795,18 @@ async function main () {
     git = Boolean(git) && possible
   }
 
-  // 9. copy the template, apply the features, the layout (and TypeScript)
-  copyDir(TEMPLATE_DIR, root)
+  // 10. copy the template, apply the features, the layout (and TypeScript)
+  copyDir(project.templateDir, root)
   const pkgPath = join(root, 'package.json')
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'))
   pkg.name = projectName
+  const [titleFile, title, toTitle] = project.title
   applyEdits(root, {
-    'src/App.vue': [
+    [project.app]: [
       ['      dark: true\n', `      dark: ${theme === 'dark'}\n`]
     ],
-    'index.html': [
-      ['<title>Becquerel App</title>', `<title>${projectName}</title>`]
+    [titleFile]: [
+      [title, toTitle(projectName)]
     ],
     'AGENTS.md': [
       ['`npm run dev` starts the dev server, `npm run build` builds', `\`${commands.dev}\` starts the dev server, \`${commands.build}\` builds`]
@@ -678,18 +815,20 @@ async function main () {
   for (const feature of features) {
     applyFeature(root, feature, pkg)
   }
-  applyLayout(root, layout, projectName)
+  applyLayout(root, project, layout, projectName)
   if (typescript) {
-    convertToTypeScript(root, pkg)
+    convertToTypeScript(root, project, pkg)
   }
-  removeAnchorLines(root)
+  removeAnchorLines(root, project)
   pkg.dependencies = sortKeys(pkg.dependencies)
-  pkg.devDependencies = sortKeys(pkg.devDependencies)
+  if (pkg.devDependencies) {
+    pkg.devDependencies = sortKeys(pkg.devDependencies)
+  }
   writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`)
   const extras = [typescript ? 'TypeScript' : null, ...features.map(({ name }) => name)].filter(Boolean)
-  p.log.success(`Project created in ${root}${extras.length ? ` (with ${extras.join(', ')})` : ''}`)
+  p.log.success(`${project.label} project created in ${root}${extras.length ? ` (with ${extras.join(', ')})` : ''}`)
 
-  // 10. install
+  // 11. install
   let installed = false
   if (install) {
     p.log.step(`Running ${commands.install}...`)
@@ -705,7 +844,7 @@ async function main () {
     }
   }
 
-  // 11. git init, after the install (.gitignore already leaves out node_modules and dist); only init, no commit: a
+  // 12. git init, after the install (.gitignore already leaves out node_modules and dist); only init, no commit: a
   // commit fails without user.name/user.email, and many want to make the first one themselves
   if (git) {
     const result = spawnSync('git', ['init'], { cwd: root, stdio: 'ignore' })
@@ -716,7 +855,7 @@ async function main () {
     }
   }
 
-  // 12. next steps
+  // 13. next steps
   const steps = []
   if (!inCurrentDir) {
     const cdPath = relative(process.cwd(), root)
@@ -727,6 +866,10 @@ async function main () {
   }
   steps.push(commands.dev)
   p.note(steps.join('\n'), 'Next steps')
+  if (nuxt) {
+    // the address is printed before the question, so an unanswered one looks like a server that doesn't work
+    p.log.info('On the first start Nuxt asks in the terminal whether it may collect anonymous usage data: pages load only after you answer.')
+  }
   p.outro(`Docs: ${DOCS_URL}`)
 }
 

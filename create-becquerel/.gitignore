@@ -8,3 +8,13 @@ template/bun.lockb
 
 # local test projects scaffolded with the CLI
 playground/
+
+# the same from running template-nuxt
+template-nuxt/node_modules/
+template-nuxt/.nuxt/
+template-nuxt/.output/
+template-nuxt/package-lock.json
+template-nuxt/pnpm-lock.yaml
+template-nuxt/yarn.lock
+template-nuxt/bun.lock
+template-nuxt/bun.lockb

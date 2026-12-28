@@ -1,6 +1,6 @@
 <template>
   <li :class="componentCssClasses">
-    <component :is="usesRouter ? 'router-link' : 'a'" :to="to" :href="to" :target="parent.target" :class="['inline-block']">
+    <component :is="usesRouter ? 'router-link' : 'a'" v-bind="linkAttrs" :target="parent.target" :class="['inline-block']">
       <slot />
     </component>
     <span v-if="parent.divider" aria-hidden="true" v-html="parent.divider" :class="dividerCssClasses" />
@@ -27,6 +27,10 @@ export default {
     usesRouter () {
       // read from the app config: this.$router itself warns when it isn't installed
       return this.parent.useRouter && !!this.$.appContext.config.globalProperties.$router
+    },
+    // <router-link> creates the href itself (with the router's base or hash), an href from here would replace it
+    linkAttrs () {
+      return this.usesRouter ? { to: this.to } : { href: this.to }
     },
     dividerCssClasses () {
       return [

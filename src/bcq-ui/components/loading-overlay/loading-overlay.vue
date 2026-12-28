@@ -1,6 +1,6 @@
 <template>
   <!-- with target: rendered inside that element (deferred, so it may come later in the page) -->
-  <teleport :to="target || 'body'" :disabled="!target" defer>
+  <teleport :to="target || 'body'" :disabled="!mounted || !target" defer>
     <bc-container ref="overlay" v-bind="$attrs" role="status" :class="componentCssClasses" :style="style">
       <template v-if="shown">
         <slot>
@@ -47,7 +47,9 @@ export default {
       shown: false,
       // with event-bus: the shows not hidden yet (bc-loading-overlay:show/hide, $bcq.loading()) and the last message
       busCount: 0,
-      busMessage: null
+      busMessage: null,
+      // in place until mounted, then in its target: a server can't render into another element of the page
+      mounted: false
     }
   },
   emits: [
@@ -157,6 +159,7 @@ export default {
     }
   },
   mounted () {
+    this.mounted = this.hasTeleportTarget(this.target)
     // the deferred teleport places the overlay after mounting
     this.$nextTick(() => this.update())
     if (this.eventBus) {

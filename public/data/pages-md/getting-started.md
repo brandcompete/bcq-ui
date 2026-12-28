@@ -3,6 +3,7 @@ to review the following components and guides:
 
 - <a href="/getting-started/ai-assistants" v-link>AI Coding Assistants</a>
 - <a href="/getting-started/mcp-server" v-link>MCP Server</a>
+- <a href="/getting-started/ssr-and-nuxt" v-link>SSR and Nuxt</a>
 - <a href="/getting-started/project-configurator" v-link>Project Configurator</a>
 - <a href="/content/app" v-link>App Component</a>
 - <a href="/content/layout" v-link>Layout Component</a>

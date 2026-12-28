@@ -56,6 +56,7 @@
 <script>
 import methods from '../../mixins/methods'
 import { ISO_DATE, addDays, toDate, toIso } from '../calendar/dates'
+import { isCssColor } from '../../utils/css-color.js'
 
 const DEFAULT_LABELS = {
   grid: 'Activity',
@@ -113,8 +114,7 @@ export default {
     },
     // a theme color (both themes' solid shades) or any CSS color; the levels are mixed from it and the empty color
     componentStyle () {
-      const isCssColor = typeof CSS !== 'undefined' && CSS.supports ? CSS.supports('color', this.color) : false
-      const isThemeColor = /^[a-z][a-z0-9-]*$/.test(this.color) && !isCssColor
+      const isThemeColor = /^[a-z][a-z0-9-]*$/.test(this.color) && !isCssColor(this.color)
       const style = {
         '--bc-activity-heatmap-cell-size': `${this.cellSize}px`,
         '--bc-activity-heatmap-gap': `${this.gap}px`,

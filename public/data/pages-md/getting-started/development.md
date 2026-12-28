@@ -54,6 +54,10 @@ Compares the props, events, slots and methods tables in <code>public/data/pages/
 
 Reads the template of every component and lists each <code>&lt;bc-*&gt;</code> component and <code>v-*</code> directive it uses without registering it in its own <code>components</code> or <code>directives</code> options. The bundle can be tree-shaken, and apps that import components by name or through the resolver register nothing globally, so such a component would fail there while working everywhere on this website (which uses <code>app.use(BcqUi)</code>). Runs first in <code>npm run build:bundle</code>, which it stops on a missing registration.
 
+### Importing in Node: <code>npm run bcq:import-check</code>
+
+Imports both bundles in Node, where there is no <code>document</code> or <code>window</code>. Code that uses them while a file loads, instead of in <code>mounted</code> or a directive hook, would crash every server-rendered app at the import. Runs near the end of <code>npm run build:bundle</code>, which it stops on a crash.
+
 ### The resolver: <code>npm run bcq:resolver</code>
 
 Writes <code>lib/resolver.js</code> (and its types), exported as <code>@martin.ivanov.brandcompete/bcq-ui/resolver</code>: a resolver for <code>unplugin-vue-components</code> that turns <code>&lt;bc-*&gt;</code> tags and <code>v-*</code> directives into named imports from the package. Its lists of component and directive names come from <code>src/bcq-ui/components/index.js</code> and <code>src/bcq-ui/directives/index.js</code>, so it never claims an app's own components. Runs at the end of <code>npm run build:bundle</code>.

@@ -34,7 +34,7 @@ export default {
   ],
   data () {
     return {
-      id: this.uuid(),
+      id: `bc-avatar-group-${this.uuid()}`,
       // the avatars in the slot, counted after every render (the slot isn't reactive)
       avatarCount: 0,
       baseCss: this.componentBaseCss('avatar-group')

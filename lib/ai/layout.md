@@ -10,11 +10,11 @@ The `layout` component provides a flexible foundation for building application p
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `floating-sidebars` | Boolean |  | false | Set sidebars to floating, i.e. cover the content area and making it not clickable via modal overlay. This feature can be used, for example on smaller screens |
+| `floating-sidebars` | Boolean |  | false | Set sidebars to floating, i.e. cover the content area and making it not clickable via modal overlay. This feature can be used, for example on smaller screens. With server-side rendering, set it after mounting when it depends on the screen width, which a server doesn't know |
 | `floating-sidebars-blocker-blur` | Boolean |  | true | Blurred modal overlay modal when `floating-sidebars` is true |
 | `footer-height` | Number |  | 42 | Height of the footer slot in pixels |
 | `header` | Object |  | { elevation: 'none', zIndex: 800 } | Header slot configuration |
-| `header-height` | Number |  | 42 | Height of the header slot in pixels |
+| `header-height` | Number |  | 42 | Height of the header slot in pixels, also the minimum height of the row with the toggle icon in the sidebars, so the icons line up |
 | `icons-provider` | String |  | 'mdi' | Component [icon](https://bcq-ui.brandcompete.com/ui/icon/) `provider`. One of `'mdi'`, `'fa'`, `'google'`, etc. |
 | `labels` | Object |  | {} | Texts for screen readers, merged over the defaults (so a partial object works, e.g. for translations): `{ sidebarLeft: 'Left sidebar', sidebarRight: 'Right sidebar' }`, the names of the sidebars and of their toggle buttons |
 | `main` | Object |  | { maxWidth: '960px', minWidth: '200px' } | Main slot configuration |

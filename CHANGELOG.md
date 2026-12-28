@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.40.0] - 2026-12-28
+
+* Server-side rendering: the library can be imported and rendered in Node, with the same element ids on the server and in the browser; several Vue apps on one page each need their own app.config.idPrefix
+* Links with tag="router-link" (bc-btn, bc-card, bc-heading, bc-list-item, bc-kpi, bc-lazy-image, bc-ambient-image, bc-flag) have their href again, so they work with the keyboard and open in a new tab; bc-breadcrumbs-item links respect the router's base
+* bc-layout: floating-sidebars no longer blurs the page when only one sidebar is used, the sidebars' toggle icons line up with the header at any header-height, the keyboard focus follows the toggle when a sidebar opens, and it renders on a server
+* bc-reactive-style: selectors with > or quotes work when rendered on a server
+* CSS colors (#f00, rgb(), names) in bc-chart, bc-sparklines, bc-status-dot, bc-activity-heatmap, bc-svg-map and bc-stomp-box are the same when rendered on a server
+* create-becquerel 1.7.0: new --nuxt option (off by default) for a server-rendered Nuxt project with the library set up, with the theme, layout, TypeScript, axios, Pinia and auto-import options
+
 ## [3.39.0] - 2026-12-27
 
 * bc-swipeable-list: new component, a bc-list whose items are swiped left or right to show actions (color, icon, label, variant), with touch, mouse, trackpad or keyboard; an event per direction, full-swipe, disabled and inert items, and removed items collapse

@@ -15,7 +15,7 @@
           </bc-table-layout>
           <bc-divider v-if="labelDivider" :class="[labelDividerMargin]" />
         </template>
-        <bc-container v-if="value" v-text="prefixedAndPostfixedValue" :class="valueCssClasses" />
+        <bc-container v-if="value" :class="valueCssClasses">{{ prefixedAndPostfixedValue }}</bc-container>
         <bc-container v-if="trend !== undefined">
           <bc-table-layout y-align="middle" :class="[makeFontSize(trendFontSize)]">
             <bc-table-layout-row>
@@ -24,7 +24,7 @@
               </bc-table-layout-cell>
               <bc-table-layout-cell :class="trendCssClasses">{{ trend }}</bc-table-layout-cell>
               <bc-table-layout-cell v-if="comparisonLabel" full-width>
-                <bc-container :class="['truncate', 'w-8']" v-text="comparisonLabel" />
+                <bc-container :class="['truncate', 'w-8']">{{ comparisonLabel }}</bc-container>
               </bc-table-layout-cell>
             </bc-table-layout-row>
           </bc-table-layout>

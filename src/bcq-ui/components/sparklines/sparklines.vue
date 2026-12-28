@@ -53,6 +53,7 @@
 import methods from '../../mixins/methods'
 import BcContainer from '../container/container.vue'
 import { exportBlob, exportDataURL, inlineSvg, saveBlob, svgDocument, toRgb } from '../../utils/svg-export.js'
+import { isCssColor } from '../../utils/css-color.js'
 
 const DEFAULT_LABELS = {
   summary: '{count} values from {min} to {max}, the last one {last}',
@@ -114,8 +115,7 @@ export default {
     },
     // a theme color (both themes' solid shades) or any CSS color
     componentStyle () {
-      const isCssColor = typeof CSS !== 'undefined' && CSS.supports ? CSS.supports('color', this.color) : false
-      const isThemeColor = /^[a-z][a-z0-9-]*$/.test(this.color) && !isCssColor
+      const isThemeColor = /^[a-z][a-z0-9-]*$/.test(this.color) && !isCssColor(this.color)
       return {
         '--bc-sparklines-color-light': isThemeColor ? `var(--bg-${this.color}-solid)` : this.color,
         '--bc-sparklines-color-dark': isThemeColor ? `var(--bg-${this.color}-solid-dark)` : this.color,

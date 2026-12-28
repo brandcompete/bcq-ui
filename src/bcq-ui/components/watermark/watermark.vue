@@ -1,7 +1,7 @@
 <template>
   <!-- page: moved into .bc-app (teleport-to), so no parent's stacking context or transform puts it under other parts of the
        page; target: rendered inside that element (deferred, so it may come later in the page) -->
-  <teleport :to="teleportTarget || 'body'" :disabled="!teleportTarget" defer>
+  <teleport :to="teleportTarget || 'body'" :disabled="!mounted || !teleportTarget" defer>
     <div v-bind="$attrs" :class="componentCssClasses" :style="componentStyle">
       <slot v-if="!isCover" />
       <!-- svg patterns, not a background image: sharp at any zoom, in the page's fonts, with images of any origin, and
@@ -52,7 +52,9 @@ export default {
       baseCss: this.componentBaseCss('watermark'),
       lineHeight: `${LINE_HEIGHT}em`,
       // the text's measured box: { y, width, height }, null before
-      textBox: null
+      textBox: null,
+      // in place until mounted, then in its target: a server can't render into another element of the page
+      mounted: false
     }
   },
   watch: {
@@ -216,6 +218,7 @@ export default {
     }
   },
   mounted () {
+    this.mounted = this.hasTeleportTarget(this.teleportTarget)
     // the text's width changes once web fonts arrive
     if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {

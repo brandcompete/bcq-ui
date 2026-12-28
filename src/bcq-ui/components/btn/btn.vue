@@ -1,5 +1,5 @@
 <template>
-  <component :is="tag" :to="to" :href="href" :style="style" :disabled="tag === 'button' ? disabled : null" :type="tag === 'button' ? type : null" :aria-busy="loading ? 'true' : null" :class="componentCssClasses">
+  <component :is="tag" :to="to" v-bind="makeHref(href)" :style="style" :disabled="tag === 'button' ? disabled : null" :type="tag === 'button' ? type : null" :aria-busy="loading ? 'true' : null" :class="componentCssClasses">
     <bc-table-layout role="none" :class="[`text-${size}`, 'inline-table', 'w-auto']" y-align="middle">
       <bc-table-layout-row role="none">
         <bc-table-layout-cell role="none" v-if="iconLeft" x-align="right" :class="[`${baseCss}-icon`, `${baseCss}-icon-left`]">

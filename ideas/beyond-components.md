@@ -13,10 +13,8 @@ protects every release. Needs an `npm test` script and a mention in AGENTS.md ("
 
 ## 2. SSR and Nuxt support
 
-Some library code touches `document` when it is imported, e.g. `directives/scroll-lock.js` runs
-`document.querySelector('body')` at the top of the file, which breaks server-side rendering. Make the library SSR-safe
-(DOM access only in `mounted`/directive hooks), then a small Nuxt module. Opens the library to a large share of Vue
-projects.
+The library renders on a server (`docs/architecture/ssr.md`) and in Nuxt (4.4,
+set up as on the docs page `/getting-started/ssr-and-nuxt`). Open: a small Nuxt module. Opens the library to a large share of Vue projects.
 
 ## 3. Telling users about new versions
 

@@ -18,6 +18,7 @@ const PageBcRoadmap = () => import('../pages/getting-started/roadmap.vue')
 const PageBcProjectConfigurator = () => import('../pages/getting-started/project-configurator.vue')
 const PageBcAiAssistants = () => import('../pages/getting-started/ai-assistants.vue')
 const PageBcMcpServer = () => import('../pages/getting-started/mcp-server.vue')
+const PageBcSsrAndNuxt = () => import('../pages/getting-started/ssr-and-nuxt.vue')
 
 // content
 const PageBcApp = () => import('../pages/content/app.vue')
@@ -237,6 +238,14 @@ const routes = [{
   icon: 'server-network',
   name: 'PageBcMcpServer',
   meta: meta.mcpServer
+}, {
+  path: '/getting-started/ssr-and-nuxt',
+  component: PageBcSsrAndNuxt,
+  render: true,
+  category: 'getting-started',
+  icon: 'server',
+  name: 'PageBcSsrAndNuxt',
+  meta: meta.ssrAndNuxt
 }, {
   path: '/content/app',
   component: PageBcApp,

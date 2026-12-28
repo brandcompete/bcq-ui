@@ -12,7 +12,7 @@ https://bcq-ui.brandcompete.com/
 
 ## Creating a new project with BCQ
 
-The quickest way to start: [create-becquerel](https://www.npmjs.com/package/create-becquerel) scaffolds a Vue 3 + Vite project with BCQ UI already installed and configured. It asks for the project name, theme (dark/light), JavaScript or TypeScript, and whether to add vue-router, axios + vue-axios and Pinia. `my-app` is the project folder; leave it out to be asked for a name.
+The quickest way to start: [create-becquerel](https://www.npmjs.com/package/create-becquerel) scaffolds a Vue 3 + Vite project (or a Nuxt one, with `--nuxt`) with BCQ UI already installed and configured. It asks for the project name, theme (dark/light), JavaScript or TypeScript, and whether to add vue-router, axios + vue-axios and Pinia. `my-app` is the project folder; leave it out to be asked for a name.
 
 ```bash
 # npm
@@ -193,6 +193,7 @@ The workflow for adding a component and every tool below are described in detail
 - `npm run bcq:docs-fix` - the same check, fixing without asking
 - `npm run bcq:ai-docs` - generates `lib/ai/`, the reference for AI coding assistants (part of `build:bundle`)
 - `npm run bcq:registrations` - checks that every component registers the components and directives its template uses (part of `build:bundle`)
+- `npm run bcq:import-check` - checks that the built bundles can be imported in Node, for server-side rendering (part of `build:bundle`)
 - `npm run bcq:resolver` - generates `lib/resolver.js`, the resolver for `unplugin-vue-components` (part of `build:bundle`)
 - `npm run bcq:types` - generates `src/bcq-ui-components.d.ts`, the TypeScript types of the components (part of `build:bundle`)
 - `npm run bcq:web-types` - generates `lib/web-types.json` for JetBrains IDEs (part of `build:bundle`)

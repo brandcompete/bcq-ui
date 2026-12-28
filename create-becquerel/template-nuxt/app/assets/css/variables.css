@@ -1,0 +1,360 @@
+/*!
+ * Becquerel UI for Vue 3 v3.40.0
+ * @martin.ivanov.brandcompete/bcq-ui
+ * (c) 2026 brandcompete GmbH - https://brandcompete.com/
+ * Docs: https://bcq-ui.brandcompete.com/
+ * Released under the MIT License
+ */
+:root
+{
+  /* generic white and black bg-{color}, text-{color} and border-{color} */
+  --white: rgb(255, 255, 255);
+  --black: rgb(0, 0, 0);
+  --font-family-generic: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* sidebars easing */
+  --sidebars-easing: .4s cubic-bezier(.32, .72, 0, 1);
+
+  /* backdrop blur */
+  --backdrop-blur: blur(4px);
+
+  /* light/dark theme colors */
+  --bg-theme-light: rgb(255, 255, 255);
+  --text-theme-light: rgb(0, 0, 0);
+  --bg-theme-dark: rgb(33, 33, 33);
+  --text-theme-dark: rgb(255, 255, 255);
+  --semi-transparent-light: rgba(255, 255, 255, .5);
+  --semi-transparent-dark: rgba(0, 0, 0, .5);
+
+  /* border-colors */
+  --border-color-light: rgb(222, 224, 230);
+  --border-color-dark: rgb(48, 50, 55);
+
+  /* scrollbars (set on the page by <bc-app />) */
+  --scrollbar-thumb-light: rgba(13, 13, 13, .5);
+  --scrollbar-thumb-dark: rgba(255, 255, 255, .4);
+  --scrollbar-track-light: transparent;
+  --scrollbar-track-dark: transparent;
+
+  /* <bc-card /> */
+  --card-background-light: rgb(249, 249,	249);
+  --card-background-dark: rgb(24, 24, 24);
+
+  /* <bc-text-field /> */
+  --text-field-color-light: rgb(0, 0, 0);
+  --text-field-color-dark: rgb(255, 255, 255);
+  /* form error color (the dark theme's at the end of the file) */
+  --text-field-color-error: var(--text-danger-ghost);
+
+  /* <bc-collapsible /> */
+  --collapsible-header-background-light: rgb(250, 250,	250);
+  --collapsible-header-background-dark: rgb(24, 24, 24);
+  --collapsible-header-border-light: rgb(222, 224, 230);
+  --collapsible-header-border-dark: rgb(48, 50, 55);
+  --collapsible-header-background-expanded-light: rgb(229, 229,	229);
+  --collapsible-header-background-expanded-dark: rgb(0, 0, 0);
+
+  /* left sidebar */
+  --bg-sidebar-left-light: rgb(250, 250, 250);
+  --text-sidebar-left-light: rgba(0, 0, 0);
+  --border-sidebar-left-light: rgba(13, 13, 13, .1);
+  --bg-sidebar-left-dark: rgb(24, 24, 24);
+  --text-sidebar-left-dark: rgb(255, 255, 255);
+  --border-sidebar-left-dark: rgba(255, 255, 255, .1);
+
+  /* right sidebar */
+  --bg-sidebar-right-light: rgb(250, 250, 250);
+  --text-sidebar-right-light: rgb(0, 0, 0);
+  --border-sidebar-right-light: rgba(13, 13, 13, .1);
+  --bg-sidebar-right-dark: rgb(24, 24, 24);
+  --text-sidebar-right-dark: rgb(255, 255, 255);
+  --border-sidebar-right-dark: rgba(255, 255, 255, .1);
+
+  /* main */
+  --bg-main-light: var(--bg-theme-light);
+  --text-main-light: var(--text-theme-light);
+  --bg-main-dark: var(--bg-theme-dark);
+  --text-main-dark: var(--text-theme-dark);
+
+  /* header */
+  --bg-header-light: var(--bg-theme-light);
+  --text-header-light: var(--text-theme-light);
+  --border-header-light: rgba(13, 13, 13, .1);
+  --bg-header-dark: var(--bg-theme-dark);
+  --text-header-dark: var(--text-theme-dark);
+  --border-header-dark: rgba(255, 255, 255, .1);
+
+  /* footer */
+  --bg-footer-light: var(--bg-theme-light);
+  --text-footer-light: var(--text-theme-light);
+  --border-footer-light: rgba(13, 13, 13, .1);
+  --bg-footer-dark: var(--bg-theme-dark);
+  --text-footer-dark: var(--text-theme-dark);
+  --border-footer-dark: rgba(255, 255, 255, .1);
+
+  /* solid colors */
+  --bg-primary-solid: rgb(24, 24, 24);
+  --text-primary-solid: rgb(255, 255, 255);
+  --bg-primary-solid-dark: rgb(238, 238, 238);
+  --text-primary-solid-dark: rgb(13, 13, 13);
+  --bg-secondary-solid: rgb(94, 94, 94);
+  --text-secondary-solid: rgb(255, 255, 255);
+  --bg-secondary-solid-dark: rgb(215, 215, 215);
+  --text-secondary-solid-dark: rgb(13, 13, 13);
+  --bg-danger-solid: rgb(224, 46, 42);
+  --text-danger-solid: rgb(255, 255, 255);
+  --bg-danger-solid-dark: rgb(224, 46, 42);
+  --text-danger-solid-dark: rgb(255, 255, 255);
+  --bg-info-solid: rgb(2, 117, 224);
+  --text-info-solid: rgb(255, 255, 255);
+  --bg-info-solid-dark: rgb(2, 117, 224);
+  --text-info-solid-dark: rgb(255, 255, 255);
+  --bg-discovery-solid: rgb(143, 76, 243);
+  --text-discovery-solid: rgb(255, 255, 255);
+  --bg-discovery-solid-dark: rgb(143, 76, 243);
+  --text-discovery-solid-dark: rgb(255, 255, 255);
+  --bg-success-solid: rgb(0, 137, 54);
+  --text-success-solid: rgb(255, 255, 255);
+  --bg-success-solid-dark: rgb(0, 137, 54);
+  --text-success-solid-dark: rgb(255, 255, 255);
+  --bg-caution-solid: rgb(148, 113, 0);
+  --text-caution-solid: rgb(255, 255, 255);
+  --bg-caution-solid-dark: rgb(148, 113, 0);
+  --text-caution-solid-dark: rgb(255, 255, 255);
+
+  /* soft colors */
+  --bg-primary-soft: rgb(238, 238, 238);
+  --text-primary-soft: rgb(0, 0, 0);
+  --bg-primary-soft-dark: rgb(51, 51, 51);
+  --text-primary-soft-dark: rgb(255, 255, 255);
+  --bg-secondary-soft: rgb(238, 238, 238);
+  --text-secondary-soft: rgb(0, 0, 0);
+  --bg-secondary-soft-dark: rgb(51, 51, 51);
+  --text-secondary-soft-dark: rgb(255, 255, 255);
+  --bg-danger-soft: rgb(255, 233, 229);
+  --text-danger-soft: rgb(178, 0, 12);
+  --bg-danger-soft-dark: rgb(69, 43, 39);
+  --text-danger-soft-dark: rgb(255, 114, 101);
+  --bg-info-soft: rgb(228, 240, 255);
+  --text-info-soft: rgb(0, 91, 180);
+  --bg-info-soft-dark: rgb(37, 52, 71);
+  --text-info-soft-dark: rgb(96, 167, 255);
+  --bg-discovery-soft: rgb(240, 235, 255);
+  --text-discovery-soft: rgb(113, 34, 206);
+  --bg-discovery-soft-dark: rgb(53, 47, 69);
+  --text-discovery-soft-dark: rgb(176, 139, 255);
+  --bg-success-soft: rgb(221, 246, 224);
+  --text-success-soft: rgb(0, 114, 42);
+  --bg-success-soft-dark: rgb(37, 57, 39);
+  --text-success-soft-dark: rgb(62, 194, 95);
+  --bg-caution-soft: rgb(250, 237, 209);
+  --text-caution-soft: rgb(118, 89, 0);
+  --bg-caution-soft-dark: rgb(60, 49, 26);
+  --text-caution-soft-dark: rgb(202, 158, 37);
+
+  /* outline colors */
+  --bg-primary-outline: rgb(255, 255, 255);
+  --text-primary-outline: rgb(0, 0, 0);
+  --outline-primary-outline: rgb(0, 0, 0);
+  --bg-primary-outline-dark: rgb(33, 33, 33);
+  --text-primary-outline-dark: rgb(255, 255, 255);
+  --outline-primary-outline-dark: rgb(255, 255, 255);
+  --bg-secondary-outline: rgb(255, 255, 255);
+  --text-secondary-outline: rgb(0, 0, 0);
+  --outline-secondary-outline: rgb(0, 0, 0);
+  --bg-secondary-outline-dark: rgb(33, 33, 33);
+  --text-secondary-outline-dark: rgb(255, 255, 255);
+  --outline-secondary-outline-dark: rgb(255, 255, 255);
+  --bg-danger-outline: rgb(255, 255, 255);
+  --text-danger-outline: rgb(224, 46, 42);
+  --outline-danger-outline: rgb(224, 46, 42);
+  --bg-danger-outline-dark: rgb(33, 33, 33);
+  --text-danger-outline-dark: rgb(255, 114, 101);
+  --outline-danger-outline-dark: rgb(255, 114, 101);
+  --bg-info-outline: rgb(255, 255, 255);
+  --text-info-outline: rgb(0, 115, 224);
+  --outline-info-outline: rgb(0, 115, 224);
+  --bg-info-outline-dark: rgb(33, 33, 33);
+  --text-info-outline-dark: rgb(96, 167, 255);
+  --outline-info-outline-dark: rgb(96, 167, 255);
+  --bg-discovery-outline: rgb(255, 255, 255);
+  --text-discovery-outline: rgb(143, 76, 243);
+  --outline-discovery-outline: rgb(143, 76, 243);
+  --bg-discovery-outline-dark: rgb(33, 33, 33);
+  --text-discovery-outline-dark: rgb(176, 139, 255);
+  --outline-discovery-outline-dark: rgb(176, 139, 255);
+  --bg-success-outline: rgb(255, 255, 255);
+  --text-success-outline: rgb(0, 134, 51);
+  --outline-success-outline: rgb(0, 134, 51);
+  --bg-success-outline-dark: rgb(33, 33, 33);
+  --text-success-outline-dark: rgb(62, 194, 95);
+  --outline-success-outline-dark: rgb(62, 194, 95);
+  --bg-caution-outline: rgb(255, 255, 255);
+  --text-caution-outline: rgb(150, 113, 0);
+  --outline-caution-outline: rgb(150, 113, 0);
+  --bg-caution-outline-dark: rgb(33, 33, 33);
+  --text-caution-outline-dark: rgb(202, 158, 37);
+  --outline-caution-outline-dark: rgb(202, 158, 37);
+
+  /* ghost colors */
+  --bg-primary-ghost: rgb(255, 255, 255);
+  --text-primary-ghost: rgb(0, 0, 0);
+  --bg-primary-ghost-dark: rgb(33, 33, 33);
+  --text-primary-ghost-dark: rgb(255, 255, 255);
+  --bg-secondary-ghost: rgb(255, 255, 255);
+  --text-secondary-ghost: rgb(0, 0, 0);
+  --bg-secondary-ghost-dark: rgb(33, 33, 33);
+  --text-secondary-ghost-dark: rgb(255, 255, 255);
+  --bg-danger-ghost: rgb(255, 255, 255);
+  --text-danger-ghost: rgb(224, 46, 42);
+  --bg-danger-ghost-dark: rgb(33, 33, 33);
+  --text-danger-ghost-dark: rgb(255, 114, 101);
+  --bg-info-ghost: rgb(255, 255, 255);
+  --text-info-ghost: rgb(0, 115, 224);
+  --bg-info-ghost-dark: rgb(33, 33, 33);
+  --text-info-ghost-dark: rgb(96, 167, 255);
+  --bg-discovery-ghost: rgb(255, 255, 255);
+  --text-discovery-ghost: rgb(143, 76, 243);
+  --bg-discovery-ghost-dark: rgb(33, 33, 33);
+  --text-discovery-ghost-dark: rgb(176, 139, 255);
+  --bg-success-ghost: rgb(255, 255, 255);
+  --text-success-ghost: rgb(0, 134, 51);
+  --bg-success-ghost-dark: rgb(33, 33, 33);
+  --text-success-ghost-dark: rgb(62, 194, 95);
+  --bg-caution-ghost: rgb(255, 255, 255);
+  --text-caution-ghost: rgb(150, 113, 0);
+  --bg-caution-ghost-dark: rgb(33, 33, 33);
+  --text-caution-ghost-dark: rgb(202, 158, 37);
+
+  /* <bc-speed-dial /> */
+  --bc-speed-dial-transition: all .250s cubic-bezier(0.18, 1.89, 0.32, 1.28);
+  --bc-speed-dial-backdrop: rgba(0, 0, 0, .4);
+
+  /* <bc-tabs /> */
+  --bg-tab-button: rgb(250, 250, 250);
+  --bg-tab-button-dark: rgb(24, 24, 24);
+  --bg-tab-button-selected-dark: rgb(0, 0, 0);
+
+  /* <bc-progressbar /> */
+  --progressbar-track-light: rgb(229, 229, 229);
+  --progressbar-track-dark: rgb(0, 0,	0);
+
+  /* <bc-meter-track /> */
+  --meter-track-light: rgb(229, 229, 229);
+  --meter-track-dark: rgb(0, 0,	0);
+
+  /* <bc-slider /> */
+  --slider-light: rgb(135, 135,	135);
+  --slider-dark: rgb(135, 135, 135);
+
+  /* router links in <bc-list /> */
+  --router-link-transition: background-color .2s ease-in;
+  --router-link-exact-active-light: rgba(0, 0, 0, .07);
+  --router-link\:hover-light: rgba(0, 0, 0, .1);
+  --router-link\:active-light: rgba(0, 0, 0, .15);
+  --router-link-exact-active-dark: rgba(255, 255, 255, .08);
+  --router-link\:hover-dark: rgba(255, 255, 255, .1);
+  --router-link\:active-dark: rgba(0, 0, 0, .5);
+
+  /* <bc-dropdown /> */
+  --dropdown-color-light: rgb(0, 0, 0);
+  --dropdown-color-dark: rgb(255, 255, 255);
+  --dropdown-color-error: var(--text-danger-ghost);
+  --dropdown-item-selected-light: rgba(0, 0, 0, .07);
+  --dropdown-item\:hover-light: rgba(0, 0, 0, .1);
+  --dropdown-item-selected-dark: rgba(255, 255, 255, .08);
+  --dropdown-item\:hover-dark: rgba(255, 255, 255, .1);
+
+  /* <bc-lazy-image /> */
+  --lazy-image-light: rgb(249, 249,	249);
+  --lazy-image-dark: rgb(13, 13, 13);
+  --lazy-image-error: rgb(224, 46, 42);
+
+  /* <bc-btn-group /> */
+  --bc-btn-group-btn-selected: rgba(0, 0, 0, .3);
+
+  /* v-default-btn */
+  --v-default-btn: solid 2px rgba(255, 255, 255, .25);
+  --v-default-btn-outline-offset: -4px;
+
+  /* icon cell width for certain components */
+  --icon-cell-width: 32px;
+
+  /* zebra, hovered and selected rows in <data-table />, light and dark theme */
+  --data-table-zebra-rows-even: rgba(0, 0, 0, .07);
+  --data-table-row-\:hover: rgba(0, 0, 0, .1);
+  --data-table-row-selected: rgba(0, 0, 0, .12);
+  --data-table-zebra-rows-even-dark: rgba(255, 255, 255, .07);
+  --data-table-row-\:hover-dark: rgba(255, 255, 255, .11);
+  --data-table-row-selected-dark: rgba(255, 255, 255, .15);
+  /* sticky columns in <data-table />: an opaque background (the scrolled cells pass under them), the table's surroundings */
+  --data-table-sticky-background: var(--card-background-light);
+  --data-table-sticky-background-dark: var(--card-background-dark);
+
+  /* hollow markers of <bc-timeline />: the ring is filled with the background the timeline usually sits on, a card */
+  --timeline-marker-hollow-background: var(--card-background-light);
+  --timeline-marker-hollow-background-dark: var(--card-background-dark);
+
+  /* <bc-terminal />: dark in both themes, like a real terminal */
+  --terminal-background: rgb(24, 24, 27);
+  --terminal-title-bar: rgb(39, 39, 42);
+  --terminal-border: rgba(255, 255, 255, .08);
+  --terminal-prompt: rgb(66, 211, 146);
+  --terminal-command: rgb(250, 250, 250);
+  --terminal-output: rgb(170, 170, 178);
+  --terminal-comment: rgb(113, 113, 122);
+  --terminal-success: rgb(74, 222, 128);
+  --terminal-warning: rgb(250, 204, 21);
+  --terminal-error: rgb(248, 113, 113);
+
+  /* <bc-audio-player />: its surface, secondary text (and the waveform's unplayed bars), hovered and pressed controls */
+  --audio-player-background-light: var(--bg-theme-light);
+  --audio-player-background-dark: var(--bg-theme-dark);
+  --audio-player-border-light: var(--border-color-light);
+  --audio-player-border-dark: var(--border-color-dark);
+  --audio-player-text-light: var(--text-theme-light);
+  --audio-player-text-dark: var(--text-theme-dark);
+  --audio-player-muted-light: rgb(96, 98, 108);
+  --audio-player-muted-dark: rgb(168, 170, 180);
+  --audio-player-hover-light: rgba(0, 0, 0, .06);
+  --audio-player-hover-dark: rgba(255, 255, 255, .09);
+  /* <bc-audio-player appearance="winamp" />: the same in both themes: the body and its bevels, the screen, its digits, the buttons */
+  --audio-player-winamp-body: rgb(41, 41, 57);
+  --audio-player-winamp-bevel-light: rgb(96, 97, 122);
+  --audio-player-winamp-bevel-dark: rgb(14, 14, 22);
+  --audio-player-winamp-screen: rgb(0, 0, 0);
+  --audio-player-winamp-text: rgb(0, 226, 0);
+  --audio-player-winamp-text-dim: rgb(0, 138, 0);
+  --audio-player-winamp-current: rgb(255, 255, 255);
+  --audio-player-winamp-selected: rgb(0, 0, 198);
+  --audio-player-winamp-button: rgb(190, 191, 202);
+  --audio-player-winamp-button-text: rgb(30, 30, 40);
+  --audio-player-winamp-peak-mid: rgb(222, 206, 0);
+  --audio-player-winamp-peak-high: rgb(222, 52, 0);
+  --fieldset-border-light: var(--border-color-light);
+  --fieldset-border-dark: var(--border-color-dark);
+
+  /* <bc-video-player />: the letterbox behind the picture, the floating control bar and its panels (translucent, blurred),
+     secondary text, hovered controls; captions are light on dark in both themes */
+  --video-player-stage-background: rgb(0, 0, 0);
+  --video-player-bar-light: rgba(255, 255, 255, .82);
+  --video-player-bar-dark: rgba(24, 24, 24, .72);
+  --video-player-panel-light: rgba(255, 255, 255, .94);
+  --video-player-panel-dark: rgba(32, 32, 32, .94);
+  --video-player-text-light: rgb(17, 17, 17);
+  --video-player-text-dark: rgb(255, 255, 255);
+  --video-player-muted-light: rgb(82, 84, 94);
+  --video-player-muted-dark: rgb(178, 180, 190);
+  --video-player-hover-light: rgba(0, 0, 0, .08);
+  --video-player-hover-dark: rgba(255, 255, 255, .12);
+  --video-player-caption-background: rgba(0, 0, 0, .78);
+  --video-player-caption-text: rgb(255, 255, 255);
+}
+
+/* the dark theme's error color: the dark page needs a lighter red */
+.bc-app-theme-dark
+{
+  --text-field-color-error: var(--text-danger-ghost-dark);
+  --dropdown-color-error: var(--text-danger-ghost-dark);
+}

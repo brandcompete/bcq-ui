@@ -58,6 +58,7 @@
 <script>
 import methods from '../../mixins/methods'
 import BcBtn from '../btn/btn.vue'
+import { isCssColor } from '../../utils/css-color.js'
 
 const DEFAULT_LABELS = {
   error: 'The map could not be loaded.',
@@ -383,8 +384,7 @@ export default {
       if (!isSet(value) || value === '') {
         return {}
       }
-      const isCssColor = typeof CSS !== 'undefined' && CSS.supports ? CSS.supports('color', value) : true
-      const isThemeColor = /^[a-z][a-z0-9-]*$/.test(value) && !isCssColor
+      const isThemeColor = /^[a-z][a-z0-9-]*$/.test(value) && !isCssColor(value)
       return {
         [`--bc-svg-map-${name}-light`]: isThemeColor ? `var(--bg-${value}-solid)` : value,
         [`--bc-svg-map-${name}-dark`]: isThemeColor ? `var(--bg-${value}-solid-dark)` : value

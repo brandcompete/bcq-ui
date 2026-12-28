@@ -64,6 +64,11 @@ there; no area at all means no `<bc-layout>` (a plain `<main>`). Details: `creat
   Test with all four (npm, pnpm, yarn, bun); pnpm is the one that catches undeclared dependencies.
 - Publish: `npm publish` (`--access public` if scoped). Versioned independently from the library.
 
+## Nuxt projects (built, 2026-12-28)
+
+`--nuxt`, off by default: a template of its own (`template-nuxt/`), without the router option (vue-router is part of Nuxt). Tested with npm,
+Nuxt 4.4.5 on Node 20 and 4.7.1 on Node 22; not with pnpm, yarn and bun. Details: `create-becquerel/AGENTS.md`.
+
 ## Git repository (built, 2026-12-22)
 
 "Initialize a git repository?" (default yes), `--git` / `--no-git`; without a TTY only with `--git`. Only `git init`

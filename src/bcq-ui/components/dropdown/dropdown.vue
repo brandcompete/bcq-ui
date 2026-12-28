@@ -30,7 +30,7 @@
                 <bc-icon :name="icon" :provider="iconProvider" />
               </bc-table-layout-cell>
               <bc-table-layout-cell :class="[cellPadding]" x-align="left">
-                <bc-container v-text="header" :class="['truncate', icon ? null : 'pl-1', value.length ? null : 'opacity-50']" />
+                <bc-container :class="['truncate', icon ? null : 'pl-1', value.length ? null : 'opacity-50']">{{ header }}</bc-container>
               </bc-table-layout-cell>
               <!-- inside the combobox, so not a Tab stop of its own: the keyboard clears with Delete/Backspace; its press
                    doesn't reach the header (no toggling) -->
@@ -83,7 +83,7 @@
                     <bc-icon :name="value.includes(item[valueKey]) ? iconMultipleChecked : iconMultipleUnchecked" :provider="iconProvider" />
                   </bc-table-layout-cell>
                   <bc-table-layout-cell role="none" :class="[cellPadding]" x-align="left">
-                    <bc-container :class="['truncate']" :style="item.style" v-text="item[labelKey]" />
+                    <bc-container :class="['truncate']" :style="item.style">{{ item[labelKey] }}</bc-container>
                   </bc-table-layout-cell>
                 </bc-table-layout-row>
               </bc-table-layout>

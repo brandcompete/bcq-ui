@@ -47,7 +47,7 @@
           <bc-container v-if="$slots.header || title || dismissButton" display="flex" :class="headerCssClasses">
             <bc-container :class="['flex-grow-1', 'min-w-0']">
               <slot name="header">
-                <bc-container v-if="title" :id="`${id}-title`" :class="titleCssClasses" v-text="title" />
+                <bc-container v-if="title" :id="`${id}-title`" :class="titleCssClasses">{{ title }}</bc-container>
               </slot>
             </bc-container>
             <bc-btn

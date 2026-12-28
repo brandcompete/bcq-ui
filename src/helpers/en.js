@@ -856,7 +856,7 @@ const en = {
     }, {
       icon: 'rocket',
       title: 'A project in one command',
-      text: 'npm create becquerel sets up Vite, the library and optionally a router, Pinia, axios and TypeScript.',
+      text: 'npm create becquerel sets up Vite or Nuxt, the library and optionally a router, Pinia, axios and TypeScript.',
       to: '/getting-started/project-configurator'
     }],
     exploreTitle: 'Explore the library',

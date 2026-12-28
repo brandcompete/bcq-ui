@@ -1,4 +1,3 @@
-const body = document.querySelector('body')
 const cssClass = 'overflow-hidden'
 // the elements locking the page: nested overlays (a dialog's dropdown) lock it too, the first to close mustn't free it
 let locks = 0
@@ -14,7 +13,7 @@ export function releaseScrollLock (element) {
   locked.delete(element)
   locks = Math.max(0, locks - 1)
   if (!locks) {
-    body.classList.remove(cssClass)
+    document.body.classList.remove(cssClass)
   }
 }
 
@@ -22,7 +21,7 @@ const ScrollLock = {
   mounted (element) {
     locked.add(element)
     locks++
-    body.classList.add(cssClass)
+    document.body.classList.add(cssClass)
   },
   beforeUnmount (element) {
     releaseScrollLock(element)

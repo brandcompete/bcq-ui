@@ -18,8 +18,8 @@
           :aria-disabled="disabled ? 'true' : null"
           :class="['py-2', icon ? null : ['pl-2'], 'pr-2', 'w-full', `font-${parent.headerFontWeight}`, `${baseCss}-header-button`, 'outline-none']"
           @keydown="onHeaderKeyDown">
-          <bc-container v-if="label" v-text="label" :class="['truncate']" />
-          <bc-container v-if="subLabel" v-text="subLabel" :class="['truncate', 'text-xs', 'font-normal', 'opacity-75']" />
+          <bc-container v-if="label" :class="['truncate']">{{ label }}</bc-container>
+          <bc-container v-if="subLabel" :class="['truncate', 'text-xs', 'font-normal', 'opacity-75']">{{ subLabel }}</bc-container>
         </bc-table-layout-cell>
         <bc-table-layout-cell role="none" @click.stop :class="['p-2', 'text-right']" v-if="$slots['right']">
           <slot name="right" />
@@ -67,7 +67,7 @@ export default {
   data () {
     return {
       multiple: false,
-      id: this.uuid(),
+      id: `bc-collapsible-item-${this.uuid()}`,
       baseCss: this.componentBaseCss('collapsible-item'),
       events: {
         update: 'update:expanded'

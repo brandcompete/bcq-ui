@@ -4,6 +4,7 @@ export { meta as quickStart } from '../../public/data/pages/getting-started/quic
 export { meta as projectConfigurator } from '../../public/data/pages/getting-started/project-configurator.json'
 export { meta as aiAssistants } from '../../public/data/pages/getting-started/ai-assistants.json'
 export { meta as mcpServer } from '../../public/data/pages/getting-started/mcp-server.json'
+export { meta as ssrAndNuxt } from '../../public/data/pages/getting-started/ssr-and-nuxt.json'
 export { meta as development } from '../../public/data/pages/getting-started/development.json'
 export { meta as deployment } from '../../public/data/pages/getting-started/deployment.json'
 export { meta as publishing } from '../../public/data/pages/getting-started/publishing.json'

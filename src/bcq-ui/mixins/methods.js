@@ -1,3 +1,4 @@
+import { getCurrentInstance, useId } from 'vue'
 import { appEmitter } from '../utils/emitter.js'
 import { SETTINGS_KEY, appDefault } from '../utils/defaults.js'
 
@@ -55,10 +56,24 @@ const methods = {
         root.querySelectorAll('.resize-observer:not([aria-hidden])').forEach(element => element.setAttribute('aria-hidden', 'true'))
       }
     },
+    // whether a teleport can be moved to its target (a selector or an element) after mounting: Vue throws without one
+    hasTeleportTarget (target) {
+      return typeof target !== 'string' || !!document.querySelector(target)
+    },
+    // an id for the component's elements. While the component is created (data()) it comes from Vue, so the server and
+    // the browser get the same one (hydration); later, e.g. in an event handler, only the browser runs: a random one
     uuid () {
+      if (getCurrentInstance()) {
+        return useId()
+      }
       return '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, c =>
         (+c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> +c / 4).toString(16)
       )
+    },
+    // for v-bind: no href key at all without a value, as even an undefined or null one replaces the href <router-link>
+    // creates from its to
+    makeHref (href) {
+      return href === undefined || href === null ? {} : { href }
     },
     makeUiColorVariant (color, variant) {
       return `bg-${color}-${variant}`

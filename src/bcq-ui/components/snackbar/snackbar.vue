@@ -6,8 +6,7 @@
           role="status"
           :aria-live="message && message.color === 'danger' ? 'assertive' : 'polite'"
           aria-atomic="true"
-          v-text="message ? message.message : null"
-          :class="[padding, 'text-left']" />
+          :class="[padding, 'text-left']">{{ message ? message.message : null }}</bc-table-layout-cell>
         <bc-table-layout-cell role="none" :class="[padding, `${baseCss}-icon-cell`, 'text-center']">
           <button type="button" :tabindex="message ? null : -1" :title="currentLabels.dismiss" :aria-label="currentLabels.dismiss" :class="[`${baseCss}-dismiss`, 'cursor-pointer']" @click="dismiss">
             <bc-icon :name="dismissIcon" :provider="iconProvider" />
