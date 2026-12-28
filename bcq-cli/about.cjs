@@ -3,9 +3,10 @@
  * - public/data/pages-md/about/code-of-conduct.md: CODE_OF_CONDUCT.md without its heading (the page has a title), its
  *   links to other sites opening in a new tab
  * - public/data/pages-md/about/license.md: LICENSE, as it is, in a text block
- * - public/data/contributors.json: the git contributors ([{ name, commits, first, last, login }], most commits first;
+ * - public/data/contributors.json: the git contributors ([{ name, commits, first, last, logins }], most commits first;
  *   names and github logins only, no e-mail addresses; a .mailmap in the root merges identities and gives real names).
- *   The login comes from a github noreply address or from github's api (the author of the person's latest commit); the
+ *   The logins (a person can have several accounts, one per e-mail address they committed with; the one with the most
+ *   commits first) come from github noreply addresses or github's api (the author of the address's latest commit); the
  *   contributors page adds avatars, profile links and current counts from github in the browser. Without git (the
  *   Docker build has no .git), the committed file is kept.
  *
@@ -62,28 +63,37 @@ try {
 }
 if (log) {
   const people = {}
-  // newest commit first: a person's first line is their latest commit
+  // newest commit first: an address's first line is its latest commit
   log.trim().split('\n').filter(Boolean).forEach(line => {
     const [name, date, email, sha] = line.split('\t')
-    const person = people[name] || (people[name] = { name, commits: 0, first: date, last: date, sha, login: null })
+    const person = people[name] || (people[name] = { name, commits: 0, first: date, last: date, emails: {} })
     person.commits++
     person.first = date < person.first ? date : person.first
     person.last = date > person.last ? date : person.last
-    const noreply = email.match(NOREPLY)
-    person.login = person.login || (noreply ? noreply[1] : null)
+    // each address can belong to another github account
+    const address = person.emails[email] || (person.emails[email] = { commits: 0, sha, login: (email.match(NOREPLY) || [])[1] || null })
+    address.commits++
   })
   // the logins found before, when github doesn't answer now (offline, rate limit)
   let previous = []
   try {
     previous = JSON.parse(read(CONTRIBUTORS_FILE))
   } catch (e) {}
-  const known = name => (previous.find(item => item.name === name) || {}).login || null
+  const known = name => (previous.find(item => item.name === name) || {}).logins || []
   const list = Object.values(people)
-  Promise.all(list.map(person => person.login ? person.login : githubLogin(person.sha).then(login => login || known(person.name)))).then(logins => {
+  const findLogins = person => {
+    const addresses = Object.values(person.emails).sort((a, b) => b.commits - a.commits)
+    return Promise.all(addresses.map(address => address.login || githubLogin(address.sha))).then(found => {
+      // an address github didn't answer for: the logins known before stay
+      const logins = found.includes(null) ? [...found, ...known(person.name)] : found
+      return [...new Set(logins.filter(Boolean))]
+    })
+  }
+  Promise.all(list.map(findLogins)).then(logins => {
     const contributors = list.map((person, index) => {
       const item = { name: person.name, commits: person.commits, first: person.first, last: person.last }
-      if (logins[index]) {
-        item.login = logins[index]
+      if (logins[index].length) {
+        item.logins = logins[index]
       }
       return item
     }).sort((a, b) => b.commits - a.commits || a.name.localeCompare(b.name))

@@ -85,7 +85,8 @@ export default {
       })
     },
     // the build's list first (real names, dates; shown at once and when github doesn't answer), then github's current
-    // data merged in by login: avatars, profile links, counts, and people who contributed since the last build
+    // data merged in by login: avatars, profile links, counts (a person's accounts
+    // added up, the avatar and profile of the one with the most commits), and people who contributed since the last build
     loadFromGitHub () {
       if (!this.repository) {
         return
@@ -96,14 +97,19 @@ export default {
           return
         }
         const known = this.contributors.map(item => ({ ...item }))
+        const merged = []
         people.forEach(item => {
           const login = item.login.toLowerCase()
-          const contributor = known.find(person => (person.login || '').toLowerCase() === login)
+          const contributor = known.find(person => (person.logins || []).some(name => name.toLowerCase() === login))
           const data = { avatar: item.avatar_url, profile: item.html_url, commits: item.contributions }
-          if (contributor) {
+          if (merged.includes(contributor)) {
+            // github lists the accounts by commits: the first one's avatar and profile stay
+            contributor.commits += item.contributions
+          } else if (contributor) {
             Object.assign(contributor, data)
+            merged.push(contributor)
           } else {
-            known.push({ name: item.login, login: item.login, ...data })
+            known.push({ name: item.login, logins: [item.login], ...data })
           }
         })
         this.contributors = known.sort((a, b) => b.commits - a.commits || a.name.localeCompare(b.name))
