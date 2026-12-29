@@ -2,17 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/data-table/
 
-Becquerel's `bc-data-table` is a flexible component for displaying large datasets in a responsive grid/table layout. It includes built-in sorting, per-column filters and global search, pagination, and column visibility controls, making it easy to explore and manage complex data. It also supports custom column templates for rendering formatted values, badges, icons, actions, or fully custom Vue content, while remaining performant and easy to integrate into data-driven applications.
-
-Rows are virtualized with `vue-virtual-scroller`: only the rows in (and near) the viewport are rendered, so tables with tens of thousands of rows stay fast. Column widths and the row height are measured from the header and a sample of rows, so every row has the same height and cells don't wrap. Like `bc-dropdown`, it requires `RecycleScroller` to be registered globally (see the installation code sample).
-
-Set `paginated-rows` to show the rows page by page instead, with a `bc-pager`, a rows per page dropdown and the current rows range below the table (`v-model:page`, `v-model:items-per-page`).
-
-Set `selectable-rows` to add a checkbox column: `v-model:selected` holds the selected items (the items themselves are never modified), and the header checkbox selects or deselects every row matching the search, on all pages. Set `item-key` to an identifying property (e.g. `'id'`) to keep the selection when `items` is reloaded.
-
-Set `resizable-columns` to resize the columns by dragging the right edge of their headers (or with the arrow keys on a focused edge; a double click restores the measured width). `v-model:column-widths` holds the widths, so they can be saved and passed back in. Set `reorderable-columns` to move columns by dragging their headers sideways; the order is in `v-model:column-order`.
-
-Set `sticky-columns` to keep the first columns in view while scrolling sideways (the selection column sticks with them), and `expandable-rows` to open a detail panel under a row with the `expanded` slot (`v-model:expanded`), with pagination as well as with virtual scrolling.
+`bc-data-table` shows large datasets with sorting, search, column filters, row selection and expandable details. Only the rows in view are rendered, so tens of thousands stay fast; `paginated-rows` shows them page by page instead. In **server-side mode** (`load`) your API does the searching, filtering and sorting, and the table requests only the rows it shows, with pagination or while scrolling. Columns can be resized, reordered, hidden and pinned, and slots fill cells with your own content. Virtual scrolling needs `RecycleScroller` from `vue-virtual-scroller`, registered globally (see the installation code sample).
 
 ## `<bc-data-table>`
 
@@ -28,10 +18,13 @@ Set `sticky-columns` to keep the first columns in view while scrolling sideways 
 | `v-model:page` | Number |  | 0 | Current page, zero-based (if `paginated-rows` is enabled) |
 | `v-model:selected` | Array |  | [] | Selected items (if `selectable-rows` is enabled), in the order of `items`. The items aren't modified |
 | `v-model:visible-columns` | Array |  | [] | Array of default visible columns if data sets are large |
-| `clickable-rows` | Boolean |  | false | Sets the rows cursor to `pointer` |
+| `aggregate-labels` | Object |  | {} | Labels in the totals row (headers with `aggregate`), merged over `{ sum: 'Sum', avg: 'Avg', min: 'Min', max: 'Max', count: 'Count' }` |
+| `animated` | Boolean |  | true | Opening and closing a detail panel (if `expandable-rows` is enabled) is animated; never with `prefers-reduced-motion` |
+| `clickable-rows` | Boolean |  | false | Sets the rows cursor to `pointer`; with `keyboard-navigation`, Enter on a focused row emits `row-click` |
 | `color` | String |  | 'primary' | One of the [UI colors](https://bcq-ui.brandcompete.com/content/colors/), applied to the [pager](https://bcq-ui.brandcompete.com/ui/pager/) buttons (if `paginated-rows` is enabled) and the column filters' `boolean` buttons and `date` pickers (if `filterable` is enabled) |
 | `disabled` | Boolean |  | false | Sets the component to disabled |
 | `expandable-rows` | Boolean |  | false | Adds a column of chevron buttons that open a detail panel under the row, filled by the `expanded` slot. The panel is as wide as the visible table and stays in view while scrolling sideways. Works with pagination and with virtual scrolling (the panels' heights are measured) |
+| `expand-all-label` | String |  | 'Toggle the details of all rows' | `aria-label` of the header button opening or closing every row (not shown with `single-expand`) |
 | `expand-icon` | String |  | 'chevron-right' | Icon of the expand buttons, turned down while the row is open |
 | `expand-on-click` | Boolean |  | false | Clicking a row also opens or closes its detail panel |
 | `expand-row-label` | String |  | 'Toggle row details' | Accessible name of the expand buttons and their column |
@@ -52,18 +45,29 @@ Set `sticky-columns` to keep the first columns in view while scrolling sideways 
 | `items-font-size` | String |  | 'sm' | Items font size. One of the [typography](https://bcq-ui.brandcompete.com/content/typography/) font-size treatments |
 | `items-per-page-label` | String |  | 'Rows per page' | Label of the rows per page dropdown (if `paginated-rows` is enabled) |
 | `items-per-page-options` | Array |  | [10, 25, 50, 100] | Options of the rows per page dropdown (if `paginated-rows` is enabled). An empty array hides the dropdown |
+| `keyboard-navigation` | Boolean |  | true | Rows that can be clicked, selected or expanded are reachable with the Tab key: the up and down arrows, Page Up/Down, Home and End move between them, Space selects (Shift+Space a range), Enter clicks, the right and left arrows open and close the detail panel |
+| `load` | Function |  | undefined | Server-side mode: loads the rows in parts instead of `items`: the current page with `paginated-rows`, otherwise blocks of `load-block-size` rows as they are scrolled into view (placeholder rows until they arrive; `total` is required). `(query, { signal }) => Promise<{ items, total }>`, with `query`: `{ page, itemsPerPage, sort: { key, direction } \| null, search, filters }`. Called on every change (typing is debounced); the table doesn't search, filter or sort the rows itself. `signal` aborts a request that a newer one replaces. Set `item-key` to keep the selection across pages and queries, and `filterItems` for `select` filters. The header checkbox and `exportCsv()` cover the loaded rows; `aggregate` columns show the answer's optional `totals` (`{ headerValue: value }`) |
+| `load-block-size` | Number |  | 50 | Rows per request of `load` with virtual scrolling (the query's `itemsPerPage`); not more than the server returns at once |
+| `load-error-label` | String |  | 'The rows could not be loaded.' | Message under the rows when `load` fails; the rows shown before stay |
+| `loading` | Boolean |  | false | Covers the rows with a [loading overlay](https://bcq-ui.brandcompete.com/ui/loading-overlay/), or shows placeholder rows if there are none yet; the header stays usable |
+| `loading-label` | String |  | 'Loading' | Text for screen readers while `loading` |
+| `max-column-width` | Number |  | 320 | Widest width in `px` a column gets from its content before the text wraps (if `wrap-text` is enabled). Columns still grow to fill the table, custom cells (slots) aren't limited, and a header's `maxWidth` overrides it |
 | `min-column-width` | Number |  | 48 | Narrowest width in `px` a column can be resized to (if `resizable-columns` is enabled) |
+| `moved-column-label` | String |  | '{label}: column {position} of {total}' | Read by screen readers after moving a column with the keyboard or in the visible columns menu |
+| `move-down-label` | String |  | 'Move {label} down' | `aria-label` of the visible columns menu's down buttons (if `reorderable-columns` is enabled) |
+| `move-up-label` | String |  | 'Move {label} up' | `aria-label` of the visible columns menu's up buttons (if `reorderable-columns` is enabled) |
 | `no-matching-records-found-label` | String |  | 'No matching records found...' | Label to display if search/filtering yielded no results (also in an empty `select` column filter) |
 | `padding` | Array |  | ['p-1'] | Cell `padding`, as specified in the [padding](https://bcq-ui.brandcompete.com/content/utility-css-classes/) utility CSS classes |
 | `page-info-label` | String |  | '{from}-{to} of {total}' | Rows range label next to the pager (if `paginated-rows` is enabled) |
 | `paginated-rows` | Boolean |  | false | Show the rows page by page with a [pager](https://bcq-ui.brandcompete.com/ui/pager/) instead of virtual scrolling |
 | `pager-props` | Object |  | {} | Props passed to the [pager](https://bcq-ui.brandcompete.com/ui/pager/), merged over `{ align: 'right', color, variant, size: items-font-size, visiblePages: 7, ellipsis: true }` |
-| `reorderable-columns` | Boolean |  | false | Drag a column header sideways to move the column; a line shows where it will be dropped, and near the table's edges a wide table scrolls. A short press is still a click (sorting, if `sortable`), and the filters and resize handles don't start a drag. The order is in `v-model:column-order`; the visible columns menu (`toggle-columns`) follows it |
-| `resizable-columns` | Boolean |  | false | Every column header gets a handle on its right edge: drag it to resize the column, or focus it and use the arrow keys (10px, 50px with Shift); double-clicking it restores the measured width. Content that doesn't fit is clipped. Per header, `resizable: false` leaves the column out. The widths are in `v-model:column-widths` |
+| `reorderable-columns` | Boolean |  | false | Drag a column header sideways to move the column; a line shows where it will be dropped, and near the table's edges a wide table scrolls. A short press is still a click (sorting, if `sortable`), and the filters and resize handles don't start a drag. Escape cancels a drag; Alt with the left and right arrows moves a focused header. Per header, `reorderable: false` pins the column: it keeps its place and others can't be moved past it. The order is in `v-model:column-order`; the visible columns menu (`toggle-columns`) follows it and gets up and down buttons |
+| `resizable-columns` | Boolean |  | false | Every column header gets a handle on its right edge: drag it to resize the column, or focus it and use the arrow keys (10px, 50px with Shift); double-clicking it restores the measured width, Escape cancels a drag. Content that doesn't fit is clipped. Per header, `resizable: false` leaves the column out. The widths are in `v-model:column-widths` |
 | `resize-column-label` | String |  | 'Resize column {label}' | `aria-label` of the resize handles (if `resizable-columns` is enabled); `{label}` is replaced with the header's label |
-| `row-height` | Number |  | undefined | Fixed row height in `px`. All rows share one height (cells don't wrap); by default it is measured from the header and a sample of rows |
+| `retry-label` | String |  | 'Try again' | Label of the button that repeats a failed `load` |
+| `row-height` | Number |  | undefined | Fixed row height in `px` for every row; cells don't wrap then, even with `wrap-text` |
 | `searchable` | Boolean |  | false | Enable row search/filtering. Only the visible columns are searched, minus headers with `searchable: false` |
-| `selectable-rows` | Boolean |  | false | Adds a [checkbox](https://bcq-ui.brandcompete.com/forms/checkbox/) column for selecting rows. The header checkbox (de)selects all rows matching the search and the column filters, on all pages |
+| `selectable-rows` | Boolean \| String |  | false | Adds a [checkbox](https://bcq-ui.brandcompete.com/forms/checkbox/) column for selecting rows: `true` or `'multiple'`, or `'single'` for one row at a time. With several, Shift+click selects a range, dragging the mouse over the checkboxes selects the rows passed (Escape cancels), and the header checkbox (de)selects all rows matching the search and the column filters, on all pages |
 | `select-all-label` | String |  | 'Select all rows' | `aria-label` of the header checkbox (if `selectable-rows` is enabled) |
 | `select-row-label` | String |  | 'Select row {row}' | `aria-label` of the row checkboxes (if `selectable-rows` is enabled); `{row}` becomes the row's number |
 | `searchable-icon` | String |  | 'filter' | Search/filter input icon (if `searchable` is enabled) |
@@ -72,8 +76,9 @@ Set `sticky-columns` to keep the first columns in view while scrolling sideways 
 | `search-input-clearable` | Boolean |  | true | Clearable search/filter input (if `searchable` is enabled) |
 | `search-input-grid-span` | Number |  | 4 | Search/filter input grid span if `searchable` is enabled (possible value: `1-12`) |
 | `single-expand` | Boolean |  | false | Only one row is open at a time: opening a row closes the others |
-| `sortable` | Boolean |  | false | Enable row sorting. Per header, `sortType` (`'auto'`, `'number'`, `'date'`, `'string'`) or a `sort` compare function can be set (check the code samples above). Empty values always sort last |
-| `sticky-columns` | Number |  | 0 | How many leading columns stay visible while scrolling sideways; the expand and selection columns stick with them. The last sticky column casts a shadow once the rows are scrolled. Sticky columns can't be reordered, and other columns can't be dropped among them. Their background is `--data-table-sticky-background` (light) and `--data-table-sticky-background-dark` in `variables.css`, the card background by default: set it to the table's surroundings |
+| `sortable` | Boolean |  | false | Enable row sorting by clicking a header, or with Enter on a focused one. Per header, `sortType` (`'auto'`, `'number'`, `'date'`, `'string'`) or a `sort` compare function can be set (check the code samples above). Empty values always sort last |
+| `sticky-columns` | Number |  | 0 | How many leading columns stay visible while scrolling sideways; the expand and selection columns stick with them. The last sticky column casts a shadow once the rows are scrolled. Single columns stick with `sticky: true` on their header, or `sticky: 'right'` to the right edge (e.g. a column with actions). Sticky columns can't be reordered, and other columns can't be moved past them. Their background is `--data-table-sticky-background` (light) and `--data-table-sticky-background-dark` in `variables.css`, the card background by default: set it to the table's surroundings |
+| `storage-key` | String |  | undefined | A `localStorage` key keeping the visible columns (if `toggle-columns` is enabled): read on mounting (emitting `update:visibleColumns` when they differ from `visible-columns`, which is the default until something is stored) and written whenever a column is shown or hidden in the menu. Give every table its own key, e.g. `'orders-table'`; tables with the same key share the choice |
 | `toggle-columns` | Boolean |  | false | Right-clicking the headers (or the context menu key) opens a [popover](https://bcq-ui.brandcompete.com/ui/popover/) with a checkbox per column, to show or hide columns. Used in conjunction with `v-model:visible-columns` |
 | `visible-columns-context-menu-height` | String |  | '236px' | CSS `max-height` of the visible columns menu (if `toggle-columns` is enabled); longer lists scroll |
 | `visible-columns-context-menu-width` | String |  | '300px' | CSS `width` of the visible columns menu (if `toggle-columns` is enabled) |
@@ -81,6 +86,7 @@ Set `sticky-columns` to keep the first columns in view while scrolling sideways 
 | `visible-columns-label` | String |  | 'Visible columns' | `aria-label` of the visible columns menu (if `toggle-columns` is enabled) |
 | `unselectable-rows` | Boolean |  | false | Apply the `select-none` [utility CSS class](https://bcq-ui.brandcompete.com/content/utility-css-classes/) to the rows |
 | `variant` | String |  | 'solid' | One of the [UI color](https://bcq-ui.brandcompete.com/content/colors/) variants, applied to the [pager](https://bcq-ui.brandcompete.com/ui/pager/) buttons (if `paginated-rows` is enabled) and the column filters' `boolean` buttons (if `filterable` is enabled) |
+| `wrap-text` | Boolean |  | true | Long texts wrap (see `max-column-width`) and rows are as high as their content. With virtual scrolling the rows are measured while scrolling; `false` keeps every row at one height and cuts long texts, the fastest option for very large tables |
 | `x-align` | String |  | 'left' | Global horizontal alignment, one of `'left'`, `'center'` or `'right'` |
 | `y-align` | String |  | 'center' | Global vertical alignment, one of `'start'`, `'center'` or `'end'` |
 | `zebra-rows` | Boolean |  | false | Apply zebra styling to rows |
@@ -97,6 +103,7 @@ Set `sticky-columns` to keep the first columns in view while scrolling sideways 
 | `update:filters` | Object | Emitted on updating the `v-model:filters` (if `filterable` is enabled) |
 | `update:expanded` | Array | Emitted on opening or closing a row's detail panel (if `expandable-rows` is enabled) |
 | `update:selected` | Array | Emitted on changing the selected rows (if `selectable-rows` is enabled) |
+| `load-error` | Error | Emitted when `load` throws, rejects or resolves without an `items` array |
 | `row-click` | Object | Emitted on row `click` |
 | `row-dblclick` | Object | Emitted on row `dblclick` |
 
@@ -106,6 +113,7 @@ Set `sticky-columns` to keep the first columns in view while scrolling sideways 
 | --- | --- |
 | `header` | Header slot |
 | `footer` | Footer slot |
+| `empty` | Replaces the `no-matching-records-found-label` text when there are no rows to show |
 | `expanded` | The detail panel of an expanded row (if `expandable-rows` is enabled). Slot props: `{ item, index }`, `index` being the item's position in `items` |
 | `custom slots` | Check demos and code samples for custom slots |
 
@@ -114,6 +122,9 @@ Set `sticky-columns` to keep the first columns in view while scrolling sideways 
 | Method | Returns | Description |
 | --- | --- | --- |
 | `collapseRows()` | - | Closes every detail panel and emits `update:expanded`. Call it through a template ref |
+| `setAllRowsExpanded(expanded)` | - | Opens (`true`) or closes (`false`) every row matching the search and the filters, on all pages, and emits `update:expanded`. Call it through a template ref |
+| `reload()` | Promise | Loads the current page, or the rows in view, again (if `load` is set), e.g. after changing a row on the server. Call it through a template ref |
+| `exportCsv(options)` | String | Downloads the visible columns of the rows matching the search and the filters (all pages, as sorted) as a CSV file and returns its text. Options: `{ fileName: 'table.csv', delimiter: ',', selected: false, download: true, escapeFormulas: true }`; `selected` exports only the selected rows, `escapeFormulas` puts a `'` before texts a spreadsheet would run as a formula. A header's `exportValue(value, item)` sets what is written for its cells. Call it through a template ref |
 | `setRowExpanded(item, expanded)` | - | Opens (`true`) or closes (`false`) an item's detail panel and emits `update:expanded`; with `single-expand`, opening closes the others. Call it through a template ref |
 | `clearFilters()` | - | Removes every column filter, also those of hidden columns, and emits `update:filters` with `{}`. Call it through a [template ref](https://vuejs.org/guide/essentials/template-refs.html), e.g. `this.$refs.dataTable.clearFilters()` |
 | `resetColumnOrder()` | - | Puts the columns back in the order of `headers` and emits `update:columnOrder` with `[]`. Call it through a template ref |
@@ -158,6 +169,7 @@ A complete single-file component (`app.use(BcqUi)` registered globally):
 const FIRST_NAMES = ['Ada', 'Grace', 'Linus', 'Margaret', 'Alan', 'Barbara', 'Dennis', 'Frances', 'Ken', 'Radia']
 const LAST_NAMES = ['Lovelace', 'Hopper', 'Torvalds', 'Hamilton', 'Turing', 'Liskov', 'Ritchie', 'Allen', 'Thompson', 'Perlman']
 const TEAMS = ['Design', 'Frontend', 'Backend', 'Platform']
+const NOTES = ['Joined from the support team.', 'Leads the weekly planning.', 'Prefers written feedback and longer review cycles.', 'Mentors two new colleagues.']
 const CITIES = ['Berlin', 'Lisbon', 'Sofia', 'Toronto', 'Osaka']
 
 export default {
@@ -169,7 +181,10 @@ export default {
       headers: [
         { value: 'name', label: 'Name' },
         { value: 'team', label: 'Team', filterType: 'select' },
-        { value: 'age', label: 'Age', filterType: 'number' },
+        // aggregate: the average is shown in a totals row
+        { value: 'age', label: 'Age', filterType: 'number', aggregate: 'avg' },
+        // long texts wrap at max-column-width, or at the header's own maxWidth
+        { value: 'notes', label: 'Notes', maxWidth: 260 },
         { value: 'joined', label: 'Joined', filterType: 'date', sortType: 'date' },
         { value: 'remote', label: 'Remote', filterType: 'boolean' },
         { value: 'email', label: 'Email' },
@@ -182,6 +197,7 @@ export default {
         team: TEAMS[index % 4],
         age: 20 + (index * 13) % 45,
         joined: `20${10 + index % 16}-${String(1 + index % 12).padStart(2, '0')}-${String(1 + index % 28).padStart(2, '0')}`,
+        notes: NOTES.slice(0, 1 + index % NOTES.length).join(' '),
         remote: index % 3 === 0,
         email: `${FIRST_NAMES[index % 10].toLowerCase()}.${LAST_NAMES[(index * 7) % 10].toLowerCase()}@example.com`,
         city: CITIES[index % 5]

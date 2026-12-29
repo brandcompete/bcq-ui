@@ -5488,14 +5488,26 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcDataTable"
           },
-          "description": "Becquerel's <code>bc-data-table</code> is a flexible component for displaying large datasets in a responsive grid/table layout. It includes built-in sorting, per-column filters and global search, pagination, and column visibility controls, making it easy to explore and manage complex data. It also supports custom column templates for rendering formatted values, badges, icons, actions, or fully custom Vue content, while remaining performant and easy to integrate into data-driven applications.",
+          "description": "<code>bc-data-table</code> shows large datasets with sorting, search, column filters, row selection and expandable details. Only the rows in view are rendered, so tens of thousands stay fast; <code>paginated-rows</code> shows them page by page instead. In <strong>server-side mode</strong> (<code>load</code>) your API does the searching, filtering and sorting, and the table requests only the rows it shows, with pagination or while scrolling. Columns can be resized, reordered, hidden and pinned, and slots fill cells with your own content. Virtual scrolling needs <code>RecycleScroller</code> from <code>vue-virtual-scroller</code>, registered globally (see the installation code sample).",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/data-table/",
           "props": [
+            {
+              "name": "aggregate-labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Labels in the totals row (headers with <code>aggregate</code>), merged over <code>{ sum: 'Sum', avg: 'Avg', min: 'Min', max: 'Max', count: 'Count' }</code>"
+            },
+            {
+              "name": "animated",
+              "type": "boolean",
+              "default": "true",
+              "description": "Opening and closing a detail panel (if <code>expandable-rows</code> is enabled) is animated; never with <code>prefers-reduced-motion</code>"
+            },
             {
               "name": "clickable-rows",
               "type": "boolean",
               "default": "false",
-              "description": "Sets the rows cursor to <code>pointer</code>"
+              "description": "Sets the rows cursor to <code>pointer</code>; with <code>keyboard-navigation</code>, Enter on a focused row emits <code>row-click</code>"
             },
             {
               "name": "color",
@@ -5520,6 +5532,12 @@
               "type": "boolean",
               "default": "false",
               "description": "Sets the component to disabled"
+            },
+            {
+              "name": "expand-all-label",
+              "type": "string",
+              "default": "'Toggle the details of all rows'",
+              "description": "<code>aria-label</code> of the header button opening or closing every row (not shown with <code>single-expand</code>)"
             },
             {
               "name": "expand-icon",
@@ -5664,10 +5682,69 @@
               "description": "Options of the rows per page dropdown (if <code>paginated-rows</code> is enabled). An empty array hides the dropdown"
             },
             {
+              "name": "keyboard-navigation",
+              "type": "boolean",
+              "default": "true",
+              "description": "Rows that can be clicked, selected or expanded are reachable with the Tab key: the up and down arrows, Page Up/Down, Home and End move between them, Space selects (Shift+Space a range), Enter clicks, the right and left arrows open and close the detail panel"
+            },
+            {
+              "name": "load",
+              "type": "(...args: any[]) => any",
+              "description": "Server-side mode: loads the rows in parts instead of <code>items</code>: the current page with <code>paginated-rows</code>, otherwise blocks of <code>load-block-size</code> rows as they are scrolled into view (placeholder rows until they arrive; <code>total</code> is required). <code>(query, { signal }) => Promise&lt;{ items, total }&gt;</code>, with <code>query</code>: <code>{ page, itemsPerPage, sort: { key, direction } | null, search, filters }</code>. Called on every change (typing is debounced); the table doesn't search, filter or sort the rows itself. <code>signal</code> aborts a request that a newer one replaces. Set <code>item-key</code> to keep the selection across pages and queries, and <code>filterItems</code> for <code>select</code> filters. The header checkbox and <code>exportCsv()</code> cover the loaded rows; <code>aggregate</code> columns show the answer's optional <code>totals</code> (<code>{ headerValue: value }</code>)"
+            },
+            {
+              "name": "load-block-size",
+              "type": "number",
+              "default": "50",
+              "description": "Rows per request of <code>load</code> with virtual scrolling (the query's <code>itemsPerPage</code>); not more than the server returns at once"
+            },
+            {
+              "name": "load-error-label",
+              "type": "string",
+              "default": "'The rows could not be loaded.'",
+              "description": "Message under the rows when <code>load</code> fails; the rows shown before stay"
+            },
+            {
+              "name": "loading",
+              "type": "boolean",
+              "default": "false",
+              "description": "Covers the rows with a <a href='https://bcq-ui.brandcompete.com/ui/loading-overlay/'>loading overlay</a>, or shows placeholder rows if there are none yet; the header stays usable"
+            },
+            {
+              "name": "loading-label",
+              "type": "string",
+              "default": "'Loading'",
+              "description": "Text for screen readers while <code>loading</code>"
+            },
+            {
+              "name": "max-column-width",
+              "type": "number",
+              "default": "320",
+              "description": "Widest width in <code>px</code> a column gets from its content before the text wraps (if <code>wrap-text</code> is enabled). Columns still grow to fill the table, custom cells (slots) aren't limited, and a header's <code>maxWidth</code> overrides it"
+            },
+            {
               "name": "min-column-width",
               "type": "number",
               "default": "48",
               "description": "Narrowest width in <code>px</code> a column can be resized to (if <code>resizable-columns</code> is enabled)"
+            },
+            {
+              "name": "move-down-label",
+              "type": "string",
+              "default": "'Move {label} down'",
+              "description": "<code>aria-label</code> of the visible columns menu's down buttons (if <code>reorderable-columns</code> is enabled)"
+            },
+            {
+              "name": "move-up-label",
+              "type": "string",
+              "default": "'Move {label} up'",
+              "description": "<code>aria-label</code> of the visible columns menu's up buttons (if <code>reorderable-columns</code> is enabled)"
+            },
+            {
+              "name": "moved-column-label",
+              "type": "string",
+              "default": "'{label}: column {position} of {total}'",
+              "description": "Read by screen readers after moving a column with the keyboard or in the visible columns menu"
             },
             {
               "name": "no-matching-records-found-label",
@@ -5709,13 +5786,13 @@
               "name": "reorderable-columns",
               "type": "boolean",
               "default": "false",
-              "description": "Drag a column header sideways to move the column; a line shows where it will be dropped, and near the table's edges a wide table scrolls. A short press is still a click (sorting, if <code>sortable</code>), and the filters and resize handles don't start a drag. The order is in <code>v-model:column-order</code>; the visible columns menu (<code>toggle-columns</code>) follows it"
+              "description": "Drag a column header sideways to move the column; a line shows where it will be dropped, and near the table's edges a wide table scrolls. A short press is still a click (sorting, if <code>sortable</code>), and the filters and resize handles don't start a drag. Escape cancels a drag; Alt with the left and right arrows moves a focused header. Per header, <code>reorderable: false</code> pins the column: it keeps its place and others can't be moved past it. The order is in <code>v-model:column-order</code>; the visible columns menu (<code>toggle-columns</code>) follows it and gets up and down buttons"
             },
             {
               "name": "resizable-columns",
               "type": "boolean",
               "default": "false",
-              "description": "Every column header gets a handle on its right edge: drag it to resize the column, or focus it and use the arrow keys (10px, 50px with Shift); double-clicking it restores the measured width. Content that doesn't fit is clipped. Per header, <code>resizable: false</code> leaves the column out. The widths are in <code>v-model:column-widths</code>"
+              "description": "Every column header gets a handle on its right edge: drag it to resize the column, or focus it and use the arrow keys (10px, 50px with Shift); double-clicking it restores the measured width, Escape cancels a drag. Content that doesn't fit is clipped. Per header, <code>resizable: false</code> leaves the column out. The widths are in <code>v-model:column-widths</code>"
             },
             {
               "name": "resize-column-label",
@@ -5724,9 +5801,15 @@
               "description": "<code>aria-label</code> of the resize handles (if <code>resizable-columns</code> is enabled); <code>{label}</code> is replaced with the header's label"
             },
             {
+              "name": "retry-label",
+              "type": "string",
+              "default": "'Try again'",
+              "description": "Label of the button that repeats a failed <code>load</code>"
+            },
+            {
               "name": "row-height",
               "type": "number",
-              "description": "Fixed row height in <code>px</code>. All rows share one height (cells don't wrap); by default it is measured from the header and a sample of rows"
+              "description": "Fixed row height in <code>px</code> for every row; cells don't wrap then, even with <code>wrap-text</code>"
             },
             {
               "name": "search-input-align",
@@ -5778,9 +5861,12 @@
             },
             {
               "name": "selectable-rows",
-              "type": "boolean",
+              "type": [
+                "boolean",
+                "string"
+              ],
               "default": "false",
-              "description": "Adds a <a href='https://bcq-ui.brandcompete.com/forms/checkbox/'>checkbox</a> column for selecting rows. The header checkbox (de)selects all rows matching the search and the column filters, on all pages"
+              "description": "Adds a <a href='https://bcq-ui.brandcompete.com/forms/checkbox/'>checkbox</a> column for selecting rows: <code>true</code> or <code>'multiple'</code>, or <code>'single'</code> for one row at a time. With several, Shift+click selects a range, dragging the mouse over the checkboxes selects the rows passed (Escape cancels), and the header checkbox (de)selects all rows matching the search and the column filters, on all pages"
             },
             {
               "name": "selected",
@@ -5798,13 +5884,18 @@
               "name": "sortable",
               "type": "boolean",
               "default": "false",
-              "description": "Enable row sorting. Per header, <code>sortType</code> (<code>'auto'</code>, <code>'number'</code>, <code>'date'</code>, <code>'string'</code>) or a <code>sort</code> compare function can be set (check the code samples above). Empty values always sort last"
+              "description": "Enable row sorting by clicking a header, or with Enter on a focused one. Per header, <code>sortType</code> (<code>'auto'</code>, <code>'number'</code>, <code>'date'</code>, <code>'string'</code>) or a <code>sort</code> compare function can be set (check the code samples above). Empty values always sort last"
             },
             {
               "name": "sticky-columns",
               "type": "number",
               "default": "0",
-              "description": "How many leading columns stay visible while scrolling sideways; the expand and selection columns stick with them. The last sticky column casts a shadow once the rows are scrolled. Sticky columns can't be reordered, and other columns can't be dropped among them. Their background is <code>--data-table-sticky-background</code> (light) and <code>--data-table-sticky-background-dark</code> in <code>variables.css</code>, the card background by default: set it to the table's surroundings"
+              "description": "How many leading columns stay visible while scrolling sideways; the expand and selection columns stick with them. The last sticky column casts a shadow once the rows are scrolled. Single columns stick with <code>sticky: true</code> on their header, or <code>sticky: 'right'</code> to the right edge (e.g. a column with actions). Sticky columns can't be reordered, and other columns can't be moved past them. Their background is <code>--data-table-sticky-background</code> (light) and <code>--data-table-sticky-background-dark</code> in <code>variables.css</code>, the card background by default: set it to the table's surroundings"
+            },
+            {
+              "name": "storage-key",
+              "type": "string",
+              "description": "A <code>localStorage</code> key keeping the visible columns (if <code>toggle-columns</code> is enabled): read on mounting (emitting <code>update:visibleColumns</code> when they differ from <code>visible-columns</code>, which is the default until something is stored) and written whenever a column is shown or hidden in the menu. Give every table its own key, e.g. <code>'orders-table'</code>; tables with the same key share the choice"
             },
             {
               "name": "toggle-columns",
@@ -5843,7 +5934,7 @@
               "description": "CSS <code>width</code> of the visible columns menu (if <code>toggle-columns</code> is enabled)"
             },
             {
-              "name": "visible-columns-context-menu-zindex",
+              "name": "visible-columns-context-menu-z-index",
               "type": "number",
               "default": "1100",
               "description": "CSS <code>z-index</code> of the visible columns menu (if <code>toggle-columns</code> is enabled). The menu is teleported to <code>.bc-app</code>, so it must be above a <a href='https://bcq-ui.brandcompete.com/ui/dialog-box/'>dialog box</a> (1000) holding the table"
@@ -5853,6 +5944,12 @@
               "type": "string",
               "default": "'Visible columns'",
               "description": "<code>aria-label</code> of the visible columns menu (if <code>toggle-columns</code> is enabled)"
+            },
+            {
+              "name": "wrap-text",
+              "type": "boolean",
+              "default": "true",
+              "description": "Long texts wrap (see <code>max-column-width</code>) and rows are as high as their content. With virtual scrolling the rows are measured while scrolling; <code>false</code> keeps every row at one height and cuts long texts, the fastest option for very large tables"
             },
             {
               "name": "x-align",
@@ -5908,6 +6005,10 @@
                 "description": "Emitted on opening or closing a row's detail panel (if <code>expandable-rows</code> is enabled)"
               },
               {
+                "name": "load-error",
+                "description": "Emitted when <code>load</code> throws, rejects or resolves without an <code>items</code> array"
+              },
+              {
                 "name": "row-click",
                 "description": "Emitted on row <code>click</code>"
               },
@@ -5925,6 +6026,10 @@
             {
               "name": "expanded",
               "description": "The detail panel of an expanded row (if <code>expandable-rows</code> is enabled). Slot props: <code>{ item, index }</code>, <code>index</code> being the item's position in <code>items</code>"
+            },
+            {
+              "name": "empty",
+              "description": "Replaces the <code>no-matching-records-found-label</code> text when there are no rows to show"
             },
             {
               "name": "footer",
@@ -6925,7 +7030,7 @@
               "description": "Items array, <code>[{ label: String | Number, value: String | Number }]</code>; an item's optional <code>style</code> object styles its label in the list (e.g. a font shown in its own font). Check also the <code>labelKey</code> and <code>valueKey</code> props and the <code>v-model:value</code>"
             },
             {
-              "name": "items-zindex",
+              "name": "items-z-index",
               "type": "number",
               "default": "1100",
               "description": "CSS <code>z-index</code> of the items list, a <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> teleported to <code>.bc-app</code> (so containers with <code>overflow: hidden</code> don't clip it); above a <a href='https://bcq-ui.brandcompete.com/ui/dialog-box/'>dialog box</a> (1000) by default"
@@ -14094,7 +14199,7 @@
               "name": "expanded",
               "type": "boolean",
               "default": "false",
-              "description": "Whether the actions are open, for <code>v-model:expanded</code>"
+              "description": "Whether the actions are open"
             },
             {
               "name": "icon",
@@ -14309,7 +14414,7 @@
               "description": "Optional CSS <code>width</code> of the items list; by default it is as wide as the buttons"
             },
             {
-              "name": "items-zindex",
+              "name": "items-z-index",
               "type": "number",
               "default": "1100",
               "description": "CSS <code>z-index</code> of the items list, a <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a> teleported to <code>.bc-app</code> (so containers with <code>overflow: hidden</code> don't clip it); above a <a href='https://bcq-ui.brandcompete.com/ui/dialog-box/'>dialog box</a> (1000) by default"
@@ -16724,7 +16829,7 @@
               "description": "<code>xs</code> (10px), <code>sm</code> (12px), <code>md</code> (16px), <code>lg</code> (20px), <code>xl</code> (24px) or any CSS length; an item's <code>markerSize</code> sets its own marker"
             },
             {
-              "name": "marker-yalign",
+              "name": "marker-y-align",
               "type": "string",
               "default": "'middle'",
               "description": "Where the markers sit beside their sections in a vertical timeline: <code>'middle'</code>, or <code>'top'</code> to line them and the sections up at the top, for long sections"

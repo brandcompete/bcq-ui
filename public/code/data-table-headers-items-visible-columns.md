@@ -6,6 +6,13 @@
   cssClasses: Array, // optional, CSS classes that will be applied to the header and its columns
   sortType: String, // optional, how the column sorts (if sortable): 'auto' (default: numbers, incl. formatted ones like "$1,605.03", then text), 'number', 'date' or 'string'
   sort: Function, // optional, custom compare function (a, b, itemA, itemB) => Number, overrides sortType
+  width: Number, // optional, fixed width in px; v-model:column-widths overrides it
+  maxWidth: Number, // optional, widest width in px the column gets from its content (default: the max-column-width prop if wrap-text is set)
+  sticky: Boolean | String, // optional, true: the column stays visible while scrolling sideways, 'right': at the right edge
+  reorderable: Boolean, // optional, false: the column keeps its place and others can't be moved past it (if the reorderable-columns prop is set)
+  aggregate: String | Function, // optional, shows a totals row: 'sum', 'avg', 'min', 'max', 'count' or a function (values, items) => value, over all rows matching the search and the filters
+  aggregateFormat: Function, // optional, (value) => String, formats the total
+  exportValue: Function, // optional, (value, item) => value, what exportCsv() writes for the column's cells
   resizable: Boolean, // optional, false: no resize handle for this column (if the resizable-columns prop is set)
   searchable: Boolean, // optional, false excludes the column from the search (hidden columns are never searched)
   filterable: Boolean, // optional, false: no filter for this column (if the filterable prop is set)

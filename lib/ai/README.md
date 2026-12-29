@@ -141,7 +141,7 @@ app.use(BcqUi)
 - [Command Palette](command-palette.md) `bc-command-palette`: The `command-palette` component is a ⌘ K / Ctrl K search dialog for jumping to pages or running actions from the keyboard.
 - [Context Menu](context-menu.md) `bc-context-menu`: Built on top of three other components - card, list and container, our context menu can be seamlessly integrated with any other component or HTMLElement and called via…
 - [Copy Button](copy-btn.md) `bc-copy-btn`: The `copy-btn` component is a button that copies a text to the clipboard: a fixed string, the result of a function, or the value or text of another element on the page.
-- [Data Table](data-table.md) `bc-data-table`: Becquerel's `bc-data-table` is a flexible component for displaying large datasets in a responsive grid/table layout.
+- [Data Table](data-table.md) `bc-data-table`: `bc-data-table` shows large datasets with sorting, search, column filters, row selection and expandable details.
 - [Dialog Box](dialog-box.md) `bc-dialog-box`: The `dialog-box` component informs users about a specific task and may contain critical information, require decisions, or involve multiple tasks.
 - [Divider](divider.md) `bc-divider`: A thin horizontal line, with padding on either side.
 - [Empty](empty.md) `bc-empty`: Complementary component for displaying notifications about missing data, 404 pages, etc.

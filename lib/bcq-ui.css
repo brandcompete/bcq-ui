@@ -10726,13 +10726,38 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
   pointer-events: none;
 }
 
+.bc-loading-overlay
+{
+  background: var(--semi-transparent-light);
+}
+.bc-app-theme-dark .bc-loading-overlay
+{
+  background: var(--semi-transparent-dark);
+}
+
+/* over one element: its rounded corners too */
+.bc-loading-overlay-contained
+{
+  border-radius: inherit;
+}
+.bc-loading-overlay .bc-loading-overlay-icon
+{
+  line-height: 1;
+}
+.bc-loading-overlay .bc-icon
+{
+  font-size: inherit;
+}
+
 .bc-pager .bc-pager-btn-selected
 {
   transform: scale(1.2);
 }
 
 .bc-data-table .bc-data-table-table-header-row,
-.bc-data-table .bc-data-table-table-body-row
+.bc-data-table .bc-data-table-table-body-row,
+.bc-data-table .bc-data-table-totals-row,
+.bc-data-table .bc-data-table-skeleton-row
 {
   display: grid;
   box-sizing: border-box;
@@ -10742,6 +10767,81 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
 {
   min-height: 34px;
   overflow: hidden;
+}
+
+/* the totals row, scrolled with the rows like the header */
+.bc-data-table .bc-data-table-totals
+{
+  overflow: hidden;
+  border-top: 1px solid var(--border-color-light);
+  font-weight: 600;
+}
+.bc-app-theme-dark .bc-data-table .bc-data-table-totals
+{
+  border-color: var(--border-color-dark);
+}
+.bc-data-table .bc-data-table-skeleton-row
+{
+  align-items: center;
+  opacity: .3;
+}
+
+/* the loading overlay's box: the rows, not the header */
+.bc-data-table .bc-data-table-table-container
+{
+  position: relative;
+}
+.bc-data-table .bc-data-table-loading
+{
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+/* a failed load: in view also below a long table (clip, unlike hidden, lets the message stick to the window) */
+.bc-data-table.bc-data-table-load-failed
+{
+  overflow: clip;
+}
+.bc-data-table .bc-data-table-load-error
+{
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background-color: var(--data-table-sticky-background);
+}
+.bc-app-theme-dark .bc-data-table .bc-data-table-load-error
+{
+  background-color: var(--data-table-sticky-background-dark);
+}
+
+/* keyboard focus on headers and rows, inside because the table clips its content; the rows area passes its focus on */
+.bc-data-table .bc-data-table-table-body:focus,
+.bc-data-table .bc-data-table-table-body-row:focus,
+.bc-data-table .bc-data-table-focusable-cell:focus
+{
+  outline: none;
+}
+.bc-data-table .bc-data-table-focusable-cell:focus-visible
+{
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+/* over the sticky cells, which would cover an outline */
+.bc-data-table .bc-data-table-table-body-row:focus-visible
+{
+  position: relative;
+}
+.bc-data-table .bc-data-table-table-body-row:focus-visible::after
+{
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 2px solid currentColor;
+  pointer-events: none;
 }
 
 /* the rows area is the horizontal scroll container, so its scrollbars stay inside the visible area */
@@ -10755,13 +10855,24 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
   min-width: var(--bc-data-table-columns-min-width);
 }
 
-/* cells never wrap: every row has the same height */
+/* without wrap-text cells never wrap: every row has the same height */
 .bc-data-table .bc-data-table-table-cell
 {
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+.bc-data-table .bc-data-table-table-cell-wrap
+{
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* the table keeps the scroll position itself when rows get their measured height */
+.bc-data-table .bc-data-table-table-body-wrap
+{
+  overflow-anchor: none;
 }
 .bc-data-table.bc-data-table-hoverable .bc-data-table-table-body-row:hover
 {
@@ -10838,6 +10949,14 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.bc-data-table
+{
+  --bc-data-table-shadow-x: 6px;
+}
+[dir="rtl"] .bc-data-table
+{
+  --bc-data-table-shadow-x: -6px;
+}
 
 /* a shadow on the last sticky column while the rows are scrolled sideways */
 .bc-data-table .bc-data-table-sticky-cell-last
@@ -10846,11 +10965,25 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
 }
 .bc-data-table[data-scrolled-x] .bc-data-table-sticky-cell-last
 {
-  box-shadow: 6px 0 6px -4px rgba(0, 0, 0, .25);
+  box-shadow: var(--bc-data-table-shadow-x) 0 6px -4px rgba(0, 0, 0, .25);
 }
 .bc-app-theme-dark .bc-data-table[data-scrolled-x] .bc-data-table-sticky-cell-last
 {
-  box-shadow: 6px 0 6px -4px rgba(0, 0, 0, .6);
+  box-shadow: var(--bc-data-table-shadow-x) 0 6px -4px rgba(0, 0, 0, .6);
+}
+
+/* and on the first one stuck to the right edge while there is more to scroll to */
+.bc-data-table .bc-data-table-sticky-cell-last-right
+{
+  transition: box-shadow .15s;
+}
+.bc-data-table[data-scrollable-x] .bc-data-table-sticky-cell-last-right
+{
+  box-shadow: calc(var(--bc-data-table-shadow-x) * -1) 0 6px -4px rgba(0, 0, 0, .25);
+}
+.bc-app-theme-dark .bc-data-table[data-scrollable-x] .bc-data-table-sticky-cell-last-right
+{
+  box-shadow: calc(var(--bc-data-table-shadow-x) * -1) 0 6px -4px rgba(0, 0, 0, .6);
 }
 
 /* the scroller clips its rows' wrapper, which would make it the sticky cells' scroll container */
@@ -10891,6 +11024,38 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
 {
   background: rgba(255, 255, 255, .12);
 }
+
+/* the up and down buttons of the visible columns menu, which is teleported out of the table */
+.bc-data-table-move-button
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.bc-data-table-move-button:hover:not([aria-disabled]),
+.bc-data-table-move-button:focus-visible
+{
+  background: rgba(0, 0, 0, .08);
+  outline: none;
+}
+.bc-app-theme-dark .bc-data-table-move-button:hover:not([aria-disabled]),
+.bc-app-theme-dark .bc-data-table-move-button:focus-visible
+{
+  background: rgba(255, 255, 255, .12);
+}
+.bc-data-table-move-button[aria-disabled]
+{
+  opacity: .3;
+  cursor: default;
+}
 .bc-data-table .bc-data-table-expand-button .bc-icon
 {
   transition: transform .15s;
@@ -10905,7 +11070,7 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
 {
   grid-column: 1 / -1;
   position: sticky;
-  left: 0;
+  inset-inline-start: 0;
   box-sizing: border-box;
   width: var(--bc-data-table-body-width, 100%);
   white-space: normal;
@@ -10914,7 +11079,8 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
 @media (prefers-reduced-motion: reduce)
 {
 .bc-data-table .bc-data-table-expand-button .bc-icon,
-  .bc-data-table .bc-data-table-sticky-cell-last
+  .bc-data-table .bc-data-table-sticky-cell-last,
+  .bc-data-table .bc-data-table-sticky-cell-last-right
   {
     transition: none;
 }
@@ -10995,7 +11161,7 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
 {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 0;
   width: 8px;
   cursor: col-resize;
@@ -11007,7 +11173,7 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
   content: '';
   position: absolute;
   top: 20%;
-  right: 2px;
+  inset-inline-end: 2px;
   bottom: 20%;
   width: 2px;
   border-radius: 1px;
@@ -11047,6 +11213,14 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
   display: flex;
   align-items: center;
   justify-content: center;
+  user-select: none;
+}
+
+/* while selecting rows by dragging: no text selection */
+.bc-data-table.bc-data-table-selecting,
+.bc-data-table.bc-data-table-selecting *
+{
+  user-select: none;
 }
 
 /* the hidden measuring grid: laid out, but takes no space and is never seen */
@@ -11064,6 +11238,10 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
   display: grid;
   width: max-content;
   align-items: start;
+}
+.bc-data-table .bc-data-table-measure-total
+{
+  font-weight: 600;
 }
 .bc-data-table .bc-data-table-measure-row
 {
@@ -11102,6 +11280,7 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
 }
 .bc-data-table .bc-data-table-measure-grid .bc-data-table-table-cell
 {
+  white-space: nowrap;
   overflow: visible;
 }
 
@@ -12997,29 +13176,6 @@ fieldset:where(.bc-fieldset.bc-fieldset-ghost)
 .bc-app-theme-dark .bc-layout .bc-layout-floating-sidebars-blocker
 {
   background: var(--semi-transparent-dark);
-}
-
-.bc-loading-overlay
-{
-  background: var(--semi-transparent-light);
-}
-.bc-app-theme-dark .bc-loading-overlay
-{
-  background: var(--semi-transparent-dark);
-}
-
-/* over one element: its rounded corners too */
-.bc-loading-overlay-contained
-{
-  border-radius: inherit;
-}
-.bc-loading-overlay .bc-loading-overlay-icon
-{
-  line-height: 1;
-}
-.bc-loading-overlay .bc-icon
-{
-  font-size: inherit;
 }
 
 /* its size never depends on the content (which it repeats to fill it): horizontal ones take their container's width

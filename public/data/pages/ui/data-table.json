@@ -25,6 +25,11 @@
       "language": "javascript",
       "margin": ["mb-4"]
     }, {
+      "uri": "/code/data-table-server-side.md",
+      "title": "data-table-server-side",
+      "language": "javascript",
+      "margin": ["mb-4"]
+    }, {
       "uri": "/examples/ui/data-table.vue",
       "title": "runnable-example",
       "language": "xml",
@@ -33,7 +38,25 @@
     }],
     "grids": [
       "/data/data-table/data-table-01.json",
-      "/data/data-table/data-table-02.json"
+      "/data/data-table/data-table-02.json",
+      "/data/data-table/data-table-03.json"
+    ],
+    "animated": true,
+    "loading": false,
+    "wrapText": true,
+    "maxColumnWidth": [
+      "320"
+    ],
+    "maxColumnWidthOptions": [
+      "160",
+      "240",
+      "320",
+      "480"
+    ],
+    "selectableRowsOptions": [
+      "none",
+      "multiple",
+      "single"
     ],
     "disabledOptionsDropdownSelection": [
       "not disabled"
@@ -55,7 +78,58 @@
       "sm"
     ],
     "headersUppercase": true,
-    "height": "316px",
+    "height": [
+      "316px"
+    ],
+    "heightOptions": [
+      "none",
+      "316px",
+      "500px"
+    ],
+    "rowHeight": [
+      "none"
+    ],
+    "rowHeightOptions": [
+      "none",
+      "32",
+      "48",
+      "64"
+    ],
+    "minColumnWidth": [
+      "48"
+    ],
+    "minColumnWidthOptions": [
+      "48",
+      "100",
+      "160"
+    ],
+    "headersFontWeight": [
+      "semibold"
+    ],
+    "headersFontWeightOptions": [
+      "light",
+      "normal",
+      "medium",
+      "semibold",
+      "bold"
+    ],
+    "xAlign": [
+      "left"
+    ],
+    "yAlign": [
+      "center"
+    ],
+    "yAlignOptions": [
+      "start",
+      "center",
+      "end"
+    ],
+    "itemsFontSize": [
+      "sm"
+    ],
+    "expandOnClick": false,
+    "keyboardNavigation": true,
+    "unselectableRows": false,
     "iconProvider": "mdi",
     "hoverable": false,
     "noMatchingRecordsFoundLabel": "No matching records found...",
@@ -65,7 +139,7 @@
     "page": 0,
     "paginatedRows": false,
     "reorderableColumns": false,
-    "expandableRows": true,
+    "expandableRows": false,
     "singleExpand": false,
     "stickyColumns": [
       "1"
@@ -88,7 +162,9 @@
     "resizableColumns": false,
     "itemsPerPage": 10,
     "searchable": false,
-    "selectableRows": false,
+    "selectableRows": [
+      "none"
+    ],
     "searchableIcon": "filter",
     "searchableLabel": "Filter Rows...",
     "searchInputAlign": [
@@ -99,8 +175,17 @@
       "right"
     ],
     "searchInputClearable": true,
-    "searchInputGridSpan": 4,
+    "searchInputGridSpan": [
+      "4"
+    ],
+    "searchInputGridSpanOptions": [
+      "3",
+      "4",
+      "6",
+      "12"
+    ],
     "sortable": false,
+    "storageKey": false,
     "toggleColumns": false,
     "zebraRows": false
   },
@@ -115,10 +200,13 @@
         "<code>v-model</code>:page": ["Number", false, 0, "Current page, zero-based (if <code>paginated-rows</code> is enabled)"],
         "<code>v-model</code>:selected": ["Array", false, "[]", "Selected items (if <code>selectable-rows</code> is enabled), in the order of <code>items</code>. The items aren't modified"],
         "<code>v-model</code>:visible-columns": ["Array", false, "[]", "Array of default visible columns if data sets are large"],
-        "clickable-rows": ["Boolean", false, false, "Sets the rows cursor to <code>pointer</code>"],
+        "aggregate-labels": ["Object", false, "{}", "Labels in the totals row (headers with <code>aggregate</code>), merged over <code>{ sum: 'Sum', avg: 'Avg', min: 'Min', max: 'Max', count: 'Count' }</code>"],
+        "animated": ["Boolean", false, true, "Opening and closing a detail panel (if <code>expandable-rows</code> is enabled) is animated; never with <code>prefers-reduced-motion</code>"],
+        "clickable-rows": ["Boolean", false, false, "Sets the rows cursor to <code>pointer</code>; with <code>keyboard-navigation</code>, Enter on a focused row emits <code>row-click</code>"],
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, applied to the <a href='/ui/pager' v-link>pager</a> buttons (if <code>paginated-rows</code> is enabled) and the column filters' <code>boolean</code> buttons and <code>date</code> pickers (if <code>filterable</code> is enabled)"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
         "expandable-rows": ["Boolean", false, false, "Adds a column of chevron buttons that open a detail panel under the row, filled by the <code>expanded</code> slot. The panel is as wide as the visible table and stays in view while scrolling sideways. Works with pagination and with virtual scrolling (the panels' heights are measured)"],
+        "expand-all-label": ["String", false, "'Toggle the details of all rows'", "<code>aria-label</code> of the header button opening or closing every row (not shown with <code>single-expand</code>)"],
         "expand-icon": ["String", false, "'chevron-right'", "Icon of the expand buttons, turned down while the row is open"],
         "expand-on-click": ["Boolean", false, false, "Clicking a row also opens or closes its detail panel"],
         "expand-row-label": ["String", false, "'Toggle row details'", "Accessible name of the expand buttons and their column"],
@@ -139,18 +227,29 @@
         "items-font-size": ["String", false, "'sm'", "Items font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "items-per-page-label": ["String", false, "'Rows per page'", "Label of the rows per page dropdown (if <code>paginated-rows</code> is enabled)"],
         "items-per-page-options": ["Array", false, "[10, 25, 50, 100]", "Options of the rows per page dropdown (if <code>paginated-rows</code> is enabled). An empty array hides the dropdown"],
+        "keyboard-navigation": ["Boolean", false, true, "Rows that can be clicked, selected or expanded are reachable with the Tab key: the up and down arrows, Page Up/Down, Home and End move between them, Space selects (Shift+Space a range), Enter clicks, the right and left arrows open and close the detail panel"],
+        "load": ["Function", false, "undefined", "Server-side mode: loads the rows in parts instead of <code>items</code>: the current page with <code>paginated-rows</code>, otherwise blocks of <code>load-block-size</code> rows as they are scrolled into view (placeholder rows until they arrive; <code>total</code> is required). <code>(query, { signal }) => Promise&lt;{ items, total }&gt;</code>, with <code>query</code>: <code>{ page, itemsPerPage, sort: { key, direction } | null, search, filters }</code>. Called on every change (typing is debounced); the table doesn't search, filter or sort the rows itself. <code>signal</code> aborts a request that a newer one replaces. Set <code>item-key</code> to keep the selection across pages and queries, and <code>filterItems</code> for <code>select</code> filters. The header checkbox and <code>exportCsv()</code> cover the loaded rows; <code>aggregate</code> columns show the answer's optional <code>totals</code> (<code>{ headerValue: value }</code>)"],
+        "load-block-size": ["Number", false, 50, "Rows per request of <code>load</code> with virtual scrolling (the query's <code>itemsPerPage</code>); not more than the server returns at once"],
+        "load-error-label": ["String", false, "'The rows could not be loaded.'", "Message under the rows when <code>load</code> fails; the rows shown before stay"],
+        "loading": ["Boolean", false, false, "Covers the rows with a <a href='/ui/loading-overlay' v-link>loading overlay</a>, or shows placeholder rows if there are none yet; the header stays usable"],
+        "loading-label": ["String", false, "'Loading'", "Text for screen readers while <code>loading</code>"],
+        "max-column-width": ["Number", false, 320, "Widest width in <code>px</code> a column gets from its content before the text wraps (if <code>wrap-text</code> is enabled). Columns still grow to fill the table, custom cells (slots) aren't limited, and a header's <code>maxWidth</code> overrides it"],
         "min-column-width": ["Number", false, 48, "Narrowest width in <code>px</code> a column can be resized to (if <code>resizable-columns</code> is enabled)"],
+        "moved-column-label": ["String", false, "'{label}: column {position} of {total}'", "Read by screen readers after moving a column with the keyboard or in the visible columns menu"],
+        "move-down-label": ["String", false, "'Move {label} down'", "<code>aria-label</code> of the visible columns menu's down buttons (if <code>reorderable-columns</code> is enabled)"],
+        "move-up-label": ["String", false, "'Move {label} up'", "<code>aria-label</code> of the visible columns menu's up buttons (if <code>reorderable-columns</code> is enabled)"],
         "no-matching-records-found-label": ["String", false, "'No matching records found...'", "Label to display if search/filtering yielded no results (also in an empty <code>select</code> column filter)"],
         "padding": ["Array", false, "['p-1']", "Cell <code>padding</code>, as specified in the <a href='/content/utility-css-classes' v-link>padding</a> utility CSS classes"],
         "page-info-label": ["String", false, "'{from}-{to} of {total}'", "Rows range label next to the pager (if <code>paginated-rows</code> is enabled)"],
         "paginated-rows": ["Boolean", false, false, "Show the rows page by page with a <a href='/ui/pager' v-link>pager</a> instead of virtual scrolling"],
         "pager-props": ["Object", false, "{}", "Props passed to the <a href='/ui/pager' v-link>pager</a>, merged over <code>{ align: 'right', color, variant, size: items-font-size, visiblePages: 7, ellipsis: true }</code>"],
-        "reorderable-columns": ["Boolean", false, false, "Drag a column header sideways to move the column; a line shows where it will be dropped, and near the table's edges a wide table scrolls. A short press is still a click (sorting, if <code>sortable</code>), and the filters and resize handles don't start a drag. The order is in <code>v-model:column-order</code>; the visible columns menu (<code>toggle-columns</code>) follows it"],
-        "resizable-columns": ["Boolean", false, false, "Every column header gets a handle on its right edge: drag it to resize the column, or focus it and use the arrow keys (10px, 50px with Shift); double-clicking it restores the measured width. Content that doesn't fit is clipped. Per header, <code>resizable: false</code> leaves the column out. The widths are in <code>v-model:column-widths</code>"],
+        "reorderable-columns": ["Boolean", false, false, "Drag a column header sideways to move the column; a line shows where it will be dropped, and near the table's edges a wide table scrolls. A short press is still a click (sorting, if <code>sortable</code>), and the filters and resize handles don't start a drag. Escape cancels a drag; Alt with the left and right arrows moves a focused header. Per header, <code>reorderable: false</code> pins the column: it keeps its place and others can't be moved past it. The order is in <code>v-model:column-order</code>; the visible columns menu (<code>toggle-columns</code>) follows it and gets up and down buttons"],
+        "resizable-columns": ["Boolean", false, false, "Every column header gets a handle on its right edge: drag it to resize the column, or focus it and use the arrow keys (10px, 50px with Shift); double-clicking it restores the measured width, Escape cancels a drag. Content that doesn't fit is clipped. Per header, <code>resizable: false</code> leaves the column out. The widths are in <code>v-model:column-widths</code>"],
         "resize-column-label": ["String", false, "'Resize column {label}'", "<code>aria-label</code> of the resize handles (if <code>resizable-columns</code> is enabled); <code>{label}</code> is replaced with the header's label"],
-        "row-height": ["Number", false, "undefined", "Fixed row height in <code>px</code>. All rows share one height (cells don't wrap); by default it is measured from the header and a sample of rows"],
+        "retry-label": ["String", false, "'Try again'", "Label of the button that repeats a failed <code>load</code>"],
+        "row-height": ["Number", false, "undefined", "Fixed row height in <code>px</code> for every row; cells don't wrap then, even with <code>wrap-text</code>"],
         "searchable": ["Boolean", false, false, "Enable row search/filtering. Only the visible columns are searched, minus headers with <code>searchable: false</code>"],
-        "selectable-rows": ["Boolean", false, false, "Adds a <a href='/forms/checkbox' v-link>checkbox</a> column for selecting rows. The header checkbox (de)selects all rows matching the search and the column filters, on all pages"],
+        "selectable-rows": ["Boolean | String", false, false, "Adds a <a href='/forms/checkbox' v-link>checkbox</a> column for selecting rows: <code>true</code> or <code>'multiple'</code>, or <code>'single'</code> for one row at a time. With several, Shift+click selects a range, dragging the mouse over the checkboxes selects the rows passed (Escape cancels), and the header checkbox (de)selects all rows matching the search and the column filters, on all pages"],
         "select-all-label": ["String", false, "'Select all rows'", "<code>aria-label</code> of the header checkbox (if <code>selectable-rows</code> is enabled)"],
         "select-row-label": ["String", false, "'Select row {row}'", "<code>aria-label</code> of the row checkboxes (if <code>selectable-rows</code> is enabled); <code>{row}</code> becomes the row's number"],
         "searchable-icon": ["String", false, "'filter'", "Search/filter input icon (if <code>searchable</code> is enabled)"],
@@ -159,8 +258,9 @@
         "search-input-clearable": ["Boolean", false, true, "Clearable search/filter input (if <code>searchable</code> is enabled)"],
         "search-input-grid-span": ["Number", false, 4, "Search/filter input grid span if <code>searchable</code> is enabled (possible value: <code>1-12</code>)"],
         "single-expand": ["Boolean", false, false, "Only one row is open at a time: opening a row closes the others"],
-        "sortable": ["Boolean", false, false, "Enable row sorting. Per header, <code>sortType</code> (<code>'auto'</code>, <code>'number'</code>, <code>'date'</code>, <code>'string'</code>) or a <code>sort</code> compare function can be set (check the code samples above). Empty values always sort last"],
-        "sticky-columns": ["Number", false, 0, "How many leading columns stay visible while scrolling sideways; the expand and selection columns stick with them. The last sticky column casts a shadow once the rows are scrolled. Sticky columns can't be reordered, and other columns can't be dropped among them. Their background is <code>--data-table-sticky-background</code> (light) and <code>--data-table-sticky-background-dark</code> in <code>variables.css</code>, the card background by default: set it to the table's surroundings"],
+        "sortable": ["Boolean", false, false, "Enable row sorting by clicking a header, or with Enter on a focused one. Per header, <code>sortType</code> (<code>'auto'</code>, <code>'number'</code>, <code>'date'</code>, <code>'string'</code>) or a <code>sort</code> compare function can be set (check the code samples above). Empty values always sort last"],
+        "sticky-columns": ["Number", false, 0, "How many leading columns stay visible while scrolling sideways; the expand and selection columns stick with them. The last sticky column casts a shadow once the rows are scrolled. Single columns stick with <code>sticky: true</code> on their header, or <code>sticky: 'right'</code> to the right edge (e.g. a column with actions). Sticky columns can't be reordered, and other columns can't be moved past them. Their background is <code>--data-table-sticky-background</code> (light) and <code>--data-table-sticky-background-dark</code> in <code>variables.css</code>, the card background by default: set it to the table's surroundings"],
+        "storage-key": ["String", false, "undefined", "A <code>localStorage</code> key keeping the visible columns (if <code>toggle-columns</code> is enabled): read on mounting (emitting <code>update:visibleColumns</code> when they differ from <code>visible-columns</code>, which is the default until something is stored) and written whenever a column is shown or hidden in the menu. Give every table its own key, e.g. <code>'orders-table'</code>; tables with the same key share the choice"],
         "toggle-columns": ["Boolean", false, false, "Right-clicking the headers (or the context menu key) opens a <a href='/ui/popover' v-link>popover</a> with a checkbox per column, to show or hide columns. Used in conjunction with <code>v-model:visible-columns</code>"],
         "visible-columns-context-menu-height": ["String", false, "'236px'", "CSS <code>max-height</code> of the visible columns menu (if <code>toggle-columns</code> is enabled); longer lists scroll"],
         "visible-columns-context-menu-width": ["String", false, "'300px'", "CSS <code>width</code> of the visible columns menu (if <code>toggle-columns</code> is enabled)"],
@@ -168,6 +268,7 @@
         "visible-columns-label": ["String", false, "'Visible columns'", "<code>aria-label</code> of the visible columns menu (if <code>toggle-columns</code> is enabled)"],
         "unselectable-rows": ["Boolean", false, false, "Apply the <code>select-none</code> <a href='/content/utility-css-classes' v-link>utility CSS class</a> to the rows"],
         "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants, applied to the <a href='/ui/pager' v-link>pager</a> buttons (if <code>paginated-rows</code> is enabled) and the column filters' <code>boolean</code> buttons (if <code>filterable</code> is enabled)"],
+        "wrap-text": ["Boolean", false, true, "Long texts wrap (see <code>max-column-width</code>) and rows are as high as their content. With virtual scrolling the rows are measured while scrolling; <code>false</code> keeps every row at one height and cuts long texts, the fastest option for very large tables"],
         "x-align": ["String", false, "'left'", "Global horizontal alignment, one of <code>'left'</code>, <code>'center'</code> or <code>'right'</code>"],
         "y-align": ["String", false, "'center'", "Global vertical alignment, one of <code>'start'</code>, <code>'center'</code> or <code>'end'</code>"],
         "zebra-rows": ["Boolean", false, false, "Apply zebra styling to rows"]
@@ -175,6 +276,7 @@
       "slots": {
         "header": ["Header slot"],
         "footer": ["Footer slot"],
+        "empty": ["Replaces the <code>no-matching-records-found-label</code> text when there are no rows to show"],
         "expanded": ["The detail panel of an expanded row (if <code>expandable-rows</code> is enabled). Slot props: <code>{ item, index }</code>, <code>index</code> being the item's position in <code>items</code>"],
         "custom slots": ["Check demos and code samples for custom slots"]
       },
@@ -187,11 +289,15 @@
         "update:filters": ["Object", "Emitted on updating the <code>v-model:filters</code> (if <code>filterable</code> is enabled)"],
         "update:expanded": ["Array", "Emitted on opening or closing a row's detail panel (if <code>expandable-rows</code> is enabled)"],
         "update:selected": ["Array", "Emitted on changing the selected rows (if <code>selectable-rows</code> is enabled)"],
+        "load-error": ["Error", "Emitted when <code>load</code> throws, rejects or resolves without an <code>items</code> array"],
         "row-click": ["Object" ,"Emitted on row <code>click</code>"],
         "row-dblclick": ["Object" ,"Emitted on row <code>dblclick</code>"]
       },
       "methods": {
         "collapseRows()": ["-", "Closes every detail panel and emits <code>update:expanded</code>. Call it through a template ref"],
+        "setAllRowsExpanded(expanded)": ["-", "Opens (<code>true</code>) or closes (<code>false</code>) every row matching the search and the filters, on all pages, and emits <code>update:expanded</code>. Call it through a template ref"],
+        "reload()": ["Promise", "Loads the current page, or the rows in view, again (if <code>load</code> is set), e.g. after changing a row on the server. Call it through a template ref"],
+        "exportCsv(options)": ["String", "Downloads the visible columns of the rows matching the search and the filters (all pages, as sorted) as a CSV file and returns its text. Options: <code>{ fileName: 'table.csv', delimiter: ',', selected: false, download: true, escapeFormulas: true }</code>; <code>selected</code> exports only the selected rows, <code>escapeFormulas</code> puts a <code>'</code> before texts a spreadsheet would run as a formula. A header's <code>exportValue(value, item)</code> sets what is written for its cells. Call it through a template ref"],
         "setRowExpanded(item, expanded)": ["-", "Opens (<code>true</code>) or closes (<code>false</code>) an item's detail panel and emits <code>update:expanded</code>; with <code>single-expand</code>, opening closes the others. Call it through a template ref"],
         "clearFilters()": ["-", "Removes every column filter, also those of hidden columns, and emits <code>update:filters</code> with <code>{}</code>. Call it through a <a href='https://vuejs.org/guide/essentials/template-refs.html' target='_blank'>template ref</a>, e.g. <code>this.$refs.dataTable.clearFilters()</code>"],
         "resetColumnOrder()": ["-", "Puts the columns back in the order of <code>headers</code> and emits <code>update:columnOrder</code> with <code>[]</code>. Call it through a template ref"],

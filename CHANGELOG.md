@@ -4,6 +4,7 @@
 
 * bc-auth-form: new component, a sign-in form with provider buttons (Google, GitHub, Microsoft, passkeys, your own) and optional username and password fields; sign up and password reset modes, passwordless sign-in, and functions returning a Promise that show the loading state and errors
 * bc-treeview: folders open and close with a short animation, also in bc-tree-select; turn it off with :animated="false"
+* bc-data-table: long texts now wrap and rows are as high as their content, also with virtual scrolling (columns up to max-column-width, 320px); :wrap-text="false" brings back rows of one height. Select rows with Shift+click or by dragging over the checkboxes, or only one with selectable-rows="single". New: keyboard navigation, a loading state, a totals row (aggregate), columns stuck to either edge (sticky), pinned columns, column widths in the headers, an expand-all button, an empty slot, exportCsv(), storage-key, which remembers the visible columns, and a server-side mode: load gets the rows from your API, page by page or while scrolling
 
 ## [3.40.0] - 2026-12-28
 

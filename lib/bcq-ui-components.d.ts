@@ -1357,6 +1357,9 @@ export interface BcCopyBtnProps {
   variant?: string
 }
 export interface BcDataTableProps {
+  aggregateLabels?: Record<string, any>
+  /** @default true */
+  animated?: boolean
   clickableRows?: boolean
   /** @default 'primary' */
   color?: string
@@ -1367,6 +1370,8 @@ export interface BcDataTableProps {
   /** @default false */
   expandableRows?: boolean
   expanded?: any[]
+  /** @default 'Toggle the details of all rows' */
+  expandAllLabel?: string
   /** @default 'chevron-right' */
   expandIcon?: string
   /** @default false */
@@ -1403,8 +1408,27 @@ export interface BcDataTableProps {
   itemsPerPageOptions?: any[]
   /** @default 'sm' */
   itemsFontSize?: string
+  /** @default true */
+  keyboardNavigation?: boolean
+  load?: (...args: any[]) => any
+  /** @default 50 */
+  loadBlockSize?: number
+  /** @default 'The rows could not be loaded.' */
+  loadErrorLabel?: string
+  /** @default false */
+  loading?: boolean
+  /** @default 'Loading' */
+  loadingLabel?: string
+  /** @default 320 */
+  maxColumnWidth?: number
   /** @default 48 */
   minColumnWidth?: number
+  /** @default '{label}: column {position} of {total}' */
+  movedColumnLabel?: string
+  /** @default 'Move {label} down' */
+  moveDownLabel?: string
+  /** @default 'Move {label} up' */
+  moveUpLabel?: string
   /** @default 'No matching records found...' */
   noMatchingRecordsFoundLabel?: string
   padding?: any[]
@@ -1421,11 +1445,13 @@ export interface BcDataTableProps {
   resizableColumns?: boolean
   /** @default 'Resize column {label}' */
   resizeColumnLabel?: string
+  /** @default 'Try again' */
+  retryLabel?: string
   rowHeight?: number
   /** @default false */
   searchable?: boolean
   /** @default false */
-  selectableRows?: boolean
+  selectableRows?: boolean | string
   /** @default 'Select all rows' */
   selectAllLabel?: string
   /** @default 'Select row {row}' */
@@ -1447,6 +1473,7 @@ export interface BcDataTableProps {
   sortable?: boolean
   /** @default 0 */
   stickyColumns?: number
+  storageKey?: string
   /** @default false */
   toggleColumns?: boolean
   visibleColumns?: any[]
@@ -1461,6 +1488,8 @@ export interface BcDataTableProps {
   unselectableRows?: boolean
   /** @default 'solid' */
   variant?: string
+  /** @default true */
+  wrapText?: boolean
   /** @default 'left' */
   xAlign?: string
   /** @default 'center' */
@@ -4935,6 +4964,7 @@ declare module 'vue' {
       'onUpdate:columnWidths'?: (...args: any[]) => any
       'onUpdate:columnOrder'?: (...args: any[]) => any
       'onUpdate:expanded'?: (...args: any[]) => any
+      onLoadError?: (...args: any[]) => any
       onRowClick?: (...args: any[]) => any
       onRowDblclick?: (...args: any[]) => any
     }>

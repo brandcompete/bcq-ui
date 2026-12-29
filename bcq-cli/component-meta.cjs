@@ -92,7 +92,8 @@ const pagesDir = path.join(root, 'public/data/pages')
 // the bcq:create template, documenting a placeholder component
 const IGNORED_PAGES = ['_page.json']
 
-const kebabize = str => str.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
+// like vue's hyphenate(): zIndex is z-index, also inside a name (itemsZIndex: items-z-index)
+const kebabize = str => str.replace(/([a-z0-9])([A-Z])/g, '$1-$2').replace(/([A-Z])([A-Z][a-z])/g, '$1-$2').toLowerCase()
 
 // comparable form of a default value: no whitespace, single quotes, no quotes around object keys, no trailing commas
 function normalizeCode (code) {

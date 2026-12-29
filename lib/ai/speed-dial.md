@@ -14,7 +14,7 @@ Docs: https://bcq-ui.brandcompete.com/ui/speed-dial/
 | `color` | String |  | 'primary' | One of the [UI colors](https://bcq-ui.brandcompete.com/content/colors/) |
 | `direction` | String |  | undefined | Where the actions open: `'up'`, `'down'`, `'left'` or `'right'`. Without it: `vertical` opens down (up when positioned at the bottom), otherwise away from the `x-align` side |
 | `elevation` | String |  | 'md' | One of the [shadow](https://bcq-ui.brandcompete.com/content/elevation/) utility CSS classes |
-| `expanded` | Boolean |  | false | Whether the actions are open, for `v-model:expanded` |
+| `v-model:expanded` | Boolean |  | false | Whether the actions are open |
 | `icon` | String |  | 'plus' | Item [icon](https://bcq-ui.brandcompete.com/ui/icon/) |
 | `icon-provider` | String |  | 'mdi' | Component [icon](https://bcq-ui.brandcompete.com/ui/icon/) `provider`. One of `'mdi'`, `'fa'`, `'google'`, etc. |
 | `items` | Array |  | [] | Items array (check the example above) |

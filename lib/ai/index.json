@@ -613,7 +613,7 @@
       "components": [
         "bc-data-table"
       ],
-      "summary": "Becquerel's `bc-data-table` is a flexible component for displaying large datasets in a responsive grid/table layout.",
+      "summary": "`bc-data-table` shows large datasets with sorting, search, column filters, row selection and expandable details.",
       "url": "https://bcq-ui.brandcompete.com/ui/data-table/"
     },
     {

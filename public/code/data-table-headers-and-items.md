@@ -1,6 +1,8 @@
 <bc-data-table
+  @load-error="Function($event)"
   @row-click="Function($event)"
   @row-dblclick="Function($event)"
+  @update:visible-columns="Function($event)"
   @update:page="Function($event)"
   @update:items-per-page="Function($event)"
   @update:selected="Function($event)"
@@ -16,10 +18,13 @@
   v-model:column-order="Array"
   v-model:column-widths="Object"
   v-model:expanded="Array"
+  :aggregate-labels="Object"
+  :animated="Boolean"
   :clickable-rows="Boolean"
   :color="String"
   :disabled="Boolean"
   :expandable-rows="Boolean"
+  :expand-all-label="String"
   :expand-icon="String"
   :expand-on-click="Boolean"
   :expand-row-label="String"
@@ -40,7 +45,17 @@
   :items-font-size="String"
   :items-per-page-label="String"
   :items-per-page-options="Array"
+  :keyboard-navigation="Boolean"
+  :load="Function"
+  :load-block-size="Number"
+  :load-error-label="String"
+  :loading="Boolean"
+  :loading-label="String"
+  :max-column-width="Number"
   :min-column-width="Number"
+  :moved-column-label="String"
+  :move-down-label="String"
+  :move-up-label="String"
   :no-matching-records-found-label="String"
   :padding="Array"
   :page-info-label="String"
@@ -49,9 +64,10 @@
   :reorderable-columns="Boolean"
   :resizable-columns="Boolean"
   :resize-column-label="String"
+  :retry-label="String"
   :row-height="Number"
   :searchable="Boolean"
-  :selectable-rows="Boolean"
+  :selectable-rows="Boolean | String"
   :select-all-label="String"
   :select-row-label="String"
   :searchable-icon="String"
@@ -62,6 +78,7 @@
   :single-expand="Boolean"
   :sortable="Boolean"
   :sticky-columns="Number"
+  :storage-key="String"
   :toggle-columns="Boolean"
   :visible-columns-context-menu-height="String"
   :visible-columns-context-menu-width="String"
@@ -69,11 +86,13 @@
   :visible-columns-label="String"
   :unselectable-rows="Boolean"
   :variant="String"
-  :x-align="Boolean"
-  :y-align="Boolean"
+  :wrap-text="Boolean"
+  :x-align="String"
+  :y-align="String"
   :zebra-rows="Boolean">
     <template v-slot:header>optional header slot</template>
     <template v-slot:footer>optional footer slot</template>
+    <template v-slot:empty>shown when there are no rows</template>
     <template v-slot:expanded="{ item, index }">detail panel of an expanded row (expandable-rows)</template>
     <!-- examples of custom components, check the header props example how to define them -->
     <template v-slot:first-name="slotProps">
@@ -84,7 +103,7 @@
       <!-- check documentation and the Headers, Items and Visible Columns Props section -->
       <my-custom-last-name-component :custom-prop-or-v-model="slotProps.data" />
     </template>
-    <template v-slot:last-name="slotProps">
+    <template v-slot:age="slotProps">
       <!-- check documentation and the Headers, Items and Visible Columns Props section -->
       <my-custom-age-component :custom-prop-or-v-model="slotProps.data" />
     </template>

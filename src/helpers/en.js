@@ -156,6 +156,7 @@ const en = {
   addToCart: 'Add To Cart',
   noFlagsFound: `No flags found...`,
   toolbarTitle: 'Demo Configurator',
+  toolbarShowAll: 'Show all settings',
   // phones: the close button of the bottom sheet holding a demo's settings
   toolbarClose: 'Close the demo configurator',
   componentIsRequired: 'Component is always included',
@@ -173,6 +174,18 @@ const en = {
   rightClickTableHeaders: 'Right click on table headers to hide/show columns',
   cssVariablesEditor: 'Variables Editor',
   download: 'Download',
+  exportCsv: 'Export CSV',
+  // the groups of controls on the data table page
+  dataTableServerSide: 'Server-side mode',
+  dataTableServerSideText: 'About 6,300 cities from a public API. The table only asks for the rows it shows: searching, filtering and sorting happen on the server. The requests are logged to the console below.',
+  dataTableDemo: {
+    table: 'Table',
+    text: 'Text and alignment',
+    rows: 'Rows',
+    columns: 'Columns',
+    search: 'Search, filters and sorting',
+    expand: 'Expandable rows'
+  },
   viewPageOnGitHub: 'View page on GitHub',
   viewSourceOnGitHub: 'View source on GitHub',
   cssVariablesEditorInfo: 'This is a visual editor for the variables.css file of Becquerel UI. Open your own copy or start from ours, change the values, then download the file and replace the one in your project. The theme colors are made with the',

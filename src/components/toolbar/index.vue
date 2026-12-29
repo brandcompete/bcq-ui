@@ -1,6 +1,6 @@
 <template>
   <!-- phones: a button opening the settings in a bottom sheet without a backdrop (swipe down or the close button closes it), so the demo stays in view and usable above it -->
-  <bc-container v-if="compact" :class="[baseCss, `${baseCss}-compact`, margin, 'px-2', 'pb-2']">
+  <bc-container v-if="compact && !sheet" :class="[baseCss, `${baseCss}-compact`, margin, 'px-2', 'pb-2']">
     <bc-btn block variant="outline" size="sm" :icon-left="$icons.configurator" aria-haspopup="dialog" :aria-expanded="sheetVisible ? 'true' : 'false'" @click="toggleSheet">{{ getLang.toolbarTitle }}</bc-btn>
     <bc-bottom-sheet v-model:visible="sheetVisible" :title="getLang.toolbarTitle" :modal="false" max-width="100%" :snap-points="['45%', '85%']" :content-padding="['px-3', 'pb-3']" :labels="{ dismiss: getLang.toolbarClose }" dismiss-button>
       <bc-container role="region" :aria-label="getLang.toolbarTitle" :class="[`${baseCss}-sheet`]">
@@ -18,7 +18,17 @@
     </template>
     <bc-table-layout x-align="right">
       <bc-table-layout-cell :class="[padding]">
-        <slot />
+        <!-- sheet: many settings, so they open in the bottom sheet on every screen; only the pinned ones are always shown -->
+        <template v-if="sheet">
+          <slot name="pinned" />
+          <bc-btn block variant="outline" :class="['mt-2']" size="sm" :icon-left="$icons.configurator" aria-haspopup="dialog" :aria-expanded="sheetVisible ? 'true' : 'false'" @click="toggleSheet">{{ getLang.toolbarShowAll }}</bc-btn>
+          <bc-bottom-sheet v-model:visible="sheetVisible" :title="getLang.toolbarTitle" :modal="false" max-width="100%" :snap-points="['45%', '85%']" :content-padding="['px-3', 'pb-3']" :labels="{ dismiss: getLang.toolbarClose }" dismiss-button>
+            <bc-container role="region" :aria-label="getLang.toolbarTitle" :class="[`${baseCss}-sheet`]">
+              <slot />
+            </bc-container>
+          </bc-bottom-sheet>
+        </template>
+        <slot v-else />
         <bc-divider v-if="divider" :class="['mt-2']" />
       </bc-table-layout-cell>
     </bc-table-layout>
@@ -52,6 +62,10 @@ export default {
     xAlign: {
       type: String,
       default: 'right'
+    },
+    sheet: {
+      type: Boolean,
+      default: false
     },
     margin: {
       type: Array,
@@ -98,7 +112,7 @@ export default {
     },
     onCompactChange ($event) {
       this.compact = $event.matches
-      if (!this.compact) {
+      if (!this.compact && !this.sheet) {
         this.sheetVisible = false
       }
     }

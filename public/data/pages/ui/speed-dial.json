@@ -129,7 +129,7 @@
         "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "direction": ["String", false, "undefined", "Where the actions open: <code>'up'</code>, <code>'down'</code>, <code>'left'</code> or <code>'right'</code>. Without it: <code>vertical</code> opens down (up when positioned at the bottom), otherwise away from the <code>x-align</code> side"],
         "elevation": ["String", false, "'md'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
-        "expanded": ["Boolean", false, false, "Whether the actions are open, for <code>v-model:expanded</code>"],
+        "<code>v-model:</code>expanded": ["Boolean", false, false, "Whether the actions are open"],
         "icon": ["String", false, "'plus'", "Item <a href='/ui/icon' v-link>icon</a>"],
         "icon-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "items": ["Array", false, "[]", "Items array (check the example above)"],
