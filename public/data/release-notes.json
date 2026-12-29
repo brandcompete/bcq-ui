@@ -1,5 +1,20 @@
 [
   {
+    "version": "3.41.0",
+    "date": "2026-12-29",
+    "intro": "",
+    "items": [
+      {
+        "title": "bc-auth-form",
+        "text": "new component, a sign-in form with provider buttons (Google, GitHub, Microsoft, passkeys, your own) and optional username and password fields; sign up and password reset modes, passwordless sign-in, and functions returning a Promise that show the loading state and errors"
+      },
+      {
+        "title": "bc-treeview",
+        "text": "folders open and close with a short animation, also in bc-tree-select; turn it off with :animated=\"false\""
+      }
+    ]
+  },
+  {
     "version": "3.40.0",
     "date": "2026-12-28",
     "intro": "",

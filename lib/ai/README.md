@@ -1,6 +1,6 @@
-# Becquerel UI 3.40.0: reference for AI coding assistants
+# Becquerel UI 3.41.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 151 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 152 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -198,6 +198,7 @@ app.use(BcqUi)
 ### Form elements
 
 - [Async Form](async-form.md) `bc-async-form`: Async-form is an HTML form on steroids and works perfectly with the rest of the form elements included in BCQ.
+- [Auth Form](auth-form.md) `bc-auth-form`: The `auth-form` component is a sign-in form: buttons for providers such as Google, GitHub or a passkey, and optional fields for a username (or email) and password.
 - [Autocomplete](autocomplete.md) `bc-autocomplete`: The `autocomplete` component is a text field that suggests values while the user types.
 - [Checkbox Group](checkbox-group.md) `bc-checkbox-group`: The `checkbox-group` component is the multiple choice counterpart of the radio group: a list of checkboxes built from `items`, whose checked values are one array in…
 - [Checkbox](checkbox.md) `bc-checkbox`: The `checkbox` is a selection control component, similar to the switcher, allowing users to select a single option.

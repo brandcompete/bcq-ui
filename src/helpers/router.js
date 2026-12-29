@@ -125,6 +125,7 @@ const PageBcWatermark = () => import('../pages/ui/watermark.vue')
 
 // form components
 const PageBcAsyncForm = () => import('../pages/forms/async-form.vue')
+const PageBcAuthForm = () => import('../pages/forms/auth-form.vue')
 const PageBcAutocomplete = () => import('../pages/forms/autocomplete.vue')
 const PageBcCheckbox = () => import('../pages/forms/checkbox.vue')
 const PageBcCheckboxGroup = () => import('../pages/forms/checkbox-group.vue')
@@ -1207,6 +1208,14 @@ const routes = [{
   icon: 'cards-variant',
   name: 'PageBcAsyncForm',
   meta: meta.asyncForm
+}, {
+  path: '/forms/auth-form',
+  component: PageBcAuthForm,
+  render: true,
+  category: 'forms',
+  icon: 'account-key-outline',
+  name: 'PageBcAuthForm',
+  meta: meta.authForm
 }, {
   path: '/forms/autocomplete',
   component: PageBcAutocomplete,

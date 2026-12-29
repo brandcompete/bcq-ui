@@ -504,7 +504,7 @@ function checkTags () {
           findings.push(`${where}: unknown tag(s) ${unknownTags.join(', ')} (known: ${known.join(', ')})`)
         }
         if (!tags.length && TAGGED_CATEGORIES.includes(file.split(path.sep)[0])) {
-          findings.push(`${where}: no tags in meta (the sidebar's filter by purpose)`)
+          findings.push(`${where}: no tags in meta (they decide the page's branch in the sidebar)`)
         }
       })
     findings.forEach(finding => console.log(chalk.red('✗ ') + finding + chalk.dim('  (manual)')))

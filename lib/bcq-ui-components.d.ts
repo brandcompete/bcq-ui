@@ -1,5 +1,5 @@
 /*!
- * Becquerel UI for Vue 3 v3.40.0
+ * Becquerel UI for Vue 3 v3.41.0
  * @martin.ivanov.brandcompete/bcq-ui
  * (c) 2026 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
@@ -218,6 +218,80 @@ export interface BcAudioPlayerProps {
   /** @default '56px' */
   waveformHeight?: string
   width?: string
+}
+export interface BcAuthFormProps {
+  authenticate?: (...args: any[]) => any
+  /** @default true */
+  brandColors?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  confirmPassword?: boolean
+  connectProvider?: (...args: any[]) => any
+  /** @default true */
+  credentials?: boolean
+  /** @default false */
+  disabled?: boolean
+  error?: string
+  /** @default 'eye-off' */
+  iconHide?: string
+  /** @default 'lock-outline' */
+  iconPassword?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'eye' */
+  iconShow?: string
+  /** @default 'account-outline' */
+  iconUsername?: string
+  /** @default false */
+  inert?: boolean
+  labels?: Record<string, any>
+  lastUsed?: string
+  /** @default false */
+  loading?: boolean | string
+  /** @default '24rem' */
+  maxWidth?: string
+  message?: string
+  /** @default 'signin' */
+  mode?: string
+  modes?: any[]
+  name?: string
+  /** @default '' */
+  password?: string
+  /** @default false */
+  passwordless?: boolean
+  passwordRules?: any[]
+  /** @default 'secondary' */
+  providerColor?: string
+  /** @default 'list' */
+  providerLayout?: string
+  /** @default 'top' */
+  providerPosition?: string
+  providers?: any[]
+  /** @default 'outline' */
+  providerVariant?: string
+  /** @default false */
+  remember?: boolean
+  /** @default false */
+  rememberMe?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  ruleMessages?: Record<string, any>
+  /** @default true */
+  showTitle?: boolean
+  /** @default 'sm' */
+  size?: string
+  /** @default false */
+  strengthMeter?: boolean
+  /** @default 'h2' */
+  titleTag?: string
+  /** @default '' */
+  username?: string
+  usernameRules?: any[]
+  /** @default 'text' */
+  usernameType?: string
+  /** @default 'solid' */
+  variant?: string
 }
 export interface BcAutocompleteProps {
   rules?: any[]
@@ -4304,6 +4378,8 @@ export interface BcTreeviewProps {
   /** @default true */
   activatableFolders?: boolean
   active?: string | number
+  /** @default true */
+  animated?: boolean
   /** @default false */
   checkboxes?: boolean
   /** @default 'checkbox-marked-outline' */
@@ -4559,6 +4635,7 @@ export interface BcqComponentDefaults {
   BcApp?: Partial<BcAppProps>
   BcAsyncForm?: Partial<BcAsyncFormProps>
   BcAudioPlayer?: Partial<BcAudioPlayerProps>
+  BcAuthForm?: Partial<BcAuthFormProps>
   BcAutocomplete?: Partial<BcAutocompleteProps>
   BcAutoGrid?: Partial<BcAutoGridProps>
   BcAvatar?: Partial<BcAvatarProps>
@@ -4737,6 +4814,18 @@ declare module 'vue' {
       'onUpdate:muted'?: (...args: any[]) => any
       'onUpdate:playing'?: (...args: any[]) => any
       'onUpdate:volume'?: (...args: any[]) => any
+    }>
+    BcAuthForm: DefineComponent<BcAuthFormProps & {
+      onConnect?: (...args: any[]) => any
+      onFailure?: (...args: any[]) => any
+      onInvalid?: (...args: any[]) => any
+      onSubmit?: (...args: any[]) => any
+      onSuccess?: (...args: any[]) => any
+      'onUpdate:error'?: (...args: any[]) => any
+      'onUpdate:mode'?: (...args: any[]) => any
+      'onUpdate:password'?: (...args: any[]) => any
+      'onUpdate:remember'?: (...args: any[]) => any
+      'onUpdate:username'?: (...args: any[]) => any
     }>
     BcAutocomplete: DefineComponent<BcAutocompleteProps & {
       'onUpdate:value'?: (...args: any[]) => any
@@ -5214,6 +5303,7 @@ export declare const BcAmbientImage: GlobalComponents['BcAmbientImage']
 export declare const BcApp: GlobalComponents['BcApp']
 export declare const BcAsyncForm: GlobalComponents['BcAsyncForm']
 export declare const BcAudioPlayer: GlobalComponents['BcAudioPlayer']
+export declare const BcAuthForm: GlobalComponents['BcAuthForm']
 export declare const BcAutocomplete: GlobalComponents['BcAutocomplete']
 export declare const BcAutoGrid: GlobalComponents['BcAutoGrid']
 export declare const BcAvatar: GlobalComponents['BcAvatar']

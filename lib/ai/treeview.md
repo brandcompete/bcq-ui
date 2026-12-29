@@ -15,6 +15,7 @@ The `treeview` [component](https://bcq-ui.brandcompete.com/ui/) shows nested dat
 | `v-model:selected` | Array |  | [] | The `value`s of the checked nodes (with `checkboxes`), in tree order. In the `leaf` selection mode these are only the leaves; folders show whether all or some of their leaves are checked |
 | `activatable` | Boolean |  | true | Clicking a node makes it the active one (`v-model:active`), highlighted in `color`/`variant` |
 | `activatable-folders` | Boolean |  | true | Folders can become active too; when off, only leaves do and folders just open and close (as in the [tree select](https://bcq-ui.brandcompete.com/forms/tree-select/)) |
+| `animated` | Boolean |  | true | Folders open and close with a short animation; never under reduced motion, while searching or with more than 200 rows at once |
 | `checkboxes` | Boolean |  | false | Shows a checkbox per node, for `v-model:selected` |
 | `checkboxes-icon-checked` | String |  | 'checkbox-marked-outline' | Icon of a checked node |
 | `checkboxes-icon-indeterminate` | String |  | 'checkbox-intermediate' | Icon of a folder whose leaves are only partly checked |

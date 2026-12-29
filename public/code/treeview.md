@@ -7,6 +7,7 @@
   v-model:opened="Array"
   v-model:selected="Array"
   :activatable="Boolean"
+  :animated="Boolean"
   :checkboxes="Boolean"
   checkboxes-icon-checked="String"
   checkboxes-icon-indeterminate="String"

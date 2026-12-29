@@ -120,6 +120,7 @@ export { meta as treeview } from '../../public/data/pages/ui/treeview'
 export { meta as vid } from '../../public/data/pages/ui/vid'
 
 export { meta as asyncForm } from '../../public/data/pages/forms/async-form.json'
+export { meta as authForm } from '../../public/data/pages/forms/auth-form.json'
 export { meta as autocomplete } from '../../public/data/pages/forms/autocomplete.json'
 export { meta as checkbox } from '../../public/data/pages/forms/checkbox.json'
 export { meta as checkboxGroup } from '../../public/data/pages/forms/checkbox-group.json'

@@ -72,10 +72,10 @@ async function steps() {
     })
     componentName = componentName.replace(/\s/g, '')
 
-    // the docs site's purpose tags (src/helpers/page-tags.js, an ES module): the sidebar filters by them
+    // the docs site's purpose tags (src/helpers/page-tags.js, an ES module): the first one decides the sidebar branch
     const pageTags = (await import(pathToFileURL(path.join(__dirname, '../src/helpers/page-tags.js')).href)).default
     tags = await checkbox({
-      message: 'STEP 3: Pick one or two tags for the sidebar filter (space to pick, enter to go on)',
+      message: 'STEP 3: Pick one or two tags, the first decides the sidebar branch (space to pick, enter to go on)',
       choices: Object.entries(pageTags).map(([value, name]) => ({ name, value })),
       required: true,
       validate: picked => picked.length <= 2 || 'One or two tags, please'

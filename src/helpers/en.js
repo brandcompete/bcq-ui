@@ -99,15 +99,9 @@ const en = {
   paragraphs: 'Paragraphs',
   copy: 'Copy',
   openInStackBlitz: 'Open in StackBlitz',
-  // the sidebar's filter by purpose: the pages' meta.tags, in this order (shared with bcq:create and bcq:docs-check)
+  // the sidebar's branches by purpose: the pages' meta.tags, in this order (shared with bcq:create and bcq:docs-check)
   tags: pageTags,
-  allPages: 'All pages',
-  showAllPages: 'Show all',
-  pagesShown: '{shown} of {all} pages shown',
-  filterByPurpose: 'Show',
-  tagsOfPage: 'Categories of this page',
-  showTagInSidebar: 'Show the {tag} pages in the sidebar',
-  showAllPagesInSidebar: 'Show every page in the sidebar again',
+  pages: 'Pages',
   stackBlitzDescription: title => `A runnable Becquerel UI example: ${title}`,
   animation: 'Animation',
   copiedToClipboard: 'Copied to clipboard',

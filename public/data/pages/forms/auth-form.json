@@ -1,0 +1,178 @@
+{
+  "meta": {
+    "pageTitle": "Auth Form for Vue 3",
+    "tags": ["inputs", "actions"],
+    "keywords": [
+      "login form",
+      "sign in",
+      "sign up",
+      "social login",
+      "oauth buttons",
+      "forgot password",
+      "passkey"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/auth-form.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/auth-form.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "providerLayout": [
+      "list"
+    ],
+    "providerLayouts": [
+      "list",
+      "grid",
+      "icons"
+    ],
+    "providerPosition": [
+      "top"
+    ],
+    "providerPositions": [
+      "top",
+      "bottom"
+    ],
+    "providerVariant": [
+      "outline"
+    ],
+    "color": [
+      "primary"
+    ],
+    "size": [
+      "sm"
+    ],
+    "usernameType": [
+      "text"
+    ],
+    "usernameTypes": [
+      "text",
+      "email"
+    ],
+    "options": [
+      "credentials",
+      "passwordless",
+      "rememberMe",
+      "confirmPassword",
+      "strengthMeter",
+      "brandColors",
+      "disabled"
+    ],
+    "credentials": true,
+    "passwordless": false,
+    "rememberMe": true,
+    "confirmPassword": true,
+    "strengthMeter": true,
+    "brandColors": true,
+    "disabled": false,
+    "mode": "signin",
+    "modes": [
+      "signin",
+      "signup",
+      "reset"
+    ],
+    "username": "",
+    "lastUsed": "github",
+    "providers": [
+      "google",
+      "github",
+      "microsoft",
+      "gitlab"
+    ],
+    "ownProviders": [
+      "passkey",
+      {
+        "name": "acme",
+        "label": "Acme",
+        "icon": "domain",
+        "color": "primary",
+        "variant": "solid"
+      }
+    ]
+  },
+  "documentation": {
+    "bc-auth-form": {
+      "props": {
+        "<code>v-model:</code>error": ["String", false, "undefined", "An error shown above the form. Set by the component when <code>authenticate</code> or <code>connect-provider</code> is rejected, and cleared on the next attempt"],
+        "<code>v-model:</code>mode": ["String", false, "'signin'", "What the form is for: <code>'signin'</code>, <code>'signup'</code> or <code>'reset'</code> (asks for the username only, without providers)"],
+        "<code>v-model:</code>password": ["String", false, "''", "The password; cleared when the mode changes"],
+        "<code>v-model:</code>remember": ["Boolean", false, false, "Whether the <code>remember-me</code> checkbox is checked"],
+        "<code>v-model:</code>username": ["String", false, "''", "The username or email"],
+        "authenticate": ["Function", false, "undefined", "<code>(data) => Promise</code>, called with <code>{ mode, username, password, remember }</code> (only what the mode asks for) once the fields are valid. The form is loading until it settles; a rejected one shows its error's message, and <code>{ message: '...' }</code> as the result shows that message. Rejecting without a reason shows nothing"],
+        "brand-colors": ["Boolean", false, true, "Shows the known providers' icons in their brand's color, except on <code>solid</code> buttons"],
+        "color": ["String", false, "'primary'", "Color of the submit button. One of the <a href='/content/colors' v-link>UI colors</a>"],
+        "confirm-password": ["Boolean", false, false, "Asks for the password twice when signing up"],
+        "connect-provider": ["Function", false, "undefined", "<code>(provider) => Promise</code>, called when a provider without a <code>href</code> is clicked, e.g. to open its popup. Works like <code>authenticate</code>; reject without a reason when the user closes the popup"],
+        "credentials": ["Boolean", false, true, "Shows the username and password fields; <code>false</code> leaves only the providers"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "icon-hide": ["String", false, "'eye-off'", "Icon of the button hiding the password"],
+        "icon-password": ["String", false, "'lock-outline'", "Icon of the password fields"],
+        "icon-provider": ["String", false, "'mdi'", "The <a href='/ui/icon' v-link>icon</a> <code>provider</code>"],
+        "icon-show": ["String", false, "'eye'", "Icon of the button showing the password"],
+        "icon-username": ["String", false, "'account-outline'", "Icon of the username field"],
+        "inert": ["Boolean", false, false, "Sets the HTML <code>inert</code> attribute, without the disabled look"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>{ signinTitle: 'Sign in', signupTitle: 'Create an account', resetTitle: 'Reset your password', signinSubmit: 'Sign in', signupSubmit: 'Create account', resetSubmit: 'Send reset link', passwordlessSubmit: 'Email me a link', provider: 'Continue with {provider}', providers: 'Other ways to continue', lastUsed: 'Last used', divider: 'or', username: 'Username', email: 'Email', password: 'Password', confirmPassword: 'Confirm password', showPassword: 'Show password', hidePassword: 'Hide password', passwordsDiffer: 'The passwords do not match', remember: 'Remember me', forgot: 'Forgot password?', signupText: 'No account yet?', signupLink: 'Sign up', signinText: 'Already have an account?', signinLink: 'Sign in', back: 'Back to sign in', failed: 'Something went wrong, please try again' }</code>"],
+        "last-used": ["String", false, "undefined", "Name of the provider marked as last used. The component doesn't store it: save it on <code>success</code>"],
+        "loading": ["Boolean | String", false, false, "Shows the submit button (<code>true</code>) or a provider (its name) as loading, when you only use the events"],
+        "max-width": ["String", false, "'24rem'", "Maximum width, any CSS length"],
+        "message": ["String", false, "undefined", "A message above the form, e.g. that a link was sent"],
+        "modes": ["Array", false, "['signin']", "The modes the user can switch to: <code>'signup'</code> and <code>'reset'</code> add their links"],
+        "name": ["String", false, "undefined", "The form's <code>name</code>"],
+        "password-rules": ["Array", false, "[{ minLength: 8 }]", "Validation rules for a new password (<code>signup</code>), after <code>'required'</code>; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
+        "passwordless": ["Boolean", false, false, "Asks for the username or email only, e.g. to send a sign-in link"],
+        "provider-color": ["String", false, "'secondary'", "Color of the provider buttons. One of the <a href='/content/colors' v-link>UI colors</a>"],
+        "provider-layout": ["String", false, "'list'", "<code>'list'</code> (one per row), <code>'grid'</code> (side by side, only the names) or <code>'icons'</code>"],
+        "provider-position": ["String", false, "'top'", "Shows the providers above (<code>'top'</code>) or below (<code>'bottom'</code>) the fields"],
+        "provider-variant": ["String", false, "'outline'", "Variant of the provider buttons. One of the <a href='/content/colors' v-link>UI color variants</a>"],
+        "providers": ["Array", false, "[]", "Names (<code>apple</code>, <code>bitbucket</code>, <code>facebook</code>, <code>github</code>, <code>gitlab</code>, <code>google</code>, <code>linkedin</code>, <code>microsoft</code>, <code>passkey</code>, <code>slack</code>, <code>spotify</code>, <code>sso</code>, <code>steam</code>, <code>twitch</code>) or objects: <code>{ name, label, icon, iconProvider, image, brandColor, color, variant, href, disabled }</code>. Only <code>name</code> is needed; a known name's values can be replaced. With a <code>href</code> the button is a link"],
+        "remember-me": ["Boolean", false, false, "Shows the remember me checkbox when signing in"],
+        "roundness": ["String", false, "'sm'", "Roundness of the fields and buttons. One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "rule-messages": ["Object", false, "{}", "Texts of the validation rules, as on the <a href='/forms/async-form' v-link>async form</a>"],
+        "show-title": ["Boolean", false, true, "Shows the mode's title"],
+        "size": ["String", false, "'sm'", "Font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "strength-meter": ["Boolean", false, false, "Shows how strong a new password is (<code>signup</code>)"],
+        "title-tag": ["String", false, "'h2'", "HTML tag of the title"],
+        "username-rules": ["Array", false, "[]", "Validation rules for the username, after <code>'required'</code> (and <code>'email'</code>)"],
+        "username-type": ["String", false, "'text'", "<code>'text'</code> asks for a username, <code>'email'</code> for an email address"],
+        "variant": ["String", false, "'solid'", "Variant of the submit button. One of the <a href='/content/colors' v-link>UI color variants</a>"]
+      },
+      "slots": {
+        "fields": ["More fields before the submit button, e.g. a name or the terms; their <code>rules</code> are checked with the others. Slot props: <code>mode</code> and <code>busy</code>"],
+        "footer": ["Below the form, e.g. links to the terms. Slot props: <code>mode</code>"],
+        "header": ["Replaces the title, e.g. with a logo. Slot props: <code>mode</code>"],
+        "provider-icon": ["Replaces the providers' icons, e.g. with an SVG. Slot props: <code>provider</code>"]
+      },
+      "events": {
+        "connect": ["Object", "Emitted when a provider is clicked, with the provider"],
+        "failure": ["Object", "Emitted when <code>authenticate</code> or <code>connect-provider</code> is rejected with a reason: <code>{ mode, provider, error }</code>; <code>provider</code> is its name, or <code>null</code> for the fields"],
+        "invalid": ["Array", "Emitted when the form is submitted with invalid fields: <code>[{ name, label, message }]</code>"],
+        "submit": ["Object", "Emitted when the form is submitted and valid: <code>{ mode, username, password, remember }</code>, only what the mode asks for"],
+        "success": ["Object", "Emitted when <code>authenticate</code> or <code>connect-provider</code> is resolved: <code>{ mode, provider, result }</code>"],
+        "update:error": ["String", "Emitted when the error changes"],
+        "update:mode": ["String", "Emitted when the user switches the mode"],
+        "update:password": ["String", "Emitted when the password changes"],
+        "update:remember": ["Boolean", "Emitted when the checkbox changes"],
+        "update:username": ["String", "Emitted when the username changes"]
+      },
+      "methods": {
+        "cancel()": ["undefined", "Stops waiting for the running attempt; its answer is ignored"],
+        "focus()": ["undefined", "Focuses the first field, or the first provider without fields"],
+        "resetValidation()": ["undefined", "Hides the fields' messages without checking"],
+        "validate()": ["Promise<Boolean>", "Checks the fields and shows their messages; resolves to whether all are valid"]
+      }
+    }
+  }
+}

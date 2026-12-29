@@ -20,6 +20,7 @@
         :aria-selected="row.loading || !isActivatable(row) ? null : (row.key === currentActive ? 'true' : 'false')"
         :aria-checked="row.loading || !checkboxes ? null : ariaChecked(row)"
         :aria-disabled="row.loading || !row.disabled ? null : 'true'"
+        :aria-hidden="row.closing ? 'true' : null"
         :aria-busy="row.loading ? null : (loading[row.key] ? 'true' : null)"
         :class="rowCssClasses(row)"
         @click="onRowClick(row, $event)"
@@ -69,6 +70,10 @@ const DEFAULT_LABELS = {
 // type-ahead: keys typed within this time (ms) form one search
 const TYPE_AHEAD_DELAY = 500
 
+// opening and closing: the time (ms), and the most rows animated at once (more would stutter, they just appear)
+const ANIMATION_DURATION = 200
+const MAX_ANIMATED_ROWS = 200
+
 export default {
   name: 'BcTreeview',
   components: {
@@ -85,6 +90,8 @@ export default {
       currentSelected: new Set(this.selected),
       currentActive: this.active,
       focusKey: null,
+      // folders just closed: their rows stay rendered until they have shrunk away
+      closing: new Set(),
       // children of lazy nodes, by key, and the nodes being loaded
       loaded: {},
       loading: {},
@@ -109,6 +116,10 @@ export default {
     },
     active (value) {
       this.currentActive = value
+    },
+    // every way of opening and closing (always a new Set)
+    currentOpened (opened, before) {
+      this.animateOpened(opened, before)
     }
   },
   computed: {
@@ -220,33 +231,37 @@ export default {
     // the rendered rows: open folders' children, plus a loading row under folders being loaded
     visibleRows () {
       const rows = []
-      const walk = nodes => {
+      const walk = (nodes, closing) => {
         const shown = this.searchVisible ? nodes.filter(node => this.searchVisible.has(node.key)) : nodes
         shown.forEach((node, index) => {
           rows.push({
             ...node,
             setSize: shown.length,
-            position: index + 1
+            position: index + 1,
+            closing
           })
-          if (!this.isOpen(node)) {
+          const open = this.isOpen(node)
+          if (!open && !this.closing.has(node.key)) {
             return
           }
           if (node.children) {
-            walk(node.children)
+            walk(node.children, closing || !open)
           } else if (this.loading[node.key]) {
             rows.push({
               key: `${String(node.key)}:loading`,
               loading: true,
+              parent: node,
+              closing: closing || !open,
               level: node.level + 1
             })
           }
         })
       }
-      walk(this.tree)
+      walk(this.tree, false)
       return rows
     },
     focusableRows () {
-      return this.visibleRows.filter(row => !row.loading)
+      return this.visibleRows.filter(row => !row.loading && !row.closing)
     },
     currentFocusKey () {
       const keys = this.focusableRows.map(row => row.key)
@@ -273,6 +288,10 @@ export default {
         String,
         Number
       ]
+    },
+    animated: {
+      type: Boolean,
+      default: true
     },
     checkboxes: {
       type: Boolean,
@@ -445,6 +464,7 @@ export default {
         row.loading ? `${baseCss}-row-loading` : null,
         active ? [`${baseCss}-row-active`, this.makeUiColorVariant(this.color, this.variant)] : null,
         row.disabled ? 'disabled' : null,
+        row.closing ? 'pointer-events-none' : null,
         !row.loading && !row.disabled ? 'cursor-pointer' : null,
         this.makeBorderRadius(this.roundness),
         'flex',
@@ -565,6 +585,69 @@ export default {
       }
       this.currentOpened = opened
       this.$emit('update:opened', [...opened])
+    },
+    canAnimate () {
+      return this.animated && !this.searching && !!this.$el && typeof this.$el.animate === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    },
+    // the rows inside opened folders grow in, those inside closed ones shrink away before they are removed
+    animateOpened (opened, before) {
+      // v-model:opened hands the same keys back: the run that just started goes on
+      if (opened.size === before.size && [...opened].every(key => before.has(key))) {
+        return
+      }
+      if (!this.canAnimate()) {
+        this.closing = new Set()
+        return
+      }
+      const added = new Set([...opened].filter(key => !before.has(key)))
+      // folders still closing are part of the new run, which goes on from their rows' current height
+      this.closing = new Set([...this.closing, ...before].filter(key => !opened.has(key) && this.nodeMap.has(key)))
+      const run = this.animationRun = (this.animationRun || 0) + 1
+      this.$nextTick(() => {
+        if (run !== this.animationRun) {
+          return
+        }
+        const isInside = (row, keys) => {
+          let parent = row.parent
+          while (parent && !keys.has(parent.key)) {
+            parent = parent.parent
+          }
+          return !!parent
+        }
+        const elements = this.$el.querySelectorAll('[data-index]')
+        const rows = this.visibleRows
+          .map((row, index) => ({ row, element: elements[index] }))
+          .filter(({ row, element }) => element && (row.closing || isInside(row, added)))
+        if (rows.length > MAX_ANIMATED_ROWS) {
+          this.closing = new Set()
+          return
+        }
+        this.animateRows(rows).then(() => {
+          if (run === this.animationRun) {
+            this.closing = new Set()
+          }
+        })
+      })
+    },
+    // all measuring before all animating, so the browser lays the rows out only twice
+    animateRows (rows) {
+      const starts = rows.map(({ row, element }) => {
+        const running = element.getAnimations().length > 0
+        return running || row.closing ? { height: element.offsetHeight, opacity: getComputedStyle(element).opacity } : { height: 0, opacity: 0 }
+      })
+      rows.forEach(({ element }) => element.getAnimations().forEach(animation => animation.cancel()))
+      const heights = rows.map(({ element }) => element.offsetHeight)
+      return Promise.all(rows.map(({ row, element }, index) => {
+        const frame = (height, opacity) => ({ height: `${height}px`, minHeight: 0, opacity, overflow: 'hidden' })
+        const start = starts[index]
+        const end = row.closing ? frame(0, 0) : { ...frame(heights[index], 1), opacity: getComputedStyle(element).opacity }
+        return element.animate([frame(start.height, start.opacity), end], {
+          duration: ANIMATION_DURATION,
+          easing: 'ease',
+          // closed rows stay at 0 until they are removed
+          fill: row.closing ? 'forwards' : 'none'
+        }).finished.catch(() => {})
+      }))
     },
     toggleOpen (key) {
       this.setOpen(key, !this.currentOpened.has(key))

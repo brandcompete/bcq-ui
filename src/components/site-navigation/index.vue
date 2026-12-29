@@ -3,46 +3,31 @@
 <!--    <bc-container :class="['mb-2', `${baseCss}-search-field`]">-->
 <!--      <bc-text-field clearable :icon-left="$icons.search" :placeholder="getLang.search" v-model:value="search" size="sm" @focusin="showSearchResults" @focusout="hideSearchResults" />-->
 <!--    </bc-container>-->
-    <!-- the filter by purpose: the pages' meta.tags (src/helpers/page-tags.js); kept across visits, the current page
-         always listed -->
-    <bc-container :class="[`${baseCss}-filter`, tagFilter ? `${baseCss}-filtered` : null, 'mb-2']">
-      <bc-dropdown
-        :icon="$icons.filter"
-        :label="getLang.filterByPurpose"
-        :items="tagItems"
-        :value="[tagFilter || 'all']"
-        :visible-items="tagItems.length"
-        @update:value="setTagFilter($event[0])" />
-      <!-- filtered: say so, so the shorter list isn't taken for everything there is -->
-      <bc-container v-if="tagFilter" :class="[`${baseCss}-filter-status`, 'flex', 'align-items-center', 'justify-content-between', 'text-xs', 'mt-1']" role="status">
-        <span :class="['opacity-70']">{{ filterStatus }}</span>
-        <bc-btn size="xs" variant="ghost" elevation="none" color="secondary" @click="setTagFilter(null)">{{ getLang.showAllPages }}</bc-btn>
-      </bc-container>
-    </bc-container>
     <bc-container ref="scroller" :class="[`${baseCss}-search-results`, 'overflow-auto']" @scroll.passive="updateFade">
-      <bc-container v-for="(items, category) in visibleCategories" v-if="!searchFocused" :key="category">
-        <bc-container>
-          <bc-heading tag="router-link" :to="`/${category}/`" :href="`/${category}/`" :class="['opacity-70', 'cursor-pointer']" :margin="['mb-2']" :padding="['pb-2']" font-size="sm">{{ getLang[category] }}</bc-heading>
-          <bc-list :class="['mb-2']">
-            <bc-list-item v-for="(route, index) in items.routes" :data-route-path="makeDataRoutePathAttribute(route)" :key="index" tag="router-link" :to="route.path" :href="makeHref(route.path)">
-              <bc-list-item-icon>
-                <bc-icon :name="route.icon" :class="['opacity-80']" />
-              </bc-list-item-icon>
-              <bc-list-item-content>
-                <bc-list-item-content-title font-weight="normal">{{ removeForVue(route.meta.pageTitle) }}</bc-list-item-content-title>
-              </bc-list-item-content>
-              <!-- in every row (invisible where there is no example), like the GitHub icon: the list is a table, and a cell only
-                   the current row had made the other rows (and their hover background) one cell shorter -->
-              <bc-list-item-icon>
-                <bc-icon :name="$icons.stackblitz" :class="[isCurrentRoute(route) && exampleCode ? ['opacity-50', 'hover:opacity-100'] : ['opacity-0', 'pointer-events-none'], 'transition-opacity', 'transition-duration-300']" :title="isCurrentRoute(route) && exampleCode ? getLang.openInStackBlitz : null" :aria-hidden="isCurrentRoute(route) && exampleCode ? null : 'true'" @click.stop.prevent="isCurrentRoute(route) && exampleCode && openExample()" />
-              </bc-list-item-icon>
-              <bc-list-item-icon>
-                <bc-icon :name="$icons.github" :class="[isCurrentRoute(route) ? ['opacity-50', 'hover:opacity-100'] : ['opacity-0', 'pointer-events-none'], 'transition-opacity', 'transition-duration-300']" :title="getLang.viewPageOnGitHub" @click.stop.prevent="toGitHubPage($route.path)" />
-              </bc-list-item-icon>
-            </bc-list-item>
-          </bc-list>
-        </bc-container>
-      </bc-container>
+      <!-- the branches of src/helpers/navigation.js -->
+      <bc-treeview
+        v-if="!searchFocused"
+        v-model:opened="opened"
+        :active="currentPath"
+        :activatable-folders="false"
+        :aria-label="getLang.pages"
+        :items="treeItems"
+        indent="12px"
+        color="secondary"
+        @item-click="onItemClick">
+        <template v-slot:label="{ item, folder }">
+          <template v-if="folder">{{ item.label }}</template>
+          <!-- a real link (open in a new tab, copy the address); the keyboard is on the tree's rows -->
+          <router-link v-else :to="item.value" :href="makeHref(item.value)" tabindex="-1" :data-route-path="makeDataRoutePathAttribute({ path: item.value })" :class="[`${baseCss}-link`, 'block', 'truncate']" @click="onLinkClick">{{ item.label }}</router-link>
+        </template>
+        <template v-slot:append="{ item, folder, active }">
+          <span v-if="folder" :class="['text-xs', 'opacity-50', 'px-1']">{{ item.children.length }}</span>
+          <template v-else-if="active">
+            <bc-icon v-if="exampleCode" :name="$icons.stackblitz" :class="actionCssClasses" :title="getLang.openInStackBlitz" @click.stop.prevent="openExample()" />
+            <bc-icon :name="$icons.github" :class="actionCssClasses" :title="getLang.viewPageOnGitHub" @click.stop.prevent="toGitHubPage(currentPath)" />
+          </template>
+        </template>
+      </bc-treeview>
       <!-- old search -->
       <bc-container v-else>
         <bc-list v-if="searchRoutes.length">
@@ -71,10 +56,14 @@ import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 import CopyrightNotice from '@/components/copyright-notice/index.vue'
 import { PageStore } from '../../stores/page.js'
+import { makeNavigation } from '../../helpers/navigation.js'
 import stackBlitz from '../../helpers/stackblitz.js'
 
 // px of the list's fade at an edge with more to scroll (as the home page marquee's, vertical)
 const FADE_SIZE = 48
+
+// ms until an opened branch has its full height (the treeview's animation), before the list is scrolled to an item
+const OPENING_TIME = 250
 
 export default {
   name: 'SiteNavigation',
@@ -88,7 +77,8 @@ export default {
   data () {
     return {
       baseCss: 'site-navigation',
-      categories: null,
+      // the open branches
+      opened: [],
       search: '',
       searchFocused: false,
       // the current page's runnable example (public/examples), loaded ahead so the click opens StackBlitz at once
@@ -96,12 +86,13 @@ export default {
     }
   },
   watch: {
-    // the filter by purpose changed (here or by a page's tag button): the current page in view
-    tagFilter () {
-      this.$nextTick(() => {
-        this.updateFade()
-        this.centerCurrentRoute()
-      })
+    // the new page's branch opens (the ones the user opened stay open) and its item scrolls into view, however the page
+    // was reached: a category page's card, a link in the text, the back button
+    currentPath: {
+      immediate: true,
+      handler (path) {
+        this.scrollToRoute(path)
+      }
     },
     exampleUri: {
       immediate: true,
@@ -125,6 +116,8 @@ export default {
     // the fades follow the list's height (window resized); new content comes through updated()
     this.resizeObserver = new ResizeObserver(() => this.updateFade())
     this.resizeObserver.observe(this.$refs.scroller.$el)
+    // and the tree's height while a branch opens or closes
+    this.resizeObserver.observe(this.$refs.scroller.$el.firstElementChild)
     this.updateFade()
   },
   updated () {
@@ -135,41 +128,34 @@ export default {
     this.resizeObserver.disconnect()
   },
   computed: {
-    // the filter by purpose: a tag of src/helpers/page-tags.js, or null for every page (in the page store, which the
-    // page title's tag buttons toggle)
-    tagFilter () {
-      return PageStore().tagFilter
+    // without the trailing slash, which a first load has and a pushed route doesn't
+    currentPath () {
+      return this.$route.path.replace(/(.)\/$/, '$1')
     },
-    // the categories with only the pages of the chosen tag (and the current page); empty ones left out
-    visibleCategories () {
-      if (!this.categories) {
-        return {}
-      }
-      const tag = this.tagFilter
-      const visible = {}
-      Object.entries(this.categories).forEach(([category, items]) => {
-        const routes = tag ? items.routes.filter(route => (route.meta.tags || []).includes(tag) || this.isCurrentRoute(route)) : items.routes
-        if (routes.length) {
-          visible[category] = { ...items, routes }
-        }
-      })
-      return visible
+    branches () {
+      return makeNavigation(this.getRoutes, this.getLang, this.$icons)
     },
-    // '13 of 151 pages shown'
-    filterStatus () {
-      const all = this.categories ? Object.values(this.categories).reduce((sum, items) => sum + items.routes.length, 0) : 0
-      const shown = Object.values(this.visibleCategories).reduce((sum, items) => sum + items.routes.length, 0)
-      return this.getLang.pagesShown.replace('{shown}', shown).replace('{all}', all)
+    treeItems () {
+      return this.branches.map(({ value, label, icon, routes }) => ({
+        value,
+        label,
+        icon,
+        children: routes.map(route => ({
+          value: route.path,
+          label: this.removeForVue(route.meta.pageTitle),
+          icon: route.icon
+        }))
+      }))
     },
-    // the filter's items: every page, then each tag (alphabetically by name) with the number of its sidebar entries
-    tagItems () {
-      const routes = this.categories ? Object.values(this.categories).flatMap(items => items.routes) : []
-      const count = tag => routes.filter(route => (route.meta.tags || []).includes(tag)).length
-      return [{ value: 'all', label: `${this.getLang.allPages} (${routes.length})` }].concat(
-        Object.entries(this.getLang.tags)
-          .sort((a, b) => a[1].localeCompare(b[1]))
-          .map(([value, label]) => ({ value, label: `${label} (${count(value)})` }))
-      )
+    actionCssClasses () {
+      return [
+        'flex-shrink-0',
+        'cursor-pointer',
+        'opacity-50',
+        'hover:opacity-100',
+        'transition-opacity',
+        'transition-duration-300'
+      ]
     },
     // the codeFiles entry with "stackblitz": true of the current page; the store still holds the previous page's
     // data while the next one loads, hence the title check
@@ -204,43 +190,49 @@ export default {
       window.open(url, '_blank')
     },
     init () {
-      const routes = this.getRoutes.filter(route => route.render)
-      const categories = {}
-      routes.forEach(route => {
-        const category = route.category
-        if (!categories[category]) {
-          categories[category] = {
-            label: category,
-            routes: routes.filter(item => item.category === category)
-          }
-        }
-      })
-      this.categories = categories
       this.sleep(200).then(() => {
         this.scrollToRoute()
       })
     },
-    setTagFilter (tag) {
-      PageStore().setTagFilter(tag && this.getLang.tags[tag] ? tag : null)
-    },
-    // the current page's item in the middle of the list, scrolling only the list (scrollIntoView would move the
-    // page too, e.g. after a click on a tag button under the page title)
-    centerCurrentRoute () {
-      const scroller = this.$refs.scroller && this.$refs.scroller.$el
-      const item = scroller && scroller.querySelector(this.getRouterLinkNode())
-      if (!item) {
-        return
+    openBranchOf (path) {
+      const branch = this.branches.find(({ routes }) => routes.some(route => route.path === path))
+      if (branch) {
+        this.openBranch(branch.value)
       }
-      const box = scroller.getBoundingClientRect()
-      const itemBox = item.getBoundingClientRect()
-      scroller.scrollTo({ top: scroller.scrollTop + itemBox.top - box.top - (scroller.clientHeight - itemBox.height) / 2, behavior: 'smooth' })
     },
-    scrollToRoute (path) {
-      this.scrollToElement(this.getRouterLinkNode(path), {block: 'center', container: 'all', inline: 'nearest', behavior: 'smooth'})
+    openBranch (value) {
+      if (!this.opened.includes(value)) {
+        this.opened = [...this.opened, value]
+      }
     },
-    // the items' attribute has the trailing slash, a pushed route's path doesn't
-    isCurrentRoute (route) {
-      return [route.path, route.path + '/'].includes(this.$route.path)
+    // ctrl, cmd or shift + click: the browser opens the link elsewhere, the tree stays on the current page
+    onLinkClick ($event) {
+      if ($event.ctrlKey || $event.metaKey || $event.shiftKey) {
+        $event.stopPropagation()
+      }
+    },
+    // the keyboard and clicks next to the link; the link itself has already navigated
+    onItemClick ({ item, $event }) {
+      if (!item.children && !($event.type === 'click' && $event.target.closest('a'))) {
+        this.$router.push(item.value)
+      }
+    },
+    // the page's item in the middle of the list, unless it is in view already (e.g. clicked here); only the list scrolls
+    // (scrollIntoView would move the page too)
+    scrollToRoute (path = this.currentPath) {
+      this.openBranchOf(path.replace(/(.)\/$/, '$1'))
+      this.sleep(OPENING_TIME).then(() => {
+        const scroller = this.$refs.scroller && this.$refs.scroller.$el
+        const item = scroller && scroller.querySelector(this.getRouterLinkNode(path))
+        if (!item) {
+          return
+        }
+        const box = scroller.getBoundingClientRect()
+        const itemBox = item.getBoundingClientRect()
+        if (itemBox.top < box.top + FADE_SIZE || itemBox.bottom > box.bottom - FADE_SIZE) {
+          scroller.scrollTo({ top: scroller.scrollTop + itemBox.top - box.top - (scroller.clientHeight - itemBox.height) / 2, behavior: 'smooth' })
+        }
+      })
     },
     openExample () {
       const title = this.removeForVue(this.$route.meta.pageTitle)
@@ -285,8 +277,8 @@ export default {
 }
 </script>
 <style>
-/* the sidebar a column: the logo, the filter and the footer as tall as they are, the list takes the rest (no fixed
-   heights, which tablets, the filter's status line or a wrapped footer would overflow) */
+/* the sidebar a column: the logo and the footer as tall as they are, the list takes the rest (no fixed
+   heights, which tablets or a wrapped footer would overflow) */
 .bc-layout-sidebar-left .bc-layout-sidebar-slot:has(.site-navigation)
 {
   display: flex;
@@ -306,6 +298,13 @@ export default {
   mask-image: linear-gradient(180deg, transparent, #000 var(--site-navigation-fade-top, 0px), #000 calc(100% - var(--site-navigation-fade-bottom, 0px)), transparent);
 }
 
+.site-navigation .site-navigation-link
+{
+  color: inherit;
+  text-decoration: none;
+  line-height: 2em;
+}
+
 @media screen and (max-width: 880px)
 {
   aside .logo,
@@ -313,11 +312,6 @@ export default {
   .site-navigation .site-navigation-search-field
   {
     display: none;
-  }
-
-  .categories
-  {
-    visibility: hidden;
   }
 
 }

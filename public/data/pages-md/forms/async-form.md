@@ -16,3 +16,4 @@ The demo below uses the <a href="/forms/text-field" v-link>text-field</a>, <a hr
 <a href="/forms/checkbox" v-link>checkbox</a>,
 grouped into labeled sections with <a href="/forms/fieldset" v-link>fieldset</a>.
 To build such a form from data (JSON) instead of markup, use the <a href="/forms/schema-form" v-link>schema-form</a>.
+For signing in, there is a ready-made <a href="/forms/auth-form" v-link>auth-form</a>.

@@ -1,5 +1,5 @@
 {
-  "version": "3.40.0",
+  "version": "3.41.0",
   "site": "https://bcq-ui.brandcompete.com/",
   "pages": [
     {
@@ -1331,6 +1331,20 @@
       ],
       "summary": "Async-form is an HTML form on steroids and works perfectly with the rest of the form elements included in BCQ.",
       "url": "https://bcq-ui.brandcompete.com/forms/async-form/"
+    },
+    {
+      "file": "auth-form.md",
+      "title": "Auth Form",
+      "category": "forms",
+      "tags": [
+        "inputs",
+        "actions"
+      ],
+      "components": [
+        "bc-auth-form"
+      ],
+      "summary": "The `auth-form` component is a sign-in form: buttons for providers such as Google, GitHub or a passkey, and optional fields for a username (or email) and password.",
+      "url": "https://bcq-ui.brandcompete.com/forms/auth-form/"
     },
     {
       "file": "autocomplete.md",

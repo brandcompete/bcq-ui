@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.41.0] - 2026-12-29
+
+* bc-auth-form: new component, a sign-in form with provider buttons (Google, GitHub, Microsoft, passkeys, your own) and optional username and password fields; sign up and password reset modes, passwordless sign-in, and functions returning a Promise that show the loading state and errors
+* bc-treeview: folders open and close with a short animation, also in bc-tree-select; turn it off with :animated="false"
+
 ## [3.40.0] - 2026-12-28
 
 * Server-side rendering: the library can be imported and rendered in Node, with the same element ids on the server and in the browser; several Vue apps on one page each need their own app.config.idPrefix

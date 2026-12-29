@@ -9,7 +9,7 @@
  *                                     of each component on it, and its runnable example
  *   lib/ai/utility-css-classes.md     the utility classes that exist, read from src/bcq-ui/styles/*.css
  *   lib/ai/index.json                 the same index for tools (the bcq-ui-mcp server): per page its file, title, category,
- *                                     purpose tags (the docs sidebar filter), components/directive and summary
+ *                                     purpose tags (the docs sidebar), components/directive and summary
  *
  * Source of truth: the docs pages (public/data/pages/**.json, checked against the components by bcq:docs-check),
  * public/data/pages-md, public/examples, public/code/bcq-ui-main-js.md and src/helpers/config.js (common values).

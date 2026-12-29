@@ -44,6 +44,7 @@ components it would mostly use; a reference demo or showcase app for the library
 - Roles and permissions: a bc-treeview with checkboxes for permission groups, and a bc-switcher per feature.
 - Branding: bc-color-picker and the CSS variables editor for the company theme, plus a light/dark toggle.
 - Audit log: a paginated bc-data-table with date range filters, and bc-loading-overlay with contained while it loads.
+- Login: bc-auth-form (providers, username and password, sign up, password reset).
 - Login security: bc-otp-input for two-factor codes, and bc-text-field with the strength meter and Caps Lock warning.
 
 ## Suggested first version

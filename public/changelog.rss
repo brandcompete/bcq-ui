@@ -6,7 +6,14 @@
     <atom:link href="https://bcq-ui.brandcompete.com/changelog.rss" rel="self" type="application/rss+xml" />
     <description>New versions of Becquerel UI, the Vue 3 component library: new components, props and changes.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Becquerel UI 3.41.0</title>
+      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-41-0</link>
+      <guid isPermaLink="false">bcq-ui-3.41.0</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate>
+      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/forms/auth-form/">bc-auth-form</a></strong>: new component, a sign-in form with provider buttons (Google, GitHub, Microsoft, passkeys, your own) and optional username and password fields; sign up and password reset modes, passwordless sign-in, and functions returning a Promise that show the loading state and errors</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/treeview/">bc-treeview</a></strong>: folders open and close with a short animation, also in <a href="https://bcq-ui.brandcompete.com/forms/tree-select/">bc-tree-select</a>; turn it off with :animated=&quot;false&quot;</li></ul>]]></description>
+    </item>
     <item>
       <title>Becquerel UI 3.40.0</title>
       <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-40-0</link>
@@ -139,13 +146,6 @@
       <guid isPermaLink="false">bcq-ui-3.25.0</guid>
       <pubDate>Thu, 17 Dec 2026 12:00:00 GMT</pubDate>
       <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/forms/date-time-picker/">bc-date-time-picker</a></strong>: new component, a date and a time in one field: a calendar and the time picker&#39;s clock (or columns) side by side, the value a local &#39;YYYY-MM-DDTHH:mm&#39; string; min and max are full date-times, a picked day keeps its time or gets default-time, and dates and times can be typed</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/chat-message/">bc-chat-message</a></strong>: new component, a chat or comment bubble for support widgets and AI assistants: sent and received messages, grouped by sender (first, last), avatar or initials, time, delivery status with Retry, sanitized HTML and an actions slot; bc-chat-typing shows the typing dots and announces them to screen readers</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/tour/">bc-tour</a></strong>: new component, a guided product tour: step by step it dims the page around one element and explains it in a panel next to it with a callout arrow (placement, flipping, scrolling into view), with before-show for steps that need a section opened first, keyboard navigation and a focus-trapping dialog</li><li><strong><a href="https://bcq-ui.brandcompete.com/directives/click-outside/">v-click-outside</a></strong>: new directive, calls a function on a press outside the element (pointerdown, so text selections starting inside don&#39;t count), with include for toggle buttons, disabled and an optional focus mode for keyboard users</li><li><strong><a href="https://bcq-ui.brandcompete.com/directives/shortcut/">v-shortcut</a></strong>: new directive, a keyboard shortcut that clicks an element or focuses a field (mod is ⌘ on macOS, Ctrl elsewhere), or calls a handler; skips disabled, hidden and inert elements, single keys don&#39;t fire while typing, and the element gets aria-keyshortcuts</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/loading-overlay/">bc-loading-overlay</a></strong>: can now cover a single card, table or form (contained, or target to place it in another element), with the content behind it inert while loading; new delay, blur, message and a slot for custom content</li><li><strong><a href="https://bcq-ui.brandcompete.com/forms/dropdown/">bc-dropdown</a></strong>: new clearable prop, a clear button in the header while something is selected (also Delete or Backspace), plus icon-clear and a clear() method</li><li><strong><a href="https://bcq-ui.brandcompete.com/ui/data-table/">bc-data-table</a></strong>: the clear button of the select column filters works again and no longer opens the list</li></ul>]]></description>
-    </item>
-    <item>
-      <title>Becquerel UI 3.24.3</title>
-      <link>https://bcq-ui.brandcompete.com/getting-started/release-notes/#release-3-24-3</link>
-      <guid isPermaLink="false">bcq-ui-3.24.3</guid>
-      <pubDate>Wed, 16 Dec 2026 12:00:00 GMT</pubDate>
-      <description><![CDATA[<ul><li><strong><a href="https://bcq-ui.brandcompete.com/ui/bottom-navigation/">bc-bottom-navigation</a></strong>: with hide-on-scroll, a bar in the page flow no longer flickers in and out at the end of the scrolled content</li></ul>]]></description>
     </item>
   </channel>
 </rss>

@@ -2,7 +2,7 @@
   "$schema": "http://json.schemastore.org/web-types",
   "framework": "vue",
   "name": "@martin.ivanov.brandcompete/bcq-ui",
-  "version": "3.40.0",
+  "version": "3.41.0",
   "js-types-syntax": "typescript",
   "description-markup": "html",
   "contributions": {
@@ -528,7 +528,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcAsyncForm"
           },
-          "description": "Async-form is an HTML form on steroids and works perfectly with the rest of the <a href=\"https://bcq-ui.brandcompete.com/forms/\">form elements</a> included in BCQ. Its fields can have validation <code>rules</code>: each field checks them on focus out and shows the first failed rule's message in its hint area, and on submitting the form checks them all, focuses the first invalid field and emits <code>invalid</code> instead of <code>submit</code>. The demo below uses the <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/autocomplete/\">autocomplete</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/number-field/\">number-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/tree-select/\">tree-select</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/segmented-control/\">segmented-control</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-time-picker/\">date-time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/otp-input/\">otp-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/chip-input/\">chip-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/editor/\">editor</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/rating/\">rating</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/slider/\">slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/range-slider/\">range-slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knob</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">upload</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/switcher/\">switcher</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio-group</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">btn-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/shortcut-input/\">shortcut-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/signature-pad/\">signature-pad</a> and <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkbox</a>, grouped into labeled sections with <a href=\"https://bcq-ui.brandcompete.com/forms/fieldset/\">fieldset</a>. To build such a form from data (JSON) instead of markup, use the <a href=\"https://bcq-ui.brandcompete.com/forms/schema-form/\">schema-form</a>.",
+          "description": "Async-form is an HTML form on steroids and works perfectly with the rest of the <a href=\"https://bcq-ui.brandcompete.com/forms/\">form elements</a> included in BCQ. Its fields can have validation <code>rules</code>: each field checks them on focus out and shows the first failed rule's message in its hint area, and on submitting the form checks them all, focuses the first invalid field and emits <code>invalid</code> instead of <code>submit</code>. The demo below uses the <a href=\"https://bcq-ui.brandcompete.com/forms/text-field/\">text-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/autocomplete/\">autocomplete</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/number-field/\">number-field</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/dropdown/\">dropdown</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/tree-select/\">tree-select</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/segmented-control/\">segmented-control</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-picker/\">date-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/time-picker/\">time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/date-time-picker/\">date-time-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/otp-input/\">otp-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/chip-input/\">chip-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/editor/\">editor</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/rating/\">rating</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/slider/\">slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/range-slider/\">range-slider</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/knob/\">knob</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">upload</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/switcher/\">switcher</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/color-picker/\">color-picker</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/radio-group/\">radio-group</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox-group/\">checkbox-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/btn-group/\">btn-group</a>, <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/shortcut-input/\">shortcut-input</a>, <a href=\"https://bcq-ui.brandcompete.com/forms/signature-pad/\">signature-pad</a> and <a href=\"https://bcq-ui.brandcompete.com/forms/checkbox/\">checkbox</a>, grouped into labeled sections with <a href=\"https://bcq-ui.brandcompete.com/forms/fieldset/\">fieldset</a>. To build such a form from data (JSON) instead of markup, use the <a href=\"https://bcq-ui.brandcompete.com/forms/schema-form/\">schema-form</a>. For signing in, there is a ready-made <a href=\"https://bcq-ui.brandcompete.com/forms/auth-form/\">auth-form</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/forms/async-form/",
           "props": [
             {
@@ -887,6 +887,328 @@
             {
               "name": "error",
               "description": "The message of a track that can't be played, with <code>{ track, index }</code>"
+            }
+          ]
+        },
+        {
+          "name": "BcAuthForm",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcAuthForm"
+          },
+          "description": "The <code>auth-form</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">component</a> is a sign-in form: buttons for providers such as Google, GitHub or a passkey, and optional fields for a username (or email) and password. It can also switch to signing up and to resetting a password, or ask for an email only. Known providers are set by name, your own as objects. The component sends and stores nothing itself: you pass functions that return a Promise, and it shows the loading state, the errors and the messages. Built on <a href=\"https://bcq-ui.brandcompete.com/forms/async-form/\">async-form</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/auth-form/",
+          "props": [
+            {
+              "name": "authenticate",
+              "type": "(...args: any[]) => any",
+              "description": "<code>(data) => Promise</code>, called with <code>{ mode, username, password, remember }</code> (only what the mode asks for) once the fields are valid. The form is loading until it settles; a rejected one shows its error's message, and <code>{ message: '...' }</code> as the result shows that message. Rejecting without a reason shows nothing"
+            },
+            {
+              "name": "brand-colors",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the known providers' icons in their brand's color, except on <code>solid</code> buttons"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "Color of the submit button. One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>"
+            },
+            {
+              "name": "confirm-password",
+              "type": "boolean",
+              "default": "false",
+              "description": "Asks for the password twice when signing up"
+            },
+            {
+              "name": "connect-provider",
+              "type": "(...args: any[]) => any",
+              "description": "<code>(provider) => Promise</code>, called when a provider without a <code>href</code> is clicked, e.g. to open its popup. Works like <code>authenticate</code>; reject without a reason when the user closes the popup"
+            },
+            {
+              "name": "credentials",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the username and password fields; <code>false</code> leaves only the providers"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "error",
+              "type": "string",
+              "description": "An error shown above the form. Set by the component when <code>authenticate</code> or <code>connect-provider</code> is rejected, and cleared on the next attempt"
+            },
+            {
+              "name": "icon-hide",
+              "type": "string",
+              "default": "'eye-off'",
+              "description": "Icon of the button hiding the password"
+            },
+            {
+              "name": "icon-password",
+              "type": "string",
+              "default": "'lock-outline'",
+              "description": "Icon of the password fields"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>"
+            },
+            {
+              "name": "icon-show",
+              "type": "string",
+              "default": "'eye'",
+              "description": "Icon of the button showing the password"
+            },
+            {
+              "name": "icon-username",
+              "type": "string",
+              "default": "'account-outline'",
+              "description": "Icon of the username field"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the HTML <code>inert</code> attribute, without the disabled look"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>{ signinTitle: 'Sign in', signupTitle: 'Create an account', resetTitle: 'Reset your password', signinSubmit: 'Sign in', signupSubmit: 'Create account', resetSubmit: 'Send reset link', passwordlessSubmit: 'Email me a link', provider: 'Continue with {provider}', providers: 'Other ways to continue', lastUsed: 'Last used', divider: 'or', username: 'Username', email: 'Email', password: 'Password', confirmPassword: 'Confirm password', showPassword: 'Show password', hidePassword: 'Hide password', passwordsDiffer: 'The passwords do not match', remember: 'Remember me', forgot: 'Forgot password?', signupText: 'No account yet?', signupLink: 'Sign up', signinText: 'Already have an account?', signinLink: 'Sign in', back: 'Back to sign in', failed: 'Something went wrong, please try again' }</code>"
+            },
+            {
+              "name": "last-used",
+              "type": "string",
+              "description": "Name of the provider marked as last used. The component doesn't store it: save it on <code>success</code>"
+            },
+            {
+              "name": "loading",
+              "type": [
+                "boolean",
+                "string"
+              ],
+              "default": "false",
+              "description": "Shows the submit button (<code>true</code>) or a provider (its name) as loading, when you only use the events"
+            },
+            {
+              "name": "max-width",
+              "type": "string",
+              "default": "'24rem'",
+              "description": "Maximum width, any CSS length"
+            },
+            {
+              "name": "message",
+              "type": "string",
+              "description": "A message above the form, e.g. that a link was sent"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "default": "'signin'",
+              "description": "What the form is for: <code>'signin'</code>, <code>'signup'</code> or <code>'reset'</code> (asks for the username only, without providers)"
+            },
+            {
+              "name": "modes",
+              "type": "any[]",
+              "default": "['signin']",
+              "description": "The modes the user can switch to: <code>'signup'</code> and <code>'reset'</code> add their links"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The form's <code>name</code>"
+            },
+            {
+              "name": "password",
+              "type": "string",
+              "default": "''",
+              "description": "The password; cleared when the mode changes"
+            },
+            {
+              "name": "password-rules",
+              "type": "any[]",
+              "default": "[{ minLength: 8 }]",
+              "description": "Validation rules for a new password (<code>signup</code>), after <code>'required'</code>; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
+              "name": "passwordless",
+              "type": "boolean",
+              "default": "false",
+              "description": "Asks for the username or email only, e.g. to send a sign-in link"
+            },
+            {
+              "name": "provider-color",
+              "type": "string",
+              "default": "'secondary'",
+              "description": "Color of the provider buttons. One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>"
+            },
+            {
+              "name": "provider-layout",
+              "type": "string",
+              "default": "'list'",
+              "description": "<code>'list'</code> (one per row), <code>'grid'</code> (side by side, only the names) or <code>'icons'</code>"
+            },
+            {
+              "name": "provider-position",
+              "type": "string",
+              "default": "'top'",
+              "description": "Shows the providers above (<code>'top'</code>) or below (<code>'bottom'</code>) the fields"
+            },
+            {
+              "name": "provider-variant",
+              "type": "string",
+              "default": "'outline'",
+              "description": "Variant of the provider buttons. One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color variants</a>"
+            },
+            {
+              "name": "providers",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Names (<code>apple</code>, <code>bitbucket</code>, <code>facebook</code>, <code>github</code>, <code>gitlab</code>, <code>google</code>, <code>linkedin</code>, <code>microsoft</code>, <code>passkey</code>, <code>slack</code>, <code>spotify</code>, <code>sso</code>, <code>steam</code>, <code>twitch</code>) or objects: <code>{ name, label, icon, iconProvider, image, brandColor, color, variant, href, disabled }</code>. Only <code>name</code> is needed; a known name's values can be replaced. With a <code>href</code> the button is a link"
+            },
+            {
+              "name": "remember",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the <code>remember-me</code> checkbox is checked"
+            },
+            {
+              "name": "remember-me",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the remember me checkbox when signing in"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Roundness of the fields and buttons. One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "rule-messages",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts of the validation rules, as on the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a>"
+            },
+            {
+              "name": "show-title",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the mode's title"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "strength-meter",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows how strong a new password is (<code>signup</code>)"
+            },
+            {
+              "name": "title-tag",
+              "type": "string",
+              "default": "'h2'",
+              "description": "HTML tag of the title"
+            },
+            {
+              "name": "username",
+              "type": "string",
+              "default": "''",
+              "description": "The username or email"
+            },
+            {
+              "name": "username-rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the username, after <code>'required'</code> (and <code>'email'</code>)"
+            },
+            {
+              "name": "username-type",
+              "type": "string",
+              "default": "'text'",
+              "description": "<code>'text'</code> asks for a username, <code>'email'</code> for an email address"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'solid'",
+              "description": "Variant of the submit button. One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color variants</a>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "connect",
+                "description": "Emitted when a provider is clicked, with the provider"
+              },
+              {
+                "name": "failure",
+                "description": "Emitted when <code>authenticate</code> or <code>connect-provider</code> is rejected with a reason: <code>{ mode, provider, error }</code>; <code>provider</code> is its name, or <code>null</code> for the fields"
+              },
+              {
+                "name": "invalid",
+                "description": "Emitted when the form is submitted with invalid fields: <code>[{ name, label, message }]</code>"
+              },
+              {
+                "name": "submit",
+                "description": "Emitted when the form is submitted and valid: <code>{ mode, username, password, remember }</code>, only what the mode asks for"
+              },
+              {
+                "name": "success",
+                "description": "Emitted when <code>authenticate</code> or <code>connect-provider</code> is resolved: <code>{ mode, provider, result }</code>"
+              },
+              {
+                "name": "update:error",
+                "description": "Emitted when the error changes"
+              },
+              {
+                "name": "update:mode",
+                "description": "Emitted when the user switches the mode"
+              },
+              {
+                "name": "update:password",
+                "description": "Emitted when the password changes"
+              },
+              {
+                "name": "update:remember",
+                "description": "Emitted when the checkbox changes"
+              },
+              {
+                "name": "update:username",
+                "description": "Emitted when the username changes"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "header",
+              "description": "Replaces the title, e.g. with a logo. Slot props: <code>mode</code>"
+            },
+            {
+              "name": "provider-icon",
+              "description": "Replaces the providers' icons, e.g. with an SVG. Slot props: <code>provider</code>"
+            },
+            {
+              "name": "fields",
+              "description": "More fields before the submit button, e.g. a name or the terms; their <code>rules</code> are checked with the others. Slot props: <code>mode</code> and <code>busy</code>"
+            },
+            {
+              "name": "footer",
+              "description": "Below the form, e.g. links to the terms. Slot props: <code>mode</code>"
             }
           ]
         },
@@ -17670,6 +17992,12 @@
                 "number"
               ],
               "description": "The <code>value</code> of the active (highlighted) node, set by clicking a node or Enter"
+            },
+            {
+              "name": "animated",
+              "type": "boolean",
+              "default": "true",
+              "description": "Folders open and close with a short animation; never under reduced motion, while searching or with more than 200 rows at once"
             },
             {
               "name": "checkboxes",
