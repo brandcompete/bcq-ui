@@ -110,7 +110,7 @@
         "bc-grid",
         "bc-grid-col"
       ],
-      "summary": "Our grid system is based on 12-column layout by 4 breakpoints, each one with another 12 columns.",
+      "summary": "Our grid system is based on 12-column layout with 6 screen sizes, each one with another 12 columns.",
       "url": "https://bcq-ui.brandcompete.com/content/grid/"
     },
     {
@@ -604,6 +604,19 @@
       "url": "https://bcq-ui.brandcompete.com/ui/copy-btn/"
     },
     {
+      "file": "countdown.md",
+      "title": "Countdown",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-countdown"
+      ],
+      "summary": "Shows the time left until a date, or counts down a number of seconds, for launches, sales, deadlines, session timeouts and \"send again\" buttons.",
+      "url": "https://bcq-ui.brandcompete.com/ui/countdown/"
+    },
+    {
       "file": "data-table.md",
       "title": "Data Table",
       "category": "ui",
@@ -628,6 +641,19 @@
       ],
       "summary": "The `dialog-box` component informs users about a specific task and may contain critical information, require decisions, or involve multiple tasks.",
       "url": "https://bcq-ui.brandcompete.com/ui/dialog-box/"
+    },
+    {
+      "file": "diff-viewer.md",
+      "title": "Diff Viewer",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-diff-viewer"
+      ],
+      "summary": "Shows what changed between two texts or two objects, for audit logs, version histories and reviews before saving.",
+      "url": "https://bcq-ui.brandcompete.com/ui/diff-viewer/"
     },
     {
       "file": "divider.md",
@@ -706,6 +732,33 @@
       ],
       "summary": "The `image-compare` component shows two images on top of each other with a divider between them, for before and after photos, edits, redesigns or light and dark themes.",
       "url": "https://bcq-ui.brandcompete.com/ui/image-compare/"
+    },
+    {
+      "file": "image-cropper.md",
+      "title": "Image Cropper",
+      "category": "ui",
+      "tags": [
+        "media",
+        "inputs"
+      ],
+      "components": [
+        "bc-image-cropper"
+      ],
+      "summary": "Cuts a photo to a fixed ratio or a free one, for avatars, covers and product images.",
+      "url": "https://bcq-ui.brandcompete.com/ui/image-cropper/"
+    },
+    {
+      "file": "json-viewer.md",
+      "title": "JSON Viewer",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-json-viewer"
+      ],
+      "summary": "Shows an object, an array or any other JSON value as a tree you can fold, for API responses, webhook payloads, log entries and settings.",
+      "url": "https://bcq-ui.brandcompete.com/ui/json-viewer/"
     },
     {
       "file": "kbd.md",

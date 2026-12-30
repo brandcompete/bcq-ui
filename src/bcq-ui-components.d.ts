@@ -1349,6 +1349,38 @@ export interface BcCopyBtnProps {
   /** @default 'soft' */
   variant?: string
 }
+export interface BcCountdownProps {
+  /** @default true */
+  animated?: boolean
+  /** @default 'primary' */
+  color?: string
+  duration?: number
+  /** @default false */
+  hideEmpty?: boolean
+  label?: string
+  labels?: Record<string, any>
+  /** @default 'long' */
+  labelStyle?: string
+  locale?: string
+  /** @default 'day' */
+  maxUnit?: string
+  /** @default 'second' */
+  minUnit?: string
+  /** @default 'units' */
+  mode?: string
+  /** @default true */
+  padded?: boolean
+  /** @default false */
+  paused?: boolean
+  /** @default 'md' */
+  roundness?: string
+  /** @default ':' */
+  separator?: string
+  size?: string
+  value?: string | number | Date
+  /** @default 'soft' */
+  variant?: string
+}
 export interface BcDataTableProps {
   aggregateLabels?: Record<string, any>
   /** @default true */
@@ -1705,6 +1737,42 @@ export interface BcDialogBoxProps {
   /** @default 1000 */
   zIndex?: number
 }
+export interface BcDiffViewerProps {
+  /** @default 'success' */
+  addedColor?: string
+  /** @default '' */
+  after?: string | number | boolean | any[] | Record<string, any>
+  afterLabel?: string
+  /** @default '' */
+  before?: string | number | boolean | any[] | Record<string, any>
+  beforeLabel?: string
+  /** @default 3 */
+  context?: number
+  /** @default false */
+  ignoreWhitespace?: boolean
+  labels?: Record<string, any>
+  /** @default true */
+  lineNumbers?: boolean
+  maxHeight?: string
+  /** @default 'split' */
+  mode?: string
+  /** @default 'danger' */
+  removedColor?: string
+  /** @default 'md' */
+  roundness?: string
+  /** @default true */
+  showStats?: boolean
+  /** @default 'sm' */
+  size?: string
+  /** @default false */
+  sortKeys?: boolean
+  /** @default 600 */
+  unifyBelow?: number
+  /** @default true */
+  wordDiff?: boolean
+  /** @default true */
+  wrap?: boolean
+}
 export interface BcDividerProps {}
 export interface BcDropdownProps {
   rules?: any[]
@@ -1948,6 +2016,7 @@ export interface BcFlagProps {
 }
 export interface BcGridProps {
   align?: string
+  cols?: number | string | Record<string, any>
   /** @default false */
   fill?: boolean
   gutter?: number | string
@@ -1958,10 +2027,13 @@ export interface BcGridProps {
   wrap?: boolean
 }
 export interface BcGridColProps {
+  align?: string
   /** @default false */
   fixed?: boolean
+  hideOn?: any[] | string
   /** @default 0 */
-  offset?: number
+  offset?: number | Record<string, any>
+  order?: number | string | Record<string, any>
   span?: string | number
   width?: string
   xs?: number
@@ -1969,6 +2041,7 @@ export interface BcGridColProps {
   md?: number
   lg?: number
   xl?: number
+  xxl?: number
 }
 export interface BcHeadingProps {
   dividerMargin?: any[]
@@ -2057,6 +2130,40 @@ export interface BcImageCompareProps {
   /** @default false */
   vertical?: boolean
 }
+export interface BcImageCropperProps {
+  /** @default 1 */
+  aspectRatio?: number | string
+  /** @default '#ffffff' */
+  background?: string
+  /** @default 'primary' */
+  color?: string
+  /** @default true */
+  controls?: boolean
+  crop?: Record<string, any>
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  downloadable?: boolean
+  /** @default 'jpeg' */
+  format?: string
+  /** @default false */
+  grid?: boolean
+  /** @default '320px' */
+  height?: string
+  image?: string | Record<string, any>
+  labels?: Record<string, any>
+  /** @default 4 */
+  maxZoom?: number
+  outputWidth?: number
+  /** @default 0.9 */
+  quality?: number
+  /** @default 'md' */
+  roundness?: string
+  /** @default 'rect' */
+  shape?: string
+  /** @default false */
+  straighten?: boolean
+}
 export interface BcInlineEditProps {
   rules?: any[]
   /** @default 'blur' */
@@ -2101,6 +2208,28 @@ export interface BcInlineEditProps {
   /** @default 'text' */
   type?: string
   value?: string | number | any[] | Record<string, any>
+}
+export interface BcJsonViewerProps {
+  /** @default true */
+  copyable?: boolean
+  data?: any
+  /** @default 1 */
+  expandDepth?: number
+  labels?: Record<string, any>
+  maxHeight?: string
+  /** @default 100 */
+  pageSize?: number
+  /** @default '' */
+  query?: string
+  rootLabel?: string
+  /** @default true */
+  showCount?: boolean
+  /** @default 'sm' */
+  size?: string
+  /** @default false */
+  sortKeys?: boolean
+  /** @default true */
+  wrap?: boolean
 }
 export interface BcKbdProps {
   /** @default 'primary' */
@@ -4696,10 +4825,12 @@ export interface BcqComponentDefaults {
   BcContainer?: Partial<BcContainerProps>
   BcContextMenu?: Partial<BcContextMenuProps>
   BcCopyBtn?: Partial<BcCopyBtnProps>
+  BcCountdown?: Partial<BcCountdownProps>
   BcDataTable?: Partial<BcDataTableProps>
   BcDatePicker?: Partial<BcDatePickerProps>
   BcDateTimePicker?: Partial<BcDateTimePickerProps>
   BcDialogBox?: Partial<BcDialogBoxProps>
+  BcDiffViewer?: Partial<BcDiffViewerProps>
   BcDivider?: Partial<BcDividerProps>
   BcDropdown?: Partial<BcDropdownProps>
   BcEditor?: Partial<BcEditorProps>
@@ -4713,7 +4844,9 @@ export interface BcqComponentDefaults {
   BcHighlight?: Partial<BcHighlightProps>
   BcIcon?: Partial<BcIconProps>
   BcImageCompare?: Partial<BcImageCompareProps>
+  BcImageCropper?: Partial<BcImageCropperProps>
   BcInlineEdit?: Partial<BcInlineEditProps>
+  BcJsonViewer?: Partial<BcJsonViewerProps>
   BcKbd?: Partial<BcKbdProps>
   BcKnob?: Partial<BcKnobProps>
   BcKpi?: Partial<BcKpiProps>
@@ -4948,6 +5081,10 @@ declare module 'vue' {
       onCopy?: (...args: any[]) => any
       onError?: (...args: any[]) => any
     }>
+    BcCountdown: DefineComponent<BcCountdownProps & {
+      onFinish?: (...args: any[]) => any
+      onTick?: (...args: any[]) => any
+    }>
     BcDataTable: DefineComponent<BcDataTableProps & {
       'onUpdate:visibleColumns'?: (...args: any[]) => any
       'onUpdate:page'?: (...args: any[]) => any
@@ -4977,6 +5114,9 @@ declare module 'vue' {
     }>
     BcDialogBox: DefineComponent<BcDialogBoxProps & {
       'onUpdate:visible'?: (...args: any[]) => any
+    }>
+    BcDiffViewer: DefineComponent<BcDiffViewerProps & {
+      onUnfold?: (...args: any[]) => any
     }>
     BcDivider: DefineComponent<BcDividerProps>
     BcDropdown: DefineComponent<BcDropdownProps & {
@@ -5015,10 +5155,21 @@ declare module 'vue' {
       'onUpdate:position'?: (...args: any[]) => any
       onChange?: (...args: any[]) => any
     }>
+    BcImageCropper: DefineComponent<BcImageCropperProps & {
+      onError?: (...args: any[]) => any
+      onLoad?: (...args: any[]) => any
+      'onUpdate:crop'?: (...args: any[]) => any
+    }>
     BcInlineEdit: DefineComponent<BcInlineEditProps & {
       onCancel?: (...args: any[]) => any
       'onUpdate:editing'?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
+    }>
+    BcJsonViewer: DefineComponent<BcJsonViewerProps & {
+      onCopy?: (...args: any[]) => any
+      onMatches?: (...args: any[]) => any
+      onNodeClick?: (...args: any[]) => any
+      onToggle?: (...args: any[]) => any
     }>
     BcKbd: DefineComponent<BcKbdProps>
     BcKnob: DefineComponent<BcKnobProps & {
@@ -5365,10 +5516,12 @@ export declare const BcConfirmDialog: GlobalComponents['BcConfirmDialog']
 export declare const BcContainer: GlobalComponents['BcContainer']
 export declare const BcContextMenu: GlobalComponents['BcContextMenu']
 export declare const BcCopyBtn: GlobalComponents['BcCopyBtn']
+export declare const BcCountdown: GlobalComponents['BcCountdown']
 export declare const BcDataTable: GlobalComponents['BcDataTable']
 export declare const BcDatePicker: GlobalComponents['BcDatePicker']
 export declare const BcDateTimePicker: GlobalComponents['BcDateTimePicker']
 export declare const BcDialogBox: GlobalComponents['BcDialogBox']
+export declare const BcDiffViewer: GlobalComponents['BcDiffViewer']
 export declare const BcDivider: GlobalComponents['BcDivider']
 export declare const BcDropdown: GlobalComponents['BcDropdown']
 export declare const BcEditor: GlobalComponents['BcEditor']
@@ -5382,7 +5535,9 @@ export declare const BcHeading: GlobalComponents['BcHeading']
 export declare const BcHighlight: GlobalComponents['BcHighlight']
 export declare const BcIcon: GlobalComponents['BcIcon']
 export declare const BcImageCompare: GlobalComponents['BcImageCompare']
+export declare const BcImageCropper: GlobalComponents['BcImageCropper']
 export declare const BcInlineEdit: GlobalComponents['BcInlineEdit']
+export declare const BcJsonViewer: GlobalComponents['BcJsonViewer']
 export declare const BcKbd: GlobalComponents['BcKbd']
 export declare const BcKnob: GlobalComponents['BcKnob']
 export declare const BcKpi: GlobalComponents['BcKpi']

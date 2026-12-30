@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "pageTitle": "Diff Viewer for Vue 3",
+    "tags": ["data"],
+    "keywords": [
+      "diff",
+      "diff viewer",
+      "compare",
+      "text compare",
+      "changes",
+      "before and after",
+      "versions",
+      "history",
+      "audit log",
+      "merge"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "mode": ["split"],
+    "modes": ["split", "unified"],
+    "context": ["3"],
+    "contexts": ["0", "1", "3", "5", "Infinity"],
+    "size": ["sm"],
+    "sizes": ["xs", "sm", "md", "lg"],
+    "wordDiff": true,
+    "ignoreWhitespace": false,
+    "lineNumbers": true,
+    "wrap": true,
+    "beforeLabel": "counter.js",
+    "afterLabel": "counter.js (edited)",
+    "before": "import { ref } from 'vue'\n\nexport function useCounter (start = 0) {\n  const count = ref(start)\n  const add = () => { count.value += 1 }\n  const reset = () => { count.value = start }\n  // how often the counter was changed\n  const changes = ref(0)\n\n  // small helpers\n  const isZero = () => count.value === 0\n  const isEven = () => count.value % 2 === 0\n  const label = () => `Count: ${count.value}`\n  const isPositive = () => count.value > 0\n  const isNegative = () => count.value < 0\n  const text = () => String(count.value)\n  const log = () => console.log(label())\n\n  return { count, add, reset }\n}\n",
+    "after": "import { computed, ref } from 'vue'\n\nexport function useCounter (start = 0) {\n  const count = ref(start)\n  const add = (step = 1) => { count.value += step }\n  const reset = () => { count.value = start }\n  const double = computed(() => count.value * 2)\n\n  // small helpers\n  const isZero = () => count.value === 0\n  const isEven = () => count.value % 2 === 0\n  const label = () => `Count: ${count.value}`\n  const isPositive = () => count.value > 0\n  const isNegative = () => count.value < 0\n  const text = () => String(count.value)\n  const log = () => console.log(label())\n\n  return { count, double, add, reset }\n}\n",
+    "objectsTitle": "Two Versions of a Record",
+    "objectsHint": "Objects are compared as formatted JSON. With <code>sort-keys</code> a different order of the keys is no change.",
+    "recordLabel": "Ada Lovelace, 30 December 2026",
+    "recordBefore": { "id": 48213, "name": "Grace Hopper", "role": "editor", "active": true, "address": { "city": "Berlin", "country": "DE" }, "teams": ["docs"] },
+    "recordAfter": { "name": "Grace Hopper", "id": 48213, "role": "admin", "active": true, "address": { "country": "DE", "city": "Hamburg" }, "teams": ["docs", "billing"] },
+    "codeFiles": [{
+      "uri": "/code/diff-viewer.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/diff-viewer.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-diff-viewer": {
+      "props": {
+        "added-color": ["String", false, "success", "Color of the added lines, e.g. <code>info</code> with a <code>removed-color</code> of <code>caution</code>, which are easier to tell apart than green and red"],
+        "after": ["String | Number | Boolean | Array | Object", false, "''", "The new version. Anything but a string is compared as formatted JSON"],
+        "after-label": ["String", false, "undefined", "Name of the new version in the header"],
+        "before": ["String | Number | Boolean | Array | Object", false, "''", "The old version, like <code>after</code>"],
+        "before-label": ["String", false, "undefined", "Name of the old version in the header"],
+        "context": ["Number", false, 3, "Unchanged lines shown before and after a change; longer stretches are folded behind a button. <code>Infinity</code> shows every line"],
+        "ignore-whitespace": ["Boolean", false, false, "Lines differing only in spaces and tabs are not a change"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>region</code>, <code>before</code>, <code>after</code>, <code>lineBefore</code>, <code>lineAfter</code>, <code>content</code>, <code>added</code>, <code>removed</code>, <code>empty</code>, <code>stats(added, removed)</code> and <code>unchanged(count)</code>"],
+        "line-numbers": ["Boolean", false, true, "Shows the line numbers of both versions"],
+        "max-height": ["String", false, "undefined", "Scrolls when higher, e.g. <code>400px</code>"],
+        "mode": ["String", false, "split", "<code>split</code>: the versions side by side; <code>unified</code>: below each other in one column"],
+        "removed-color": ["String", false, "danger", "Color of the removed lines"],
+        "roundness": ["String", false, "md", "Roundness of the border"],
+        "show-stats": ["Boolean", false, true, "The numbers of added and removed lines in the header"],
+        "size": ["String", false, "sm", "Font size"],
+        "sort-keys": ["Boolean", false, false, "Objects only: a different order of the keys is not a change"],
+        "unify-below": ["Number", false, 600, "When the component is narrower than this (in pixels), <code>split</code> is shown as <code>unified</code>; <code>0</code> never"],
+        "word-diff": ["Boolean", false, true, "Marks the changed words inside a changed line"],
+        "wrap": ["Boolean", false, true, "Wraps long lines; <code>false</code> scrolls sideways"]
+      },
+      "slots": {
+        "empty": ["Shown when there are no differences"],
+        "header": ["Content of the header. Scope: <code>{ added, removed }</code>, the numbers of lines"]
+      },
+      "events": {
+        "unfold": ["Number", "Folded lines were shown: the length of the unchanged stretch"]
+      },
+      "methods": {
+        "collapseAll()": ["undefined", "Folds the unchanged lines again"],
+        "expandAll()": ["undefined", "Shows every unchanged line"]
+      }
+    }
+  }
+}

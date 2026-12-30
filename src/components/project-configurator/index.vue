@@ -17,9 +17,7 @@
         <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['p-1']">
           <bc-dropdown multiple :visible-items="config.layout.length" :items="config.layout" v-model:value="formData.layout" labels-uppercase label="Layout" :icon="$icons.layout" />
         </bc-grid-col>
-        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
-          <bc-checkbox v-model:checked="formData.nuxt" label="Use Nuxt (server-side rendering)" />
-        </bc-grid-col>
+        <!-- the options that are on by default first (a fixed order: a box must not move when it is clicked) -->
         <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
           <!-- vue-router is always part of Nuxt -->
           <bc-checkbox :checked="formData.nuxt || formData.router" :disabled="formData.nuxt" :label="formData.nuxt ? 'Vue Router (included in Nuxt)' : 'Add Vue Router'" @update:checked="checked => { formData.router = checked }" />
@@ -37,10 +35,13 @@
           <bc-checkbox v-model:checked="formData.install" label="Install dependencies automatically" />
         </bc-grid-col>
         <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
-          <bc-checkbox v-model:checked="formData.force" label="Force create project in a non-empty folder" />
+          <bc-checkbox v-model:checked="formData.git" label="Initialize a git repository" />
         </bc-grid-col>
         <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
-          <bc-checkbox v-model:checked="formData.git" label="Initialize a git repository" />
+          <bc-checkbox v-model:checked="formData.nuxt" label="Use Nuxt (server-side rendering)" />
+        </bc-grid-col>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-checkbox v-model:checked="formData.force" label="Force create project in a non-empty folder" />
         </bc-grid-col>
       </bc-grid>
       <bc-divider :class="['mb-2']" />

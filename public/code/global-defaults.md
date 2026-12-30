@@ -1,9 +1,4 @@
-// main.js
-import { createApp } from 'vue'
-import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'
-import App from './App.vue'
-
-const app = createApp(App)
+// src/main.js of a project created with --no-auto-import: the options go to the app.use(BcqUi) already there
 app.use(BcqUi, {
   // every calendar, date/time picker, number field, ... unless the tag sets one
   locale: 'de-DE',
@@ -24,4 +19,3 @@ app.use(BcqUi, {
     BcCalendar: { labels: { prev: 'Vorheriger Monat', next: 'Nächster Monat' } }
   }
 })
-app.mount('#app')

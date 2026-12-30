@@ -7,15 +7,14 @@ each component you use: it lists the props, events, slots and methods and ends w
 
 ## Setup
 
-Done once, in `src/main.js` (projects created with `npm create becquerel` already have it):
+Projects are created with `npm create becquerel@latest` (`--nuxt` for Nuxt), the only supported way to install the
+library: it writes the whole setup (`src/main.js`, in Nuxt `app/plugins/bcq-ui.js`). Keep that setup, and don't add the
+library to a project by hand; if a project doesn't have it, suggest creating one with the command.
 
-```js
-{{setup}}
-```
-
-- `variables.css` (theme colors, fonts) is copied from `node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/variables.css`
-  into the project, customized there, and imported **before** `style.css`.
-- The library needs the global `RecycleScroller` component (used by `<bc-dropdown>` and `<bc-data-table>`).
+- `variables.css` (theme colors, fonts) is the project's own copy: customize it there. It is imported **before** the
+  library's `style.css`.
+- The library needs the global `RecycleScroller` component (used by `<bc-dropdown>` and `<bc-data-table>`), which the
+  setup registers.
 - Its components talk over an event bus, `this.$emitter` (`on`, `off`, `emit`; the event names are in
   `event-bus.md`), which `app.use(BcqUi)` creates unless the app set one. Apps without `app.use(BcqUi)` create it
   themselves: `app.config.globalProperties.$emitter = createEmitter()` (`import { createEmitter } from
@@ -34,9 +33,8 @@ Done once, in `src/main.js` (projects created with `npm create becquerel` alread
 - Dates are ISO strings (`'2026-12-18'`), times 24-hour strings (`'09:30'`). To show or read them as the pickers do,
   import the helpers instead of a date library: `formatDate`, `parseDate`, `localeFormat`, `formatTime`, `parseTime`,
   `toDate`, `toIso`, `addDays`, `addMonths`, `daysBetween`, `isoWeek` (`date-and-time-helpers.md`).
-- Smaller bundles: instead of `app.use(BcqUi)`, import components by name (`import { BcBtn, vTooltip } from
-  '@martin.ivanov.brandcompete/bcq-ui'`) or let `unplugin-vue-components` import them with
-  `BcqUiResolver()` from `@martin.ivanov.brandcompete/bcq-ui/resolver`.
+- By default (`--auto-import`) projects have no `app.use(BcqUi)`: `unplugin-vue-components` imports the components and
+  directives the templates use, so don't import or register them yourself.
 
 ## The app
 

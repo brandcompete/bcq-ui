@@ -27,7 +27,7 @@ Status: **done** (3.26.0, 2026-12-18). Docs page: `/api/event-bus`, the first pa
 
 - `lib.d.ts` does not augment `ComponentCustomProperties` with `$emitter`: apps that already declare it with mitt's
   type (as the docs and the template's `env.d.ts` used to) would get "subsequent property declarations must have the
-  same type". Apps type it themselves, now with the library's `Emitter` (`public/code/bcq-ui-env-d-ts.md`, the
+  same type". Apps type it themselves, now with the library's `Emitter` (`public/code/event-bus-setup.md`, the
   template's TypeScript overlay).
 - Event names stay as they are (`bc-tooltip:show`, `bc-dropdown-hide`, ...); the list is on the docs page.
 - Every component's events table lists the bus events it listens to or emits (rows starting with an "Event bus" link and

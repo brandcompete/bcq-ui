@@ -12,7 +12,7 @@ https://bcq-ui.brandcompete.com/
 
 ## Creating a new project with BCQ
 
-The quickest way to start: [create-becquerel](https://www.npmjs.com/package/create-becquerel) scaffolds a Vue 3 + Vite project (or a Nuxt one, with `--nuxt`) with BCQ UI already installed and configured. It asks for the project name, theme (dark/light), JavaScript or TypeScript, and whether to add vue-router, axios + vue-axios and Pinia. `my-app` is the project folder; leave it out to be asked for a name.
+BCQ UI is installed by creating a project with [create-becquerel](https://www.npmjs.com/package/create-becquerel). It scaffolds a Vue 3 + Vite project (or a Nuxt one, with `--nuxt`) with BCQ UI already installed and configured. It asks for the project name, theme (dark/light), JavaScript or TypeScript, and whether to add vue-router, axios + vue-axios and Pinia. `my-app` is the project folder; leave it out to be asked for a name.
 
 ```bash
 # npm
@@ -44,7 +44,7 @@ $ yarn create becquerel my-app --ts --router --axios --pinia --theme light
 $ bun create becquerel my-app --ts --router --axios --pinia --theme light
 ```
 
-Available options: `--ts` / `--js`, `--theme dark|light`, `--layout header,left,right,footer|none`, `--router` / `--no-router`, `--axios` / `--no-axios`, `--pinia` / `--no-pinia`, `--auto-import` / `--no-auto-import`, `--install` / `--no-install`, `--git` / `--no-git`, `-f` / `--force` (empty a folder that is not empty, keeps `.git`), `-h` / `--help`.
+Available options: `--ts` / `--js`, `--theme dark|light`, `--layout header,left,right,footer|none`, `--nuxt` / `--no-nuxt` (Nuxt with server-side rendering), `--router` / `--no-router`, `--axios` / `--no-axios`, `--pinia` / `--no-pinia`, `--auto-import` / `--no-auto-import`, `--install` / `--no-install`, `--git` / `--no-git`, `-f` / `--force` (empty a folder that is not empty, keeps `.git`), `-h` / `--help`.
 
 ### How the create CLI works
 
@@ -56,63 +56,6 @@ Available options: `--ts` / `--js`, `--theme dark|light`, `--layout header,left,
 4. Adds each chosen option on top: its packages in `package.json`, its setup in `main.js`, example files (a route, a Pinia store) and a line in the hello-world page's "What's installed" list.
 5. For TypeScript, converts the result: `.js` → `.ts`, `<script lang="ts">` with `defineComponent()`, `tsconfig.json`, and a type check with `vue-tsc` before every build.
 6. Optionally installs the dependencies with the package manager you ran it with, initializes a git repository (`git init` only, no commit; skipped inside an existing repository), and prints the next steps.
-
-## Installing BCQ and adding it to a Vue project
-
-```bash
-# BCQ UI
-$ npm install --save @martin.ivanov.brandcompete/bcq-ui
-# Virtual scroller, required by <bc-dropdown />: https://www.npmjs.com/package/vue-virtual-scroller
-$ npm install --save vue-virtual-scroller
-# Material Design font: https://www.npmjs.com/package/@mdi/font, required by <bc-icon />
-$ npm install --save @mdi/font
-```
-
-Or all at once, with your package manager. Install all three packages: `main.js` below imports each of them, and pnpm (and Yarn in Plug'n'Play mode) only let a project import packages it declares itself.
-
-```bash
-$ npm i @martin.ivanov.brandcompete/bcq-ui @mdi/font vue-virtual-scroller
-$ pnpm add @martin.ivanov.brandcompete/bcq-ui @mdi/font vue-virtual-scroller
-$ yarn add @martin.ivanov.brandcompete/bcq-ui @mdi/font vue-virtual-scroller
-$ bun add @martin.ivanov.brandcompete/bcq-ui @mdi/font vue-virtual-scroller
-```
-
-// main.js
-```javascript
-// Import BCQ UI
-// Copy variables.css from 'node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/variables.css' to your 'src' folder, modify colors, etc. if needed,
-// and import it BEFORE the BCQ UI styles
-import '/your/path/to/variables.css'
-import '@martin.ivanov.brandcompete/bcq-ui/style.css'
-import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'
-// Import RecycleScroller, required by <bc-dropdown />
-import { RecycleScroller } from 'vue-virtual-scroller'
-import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
-// Import Material Design Icon font, required by <bc-icon />
-import '@mdi/font/css/materialdesignicons.css'
-
-// Register RecycleScroller globally, <bc-dropdown /> uses it as <recycle-scroller />
-app.component('RecycleScroller', RecycleScroller)
-
-// use BCQ UI; it also creates the event bus this.$emitter: this.$emitter.on(event, handler), this.$emitter.emit(event, data), etc.
-app.use(BcqUi)
-```
-
-### Smaller bundles: import only what you use
-
-`app.use(BcqUi)` registers every component, so all of them end up in the app's bundle. To ship only the components and directives your templates use, add `unplugin-vue-components` with the resolver that comes with the package (`npm create becquerel` does this with `--auto-import`) and leave out `app.use(BcqUi)`:
-
-```javascript
-// vite.config.js (npm install -D unplugin-vue-components)
-import Components from 'unplugin-vue-components/vite'
-import { BcqUiResolver } from '@martin.ivanov.brandcompete/bcq-ui/resolver'
-
-export default defineConfig({
-  plugins: [vue(), Components({ dirs: [], resolvers: [BcqUiResolver()] })]
-})
-```
-
-Or import components and directives by name and register them yourself: `import { BcBtn, vTooltip } from '@martin.ivanov.brandcompete/bcq-ui'`.
 
 ## Recommended IDE Setup
 

@@ -56,6 +56,15 @@
   flex: 0 0 auto;
 }
 
+/* as wide as the content; the sizes per screen size below win */
+
+.col-auto
+{
+  flex: 0 0 auto;
+  width: auto;
+  max-width: 100%;
+}
+
 .col-1
 {
   flex: 0 0 auto;
@@ -260,7 +269,8 @@
     width: 50%
   }
 
-  .xs\:col-6,.sm\:col-7
+  .xs\:col-6,
+  .xs\:col-7
   {
     flex: 0 0 auto;
   }
@@ -725,6 +735,178 @@
   }
 }
 
+@media screen and (min-width: 1400px)
+{
+  .xxl\:col
+  {
+    flex-grow: 1;
+    flex-basis: 0;
+  }
+
+  .xxl\:col-1,
+  .xxl\:col-fixed
+  {
+    flex: 0 0 auto;
+  }
+
+  .xxl\:col-1
+  {
+    width: 8.3333%
+  }
+
+  .xxl\:col-2
+  {
+    width: 16.6667%
+  }
+
+  .xxl\:col-2,
+  .xxl\:col-3
+  {
+    flex: 0 0 auto;
+  }
+
+  .xxl\:col-3
+  {
+    width: 25%
+  }
+
+  .xxl\:col-4
+  {
+    width: 33.3333%
+  }
+
+  .xxl\:col-4,.xxl\:col-5
+  {
+    flex: 0 0 auto;
+  }
+
+  .xxl\:col-5
+  {
+    width: 41.6667%
+  }
+
+  .xxl\:col-6
+  {
+    width: 50%
+  }
+
+  .xxl\:col-6,.xxl\:col-7
+  {
+    flex: 0 0 auto;
+  }
+
+  .xxl\:col-7
+  {
+    width: 58.3333%
+  }
+
+  .xxl\:col-8
+  {
+    width: 66.6667%
+  }
+
+  .xxl\:col-8,
+  .xxl\:col-9
+  {
+    flex: 0 0 auto;
+  }
+
+  .xxl\:col-9
+  {
+    width: 75%
+  }
+
+  .xxl\:col-10
+  {
+    width: 83.3333%
+  }
+
+  .xxl\:col-10,
+  .xxl\:col-11
+  {
+    flex: 0 0 auto;
+  }
+
+  .xxl\:col-11
+  {
+    width: 91.6667%
+  }
+
+  .xxl\:col-12
+  {
+    flex: 0 0 auto;
+    width: 100%
+  }
+}
+
+@media (max-width: 575.98px)
+{
+  .xs\:col-offset-0
+  {
+    margin-left:0 !important;
+  }
+
+  .xs\:col-offset-1
+  {
+    margin-left: 8.3333% !important;
+  }
+
+  .xs\:col-offset-2
+  {
+    margin-left: 16.6667% !important;
+  }
+
+  .xs\:col-offset-3
+  {
+    margin-left: 25% !important;
+  }
+
+  .xs\:col-offset-4
+  {
+    margin-left: 33.3333% !important;
+  }
+
+  .xs\:col-offset-5
+  {
+    margin-left: 41.6667% !important;
+  }
+
+  .xs\:col-offset-6
+  {
+    margin-left: 50% !important;
+  }
+
+  .xs\:col-offset-7
+  {
+    margin-left: 58.3333% !important;
+  }
+
+  .xs\:col-offset-8
+  {
+    margin-left: 66.6667% !important;
+  }
+
+  .xs\:col-offset-9
+  {
+    margin-left: 75% !important;
+  }
+
+  .xs\:col-offset-10
+  {
+    margin-left: 83.3333% !important;
+  }
+
+  .xs\:col-offset-11
+  {
+    margin-left: 91.6667% !important;
+  }
+
+  .xs\:col-offset-12
+  {
+    margin-left: 100% !important;
+  }
+}
+
 @media screen and (min-width: 576px)
 {
   .sm\:col-offset-0
@@ -994,6 +1176,659 @@
   .xl\:col-offset-12
   {
     margin-left: 100% !important;
+  }
+}
+
+@media screen and (min-width: 1400px)
+{
+  .xxl\:col-offset-0
+  {
+    margin-left:0 !important;
+  }
+
+  .xxl\:col-offset-1
+  {
+    margin-left: 8.3333% !important;
+  }
+
+  .xxl\:col-offset-2
+  {
+    margin-left: 16.6667% !important;
+  }
+
+  .xxl\:col-offset-3
+  {
+    margin-left: 25% !important;
+  }
+
+  .xxl\:col-offset-4
+  {
+    margin-left: 33.3333% !important;
+  }
+
+  .xxl\:col-offset-5
+  {
+    margin-left: 41.6667% !important;
+  }
+
+  .xxl\:col-offset-6
+  {
+    margin-left: 50% !important;
+  }
+
+  .xxl\:col-offset-7
+  {
+    margin-left: 58.3333% !important;
+  }
+
+  .xxl\:col-offset-8
+  {
+    margin-left: 66.6667% !important;
+  }
+
+  .xxl\:col-offset-9
+  {
+    margin-left: 75% !important;
+  }
+
+  .xxl\:col-offset-10
+  {
+    margin-left: 83.3333% !important;
+  }
+
+  .xxl\:col-offset-11
+  {
+    margin-left: 91.6667% !important;
+  }
+
+  .xxl\:col-offset-12
+  {
+    margin-left: 100% !important;
+  }
+}
+
+/* order: order-first and order-last are in flexbox.css */
+
+.order-0
+{
+  order: 0;
+}
+
+.order-1
+{
+  order: 1;
+}
+
+.order-2
+{
+  order: 2;
+}
+
+.order-3
+{
+  order: 3;
+}
+
+.order-4
+{
+  order: 4;
+}
+
+.order-5
+{
+  order: 5;
+}
+
+.order-6
+{
+  order: 6;
+}
+
+.order-7
+{
+  order: 7;
+}
+
+.order-8
+{
+  order: 8;
+}
+
+.order-9
+{
+  order: 9;
+}
+
+.order-10
+{
+  order: 10;
+}
+
+.order-11
+{
+  order: 11;
+}
+
+.order-12
+{
+  order: 12;
+}
+
+@media (max-width: 575.98px)
+{
+  .xs\:order-first
+  {
+    order: -9999 !important;
+  }
+
+  .xs\:order-0
+  {
+    order: 0 !important;
+  }
+
+  .xs\:order-1
+  {
+    order: 1 !important;
+  }
+
+  .xs\:order-2
+  {
+    order: 2 !important;
+  }
+
+  .xs\:order-3
+  {
+    order: 3 !important;
+  }
+
+  .xs\:order-4
+  {
+    order: 4 !important;
+  }
+
+  .xs\:order-5
+  {
+    order: 5 !important;
+  }
+
+  .xs\:order-6
+  {
+    order: 6 !important;
+  }
+
+  .xs\:order-7
+  {
+    order: 7 !important;
+  }
+
+  .xs\:order-8
+  {
+    order: 8 !important;
+  }
+
+  .xs\:order-9
+  {
+    order: 9 !important;
+  }
+
+  .xs\:order-10
+  {
+    order: 10 !important;
+  }
+
+  .xs\:order-11
+  {
+    order: 11 !important;
+  }
+
+  .xs\:order-12
+  {
+    order: 12 !important;
+  }
+
+  .xs\:order-last
+  {
+    order: 9999 !important;
+  }
+}
+
+@media screen and (min-width: 576px)
+{
+  .sm\:order-first
+  {
+    order: -9999 !important;
+  }
+
+  .sm\:order-0
+  {
+    order: 0 !important;
+  }
+
+  .sm\:order-1
+  {
+    order: 1 !important;
+  }
+
+  .sm\:order-2
+  {
+    order: 2 !important;
+  }
+
+  .sm\:order-3
+  {
+    order: 3 !important;
+  }
+
+  .sm\:order-4
+  {
+    order: 4 !important;
+  }
+
+  .sm\:order-5
+  {
+    order: 5 !important;
+  }
+
+  .sm\:order-6
+  {
+    order: 6 !important;
+  }
+
+  .sm\:order-7
+  {
+    order: 7 !important;
+  }
+
+  .sm\:order-8
+  {
+    order: 8 !important;
+  }
+
+  .sm\:order-9
+  {
+    order: 9 !important;
+  }
+
+  .sm\:order-10
+  {
+    order: 10 !important;
+  }
+
+  .sm\:order-11
+  {
+    order: 11 !important;
+  }
+
+  .sm\:order-12
+  {
+    order: 12 !important;
+  }
+
+  .sm\:order-last
+  {
+    order: 9999 !important;
+  }
+}
+
+@media screen and (min-width: 768px)
+{
+  .md\:order-first
+  {
+    order: -9999 !important;
+  }
+
+  .md\:order-0
+  {
+    order: 0 !important;
+  }
+
+  .md\:order-1
+  {
+    order: 1 !important;
+  }
+
+  .md\:order-2
+  {
+    order: 2 !important;
+  }
+
+  .md\:order-3
+  {
+    order: 3 !important;
+  }
+
+  .md\:order-4
+  {
+    order: 4 !important;
+  }
+
+  .md\:order-5
+  {
+    order: 5 !important;
+  }
+
+  .md\:order-6
+  {
+    order: 6 !important;
+  }
+
+  .md\:order-7
+  {
+    order: 7 !important;
+  }
+
+  .md\:order-8
+  {
+    order: 8 !important;
+  }
+
+  .md\:order-9
+  {
+    order: 9 !important;
+  }
+
+  .md\:order-10
+  {
+    order: 10 !important;
+  }
+
+  .md\:order-11
+  {
+    order: 11 !important;
+  }
+
+  .md\:order-12
+  {
+    order: 12 !important;
+  }
+
+  .md\:order-last
+  {
+    order: 9999 !important;
+  }
+}
+
+@media screen and (min-width: 992px)
+{
+  .lg\:order-first
+  {
+    order: -9999 !important;
+  }
+
+  .lg\:order-0
+  {
+    order: 0 !important;
+  }
+
+  .lg\:order-1
+  {
+    order: 1 !important;
+  }
+
+  .lg\:order-2
+  {
+    order: 2 !important;
+  }
+
+  .lg\:order-3
+  {
+    order: 3 !important;
+  }
+
+  .lg\:order-4
+  {
+    order: 4 !important;
+  }
+
+  .lg\:order-5
+  {
+    order: 5 !important;
+  }
+
+  .lg\:order-6
+  {
+    order: 6 !important;
+  }
+
+  .lg\:order-7
+  {
+    order: 7 !important;
+  }
+
+  .lg\:order-8
+  {
+    order: 8 !important;
+  }
+
+  .lg\:order-9
+  {
+    order: 9 !important;
+  }
+
+  .lg\:order-10
+  {
+    order: 10 !important;
+  }
+
+  .lg\:order-11
+  {
+    order: 11 !important;
+  }
+
+  .lg\:order-12
+  {
+    order: 12 !important;
+  }
+
+  .lg\:order-last
+  {
+    order: 9999 !important;
+  }
+}
+
+@media screen and (min-width: 1200px)
+{
+  .xl\:order-first
+  {
+    order: -9999 !important;
+  }
+
+  .xl\:order-0
+  {
+    order: 0 !important;
+  }
+
+  .xl\:order-1
+  {
+    order: 1 !important;
+  }
+
+  .xl\:order-2
+  {
+    order: 2 !important;
+  }
+
+  .xl\:order-3
+  {
+    order: 3 !important;
+  }
+
+  .xl\:order-4
+  {
+    order: 4 !important;
+  }
+
+  .xl\:order-5
+  {
+    order: 5 !important;
+  }
+
+  .xl\:order-6
+  {
+    order: 6 !important;
+  }
+
+  .xl\:order-7
+  {
+    order: 7 !important;
+  }
+
+  .xl\:order-8
+  {
+    order: 8 !important;
+  }
+
+  .xl\:order-9
+  {
+    order: 9 !important;
+  }
+
+  .xl\:order-10
+  {
+    order: 10 !important;
+  }
+
+  .xl\:order-11
+  {
+    order: 11 !important;
+  }
+
+  .xl\:order-12
+  {
+    order: 12 !important;
+  }
+
+  .xl\:order-last
+  {
+    order: 9999 !important;
+  }
+}
+
+@media screen and (min-width: 1400px)
+{
+  .xxl\:order-first
+  {
+    order: -9999 !important;
+  }
+
+  .xxl\:order-0
+  {
+    order: 0 !important;
+  }
+
+  .xxl\:order-1
+  {
+    order: 1 !important;
+  }
+
+  .xxl\:order-2
+  {
+    order: 2 !important;
+  }
+
+  .xxl\:order-3
+  {
+    order: 3 !important;
+  }
+
+  .xxl\:order-4
+  {
+    order: 4 !important;
+  }
+
+  .xxl\:order-5
+  {
+    order: 5 !important;
+  }
+
+  .xxl\:order-6
+  {
+    order: 6 !important;
+  }
+
+  .xxl\:order-7
+  {
+    order: 7 !important;
+  }
+
+  .xxl\:order-8
+  {
+    order: 8 !important;
+  }
+
+  .xxl\:order-9
+  {
+    order: 9 !important;
+  }
+
+  .xxl\:order-10
+  {
+    order: 10 !important;
+  }
+
+  .xxl\:order-11
+  {
+    order: 11 !important;
+  }
+
+  .xxl\:order-12
+  {
+    order: 12 !important;
+  }
+
+  .xxl\:order-last
+  {
+    order: 9999 !important;
+  }
+}
+
+/* hide-on: hidden on one screen size only (unlike {size}:hidden, which hides from that size up) */
+
+@media (max-width: 575.98px)
+{
+  .col-hide-xs
+  {
+    display: none !important;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 767.98px)
+{
+  .col-hide-sm
+  {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px)
+{
+  .col-hide-md
+  {
+    display: none !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px)
+{
+  .col-hide-lg
+  {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px)
+{
+  .col-hide-xl
+  {
+    display: none !important;
+  }
+}
+
+@media (min-width: 1400px)
+{
+  .col-hide-xxl
+  {
+    display: none !important;
   }
 }
 

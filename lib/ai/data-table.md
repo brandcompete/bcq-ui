@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/data-table/
 
-`bc-data-table` shows large datasets with sorting, search, column filters, row selection and expandable details. Only the rows in view are rendered, so tens of thousands stay fast; `paginated-rows` shows them page by page instead. In **server-side mode** (`load`) your API does the searching, filtering and sorting, and the table requests only the rows it shows, with pagination or while scrolling. Columns can be resized, reordered, hidden and pinned, and slots fill cells with your own content. Virtual scrolling needs `RecycleScroller` from `vue-virtual-scroller`, registered globally (see the installation code sample).
+`bc-data-table` shows large datasets with sorting, search, column filters, row selection and expandable details. Only the rows in view are rendered, so tens of thousands stay fast; `paginated-rows` shows them page by page instead. In **server-side mode** (`load`) your API does the searching, filtering and sorting, and the table requests only the rows it shows, with pagination or while scrolling. Columns can be resized, reordered, hidden and pinned, and slots fill cells with your own content. Virtual scrolling needs `RecycleScroller` from `vue-virtual-scroller`, which projects made with [create becquerel](https://bcq-ui.brandcompete.com/getting-started/quick-start/) already register.
 
 ## `<bc-data-table>`
 

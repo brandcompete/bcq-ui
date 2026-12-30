@@ -12,7 +12,7 @@
  *                                     purpose tags (the docs sidebar), components/directive and summary
  *
  * Source of truth: the docs pages (public/data/pages/**.json, checked against the components by bcq:docs-check),
- * public/data/pages-md, public/examples, public/code/bcq-ui-main-js.md and src/helpers/config.js (common values).
+ * public/data/pages-md, public/examples and src/helpers/config.js (common values).
  * Writes into lib/, so it runs at the end of npm run build:bundle (the readable pass empties lib/ first).
  * Run: npm run bcq:ai-docs
  */
@@ -186,13 +186,11 @@ function build () {
     const match = config.match(new RegExp(`${key}: \\[([^\\]]*)\\]`))
     return match ? match[1].match(/'[^']+'/g).map(value => `\`${value.slice(1, -1)}\``).join(', ') : ''
   }
-  const setup = fs.readFileSync(path.join(root, 'public/code/bcq-ui-main-js.md'), 'utf8').trim()
   const values = {
     version: pkg.version,
     site: siteUrl,
     componentCount,
     directiveCount,
-    setup,
     colors: listOf('uiColors'),
     variants: listOf('uiColorVariants'),
     sizes: listOf('sizes'),

@@ -1,0 +1,19 @@
+<bc-json-viewer
+  :data="Any"
+  :query="String"
+  :expand-depth="Number"
+  :page-size="Number"
+  :root-label="String"
+  :copyable="Boolean"
+  :show-count="Boolean"
+  :sort-keys="Boolean"
+  :wrap="Boolean"
+  :size="String"
+  :max-height="String"
+  :labels="Object"
+  @node-click="Function"
+  @toggle="Function"
+  @copy="Function"
+  @matches="Function">
+  <template #value="{ value, text, type, name, path }"></template>
+</bc-json-viewer>

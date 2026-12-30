@@ -1,0 +1,100 @@
+{
+  "meta": {
+    "pageTitle": "Countdown for Vue 3",
+    "tags": ["data"],
+    "keywords": [
+      "countdown",
+      "timer",
+      "time left",
+      "deadline",
+      "launch",
+      "sale ends",
+      "resend code",
+      "session timeout"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "mode": ["units"],
+    "modes": ["units", "clock", "text"],
+    "size": ["4xl"],
+    "sizes": ["sm", "lg", "xl", "2xl", "3xl", "4xl", "5xl"],
+    "color": ["primary"],
+    "colors": ["primary", "secondary", "success", "info", "discovery", "caution", "danger"],
+    "variant": ["soft"],
+    "variants": ["soft", "solid", "outline", "none"],
+    "locale": ["browser"],
+    "locales": ["browser", "en-US", "de-DE", "fr-FR", "pl-PL", "ar-EG", "ja-JP"],
+    "labelStyle": ["long"],
+    "labelStyles": ["long", "short", "narrow", "none"],
+    "maxUnit": ["day"],
+    "minUnit": ["second"],
+    "units": ["day", "hour", "minute", "second"],
+    "animated": true,
+    "padded": true,
+    "hideEmpty": false,
+    "paused": false,
+    "newYear": "Until New Year",
+    "ringTitle": "A Duration, in Your Own Look",
+    "ringLabel": "Session ends",
+    "pause": "Pause",
+    "resume": "Resume",
+    "restart": "Restart",
+    "resendTitle": "Inside a Button",
+    "resendText": "We have sent you a code.",
+    "resendIn": "Send again in",
+    "resend": "Send again",
+    "codeFiles": [{
+      "uri": "/code/countdown.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/countdown.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-countdown": {
+      "props": {
+        "animated": ["Boolean", false, true, "The digits roll when they change (<code>units</code> and <code>clock</code>), not with reduced motion"],
+        "color": ["String", false, "primary", "Color of the boxes"],
+        "duration": ["Number", false, "undefined", "Seconds to count down from, starting when the component appears. Wins over <code>value</code>"],
+        "hide-empty": ["Boolean", false, false, "Leaves out the units before the first one that is not 0; a clock keeps minutes and seconds"],
+        "label": ["String", false, "undefined", "Name for screen readers, e.g. <code>Sale ends in</code>"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>finished</code> (<code>Time is up</code>), announced to screen readers at the end"],
+        "label-style": ["String", false, "long", "The unit names, in the language of <code>locale</code>: <code>long</code> (days), <code>short</code>, <code>narrow</code> (d) or <code>none</code>"],
+        "locale": ["String", false, "undefined", "Language of the unit names and digits, e.g. <code>de-DE</code>; the browser's by default"],
+        "max-unit": ["String", false, "day", "The largest unit: <code>day</code>, <code>hour</code>, <code>minute</code> or <code>second</code>. It takes what the units above it would hold (49 hours)"],
+        "min-unit": ["String", false, "second", "The smallest unit, rounded up, so 0 is only shown when the time is up"],
+        "mode": ["String", false, "units", "<code>units</code>: a box with a label per unit; <code>clock</code>: 02:03:04; <code>text</code>: 2 hours, 3 minutes"],
+        "padded": ["Boolean", false, true, "Numbers with two digits (05)"],
+        "paused": ["Boolean", false, false, "Stops the countdown. A <code>duration</code> goes on where it stopped, a <code>value</code> catches up with the clock"],
+        "roundness": ["String", false, "md", "Roundness of the boxes"],
+        "separator": ["String", false, ":", "Between the numbers of a <code>clock</code>"],
+        "size": ["String", false, "undefined", "Font size of the numbers: <code>3xl</code> by default for <code>units</code>, the size of the text around it for <code>clock</code> and <code>text</code>"],
+        "value": ["String | Number | Date", false, "undefined", "The moment to count down to: a <code>Date</code>, a timestamp or an ISO string. A date without a time is midnight where the visitor is"],
+        "variant": ["String", false, "soft", "Look of the boxes, e.g. <code>solid</code>, <code>outline</code>, or <code>none</code> for plain numbers"]
+      },
+      "slots": {
+        "default": ["Your own look. Scope: <code>{ days, hours, minutes, seconds, remaining, progress, text, finished }</code>; <code>remaining</code> is in milliseconds, <code>progress</code> goes from 1 to 0 (only with <code>duration</code>)"],
+        "finished": ["Shown instead when the time is up, also when it was up from the start"]
+      },
+      "events": {
+        "finish": ["undefined", "The time is up. Not emitted when <code>value</code> was already past"],
+        "tick": ["Object", "The shown time changed; the same object as the scope of the default slot"]
+      },
+      "methods": {
+        "restart()": ["undefined", "Starts a <code>duration</code> again from its beginning"]
+      }
+    }
+  }
+}

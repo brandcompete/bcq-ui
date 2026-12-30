@@ -1,4 +1,5 @@
 <bc-grid
+  :cols="Number | String | Object"
   :fill="Boolean"
   :gutter="Number | String"
   :align="String"
@@ -7,13 +8,17 @@
   :wrap="Boolean">
   <bc-grid-col 
     v-for="col in cols" 
-    :span="Number"
+    :span="Number | String"
+    :align="String"
     :fixed="Boolean"
-    :offset="Number"
+    :hide-on="Array | String"
+    :offset="Number | Object"
+    :order="Number | String | Object"
     :xs="Number"
     :sm="Number"
     :md="Number"
     :lg="Number"
     :xl="Number"
+    :xxl="Number"
     :width="String">Column content</bc-grid-col>
 </bc-grid>

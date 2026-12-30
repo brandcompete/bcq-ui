@@ -14,7 +14,7 @@ export default {
   name: 'PageExample',
   data () {
     return {
-      command: 'npm install @martin.ivanov.brandcompete/bcq-ui',
+      command: 'npm create becquerel@latest my-app',
       message: 'Hello from bc-copy-btn',
       status: 'Nothing copied yet'
     }

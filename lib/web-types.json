@@ -5483,12 +5483,152 @@
           ]
         },
         {
+          "name": "BcCountdown",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcCountdown"
+          },
+          "description": "Shows the time left until a date, or counts down a number of seconds, for launches, sales, deadlines, session timeouts and \"send again\" buttons. It comes as boxes, a clock or plain text, with the unit names in the visitor's language, and the default slot lets you build your own look, such as a ring. It follows the clock, so it stays right in background tabs. Screen readers can read the time at any moment and are told when it is up. For \"3 minutes ago\", see <a href=\"https://bcq-ui.brandcompete.com/ui/relative-time/\">relative time</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/countdown/",
+          "props": [
+            {
+              "name": "animated",
+              "type": "boolean",
+              "default": "true",
+              "description": "The digits roll when they change (<code>units</code> and <code>clock</code>), not with reduced motion"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "Color of the boxes"
+            },
+            {
+              "name": "duration",
+              "type": "number",
+              "description": "Seconds to count down from, starting when the component appears. Wins over <code>value</code>"
+            },
+            {
+              "name": "hide-empty",
+              "type": "boolean",
+              "default": "false",
+              "description": "Leaves out the units before the first one that is not 0; a clock keeps minutes and seconds"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "Name for screen readers, e.g. <code>Sale ends in</code>"
+            },
+            {
+              "name": "label-style",
+              "type": "string",
+              "default": "'long'",
+              "description": "The unit names, in the language of <code>locale</code>: <code>long</code> (days), <code>short</code>, <code>narrow</code> (d) or <code>none</code>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>finished</code> (<code>Time is up</code>), announced to screen readers at the end"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "Language of the unit names and digits, e.g. <code>de-DE</code>; the browser's by default"
+            },
+            {
+              "name": "max-unit",
+              "type": "string",
+              "default": "'day'",
+              "description": "The largest unit: <code>day</code>, <code>hour</code>, <code>minute</code> or <code>second</code>. It takes what the units above it would hold (49 hours)"
+            },
+            {
+              "name": "min-unit",
+              "type": "string",
+              "default": "'second'",
+              "description": "The smallest unit, rounded up, so 0 is only shown when the time is up"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "default": "'units'",
+              "description": "<code>units</code>: a box with a label per unit; <code>clock</code>: 02:03:04; <code>text</code>: 2 hours, 3 minutes"
+            },
+            {
+              "name": "padded",
+              "type": "boolean",
+              "default": "true",
+              "description": "Numbers with two digits (05)"
+            },
+            {
+              "name": "paused",
+              "type": "boolean",
+              "default": "false",
+              "description": "Stops the countdown. A <code>duration</code> goes on where it stopped, a <code>value</code> catches up with the clock"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "Roundness of the boxes"
+            },
+            {
+              "name": "separator",
+              "type": "string",
+              "default": "':'",
+              "description": "Between the numbers of a <code>clock</code>"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "description": "Font size of the numbers: <code>3xl</code> by default for <code>units</code>, the size of the text around it for <code>clock</code> and <code>text</code>"
+            },
+            {
+              "name": "value",
+              "type": [
+                "string",
+                "number",
+                "Date"
+              ],
+              "description": "The moment to count down to: a <code>Date</code>, a timestamp or an ISO string. A date without a time is midnight where the visitor is"
+            },
+            {
+              "name": "variant",
+              "type": "string",
+              "default": "'soft'",
+              "description": "Look of the boxes, e.g. <code>solid</code>, <code>outline</code>, or <code>none</code> for plain numbers"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "finish",
+                "description": "The time is up. Not emitted when <code>value</code> was already past"
+              },
+              {
+                "name": "tick",
+                "description": "The shown time changed; the same object as the scope of the default slot"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "finished",
+              "description": "Shown instead when the time is up, also when it was up from the start"
+            },
+            {
+              "name": "default",
+              "description": "Your own look. Scope: <code>{ days, hours, minutes, seconds, remaining, progress, text, finished }</code>; <code>remaining</code> is in milliseconds, <code>progress</code> goes from 1 to 0 (only with <code>duration</code>)"
+            }
+          ]
+        },
+        {
           "name": "BcDataTable",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcDataTable"
           },
-          "description": "<code>bc-data-table</code> shows large datasets with sorting, search, column filters, row selection and expandable details. Only the rows in view are rendered, so tens of thousands stay fast; <code>paginated-rows</code> shows them page by page instead. In <strong>server-side mode</strong> (<code>load</code>) your API does the searching, filtering and sorting, and the table requests only the rows it shows, with pagination or while scrolling. Columns can be resized, reordered, hidden and pinned, and slots fill cells with your own content. Virtual scrolling needs <code>RecycleScroller</code> from <code>vue-virtual-scroller</code>, registered globally (see the installation code sample).",
+          "description": "<code>bc-data-table</code> shows large datasets with sorting, search, column filters, row selection and expandable details. Only the rows in view are rendered, so tens of thousands stay fast; <code>paginated-rows</code> shows them page by page instead. In <strong>server-side mode</strong> (<code>load</code>) your API does the searching, filtering and sorting, and the table requests only the rows it shows, with pagination or while scrolling. Columns can be resized, reordered, hidden and pinned, and slots fill cells with your own content. Virtual scrolling needs <code>RecycleScroller</code> from <code>vue-virtual-scroller</code>, which projects made with <a href=\"https://bcq-ui.brandcompete.com/getting-started/quick-start/\">create becquerel</a> already register.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/data-table/",
           "props": [
             {
@@ -6900,6 +7040,158 @@
           ]
         },
         {
+          "name": "BcDiffViewer",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcDiffViewer"
+          },
+          "description": "Shows what changed between two texts or two objects, for audit logs, version histories and reviews before saving. The versions stand side by side or in one column (`mode`), and in narrow places always in one. Changed words are marked inside their lines, and long unchanged stretches are folded behind a button. Objects are compared as formatted JSON. For a single value, see the <a href=\"https://bcq-ui.brandcompete.com/ui/json-viewer/\">JSON viewer</a>. The comparison runs in the browser, without other packages.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/diff-viewer/",
+          "props": [
+            {
+              "name": "added-color",
+              "type": "string",
+              "default": "'success'",
+              "description": "Color of the added lines, e.g. <code>info</code> with a <code>removed-color</code> of <code>caution</code>, which are easier to tell apart than green and red"
+            },
+            {
+              "name": "after",
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "any[]",
+                "Record<string, any>"
+              ],
+              "default": "''",
+              "description": "The new version. Anything but a string is compared as formatted JSON"
+            },
+            {
+              "name": "after-label",
+              "type": "string",
+              "description": "Name of the new version in the header"
+            },
+            {
+              "name": "before",
+              "type": [
+                "string",
+                "number",
+                "boolean",
+                "any[]",
+                "Record<string, any>"
+              ],
+              "default": "''",
+              "description": "The old version, like <code>after</code>"
+            },
+            {
+              "name": "before-label",
+              "type": "string",
+              "description": "Name of the old version in the header"
+            },
+            {
+              "name": "context",
+              "type": "number",
+              "default": "3",
+              "description": "Unchanged lines shown before and after a change; longer stretches are folded behind a button. <code>Infinity</code> shows every line"
+            },
+            {
+              "name": "ignore-whitespace",
+              "type": "boolean",
+              "default": "false",
+              "description": "Lines differing only in spaces and tabs are not a change"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>region</code>, <code>before</code>, <code>after</code>, <code>lineBefore</code>, <code>lineAfter</code>, <code>content</code>, <code>added</code>, <code>removed</code>, <code>empty</code>, <code>stats(added, removed)</code> and <code>unchanged(count)</code>"
+            },
+            {
+              "name": "line-numbers",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the line numbers of both versions"
+            },
+            {
+              "name": "max-height",
+              "type": "string",
+              "description": "Scrolls when higher, e.g. <code>400px</code>"
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "default": "'split'",
+              "description": "<code>split</code>: the versions side by side; <code>unified</code>: below each other in one column"
+            },
+            {
+              "name": "removed-color",
+              "type": "string",
+              "default": "'danger'",
+              "description": "Color of the removed lines"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "Roundness of the border"
+            },
+            {
+              "name": "show-stats",
+              "type": "boolean",
+              "default": "true",
+              "description": "The numbers of added and removed lines in the header"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size"
+            },
+            {
+              "name": "sort-keys",
+              "type": "boolean",
+              "default": "false",
+              "description": "Objects only: a different order of the keys is not a change"
+            },
+            {
+              "name": "unify-below",
+              "type": "number",
+              "default": "600",
+              "description": "When the component is narrower than this (in pixels), <code>split</code> is shown as <code>unified</code>; <code>0</code> never"
+            },
+            {
+              "name": "word-diff",
+              "type": "boolean",
+              "default": "true",
+              "description": "Marks the changed words inside a changed line"
+            },
+            {
+              "name": "wrap",
+              "type": "boolean",
+              "default": "true",
+              "description": "Wraps long lines; <code>false</code> scrolls sideways"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "unfold",
+                "description": "Folded lines were shown: the length of the unchanged stretch"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "header",
+              "description": "Content of the header. Scope: <code>{ added, removed }</code>, the numbers of lines"
+            },
+            {
+              "name": "empty",
+              "description": "Shown when there are no differences"
+            }
+          ]
+        },
+        {
           "name": "BcDivider",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -7897,7 +8189,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcGrid"
           },
-          "description": "Our grid system is based on 12-column layout by 4 breakpoints, each one with another 12 columns. This creates visual consistency between layouts, while allowing flexibility across a wide variety of designs.",
+          "description": "Our grid system is based on 12-column layout with 6 screen sizes, each one with another 12 columns. This creates visual consistency between layouts, while allowing flexibility across a wide variety of designs.",
           "doc-url": "https://bcq-ui.brandcompete.com/content/grid/",
           "props": [
             {
@@ -7906,10 +8198,19 @@
               "description": "Vertical alignment of the columns in a row: <code>start</code>, <code>center</code>, <code>end</code>, <code>stretch</code> or <code>baseline</code>. E.g. <code>end</code> lines up a checkbox with the fields of the dropdowns next to it"
             },
             {
+              "name": "cols",
+              "type": [
+                "number",
+                "string",
+                "Record<string, any>"
+              ],
+              "description": "The size of every <code>bc-grid-col</code> in the grid: <code>1</code> to <code>12</code>, <code>auto</code> (as wide as the content), or a size per screen size, e.g. <code>{ xs: 12, sm: 6, xl: 4 }</code>. A column's own <code>xs</code> to <code>xxl</code> win for that screen size; a column with its own <code>span</code> or <code>fixed</code> ignores it"
+            },
+            {
               "name": "fill",
               "type": "boolean",
               "default": "false",
-              "description": "The columns share the row equally and fill it, whatever their own sizes (<code>span</code>, <code>xl</code> to <code>xs</code>), on every screen size"
+              "description": "The columns share the row equally and fill it, whatever their own sizes (<code>span</code>, <code>xxl</code> to <code>xs</code>), on every screen size"
             },
             {
               "name": "gutter",
@@ -7950,14 +8251,27 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcGridCol"
           },
-          "description": "Our grid system is based on 12-column layout by 4 breakpoints, each one with another 12 columns. This creates visual consistency between layouts, while allowing flexibility across a wide variety of designs.",
+          "description": "Our grid system is based on 12-column layout with 6 screen sizes, each one with another 12 columns. This creates visual consistency between layouts, while allowing flexibility across a wide variety of designs.",
           "doc-url": "https://bcq-ui.brandcompete.com/content/grid/",
           "props": [
+            {
+              "name": "align",
+              "type": "string",
+              "description": "Vertical alignment of this column in its row, over the grid's <code>align</code>: <code>start</code>, <code>center</code>, <code>end</code>, <code>stretch</code>, <code>baseline</code> or <code>auto</code>"
+            },
             {
               "name": "fixed",
               "type": "boolean",
               "default": "false",
               "description": "Fixed width. Use with the <code>width</code> prop"
+            },
+            {
+              "name": "hide-on",
+              "type": [
+                "any[]",
+                "string"
+              ],
+              "description": "Hides the column on the given screen sizes, and only on those: <code>hide-on=\"xs\"</code> or <code>:hide-on=\"['xs', 'sm']\"</code>"
             },
             {
               "name": "lg",
@@ -7971,9 +8285,21 @@
             },
             {
               "name": "offset",
-              "type": "number",
+              "type": [
+                "number",
+                "Record<string, any>"
+              ],
               "default": "0",
-              "description": "Column offset. Value must be between <code>0</code> and <code>12</code>"
+              "description": "Column offset, <code>0</code> to <code>12</code>, or one per screen size, e.g. <code>{ md: 2, xl: 0 }</code>"
+            },
+            {
+              "name": "order",
+              "type": [
+                "number",
+                "string",
+                "Record<string, any>"
+              ],
+              "description": "Position in the row: <code>0</code> to <code>12</code>, <code>first</code> or <code>last</code>, or one per screen size, e.g. <code>{ xs: 'first' }</code>. Columns without it have <code>0</code>. Only the look changes: the keyboard and screen readers keep the order of the markup"
             },
             {
               "name": "sm",
@@ -7986,7 +8312,7 @@
                 "string",
                 "number"
               ],
-              "description": "Column span, value must be between <code>1</code> and <code>12</code>"
+              "description": "Column span, <code>1</code> to <code>12</code>, or <code>auto</code>: as wide as the content"
             },
             {
               "name": "width",
@@ -8000,7 +8326,13 @@
             },
             {
               "name": "xs",
-              "type": "number"
+              "type": "number",
+              "description": "Column span on phones only, <code>max-width: 575.98px</code>. Value must be between <code>1</code> and <code>12</code>"
+            },
+            {
+              "name": "xxl",
+              "type": "number",
+              "description": "Column span in <code>min-width: 1400px</code>. Value must be between <code>1</code> and <code>12</code>"
             }
           ],
           "slots": [
@@ -8376,6 +8708,154 @@
           ]
         },
         {
+          "name": "BcImageCropper",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcImageCropper"
+          },
+          "description": "Cuts a photo to a fixed ratio or a free one, for avatars, covers and product images. The frame stays in place and the image moves under it: drag it, zoom with the slider, the wheel or two fingers, and rotate, straighten or mirror it. The keyboard works too. You get the result as a file, for example for <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">bc-upload</a>, or only the numbers (`v-model:crop`) to cut on your server or to restore later. The image never leaves the browser.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/image-cropper/",
+          "props": [
+            {
+              "name": "aspect-ratio",
+              "type": [
+                "number",
+                "string"
+              ],
+              "default": "1",
+              "description": "Width divided by height, e.g. <code>16 / 9</code>, or <code>'free'</code> for a frame that can be resized"
+            },
+            {
+              "name": "background",
+              "type": "string",
+              "default": "'#ffffff'",
+              "description": "Color behind transparent images when <code>format</code> is <code>jpeg</code>"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "Color of the sliders and buttons"
+            },
+            {
+              "name": "controls",
+              "type": "boolean",
+              "default": "true",
+              "description": "The zoom slider and the buttons to rotate, mirror and reset"
+            },
+            {
+              "name": "crop",
+              "type": "Record<string, any>",
+              "description": "What is cut out, in pixels of the original: <code>{ x, y, width, height, rotation, flipped }</code>. To cut on a server, mirror first (<code>flipped</code>), then rotate clockwise (<code>rotation</code>, in degrees), then extract the rectangle. Photos from phones often store their rotation in the file (EXIF), which the browser applies before the crop: the server has to apply it first too. Set it to restore a saved crop; with another ratio than <code>aspect-ratio</code> its width counts"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "downloadable",
+              "type": "boolean",
+              "default": "false",
+              "description": "A button in the controls that saves the cropped image on the visitor's device"
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "default": "'jpeg'",
+              "description": "Format of the exported image: <code>jpeg</code>, <code>png</code> or <code>webp</code> (a browser that can not write <code>webp</code> gives <code>png</code>)"
+            },
+            {
+              "name": "grid",
+              "type": "boolean",
+              "default": "false",
+              "description": "Lines at the thirds of the frame"
+            },
+            {
+              "name": "height",
+              "type": "string",
+              "default": "'320px'",
+              "description": "Height of the area the image is moved in"
+            },
+            {
+              "name": "image",
+              "type": [
+                "string",
+                "Record<string, any>"
+              ],
+              "description": "The image: a URL, or a <code>File</code> or <code>Blob</code>, e.g. from <a href=\"https://bcq-ui.brandcompete.com/forms/upload/\">bc-upload</a>. An image of another site must allow it (CORS), otherwise it fails to load"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>stage</code>, <code>help</code>, <code>helpFree</code>, <code>controls</code>, <code>zoom</code>, <code>straighten</code>, <code>rotateLeft</code>, <code>rotateRight</code>, <code>flip</code>, <code>reset</code>, <code>download</code>, <code>empty</code> and <code>failed</code>"
+            },
+            {
+              "name": "max-zoom",
+              "type": "number",
+              "default": "4",
+              "description": "The largest zoom; 1 is where the image just covers the frame"
+            },
+            {
+              "name": "output-width",
+              "type": "number",
+              "description": "Width of the exported image in pixels, the height follows from the ratio. By default the pixels of the original, at most 4096 on the longer side"
+            },
+            {
+              "name": "quality",
+              "type": "number",
+              "default": "0.9",
+              "description": "Quality of <code>jpeg</code> and <code>webp</code>, from 0 to 1"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "Roundness of the area"
+            },
+            {
+              "name": "shape",
+              "type": "string",
+              "default": "'rect'",
+              "description": "<code>rect</code> or <code>circle</code>: the look of the frame. The exported image is always a rectangle, so show avatars with <code>border-radius</code>"
+            },
+            {
+              "name": "straighten",
+              "type": "boolean",
+              "default": "false",
+              "description": "A second slider turning the image by up to 45 degrees"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "error",
+                "description": "The image could not be loaded"
+              },
+              {
+                "name": "load",
+                "description": "The image is ready: <code>{ width, height }</code>, its own size"
+              },
+              {
+                "name": "update:crop",
+                "description": "The crop changed, also while dragging: <code>{ x, y, width, height, rotation, flipped }</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "empty",
+              "description": "Shown without an <code>image</code>"
+            },
+            {
+              "name": "controls",
+              "description": "More buttons after the built-in ones"
+            }
+          ]
+        },
+        {
           "name": "BcInlineEdit",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -8565,6 +9045,105 @@
               "description": "The text when not editing, e.g. a formatted value; no links or buttons, since it is inside a button. Slot props: <code>value</code> and <code>empty</code>"
             }
           ]
+        },
+        {
+          "name": "BcJsonViewer",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcJsonViewer"
+          },
+          "description": "Shows an object, an array or any other JSON value as a tree you can fold, for API responses, webhook payloads, log entries and settings. `query` marks matching keys and values and opens the way to them. Values can be copied from each row, long lists are shown in steps (`page-size`), and the `value` slot shows dates or links your way. The keyboard works as in a file tree, and screen readers announce the levels. To compare two versions, see the <a href=\"https://bcq-ui.brandcompete.com/ui/diff-viewer/\">diff viewer</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/json-viewer/",
+          "props": [
+            {
+              "name": "copyable",
+              "type": "boolean",
+              "default": "true",
+              "description": "A copy button in the row under the pointer or with the focus, and <code>Ctrl</code>/<code>Cmd</code> + <code>C</code> on a focused row. An object or array is copied as formatted JSON, a string without its quotes"
+            },
+            {
+              "name": "data",
+              "description": "The value to show: an object, an array or any other JSON value. A string is shown as a string: parse JSON text first (<code>JSON.parse()</code>)"
+            },
+            {
+              "name": "expand-depth",
+              "type": "number",
+              "default": "1",
+              "description": "Levels open at first: <code>0</code> none, <code>1</code> the root, <code>Infinity</code> all. Changing it resets what the user has opened and closed"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>tree</code> (the name for screen readers; an <code>aria-label</code> wins), <code>copy</code>, <code>copied</code>, <code>failed</code>, <code>circular</code>, <code>count(count, type)</code> and <code>more(next, remaining)</code>"
+            },
+            {
+              "name": "max-height",
+              "type": "string",
+              "description": "Scrolls when higher, e.g. <code>400px</code>"
+            },
+            {
+              "name": "page-size",
+              "type": "number",
+              "default": "100",
+              "description": "Entries shown at once per object or array; a row below them shows the next ones"
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "default": "''",
+              "description": "Marks the keys and values containing it (upper and lower case are the same) and opens the way to them"
+            },
+            {
+              "name": "root-label",
+              "type": "string",
+              "description": "Name shown before the root, e.g. <code>response</code>"
+            },
+            {
+              "name": "show-count",
+              "type": "boolean",
+              "default": "true",
+              "description": "The number of items or keys of closed arrays and objects"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size"
+            },
+            {
+              "name": "sort-keys",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the keys of objects in alphabetical order"
+            },
+            {
+              "name": "wrap",
+              "type": "boolean",
+              "default": "true",
+              "description": "Wraps long values; <code>false</code> scrolls sideways"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "copy",
+                "description": "A value was copied: <code>{ name, value, type, path, pathText, text }</code>"
+              },
+              {
+                "name": "matches",
+                "description": "The number of matches of <code>query</code> changed"
+              },
+              {
+                "name": "node-click",
+                "description": "A row was clicked or activated with <code>Enter</code> or <code>Space</code>: <code>{ name, value, type, path, pathText, $event }</code>, e.g. <code>['users', 0, 'name']</code> and <code>users[0].name</code>"
+              },
+              {
+                "name": "toggle",
+                "description": "A row was opened or closed: <code>{ name, value, type, path, pathText, open }</code>"
+              }
+            ]
+          }
         },
         {
           "name": "BcKbd",

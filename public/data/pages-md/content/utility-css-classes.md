@@ -5,7 +5,7 @@ consistency and predictable behavior. This approach reduces the need for custom 
 language across all apps built with the library.
 
 The responsive section shows the <code>md:</code> classes; each one also exists for <code>xs:</code> (phones only),
-<code>sm:</code>, <code>lg:</code> and <code>xl:</code> (from that screen size up, the breakpoints of the
+<code>sm:</code>, <code>lg:</code>, <code>xl:</code> and <code>xxl:</code> (from that screen size up, the breakpoints of the
 <a href="/content/grid" v-link>grid</a>). They override the plain classes, e.g. <code>['hidden', 'md:flex']</code> or
 <code>['mt-4', 'md:mt-0']</code>.
 

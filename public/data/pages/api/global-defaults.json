@@ -13,13 +13,13 @@
     "roundness": ["none", "xs", "sm", "md", "lg", "xl", "full"],
     "sizes": ["xs", "sm", "md", "lg"],
     "codeFiles": [{
-      "uri": "/code/global-defaults.md",
-      "title": "global-defaults",
+      "uri": "/code/global-defaults-auto-import.md",
+      "title": "global-defaults-auto-import",
       "language": "javascript",
       "margin": ["mb-4"]
     }, {
-      "uri": "/code/global-defaults-auto-import.md",
-      "title": "global-defaults-auto-import",
+      "uri": "/code/global-defaults.md",
+      "title": "global-defaults",
       "language": "javascript",
       "margin": ["mb-4"]
     }, {

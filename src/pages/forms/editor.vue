@@ -159,7 +159,7 @@ export default {
       return json.replace(/"__function_(\d+)__"/g, (match, index) => functions[parseInt(index, 10)])
     },
     onUpdateValue ($event) {
-      this.log('@update:value', 'bc-editor', this.htmlToEntity($event))
+      this.log('@update:value', 'bc-editor', $event)
     },
     // the image library: a list from the server (here: some of this site's thumbnails, after a short wait)
     loadImages () {

@@ -5,7 +5,7 @@ pre-render static pages, from version 3.40.0 on.
 
 ## Nuxt
 
-A new project with everything below already set up:
+Create a project with <code>--nuxt</code>, and everything is set up:
 
 ```bash
 npm create becquerel@latest my-app -- --nuxt
@@ -15,85 +15,10 @@ On the first start Nuxt asks in the terminal whether it may collect anonymous us
 
 The <a href="/getting-started/project-configurator" v-link>project configurator</a> builds this command with more options.
 
-In an existing Nuxt project there is no module to install: a plugin and a few style sheets are enough. Add the packages:
-
-```bash
-npm install @martin.ivanov.brandcompete/bcq-ui vue-virtual-scroller @mdi/font
-```
-
-Copy <code>node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/variables.css</code> to
-<code>app/assets/css/variables.css</code>, change its colors and fonts if needed, and list the style sheets in
-<code>nuxt.config.ts</code>, the variables before the library's styles:
-
-```js
-export default defineNuxtConfig({
-  css: [
-    '~/assets/css/variables.css',
-    '@martin.ivanov.brandcompete/bcq-ui/style.css',
-    '@mdi/font/css/materialdesignicons.css',
-    'vue-virtual-scroller/dist/vue-virtual-scroller.css'
-  ]
-})
-```
-
-Register the library in <code>app/plugins/bcq-ui.js</code>. The plugin must run on the server too, so don't name it
-<code>bcq-ui.client.js</code>:
-
-```js
-import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'
-import { RecycleScroller } from 'vue-virtual-scroller'
-
-export default defineNuxtPlugin(nuxtApp => {
-  // used by <bc-dropdown> and <bc-data-table>
-  nuxtApp.vueApp.component('RecycleScroller', RecycleScroller)
-  nuxtApp.vueApp.use(BcqUi, { locale: 'en-US' })
-})
-```
-
-Then wrap the pages in <code>&lt;bc-app&gt;</code> in <code>app/app.vue</code>:
-
-```html
-<template>
-  <bc-app :dark="true">
-    <NuxtPage />
-  </bc-app>
-</template>
-```
-
-Nuxt 3 projects work the same way, without the <code>app/</code> folder in these paths.
-
-### Importing only what you use
-
-With <code>unplugin-vue-components</code>, the components and directives in your templates import themselves, and the
-rest of the library stays out of the bundle. Install it with <code>npm install -D unplugin-vue-components</code> and add
-it to <code>nuxt.config.ts</code>:
-
-```js
-import { BcqUiResolver } from '@martin.ivanov.brandcompete/bcq-ui/resolver'
-
-export default defineNuxtConfig({
-  modules: [
-    // dirs: [] leaves your own components to Nuxt
-    ['unplugin-vue-components/nuxt', { dirs: [], dts: false, resolvers: [BcqUiResolver()] }]
-  ],
-  css: [/* as above */]
-})
-```
-
-The plugin then sets up only what the components share:
-
-```js
-import { BcqDefaults, createBcqApi, createEmitter } from '@martin.ivanov.brandcompete/bcq-ui'
-import { RecycleScroller } from 'vue-virtual-scroller'
-
-export default defineNuxtPlugin(nuxtApp => {
-  const app = nuxtApp.vueApp
-  app.component('RecycleScroller', RecycleScroller)
-  app.config.globalProperties.$emitter = createEmitter()
-  app.config.globalProperties.$bcq = createBcqApi(app)
-  app.use(BcqDefaults, { locale: 'en-US' })
-})
-```
+The library is registered in <code>app/plugins/bcq-ui.js</code>, which runs on the server too. Pass it the options of
+<a href="/api/global-defaults" v-link>global defaults</a> there, such as the <code>locale</code>. The colors and fonts are in
+<code>app/assets/css/variables.css</code>. By default only the components your
+templates use end up in the bundle; <code>--no-auto-import</code> registers all of them.
 
 ### Links
 
@@ -145,7 +70,7 @@ Colors changed directly in <code>variables.css</code> need nothing else.
 Hydration expects the browser to render exactly what the server sent. These values can differ between the two:
 
 - **Language**: without a <code>locale</code>, dates and times follow the server's language first and the visitor's after.
-  Set it for the whole app, as above, or per component (see <a href="/api/global-defaults" v-link>global defaults</a>).
+  Set it for the whole app in <code>app/plugins/bcq-ui.js</code>, or per component (see <a href="/api/global-defaults" v-link>global defaults</a>).
 - **Screen width**: a server doesn't know it. Set <code>floating-sidebars</code>, an <code>expanded</code> sidebar and
   similar props in <code>mounted</code> when they depend on it, or use the responsive
   <a href="/content/utility-css-classes" v-link>utility classes</a>.
@@ -176,19 +101,18 @@ handlers or <code>mounted</code>, not while rendering.
 
 ## Without Nuxt
 
-With Vue's server renderer, create the app in one function used by both sides. Every request needs an app of its own:
+To render a Vue 3 + Vite project from <code>create becquerel</code> with Vue's server renderer, move what its
+<code>src/main.js</code> does into a function used by both sides. Every request needs an app of its own:
 
 ```js
 // app.js
 import { createSSRApp } from 'vue'
-import { RecycleScroller } from 'vue-virtual-scroller'
-import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'
 import App from './App.vue'
+// ... and the library's imports from main.js
 
 export function createApp () {
   const app = createSSRApp(App)
-  app.component('RecycleScroller', RecycleScroller)
-  app.use(BcqUi, { locale: 'en-US' })
+  // ... everything main.js does with app, except mounting it
   return app
 }
 
@@ -200,8 +124,7 @@ renderToString(createApp()).then(html => { /* put it into <div id="app"> */ })
 createApp().mount('#app')
 ```
 
-Import the style sheets in the browser's entry file, as in the <a href="/getting-started/quick-start" v-link>quick
-start</a>, and link the built CSS in the page the server sends.
+Leave the style sheet imports of <code>main.js</code> in the browser's entry file, and link the built CSS in the page the server sends.
 
 ## Troubleshooting
 

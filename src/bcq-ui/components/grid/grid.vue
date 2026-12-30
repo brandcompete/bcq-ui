@@ -5,12 +5,19 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import { inRange, isPerSize } from './sizes'
 
 export default {
   name: 'BcGrid',
   mixins: [
     methods
   ],
+  // the columns read cols from their nearest grid
+  provide () {
+    return {
+      bcGrid: this
+    }
+  },
   data () {
     return {
       baseCss: this.componentBaseCss('grid')
@@ -42,6 +49,14 @@ export default {
       validator: value => {
         return ['start', 'center', 'end', 'stretch', 'baseline'].includes(value)
       }
+    },
+    cols: {
+      type: [
+        Number,
+        String,
+        Object
+      ],
+      validator: value => value === 'auto' || isPerSize(value, inRange)
     },
     fill: {
       type: Boolean,

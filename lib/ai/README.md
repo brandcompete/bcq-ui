@@ -1,37 +1,20 @@
 # Becquerel UI 3.41.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 152 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 156 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
 
 ## Setup
 
-Done once, in `src/main.js` (projects created with `npm create becquerel` already have it):
+Projects are created with `npm create becquerel@latest` (`--nuxt` for Nuxt), the only supported way to install the
+library: it writes the whole setup (`src/main.js`, in Nuxt `app/plugins/bcq-ui.js`). Keep that setup, and don't add the
+library to a project by hand; if a project doesn't have it, suggest creating one with the command.
 
-```js
-// Import BCQ UI
-// Copy variables.css from 'node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/variables.css' to your 'src' folder, modify colors, etc. if needed,
-// and import it BEFORE the BCQ UI styles
-import '/your/path/to/variables.css'
-import '@martin.ivanov.brandcompete/bcq-ui/style.css'
-import BcqUi from '@martin.ivanov.brandcompete/bcq-ui'
-// Import RecycleScroller, required by <bc-dropdown /> and <bc-data-table />
-import { RecycleScroller } from 'vue-virtual-scroller'
-import 'vue-virtual-scroller/dist/vue-virtual-scroller.css'
-// Import Material Design Icon font, required by <bc-icon />
-import '@mdi/font/css/materialdesignicons.css'
-
-// Register RecycleScroller globally, <bc-dropdown /> and <bc-data-table /> use it as <recycle-scroller />
-app.component('RecycleScroller', RecycleScroller)
-
-// use BCQ UI; it also creates the event bus this.$emitter: this.$emitter.on(event, handler), this.$emitter.emit(event, data), etc.
-app.use(BcqUi)
-```
-
-- `variables.css` (theme colors, fonts) is copied from `node_modules/@martin.ivanov.brandcompete/bcq-ui/lib/variables.css`
-  into the project, customized there, and imported **before** `style.css`.
-- The library needs the global `RecycleScroller` component (used by `<bc-dropdown>` and `<bc-data-table>`).
+- `variables.css` (theme colors, fonts) is the project's own copy: customize it there. It is imported **before** the
+  library's `style.css`.
+- The library needs the global `RecycleScroller` component (used by `<bc-dropdown>` and `<bc-data-table>`), which the
+  setup registers.
 - Its components talk over an event bus, `this.$emitter` (`on`, `off`, `emit`; the event names are in
   `event-bus.md`), which `app.use(BcqUi)` creates unless the app set one. Apps without `app.use(BcqUi)` create it
   themselves: `app.config.globalProperties.$emitter = createEmitter()` (`import { createEmitter } from
@@ -50,9 +33,8 @@ app.use(BcqUi)
 - Dates are ISO strings (`'2026-12-18'`), times 24-hour strings (`'09:30'`). To show or read them as the pickers do,
   import the helpers instead of a date library: `formatDate`, `parseDate`, `localeFormat`, `formatTime`, `parseTime`,
   `toDate`, `toIso`, `addDays`, `addMonths`, `daysBetween`, `isoWeek` (`date-and-time-helpers.md`).
-- Smaller bundles: instead of `app.use(BcqUi)`, import components by name (`import { BcBtn, vTooltip } from
-  '@martin.ivanov.brandcompete/bcq-ui'`) or let `unplugin-vue-components` import them with
-  `BcqUiResolver()` from `@martin.ivanov.brandcompete/bcq-ui/resolver`.
+- By default (`--auto-import`) projects have no `app.use(BcqUi)`: `unplugin-vue-components` imports the components and
+  directives the templates use, so don't import or register them yourself.
 
 ## The app
 
@@ -100,7 +82,7 @@ app.use(BcqUi)
 - [CSS Animations](css-animations.md): Animations are part of BCQ's utility css classes and you can check our skeleton-loader and loading-overlay components to see them in action.
 - [CSS Variables](css-variables.md): The `variables.css` file (download here) centralizes most configurable style values used throughout the library.
 - [Elevation and Shadows](elevation.md): Elevation and shadows play a key role in communicating hierarchy and depth in modern user interfaces.
-- [Grid Layout](grid.md) `bc-grid`, `bc-grid-col`: Our grid system is based on 12-column layout by 4 breakpoints, each one with another 12 columns.
+- [Grid Layout](grid.md) `bc-grid`, `bc-grid-col`: Our grid system is based on 12-column layout with 6 screen sizes, each one with another 12 columns.
 - [Heading](heading.md) `bc-heading`: The `heading` component provides a consistent way to render titles using the predefined typography treatments of our design system.
 - [Highlight](highlight.md) `bc-highlight`: Marks the parts of a text that match a search, for search results, filtered lists, find-in-page and keyword spotting.
 - [Layout Component](layout.md) `bc-layout`: The `layout` component provides a flexible foundation for building application page structures.
@@ -141,14 +123,18 @@ app.use(BcqUi)
 - [Command Palette](command-palette.md) `bc-command-palette`: The `command-palette` component is a ⌘ K / Ctrl K search dialog for jumping to pages or running actions from the keyboard.
 - [Context Menu](context-menu.md) `bc-context-menu`: Built on top of three other components - card, list and container, our context menu can be seamlessly integrated with any other component or HTMLElement and called via…
 - [Copy Button](copy-btn.md) `bc-copy-btn`: The `copy-btn` component is a button that copies a text to the clipboard: a fixed string, the result of a function, or the value or text of another element on the page.
+- [Countdown](countdown.md) `bc-countdown`: Shows the time left until a date, or counts down a number of seconds, for launches, sales, deadlines, session timeouts and "send again" buttons.
 - [Data Table](data-table.md) `bc-data-table`: `bc-data-table` shows large datasets with sorting, search, column filters, row selection and expandable details.
 - [Dialog Box](dialog-box.md) `bc-dialog-box`: The `dialog-box` component informs users about a specific task and may contain critical information, require decisions, or involve multiple tasks.
+- [Diff Viewer](diff-viewer.md) `bc-diff-viewer`: Shows what changed between two texts or two objects, for audit logs, version histories and reviews before saving.
 - [Divider](divider.md) `bc-divider`: A thin horizontal line, with padding on either side.
 - [Empty](empty.md) `bc-empty`: Complementary component for displaying notifications about missing data, 404 pages, etc.
 - [Floating Action Button (FAB)](fab.md) `bc-fab`: The `fab` component, a floating action button, is the page's main action as a round button in a corner of the screen, such as "New message" or "Add".
 - [Flag](flag.md) `bc-flag`: The `flag` component is a quick and easy way to add beautiful flags to your projects.
 - [Icon](icon.md) `bc-icon`: The `icon` component renders a glyph from an icon font.
 - [Image Compare](image-compare.md) `bc-image-compare`: The `image-compare` component shows two images on top of each other with a divider between them, for before and after photos, edits, redesigns or light and dark themes.
+- [Image Cropper](image-cropper.md) `bc-image-cropper`: Cuts a photo to a fixed ratio or a free one, for avatars, covers and product images.
+- [JSON Viewer](json-viewer.md) `bc-json-viewer`: Shows an object, an array or any other JSON value as a tree you can fold, for API responses, webhook payloads, log entries and settings.
 - [Kbd](kbd.md) `bc-kbd`: You can use the `kbd` component to display a keyboard key.
 - [KPI](kpi.md) `bc-kpi`: Our KPI component is a flexible UI element designed to display key performance indicators with rich visual context.
 - [Lazy Image](lazy-image.md) `bc-lazy-image`: Extended HTML image tag with lazy loading and plenty of configuration options, used internally by our ambient-image component.

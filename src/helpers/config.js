@@ -40,11 +40,6 @@ const config = {
   localDataKeys: {
     theme
   },
-  highlightJs: {
-    version: '11.11.1',
-    stylesheetDark: 'rainbow',
-    stylesheetLight: 'stackoverflow-light'
-  },
   homePageGradient: [
     '#42d392',
     '#5f8bef'

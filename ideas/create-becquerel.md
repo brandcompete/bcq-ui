@@ -46,8 +46,6 @@ there; no area at all means no `<bc-layout>` (a plain `<main>`). Details: `creat
 
 - Not tested yet: yarn, bun, Windows, the interactive prompts in a real terminal (npm and pnpm are).
 - `vue-virtual-scroller` is pinned to `^2.0.0`; 3.x exists but is untested with `<bc-dropdown>`/`<bc-data-table>`.
-- The getting-started install commands (`public/code/install-bcq-ui.md`) show npm only; one command per package
-  manager would help pnpm/yarn/bun users adding the library to an existing project.
 - A script pointing the template at this repo's local `lib/` bundle, to check it against unreleased library changes.
 - A CI job: on each library release, scaffold a project and run `install` + `build`.
 

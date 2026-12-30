@@ -3,8 +3,15 @@
 ## [3.41.0] - 2026-12-29
 
 * bc-auth-form: new component, a sign-in form with provider buttons (Google, GitHub, Microsoft, passkeys, your own) and optional username and password fields; sign up and password reset modes, passwordless sign-in, and functions returning a Promise that show the loading state and errors
+* bc-json-viewer: new component, any JSON value as a tree that folds, with search, a copy button per row, long lists in steps, a value slot and full keyboard control
+* bc-diff-viewer: new component, the changes between two texts or objects, side by side or in one column, with changed words marked and unchanged lines folded
+* bc-countdown: new component, the time left until a date or of a number of seconds, as boxes, a clock or text, with unit names in the visitor's language, pause and restart, and a slot for your own look
+* bc-image-cropper: new component, cuts an image to a fixed or free ratio with zoom, rotate, straighten and mirror, by mouse, touch or keyboard; gives a file (also for bc-upload), a download or the crop as numbers to save and restore
 * bc-treeview: folders open and close with a short animation, also in bc-tree-select; turn it off with :animated="false"
 * bc-data-table: long texts now wrap and rows are as high as their content, also with virtual scrolling (columns up to max-column-width, 320px); :wrap-text="false" brings back rows of one height. Select rows with Shift+click or by dragging over the checkboxes, or only one with selectable-rows="single". New: keyboard navigation, a loading state, a totals row (aggregate), columns stuck to either edge (sticky), pinned columns, column widths in the headers, an expand-all button, an empty slot, exportCsv(), storage-key, which remembers the visible columns, and a server-side mode: load gets the rows from your API, page by page or while scrolling
+* bc-grid: cols sets the size of every column at once, also per screen size
+* bc-grid-col: new xxl size (from 1400px), order, align, hide-on and span="auto"; offset can differ per screen size. xs="7" columns no longer stretch on phones
+* Utility classes: the responsive ones also exist with xxl: (from 1400px)
 
 ## [3.40.0] - 2026-12-28
 

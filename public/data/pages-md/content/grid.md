@@ -1,4 +1,4 @@
-Our grid system is based on 12-column layout by 4 breakpoints, each one with another 12 columns. 
+Our grid system is based on 12-column layout with 6 screen sizes, each one with another 12 columns. 
 This creates visual consistency between layouts, while allowing flexibility across a wide variety of designs. 
 
 For many items of the same kind, such as cards or a gallery, our <a href="/content/auto-grid" v-link>auto-grid</a> 

@@ -1,6 +1,6 @@
 # Idea: new components for the next releases
 
-Status: **ideas** (notes from 2026-12-02, section 4 from 2026-12-11). Only open items: done ones are removed (the
+Status: **ideas** (notes from 2026-12-02, section 4 from 2026-12-11, section 6 from 2026-12-30). Only open items: done ones are removed (the
 release notes list them).
 
 Picked to fill the gaps users notice first. Most of these can be assembled from existing components.
@@ -12,8 +12,7 @@ the common props (`color: 'primary'`, `variant`, `size`, `roundness`, `elevation
 
 ## 4. Proposals from 2026-12-11
 
-Collected on 2026-12-11; names are suggestions. The inner loading overlay, the floating action button, the editor and the chat
-message are built; what is left are the editor's follow-ups.
+Collected on 2026-12-11; what is left are the editor's follow-ups.
 
 ### 4.4 `<bc-editor>` follow-ups
 
@@ -58,41 +57,98 @@ sidebar opens, to the left for the right one.
 - **Accessibility**: while pushed, the visible part of the content is `inert` and a click on it closes the sidebar,
   as the floating blocker does.
 
-### 5.2 `<bc-grid>` and `<bc-grid-col>`
+## 6. Proposals from 2026-12-30
 
-Noted on 2026-12-22, after moving every demo toolbar onto `<bc-grid>` (one `<bc-grid-col>` per control, all five
-sizes, `p-1`, `align-content-end` for a checkbox beside a labeled field).
+Names and APIs are suggestions, nothing is decided or built. Suggested order: `<bc-sortable>`, `<bc-kanban>` on top of
+it, then `<bc-event-calendar>`; `<bc-description-list>` is a quick one in between.
 
-**Done in 3.28.0**: the gutter bugs (`no-gutter="false"` padding nothing, `.md\:col` alone padded), `gutter`
-(`0`-`3`), `align`, `justify` and `fill` on `<bc-grid>`, the `align-self-*` classes (the "align self" section of
-`flexbox.css` repeated `align-items-*`).
+### 6.1 `<bc-sortable>`
 
-**`<bc-grid>`**
+Reorders any list by dragging, also between lists.
 
-- **`cols`**: the same sizes for every child (`:cols="{ xl: 4, sm: 6, xs: 12 }"`), a column's own props winning.
-- **The demo toolbars**: `gutter="1"` is done (2026-12-22, 90 toolbars); `align="end"` instead of `align-content-end`
-  on checkbox columns would also stretch nothing but move every column, so check rows that mix fields of different
-  heights first.
+```html
+<bc-sortable v-model:items="tasks" item-key="id" group="tasks" handle>
+  <template #item="{ item, index, dragging }">...</template>
+</bc-sortable>
+```
 
-**`<bc-grid-col>`**
+- **Props**: `items` (`v-model:items`, a new array on every drop, the app's own is never mutated), `item-key`,
+  `direction` (`'vertical' | 'horizontal' | 'grid'`), `group` (lists with the same name exchange items), `handle` (drag
+  by a handle instead of the whole item), `can-drag(item)`, `can-drop(item, target)`, `disabled`, `inert`, `labels`.
+- **Events**: `update:items`, `move` (`{ item, from, to, fromIndex, toIndex }`, once per drop: what the app saves).
+- **Pointer events**, not HTML5 drag and drop (no touch support). `<bc-pedalboard>` (reordering units) and
+  `<bc-data-table>` (moving columns) already have drag code of their own: look there first, and share what fits.
+- **Touch**: a long press starts the drag (scrolling must keep working), at once with `handle`; the container scrolls
+  when dragging near its edge.
+- **Keyboard**: Space picks up, arrows move, Space drops, Escape puts it back; each step announced in a live region
+  (`labels`).
+- **Open**: a component only, or also a `v-sortable` directive for markup that can't be wrapped (table rows).
 
-- **Responsive offsets**: `grid.css` has `sm:col-offset-*` etc., the component only `offset` (accept an object, or
-  `offset-md`-style props).
-- **`order`** (responsive), e.g. a control first on phones and last on desktops; needs `order-first`/`order-last`.
-- **`align`**: `align-self` for one column, with the `align-self-*` classes.
-- **`span="auto"`**: as wide as the content, what `fixed` does under a less obvious name.
-- **Hidden per size** (`hidden-xs`-style), to drop a column on phones.
-- **`xxl` (≥ 1400px)** (noted 2026-12-24): nothing above `xl` (1200px) today, so a 1280px laptop and a 2560px monitor get
-  the same layout (Bootstrap 5 added `xxl` at 1400px, Tailwind goes to `2xl` at 1536px). Additive, nothing breaks:
-  the `xxl\:col-*` / offset classes in `grid.css`, the `xxl:` variants in `responsive.css`, an `xxl` prop on
-  `<bc-grid-col>`, the grid page (its breakpoints table, the demo's size dropdowns, the generated code), the docs
-  tables, types and web-types. Keep today's five values (Bootstrap's 576 / 768 / 992 / 1200px); moving to other ones
-  (e.g. Material 3's 600 / 840) would re-lay-out every app.
+### 6.2 `<bc-kanban>`
 
-**Done (2026-12-23)**: the flex utilities (`justify-self-*`, `order-first`/`order-last`, `place-items-*`,
-`place-content-*`) and the first responsive utilities (`responsive.css`: `{size}:hidden|block|flex`,
-`{size}:flex-row|flex-column`, `{size}:text-left|center|right`, `{size}:mt-*|mb-*`); more only when there is a use.
+Columns of cards, built on `<bc-sortable>` (e.g. the candidate pipeline in `ideas/hr-backoffice-app.md`).
 
-**Order**: responsive offsets, `order` and `align` on columns (`order-first`/`order-last` exist now). Changes to the grid
-reach every app using it: keep today's defaults and list them in the release notes.
+```html
+<bc-kanban v-model:items="candidates" :columns="stages" column-key="stage" @move="save">
+  <template #card="{ item }">...</template>
+</bc-kanban>
+```
 
+- **Data**: one flat `items` array, each item naming its column in `column-key`; `columns` is
+  `[{ value, title, color, icon, limit }]`. The order inside a column is the array's order.
+- **Props**: `columns`, `column-key`, `item-key`, `columns-movable` (with `v-model:columns`), `can-drop(item, column)` (allowed
+  transitions), `column-width`, `height` (columns scroll on their own), `v-model:collapsed`, `disabled`, `labels`.
+- **Events**: `update:items`, `move` (`{ item, from, to, index }`), `card-click`.
+- **Slots**: `card`, `column-header`, `column-footer` (an "add card" button), `empty`.
+- **`limit`** (work in progress): shows the count as exceeded, doesn't block; blocking is `can-drop`'s job.
+- **Phones**: one column at a time with scroll snapping; the keyboard's Left/Right move a picked-up card to the next
+  column.
+- **Not in the first version**: swimlanes, virtual scrolling.
+
+### 6.3 `<bc-event-calendar>`
+
+Month, week, day and list views of events; `<bc-calendar>` stays the date picker.
+
+```html
+<bc-event-calendar v-model:date="date" v-model:view="view" :events="events" @event-change="save" />
+```
+
+- **Data**: `events` is `[{ id, title, start, end, allDay, color, icon, editable }]`, start and end as local ISO strings
+  (`'2026-12-30T09:00'`, or a date for all-day ones), as in the date pickers. Alternatively `load({ from, to })`, returning a
+  Promise, called for each range shown (the library never fetches itself).
+- **Props**: `views` (`['month', 'week', 'day', 'list']`), `first-day-of-week`, `locale`, `min-time` / `max-time`, `slot-minutes`
+  (the grid events snap to), `max-events` per day in the month view (then "+3 more" in a `<bc-popover>`), `editable`,
+  `week-numbers`, `labels`.
+- **Events**: `update:date`, `update:view`, `event-click`, `event-change` (moved or resized, with the old and new times),
+  `range-select` (dragged over empty slots: the app opens its form).
+- **Slots**: `event`, `toolbar`, `day-header`.
+- **Reuse**: `calendar/dates.js` and `utils/dates.js`, no date library; names from `Intl.DateTimeFormat`.
+- **The hard parts**: laying out overlapping events side by side, events over several days split into week rows,
+  days with 23 or 25 hours (daylight saving), the keyboard in the time grid.
+- **In steps**: read-only month and week views first, then dragging and resizing, then the list view. Phones start in
+  the day or list view.
+- **Not planned**: expanding recurring events (the app passes the occurrences), time zones other than the browser's,
+  resource columns (see `<bc-gantt>`).
+
+### 6.4 Others, not sketched yet
+
+**Large**
+
+- **`<bc-gantt>`** / resource timeline: bars per person or task on a time axis (shifts, absences, projects).
+- **`<bc-query-builder>`**: nested AND/OR filter rules as JSON, for `<bc-data-table>`'s server-side mode.
+
+**Medium**
+
+- **`<bc-lightbox>`**: fullscreen image gallery with zoom, swipe and thumbnails.
+- **`<bc-virtual-list>`**: own virtual scrolling, so `<bc-dropdown>` and `<bc-data-table>` no longer need the app to
+  register `RecycleScroller`.
+- **`<bc-phone-input>`**: country picker and formatting, with `<bc-flag>` and `v-mask`.
+- **`<bc-weekly-hours>`**: opening hours or availability per weekday, several time slots a day.
+
+**Small**
+
+- **`<bc-description-list>`**: label/value pairs of detail pages (`<dl>`), responsive, optionally with copy and inline edit.
+- **`<bc-scrollspy>`**: "on this page" navigation highlighting the current section.
+- **`<bc-code-block>`**: copy button, line numbers, highlighted lines; the app passes the highlighter.
+
+**For fun**, like the pedalboard: a piano keyboard, a step sequencer, a split-flap board, a scratch card.

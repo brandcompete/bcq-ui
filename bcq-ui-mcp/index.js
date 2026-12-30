@@ -97,7 +97,7 @@ server.registerTool('search', {
 
 server.registerTool('get_guide', {
   title: 'Get a Becquerel UI guide',
-  description: 'Returns a guide of the installed Becquerel UI: setup (installation, conventions, the index of every ' +
+  description: 'Returns a guide of the installed Becquerel UI: setup (how projects are created, conventions, the index of every ' +
     'page), theme-builder (brand colors, createTheme), global-defaults, event-bus, messages-and-dialogs (this.$bcq ' +
     'alerts, confirms, snackbars), date-and-time-helpers, utility-css-classes, colors, typography and more. Without a ' +
     'topic it lists them.',

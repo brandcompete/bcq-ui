@@ -146,6 +146,9 @@
   </bc-app>
 </template>
 <script>
+// the code themes from the installed package, not from a cdn: no request to a third party
+import highlightDark from 'highlight.js/styles/rainbow.min.css?url'
+import highlightLight from 'highlight.js/styles/stackoverflow-light.min.css?url'
 import computed from './mixins/computed.js'
 import methods from '@/mixins/methods.js'
 import siteSearch from '@/mixins/site-search.js'
@@ -434,11 +437,8 @@ export default {
     },
     toggleHighlightJsCssTheme () {
       const dark = this.dark
-      const config = this.getConfig.highlightJs
-      const stylesheetDark = config.stylesheetDark
-      const stylesheetLight = config.stylesheetLight
       const attr = 'data-highlight-js'
-      const href = `https://cdnjs.cloudflare.com/ajax/libs/highlight.js/${config.version}/styles/${dark ? stylesheetDark : stylesheetLight}.min.css`
+      const href = dark ? highlightDark : highlightLight
       const stylesheetNode = document.querySelector(`link[${attr}]`)
       const _setDataAttribute = node => {
         node.setAttribute(attr, dark ? 'dark' : 'light')

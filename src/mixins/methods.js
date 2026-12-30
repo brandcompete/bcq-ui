@@ -24,11 +24,6 @@ const methods = {
     removeForVue (string) {
       return string.replace(' for Vue 3', '')
     },
-    htmlToEntity (html) {
-      return html
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-    },
     toPath (path) {
       this.$router.push({path})
     },

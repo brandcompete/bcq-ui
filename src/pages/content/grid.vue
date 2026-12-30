@@ -2,40 +2,72 @@
   <bc-grid v-if="config">
     <bc-grid-col :span="12">
       <flat-card :title="getLang.gridGutterAndAlignment">
-        <toolbar :margin="['mb-4']" :divider="false">
+        <!-- the settings open in a bottom sheet, so the boxes stay in view while changing them; the buttons are always shown -->
+        <toolbar sheet :margin="['mb-4']" :divider="false">
+          <template v-slot:pinned>
+            <bc-grid :gutter="1">
+              <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="6">
+                <bc-btn block roundness="sm" size="sm" color="discovery" :icon-left="$icons.add" @click="addRow">{{ getLang.gridAddRow }}</bc-btn>
+              </bc-grid-col>
+              <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="6">
+                <bc-btn block roundness="sm" size="sm" color="discovery" :icon-left="$icons.add" @click="addBox">{{ getLang.gridAddBox }}</bc-btn>
+              </bc-grid-col>
+              <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="6">
+                <bc-btn block roundness="sm" size="sm" color="discovery" variant="outline" :icon-left="$icons.delete" :disabled="boxCount === 1" @click="removeBox()">{{ getLang.gridRemoveBox }}</bc-btn>
+              </bc-grid-col>
+              <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="6">
+                <bc-btn block roundness="sm" size="sm" color="discovery" variant="outline" :icon-left="$icons.delete" :disabled="rows.length === 1" @click="removeRow()">{{ getLang.gridRemoveRow }}</bc-btn>
+              </bc-grid-col>
+            </bc-grid>
+          </template>
           <bc-grid :gutter="1">
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-              <bc-dropdown :icon="$icons.size" v-model:value="config.gutter" label="gutter" :items="mapToDropdownArray(config.gutters)" :visible-items="config.gutters.length" />
+            <!-- the props of bc-grid: they apply to every box -->
+            <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12">
+              <bc-fieldset :legend="getLang.gridAllBoxes" icon="view-grid-outline" :class="['text-left']">
+                <!-- five equal controls, which 12 columns can't give -->
+                <!-- cols sizes every box, so it takes the boxes' own sizes away -->
+                <bc-auto-grid :max-columns="5" min-item-width="150px" :gap="2">
+                  <bc-dropdown :icon="$icons.size" :value="config.cols" label="cols" :items="mapToDropdownArray(config.colsOptions)" :visible-items="config.colsOptions.length" @update:value="setCols" />
+                  <bc-dropdown :icon="$icons.size" v-model:value="config.gutter" label="gutter" :items="mapToDropdownArray(config.gutters)" :visible-items="config.gutters.length" />
+                  <bc-dropdown :icon="$icons.variant" v-model:value="config.align" label="align" :items="mapToDropdownArray(config.aligns)" :visible-items="config.aligns.length" />
+                  <bc-dropdown :icon="$icons.variant" v-model:value="config.justify" label="justify" :items="mapToDropdownArray(config.justifies)" :visible-items="config.justifies.length" />
+                  <bc-dropdown :icon="$icons.expand" v-model:value="config.fill" label="fill" :items="mapToDropdownArray(config.fills)" :visible-items="config.fills.length" />
+                </bc-auto-grid>
+              </bc-fieldset>
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-              <bc-dropdown :icon="$icons.variant" v-model:value="config.align" label="align" :items="mapToDropdownArray(config.aligns)" :visible-items="config.aligns.length" />
-            </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-              <bc-dropdown :icon="$icons.variant" v-model:value="config.justify" label="justify" :items="mapToDropdownArray(config.justifies)" :visible-items="config.justifies.length" />
-            </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-              <bc-dropdown :icon="$icons.expand" v-model:value="config.fill" label="fill" :items="mapToDropdownArray(config.fills)" :visible-items="config.fills.length" />
-            </bc-grid-col>
-            <!-- the sizes of the selected box (click a box to select it): span, then the screen sizes that override it -->
-            <bc-grid-col v-for="size in sizes" :key="size" :xl="2" :lg="2" :md="4" :sm="6" :xs="12">
-              <bc-dropdown :icon="$icons.size" v-model:value="selectedBox[size]" :label="`selected box: ${size}`" :items="mapToDropdownArray(config.spans)" :visible-items="config.spans.length" />
-            </bc-grid-col>
-            <!-- the buttons: space above the group, not above each button (they stack on phones) -->
-            <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['pt-3']">
-              <bc-grid :gutter="1">
-                <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-                  <bc-btn block roundness="sm" size="sm" color="discovery" :icon-left="$icons.add" @click="addRow">{{ getLang.gridAddRow }}</bc-btn>
-                </bc-grid-col>
-                <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-                  <bc-btn block roundness="sm" size="sm" color="discovery" :icon-left="$icons.add" @click="addBox">{{ getLang.gridAddBox }}</bc-btn>
-                </bc-grid-col>
-                <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-                  <bc-btn block roundness="sm" size="sm" color="discovery" variant="outline" :icon-left="$icons.delete" :disabled="boxCount === 1" @click="removeBox()">{{ getLang.gridRemoveBox }}</bc-btn>
-                </bc-grid-col>
-                <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12">
-                  <bc-btn block roundness="sm" size="sm" color="discovery" variant="outline" :icon-left="$icons.delete" :disabled="rows.length === 1" @click="removeRow()">{{ getLang.gridRemoveRow }}</bc-btn>
-                </bc-grid-col>
-              </bc-grid>
+            <!-- the props of bc-grid-col: they apply to the selected box only -->
+            <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12">
+              <bc-fieldset :legend="getLang.gridSelectedBox" icon="square-edit-outline" :badge="selectedBoxLabel" :class="['text-left']">
+                <bc-grid :gutter="1">
+                  <!-- a box is also selected by clicking it, unless hide-on hides it -->
+                  <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
+                    <bc-dropdown :icon="$icons.variant" v-model:value="selectedBoxValue" label="selected box" :items="boxItems" :visible-items="Math.min(boxItems.length, 8)" />
+                  </bc-grid-col>
+                  <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
+                    <bc-dropdown :icon="$icons.size" v-model:value="selectedBox.span" label="span" :items="mapToDropdownArray(config.boxSpans)" :visible-items="8" />
+                  </bc-grid-col>
+                  <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
+                    <bc-dropdown :icon="$icons.variant" v-model:value="selectedBox.align" label="align" :items="mapToDropdownArray(config.boxAligns)" :visible-items="config.boxAligns.length" />
+                  </bc-grid-col>
+                  <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
+                    <bc-dropdown :icon="$icons.size" v-model:value="selectedBox.hideOn" label="hide-on" :items="mapToDropdownArray(config.hideOns)" :visible-items="config.hideOns.length" />
+                  </bc-grid-col>
+                  <!-- the screen sizes that override span -->
+                  <bc-grid-col v-for="size in sizes.slice(1)" :key="size" :xl="2" :lg="2" :md="4" :sm="6" :xs="12">
+                    <bc-dropdown :icon="$icons.size" v-model:value="selectedBox[size]" :label="size" :items="mapToDropdownArray(config.spans)" :visible-items="8" />
+                  </bc-grid-col>
+                  <!-- offset and order, for every screen or from one screen size up -->
+                  <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12">
+                    <bc-dropdown :icon="$icons.size" v-model:value="screen" label="offset and order for" :items="mapToDropdownArray(config.screens)" :visible-items="config.screens.length" />
+                  </bc-grid-col>
+                  <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12">
+                    <bc-dropdown :icon="$icons.size" v-model:value="selectedBox.offset[screen[0]]" :label="`offset (${screen[0]})`" :items="mapToDropdownArray(config.offsets)" :visible-items="config.offsets.length" />
+                  </bc-grid-col>
+                  <bc-grid-col :xl="4" :lg="4" :md="4" :sm="12" :xs="12">
+                    <bc-dropdown :icon="$icons.size" v-model:value="selectedBox.order[screen[0]]" :label="`order (${screen[0]})`" :items="mapToDropdownArray(config.orders)" :visible-items="config.orders.length" />
+                  </bc-grid-col>
+                </bc-grid>
+              </bc-fieldset>
             </bc-grid-col>
           </bc-grid>
         </toolbar>
@@ -43,6 +75,7 @@
         <bc-grid
           v-for="(row, rowIndex) in rows"
           :key="row.id"
+          :cols="currentCols"
           :gutter="config.gutter[0]"
           :align="config.align[0]"
           :justify="config.justify[0]"
@@ -51,12 +84,7 @@
           <bc-grid-col
             v-for="box in row.boxes"
             :key="box.id"
-            :span="sizeOf(box.span)"
-            :xl="sizeOf(box.xl)"
-            :lg="sizeOf(box.lg)"
-            :md="sizeOf(box.md)"
-            :sm="sizeOf(box.sm)"
-            :xs="sizeOf(box.xs)">
+            v-bind="boxProps(box)">
             <!-- the box and its close button, positioned together inside the column's padding -->
             <div :class="['relative', 'h-full']">
               <!-- a box selects itself for the size dropdowns -->
@@ -140,6 +168,7 @@
             :md="row.md"
             :lg="row.lg"
             :xl="row.xl"
+            :xxl="row.xxl"
             :class="['p-1']">
             <bc-container :class="[
               `bg-${row.color}-${row.swatch}`,
@@ -152,7 +181,7 @@
               'border-round-sm',
               'font-bold']">
               <code-chunk
-                v-for="label in ['xl', 'lg', 'md', 'sm', 'xs']">
+                v-for="label in ['xxl', 'xl', 'lg', 'md', 'sm', 'xs']">
                 <span :class="['opacity-50']">{{ label }}:</span> {{ row[label] }}
               </code-chunk>
             </bc-container>
@@ -171,6 +200,13 @@ import props from '../../mixins/props.js'
 // the dropdown value of a size that isn't set
 const NOT_SET = 'not set'
 
+// the screen dropdown's value for "no screen size"
+const ALL_SCREENS = 'all screens'
+
+const SCREEN_SIZES = ['xs', 'sm', 'md', 'lg', 'xl', 'xxl']
+
+const DEFAULT_SIZES = { span: NOT_SET, xxl: NOT_SET, xl: '3', lg: '3', md: '3', sm: '4', xs: '12' }
+
 export default {
   name: 'PageBcGrid',
   mixins: [
@@ -181,12 +217,14 @@ export default {
   data () {
     return {
       config: null,
-      // the rows of the gutter and alignment demo: { id, boxes: [{ id, color, padding, xl, lg, md, sm, xs }] }
+      // the rows of the gutter and alignment demo: { id, boxes: [{ id, color, padding, span, xxl, ..., xs, align, hideOn, offset, order }] };
+      // offset and order hold a dropdown value per screen size, and one for all screens
       rows: [],
       selectedId: null,
       nextId: 1,
+      screen: [ALL_SCREENS],
       // span applies at every width, the screen sizes override it from their breakpoint up (xs: below sm)
-      sizes: ['span', 'xl', 'lg', 'md', 'sm', 'xs']
+      sizes: ['span', 'xxl', 'xl', 'lg', 'md', 'sm', 'xs']
     }
   },
   computed: {
@@ -199,10 +237,33 @@ export default {
     selectedBox () {
       return this.allBoxes.find(box => box.id === this.selectedId) || this.allBoxes[0]
     },
+    // the box dropdown: numbered in the order of the markup, as on the boxes
+    boxItems () {
+      return this.allBoxes.map((box, index) => ({ value: box.id, label: `box ${index + 1}` }))
+    },
+    selectedBoxLabel () {
+      return this.boxItems.find(item => item.value === this.selectedBox.id).label
+    },
+    selectedBoxValue: {
+      get () {
+        return [this.selectedBox.id]
+      },
+      set (value) {
+        this.selectedId = value[0]
+      }
+    },
+    currentCols () {
+      const value = this.config.cols[0]
+      if (value === NOT_SET) {
+        return undefined
+      }
+      return value === 'responsive' ? this.config.responsiveCols : this.valueOf(value)
+    },
     // the markup of the gutter and alignment demo, with only the props that differ from the defaults
     gridCode () {
       const gutter = this.config.gutter[0]
       const attrs = [
+        this.attribute('cols', this.currentCols),
         `:gutter="${gutter}"`,
         this.config.align[0] !== 'stretch' ? `align="${this.config.align[0]}"` : null,
         this.config.justify[0] !== 'start' ? `justify="${this.config.justify[0]}"` : null,
@@ -211,8 +272,9 @@ export default {
       return this.rows.map((row, rowIndex) => {
         const margin = rowIndex && gutter !== '0' ? ` :class="['mt-${gutter}']"` : ''
         const cols = row.boxes.map(box => {
-          const props = this.sizes.filter(size => this.sizeOf(box[size])).map(size => ` :${size}="${box[size][0]}"`).join('')
-          return `  <bc-grid-col${props}>...</bc-grid-col>`
+          const props = this.boxProps(box)
+          const boxAttrs = Object.keys(props).map(name => this.attribute(name, props[name])).filter(Boolean)
+          return `  <${['bc-grid-col', ...boxAttrs].join(' ')}>...</bc-grid-col>`
         })
         return [`<bc-grid ${attrs}${margin}>`, ...cols, '</bc-grid>'].join('\n')
       }).join('\n')
@@ -236,12 +298,12 @@ export default {
         color: col ? col.color : this.config.boxColors[index % this.config.boxColors.length],
         padding: col ? col.padding : this.config.boxPaddings[index % this.config.boxPaddings.length]
       }
-      // a new box copies the selected box's sizes
-      const sizes = this.selectedBox || { span: [NOT_SET], xl: ['3'], lg: ['3'], md: ['3'], sm: ['4'], xs: ['12'] }
+      // a new box copies the selected box's sizes, not its offset, order, align and hide-on
       this.sizes.forEach(size => {
-        box[size] = [sizes[size][0]]
+        box[size] = [this.selectedBox ? this.selectedBox[size][0] : DEFAULT_SIZES[size]]
       })
-      return box
+      const perScreen = () => Object.fromEntries([ALL_SCREENS, ...SCREEN_SIZES].map(screen => [screen, [NOT_SET]]))
+      return { ...box, align: [NOT_SET], hideOn: [NOT_SET], offset: perScreen(), order: perScreen() }
     },
     makeRow (boxes) {
       return { id: this.nextId++, boxes }
@@ -249,14 +311,73 @@ export default {
     rowOfSelected () {
       return this.rows.find(row => row.boxes.some(box => box.id === this.selectedBox.id))
     },
-    // a dropdown value as a grid-col prop: undefined when not set
-    sizeOf (value) {
-      return value[0] === NOT_SET ? undefined : parseInt(value[0], 10)
+    // a dropdown's value as a prop's: undefined when not set, words ('auto', 'first') stay text
+    valueOf (value) {
+      if (value === NOT_SET) {
+        return undefined
+      }
+      return isNaN(value) ? value : parseInt(value, 10)
     },
-    // e.g. 'span 6 · -/-/4/6/12': the screen sizes as xl/lg/md/sm/xs, - when not set
+    // offset and order: one value for all screens, or an object as soon as a screen size has its own
+    // (then the value for all screens is the one of xs and sm: sm goes on until a larger size is set)
+    perScreenValue (values) {
+      const all = this.valueOf(values[ALL_SCREENS][0])
+      const own = {}
+      SCREEN_SIZES.forEach(size => {
+        const value = this.valueOf(values[size][0])
+        const current = value === undefined && ['xs', 'sm'].includes(size) ? all : value
+        if (current !== undefined) {
+          own[size] = current
+        }
+      })
+      return SCREEN_SIZES.some(size => values[size][0] !== NOT_SET) ? own : all
+    },
+    // the props of a box's column, only those that are set; the demo and the generated code both use them
+    boxProps (box) {
+      const props = {}
+      this.sizes.forEach(size => {
+        props[size] = this.valueOf(box[size][0])
+      })
+      props.offset = this.perScreenValue(box.offset)
+      props.order = this.perScreenValue(box.order)
+      props.align = this.valueOf(box.align[0])
+      props['hide-on'] = this.valueOf(box.hideOn[0])
+      return Object.fromEntries(Object.entries(props).filter(entry => entry[1] !== undefined))
+    },
+    // a prop in the generated code: align="end", :xl="3", :offset="{ md: 2 }"
+    attribute (name, value) {
+      if (value === undefined) {
+        return null
+      }
+      if (typeof value === 'string') {
+        return `${name}="${value}"`
+      }
+      if (typeof value === 'number') {
+        return `:${name}="${value}"`
+      }
+      const entries = Object.entries(value).map(([key, item]) => `${key}: ${typeof item === 'string' ? `'${item}'` : item}`)
+      return `:${name}="{ ${entries.join(', ')} }"`
+    },
+    // cols and the boxes' own sizes: a box's own size wins, so choosing cols clears them and 'not set' brings them back
+    setCols (value) {
+      const wasSet = this.config.cols[0] !== NOT_SET
+      const isSet = value[0] !== NOT_SET
+      this.config.cols = value
+      if (wasSet === isSet) {
+        return
+      }
+      this.allBoxes.forEach(box => {
+        this.sizes.forEach(size => {
+          box[size] = [isSet ? NOT_SET : DEFAULT_SIZES[size]]
+        })
+      })
+    },
+    // e.g. '1 · span 6 · -/-/-/4/6/12': the box's number and its screen sizes as xxl/xl/lg/md/sm/xs, - when not set
     boxLabel (box) {
-      const screens = this.sizes.slice(1).map(size => this.sizeOf(box[size]) || '-').join('/')
-      return this.sizeOf(box.span) ? `span ${box.span[0]} · ${screens}` : screens
+      const number = this.allBoxes.indexOf(box) + 1
+      const sizes = this.sizes.slice(1).map(size => this.valueOf(box[size][0]) || '-')
+      const screens = sizes.some(size => size !== '-') ? sizes.join('/') : null
+      return [number, this.valueOf(box.span[0]) ? `span ${box.span[0]}` : null, screens].filter(Boolean).join(' · ')
     },
     addRow () {
       const box = this.makeBox()

@@ -1,0 +1,113 @@
+{
+  "meta": {
+    "pageTitle": "Image Cropper for Vue 3",
+    "tags": ["media", "inputs"],
+    "keywords": [
+      "image cropper",
+      "crop",
+      "avatar",
+      "profile picture",
+      "zoom",
+      "rotate",
+      "straighten",
+      "photo editor"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "image": "/images/misc/image-02.jpeg",
+    "aspectRatio": ["1"],
+    "aspectRatios": [
+      { "value": "1", "label": "1" },
+      { "value": "1.7777777778", "label": "16 / 9" },
+      { "value": "1.3333333333", "label": "4 / 3" },
+      { "value": "0.75", "label": "3 / 4" },
+      { "value": "free", "label": "free" }
+    ],
+    "shape": ["rect"],
+    "shapes": ["rect", "circle"],
+    "format": ["jpeg"],
+    "formats": ["jpeg", "png", "webp"],
+    "color": ["primary"],
+    "colors": ["primary", "secondary", "success", "info", "discovery", "caution", "danger"],
+    "straighten": true,
+    "grid": true,
+    "controls": true,
+    "downloadable": true,
+    "disabled": false,
+    "cut": "Crop",
+    "result": "The cropped image",
+    "avatarTitle": "An Avatar, with bc-upload",
+    "avatarLabel": "Choose a Photo...",
+    "avatarHint": "It is cropped to 256 × 256 pixels before it is added",
+    "avatarDialog": "Crop your photo",
+    "cancel": "Cancel",
+    "use": "Use photo",
+    "codeFiles": [{
+      "uri": "/code/image-cropper.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/image-cropper.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/code/image-cropper-upload.md",
+      "title": "image-cropper-upload",
+      "language": "xml",
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-image-cropper": {
+      "props": {
+        "<code>v-model:</code>crop": ["Object", false, "undefined", "What is cut out, in pixels of the original: <code>{ x, y, width, height, rotation, flipped }</code>. To cut on a server, mirror first (<code>flipped</code>), then rotate clockwise (<code>rotation</code>, in degrees), then extract the rectangle. Photos from phones often store their rotation in the file (EXIF), which the browser applies before the crop: the server has to apply it first too. Set it to restore a saved crop; with another ratio than <code>aspect-ratio</code> its width counts"],
+        "aspect-ratio": ["Number | String", false, 1, "Width divided by height, e.g. <code>16 / 9</code>, or <code>'free'</code> for a frame that can be resized"],
+        "background": ["String", false, "#ffffff", "Color behind transparent images when <code>format</code> is <code>jpeg</code>"],
+        "color": ["String", false, "primary", "Color of the sliders and buttons"],
+        "controls": ["Boolean", false, true, "The zoom slider and the buttons to rotate, mirror and reset"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "downloadable": ["Boolean", false, false, "A button in the controls that saves the cropped image on the visitor's device"],
+        "format": ["String", false, "jpeg", "Format of the exported image: <code>jpeg</code>, <code>png</code> or <code>webp</code> (a browser that can not write <code>webp</code> gives <code>png</code>)"],
+        "grid": ["Boolean", false, false, "Lines at the thirds of the frame"],
+        "height": ["String", false, "320px", "Height of the area the image is moved in"],
+        "image": ["String | Object", false, "undefined", "The image: a URL, or a <code>File</code> or <code>Blob</code>, e.g. from <a href=\"/forms/upload\" v-link>bc-upload</a>. An image of another site must allow it (CORS), otherwise it fails to load"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>stage</code>, <code>help</code>, <code>helpFree</code>, <code>controls</code>, <code>zoom</code>, <code>straighten</code>, <code>rotateLeft</code>, <code>rotateRight</code>, <code>flip</code>, <code>reset</code>, <code>download</code>, <code>empty</code> and <code>failed</code>"],
+        "max-zoom": ["Number", false, 4, "The largest zoom; 1 is where the image just covers the frame"],
+        "output-width": ["Number", false, "undefined", "Width of the exported image in pixels, the height follows from the ratio. By default the pixels of the original, at most 4096 on the longer side"],
+        "quality": ["Number", false, 0.9, "Quality of <code>jpeg</code> and <code>webp</code>, from 0 to 1"],
+        "roundness": ["String", false, "md", "Roundness of the area"],
+        "shape": ["String", false, "rect", "<code>rect</code> or <code>circle</code>: the look of the frame. The exported image is always a rectangle, so show avatars with <code>border-radius</code>"],
+        "straighten": ["Boolean", false, false, "A second slider turning the image by up to 45 degrees"]
+      },
+      "slots": {
+        "controls": ["More buttons after the built-in ones"],
+        "empty": ["Shown without an <code>image</code>"]
+      },
+      "events": {
+        "error": ["undefined", "The image could not be loaded"],
+        "load": ["Object", "The image is ready: <code>{ width, height }</code>, its own size"],
+        "update:crop": ["Object", "The crop changed, also while dragging: <code>{ x, y, width, height, rotation, flipped }</code>"]
+      },
+      "methods": {
+        "download(name)": ["Promise", "Saves the cropped image on the visitor's device, named as with <code>toFile()</code>"],
+        "flip()": ["undefined", "Mirrors the image as it is seen"],
+        "reset()": ["undefined", "Back to the start: whole image, not turned"],
+        "rotate(degrees)": ["undefined", "Turns by quarter turns: <code>90</code> (default), <code>-90</code>, <code>180</code>"],
+        "toBlob()": ["Promise", "The cropped image as a <code>Blob</code>; rejects without an image"],
+        "toCanvas()": ["HTMLCanvasElement", "The cropped image as a canvas, <code>null</code> without an image"],
+        "toFile(name)": ["Promise", "The cropped image as a <code>File</code>, named after the original unless <code>name</code> is given"]
+      }
+    }
+  }
+}

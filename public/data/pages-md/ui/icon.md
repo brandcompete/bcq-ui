@@ -4,7 +4,7 @@ with the classes <code>&lt;provider&gt; &lt;provider&gt;-&lt;name&gt;</code>, e.
 and takes the current text color.
 
 Our default icon font provider is <a href="https://pictogrammers.com/library/mdi/" rel="noopener" target="_blank">Material Design Icons</a> (<code>'mdi'</code>),
-whose CSS (<code>@mdi/font</code>) is installed together with the library and has to be imported by your app (see the installation code sample).
+whose CSS (<code>@mdi/font</code>) is already set up in projects made with <a href="/getting-started/quick-start" v-link>create becquerel</a>.
 You can use any other icon font with the same class pattern, such as <a href="https://fontawesome.com/" rel="noopener" target="_blank">Font Awesome</a>
 (<code>'fa'</code>) or <a href="https://icons.getbootstrap.com/" rel="noopener" target="_blank">Bootstrap Icons</a> (<code>'bi'</code>):
 load its CSS and set the <code>provider</code> prop to its prefix. Fonts that render icons from text ligatures (e.g. Google's Material Symbols)

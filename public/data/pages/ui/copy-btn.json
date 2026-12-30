@@ -61,7 +61,7 @@
     "label": "Copy link",
     "link": "https://www.npmjs.com/package/@martin.ivanov.brandcompete/bcq-ui",
     "apiKey": "bcq_live_4f8a2c91d7e34b6a",
-    "command": "npm install @martin.ivanov.brandcompete/bcq-ui"
+    "command": "npm create becquerel@latest my-app"
   },
   "documentation": {
     "bc-copy-btn": {

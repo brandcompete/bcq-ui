@@ -21,7 +21,7 @@
         <!-- sheet: many settings, so they open in the bottom sheet on every screen; only the pinned ones are always shown -->
         <template v-if="sheet">
           <slot name="pinned" />
-          <bc-btn block variant="outline" :class="['mt-2']" size="sm" :icon-left="$icons.configurator" aria-haspopup="dialog" :aria-expanded="sheetVisible ? 'true' : 'false'" @click="toggleSheet">{{ getLang.toolbarShowAll }}</bc-btn>
+          <bc-btn block variant="outline" :class="['mt-3']" size="sm" :icon-left="$icons.configurator" aria-haspopup="dialog" :aria-expanded="sheetVisible ? 'true' : 'false'" @click="toggleSheet">{{ getLang.toolbarShowAll }}</bc-btn>
           <bc-bottom-sheet v-model:visible="sheetVisible" :title="getLang.toolbarTitle" :modal="false" max-width="100%" :snap-points="['45%', '85%']" :content-padding="['px-3', 'pb-3']" :labels="{ dismiss: getLang.toolbarClose }" dismiss-button>
             <bc-container role="region" :aria-label="getLang.toolbarTitle" :class="[`${baseCss}-sheet`]">
               <slot />

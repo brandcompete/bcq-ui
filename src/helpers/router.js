@@ -69,14 +69,18 @@ const PageBcColorPicker = () => import('../pages/ui/color-picker.vue')
 const PageBcCommandPalette = () => import('../pages/ui/command-palette.vue')
 const PageBcContextMenu = () => import('../pages/ui/context-menu.vue')
 const PageBcCopyBtn = () => import('../pages/ui/copy-btn.vue')
+const PageBcCountdown = () => import('../pages/ui/countdown.vue')
 const PageBcDataTable = () => import('../pages/ui/data-table.vue')
 const PageBcDialogBox = () => import('../pages/ui/dialog-box.vue')
+const PageBcDiffViewer = () => import('../pages/ui/diff-viewer.vue')
 const PageBcDivider = () => import('../pages/ui/divider.vue')
 const PageBcEmpty = () => import('../pages/ui/empty.vue')
 const PageBcFab = () => import('../pages/ui/fab.vue')
 const PageBcFlag = () => import('../pages/ui/flag.vue')
 const PageBcIcon = () => import('../pages/ui/icon.vue')
 const PageBcImageCompare = () => import('../pages/ui/image-compare.vue')
+const PageBcImageCropper = () => import('../pages/ui/image-cropper.vue')
+const PageBcJsonViewer = () => import('../pages/ui/json-viewer.vue')
 const PageBcKbd = () => import('../pages/ui/kbd.vue')
 const PageBcKpi = () => import('../pages/ui/kpi.vue')
 const PageBcLazyImage = () => import('../pages/ui/lazy-image.vue')
@@ -737,6 +741,14 @@ const routes = [{
   name: 'PageBcCopyBtn',
   meta: meta.copyBtn
 }, {
+  path: '/ui/countdown',
+  component: PageBcCountdown,
+  render: true,
+  category: 'ui',
+  icon: 'timer-outline',
+  name: 'PageBcCountdown',
+  meta: meta.countdown
+}, {
   path: '/ui/data-table',
   component: PageBcDataTable,
   render: true,
@@ -752,6 +764,14 @@ const routes = [{
   icon: 'window-restore',
   name: 'PageBcDialogBox',
   meta: meta.dialogBox
+}, {
+  path: '/ui/diff-viewer',
+  component: PageBcDiffViewer,
+  render: true,
+  category: 'ui',
+  icon: 'file-compare',
+  name: 'PageBcDiffViewer',
+  meta: meta.diffViewer
 }, {
   path: '/ui/divider',
   component: PageBcDivider,
@@ -816,6 +836,22 @@ const routes = [{
   icon: 'compare',
   name: 'PageBcImageCompare',
   meta: meta.imageCompare
+}, {
+  path: '/ui/image-cropper',
+  component: PageBcImageCropper,
+  render: true,
+  category: 'ui',
+  icon: 'crop',
+  name: 'PageBcImageCropper',
+  meta: meta.imageCropper
+}, {
+  path: '/ui/json-viewer',
+  component: PageBcJsonViewer,
+  render: true,
+  category: 'ui',
+  icon: 'code-json',
+  name: 'PageBcJsonViewer',
+  meta: meta.jsonViewer
 }, {
   path: '/ui/kbd',
   component: PageBcKbd,

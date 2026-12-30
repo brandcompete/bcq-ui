@@ -4,7 +4,7 @@ Docs: https://bcq-ui.brandcompete.com/ui/icon/
 
 The `icon` component renders a glyph from an icon font. It outputs an empty element (`<i>` by default) with the classes `<provider> <provider>-<name>`, e.g. `mdi mdi-account` for `name="account"`, sized in `em` with the `size` prop, so it scales with the surrounding text and takes the current text color.
 
-Our default icon font provider is [Material Design Icons](https://pictogrammers.com/library/mdi/) (`'mdi'`), whose CSS (`@mdi/font`) is installed together with the library and has to be imported by your app (see the installation code sample). You can use any other icon font with the same class pattern, such as [Font Awesome](https://fontawesome.com/) (`'fa'`) or [Bootstrap Icons](https://icons.getbootstrap.com/) (`'bi'`): load its CSS and set the `provider` prop to its prefix. Fonts that render icons from text ligatures (e.g. Google's Material Symbols) are not supported, as the component has no content.
+Our default icon font provider is [Material Design Icons](https://pictogrammers.com/library/mdi/) (`'mdi'`), whose CSS (`@mdi/font`) is already set up in projects made with [create becquerel](https://bcq-ui.brandcompete.com/getting-started/quick-start/). You can use any other icon font with the same class pattern, such as [Font Awesome](https://fontawesome.com/) (`'fa'`) or [Bootstrap Icons](https://icons.getbootstrap.com/) (`'bi'`): load its CSS and set the `provider` prop to its prefix. Fonts that render icons from text ligatures (e.g. Google's Material Symbols) are not supported, as the component has no content.
 
 Set `tag` to render it as a link or another element, e.g. `tag="a"` with an `href`. Click on any icon in the list below to copy its name.
 

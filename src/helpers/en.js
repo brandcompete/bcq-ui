@@ -130,15 +130,17 @@ const en = {
   scrollProgressIntro: 'An intro above the article: the bar starts once the article reaches the top, and is full when its end comes into view, before the comments.',
   scrollProgressComment: index => `Comment ${index}: not part of the article, so the bar is already full here.`,
   twelveColumnGrid: '12 Column Grid',
-  gridBreakpoints: 'Screen Sizes (the xs to xl Modifiers)',
+  gridBreakpoints: 'Screen Sizes (the xs to xxl Modifiers)',
   responsiveGrid: 'Responsive Grid (Resize the Viewport)',
   gridGutterAndAlignment: 'Gutter and Alignment',
   gridGeneratedCode: 'Generated code',
+  gridAllBoxes: 'All Boxes (bc-grid)',
+  gridSelectedBox: 'Selected Box (bc-grid-col)',
   gridAddRow: 'add row',
   gridAddBox: 'add box',
   gridRemoveBox: 'remove box',
   gridRemoveRow: 'remove row',
-  gridSelectBox: 'Select this box to change its sizes',
+  gridSelectBox: 'Select this box to change its props',
   autoGridBuilder: 'Columns Without Breakpoints',
   autoGridAddItem: 'add item',
   autoGridRemoveItem: 'remove item',
@@ -686,13 +688,13 @@ const en = {
       label: 'src',
       children: [
         { value: 'app', label: 'App.vue', icon: 'vuejs' },
-        { value: 'main', label: 'main.js', icon: 'language-javascript' },
+        { value: 'home', label: 'home.vue', icon: 'vuejs' },
         { value: 'styles', label: 'variables.css', icon: 'language-css3' }
       ]
     }, { value: 'package', label: 'package.json', icon: 'code-json' }],
     ideFileNames: {
       app: 'App.vue',
-      main: 'main.js',
+      home: 'home.vue',
       styles: 'variables.css',
       package: 'package.json'
     },
@@ -700,14 +702,14 @@ const en = {
     ideFolderName: 'src',
     ideCode: {
       app: '<template>\n  <bc-app>\n    <bc-btn color="success" icon-left="rocket-launch">\n      Launch\n    </bc-btn>\n  </bc-app>\n</template>',
-      main: "import { createApp } from 'vue'\nimport BcqUi from '@martin.ivanov.brandcompete/bcq-ui'\nimport App from './App.vue'\n\ncreateApp(App).use(BcqUi).mount('#app')",
+      home: '<template>\n  <bc-card>\n    <bc-card-title>Mission control</bc-card-title>\n    <bc-card-text>\n      <bc-progressbar :value="80" color="success" />\n    </bc-card-text>\n  </bc-card>\n</template>',
       styles: ':root {\n  --bg-primary-solid: #0a84ff;\n  --font-family: "Inter", sans-serif;\n}',
       package: '{\n  "name": "my-app",\n  "dependencies": {\n    "@martin.ivanov.brandcompete/bcq-ui": "^3.24.3",\n    "vue": "^3.5.0"\n  }\n}'
     },
     ideWelcome: [{ type: 'comment', text: '# type help and press Enter' }],
     ideCommands: {
       ls: 'lists the files',
-      cat: 'shows a file, e.g. cat main.js',
+      cat: 'shows a file, e.g. cat home.vue',
       color (colors) {
         return `recolors the showcase: ${colors.join(', ')}`
       },
@@ -900,7 +902,7 @@ const en = {
     'listening-and-emitting': 'Listening to and emitting events in a component',
     'setup-and-typescript': 'Setup: your own bus, apps without app.use(BcqUi), TypeScript',
     'theme-builder': 'Creating and applying a theme',
-    'global-defaults': 'The app\'s defaults in main.js',
+    'global-defaults': 'The app\'s defaults without auto-import, in main.js',
     'global-defaults-auto-import': 'Apps with auto-import: BcqDefaults',
     'bcq-calls': 'Messages, loading and dialogs from a component',
     'bcq-setup': 'The components $bcq needs, once in App.vue',
@@ -911,6 +913,7 @@ const en = {
     'mention-load-items': 'Loading people from a server with load-items',
     'pull-to-refresh-fetch': 'Refreshing data from a server',
     'axios-interceptors': 'Running the bar from axios interceptors and router navigations',
+    'image-cropper-upload': 'Sending the crop to a server',
     'validation-rules': 'Validation rules',
     'validation-demo': 'The code of this demo',
     'validation-async-rule': 'Checking a value on a server (async rule)',
