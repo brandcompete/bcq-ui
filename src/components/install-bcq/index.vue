@@ -7,6 +7,7 @@
       language (js/ts), and whether to add <code>vue-router</code>, <code>axios</code> + <code>vue-axios</code> and <code>pinia</code>,
       and whether to import only the components you use (the default, for a smaller bundle).</p>
     <bc-terminal title="Create a project" :lines="terminals.cli" typing :class="['mb-4']" />
+    <bc-terminal title="Full demo of the CLI" :lines="terminals.cliSession" :line-delay="250" height="22rem" typing :class="['mb-4']" />
     <bc-terminal title="Options" :lines="terminals.cliOptions" :class="['mb-4']" />
   </bc-container>
 </template>
@@ -28,12 +29,14 @@ export default {
       baseCss: 'install-bcq',
       terminals: {
         cli: [],
+        cliSession: [],
         cliOptions: []
       }
     }
   },
   mounted () {
     this.loadTerminal('cli', '/code/install-bcq-ui-cli.md')
+    this.loadTerminal('cliSession', '/code/install-bcq-ui-cli-session.md')
     this.loadTerminal('cliOptions', '/code/install-bcq-ui-cli-options.md')
   },
   methods: {
