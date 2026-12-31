@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "pageTitle": "Phone Input for Vue 3",
+    "tags": ["inputs"],
+    "keywords": [
+      "phone input",
+      "phone number",
+      "telephone",
+      "international",
+      "country code",
+      "dial code",
+      "E.164",
+      "tel"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "validationDescription": "A number of a length its country doesn't use is refused without any rule (<code>validate-number</code>). Here it is also <code>required</code>, and a function rule accepts only German, Austrian and Swiss numbers.",
+    "validationCode": "/code/phone-input-validation.md",
+    "codeFiles": [{
+      "uri": "/code/phone-input.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/phone-input.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "model:value": "+4915123456789",
+    "model:country": "DE",
+    "color": [
+      "primary"
+    ],
+    "size": [
+      "sm"
+    ],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert",
+      "readonly"
+    ],
+    "flags": true,
+    "preferred": true,
+    "clearable": true,
+    "hint": true,
+    "samples": [
+      "+1 415 555 2671",
+      "+44 20 7946 0958",
+      "0033 6 12 34 56 78",
+      "+359 88 123 4567",
+      "+41 44 668 18 00"
+    ]
+  },
+  "documentation": {
+    "bc-phone-input": {
+      "props": {
+        "<code>v-model:</code>country": ["String", false, "undefined", "The country as ISO code (<code>DE</code>). It follows the number when one with a dial code is typed, pasted or set. Without one: the region of <code>locale</code>, then the visitor's browser region"],
+        "<code>v-model:</code>value": ["String", false, "''", "The whole number in E.164 form (<code>+4915123456789</code>), <code>''</code> without one. Unfinished numbers are emitted too; see <code>validate-number</code>"],
+        "autocomplete": ["String", false, "'tel'", "The input's <code>autocomplete</code> attribute"],
+        "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
+        "clearable": ["Boolean", false, false, "Shows a button emptying the number; the country stays"],
+        "color": ["String", false, "'primary'", "Color of the active country in the list. One of the UI <a href='/content/colors' v-link>colors</a>"],
+        "countries": ["Array", false, "[]", "The countries to choose from, as ISO codes (<code>['DE', 'AT', 'CH']</code>); empty for all in <code>numbering</code>. With only one, its dial code is shown without a list"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "error": ["Boolean", false, false, "Marks the field invalid"],
+        "flags": ["Boolean", false, false, "Shows <a href='/ui/flag' v-link>flags</a> instead of the ISO codes; needs the flag-icons stylesheet in the page"],
+        "hint": ["String", false, "undefined", "A text below the field; a failed rule's message replaces it"],
+        "icon-open": ["String", false, "'chevron-down'", "Icon of the country button"],
+        "icon-provider": ["String", false, "'mdi'", "The <a href='/ui/icon' v-link>icon</a> <code>provider</code>"],
+        "icon-search": ["String", false, "'magnify'", "Icon of the search field"],
+        "icon-unknown": ["String", false, "'earth'", "Icon shown while no country is known"],
+        "inert": ["Boolean", false, false, "Sets the HTML <code>inert</code> attribute: the component can't be clicked or focused, without the disabled look"],
+        "label": ["String", false, "undefined", "The label of the field"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>{ clear: 'Clear', countries: 'Countries', country: 'Country: {country} ({dialCode})', invalid: 'Enter a valid phone number', noCountry: 'Choose a country', noResults: 'No countries found', search: 'Search' }</code>"],
+        "labels-uppercase": ["Boolean", false, false, "Shows the label in capital letters"],
+        "locale": ["String", false, "undefined", "The language of the country names (<code>de-DE</code>), the browser's by default; its region is the first country"],
+        "name": ["String", false, "undefined", "The <code>name</code> of a hidden input with the whole number, for native forms"],
+        "numbering": ["Object", false, "{}", "The countries' numbering data. The component contains none: import <code>PHONE_COUNTRIES</code> (every country) from <code>bcq-ui/phone-countries</code>, or pass your own by ISO code, <code>{ DE: { dialCode: '49', trunkPrefix: '0', lengths: '4-13', example: '15123456789', groups: [['3 4,8', '1']] } }</code>; only <code>dialCode</code> is required. It can arrive later, e.g. from a dynamic import. Without it the field takes numbers with a dial code, without a country list or grouping"],
+        "placeholder": ["String", false, "undefined", "Text of the empty field; an example number of the country by default"],
+        "placement": ["String", false, "'bottom-start'", "Where the list opens, see the <a href='/ui/popover' v-link>popover</a>"],
+        "preferred-countries": ["Array", false, "[]", "Countries shown first in the list, as ISO codes"],
+        "readonly": ["Boolean", false, false, "Shows the number without letting it be changed"],
+        "roundness": ["String", false, "'sm'", "One of the <a href='/content/borders' v-link>roundness</a> treatments"],
+        "rules": ["Array", false, "[]", "Validation rules for the number, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='/forms/async-form' v-link>async form</a> for every rule"],
+        "size": ["String", false, "'sm'", "Font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
+        "validate-number": ["Boolean", false, true, "Checks, along with the <code>rules</code>, that the number has a length its country uses. It can't tell whether the number is in service"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"],
+        "visible-items": ["Number", false, "7", "Number of countries visible in the list without scrolling"],
+        "width": ["String", false, "undefined", "CSS width when <code>block</code> is off"]
+      },
+      "slots": {
+        "country": ["The content of the country button. Slot props: <code>country</code>, <code>dial-code</code>, <code>name</code>"],
+        "item": ["A country in the list. Slot props: <code>country</code>, <code>name</code>, <code>dial-code</code>, <code>active</code>"]
+      },
+      "events": {
+        "change": ["Object", "Emitted on leaving the field, on Enter and on clearing, when the number has changed: <code>{ value: '+4915123456789', country: 'DE', dialCode: '+49', national: '1512 3456789', international: '+49 1512 3456789', valid: true }</code>"],
+        "update:country": ["String", "Emitted when the country changes, also when it is first determined"],
+        "update:value": ["String", "Emitted on updating the <code>v-model:value</code>"]
+      },
+      "methods": {
+        "clear()": ["undefined", "Empties the number and focuses the field"],
+        "close()": ["undefined", "Closes the list of countries"],
+        "focus()": ["undefined", "Focuses the number field"],
+        "open()": ["undefined", "Opens the list of countries"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"],
+        "validate()": ["Promise<Boolean>", "Checks the number and the <code>rules</code> now and shows the first message; resolves to whether the value is valid"]
+      }
+    }
+  }
+}

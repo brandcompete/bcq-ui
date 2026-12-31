@@ -33,6 +33,7 @@ The repository holds three things: the component library in <code>src/bcq-ui/</c
 - <code>bcq-ui.d.ts</code>, <code>bcq-ui.min.d.ts</code> and <code>bcq-ui-components.d.ts</code>: the TypeScript types (<code>npm run bcq:types</code>)
 - <code>web-types.json</code>: component and directive descriptions for JetBrains IDEs (<code>npm run bcq:web-types</code>)
 - <code>resolver.js</code> and <code>resolver.d.ts</code>: the resolver for <code>unplugin-vue-components</code>, so apps import only the components and directives their templates use (<code>npm run bcq:resolver</code>)
+- <code>phone-countries.js</code> and <code>phone-countries.d.ts</code>: the optional country data for <code>&lt;bc-phone-input&gt;</code>
 - <code>ai/</code>: the reference for AI coding assistants (<code>npm run bcq:ai-docs</code>)
 
 Before building, it checks the components' local registrations (<code>npm run bcq:registrations</code>) and stops if one is missing. Last, it brings the <code>create becquerel</code> project template in <code>create-becquerel/template/</code> in line with the library: its Becquerel UI version and its copy of <code>variables.css</code>.
@@ -57,6 +58,10 @@ Reads the template of every component and lists each <code>&lt;bc-*&gt;</code> c
 ### Importing in Node: <code>npm run bcq:import-check</code>
 
 Imports both bundles in Node, where there is no <code>document</code> or <code>window</code>. Code that uses them while a file loads, instead of in <code>mounted</code> or a directive hook, would crash every server-rendered app at the import. Runs near the end of <code>npm run build:bundle</code>, which it stops on a crash.
+
+### Phone numbering data: <code>npm run bcq:phone-data</code>
+
+Updates <code>src/bcq-ui/data/phone-countries.js</code>, the optional dial codes, lengths and digit groups for <code>&lt;bc-phone-input&gt;</code> (exported as <code>bcq-ui/phone-countries</code>, in no bundle), from Google's libphonenumber. It needs the internet and isn't part of any build: run it now and then, look at the diff and commit it.
 
 ### The resolver: <code>npm run bcq:resolver</code>
 

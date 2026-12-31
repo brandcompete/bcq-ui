@@ -137,6 +137,7 @@ The workflow for adding a component and every tool below are described in detail
 - `npm run bcq:ai-docs` - generates `lib/ai/`, the reference for AI coding assistants (part of `build:bundle`)
 - `npm run bcq:registrations` - checks that every component registers the components and directives its template uses (part of `build:bundle`)
 - `npm run bcq:import-check` - checks that the built bundles can be imported in Node, for server-side rendering (part of `build:bundle`)
+- `npm run bcq:phone-data` - updates the optional numbering data for `<bc-phone-input>` (`lib/phone-countries.js`) from libphonenumber (needs the internet, not part of `build`)
 - `npm run bcq:resolver` - generates `lib/resolver.js`, the resolver for `unplugin-vue-components` (part of `build:bundle`)
 - `npm run bcq:types` - generates `src/bcq-ui-components.d.ts`, the TypeScript types of the components (part of `build:bundle`)
 - `npm run bcq:web-types` - generates `lib/web-types.json` for JetBrains IDEs (part of `build:bundle`)

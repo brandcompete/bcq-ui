@@ -146,6 +146,7 @@ const PageBcKnob = () => import('../pages/forms/knob.vue')
 const PageBcMention = () => import('../pages/forms/mention.vue')
 const PageBcNumberField = () => import('../pages/forms/number-field.vue')
 const PageBcOtpInput = () => import('../pages/forms/otp-input.vue')
+const PageBcPhoneInput = () => import('../pages/forms/phone-input.vue')
 const PageBcRadioGroup = () => import('../pages/forms/radio-group.vue')
 const PageBcRangeSlider = () => import('../pages/forms/range-slider.vue')
 const PageBcRating = () => import('../pages/forms/rating.vue')
@@ -1391,6 +1392,14 @@ const routes = [{
   icon: 'form-textbox-password',
   name: 'PageBcOtpInput',
   meta: meta.otpInput
+}, {
+  path: '/forms/phone-input',
+  component: PageBcPhoneInput,
+  render: true,
+  category: 'forms',
+  icon: 'phone-outline',
+  name: 'PageBcPhoneInput',
+  meta: meta.phoneInput
 }, {
   path: '/forms/radio-group',
   component: PageBcRadioGroup,

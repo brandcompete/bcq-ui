@@ -25,12 +25,20 @@
         "text": "new component, cuts an image to a fixed or free ratio with zoom, rotate, straighten and mirror, by mouse, touch or keyboard; gives a file (also for bc-upload), a download or the crop as numbers to save and restore"
       },
       {
+        "title": "bc-phone-input",
+        "text": "new component, international phone numbers with a searchable country list, grouping as you type and the country recognized from the dial code; gives the whole number (+4915123456789), refuses impossible lengths, and works with form validation. The country data is a separate import (bcq-ui/phone-countries) or your own"
+      },
+      {
         "title": "bc-chmod",
         "text": "new component, shows and sets unix file permissions with checkboxes or switchers, an octal field and the symbolic form; setuid, setgid and sticky, a read-only view, the chmod command to copy, and form validation"
       },
       {
         "title": "bc-chord-diagram",
         "text": "new component, chord diagrams for guitar (6, 7 or 8 strings), ukulele, bass and other fretted instruments from shorthand (frets=\"x32010\"), with finger numbers, barres, positions up the neck, string names, horizontal and left-handed layouts, and download as PNG, JPEG or SVG"
+      },
+      {
+        "title": "bc-text-field",
+        "text": "masked values are also rendered on the server"
       },
       {
         "title": "bc-treeview",

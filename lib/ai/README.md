@@ -1,6 +1,6 @@
 # Becquerel UI 3.41.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 158 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 159 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -201,6 +201,7 @@ library to a project by hand; if a project doesn't have it, suggest creating one
 - [Mention](mention.md) `bc-mention`: The `mention` component adds @mentions to a text field, single-line or `multiline`: typing the trigger opens a menu of names right at the caret, filtered as the user goes on…
 - [Number Field](number-field.md) `bc-number-field`: `Number Field` is a form component for numbers: quantities, prices, percentages and measurements.
 - [OTP Input](otp-input.md) `bc-otp-input`: The `otp-input` component is for one-time passwords and verification codes, such as the codes sent by SMS or email: one square text field per character, bound with `v-model:value`.
+- [Phone Input](phone-input.md) `bc-phone-input`: The `phone-input` form component takes phone numbers from all over the world.
 - [Radio Group](radio-group.md) `bc-radio-group`, `bc-radio`: A radio button is a graphical control element that allows the user to choose only one of a predefined set of mutually exclusive options.
 - [Range Slider](range-slider.md) `bc-range-slider`: A customizable range slider component built on top of the native `input[type="range"]`, extended to support two thumbs for selecting value intervals.
 - [Rating](rating.md) `bc-rating`: The rating component is a specialized but crucial piece in building user widgets.

@@ -108,7 +108,7 @@
         "default": ["Default", "Default JavaScript events"]
       },
       "methods": {
-        "download(fileName, format, scale, background)": ["Promise", "Saves the diagram as a file, by default named after the chord: <code>png</code> (the default), <code>jpeg</code> or <code>svg</code>, the images at <code>scale</code> times the size on the page (2); <code>background</code> a CSS color, transparent by default (jpeg: white, or black in the dark theme)"],
+        "download(fileName, format, scale, background)": ["Promise", "Saves the diagram as a file, by default named after the chord: <code>png</code> (the default), <code>jpeg</code> or <code>svg</code>, the images at <code>scale</code> times the size on the page (2); <code>background</code> a CSS color or <code>transparent</code>, by default white, or black in the dark theme"],
         "toBlob(format, scale, background)": ["Promise", "The diagram as a Blob, e.g. for an upload"],
         "toDataURL(format, scale, background)": ["Promise", "The diagram as a data URL"],
         "toSVG(background)": ["String", "The diagram as svg markup, its look inlined, so it shows the same outside the page"]

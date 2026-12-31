@@ -12,4 +12,4 @@ Drawing: every position goes through `point(string, fret)` (fret in rows from th
 
 The root is `role="img"`, named by the whole fingering in words (`labels`; `fingers` is merged on its own). There is no chord dictionary on purpose: every chord has many voicings, the app brings its own.
 
-Export: `toSVG()`, `toBlob()`, `toDataURL()` and `download()` through `utils/svg-export.js`, as in `<bc-chart>` (web fonts embedded in all but `toSVG()`); sizes are the ones on the page, times `scale` for images.
+Export: `toSVG()`, `toBlob()`, `toDataURL()` and `download()` through `utils/svg-export.js`, as in `<bc-chart>` (web fonts embedded in all but `toSVG()`); sizes are the ones on the page, times `scale` for images. All formats get the theme's background (`themeBackground()`) unless told otherwise (`'transparent'`): the lines have the theme's text color, white ones from the dark theme would be invisible in a viewer with a white page.

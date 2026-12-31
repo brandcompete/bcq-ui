@@ -1612,6 +1612,19 @@
       "url": "https://bcq-ui.brandcompete.com/forms/otp-input/"
     },
     {
+      "file": "phone-input.md",
+      "title": "Phone Input",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-phone-input"
+      ],
+      "summary": "The `phone-input` form component takes phone numbers from all over the world.",
+      "url": "https://bcq-ui.brandcompete.com/forms/phone-input/"
+    },
+    {
       "file": "radio-group.md",
       "title": "Radio Group",
       "category": "forms",

@@ -16,6 +16,9 @@ $ npm run build:bundle
 # Preview the production build from dist/
 $ npm run preview
 
+# Update the numbering data of <bc-phone-input> (needs the internet, not part of the builds)
+$ npm run bcq:phone-data
+
 # Single steps (already part of the builds)
 $ npm run bcq:registrations
 $ npm run bcq:types

@@ -2995,6 +2995,64 @@ export interface BcPedalboardSplitProps {
   /** @default '#f2f2f2' */
   textColor?: string
 }
+export interface BcPhoneInputProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
+  /** @default 'tel' */
+  autocomplete?: string
+  /** @default true */
+  block?: boolean
+  /** @default false */
+  clearable?: boolean
+  /** @default 'primary' */
+  color?: string
+  countries?: any[]
+  country?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default false */
+  error?: boolean
+  /** @default false */
+  flags?: boolean
+  hint?: string
+  /** @default 'chevron-down' */
+  iconOpen?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'magnify' */
+  iconSearch?: string
+  /** @default 'earth' */
+  iconUnknown?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  labelsUppercase?: boolean
+  locale?: string
+  name?: string
+  numbering?: Record<string, any>
+  placeholder?: string
+  /** @default 'bottom-start' */
+  placement?: string
+  preferredCountries?: any[]
+  /** @default false */
+  readonly?: boolean
+  /** @default 'sm' */
+  roundness?: string
+  /** @default 'sm' */
+  size?: string
+  /** @default true */
+  validateNumber?: boolean
+  /** @default '' */
+  value?: string
+  /** @default 7 */
+  visibleItems?: number
+  width?: string
+}
 export interface BcPopoverProps {
   anchor?: any
   /** @default 1 */
@@ -4944,6 +5002,7 @@ export interface BcqComponentDefaults {
   BcParticles?: Partial<BcParticlesProps>
   BcPedalboard?: Partial<BcPedalboardProps>
   BcPedalboardSplit?: Partial<BcPedalboardSplitProps>
+  BcPhoneInput?: Partial<BcPhoneInputProps>
   BcPopover?: Partial<BcPopoverProps>
   BcPricingPlan?: Partial<BcPricingPlanProps>
   BcPricingTable?: Partial<BcPricingTableProps>
@@ -5320,6 +5379,11 @@ declare module 'vue' {
       'onUpdate:mix'?: (...args: any[]) => any
       'onUpdate:mode'?: (...args: any[]) => any
     }>
+    BcPhoneInput: DefineComponent<BcPhoneInputProps & {
+      'onUpdate:value'?: (...args: any[]) => any
+      'onUpdate:country'?: (...args: any[]) => any
+      onChange?: (...args: any[]) => any
+    }>
     BcPopover: DefineComponent<BcPopoverProps & {
       'onUpdate:visible'?: (...args: any[]) => any
     }>
@@ -5641,6 +5705,7 @@ export declare const BcParallaxLayer: GlobalComponents['BcParallaxLayer']
 export declare const BcParticles: GlobalComponents['BcParticles']
 export declare const BcPedalboard: GlobalComponents['BcPedalboard']
 export declare const BcPedalboardSplit: GlobalComponents['BcPedalboardSplit']
+export declare const BcPhoneInput: GlobalComponents['BcPhoneInput']
 export declare const BcPopover: GlobalComponents['BcPopover']
 export declare const BcPricingPlan: GlobalComponents['BcPricingPlan']
 export declare const BcPricingTable: GlobalComponents['BcPricingTable']

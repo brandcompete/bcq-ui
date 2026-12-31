@@ -136,6 +136,7 @@
   "/forms/mention",
   "/forms/number-field",
   "/forms/otp-input",
+  "/forms/phone-input",
   "/forms/radio-group",
   "/forms/range-slider",
   "/forms/rating",

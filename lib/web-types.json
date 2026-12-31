@@ -12337,6 +12337,230 @@
           }
         },
         {
+          "name": "BcPhoneInput",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcPhoneInput"
+          },
+          "description": "The <code>phone-input</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">form component</a> takes phone numbers from all over the world. The country is chosen from a searchable list, or recognized when a number with its dial code is typed or pasted, and the digits are grouped the way that country writes them. The value is always the whole international number, e.g. <code>+4915123456789</code>, ready to store or call. Numbers of an impossible length are refused, and the country names come in the visitor's language. The countries' data is a separate import, so only apps that need it load it.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/phone-input/",
+          "props": [
+            {
+              "name": "autocomplete",
+              "type": "string",
+              "default": "'tel'",
+              "description": "The input's <code>autocomplete</code> attribute"
+            },
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "true",
+              "description": "Render as <code>block</code> or <code>inline-block</code> level element"
+            },
+            {
+              "name": "clearable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a button emptying the number; the country stays"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "Color of the active country in the list. One of the UI <a href='https://bcq-ui.brandcompete.com/content/colors/'>colors</a>"
+            },
+            {
+              "name": "countries",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The countries to choose from, as ISO codes (<code>['DE', 'AT', 'CH']</code>); empty for all in <code>numbering</code>. With only one, its dial code is shown without a list"
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "description": "The country as ISO code (<code>DE</code>). It follows the number when one with a dial code is typed, pasted or set. Without one: the region of <code>locale</code>, then the visitor's browser region"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "default": "false",
+              "description": "Marks the field invalid"
+            },
+            {
+              "name": "flags",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows <a href='https://bcq-ui.brandcompete.com/ui/flag/'>flags</a> instead of the ISO codes; needs the flag-icons stylesheet in the page"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "A text below the field; a failed rule's message replaces it"
+            },
+            {
+              "name": "icon-open",
+              "type": "string",
+              "default": "'chevron-down'",
+              "description": "Icon of the country button"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>"
+            },
+            {
+              "name": "icon-search",
+              "type": "string",
+              "default": "'magnify'",
+              "description": "Icon of the search field"
+            },
+            {
+              "name": "icon-unknown",
+              "type": "string",
+              "default": "'earth'",
+              "description": "Icon shown while no country is known"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the HTML <code>inert</code> attribute: the component can't be clicked or focused, without the disabled look"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The label of the field"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>{ clear: 'Clear', countries: 'Countries', country: 'Country: {country} ({dialCode})', invalid: 'Enter a valid phone number', noCountry: 'Choose a country', noResults: 'No countries found', search: 'Search' }</code>"
+            },
+            {
+              "name": "labels-uppercase",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the label in capital letters"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "The language of the country names (<code>de-DE</code>), the browser's by default; its region is the first country"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The <code>name</code> of a hidden input with the whole number, for native forms"
+            },
+            {
+              "name": "numbering",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "The countries' numbering data. The component contains none: import <code>PHONE_COUNTRIES</code> (every country) from <code>bcq-ui/phone-countries</code>, or pass your own by ISO code, <code>{ DE: { dialCode: '49', trunkPrefix: '0', lengths: '4-13', example: '15123456789', groups: [['3 4,8', '1']] } }</code>; only <code>dialCode</code> is required. It can arrive later, e.g. from a dynamic import. Without it the field takes numbers with a dial code, without a country list or grouping"
+            },
+            {
+              "name": "placeholder",
+              "type": "string",
+              "description": "Text of the empty field; an example number of the country by default"
+            },
+            {
+              "name": "placement",
+              "type": "string",
+              "default": "'bottom-start'",
+              "description": "Where the list opens, see the <a href='https://bcq-ui.brandcompete.com/ui/popover/'>popover</a>"
+            },
+            {
+              "name": "preferred-countries",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Countries shown first in the list, as ISO codes"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the number without letting it be changed"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'sm'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/borders/'>roundness</a> treatments"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the number, checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
+              "name": "validate-number",
+              "type": "boolean",
+              "default": "true",
+              "description": "Checks, along with the <code>rules</code>, that the number has a length its country uses. It can't tell whether the number is in service"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "default": "''",
+              "description": "The whole number in E.164 form (<code>+4915123456789</code>), <code>''</code> without one. Unfinished numbers are emitted too; see <code>validate-number</code>"
+            },
+            {
+              "name": "visible-items",
+              "type": "number",
+              "default": "7",
+              "description": "Number of countries visible in the list without scrolling"
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "description": "CSS width when <code>block</code> is off"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>"
+              },
+              {
+                "name": "update:country",
+                "description": "Emitted when the country changes, also when it is first determined"
+              },
+              {
+                "name": "change",
+                "description": "Emitted on leaving the field, on Enter and on clearing, when the number has changed: <code>{ value: '+4915123456789', country: 'DE', dialCode: '+49', national: '1512 3456789', international: '+49 1512 3456789', valid: true }</code>"
+              }
+            ]
+          }
+        },
+        {
           "name": "BcPopover",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

@@ -33,7 +33,7 @@ The `chord-diagram` [UI component](https://bcq-ui.brandcompete.com/ui/) draws th
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `download(fileName, format, scale, background)` | Promise | Saves the diagram as a file, by default named after the chord: `png` (the default), `jpeg` or `svg`, the images at `scale` times the size on the page (2); `background` a CSS color, transparent by default (jpeg: white, or black in the dark theme) |
+| `download(fileName, format, scale, background)` | Promise | Saves the diagram as a file, by default named after the chord: `png` (the default), `jpeg` or `svg`, the images at `scale` times the size on the page (2); `background` a CSS color or `transparent`, by default white, or black in the dark theme |
 | `toBlob(format, scale, background)` | Promise | The diagram as a Blob, e.g. for an upload |
 | `toDataURL(format, scale, background)` | Promise | The diagram as a data URL |
 | `toSVG(background)` | String | The diagram as svg markup, its look inlined, so it shows the same outside the page |

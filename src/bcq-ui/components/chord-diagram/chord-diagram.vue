@@ -286,20 +286,23 @@ export default {
       const shown = Math.round(this.$refs.svg.getBoundingClientRect().width) || width
       return { width: shown, height: Math.round(shown * height / width) }
     },
+    // the lines have the theme's text color: without its background they would vanish in a viewer of the other brightness
+    themeBackground () {
+      return this.$el.closest('.bc-app-theme-dark') ? '#000' : '#fff'
+    },
     // the file's options, with the page's web fonts embedded (a Promise)
     exportOptions (format, scale, background) {
-      // jpeg has no transparency: the theme's background by default
-      const paper = background || (format === 'jpeg' || format === 'jpg' ? (this.$el.closest('.bc-app-theme-dark') ? '#000' : '#fff') : null)
+      const paper = background || this.themeBackground()
       return embedFonts(this.$el).then(css => ({ markup: this.toSVG(paper, css), ...this.exportSize(), format, scale, background: paper }))
     },
-    // public: the diagram as svg markup; background a CSS color, transparent by default; css is put in the svg's style
-    // element (the downloads embed the page's web fonts through it)
+    // public: the diagram as svg markup; background a CSS color or 'transparent', the theme's by default; css is put
+    // in the svg's style element (the downloads embed the page's web fonts through it)
     toSVG (background, css) {
       const { width, height } = this.exportSize()
       const clone = inlineSvg(this.$refs.svg)
       clone.setAttribute('width', width)
       clone.setAttribute('height', height)
-      return svgDocument(width, height, clone.outerHTML, background, css)
+      return svgDocument(width, height, clone.outerHTML, background || this.themeBackground(), css)
     },
     // public: the diagram as a Blob (a Promise): png (the default), jpeg or svg, png and jpeg at scale times its size
     toBlob (format = 'png', scale = 2, background) {

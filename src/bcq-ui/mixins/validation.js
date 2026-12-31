@@ -7,6 +7,7 @@ const CHECKING_DELAY = 300
 // (shown in the field's hint area), and the registration with a surrounding <bc-async-form>, which checks all its
 // fields before submitting. The field provides:
 // - validationValue: the value the rules check (default: the value prop; overridden by fields whose value is elsewhere)
+// - validationRules (optional): the rules prop plus checks of its own
 // - validatesOnChange (a component option, optional): true for fields whose changes are complete choices (checkboxes, radios,
 //   dropdowns), checked on every change with validate-on="blur" instead of waiting for the focus to leave
 // - a call to onValidationBlur() when the focus leaves the whole field
@@ -54,6 +55,10 @@ export default {
     validationValue () {
       return this.$props.value
     },
+    // the rules checked: overridden by fields with a check of their own besides the rules prop (<bc-phone-input>)
+    validationRules () {
+      return this.rules
+    },
     // the failed rule's message, or the checking text while a slow check runs (the old message is out of date)
     ruleMessage () {
       return this.ruleCheckingShown ? this.ruleCheckingText : this.ruleError
@@ -65,12 +70,12 @@ export default {
       return this.ruleMessage !== null ? this.ruleMessage : this.$props.hint
     },
     isRequired () {
-      return hasRequiredRule(this.rules)
+      return hasRequiredRule(this.validationRules)
     },
     // disabled and read-only fields aren't checked (as in native forms)
     isValidated () {
       const props = this.$props
-      return this.rules.length > 0 && !props.disabled && !props.inert && !props.readonly
+      return this.validationRules.length > 0 && !props.disabled && !props.inert && !props.readonly
     }
   },
   props: {
@@ -130,7 +135,7 @@ export default {
           this.ruleCheckingShown = true
         }
       }, CHECKING_DELAY)
-      return checkRules(this.rules, this.validationValue, messages, { strength: this.$props.strength })
+      return checkRules(this.validationRules, this.validationValue, messages, { strength: this.$props.strength })
         // a rule that throws or rejects (e.g. a server that can't be reached) counts as failed
         .catch(() => messages.invalid)
         .then(error => {

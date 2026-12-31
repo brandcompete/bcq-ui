@@ -142,7 +142,6 @@ Month, week, day and list views of events; `<bc-calendar>` stays the date picker
 - **`<bc-lightbox>`**: fullscreen image gallery with zoom, swipe and thumbnails.
 - **`<bc-virtual-list>`**: own virtual scrolling, so `<bc-dropdown>` and `<bc-data-table>` no longer need the app to
   register `RecycleScroller`.
-- **`<bc-phone-input>`**: country picker and formatting, with `<bc-flag>` and `v-mask`.
 - **`<bc-weekly-hours>`**: opening hours or availability per weekday, several time slots a day.
 
 **Small**

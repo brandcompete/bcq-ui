@@ -519,6 +519,13 @@ export default {
       type: String
     }
   },
+  created () {
+    // the masked text is also there on the server; mounted reports whether it is complete
+    if (this.hasMask) {
+      const text = this.value == null ? '' : String(this.value)
+      this.maskedText = applyMask(text, this.getMaskPattern(text), this.maskCase)
+    }
+  },
   mounted () {
     this.init()
   },

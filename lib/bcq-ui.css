@@ -16292,6 +16292,70 @@ to
 }
 }
 
+.bc-phone-input .bc-text-field-input
+{
+  font-variant-numeric: tabular-nums;
+}
+.bc-phone-input .bc-phone-input-country
+{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375em;
+  padding: 0.125em 0.375em;
+  border: 0;
+  border-radius: 0.25em;
+  background: none;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+}
+.bc-phone-input button.bc-phone-input-country
+{
+  cursor: pointer;
+}
+.bc-phone-input button.bc-phone-input-country:hover:not(:disabled)
+{
+  background-color: rgba(127, 127, 127, 0.15);
+}
+.bc-phone-input button.bc-phone-input-country:focus-visible
+{
+  box-shadow: 0 0 0 2px currentColor;
+}
+.bc-phone-input .bc-phone-input-country .bc-icon,
+.bc-phone-input .bc-phone-input-country .bc-icon::before
+{
+  display: block;
+  line-height: 1;
+}
+.bc-phone-input-panel .bc-phone-input-list
+{
+  position: relative;
+  max-height: calc(var(--bc-phone-input-visible-items, 7) * 2.25em);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.bc-phone-input-panel .bc-phone-input-option
+{
+  display: flex;
+  align-items: center;
+  gap: 0.625em;
+  height: 2.25em;
+  padding: 0 0.75em;
+  cursor: pointer;
+}
+.bc-phone-input-panel .bc-phone-input-option > .bc-flag
+{
+  flex: none;
+}
+.bc-phone-input-panel .bc-phone-input-code
+{
+  width: 1.75em;
+}
+.bc-phone-input-panel .bc-phone-input-option-last-preferred
+{
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
 .bc-pricing-plan
 {
   --bc-pricing-plan-accent: var(--bc-pricing-plan-accent-light);

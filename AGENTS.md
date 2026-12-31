@@ -72,7 +72,7 @@ Match the existing code; when in doubt, copy the nearest similar component or pa
 npm run dev          # vite dev server for the docs site
 npm run build        # the one full build: changelog copy, release-notes.json and changelog.rss, About pages (bcq:about), variables.css copy, docs site (dist/, incl. sitemap), llms.txt, SSR'd snapshots, then build:bundle (types + npm bundle)
 npm run preview      # preview the production build
-npm run build:bundle # check the local registrations, then build the npm bundle -> lib/bcq-ui[.min].js (ESM) + lib/bcq-ui[.min].css + lib/variables.css + lib/bcq-ui[.min].d.ts + lib/web-types.json + lib/resolver.js; last, sync the create-becquerel template
+npm run build:bundle # check the local registrations, then build the npm bundle -> lib/bcq-ui[.min].js (ESM) + lib/bcq-ui[.min].css + lib/variables.css + lib/bcq-ui[.min].d.ts + lib/web-types.json + lib/resolver.js + lib/phone-countries.js; last, sync the create-becquerel template
 npm run dev:bundle   # build the bundle, then run the docs site against it instead of the sources (BCQ_BUNDLE=full for the non-minified files)
 npm run bcq:create   # interactive scaffolder for a new UI component (see below)
 npm run bcq:types    # regenerate src/bcq-ui-components.d.ts (component types) from the .vue files; also runs in build:bundle
@@ -81,6 +81,7 @@ npm run bcq:resolver # regenerate lib/resolver.js + .d.ts (the unplugin-vue-comp
 npm run bcq:ai-docs  # regenerate lib/ai/ (the reference for AI coding assistants in apps using the library); last step of build:bundle
 npm run bcq:registrations # check that every component registers the bc-* components and directives its template uses; first step of build:bundle, which fails on a missing one
 npm run bcq:import-check # import both bundles in Node (no document/window while loading, for SSR); part of build:bundle, which fails on a crash
+npm run bcq:phone-data # update src/bcq-ui/data/phone-countries.js (the optional numbering data for <bc-phone-input>, exported as ./phone-countries) from libphonenumber; by hand now and then, needs the internet, not part of build
 npm run bcq:thumbnail -- <kebab-name> [--force] # random 1200x630 social-sharing PNG -> public/images/thumbnails/<kebab-name>.png; also runs in bcq:create
 npm run bcq:screenshot --<kebab-name> [--<kebab-name> ...] | --all # replace a page's thumbnail with its title + first demo card (needs Google Chrome; not part of build)
 npm run bcq:changelog # copy public/data/components-md/CHANGELOG.md over the root CHANGELOG.md; first step of build
@@ -134,7 +135,7 @@ Run `npm run bcq:create`, pick a category (`content`/`ui`/`forms`), a `SentenceC
 ### Build outputs
 
 - The changelog is maintained only in `public/data/components-md/CHANGELOG.md` (shown on the docs site); `bcq-cli/changelog.cjs` copies it over the root `CHANGELOG.md` at the start of `npm run build`. Never edit the root `CHANGELOG.md` directly. Release notes have one bullet point per component (`* bc-name: ...`), with all of that component's changes in the version merged into it; keep each bullet short (one or two sentences: the new props/features by name and user-visible changes, no implementation details or full explanations, which belong in the docs); changes that aren't about one component (utility classes, types) get a bullet each. The changelog covers the library (and its packages) only: no entries for the docs site. Component and directive names (`bc-range-slider`, `v-ripple`) are linked to their docs pages when shown, on the release notes page (`section-md`'s `link-components`, from the router's rendered routes) and in its snapshot (from `sitemap.json`), by `linkComponentNames()` in `src/helpers/changelog-links.js`: sub-components go to the longest name with a page (`bc-card-title` → `/ui/card`), components documented on a page of another name through `OTHER_PAGES` (`bc-confirm-dialog` → `/api/messages-and-dialogs`), each name is linked once per bullet, never inside `<code>`/links, and names without a page (`v-model`, CSS variables like `--bc-popover-anchor-x`) stay text; so write names plainly, without backticks, to get links.
-- Generated files, never edited by hand: `lib/**`, the root `CHANGELOG.md`, `public/data/release-notes.json`, `public/changelog.rss`, `public/code/variables.css`, `public/data/pages-md/about/code-of-conduct.md` and `license.md` (copies of the root `CODE_OF_CONDUCT.md` and `LICENSE`: edit those), `public/data/contributors.json`, `src/bcq-ui-components.d.ts`, `snapshots/`, `dist/`. How each is built: `docs/architecture/build.md`.
+- Generated files, never edited by hand: `lib/**`, the root `CHANGELOG.md`, `public/data/release-notes.json`, `public/changelog.rss`, `public/code/variables.css`, `public/data/pages-md/about/code-of-conduct.md` and `license.md` (copies of the root `CODE_OF_CONDUCT.md` and `LICENSE`: edit those), `public/data/contributors.json`, `src/bcq-ui-components.d.ts`, `src/bcq-ui/data/phone-countries.js`, `snapshots/`, `dist/`. How each is built: `docs/architecture/build.md`.
 - `lib/` holds only the generated npm bundle files. The readable pass of `build:bundle` empties it first, so never put hand-written files there.
 - `lib/` is build output but is committed to git and must always be present and up to date. It is regenerated by `npm run build:bundle`, which also runs at the end of `build`, in `dev:bundle` and in `prepublishOnly`. After changing anything under `src/bcq-ui/`, rebuild it before committing. Pull requests from contributors are the exception: they leave `lib/` out (`CONTRIBUTING.md`), and the maintainers rebuild and commit it on `dev` after merging. The docs site itself does not import it (it uses `src/lib.js`), except in `dev:bundle` mode.
 
@@ -206,6 +207,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `parallax.md`: `<bc-parallax>`, `<bc-parallax-layer>`
 - `particles.md`: `<bc-particles>`, `<bc-confetti>`
 - `pedalboard.md`: `<bc-pedalboard>`, `<bc-stomp-box>`, `<bc-pedalboard-split>`
+- `phone-input.md`: `<bc-phone-input>`, `phone-input/phone.js`, the separate `data/phone-countries.js`
 - `popover.md`: `<bc-popover>`, `v-scroll-lock`
 - `pricing-table.md`: `<bc-pricing-table>`, `<bc-pricing-plan>`
 - `pull-to-refresh.md`: `<bc-pull-to-refresh>`
