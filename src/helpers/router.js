@@ -63,6 +63,7 @@ const PageBcChart = () => import('../pages/ui/chart.vue')
 const PageBcChatMessage = () => import('../pages/ui/chat-message.vue')
 const PageBcChip = () => import('../pages/ui/chip.vue')
 const PageBcChipGroup = () => import('../pages/ui/chip-group.vue')
+const PageBcChordDiagram = () => import('../pages/ui/chord-diagram.vue')
 const PageBcCircularProgress = () => import('../pages/ui/circular-progress.vue')
 const PageBcCollapsible = () => import('../pages/ui/collapsible.vue')
 const PageBcColorPicker = () => import('../pages/ui/color-picker.vue')
@@ -684,6 +685,14 @@ const routes = [{
   icon: 'tag-multiple-outline',
   name: 'PageBcChipGroup',
   meta: meta.chipGroup
+}, {
+  path: '/ui/chord-diagram',
+  component: PageBcChordDiagram,
+  render: true,
+  category: 'ui',
+  icon: 'guitar-acoustic',
+  name: 'PageBcChordDiagram',
+  meta: meta.chordDiagram
 }, {
   path: '/ui/circular-progress',
   component: PageBcCircularProgress,

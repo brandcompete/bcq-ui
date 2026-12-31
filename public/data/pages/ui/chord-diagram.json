@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "pageTitle": "Chord Diagram for Vue 3",
+    "tags": ["effects"],
+    "keywords": [
+      "chord diagram",
+      "guitar chord",
+      "chord chart",
+      "chord box",
+      "fretboard",
+      "fingering",
+      "barre chord",
+      "ukulele chord",
+      "guitar",
+      "music"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "codeFiles": [{
+      "uri": "/code/chord-diagram.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/chord-diagram.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "color": [
+      "info"
+    ],
+    "colors": [
+      "primary",
+      "info",
+      "discovery",
+      "success",
+      "danger",
+      "#ffb300"
+    ],
+    "fretCount": 4,
+    "horizontal": false,
+    "leftHanded": false,
+    "showTuning": true,
+    "tuning": "EADGBE",
+    "name": "F",
+    "frets": "133211",
+    "fingers": "134211",
+    "chords": [
+      { "name": "C", "frets": "x32010", "fingers": "-32-1-" },
+      { "name": "A", "frets": "x02220", "fingers": "--123-" },
+      { "name": "G", "frets": "320003", "fingers": "21---3" },
+      { "name": "E", "frets": "022100", "fingers": "-231--" },
+      { "name": "D", "frets": "xx0232", "fingers": "---132" },
+      { "name": "F", "frets": "133211", "fingers": "134211" },
+      { "name": "Am", "frets": "x02210", "fingers": "--231-" },
+      { "name": "Em", "frets": "022000", "fingers": "-23---" },
+      { "name": "Dm", "frets": "xx0231", "fingers": "---231" },
+      { "name": "Bm", "frets": "x24432", "fingers": "-13421" },
+      { "name": "G7", "frets": "320001", "fingers": "32---1" },
+      { "name": "B7", "frets": "x21202", "fingers": "-213-4" }
+    ],
+    "examples": [{
+      "caption": "frets=\"x 10 12 12 11 10\"",
+      "props": { "name": "Gm", "frets": "x 10 12 12 11 10", "fingers": "-13421", "color": "discovery" }
+    }, {
+      "caption": "a 7-string guitar, tuning=\"BEADGBE\"",
+      "props": { "name": "Bm", "frets": "0x24432", "fingers": "--13421", "tuning": "BEADGBE", "color": "danger", "size": "188px" }
+    }, {
+      "caption": "an 8-string guitar, tuning=\"F#BEADGBE\"",
+      "props": { "name": "F#m", "frets": "0x244222", "fingers": "--134111", "tuning": "F#BEADGBE", "color": "primary", "size": "208px" }
+    }, {
+      "caption": "a ukulele, tuning=\"GCEA\"",
+      "props": { "name": "C", "frets": "0003", "fingers": "---3", "tuning": "GCEA", "color": "success", "size": "128px" }
+    }, {
+      "caption": "horizontal",
+      "props": { "name": "Am7", "frets": "x02010", "fingers": "--2-1-", "tuning": "EADGBE", "horizontal": true, "color": "info" }
+    }, {
+      "caption": "left-handed",
+      "props": { "name": "C", "frets": "x32010", "fingers": "-32-1-", "tuning": "EADGBE", "leftHanded": true, "color": "#ffb300" }
+    }]
+  },
+  "documentation": {
+    "bc-chord-diagram": {
+      "props": {
+        "barres": ["Array", false, "undefined", "The barres as <code>[{ fret, from, to }]</code>, the strings numbered as guitarists do: from the lowest (6 on a guitar, the default of <code>from</code>) to 1 (the default of <code>to</code>). Without it, a finger on several strings of the same fret in <code>fingers</code> is a barre; <code>[]</code> draws none"],
+        "color": ["String", false, "'primary'", "The color of the dots and barres: a theme color (<code>primary</code>, <code>success</code>, ...), which follows the light and dark theme, or any CSS <a href='/content/colors' v-link>color</a> value"],
+        "fingers": ["String | Array", false, "''", "The finger on each string, the lowest string first: <code>1</code> (index) to <code>4</code> (little finger), <code>T</code> for the thumb, <code>-</code> for none, e.g. <code>-32-1-</code>"],
+        "fret-count": ["Number", false, 4, "How many frets are shown at least; more when the chord needs them"],
+        "frets": ["String | Array", false, "''", "The fret on each string, the lowest string first: <code>x</code> for a muted string, <code>0</code> for an open one, e.g. <code>x32010</code>. Frets from 10 up need separators (<code>x 10 12 12 11 10</code>, spaces, commas or dashes) or an array. Its length is the number of strings"],
+        "horizontal": ["Boolean", false, false, "Lays the neck down: the nut on the left and the lowest string at the bottom, as in tabs"],
+        "labels": ["Object", false, "{}", "Texts merged over <code>{ diagram: 'Chord diagram', position: '{fret}fr', muted: 'string {string} muted', open: 'string {string} open', fretted: 'string {string} fret {fret}', barre: 'barre on fret {fret} from string {from} to {to}', fingers: { 1: 'index finger', 2: 'middle finger', 3: 'ring finger', 4: 'little finger', T: 'thumb' } }</code>: <code>position</code> is shown beside the first fret of chords up the neck, the others describe the chord to screen readers"],
+        "left-handed": ["Boolean", false, false, "Mirrors the diagram for left-handed players"],
+        "name": ["String", false, "''", "The chord's name, shown above the diagram; long names get smaller"],
+        "size": ["String", false, "'168px'", "The width in any suitable CSS unit; the height follows from the strings, frets and texts"],
+        "start-fret": ["Number", false, "undefined", "The first fret shown. By default the diagram starts at the nut when the chord fits there, else at the chord's lowest fret; a higher number than that is lowered to it"],
+        "tuning": ["String | Array", false, "''", "The strings' names, shown at the end of the strings, the lowest first: e.g. <code>EADGBE</code>, <code>DADF#AD</code>, <code>GCEA</code> or an array"]
+      },
+      "slots": {},
+      "events": {
+        "default": ["Default", "Default JavaScript events"]
+      },
+      "methods": {
+        "download(fileName, format, scale, background)": ["Promise", "Saves the diagram as a file, by default named after the chord: <code>png</code> (the default), <code>jpeg</code> or <code>svg</code>, the images at <code>scale</code> times the size on the page (2); <code>background</code> a CSS color, transparent by default (jpeg: white, or black in the dark theme)"],
+        "toBlob(format, scale, background)": ["Promise", "The diagram as a Blob, e.g. for an upload"],
+        "toDataURL(format, scale, background)": ["Promise", "The diagram as a data URL"],
+        "toSVG(background)": ["String", "The diagram as svg markup, its look inlined, so it shows the same outside the page"]
+      }
+    }
+  }
+}

@@ -25,6 +25,10 @@
         "text": "new component, cuts an image to a fixed or free ratio with zoom, rotate, straighten and mirror, by mouse, touch or keyboard; gives a file (also for bc-upload), a download or the crop as numbers to save and restore"
       },
       {
+        "title": "bc-chord-diagram",
+        "text": "new component, chord diagrams for guitar (6, 7 or 8 strings), ukulele, bass and other fretted instruments from shorthand (frets=\"x32010\"), with finger numbers, barres, positions up the neck, string names, horizontal and left-handed layouts, and download as PNG, JPEG or SVG"
+      },
+      {
         "title": "bc-treeview",
         "text": "folders open and close with a short animation, also in bc-tree-select; turn it off with :animated=\"false\""
       },

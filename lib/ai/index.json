@@ -522,6 +522,19 @@
       "url": "https://bcq-ui.brandcompete.com/ui/chip/"
     },
     {
+      "file": "chord-diagram.md",
+      "title": "Chord Diagram",
+      "category": "ui",
+      "tags": [
+        "effects"
+      ],
+      "components": [
+        "bc-chord-diagram"
+      ],
+      "summary": "The `chord-diagram` UI component draws the fingering of a chord as a sharp SVG at any size, from the shorthand guitarists use: `frets=\"x32010\"` is a C major.",
+      "url": "https://bcq-ui.brandcompete.com/ui/chord-diagram/"
+    },
+    {
       "file": "circular-progress.md",
       "title": "Circular Progress",
       "category": "ui",

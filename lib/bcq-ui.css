@@ -10910,6 +10910,69 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
   color: var(--text-field-color-error);
 }
 
+.bc-chord-diagram
+{
+  --bc-chord-diagram-color: var(--bc-chord-diagram-color-light);
+  --bc-chord-diagram-text: var(--bc-chord-diagram-text-light);
+}
+.bc-app-theme-dark .bc-chord-diagram
+{
+  --bc-chord-diagram-color: var(--bc-chord-diagram-color-dark);
+  --bc-chord-diagram-text: var(--bc-chord-diagram-text-dark);
+}
+.bc-chord-diagram .bc-chord-diagram-svg
+{
+  width: 100%;
+  height: auto;
+}
+.bc-chord-diagram .bc-chord-diagram-name
+{
+  fill: currentColor;
+  font-weight: 600;
+}
+.bc-chord-diagram .bc-chord-diagram-text
+{
+  fill: currentColor;
+}
+.bc-chord-diagram .bc-chord-diagram-fret,
+.bc-chord-diagram .bc-chord-diagram-string
+{
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.45;
+}
+.bc-chord-diagram .bc-chord-diagram-fret
+{
+  stroke-width: 1px;
+}
+.bc-chord-diagram .bc-chord-diagram-nut
+{
+  stroke: currentColor;
+  stroke-width: 4px;
+  stroke-linecap: round;
+}
+.bc-chord-diagram .bc-chord-diagram-mark
+{
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+}
+.bc-chord-diagram .bc-chord-diagram-dot
+{
+  fill: var(--bc-chord-diagram-color);
+}
+.bc-chord-diagram .bc-chord-diagram-barre
+{
+  stroke: var(--bc-chord-diagram-color);
+  stroke-linecap: round;
+}
+.bc-chord-diagram .bc-chord-diagram-finger
+{
+  fill: var(--bc-chord-diagram-text);
+  font-weight: 600;
+}
+
 .bc-circular-progress
 {
   --bc-circular-progress-line: var(--bc-circular-progress-line-light);

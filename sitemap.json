@@ -53,6 +53,7 @@
   "/ui/chat-message",
   "/ui/chip",
   "/ui/chip-group",
+  "/ui/chord-diagram",
   "/ui/circular-progress",
   "/ui/color-picker",
   "/ui/collapsible",

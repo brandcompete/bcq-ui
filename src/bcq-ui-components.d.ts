@@ -1074,6 +1074,29 @@ export interface BcChipInputProps {
   /** @default 'solid' */
   variant?: string
 }
+export interface BcChordDiagramProps {
+  barres?: any[]
+  /** @default 'primary' */
+  color?: string
+  /** @default '' */
+  fingers?: string | any[]
+  /** @default 4 */
+  fretCount?: number
+  /** @default '' */
+  frets?: string | any[]
+  /** @default false */
+  horizontal?: boolean
+  labels?: Record<string, any>
+  /** @default false */
+  leftHanded?: boolean
+  /** @default '' */
+  name?: string
+  /** @default '168px' */
+  size?: string
+  startFret?: number
+  /** @default '' */
+  tuning?: string | any[]
+}
 export interface BcCircularProgressProps {
   /** @default 100 */
   comparator?: number
@@ -4815,6 +4838,7 @@ export interface BcqComponentDefaults {
   BcChip?: Partial<BcChipProps>
   BcChipGroup?: Partial<BcChipGroupProps>
   BcChipInput?: Partial<BcChipInputProps>
+  BcChordDiagram?: Partial<BcChordDiagramProps>
   BcCircularProgress?: Partial<BcCircularProgressProps>
   BcCollapsible?: Partial<BcCollapsibleProps>
   BcCollapsibleItem?: Partial<BcCollapsibleItemProps>
@@ -5057,6 +5081,7 @@ declare module 'vue' {
       onEdit?: (...args: any[]) => any
       onRemove?: (...args: any[]) => any
     }>
+    BcChordDiagram: DefineComponent<BcChordDiagramProps>
     BcCircularProgress: DefineComponent<BcCircularProgressProps>
     BcCollapsible: DefineComponent<BcCollapsibleProps>
     BcCollapsibleItem: DefineComponent<BcCollapsibleItemProps & {
@@ -5506,6 +5531,7 @@ export declare const BcCheckboxGroup: GlobalComponents['BcCheckboxGroup']
 export declare const BcChip: GlobalComponents['BcChip']
 export declare const BcChipGroup: GlobalComponents['BcChipGroup']
 export declare const BcChipInput: GlobalComponents['BcChipInput']
+export declare const BcChordDiagram: GlobalComponents['BcChordDiagram']
 export declare const BcCircularProgress: GlobalComponents['BcCircularProgress']
 export declare const BcCollapsible: GlobalComponents['BcCollapsible']
 export declare const BcCollapsibleItem: GlobalComponents['BcCollapsibleItem']

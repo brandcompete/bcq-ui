@@ -4412,6 +4412,96 @@
           }
         },
         {
+          "name": "BcChordDiagram",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcChordDiagram"
+          },
+          "description": "The <code>chord-diagram</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">UI component</a> draws the fingering of a chord as a sharp SVG at any size, from the shorthand guitarists use: <code>frets=\"x32010\"</code> is a C major. It shows finger numbers, finds barres on its own and moves up the neck when the chord does. The number of strings follows the chord, so ukulele, bass and 7- and 8-string guitars work too, in upright, horizontal and left-handed layouts. <code>download()</code> saves the diagram as a PNG, JPEG or SVG file.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/chord-diagram/",
+          "props": [
+            {
+              "name": "barres",
+              "type": "any[]",
+              "description": "The barres as <code>[{ fret, from, to }]</code>, the strings numbered as guitarists do: from the lowest (6 on a guitar, the default of <code>from</code>) to 1 (the default of <code>to</code>). Without it, a finger on several strings of the same fret in <code>fingers</code> is a barre; <code>[]</code> draws none"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The color of the dots and barres: a theme color (<code>primary</code>, <code>success</code>, ...), which follows the light and dark theme, or any CSS <a href='https://bcq-ui.brandcompete.com/content/colors/'>color</a> value"
+            },
+            {
+              "name": "fingers",
+              "type": [
+                "string",
+                "any[]"
+              ],
+              "default": "''",
+              "description": "The finger on each string, the lowest string first: <code>1</code> (index) to <code>4</code> (little finger), <code>T</code> for the thumb, <code>-</code> for none, e.g. <code>-32-1-</code>"
+            },
+            {
+              "name": "fret-count",
+              "type": "number",
+              "default": "4",
+              "description": "How many frets are shown at least; more when the chord needs them"
+            },
+            {
+              "name": "frets",
+              "type": [
+                "string",
+                "any[]"
+              ],
+              "default": "''",
+              "description": "The fret on each string, the lowest string first: <code>x</code> for a muted string, <code>0</code> for an open one, e.g. <code>x32010</code>. Frets from 10 up need separators (<code>x 10 12 12 11 10</code>, spaces, commas or dashes) or an array. Its length is the number of strings"
+            },
+            {
+              "name": "horizontal",
+              "type": "boolean",
+              "default": "false",
+              "description": "Lays the neck down: the nut on the left and the lowest string at the bottom, as in tabs"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over <code>{ diagram: 'Chord diagram', position: '{fret}fr', muted: 'string {string} muted', open: 'string {string} open', fretted: 'string {string} fret {fret}', barre: 'barre on fret {fret} from string {from} to {to}', fingers: { 1: 'index finger', 2: 'middle finger', 3: 'ring finger', 4: 'little finger', T: 'thumb' } }</code>: <code>position</code> is shown beside the first fret of chords up the neck, the others describe the chord to screen readers"
+            },
+            {
+              "name": "left-handed",
+              "type": "boolean",
+              "default": "false",
+              "description": "Mirrors the diagram for left-handed players"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "default": "''",
+              "description": "The chord's name, shown above the diagram; long names get smaller"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'168px'",
+              "description": "The width in any suitable CSS unit; the height follows from the strings, frets and texts"
+            },
+            {
+              "name": "start-fret",
+              "type": "number",
+              "description": "The first fret shown. By default the diagram starts at the nut when the chord fits there, else at the chord's lowest fret; a higher number than that is lowered to it"
+            },
+            {
+              "name": "tuning",
+              "type": [
+                "string",
+                "any[]"
+              ],
+              "default": "''",
+              "description": "The strings' names, shown at the end of the strings, the lowest first: e.g. <code>EADGBE</code>, <code>DADF#AD</code>, <code>GCEA</code> or an array"
+            }
+          ]
+        },
+        {
           "name": "BcCircularProgress",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

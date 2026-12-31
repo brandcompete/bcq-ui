@@ -1,6 +1,6 @@
 # Becquerel UI 3.41.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 156 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 157 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -117,6 +117,7 @@ library to a project by hand; if a project doesn't have it, suggest creating one
 - [Chat Message](chat-message.md) `bc-chat-message`, `bc-chat-typing`: The `chat-message` component is one bubble of a chat or comment thread, for support widgets and AI assistants: received messages on the left, `sent` ones on the right.
 - [Chip Group](chip-group.md) `bc-chip-group`: A set of chips to pick from, for filters above search results, tags, topics or a compact single choice such as a size.
 - [Chip](chip.md) `bc-chip`: Chips are compact elements that represent an input, attribute, or action.
+- [Chord Diagram](chord-diagram.md) `bc-chord-diagram`: The `chord-diagram` UI component draws the fingering of a chord as a sharp SVG at any size, from the shorthand guitarists use: `frets="x32010"` is a C major.
 - [Circular Progress](circular-progress.md) `bc-circular-progress`: The `circular-progress` component is a ring version of the progressbar, for places too small for a bar: buttons, cards, list items or a loading overlay.
 - [Collapsible](collapsible.md) `bc-collapsible`, `bc-collapsible-item`: The `collapsible` is a lightweight container that may either stand alone or be connected to a larger surface, such as card that replaces the standard HTML5 `details` and…
 - [Color Picker](color-picker.md) `bc-color-picker`: The `color-picker` component opens a panel for choosing a color.
