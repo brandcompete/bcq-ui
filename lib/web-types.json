@@ -4412,6 +4412,162 @@
           }
         },
         {
+          "name": "BcChmod",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcChmod"
+          },
+          "description": "The <code>chmod</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">form component</a> shows and sets the permissions of a file on Unix systems: read, write and execute for the owner, the group and others, as checkboxes or switchers. The value is the octal mode, e.g. <code>644</code>, which can also be typed or pasted, and is shown in its symbolic form, <code>rw-r--r--</code>. The setuid, setgid and sticky bits are optional, a read-only view only displays a mode, and with a file name the matching <code>chmod</code> command is ready to copy.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/chmod/",
+          "props": [
+            {
+              "name": "block",
+              "type": "boolean",
+              "default": "false",
+              "description": "Render as <code>block</code> or <code>inline-block</code> level element"
+            },
+            {
+              "name": "control",
+              "type": "string",
+              "default": "'checkbox'",
+              "description": "The controls in the table: <code>checkbox</code> or <code>switcher</code>"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "file-name",
+              "type": "string",
+              "description": "Shows the command setting the mode on this file, e.g. <code>chmod 755 deploy.sh</code>, with a copy button; names with spaces or special characters are quoted"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "A text below the component; a failed rule's message replaces it"
+            },
+            {
+              "name": "icon-allowed",
+              "type": "string",
+              "default": "'check'",
+              "description": "With <code>readonly</code>: the icon of a permission that is set"
+            },
+            {
+              "name": "icon-checked",
+              "type": "string",
+              "default": "'checkbox-marked-outline'",
+              "description": "Icon of a checked checkbox"
+            },
+            {
+              "name": "icon-denied",
+              "type": "string",
+              "default": "'minus'",
+              "description": "With <code>readonly</code>: the icon of a permission that isn't set"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>"
+            },
+            {
+              "name": "icon-unchecked",
+              "type": "string",
+              "default": "'checkbox-blank-outline'",
+              "description": "Icon of an unchecked checkbox"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the HTML <code>inert</code> attribute: the component can't be clicked or focused, without the disabled look"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The label above the table; without one, set an <code>aria-label</code>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>{ who: 'Who', owner: 'Owner', group: 'Group', others: 'Others', read: 'Read', write: 'Write', execute: 'Execute', special: 'Special', setuid: 'setuid', setgid: 'setgid', sticky: 'sticky', octal: 'Octal', symbolic: 'Symbolic', allowed: 'yes', denied: 'no', copy: 'Copy command' }</code>"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The <code>name</code> of a hidden input with the octal text, for native forms"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Only shows the mode: icons instead of controls, the octal text instead of the field"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules for the octal text (<code>''</code> without a mode), checked in order; the first failed rule's message replaces the hint and marks the field invalid. Strings (<code>'required'</code>, <code>'email'</code>), objects (<code>{ minLength: 3, message: '...' }</code>) or functions returning <code>true</code>, a message or a Promise; see the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a> for every rule"
+            },
+            {
+              "name": "show-octal",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the octal field; it takes symbolic text too, e.g. pasted from <code>ls -l</code>"
+            },
+            {
+              "name": "show-symbolic",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows the symbolic form, e.g. <code>rwxr-xr-x</code>"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "special",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds the setuid, setgid and sticky bits. Without it they are kept as they are in the value"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>. A field showing a message is checked again on every change, so the message goes once the value is fixed"
+            },
+            {
+              "name": "value",
+              "type": [
+                "string",
+                "number"
+              ],
+              "default": "''",
+              "description": "The mode: octal (<code>755</code>, <code>0755</code>, <code>4755</code>; a number is read by its digits) or symbolic as <code>ls</code> shows it (<code>rwxr-xr-x</code>). Emitted as octal text: three digits, four with a special bit, <code>''</code> when cleared"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>, with the octal text"
+              }
+            ]
+          }
+        },
+        {
           "name": "BcChordDiagram",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

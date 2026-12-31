@@ -1081,6 +1081,48 @@ export interface BcChipInputProps {
   /** @default 'solid' */
   variant?: string
 }
+export interface BcChmodProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
+  /** @default false */
+  block?: boolean
+  /** @default 'checkbox' */
+  control?: string
+  /** @default false */
+  disabled?: boolean
+  fileName?: string
+  hint?: string
+  /** @default 'check' */
+  iconAllowed?: string
+  /** @default 'checkbox-marked-outline' */
+  iconChecked?: string
+  /** @default 'minus' */
+  iconDenied?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'checkbox-blank-outline' */
+  iconUnchecked?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  name?: string
+  /** @default false */
+  readonly?: boolean
+  /** @default true */
+  showOctal?: boolean
+  /** @default true */
+  showSymbolic?: boolean
+  /** @default 'sm' */
+  size?: string
+  /** @default false */
+  special?: boolean
+  /** @default '' */
+  value?: string | number
+}
 export interface BcChordDiagramProps {
   barres?: any[]
   /** @default 'primary' */
@@ -4845,6 +4887,7 @@ export interface BcqComponentDefaults {
   BcChip?: Partial<BcChipProps>
   BcChipGroup?: Partial<BcChipGroupProps>
   BcChipInput?: Partial<BcChipInputProps>
+  BcChmod?: Partial<BcChmodProps>
   BcChordDiagram?: Partial<BcChordDiagramProps>
   BcCircularProgress?: Partial<BcCircularProgressProps>
   BcCollapsible?: Partial<BcCollapsibleProps>
@@ -5087,6 +5130,9 @@ declare module 'vue' {
       onAdd?: (...args: any[]) => any
       onEdit?: (...args: any[]) => any
       onRemove?: (...args: any[]) => any
+    }>
+    BcChmod: DefineComponent<BcChmodProps & {
+      'onUpdate:value'?: (...args: any[]) => any
     }>
     BcChordDiagram: DefineComponent<BcChordDiagramProps>
     BcCircularProgress: DefineComponent<BcCircularProgressProps>
@@ -5538,6 +5584,7 @@ export declare const BcCheckboxGroup: GlobalComponents['BcCheckboxGroup']
 export declare const BcChip: GlobalComponents['BcChip']
 export declare const BcChipGroup: GlobalComponents['BcChipGroup']
 export declare const BcChipInput: GlobalComponents['BcChipInput']
+export declare const BcChmod: GlobalComponents['BcChmod']
 export declare const BcChordDiagram: GlobalComponents['BcChordDiagram']
 export declare const BcCircularProgress: GlobalComponents['BcCircularProgress']
 export declare const BcCollapsible: GlobalComponents['BcCollapsible']

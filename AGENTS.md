@@ -172,6 +172,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `chat-message.md`: `<bc-chat-message>`, `<bc-chat-typing>`
 - `checkbox-group.md`: `<bc-checkbox-group>`
 - `chip-group.md`: `<bc-chip-group>`, `<bc-chip>` selected
+- `chmod.md`: `<bc-chmod>`, `chmod/mode.js`
 - `chord-diagram.md`: `<bc-chord-diagram>`, `chord-diagram/chord.js`
 - `circular-progress.md`: `<bc-circular-progress>`
 - `click-outside-and-shortcut.md`: `v-click-outside`, `v-shortcut`

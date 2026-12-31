@@ -10910,6 +10910,132 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
   color: var(--text-field-color-error);
 }
 
+/* the visually hidden input is placed inside the label (focusing it mustn't scroll elsewhere) */
+.bc-switcher
+{
+  position: relative;
+}
+.bc-switcher .bc-switcher-message
+{
+  margin-left: calc(var(--icon-cell-width) + 0.5rem);
+  color: var(--text-field-color-error);
+  cursor: default;
+}
+.bc-switcher.bc-switcher-invalid .bc-switcher-switcher
+{
+  box-shadow: 0 0 0 1px var(--text-field-color-error);
+}
+
+/* keyboard focus on the input shows on the track */
+.bc-switcher input:focus-visible + .bc-container
+{
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.bc-switcher input + .bc-container
+{
+  min-width: var(--icon-cell-width);
+  max-width: var(--icon-cell-width);
+  outline: none;
+  opacity: .5;
+  filter: grayscale(100%);
+  height: 19.5px;
+}
+.bc-switcher input:checked + .bc-container
+{
+  opacity: 1;
+  filter: none;
+}
+.bc-switcher input + .bc-container .bc-container
+{
+  margin: 2px;
+  height: 15px;
+  width: 15px;
+}
+.bc-switcher input:checked + .bc-container .bc-container
+{
+  margin-left: calc(100% - 17px);
+}
+.bc-switcher .bc-switcher-switcher
+{
+  background: var(--text-field-color-light);
+}
+.bc-switcher .bc-switcher-switcher .bc-switcher-switcher-pointer
+{
+  background: var(--text-field-color-dark);
+}
+.bc-app-theme-dark .bc-switcher-switcher
+{
+  background: var(--text-field-color-dark);
+}
+.bc-app-theme-dark .bc-switcher .bc-switcher-switcher .bc-switcher-switcher-pointer
+{
+  background: var(--text-field-color-light);
+}
+
+.bc-chmod .bc-chmod-table
+{
+  border-collapse: collapse;
+}
+.bc-chmod .bc-chmod-table th,
+.bc-chmod .bc-chmod-table td
+{
+  vertical-align: middle;
+}
+
+/* the octal field's label hangs above the row, so the symbolic text is centered on the field itself */
+.bc-chmod .bc-chmod-with-field
+{
+  padding-top: calc(1.5em + .25rem);
+}
+.bc-chmod .bc-chmod-texts .bc-text-field
+{
+  position: relative;
+}
+.bc-chmod .bc-chmod-texts .bc-text-field-label.bc-text-field-label
+{
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+}
+.bc-chmod .bc-chmod-row
+{
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.bc-chmod .bc-chmod-column
+{
+  min-width: 3.5rem;
+}
+.bc-chmod .bc-chmod-digit,
+.bc-chmod .bc-chmod-text
+{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+.bc-chmod .bc-chmod-text
+{
+  overflow-wrap: anywhere;
+}
+
+/* the controls' labels name them for screen readers; the table's headers are what is seen */
+.bc-chmod .bc-chmod-cell .bc-checkbox .bc-table-layout-cell:not(.bc-checkbox-icon-cell),
+.bc-chmod .bc-chmod-cell .bc-switcher [id$="-label"]
+{
+  display: none;
+}
+
+/* the controls dim themselves */
+.bc-chmod.bc-chmod-disabled th,
+.bc-chmod.bc-chmod-disabled .bc-chmod-digit,
+.bc-chmod.bc-chmod-disabled .bc-chmod-text
+{
+  opacity: .5;
+}
+.bc-chmod.bc-chmod-invalid .bc-checkbox-icon-cell,
+.bc-chmod.bc-chmod-invalid .bc-chmod-hint
+{
+  color: var(--text-field-color-error);
+}
+
 .bc-chord-diagram
 {
   --bc-chord-diagram-color: var(--bc-chord-diagram-color-light);
@@ -19084,69 +19210,6 @@ to
   {
     transition: none;
 }
-}
-
-/* the visually hidden input is placed inside the label (focusing it mustn't scroll elsewhere) */
-.bc-switcher
-{
-  position: relative;
-}
-.bc-switcher .bc-switcher-message
-{
-  margin-left: calc(var(--icon-cell-width) + 0.5rem);
-  color: var(--text-field-color-error);
-  cursor: default;
-}
-.bc-switcher.bc-switcher-invalid .bc-switcher-switcher
-{
-  box-shadow: 0 0 0 1px var(--text-field-color-error);
-}
-
-/* keyboard focus on the input shows on the track */
-.bc-switcher input:focus-visible + .bc-container
-{
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
-}
-.bc-switcher input + .bc-container
-{
-  min-width: var(--icon-cell-width);
-  max-width: var(--icon-cell-width);
-  outline: none;
-  opacity: .5;
-  filter: grayscale(100%);
-  height: 19.5px;
-}
-.bc-switcher input:checked + .bc-container
-{
-  opacity: 1;
-  filter: none;
-}
-.bc-switcher input + .bc-container .bc-container
-{
-  margin: 2px;
-  height: 15px;
-  width: 15px;
-}
-.bc-switcher input:checked + .bc-container .bc-container
-{
-  margin-left: calc(100% - 17px);
-}
-.bc-switcher .bc-switcher-switcher
-{
-  background: var(--text-field-color-light);
-}
-.bc-switcher .bc-switcher-switcher .bc-switcher-switcher-pointer
-{
-  background: var(--text-field-color-dark);
-}
-.bc-app-theme-dark .bc-switcher-switcher
-{
-  background: var(--text-field-color-dark);
-}
-.bc-app-theme-dark .bc-switcher .bc-switcher-switcher .bc-switcher-switcher-pointer
-{
-  background: var(--text-field-color-light);
 }
 
 .bc-system-bar

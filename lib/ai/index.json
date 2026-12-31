@@ -1465,6 +1465,19 @@
       "url": "https://bcq-ui.brandcompete.com/forms/chip-input/"
     },
     {
+      "file": "chmod.md",
+      "title": "Chmod",
+      "category": "forms",
+      "tags": [
+        "inputs"
+      ],
+      "components": [
+        "bc-chmod"
+      ],
+      "summary": "The `chmod` form component shows and sets the permissions of a file on Unix systems: read, write and execute for the owner, the group and others, as checkboxes or switchers.",
+      "url": "https://bcq-ui.brandcompete.com/forms/chmod/"
+    },
+    {
       "file": "date-picker.md",
       "title": "Date Picker",
       "category": "forms",

@@ -130,6 +130,7 @@ export { meta as autocomplete } from '../../public/data/pages/forms/autocomplete
 export { meta as checkbox } from '../../public/data/pages/forms/checkbox.json'
 export { meta as checkboxGroup } from '../../public/data/pages/forms/checkbox-group.json'
 export { meta as chipInput } from '../../public/data/pages/forms/chip-input.json'
+export { meta as chmod } from '../../public/data/pages/forms/chmod.json'
 export { meta as datePicker } from '../../public/data/pages/forms/date-picker.json'
 export { meta as dateTimePicker } from '../../public/data/pages/forms/date-time-picker.json'
 export { meta as dropdown } from '../../public/data/pages/forms/dropdown.json'

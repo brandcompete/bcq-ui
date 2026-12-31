@@ -135,6 +135,7 @@ const PageBcAutocomplete = () => import('../pages/forms/autocomplete.vue')
 const PageBcCheckbox = () => import('../pages/forms/checkbox.vue')
 const PageBcCheckboxGroup = () => import('../pages/forms/checkbox-group.vue')
 const PageBcChipInput = () => import('../pages/forms/chip-input.vue')
+const PageBcChmod = () => import('../pages/forms/chmod.vue')
 const PageBcDatePicker = () => import('../pages/forms/date-picker.vue')
 const PageBcDateTimePicker = () => import('../pages/forms/date-time-picker.vue')
 const PageBcDropdown = () => import('../pages/forms/dropdown.vue')
@@ -1303,6 +1304,14 @@ const routes = [{
   meta: meta.chipInput
 }, {
   // deliberately listed twice: under ui (above) and here under forms, so the page shows in both categories
+  path: '/forms/chmod',
+  component: PageBcChmod,
+  render: true,
+  category: 'forms',
+  icon: 'file-lock-outline',
+  name: 'PageBcChmod',
+  meta: meta.chmod
+}, {
   path: '/ui/color-picker',
   component: PageBcColorPicker,
   render: true,
