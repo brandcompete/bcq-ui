@@ -1228,10 +1228,13 @@ export default {
       })
       return { markup: parts.join(''), height: 12 + rows.length * 22 }
     },
+    // lines and texts have the theme's colors: without its background they would vanish in a viewer of the other brightness
+    themeBackground () {
+      return toRgb(getComputedStyle(this.$el).getPropertyValue('--bc-chart-surface').trim())
+    },
     // the file's options, with the page's web fonts embedded (a Promise)
     exportOptions (format, scale, background) {
-      // jpeg has no transparency: the theme's background by default
-      const fill = background || (format === 'jpeg' || format === 'jpg' ? toRgb(getComputedStyle(this.$el).getPropertyValue('--bc-chart-surface').trim()) : null)
+      const fill = background || this.themeBackground()
       return embedFonts(this.$el).then(css => ({
         markup: this.toSVG(fill, css),
         width: this.plotWidth,
@@ -1241,8 +1244,8 @@ export default {
         background: fill
       }))
     },
-    // public: the chart (with its legend) as svg markup; background a CSS color, transparent by default; css is put
-    // in the svg's style element (the downloads embed the page's web fonts through it)
+    // public: the chart (with its legend) as svg markup; background a CSS color or 'transparent', the theme's by
+    // default; css is put in the svg's style element (the downloads embed the page's web fonts through it)
     toSVG (background, css) {
       const svg = this.$refs.svg
       if (!svg) {
@@ -1252,7 +1255,7 @@ export default {
       clone.setAttribute('x', '0')
       clone.setAttribute('y', '0')
       const legend = this.legendMarkup(this.plotHeight)
-      return svgDocument(this.plotWidth, this.plotHeight + legend.height, clone.outerHTML + legend.markup, background, css)
+      return svgDocument(this.plotWidth, this.plotHeight + legend.height, clone.outerHTML + legend.markup, background || this.themeBackground(), css)
     },
     // public: the chart as a Blob (a Promise): png (the default), jpeg or svg, png and jpeg at scale times its size
     toBlob (format = 'png', scale = 2, background) {

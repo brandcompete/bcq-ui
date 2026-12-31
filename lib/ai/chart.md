@@ -64,7 +64,7 @@ The chart [component](https://bcq-ui.brandcompete.com/ui/) draws bar, line, area
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `download(fileName, format, scale, background)` | Promise | Saves the chart with its legend as a file: `png` (the default), `jpeg` or `svg`, the images at `scale` times the size on the page (2); `background` a CSS color, transparent by default (jpeg: the theme's background); the page's web fonts are embedded, from stylesheets of the same origin |
+| `download(fileName, format, scale, background)` | Promise | Saves the chart with its legend as a file: `png` (the default), `jpeg` or `svg`, the images at `scale` times the size on the page (2); `background` a CSS color or `transparent`, the theme's background by default; the page's web fonts are embedded, from stylesheets of the same origin |
 | `toBlob(format, scale, background)` | Promise | The chart as a Blob, e.g. for an upload |
 | `toDataURL(format, scale, background)` | Promise | The chart as a data URL |
 | `toggleItem(index)` | undefined | Hides or shows the item at that index in `items`, as a legend click does |

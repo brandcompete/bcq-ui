@@ -348,7 +348,7 @@ export default {
       }
     },
     // public: the sparkline (line, fill and markers, not the tooltip) as svg markup at its size on the page;
-    // background a CSS color, transparent by default
+    // background a CSS color or 'transparent', the theme's by default
     toSVG (background) {
       const svg = this.$refs.svg
       if (!svg || !this.values.length) {
@@ -370,7 +370,7 @@ export default {
         const cy = margin + Math.round(y * (height - margin * 2)) / 100
         return `<circle cx="${cx}" cy="${cy}" r="${this.markerSize / 2 + 1}" fill="${color}" stroke="${ring}" stroke-width="2" paint-order="stroke"/>`
       })
-      return svgDocument(width, height, clone.outerHTML + markers.join(''), background)
+      return svgDocument(width, height, clone.outerHTML + markers.join(''), background || this.themeBackground())
     },
     // the size on the page and a margin around it: the line's ends and the markers reach past the chart
     exportSize () {
@@ -378,9 +378,12 @@ export default {
       const margin = Math.ceil(Math.max(this.strokeWidth / 2, this.markerPoints.length ? this.markerSize / 2 + 2 : 0))
       return { width: (Math.round(rect.width) || 1) + margin * 2, height: (Math.round(rect.height) || 1) + margin * 2, margin }
     },
+    // lines and texts have the theme's colors: without its background they would vanish in a viewer of the other brightness
+    themeBackground () {
+      return this.$el.closest('.bc-app-theme-dark') ? '#000' : '#fff'
+    },
     exportOptions (format, scale, background) {
-      // jpeg has no transparency: the theme's background by default
-      const fill = background || (format === 'jpeg' || format === 'jpg' ? (this.$el.closest('.bc-app-theme-dark') ? '#000' : '#fff') : null)
+      const fill = background || this.themeBackground()
       const { width, height } = this.exportSize()
       return { markup: this.toSVG(fill), width, height, format, scale, background: fill }
     },

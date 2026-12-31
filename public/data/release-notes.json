@@ -37,6 +37,10 @@
         "text": "new component, chord diagrams for guitar (6, 7 or 8 strings), ukulele, bass and other fretted instruments from shorthand (frets=\"x32010\"), with finger numbers, barres, positions up the neck, string names, horizontal and left-handed layouts, and download as PNG, JPEG or SVG"
       },
       {
+        "title": "bc-chart, bc-sparklines",
+        "text": "exported PNG and SVG files have the theme's background, so charts from the dark theme stay visible on a white page; pass 'transparent' as the background for the former look"
+      },
+      {
         "title": "bc-text-field",
         "text": "masked values are also rendered on the server"
       },

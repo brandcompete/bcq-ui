@@ -45,7 +45,7 @@ The sparklines [component](https://bcq-ui.brandcompete.com/ui/) draws a small, w
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| `download(fileName, format, scale, background)` | Promise | Saves the sparkline (line, fill and markers) as a file: `png` (the default), `jpeg` or `svg`, the images at `scale` times the size on the page (2); `background` a CSS color, transparent by default (jpeg: white, or black in the dark theme) |
+| `download(fileName, format, scale, background)` | Promise | Saves the sparkline (line, fill and markers) as a file: `png` (the default), `jpeg` or `svg`, the images at `scale` times the size on the page (2); `background` a CSS color or `transparent`, by default white, or black in the dark theme |
 | `toBlob(format, scale, background)` | Promise | The sparkline as a Blob, e.g. for an upload |
 | `toDataURL(format, scale, background)` | Promise | The sparkline as a data URL |
 | `toSVG(background)` | String | The sparkline as svg markup, its look inlined, so it shows the same outside the page |
