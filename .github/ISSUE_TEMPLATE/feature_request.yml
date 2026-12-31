@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest a new component or an improvement
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: Please check first whether a similar request already exists.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like to have?
+      description: For a component, a short example of how you would use it helps (props, events, slots).
+    validations:
+      required: true
+  - type: textarea
+    id: benefit
+    attributes:
+      label: Why would it help other users?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives
+      description: Workarounds you use now, or similar features in other libraries

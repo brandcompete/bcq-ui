@@ -152,3 +152,11 @@ The workflow for adding a component and every tool below are described in detail
 ### Publishing
 
 `prepublishOnly` is not meant to be run manually: npm runs it automatically before `npm publish`, and it rebuilds the bundle (`npm run build:bundle`), so the published package always contains the latest bundle.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome: read the [contributing guide](CONTRIBUTING.md) first. Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). Please report security vulnerabilities privately, as described in the [security policy](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)

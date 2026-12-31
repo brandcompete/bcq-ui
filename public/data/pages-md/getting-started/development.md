@@ -11,7 +11,7 @@ The repository holds three things: the component library in <code>src/bcq-ui/</c
 5. Run <code>npm run bcq:docs-check</code> to compare the documentation tables with the component, and let it fix what it can.
 6. Run <code>npm run dev:bundle</code> and check the demo again, this time running on the built npm bundle instead of the sources.
 7. Add an entry to the changelog in <code>public/data/components-md/CHANGELOG.md</code> (the root <code>CHANGELOG.md</code> is a copy, overwritten by the build).
-8. Run <code>npm run build</code> before committing: the bundle in <code>lib/</code> is committed to git and must always match the sources.
+8. Run <code>npm run build</code> and make sure it succeeds, but leave <code>lib/</code> out of your pull request: the maintainers rebuild and commit it after merging, so pull requests don't conflict there. <code>git restore lib &amp;&amp; git clean -fd lib</code> undoes what the build changed in it.
 
 ## Running the website
 
