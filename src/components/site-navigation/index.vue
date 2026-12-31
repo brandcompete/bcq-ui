@@ -241,7 +241,8 @@ export default {
         description: this.getLang.stackBlitzDescription(title),
         code: this.exampleCode,
         dark: !!document.querySelector('.bc-app-theme-dark'),
-        layout: !!this.exampleFile.stackblitzLayout
+        layout: !!this.exampleFile.stackblitzLayout,
+        dependencies: this.exampleFile.stackblitzDependencies
       })
     },
     getRouterLinkNode (path = this.$route.path) {

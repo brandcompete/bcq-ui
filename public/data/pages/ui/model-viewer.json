@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "pageTitle": "3D Model Viewer for Vue 3",
+    "tags": ["media"],
+    "keywords": [
+      "3d viewer",
+      "model viewer",
+      "three.js",
+      "webgl",
+      "glb",
+      "gltf",
+      "obj",
+      "stl",
+      "cad",
+      "product viewer"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "src": ["/models/axle.glb"],
+    "models": [
+      { "value": "/models/axle.glb", "label": "Axle with wheels (GLB)" },
+      { "value": "/models/semi-truck.glb", "label": "Semi truck with trailer (GLB)" },
+      { "value": "/models/headless-guitar.glb", "label": "Headless guitar (GLB)" },
+      { "value": "/models/rocket.glb", "label": "Rocket (GLB)" },
+      { "value": "/models/crate.gltf", "label": "Wooden crate (glTF with a texture)" },
+      { "value": "/models/house.obj", "label": "House (OBJ with materials)" },
+      { "value": "/models/gear.stl", "label": "Gear (STL)" }
+    ],
+    "credits": {
+      "/models/semi-truck.glb": { "title": "Semi Truck", "author": "Ervinas (Neo)", "href": "https://sketchfab.com/3d-models/semi-truck-65d325c2fc9443d88c61dc01976b8291" },
+      "/models/headless-guitar.glb": { "title": "Guitar Strandberg", "author": "regmerc", "href": "https://sketchfab.com/3d-models/guitar-strandberg-120be7c814854078ab50a9d808063ed4" }
+    },
+    "freeView": "null",
+    "views": ["3d", "front", "back", "left", "right", "top", "bottom"],
+    "color": ["primary"],
+    "switches": ["grid", "axes", "wireframe", "upright", "auto-rotate", "controls", "openable", "downloadable"],
+    "ownTitle": "Your Own Model",
+    "codeFiles": [{
+      "uri": "/code/model-viewer.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/model-viewer.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "stackblitzDependencies": { "three": "^0.188.0" },
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-model-viewer": {
+      "props": {
+        "<code>v-model:</code>auto-rotate": ["Boolean", false, false, "The model turns on its own, and waits while it is held. Visitors who prefer reduced motion have to start it themselves"],
+        "<code>v-model:</code>axes": ["Boolean", false, false, "The axes of the file at the corner of the model: x red, y green, z blue"],
+        "<code>v-model:</code>grid": ["Boolean", false, false, "A grid under the model"],
+        "<code>v-model:</code>upright": ["Boolean", false, false, "Keeps the model level: it turns around and tips up and down, but never leans to the side"],
+        "<code>v-model:</code>view": ["String", false, "3d", "The side the model is seen from: <code>3d</code>, <code>front</code>, <code>back</code>, <code>left</code>, <code>right</code>, <code>top</code> or <code>bottom</code>; becomes <code>null</code> once the model is turned by hand"],
+        "<code>v-model:</code>wireframe": ["Boolean", false, false, "Only the edges of the triangles"],
+        "color": ["String", false, "primary", "Color of the buttons and the progress bar"],
+        "controls": ["Boolean", false, true, "The buttons under the model"],
+        "downloadable": ["Boolean", false, false, "A button that saves an image of the model on the visitor's device"],
+        "engine": ["Function | Object", false, "undefined", "The 3D engine, a separate import: <code>() => import('@martin.ivanov.brandcompete/bcq-ui/model-viewer-engine')</code>. It needs <a href=\"https://www.npmjs.com/package/three\" target=\"_blank\" rel=\"noopener\">three</a> (0.180 or newer) in your project: <code>npm install three</code>. Set it once for the whole app with <a href=\"/api/global-defaults\" v-link>global defaults</a>"],
+        "height": ["String", false, "400px", "Height of the area the model is shown in"],
+        "label": ["String", false, "undefined", "What the model is, for screen readers"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>stage</code>, <code>help</code>, <code>controls</code>, <code>open</code>, <code>fit</code>, <code>reset</code>, <code>view</code>, <code>autoRotate</code>, <code>upright</code>, <code>wireframe</code>, <code>grid</code>, <code>axes</code>, <code>download</code>, <code>fullscreen</code>, <code>loading</code>, <code>loaded</code>, <code>empty</code>, <code>drop</code>, <code>missing</code>, <code>views</code> (an object, by the names of <code>view</code>) and <code>errors</code> (an object, by the codes of the <code>error</code> event)"],
+        "openable": ["Boolean", false, true, "Visitors can open files of their own, with a button or by dropping them. The files never leave the browser"],
+        "roundness": ["String", false, "md", "Roundness of the area"],
+        "src": ["String | Object | Array", false, "undefined", "The model, as GLB, glTF, OBJ or STL: a URL, a <code>File</code> or <code>Blob</code>, or an array of files that belong together (e.g. OBJ, MTL and textures). A URL of another site must allow it (CORS). Models compressed with Draco, Meshopt or Basis are not supported"],
+        "up": ["String", false, "auto", "The axis of the file that points up, <code>y</code> or <code>z</code>; <code>auto</code> takes z for STL and y for the others"]
+      },
+      "slots": {
+        "empty": ["Shown without a model; gets <code>open</code>, a function that opens the file dialog"],
+        "toolbar": ["More buttons after the built-in ones; gets <code>loaded</code>"]
+      },
+      "events": {
+        "error": ["Object", "The model can't be shown: <code>{ code, message, files, cause }</code>. <code>code</code> is <code>engine</code>, <code>webgl</code>, <code>network</code>, <code>format</code>, <code>missing</code> (with the missing <code>files</code>), <code>compressed</code>, <code>empty</code> or <code>failed</code>, <code>message</code> the text shown"],
+        "load": ["Object", "The model is shown: <code>{ name, format, meshes, triangles, size, missing }</code>. <code>size</code> is <code>{ x, y, z }</code> in the units of the file, <code>missing</code> the names of textures and materials that were not found"],
+        "progress": ["Object", "While downloading a URL: <code>{ loaded, total, percent }</code>, in bytes; <code>total</code> and <code>percent</code> are <code>null</code> when the server doesn't tell the size"],
+        "update:autoRotate": ["Boolean", "Emitted on updating the <code>v-model:auto-rotate</code>"],
+        "update:axes": ["Boolean", "Emitted on updating the <code>v-model:axes</code>"],
+        "update:grid": ["Boolean", "Emitted on updating the <code>v-model:grid</code>"],
+        "update:upright": ["Boolean", "Emitted on updating the <code>v-model:upright</code>"],
+        "update:view": ["String", "Emitted on updating the <code>v-model:view</code>; <code>null</code> when the model was turned by hand"],
+        "update:wireframe": ["Boolean", "Emitted on updating the <code>v-model:wireframe</code>"]
+      },
+      "methods": {
+        "download(fileName, format, scale, background)": ["Promise", "Saves an image on the visitor's device, by default named after the model; the other arguments as in <code>toBlob()</code>"],
+        "fit()": ["undefined", "Shows the whole model, from the side it is seen from"],
+        "open(source)": ["Promise", "Shows a URL, a <code>File</code> or several files, <code>null</code> for none. Resolves with what the <code>load</code> event gives, or <code>null</code> if it failed"],
+        "openDialog()": ["undefined", "Opens the file dialog (with <code>openable</code>); only in a click handler, browsers block it otherwise"],
+        "reset()": ["undefined", "Back to the view it started with"],
+        "setView(name)": ["undefined", "Turns the model to one of the views, see <code>view</code>"],
+        "toBlob(format, scale, background)": ["Promise", "An image of what is shown, as a <code>Blob</code>: <code>png</code> (default) or <code>jpeg</code>, <code>scale</code> times its size on the page (default 2), on a CSS color or <code>'transparent'</code> (by default the theme's background)"],
+        "toCanvas(scale, background)": ["HTMLCanvasElement", "The same as a canvas, <code>null</code> without a model"]
+      }
+    }
+  }
+}

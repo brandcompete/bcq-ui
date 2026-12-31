@@ -49,7 +49,7 @@ const stackBlitz = {
     }
     return loading
   },
-  makeFiles (template, code, dark, layout) {
+  makeFiles (template, code, dark, layout, dependencies) {
     const files = { ...template }
     let app = files['src/App.vue']
     APP_EDITS.forEach(([find, replace]) => {
@@ -72,17 +72,19 @@ const stackBlitz = {
     // the template's bcq-ui version is only updated when create-becquerel is published
     const packageJson = JSON.parse(files['package.json'])
     packageJson.dependencies[name] = `^${version}`
+    // packages of the example's own, e.g. three for <bc-model-viewer>
+    Object.assign(packageJson.dependencies, dependencies)
     files['package.json'] = `${JSON.stringify(packageJson, null, 2)}\n`
     files[EXAMPLE_FILE] = code
     return files
   },
-  open ({ title, description, code, dark = true, layout = false }) {
+  open ({ title, description, code, dark = true, layout = false, dependencies = {} }) {
     return this.preload().then(({ sdk, files }) => {
       sdk.openProject({
         title,
         description,
         template: 'node',
-        files: this.makeFiles(files, code, dark, layout)
+        files: this.makeFiles(files, code, dark, layout, dependencies)
       }, {
         newWindow: true,
         openFile: EXAMPLE_FILE

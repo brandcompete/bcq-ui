@@ -79,6 +79,7 @@
   "/ui/loading-overlay",
   "/ui/marquee",
   "/ui/meter-group",
+  "/ui/model-viewer",
   "/ui/multiline-ellipsis",
   "/ui/notification",
   "/ui/number-ticker",

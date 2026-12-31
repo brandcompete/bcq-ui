@@ -15060,6 +15060,146 @@ to
   background: var(--meter-track-dark);
 }
 
+.bc-progressbar .bc-progressbar-icon-cell
+{
+  min-width: var(--icon-cell-width);
+}
+.bc-progressbar .bc-progressbar-track
+{
+  background: var(--progressbar-track-light);
+}
+.bc-app-theme-dark .bc-progressbar .bc-progressbar-track
+{
+  background: var(--progressbar-track-dark);
+}
+.bc-progressbar.bc-progressbar-indeterminate .bc-progressbar-track .bc-progressbar-progress
+{
+  animation: indeterminate 1s linear infinite;
+}
+.bc-progressbar .bc-progressbar-track.bc-progressbar-track-reversed
+{
+  transform: scale(-1);
+}
+@keyframes indeterminate
+{
+0%
+  {
+    width: 0;
+    opacity: 1;
+}
+100%
+  {
+    width: 100%;
+    opacity: 0;
+}
+}
+
+.bc-model-viewer .bc-model-viewer-stage
+{
+  position: relative;
+  overflow: hidden;
+  background: var(--bc-model-viewer-background, var(--bg-theme-light, #ffffff));
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bc-app-theme-dark .bc-model-viewer .bc-model-viewer-stage
+{
+  background: var(--bc-model-viewer-background, var(--bg-theme-dark, #000000));
+}
+.bc-model-viewer .bc-model-viewer-stage-ready
+{
+  cursor: grab;
+  touch-action: none;
+}
+.bc-model-viewer .bc-model-viewer-stage-moving
+{
+  cursor: grabbing;
+}
+.bc-model-viewer .bc-model-viewer-stage:focus-visible
+{
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-theme-light), 0 0 0 4px var(--text-theme-light, currentColor);
+}
+.bc-app-theme-dark .bc-model-viewer .bc-model-viewer-stage:focus-visible
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-dark), 0 0 0 4px var(--text-theme-dark, currentColor);
+}
+.bc-model-viewer .bc-model-viewer-canvas
+{
+  position: absolute;
+  inset: 0;
+}
+.bc-model-viewer .bc-model-viewer-message
+{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.bc-model-viewer .bc-model-viewer-missing
+{
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  background: rgba(0, 0, 0, 0.65);
+  color: rgb(255, 255, 255);
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.bc-model-viewer .bc-model-viewer-drop
+{
+  position: absolute;
+  inset: 0;
+  border: 2px dashed currentColor;
+  border-radius: inherit;
+  background: rgba(128, 128, 128, 0.2);
+  pointer-events: none;
+}
+.bc-model-viewer .bc-model-viewer-controls
+{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+.bc-model-viewer-views
+{
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 110px;
+  padding: 0.5rem;
+}
+.bc-model-viewer.bc-model-viewer-fullscreen
+{
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.5rem;
+  background: var(--bg-theme-light, #ffffff);
+}
+.bc-app-theme-dark .bc-model-viewer.bc-model-viewer-fullscreen
+{
+  background: var(--bg-theme-dark, #000000);
+}
+.bc-model-viewer.bc-model-viewer-fullscreen .bc-model-viewer-stage
+{
+  flex: 1 1 auto;
+  min-height: 0;
+  border-width: 0 0 1px;
+}
+
 .bc-multiline-ellipsis
 {
   display: -webkit-box !important;
@@ -16679,40 +16819,6 @@ to
 .bc-rating .bc-rating-item-fill
   {
     transition: none;
-}
-}
-
-.bc-progressbar .bc-progressbar-icon-cell
-{
-  min-width: var(--icon-cell-width);
-}
-.bc-progressbar .bc-progressbar-track
-{
-  background: var(--progressbar-track-light);
-}
-.bc-app-theme-dark .bc-progressbar .bc-progressbar-track
-{
-  background: var(--progressbar-track-dark);
-}
-.bc-progressbar.bc-progressbar-indeterminate .bc-progressbar-track .bc-progressbar-progress
-{
-  animation: indeterminate 1s linear infinite;
-}
-.bc-progressbar .bc-progressbar-track.bc-progressbar-track-reversed
-{
-  transform: scale(-1);
-}
-@keyframes indeterminate
-{
-0%
-  {
-    width: 0;
-    opacity: 1;
-}
-100%
-  {
-    width: 100%;
-    opacity: 0;
 }
 }
 

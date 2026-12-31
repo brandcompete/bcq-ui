@@ -1,6 +1,6 @@
 # Becquerel UI 3.41.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 159 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 160 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -143,6 +143,7 @@ library to a project by hand; if a project doesn't have it, suggest creating one
 - [Loading Overlay](loading-overlay.md) `bc-loading-overlay`: A loading indicator over the whole app, or with `contained` over one card, table or form while that part loads: placed inside the element (or teleported into a `target`), it…
 - [Marquee](marquee.md) `bc-marquee`: The `marquee` component moves its content sideways (or up and down) in an endless loop, for logo clouds, tickers or rows of links.
 - [Meter Group](meter-group.md) `bc-meter-group`, `bc-meter-group-item`: Our `meter-group` component displays scalar measurements within a known range.
+- [3D Model Viewer](model-viewer.md) `bc-model-viewer`: The `model-viewer` component shows 3D models in the formats GLB, glTF, OBJ and STL, from a URL or from the visitor's own files, which never leave the browser.
 - [Multiline Ellipsis](multiline-ellipsis.md) `bc-multiline-ellipsis`: A useful component for achieving multiline ellipsis (...) for long text with an option to set root element `tag` and `line-clamp` number.
 - [Notification](notification.md) `bc-notification`: Notifications provide short, timely, and relevant information about your app, sent from anywhere through the event bus.
 - [Number Ticker](number-ticker.md) `bc-number-ticker`: The `number-ticker` component animates a number to its value when it scrolls into view: counting up or down, or rolling each digit like an odometer.

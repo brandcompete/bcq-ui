@@ -125,6 +125,7 @@ const en = {
   chmodView: 'Viewing permissions (readonly)',
   phoneInputHint: 'Type or paste a number with a dial code (+44…)',
   phoneInputMore: 'Fewer countries, other languages',
+  modelBy: 'by',
   phoneInputSamples: 'Set a number from outside',
   chordDiagramOpen: 'Common open and barre chords',
   chordDiagramMore: 'Other instruments, positions and layouts',
@@ -773,6 +774,9 @@ const en = {
     mapHint: count => `${count} ${count === 1 ? 'country' : 'countries'} selected. Click to select, hover for the made-up visitor numbers, Ctrl/⌘ + wheel or pinch to zoom and drag to pan; with the keyboard: Tab in, the arrow keys, Enter, + and -.`,
     pedalboardTitle: 'Pedalboard',
     pedalboardHint: 'Stomp the footswitches, rock the pitch pedal, tap a tempo and click a name for the controls, and watch the signal flow through the cables.',
+    modelTitle: '3D Models',
+    modelLabel: 'A semi truck with its trailer',
+    modelHint: 'Drag to turn the truck, pinch to zoom, or pick a side, the wireframe or full screen below it.',
     overlays: {
       hint: 'Dialogs, sheets, toasts, notifications, a command palette and popovers, one click each.',
       dialog: 'Dialog',

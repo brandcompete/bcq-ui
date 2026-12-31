@@ -2627,6 +2627,38 @@ export interface BcMeterGroupItemProps {
   label?: string
   value: string
 }
+export interface BcModelViewerProps {
+  /** @default false */
+  autoRotate?: boolean
+  /** @default false */
+  axes?: boolean
+  /** @default 'primary' */
+  color?: string
+  /** @default true */
+  controls?: boolean
+  /** @default false */
+  downloadable?: boolean
+  engine?: ((...args: any[]) => any) | Record<string, any>
+  /** @default false */
+  grid?: boolean
+  /** @default '400px' */
+  height?: string
+  label?: string
+  labels?: Record<string, any>
+  /** @default true */
+  openable?: boolean
+  /** @default 'md' */
+  roundness?: string
+  src?: string | Record<string, any> | any[]
+  /** @default 'auto' */
+  up?: string
+  /** @default false */
+  upright?: boolean
+  /** @default '3d' */
+  view?: string
+  /** @default false */
+  wireframe?: boolean
+}
 export interface BcMultilineEllipsisProps {
   lineClamp?: number
   /** @default 'p' */
@@ -4989,6 +5021,7 @@ export interface BcqComponentDefaults {
   BcMention?: Partial<BcMentionProps>
   BcMeterGroup?: Partial<BcMeterGroupProps>
   BcMeterGroupItem?: Partial<BcMeterGroupItemProps>
+  BcModelViewer?: Partial<BcModelViewerProps>
   BcMultilineEllipsis?: Partial<BcMultilineEllipsisProps>
   BcNavigatorOnline?: Partial<BcNavigatorOnlineProps>
   BcNotification?: Partial<BcNotificationProps>
@@ -5329,6 +5362,17 @@ declare module 'vue' {
     BcMeterGroup: DefineComponent<BcMeterGroupProps>
     BcMeterGroupItem: DefineComponent<BcMeterGroupItemProps & {
       onItemClick?: (...args: any[]) => any
+    }>
+    BcModelViewer: DefineComponent<BcModelViewerProps & {
+      onError?: (...args: any[]) => any
+      onLoad?: (...args: any[]) => any
+      onProgress?: (...args: any[]) => any
+      'onUpdate:autoRotate'?: (...args: any[]) => any
+      'onUpdate:axes'?: (...args: any[]) => any
+      'onUpdate:grid'?: (...args: any[]) => any
+      'onUpdate:upright'?: (...args: any[]) => any
+      'onUpdate:view'?: (...args: any[]) => any
+      'onUpdate:wireframe'?: (...args: any[]) => any
     }>
     BcMultilineEllipsis: DefineComponent<BcMultilineEllipsisProps>
     BcNavigatorOnline: DefineComponent<BcNavigatorOnlineProps & {
@@ -5692,6 +5736,7 @@ export declare const BcMarquee: GlobalComponents['BcMarquee']
 export declare const BcMention: GlobalComponents['BcMention']
 export declare const BcMeterGroup: GlobalComponents['BcMeterGroup']
 export declare const BcMeterGroupItem: GlobalComponents['BcMeterGroupItem']
+export declare const BcModelViewer: GlobalComponents['BcModelViewer']
 export declare const BcMultilineEllipsis: GlobalComponents['BcMultilineEllipsis']
 export declare const BcNavigatorOnline: GlobalComponents['BcNavigatorOnline']
 export declare const BcNotification: GlobalComponents['BcNotification']

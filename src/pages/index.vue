@@ -423,6 +423,28 @@
             <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.pedalboardHint }}</p>
             <component-links :names="['pedalboard']" />
           </bc-card>
+          <!-- a truck in 3D; the engine (three.js) and the model (3 MB) are loaded once the tile comes near the viewport -->
+          <bc-card v-intersect="{ threshold: 0, rootMargin: '300px', onIntersect: onModelIntersect }" :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.modelTitle }}</h3>
+            <bc-container :class="[`${baseCss}-model`]">
+              <bc-model-viewer
+                v-if="modelNear"
+                :engine="modelEngine"
+                src="/models/semi-truck.glb"
+                :label="getLang.homePage.modelLabel"
+                :color="accent"
+                :openable="false"
+                auto-rotate
+                grid
+                height="min(440px, 60vh)" />
+            </bc-container>
+            <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">
+              {{ getLang.homePage.modelHint }}
+              <a :href="modelCredit.href" target="_blank" rel="noopener">{{ modelCredit.title }}</a> {{ getLang.modelBy }} {{ modelCredit.author }},
+              <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
+            </p>
+            <component-links :names="['model-viewer']" />
+          </bc-card>
         </bc-container>
       </bc-container>
     </section>
@@ -592,6 +614,14 @@ export default {
       mapSelected: ['de', 'bg'],
       mapValues: {},
       mapAttribution: SVG_MAPS_ATTRIBUTION,
+      modelNear: false,
+      modelEngine: () => import('../bcq-ui/engines/model-viewer-engine.js'),
+      // required by the model's license (public/models/CREDITS.md)
+      modelCredit: {
+        title: 'Semi Truck',
+        author: 'Ervinas (Neo)',
+        href: 'https://sketchfab.com/3d-models/semi-truck-65d325c2fc9443d88c61dc01976b8291'
+      },
       // own copies of the small pedalboard's pedals plus the amp and cabinet: their v-models change them
       pedals: JSON.parse(JSON.stringify([
         ...this.$lang.stompBoxesSmall,
@@ -817,6 +847,9 @@ export default {
       if (isIntersecting && !this.europeMap) {
         this.europeMap = mapLoader(EUROPE)
       }
+    },
+    onModelIntersect ({ isIntersecting }) {
+      this.modelNear = this.modelNear || isIntersecting
     },
     // a canvas can't read css variables: the accent's color is resolved here
     setParticleColors () {
@@ -1483,6 +1516,12 @@ export default {
   display: flex;
   justify-content: center;
   padding: 1rem 0 0.5rem;
+}
+
+/* the room of the 3D viewer and its buttons, before it is loaded */
+.home .home-model
+{
+  min-height: calc(min(440px, 60vh) + 40px);
 }
 
 .home .home-meter-dot

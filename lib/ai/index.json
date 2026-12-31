@@ -872,6 +872,19 @@
       "url": "https://bcq-ui.brandcompete.com/ui/meter-group/"
     },
     {
+      "file": "model-viewer.md",
+      "title": "3D Model Viewer",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-model-viewer"
+      ],
+      "summary": "The `model-viewer` component shows 3D models in the formats GLB, glTF, OBJ and STL, from a URL or from the visitor's own files, which never leave the browser.",
+      "url": "https://bcq-ui.brandcompete.com/ui/model-viewer/"
+    },
+    {
       "file": "multiline-ellipsis.md",
       "title": "Multiline Ellipsis",
       "category": "ui",

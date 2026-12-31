@@ -34,6 +34,7 @@ The repository holds three things: the component library in <code>src/bcq-ui/</c
 - <code>web-types.json</code>: component and directive descriptions for JetBrains IDEs (<code>npm run bcq:web-types</code>)
 - <code>resolver.js</code> and <code>resolver.d.ts</code>: the resolver for <code>unplugin-vue-components</code>, so apps import only the components and directives their templates use (<code>npm run bcq:resolver</code>)
 - <code>phone-countries.js</code> and <code>phone-countries.d.ts</code>: the optional country data for <code>&lt;bc-phone-input&gt;</code>
+- <code>model-viewer-engine.js</code> and <code>model-viewer-engine.d.ts</code>: the optional 3D engine for <code>&lt;bc-model-viewer&gt;</code>, which needs <code>three</code>
 - <code>ai/</code>: the reference for AI coding assistants (<code>npm run bcq:ai-docs</code>)
 
 Before building, it checks the components' local registrations (<code>npm run bcq:registrations</code>) and stops if one is missing. Last, it brings the <code>create becquerel</code> project template in <code>create-becquerel/template/</code> in line with the library: its Becquerel UI version and its copy of <code>variables.css</code>.
@@ -57,7 +58,7 @@ Reads the template of every component and lists each <code>&lt;bc-*&gt;</code> c
 
 ### Importing in Node: <code>npm run bcq:import-check</code>
 
-Imports both bundles in Node, where there is no <code>document</code> or <code>window</code>. Code that uses them while a file loads, instead of in <code>mounted</code> or a directive hook, would crash every server-rendered app at the import. Runs near the end of <code>npm run build:bundle</code>, which it stops on a crash.
+Imports both bundles and the 3D engine in Node, where there is no <code>document</code> or <code>window</code>. Code that uses them while a file loads, instead of in <code>mounted</code> or a directive hook, would crash every server-rendered app at the import. Runs near the end of <code>npm run build:bundle</code>, which it stops on a crash.
 
 ### Phone numbering data: <code>npm run bcq:phone-data</code>
 

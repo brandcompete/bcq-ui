@@ -10,6 +10,7 @@
 * bc-phone-input: new component, international phone numbers with a searchable country list, grouping as you type and the country recognized from the dial code; gives the whole number (+4915123456789), refuses impossible lengths, and works with form validation. The country data is a separate import (bcq-ui/phone-countries) or your own
 * bc-chmod: new component, shows and sets unix file permissions with checkboxes or switchers, an octal field and the symbolic form; setuid, setgid and sticky, a read-only view, the chmod command to copy, and form validation
 * bc-chord-diagram: new component, chord diagrams for guitar (6, 7 or 8 strings), ukulele, bass and other fretted instruments from shorthand (frets="x32010"), with finger numbers, barres, positions up the neck, string names, horizontal and left-handed layouts, and download as PNG, JPEG or SVG
+* bc-model-viewer: new component, shows 3D models (GLB, glTF, OBJ, STL) from a URL or the visitor's own files; free rotation by mouse, touch or keyboard, set views, wireframe, grid, axes, full screen and image export. The 3D engine is a separate import (bcq-ui/model-viewer-engine) and needs three in your project
 * bc-chart, bc-sparklines: exported PNG and SVG files have the theme's background, so charts from the dark theme stay visible on a white page; pass 'transparent' as the background for the former look
 * bc-text-field: masked values are also rendered on the server
 * bc-treeview: folders open and close with a short animation, also in bc-tree-select; turn it off with :animated="false"

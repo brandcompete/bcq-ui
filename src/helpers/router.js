@@ -89,6 +89,7 @@ const PageBcList = () => import('../pages/ui/list.vue')
 const PageBcLoadingOverlay = () => import('../pages/ui/loading-overlay.vue')
 const PageBcMarquee = () => import('../pages/ui/marquee.vue')
 const PageBcMeterGroup = () => import('../pages/ui/meter-group.vue')
+const PageBcModelViewer = () => import('../pages/ui/model-viewer.vue')
 const PageBcMultilineEllipsis = () => import('../pages/ui/multiline-ellipsis.vue')
 const PageBcNotification = () => import('../pages/ui/notification.vue')
 const PageBcNumberTicker = () => import('../pages/ui/number-ticker.vue')
@@ -935,6 +936,14 @@ const routes = [{
   icon: 'ruler',
   name: 'PageBcMeterGroup',
   meta: meta.meterGroup
+}, {
+  path: '/ui/model-viewer',
+  component: PageBcModelViewer,
+  render: true,
+  category: 'ui',
+  icon: 'cube-scan',
+  name: 'PageBcModelViewer',
+  meta: meta.modelViewer
 }, {
   path: '/ui/multiline-ellipsis',
   component: PageBcMultilineEllipsis,
