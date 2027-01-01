@@ -1140,9 +1140,13 @@ export interface BcChordDiagramProps {
   leftHanded?: boolean
   /** @default '' */
   name?: string
+  /** @default false */
+  playable?: boolean
   /** @default '168px' */
   size?: string
   startFret?: number
+  /** @default true */
+  synth?: boolean
   /** @default '' */
   tuning?: string | any[]
 }
@@ -2139,6 +2143,37 @@ export interface BcGridColProps {
   lg?: number
   xl?: number
   xxl?: number
+}
+export interface BcGuitarTunerProps {
+  /** @default 'primary' */
+  color?: string
+  controls?: any[]
+  /** @default false */
+  disabled?: boolean
+  /** @default 'play' */
+  iconPlay?: string
+  /** @default 'guitar-electric' */
+  iconPreset?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'stop' */
+  iconStop?: string
+  /** @default false */
+  inert?: boolean
+  /** @default 3000 */
+  interval?: number
+  labels?: Record<string, any>
+  /** @default false */
+  leftHanded?: boolean
+  /** @default 'standard' */
+  preset?: string
+  presets?: any[]
+  /** @default 440 */
+  reference?: number
+  /** @default true */
+  repeat?: boolean
+  /** @default 'sm' */
+  size?: string
 }
 export interface BcHeadingProps {
   dividerMargin?: any[]
@@ -5155,6 +5190,7 @@ export interface BcqComponentDefaults {
   BcFlag?: Partial<BcFlagProps>
   BcGrid?: Partial<BcGridProps>
   BcGridCol?: Partial<BcGridColProps>
+  BcGuitarTuner?: Partial<BcGuitarTunerProps>
   BcHeading?: Partial<BcHeadingProps>
   BcHighlight?: Partial<BcHighlightProps>
   BcIcon?: Partial<BcIconProps>
@@ -5381,7 +5417,9 @@ declare module 'vue' {
     BcChmod: DefineComponent<BcChmodProps & {
       'onUpdate:value'?: (...args: any[]) => any
     }>
-    BcChordDiagram: DefineComponent<BcChordDiagramProps>
+    BcChordDiagram: DefineComponent<BcChordDiagramProps & {
+      onPlay?: (...args: any[]) => any
+    }>
     BcCircularProgress: DefineComponent<BcCircularProgressProps>
     BcCollapsible: DefineComponent<BcCollapsibleProps>
     BcCollapsibleItem: DefineComponent<BcCollapsibleItemProps & {
@@ -5473,6 +5511,13 @@ declare module 'vue' {
     BcFlag: DefineComponent<BcFlagProps>
     BcGrid: DefineComponent<BcGridProps>
     BcGridCol: DefineComponent<BcGridColProps>
+    BcGuitarTuner: DefineComponent<BcGuitarTunerProps & {
+      onPlay?: (...args: any[]) => any
+      onStop?: (...args: any[]) => any
+      'onUpdate:preset'?: (...args: any[]) => any
+      'onUpdate:reference'?: (...args: any[]) => any
+      'onUpdate:repeat'?: (...args: any[]) => any
+    }>
     BcHeading: DefineComponent<BcHeadingProps>
     BcHighlight: DefineComponent<BcHighlightProps & {
       onMarkClick?: (...args: any[]) => any
@@ -5892,6 +5937,7 @@ export declare const BcFieldset: GlobalComponents['BcFieldset']
 export declare const BcFlag: GlobalComponents['BcFlag']
 export declare const BcGrid: GlobalComponents['BcGrid']
 export declare const BcGridCol: GlobalComponents['BcGridCol']
+export declare const BcGuitarTuner: GlobalComponents['BcGuitarTuner']
 export declare const BcHeading: GlobalComponents['BcHeading']
 export declare const BcHighlight: GlobalComponents['BcHighlight']
 export declare const BcIcon: GlobalComponents['BcIcon']

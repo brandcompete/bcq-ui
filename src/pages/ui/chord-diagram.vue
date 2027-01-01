@@ -10,14 +10,17 @@
             <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-slider v-model:value="config.fretCount" :label="makeSliderLabel('fret-count', 'fretCount')" :min="3" :max="7" :step="1" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.showTuning" label="tuning" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.horizontal" label="horizontal" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.leftHanded" label="left-handed" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.playable" label="playable" :block="false" />
             </bc-grid-col>
           </bc-grid>
         </toolbar>
@@ -28,6 +31,8 @@
             <bc-text-field v-model:value="config.fingers" label="fingers" block :class="['mt-2']" />
             <bc-container :class="['mt-3', 'flex', 'flex-wrap', 'gap-2']">
               <bc-btn v-for="format in ['png', 'jpeg', 'svg']" :key="format" variant="soft" size="sm" :icon-left="$icons.download" @click="$refs.chord.download(null, format)">download(null, '{{ format }}')</bc-btn>
+              <bc-btn variant="soft" size="sm" :icon-left="$icons.play" @click="$refs.chord.play({ direction: 'up' })">play({ direction: 'up' })</bc-btn>
+              <bc-btn variant="soft" size="sm" :icon-left="$icons.play" @click="$refs.chord.play({ gap: 250 })">play({ gap: 250 })</bc-btn>
             </bc-container>
           </bc-grid-col>
           <bc-grid-col :xl="6" :lg="6" :md="12" :sm="12" :xs="12" :class="['p-2', 'flex', 'justify-content-center', 'align-items-center']">
@@ -41,6 +46,7 @@
               :tuning="config.showTuning ? config.tuning : ''"
               :horizontal="config.horizontal"
               :left-handed="config.leftHanded"
+              :playable="config.playable"
               size="260px" />
           </bc-grid-col>
         </bc-grid>
@@ -51,7 +57,7 @@
         <bc-heading :margin="['mx-2', 'mt-2']">{{ getLang.chordDiagramOpen }}</bc-heading>
         <bc-grid :class="['py-3', 'px-1']">
           <bc-grid-col v-for="chord in config.chords" :key="chord.name" :xl="2" :lg="2" :md="3" :sm="4" :xs="6" :class="['mb-3', 'px-1', 'text-center']">
-            <bc-chord-diagram v-bind="chord" size="140px" />
+            <bc-chord-diagram v-bind="chord" playable size="140px" />
           </bc-grid-col>
         </bc-grid>
       </flat-card>

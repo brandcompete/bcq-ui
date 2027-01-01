@@ -16,7 +16,7 @@
 ## Where others are ahead
 
 - **Size**: as a complete library, Quasar, Element Plus and Vuetify are smaller than Becquerel.
-- **CSS**: Becquerel's styles are one file with all utility classes (70.4 KB gzipped), which every app loads in full. Vuetify and Element Plus split theirs per component.
+- **CSS**: Becquerel's styles are one file with all utility classes (70.7 KB gzipped), which every app loads in full. Vuetify and Element Plus split theirs per component.
 - **Server-side rendering**: Becquerel supports it since version 3.40.0; the others have had it for much longer. Vuetify, PrimeVue and Element Plus have a Nuxt module, Becquerel a starter project and a guide.
 - **Tests**: Becquerel has no automated test suite yet.
 - **Community and ecosystem**: the other five have far more users, contributors, themes and third-party resources.

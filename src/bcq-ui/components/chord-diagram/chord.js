@@ -1,6 +1,8 @@
 // reading a chord as it is usually written, without drawing anything: frets and fingers from shorthand or arrays (low
 // string first), the barres that follow from the fingers, and the part of the neck to show
 
+import { noteName, openPitches } from '../../utils/tuning.js'
+
 const MUTED = 'x'
 
 // 'x32010', 'x 10 12 12 11 10', 'x-10-12-12-11-10' or an array
@@ -25,12 +27,13 @@ export const parseFingers = value => toList(value).map(item => {
   return /^[-0x_.]?$/i.test(text) ? null : text
 })
 
-// 'EADGBE', 'DADF#AD', 'E♭ A♭ D♭' or an array
-export const parseTuning = value => {
-  if (Array.isArray(value)) {
-    return value.map(String)
-  }
-  return String(value || '').match(/[A-Ga-g][#b♯♭]?/g) || []
+// what sounds, from the lowest string: { string (as guitarists count), fret, midi, note: 'C3' }
+export const soundingNotes = (frets, tuning) => {
+  const pitches = openPitches(tuning, frets.length)
+  return frets
+    .map((fret, index) => ({ string: frets.length - index, fret, midi: fret === MUTED || pitches[index] === null ? null : pitches[index] + fret }))
+    .filter(({ midi }) => midi !== null)
+    .map(item => ({ ...item, note: noteName(item.midi) }))
 }
 
 const byFret = frets => frets.map((fret, index) => ({ fret, index })).filter(({ fret }) => fret !== MUTED && fret > 0)

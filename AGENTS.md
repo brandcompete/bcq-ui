@@ -175,7 +175,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `checkbox-group.md`: `<bc-checkbox-group>`
 - `chip-group.md`: `<bc-chip-group>`, `<bc-chip>` selected
 - `chmod.md`: `<bc-chmod>`, `chmod/mode.js`
-- `chord-diagram.md`: `<bc-chord-diagram>`, `chord-diagram/chord.js`
+- `chord-diagram.md`: `<bc-chord-diagram>`, `chord-diagram/chord.js`, `utils/pluck.js` (synthesized strings)
 - `circular-progress.md`: `<bc-circular-progress>`
 - `click-outside-and-shortcut.md`: `v-click-outside`, `v-shortcut`
 - `color-picker.md`: `<bc-color-picker>`
@@ -193,6 +193,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `fab.md`: `<bc-fab>`
 - `fieldset.md`: `<bc-fieldset>`
 - `grid.md`: `<bc-grid>`, `<bc-grid-col>`
+- `guitar-tuner.md`: `<bc-guitar-tuner>`, `utils/tuning.js` (shared with `<bc-chord-diagram>`)
 - `highlight.md`: `<bc-highlight>`
 - `image-compare.md`: `<bc-image-compare>`
 - `image-cropper.md`: `<bc-image-cropper>`, `image-cropper/crop.js`

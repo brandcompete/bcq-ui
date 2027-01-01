@@ -28,7 +28,7 @@ numbered slots, the board-level `change` event, parallel paths (`<bc-pedalboard-
 
 ## Pedals
 
-- A real tuner: a `frequency` prop (Hz) with the note and cents computed, an adjustable A4 (440); getting the frequency
+- A real tuner (one that listens; `<bc-guitar-tuner>` is a separate component that plays the notes): a `frequency` prop (Hz) with the note and cents computed, an adjustable A4 (440); getting the frequency
   from a microphone stays the app's job.
 - Presets: saving and recalling a board's state (on/off, control values); the state is already in the app's v-models,
   so probably a docs example rather than library code.

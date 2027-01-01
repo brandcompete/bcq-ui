@@ -4573,7 +4573,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcChordDiagram"
           },
-          "description": "The <code>chord-diagram</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">UI component</a> draws the fingering of a chord as a sharp SVG at any size, from the shorthand guitarists use: <code>frets=\"x32010\"</code> is a C major. It shows finger numbers, finds barres on its own and moves up the neck when the chord does. The number of strings follows the chord, so ukulele, bass and 7- and 8-string guitars work too, in upright, horizontal and left-handed layouts. <code>download()</code> saves the diagram as a PNG, JPEG or SVG file.",
+          "description": "The <code>chord-diagram</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">UI component</a> draws the fingering of a chord as a sharp SVG at any size, from the shorthand guitarists use: <code>frets=\"x32010\"</code> is a C major. It shows finger numbers, finds barres on its own and moves up the neck when the chord does. The number of strings follows the chord, so ukulele, bass and 7- and 8-string guitars work too, in upright, horizontal and left-handed layouts. With <code>playable</code> a button strums the chord, without any audio files. <code>download()</code> saves the diagram as a PNG, JPEG or SVG file.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/chord-diagram/",
           "props": [
             {
@@ -4621,7 +4621,7 @@
               "name": "labels",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "Texts merged over <code>{ diagram: 'Chord diagram', position: '{fret}fr', muted: 'string {string} muted', open: 'string {string} open', fretted: 'string {string} fret {fret}', barre: 'barre on fret {fret} from string {from} to {to}', fingers: { 1: 'index finger', 2: 'middle finger', 3: 'ring finger', 4: 'little finger', T: 'thumb' } }</code>: <code>position</code> is shown beside the first fret of chords up the neck, the others describe the chord to screen readers"
+              "description": "Texts merged over <code>{ diagram: 'Chord diagram', position: '{fret}fr', muted: 'string {string} muted', open: 'string {string} open', fretted: 'string {string} fret {fret}', barre: 'barre on fret {fret} from string {from} to {to}', fingers: { 1: 'index finger', 2: 'middle finger', 3: 'ring finger', 4: 'little finger', T: 'thumb' }, play: 'Play chord' }</code>: <code>position</code> is shown beside the first fret of chords up the neck, <code>play</code> (followed by the chord's name) names the play button, the others describe the chord to screen readers"
             },
             {
               "name": "left-handed",
@@ -4636,6 +4636,12 @@
               "description": "The chord's name, shown above the diagram; long names get smaller"
             },
             {
+              "name": "playable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows a play button below the diagram that strums the chord. The sound is synthesized in the browser, no audio files are loaded"
+            },
+            {
               "name": "size",
               "type": "string",
               "default": "'168px'",
@@ -4647,15 +4653,29 @@
               "description": "The first fret shown. By default the diagram starts at the nut when the chord fits there, else at the chord's lowest fret; a higher number than that is lowered to it"
             },
             {
+              "name": "synth",
+              "type": "boolean",
+              "default": "true",
+              "description": "Turn it off to play sounds of your own: the button and <code>play()</code> then only emit <code>play</code>"
+            },
+            {
               "name": "tuning",
               "type": [
                 "string",
                 "any[]"
               ],
               "default": "''",
-              "description": "The strings' names, shown at the end of the strings, the lowest first: e.g. <code>EADGBE</code>, <code>DADF#AD</code>, <code>GCEA</code> or an array"
+              "description": "The strings' names, shown at the end of the strings, the lowest first: e.g. <code>EADGBE</code>, <code>DADF#AD</code>, <code>GCEA</code> or an array. It also sets the notes <code>playable</code> sounds: octaves are guessed for common instruments, or given (not shown) as in <code>G4 C4 E4 A4</code>. Without a tuning 4 strings sound as a ukulele, 5 as a banjo, 6 to 9 and 12 as a guitar"
             }
-          ]
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "play",
+                "description": "The chord is strummed: <code>{ notes, direction, gap }</code>, the notes in the order they sound, each as <code>{ string, fret, note, midi, frequency }</code> (e.g. <code>note: 'C3'</code>)"
+              }
+            ]
+          }
         },
         {
           "name": "BcCircularProgress",
@@ -8702,6 +8722,136 @@
               "description": "The default Vue slot"
             }
           ]
+        },
+        {
+          "name": "BcGuitarTuner",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcGuitarTuner"
+          },
+          "description": "The <code>guitar-tuner</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">UI component</a> plays the notes of a guitar's strings, so you can tune to them by ear: press a string and it repeats until you press it again. It knows the common tunings, from standard and drop D to DADGAD and open C, for guitars with 6, 7, 8, 9 or 12 strings, basses, ukuleles and banjos, and takes your own. A4 can be set to something other than 440 Hz. The sound is made in the browser: no audio files, no microphone.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/guitar-tuner/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The theme color of the strings and controls"
+            },
+            {
+              "name": "controls",
+              "type": "any[]",
+              "default": "['strings', 'preset', 'reference', 'all', 'repeat']",
+              "description": "The controls shown; leave one out to hide it: <code>strings</code> is the number of strings (only when the presets differ in it; choosing one selects its first preset and lists only the tunings for it), <code>preset</code> the tuning dropdown, <code>reference</code> A4, <code>all</code> the button playing all strings and <code>repeat</code> the switcher. E.g. <code>['all', 'repeat']</code> for a fixed tuning set with <code>preset</code>; <code>[]</code> shows only the strings"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables all controls and silences the tuner"
+            },
+            {
+              "name": "icon-play",
+              "type": "string",
+              "default": "'play'",
+              "description": "The icon of the button playing all strings"
+            },
+            {
+              "name": "icon-preset",
+              "type": "string",
+              "default": "'guitar-electric'",
+              "description": "The icon in the tuning's dropdown"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "<a href='https://bcq-ui.brandcompete.com/content/icon/'>Icon</a> provider"
+            },
+            {
+              "name": "icon-stop",
+              "type": "string",
+              "default": "'stop'",
+              "description": "The icon of that button while it plays"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the tuner unusable without changing its look"
+            },
+            {
+              "name": "interval",
+              "type": "number",
+              "default": "3000",
+              "description": "The milliseconds from one pluck of a repeated string to the next (at least 500)"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over <code>{ tuner: 'Guitar tuner', preset: 'Tuning', reference: 'A4', repeat: 'Repeat', all: 'Play all strings', stop: 'Stop', strings: 'Strings', string: 'String {string}, {note}, {frequency} Hz', offset: 'semitones from standard: {offset}', presets: {} }</code>; <code>presets</code> holds other names for presets by their value, e.g. <code>{ standard: 'Standard-Stimmung' }</code>"
+            },
+            {
+              "name": "left-handed",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the lowest string on the right"
+            },
+            {
+              "name": "preset",
+              "type": "string",
+              "default": "'standard'",
+              "description": "The tuning by its name: <code>standard</code>, <code>half-step-down</code>, <code>whole-step-down</code>, <code>c-standard</code>, <code>drop-d</code>, <code>double-drop-d</code>, <code>drop-c-sharp</code>, <code>drop-c</code>, <code>drop-b</code>, <code>dadgad</code>, <code>open-c</code>, <code>open-d</code>, <code>open-e</code>, <code>open-g</code>, <code>open-a</code>, <code>7-string</code>, <code>7-string-half-step-down</code>, <code>7-string-whole-step-down</code>, <code>7-string-drop-a</code>, <code>7-string-drop-g</code>, <code>7-string-open-g</code>, <code>8-string</code>, <code>8-string-half-step-down</code>, <code>8-string-drop-e</code>, <code>9-string</code>, <code>9-string-drop-b</code>, <code>12-string</code>, <code>12-string-half-step-down</code>, <code>12-string-drop-d</code>, <code>bass</code>, <code>bass-half-step-down</code>, <code>bass-drop-d</code>, <code>ukulele</code>, <code>baritone-ukulele</code>, <code>bass-5-string</code>, <code>banjo</code>, <code>bass-6-string</code>, or one of <code>presets</code>. An unknown name shows the first preset"
+            },
+            {
+              "name": "presets",
+              "type": "any[]",
+              "description": "The tunings to choose from: names of built-in ones and your own as <code>{ value, label, tuning }</code>, the tuning from the lowest string with octaves, e.g. <code>C2 G2 C3 F3 C4 E4</code> (without octaves they are guessed). With <code>offsets: false</code> the distances from a guitar's standard tuning aren't shown. By default all built-in ones"
+            },
+            {
+              "name": "reference",
+              "type": "number",
+              "default": "440",
+              "description": "The frequency of A4 in Hz, which all notes follow; the field takes 400 to 480"
+            },
+            {
+              "name": "repeat",
+              "type": "boolean",
+              "default": "true",
+              "description": "Plucks a pressed string again and again until it is pressed once more; otherwise every press plucks it once"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "The size of the controls: any <a href='https://bcq-ui.brandcompete.com/content/typography/'>font size</a>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "play",
+                "description": "A string, or all of them, started to sound: <code>{ notes }</code>, each as <code>{ string, note, midi, frequency }</code>, e.g. <code>{ string: 6, note: 'D2', midi: 38, frequency: 73.42 }</code>"
+              },
+              {
+                "name": "stop",
+                "description": "The sound is over: stopped, faded out, or replaced by another component's (e.g. a <a href='https://bcq-ui.brandcompete.com/ui/chord-diagram/'>chord diagram</a>)"
+              },
+              {
+                "name": "update:preset",
+                "description": "The tuning was changed"
+              },
+              {
+                "name": "update:reference",
+                "description": "The frequency of A4 was changed"
+              },
+              {
+                "name": "update:repeat",
+                "description": "Repeat was switched on or off"
+              }
+            ]
+          }
         },
         {
           "name": "BcHeading",

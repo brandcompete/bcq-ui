@@ -734,6 +734,19 @@
       "url": "https://bcq-ui.brandcompete.com/ui/flag/"
     },
     {
+      "file": "guitar-tuner.md",
+      "title": "Guitar Tuner",
+      "category": "ui",
+      "tags": [
+        "effects"
+      ],
+      "components": [
+        "bc-guitar-tuner"
+      ],
+      "summary": "The `guitar-tuner` UI component plays the notes of a guitar's strings, so you can tune to them by ear: press a string and it repeats until you press it again.",
+      "url": "https://bcq-ui.brandcompete.com/ui/guitar-tuner/"
+    },
+    {
       "file": "icon.md",
       "title": "Icon",
       "category": "ui",

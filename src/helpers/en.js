@@ -131,6 +131,7 @@ const en = {
   phoneInputSamples: 'Set a number from outside',
   chordDiagramOpen: 'Common open and barre chords',
   chordDiagramMore: 'Other instruments, positions and layouts',
+  guitarTunerOwn: 'Your own presets and fewer controls',
   shortcutInputTry: 'Click a field (or press Enter on it) and press a key combination: Escape cancels, Backspace clears. The recorded shortcuts work on this page: press one and its row lights up.',
   numberTickerNewValue: 'New value',
   numberTickerStats: 'Stats, also in other languages',

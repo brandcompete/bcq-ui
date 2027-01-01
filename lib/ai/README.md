@@ -1,6 +1,6 @@
 # Becquerel UI 3.41.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 165 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 166 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -133,6 +133,7 @@ library to a project by hand; if a project doesn't have it, suggest creating one
 - [Empty](empty.md) `bc-empty`: Complementary component for displaying notifications about missing data, 404 pages, etc.
 - [Floating Action Button (FAB)](fab.md) `bc-fab`: The `fab` component, a floating action button, is the page's main action as a round button in a corner of the screen, such as "New message" or "Add".
 - [Flag](flag.md) `bc-flag`: The `flag` component is a quick and easy way to add beautiful flags to your projects.
+- [Guitar Tuner](guitar-tuner.md) `bc-guitar-tuner`: The `guitar-tuner` UI component plays the notes of a guitar's strings, so you can tune to them by ear: press a string and it repeats until you press it again.
 - [Icon](icon.md) `bc-icon`: The `icon` component renders a glyph from an icon font.
 - [Image Compare](image-compare.md) `bc-image-compare`: The `image-compare` component shows two images on top of each other with a divider between them, for before and after photos, edits, redesigns or light and dark themes.
 - [Image Cropper](image-cropper.md) `bc-image-cropper`: Cuts a photo to a fixed ratio or a free one, for avatars, covers and product images.

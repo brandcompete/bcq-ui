@@ -1,6 +1,6 @@
 <template>
-  <bc-container display="inline-block" role="img" :aria-label="ariaLabel" :class="componentCssClasses" :style="componentStyle">
-    <svg ref="svg" :viewBox="`0 0 ${layout.width} ${layout.height}`" :class="[`${baseCss}-svg`, 'block']" aria-hidden="true" focusable="false">
+  <bc-container display="inline-block" :role="playable ? null : 'img'" :aria-label="playable ? null : ariaLabel" :class="componentCssClasses" :style="componentStyle">
+    <svg ref="svg" :viewBox="`0 0 ${layout.width} ${layout.height}`" :class="[`${baseCss}-svg`, 'block']" :role="playable ? 'img' : null" :aria-label="playable ? ariaLabel : null" :aria-hidden="playable ? null : 'true'" focusable="false">
       <text v-if="name" :x="layout.width / 2" y="18" text-anchor="middle" :font-size="nameSize" :class="[`${baseCss}-name`]">{{ name }}</text>
       <path :d="fretPath" :class="[`${baseCss}-fret`]" />
       <line v-for="string in strings" :key="`string-${string.index}`" v-bind="string.line" :stroke-width="string.width" :class="[`${baseCss}-string`]" />
@@ -15,15 +15,21 @@
       <circle v-for="dot in dots" :key="`dot-${dot.index}`" :cx="dot.x" :cy="dot.y" :r="dotRadius" :class="[`${baseCss}-dot`]" />
       <text v-for="(finger, index) in fingerTexts" :key="`finger-${index}`" :x="finger.x" :y="finger.y + 4" text-anchor="middle" font-size="11" :class="[`${baseCss}-finger`]">{{ finger.text }}</text>
     </svg>
+    <bc-container v-if="playable" :class="[`${baseCss}-controls`, 'mt-1', 'text-center']">
+      <bc-btn :color="buttonColor" :disabled="!soundNotes.length" icon="play" size="sm" variant="soft" :aria-label="playLabel" :title="playLabel" @click="play()" />
+    </bc-container>
   </bc-container>
 </template>
 <script>
 import methods from '../../mixins/methods'
+import BcBtn from '../btn/btn.vue'
 import BcContainer from '../container/container.vue'
-import { findBarres, findWindow, parseFingers, parseFrets, parseTuning } from './chord.js'
+import { findBarres, findWindow, parseFingers, parseFrets, soundingNotes } from './chord.js'
 import { isCssColor } from '../../utils/css-color.js'
+import { midiToFrequency, playStrings } from '../../utils/pluck.js'
 import { embedFonts, exportBlob, exportDataURL, inlineSvg, saveBlob, svgDocument } from '../../utils/svg-export.js'
 import { contrastRatio } from '../../utils/theme.js'
+import { parseTuning } from '../../utils/tuning.js'
 
 const DEFAULT_LABELS = {
   diagram: 'Chord diagram',
@@ -39,7 +45,9 @@ const DEFAULT_LABELS = {
     3: 'ring finger',
     4: 'little finger',
     T: 'thumb'
-  }
+  },
+  // the play button, followed by the chord's name
+  play: 'Play chord'
 }
 
 // the drawing's units; at the default size one is about a pixel
@@ -66,6 +74,7 @@ const fill = (text, values) => String(text).replace(/\{(\w+)\}/g, (match, key) =
 export default {
   name: 'BcChordDiagram',
   components: {
+    BcBtn,
     BcContainer
   },
   mixins: [
@@ -77,6 +86,9 @@ export default {
       dotRadius: DOT_RADIUS
     }
   },
+  emits: [
+    'play'
+  ],
   computed: {
     componentCssClasses () {
       return [
@@ -85,10 +97,24 @@ export default {
         'max-w-full'
       ]
     },
+    isThemeColor () {
+      return /^[a-z][a-z0-9-]*$/.test(this.color) && !isCssColor(this.color)
+    },
+    // buttons only know theme colors
+    buttonColor () {
+      return this.isThemeColor ? this.color : 'primary'
+    },
+    playLabel () {
+      return [this.currentLabels.play, this.name].filter(Boolean).join(' ')
+    },
+    // what sounds, from the lowest string: { string, fret, midi, note, frequency }
+    soundNotes () {
+      return soundingNotes(this.fretList, this.tuning).map(item => ({ ...item, frequency: midiToFrequency(item.midi) }))
+    },
     // a theme color (both themes' solid shades and texts) or any CSS color, with the text that reads best on it
     componentStyle () {
       const color = this.color
-      const isThemeColor = /^[a-z][a-z0-9-]*$/.test(color) && !isCssColor(color)
+      const isThemeColor = this.isThemeColor
       const text = contrastRatio('#fff', color) < contrastRatio('#0d0d0d', color) ? '#0d0d0d' : '#fff'
       return {
         width: this.size,
@@ -251,6 +277,10 @@ export default {
       type: String,
       default: ''
     },
+    playable: {
+      type: Boolean,
+      default: false
+    },
     size: {
       type: String,
       default: '168px'
@@ -258,12 +288,40 @@ export default {
     startFret: {
       type: Number
     },
+    synth: {
+      type: Boolean,
+      default: true
+    },
     tuning: {
       type: [String, Array],
       default: ''
     }
   },
+  beforeUnmount () {
+    this.stop()
+  },
   methods: {
+    // public: strums the chord, gap milliseconds between the strings, direction 'down' (from the lowest) or 'up'.
+    // Resolves to false when nothing sounds: an empty diagram, no synth, or a browser that wants a click first
+    play ({ direction = 'down', gap = 30 } = {}) {
+      const notes = direction === 'up' ? this.soundNotes.slice().reverse() : this.soundNotes
+      if (!notes.length) {
+        return Promise.resolve(false)
+      }
+      this.$emit('play', { notes, direction, gap })
+      if (!this.synth) {
+        return Promise.resolve(false)
+      }
+      // not in data: nothing is drawn from it
+      this.sound = playStrings(notes.map(({ frequency }) => frequency), { gap: gap / 1000 })
+      return this.sound.started
+    },
+    // public: silences the chord
+    stop () {
+      if (this.sound) {
+        this.sound.stop()
+      }
+    },
     // where a string (0 is the lowest) is, a number of frets from the top of the grid. Upright: the low string on the
     // left; horizontal: at the bottom, as in tabs, the nut on the left; left-handed diagrams are mirrored sideways
     point (string, fret) {

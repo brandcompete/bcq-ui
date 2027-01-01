@@ -8,7 +8,10 @@
   :labels="Object"
   :left-handed="Boolean"
   :name="String"
+  :playable="Boolean"
   :size="String"
   :start-fret="Number"
+  :synth="Boolean"
   :tuning="[String, Array]"
+  @play="Function"
 />

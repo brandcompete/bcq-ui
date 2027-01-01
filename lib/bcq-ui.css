@@ -14142,6 +14142,233 @@ fieldset:where(.bc-fieldset.bc-fieldset-ghost)
   background-size: cover !important;
 }
 
+.bc-number-field .bc-text-field-input
+{
+  font-variant-numeric: tabular-nums;
+}
+.bc-number-field.bc-number-field-x-center .bc-text-field-input
+{
+  text-align: center;
+}
+.bc-number-field.bc-number-field-x-right .bc-text-field-input
+{
+  text-align: right;
+}
+.bc-number-field .bc-number-field-side
+{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125em;
+  padding: 0 0.25em;
+}
+.bc-number-field .bc-number-field-affix
+{
+  opacity: 0.7;
+  white-space: nowrap;
+  padding: 0 0.125em;
+}
+.bc-number-field .bc-number-field-control
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75em;
+  height: 1.75em;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25em;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bc-number-field .bc-number-field-stack
+{
+  display: inline-flex;
+  flex-direction: column;
+}
+.bc-number-field .bc-number-field-stack .bc-number-field-control
+{
+  height: 0.95em;
+  font-size: 0.9em;
+}
+
+/* the glyph box exactly 1em tall (MDI's glyphs inherit the text's line height, and where the glyph then lands in its
+   box depends on the font's metrics, a little lower in some browsers): the flex button centers it */
+.bc-number-field .bc-number-field-control .bc-icon,
+.bc-number-field .bc-number-field-control .bc-icon::before
+{
+  display: block;
+  line-height: 1;
+}
+.bc-number-field .bc-number-field-control:hover:not(:disabled)
+{
+  background-color: rgba(127, 127, 127, 0.15);
+}
+.bc-number-field .bc-number-field-control:disabled
+{
+  opacity: 0.35;
+  cursor: default;
+}
+
+.bc-segmented-control .bc-segmented-control-group-invalid
+{
+  outline: 2px solid var(--text-field-color-error);
+  outline-offset: 1px;
+}
+
+/* inline (and no width): as wide as the segments, whose table is otherwise full width */
+.bc-segmented-control.bc-segmented-control-inline:not([style*="width"]) .bc-btn-group .bc-table-layout
+{
+  width: auto;
+  table-layout: auto;
+}
+
+/* the segments' sides: one em more than a button's own padding (in em, so it scales with the size) */
+.bc-segmented-control.bc-segmented-control-inline:not([style*="width"]) .bc-btn-group .bc-btn
+{
+  padding-left: calc(var(--bc-btn-padding-x, 8px) + 0.5em);
+  padding-right: calc(var(--bc-btn-padding-x, 8px) + 0.5em);
+}
+.bc-segmented-control .bc-segmented-control-invalid-text
+{
+  color: var(--text-field-color-error);
+}
+
+/* one row of numbers also on phones */
+.bc-guitar-tuner .bc-guitar-tuner-counts
+{
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.bc-guitar-tuner .bc-guitar-tuner-counts .bc-btn
+{
+  min-width: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+.bc-guitar-tuner .bc-guitar-tuner-counts .bc-btn .bc-btn-label
+{
+  padding-left: 0;
+  padding-right: 0;
+}
+.bc-guitar-tuner .bc-guitar-tuner-preset
+{
+  flex: 1 1 200px;
+}
+.bc-guitar-tuner .bc-guitar-tuner-reference
+{
+  flex: 0 1 140px;
+}
+.bc-guitar-tuner .bc-guitar-tuner-string
+{
+  flex: 1 1 min(28px, 11%);
+  max-width: 84px;
+  padding: 4px 1px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+/* 12 strings: two rows of six where they don't fit in one */
+.bc-guitar-tuner .bc-guitar-tuner-strings-many .bc-guitar-tuner-string
+{
+  flex-basis: min(48px, 16.6%);
+}
+.bc-guitar-tuner .bc-guitar-tuner-string:disabled
+{
+  cursor: default;
+}
+.bc-guitar-tuner .bc-guitar-tuner-note
+{
+  width: 100%;
+  max-width: 52px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  font-size: 1.125rem;
+  transition: box-shadow 0.15s ease-out;
+}
+.bc-guitar-tuner .bc-guitar-tuner-string:focus-visible .bc-guitar-tuner-note
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-light), 0 0 0 4px var(--text-theme-light);
+}
+.bc-app-theme-dark .bc-guitar-tuner .bc-guitar-tuner-string:focus-visible .bc-guitar-tuner-note
+{
+  box-shadow: 0 0 0 2px var(--bg-theme-dark), 0 0 0 4px var(--text-theme-dark);
+}
+.bc-guitar-tuner .bc-guitar-tuner-octave
+{
+  font-size: 0.65em;
+  line-height: 0;
+}
+.bc-guitar-tuner .bc-guitar-tuner-line
+{
+  display: block;
+  height: 72px;
+  margin: 6px auto;
+  background: currentColor;
+  opacity: 0.45;
+}
+.bc-guitar-tuner .bc-guitar-tuner-string-sounding .bc-guitar-tuner-line
+{
+  opacity: 0.9;
+  animation: bc-guitar-tuner-vibrate 0.08s linear infinite alternate;
+}
+.bc-guitar-tuner .bc-guitar-tuner-offset
+{
+  min-height: 1.5em;
+}
+@media (max-width: 600px)
+{
+.bc-guitar-tuner .bc-guitar-tuner-note
+  {
+    font-size: 0.9375rem;
+}
+}
+
+/* 9 strings in one row on the narrowest phones */
+@media (max-width: 350px)
+{
+.bc-guitar-tuner .bc-guitar-tuner-string
+  {
+    min-width: 0;
+    padding-left: 0;
+    padding-right: 0;
+}
+.bc-guitar-tuner .bc-guitar-tuner-note
+  {
+    font-size: 0.8125rem;
+}
+.bc-guitar-tuner .bc-guitar-tuner-frequency
+  {
+    font-size: 0.5625rem;
+}
+}
+@keyframes bc-guitar-tuner-vibrate
+{
+from
+  {
+    transform: translateX(-1px);
+}
+to
+  {
+    transform: translateX(1px);
+}
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-guitar-tuner .bc-guitar-tuner-string-sounding .bc-guitar-tuner-line
+  {
+    animation: none;
+}
+}
+
 .bc-highlight .bc-highlight-mark
 {
   padding: 0 0.1em;
@@ -15625,77 +15852,6 @@ to
   {
     width: 100% !important;
 }
-}
-
-.bc-number-field .bc-text-field-input
-{
-  font-variant-numeric: tabular-nums;
-}
-.bc-number-field.bc-number-field-x-center .bc-text-field-input
-{
-  text-align: center;
-}
-.bc-number-field.bc-number-field-x-right .bc-text-field-input
-{
-  text-align: right;
-}
-.bc-number-field .bc-number-field-side
-{
-  display: inline-flex;
-  align-items: center;
-  gap: 0.125em;
-  padding: 0 0.25em;
-}
-.bc-number-field .bc-number-field-affix
-{
-  opacity: 0.7;
-  white-space: nowrap;
-  padding: 0 0.125em;
-}
-.bc-number-field .bc-number-field-control
-{
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.75em;
-  height: 1.75em;
-  padding: 0;
-  border: 0;
-  border-radius: 0.25em;
-  background: none;
-  color: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-user-select: none;
-}
-.bc-number-field .bc-number-field-stack
-{
-  display: inline-flex;
-  flex-direction: column;
-}
-.bc-number-field .bc-number-field-stack .bc-number-field-control
-{
-  height: 0.95em;
-  font-size: 0.9em;
-}
-
-/* the glyph box exactly 1em tall (MDI's glyphs inherit the text's line height, and where the glyph then lands in its
-   box depends on the font's metrics, a little lower in some browsers): the flex button centers it */
-.bc-number-field .bc-number-field-control .bc-icon,
-.bc-number-field .bc-number-field-control .bc-icon::before
-{
-  display: block;
-  line-height: 1;
-}
-.bc-number-field .bc-number-field-control:hover:not(:disabled)
-{
-  background-color: rgba(127, 127, 127, 0.15);
-}
-.bc-number-field .bc-number-field-control:disabled
-{
-  opacity: 0.35;
-  cursor: default;
 }
 
 .bc-org-chart
@@ -17322,30 +17478,6 @@ to
   {
     transition: none;
 }
-}
-
-.bc-segmented-control .bc-segmented-control-group-invalid
-{
-  outline: 2px solid var(--text-field-color-error);
-  outline-offset: 1px;
-}
-
-/* inline (and no width): as wide as the segments, whose table is otherwise full width */
-.bc-segmented-control.bc-segmented-control-inline:not([style*="width"]) .bc-btn-group .bc-table-layout
-{
-  width: auto;
-  table-layout: auto;
-}
-
-/* the segments' sides: one em more than a button's own padding (in em, so it scales with the size) */
-.bc-segmented-control.bc-segmented-control-inline:not([style*="width"]) .bc-btn-group .bc-btn
-{
-  padding-left: calc(var(--bc-btn-padding-x, 8px) + 0.5em);
-  padding-right: calc(var(--bc-btn-padding-x, 8px) + 0.5em);
-}
-.bc-segmented-control .bc-segmented-control-invalid-text
-{
-  color: var(--text-field-color-error);
 }
 
 .bc-shortcut-input .bc-shortcut-input-wrapper

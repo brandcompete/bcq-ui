@@ -79,6 +79,7 @@ const PageBcDivider = () => import('../pages/ui/divider.vue')
 const PageBcEmpty = () => import('../pages/ui/empty.vue')
 const PageBcFab = () => import('../pages/ui/fab.vue')
 const PageBcFlag = () => import('../pages/ui/flag.vue')
+const PageBcGuitarTuner = () => import('../pages/ui/guitar-tuner.vue')
 const PageBcIcon = () => import('../pages/ui/icon.vue')
 const PageBcImageCompare = () => import('../pages/ui/image-compare.vue')
 const PageBcImageCropper = () => import('../pages/ui/image-cropper.vue')
@@ -844,6 +845,14 @@ const routes = [{
   icon: 'table-large',
   name: 'PageBcGrid',
   meta: meta.grid
+}, {
+  path: '/ui/guitar-tuner',
+  component: PageBcGuitarTuner,
+  render: true,
+  category: 'ui',
+  icon: 'tune-vertical',
+  name: 'PageBcGuitarTuner',
+  meta: meta.guitarTuner
 }, {
   path: '/content/heading',
   component: PageBcHeading,

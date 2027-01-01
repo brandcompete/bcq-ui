@@ -34,7 +34,11 @@
       },
       {
         "title": "bc-chord-diagram",
-        "text": "new component, chord diagrams for guitar (6, 7 or 8 strings), ukulele, bass and other fretted instruments from shorthand (frets=\"x32010\"), with finger numbers, barres, positions up the neck, string names, horizontal and left-handed layouts, and download as PNG, JPEG or SVG"
+        "text": "new component, chord diagrams for guitar (6, 7 or 8 strings), ukulele, bass and other fretted instruments from shorthand (frets=\"x32010\"), with finger numbers, barres, positions up the neck, string names, horizontal and left-handed layouts, a play button that strums the chord without audio files (playable), and download as PNG, JPEG or SVG"
+      },
+      {
+        "title": "bc-guitar-tuner",
+        "text": "new component, plays the notes of a guitar's strings to tune by ear, each repeated until stopped; 37 presets for 4 to 12 strings (standard, drop D, DADGAD, open C, 7-, 8-, 9- and 12-string guitars, bass, ukulele, banjo) and your own, an adjustable A4, and no audio files"
       },
       {
         "title": "bc-model-viewer",

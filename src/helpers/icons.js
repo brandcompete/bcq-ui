@@ -81,6 +81,7 @@ const icons = {
   components: 'application-brackets',
   cancel: 'cancel',
   console: 'console',
+  play: 'play',
   replay: 'replay',
   clear: 'close',
   delete: 'delete-outline',
