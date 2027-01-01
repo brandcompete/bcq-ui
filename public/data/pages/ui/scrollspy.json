@@ -1,0 +1,90 @@
+{
+  "meta": {
+    "pageTitle": "Scrollspy for Vue 3",
+    "tags": ["navigation"],
+    "keywords": [
+      "scrollspy",
+      "scroll spy",
+      "table of contents",
+      "toc",
+      "on this page",
+      "anchor navigation",
+      "section navigation"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "color": ["primary"],
+    "size": ["sm"],
+    "headings": ["h2, h3"],
+    "headingsOptions": ["h2, h3", "h2"],
+    "label": true,
+    "labelText": "On this page",
+    "smooth": true,
+    "articleTitle": "Brewing coffee",
+    "sections": [
+      { "title": "Beans", "text": "Good coffee starts with fresh beans. Buy small amounts, look for a roast date on the bag and use them within a few weeks. Whole beans keep their aroma much longer than ground coffee.", "parts": [
+        { "title": "Light roasts", "text": "Light roasts are fruity and acidic and keep more of the character of their origin. They are denser, so they need a finer grind and hotter water to give away their flavor." },
+        { "title": "Dark roasts", "text": "Dark roasts taste of chocolate and nuts, with more bitterness and less acidity. They dissolve easily: a coarser grind and slightly cooler water keep them from turning harsh." }
+      ] },
+      { "title": "Grinding", "text": "Grind right before brewing. An even grind matters more than an expensive machine: dust makes the cup bitter while large pieces stay sour. Burr grinders are far more even than blades.", "parts": [] },
+      { "title": "Water", "text": "A cup is mostly water, so its taste counts. Filter it if it is very hard, and let it rest for half a minute after boiling: between 92 and 96 degrees is right for most coffees.", "parts": [
+        { "title": "The ratio", "text": "Start with 60 grams of coffee for a liter of water. Weigh both, it is the easiest way to make a good cup twice. Change one thing at a time when you adjust the recipe." }
+      ] },
+      { "title": "Brewing", "text": "Wet the ground coffee first and wait for thirty seconds: the gas from roasting escapes and the water reaches everything evenly. Then pour slowly in circles, in two or three steps.", "parts": [] },
+      { "title": "Cleaning", "text": "Rinse everything right away. Old coffee oils turn rancid and spoil the next cup.", "parts": [] }
+    ],
+    "itemsTitle": "Your own items and item slot",
+    "items": [
+      { "id": "scrollspy-demo-profile", "label": "Profile", "icon": "account-outline", "text": "Name, picture and the language you would like to use." },
+      { "id": "scrollspy-demo-notifications", "label": "Notifications", "icon": "bell-outline", "text": "What you hear about, and whether by e-mail or in the app." },
+      { "id": "scrollspy-demo-security", "label": "Security", "icon": "shield-outline", "text": "Password, two-step sign-in and the devices you are signed in on." },
+      { "id": "scrollspy-demo-billing", "label": "Billing", "icon": "credit-card-outline", "text": "Your plan, payment methods and invoices." }
+    ],
+    "codeFiles": [{
+      "uri": "/code/scrollspy.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/scrollspy.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-scrollspy": {
+      "props": {
+        "<code>v-model:</code>active": ["String", false, "undefined", "Id of the section being read, <code>null</code> above the first one. Setting it scrolls to that section"],
+        "color": ["String", false, "'primary'", "One of the <a href='/content/colors' v-link>UI colors</a>, for the bar beside the current link"],
+        "content": ["String|Object", false, "undefined", "Where the headings are looked for (a selector or an element), e.g. <code>'article'</code>; without it, in the <code>scroll-target</code> or the whole page"],
+        "hash": ["Boolean", false, false, "A click also puts the id of the section in the address, without a new entry in the browser's history"],
+        "headings": ["String", false, "'h2, h3'", "Selector of the headings to list, indented by their level. Headings without an <code>id</code> get one from their text"],
+        "items": ["Array", false, "undefined", "Your own list instead of the headings: <code>[{ id, label, children }]</code>, with the ids of any elements; <code>children</code> are items of the next level"],
+        "label": ["String", false, "undefined", "A title above the links, also the name of the navigation for screen readers"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults: <code>navigation</code> (<code>'On this page'</code>), the name without a <code>label</code>"],
+        "offset": ["Number", false, 0, "Pixels covered at the top, e.g. by a fixed header: sections stop below it and count as reached there"],
+        "scroll-target": ["String|Object", false, "undefined", "The scroll container (a selector or an element); without it, the window"],
+        "size": ["String", false, "'sm'", "Font size, one of the <a href='/content/utility-css-classes' v-link>utility CSS classes</a> for text sizes"],
+        "smooth": ["Boolean", false, true, "Glides to a clicked section; always jumps for visitors who prefer reduced motion"]
+      },
+      "slots": {
+        "item": ["Content of a link; gets <code>item</code> (your own item, or <code>{ id, label }</code> of a heading), <code>active</code> and <code>depth</code> (from 0)"]
+      },
+      "events": {
+        "update:active": ["String", "Emitted on updating the <code>v-model:active</code>, when another section becomes the current one"]
+      },
+      "methods": {
+        "refresh()": ["undefined", "Looks for the headings again. Changes inside the content are noticed without it; needed when the <code>content</code> or <code>scroll-target</code> element itself appears later"],
+        "scrollTo(id)": ["undefined", "Scrolls to a section and makes it the current one"]
+      }
+    }
+  }
+}

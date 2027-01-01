@@ -62,8 +62,11 @@ Noted on 2026-12-22. Marketing and PR are a company decision; this is the materi
 
 - Tests and a CI badge (section 1): "no test suite" is the first thing experienced developers look for.
 - A real demo app, e.g. the HR back office (`ideas/hr-backoffice-app.md`), so it is more than a component gallery.
-- Removed (2026-12-23): the library comparison page (`/getting-started/comparison`, from 3.28.0). Each big library
-  now has an `llms.txt` too, so AI docs alone don't set Becquerel apart: the reference inside the package does.
+- Done (2027-01-01): the library comparison page (`/about/comparison`, before in getting-started) is back, after its removal on 2026-12-23.
+  Decided: no sample app per library any more; the sizes are those of the complete browser builds in the npm packages
+  (method on the page, `public/data/components-md/comparison.md`). Components are counted from each package's
+  `web-types.json`, with and without parts (names that extend another name; all transitions as one). Check all facts again on one day now and then and
+  change the date in `comparisonAtAGlance` (`en.js`) and "How we measured" with them: outdated facts about others cost trust.
 
 **Where to announce it:**
 

@@ -643,6 +643,19 @@
       "url": "https://bcq-ui.brandcompete.com/ui/data-table/"
     },
     {
+      "file": "description-list.md",
+      "title": "Description List",
+      "category": "ui",
+      "tags": [
+        "data"
+      ],
+      "components": [
+        "bc-description-list"
+      ],
+      "summary": "The `description-list` component shows labels and their values, as on the detail page of a customer, an order or a product.",
+      "url": "https://bcq-ui.brandcompete.com/ui/description-list/"
+    },
+    {
       "file": "dialog-box.md",
       "title": "Dialog Box",
       "category": "ui",
@@ -761,6 +774,19 @@
       "url": "https://bcq-ui.brandcompete.com/ui/image-cropper/"
     },
     {
+      "file": "image-loupe.md",
+      "title": "Image Loupe",
+      "category": "ui",
+      "tags": [
+        "media"
+      ],
+      "components": [
+        "bc-image-loupe"
+      ],
+      "summary": "The `image-loupe` component turns the mouse cursor into a loupe over an image: it shows the same image enlarged, right where you point.",
+      "url": "https://bcq-ui.brandcompete.com/ui/image-loupe/"
+    },
+    {
       "file": "json-viewer.md",
       "title": "JSON Viewer",
       "category": "ui",
@@ -811,6 +837,20 @@
       ],
       "summary": "Extended HTML image tag with lazy loading and plenty of configuration options, used internally by our ambient-image component.",
       "url": "https://bcq-ui.brandcompete.com/ui/lazy-image/"
+    },
+    {
+      "file": "lightbox.md",
+      "title": "Lightbox",
+      "category": "ui",
+      "tags": [
+        "media",
+        "overlays"
+      ],
+      "components": [
+        "bc-lightbox"
+      ],
+      "summary": "The `lightbox` component shows images in full screen, over the page.",
+      "url": "https://bcq-ui.brandcompete.com/ui/lightbox/"
     },
     {
       "file": "list.md",
@@ -1088,6 +1128,19 @@
       ],
       "summary": "The `scroll-progress` component is a thin bar showing how far a page has been read: the whole window, a scroll container, or only one element such as an article between its intro…",
       "url": "https://bcq-ui.brandcompete.com/ui/scroll-progress/"
+    },
+    {
+      "file": "scrollspy.md",
+      "title": "Scrollspy",
+      "category": "ui",
+      "tags": [
+        "navigation"
+      ],
+      "components": [
+        "bc-scrollspy"
+      ],
+      "summary": "The `scrollspy` component is an \"On this page\" navigation: links to the sections of a page or scroll box, with the one being read highlighted as you scroll.",
+      "url": "https://bcq-ui.brandcompete.com/ui/scrollspy/"
     },
     {
       "file": "skeleton-loader.md",
@@ -1823,6 +1876,20 @@
       ],
       "summary": "The `upload` component picks files with a button or a drop zone they can be dragged onto (folders too) or pasted into, and lists them with image thumbnails or icons by type, as a…",
       "url": "https://bcq-ui.brandcompete.com/forms/upload/"
+    },
+    {
+      "file": "weekly-hours.md",
+      "title": "Weekly Hours",
+      "category": "forms",
+      "tags": [
+        "inputs",
+        "pickers"
+      ],
+      "components": [
+        "bc-weekly-hours"
+      ],
+      "summary": "The `weekly-hours` component is a form field for hours that repeat every week: opening hours of a shop, a doctor's appointments, an employee's working hours.",
+      "url": "https://bcq-ui.brandcompete.com/forms/weekly-hours/"
     },
     {
       "file": "v-aspect-ratio.md",

@@ -2,7 +2,7 @@
   <bc-grid v-if="config">
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
-        <toolbar :margin="[]" :divider="false">
+        <toolbar sheet :margin="[]" :divider="false">
           <bc-grid :gutter="1">
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />

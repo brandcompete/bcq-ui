@@ -16,7 +16,7 @@
         <img ref="logo" src="/images/icons/logo.svg" alt="" :class="[`${baseCss}-logo`, 'block', 'm-auto', 'mb-3']" />
         <h1 id="page-heading" tabindex="-1" :class="[`${baseCss}-title`, 'font-bold', 'm-0']">{{ getConfig.appName.replace(' for Vue 3', '') }}</h1>
         <p :class="[`${baseCss}-tagline`, 'font-semibold', 'mt-2', 'mb-3']">{{ getLang.homePage.tagline }}</p>
-        <p :class="[`${baseCss}-intro`, 'm-auto', 'mb-5', 'opacity-80']">{{ getLang.homePage.intro(componentCount, pageCount('forms'), directiveCount) }}</p>
+        <p :class="[`${baseCss}-intro`, 'm-auto', 'mb-5', 'opacity-80']" v-html="getLang.homePage.intro(componentCount, pageCount('forms'), directiveCount)" />
         <bc-container :class="[`${baseCss}-actions`, 'mb-5']">
           <bc-btn tag="router-link" v-bind="pageLink('/getting-started/quick-start')" size="sm" roundness="full" elevation="md" :icon-right="$icons.arrowRight">{{ getLang.homePage.getStarted }}</bc-btn>
           <bc-btn tag="router-link" v-bind="pageLink('/ui')" size="sm" roundness="full" variant="outline" :icon-left="$icons.ui">{{ getLang.homePage.browseComponents }}</bc-btn>

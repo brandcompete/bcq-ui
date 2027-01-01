@@ -346,6 +346,8 @@ export default {
       return [
         `${this.baseCss}-floating-sidebars-blocker`,
         this.floatingSidebars && this.hasOpenSidebar ? 'opacity-100' : ['opacity-0', 'pointer-events-none'],
+        // not while dragged: it fades with the sidebar
+        (this.floatingSidebars && this.hasOpenSidebar) || this.floatingSidebarsBlockerStyle ? null : `${this.baseCss}-floating-sidebars-blocker-hidden`,
         this.floatingSidebarsBlockerBlur ? `${this.baseCss}-floating-sidebars-blocker-blur` : null,
         'fixed',
         'left-0',
@@ -749,7 +751,14 @@ export default {
 
 .bc-layout .bc-layout-floating-sidebars-blocker
 {
-  transition: opacity var(--sidebars-easing);
+  transition: opacity var(--sidebars-easing), visibility var(--sidebars-easing);
+}
+
+/* not only transparent: chrome would still take it for what a finger touches, and ignore the listeners below it that
+   keep the page from scrolling */
+.bc-layout .bc-layout-floating-sidebars-blocker-hidden
+{
+  visibility: hidden;
 }
 
 /* while dragging nothing under the finger (header icons, links, text) starts a selection, a callout or a link drag,

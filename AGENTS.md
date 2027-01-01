@@ -86,7 +86,7 @@ npm run bcq:thumbnail -- <kebab-name> [--force] # random 1200x630 social-sharing
 npm run bcq:screenshot --<kebab-name> [--<kebab-name> ...] | --all # replace a page's thumbnail with its title + first demo card (needs Google Chrome; not part of build)
 npm run bcq:changelog # copy public/data/components-md/CHANGELOG.md over the root CHANGELOG.md; first step of build
 npm run bcq:release-notes # parse that changelog into public/data/release-notes.json (src/helpers/release-notes.js), read by the release notes and home pages, and public/changelog.rss (the RSS feed of the newest 20 versions, linked in the sidebar footer); second step of build, and the dev server rewrites it whenever the changelog changes
-npm run bcq:about     # copy CODE_OF_CONDUCT.md and LICENSE into the About pages and write public/data/contributors.json from the git history (kept when there is no git, e.g. in the Docker build); part of build
+npm run bcq:about     # copy CODE_OF_CONDUCT.md, SECURITY.md and LICENSE into the About pages and write public/data/contributors.json from the git history (kept when there is no git, e.g. in the Docker build); part of build
 npm run bcq:variables # copy src/bcq-ui/styles/variables.css to public/code/variables.css; third step of build
 npm run bcq:llms     # regenerate dist/llms.txt from public/data/pages-md
 npm run bcq:ssr      # regenerate static SSR'd HTML snapshots in snapshots/
@@ -131,11 +131,12 @@ Run `npm run bcq:create`, pick a category (`content`/`ui`/`forms`), a `SentenceC
 1. Replace the route's placeholder `icon: 'home'` in `src/helpers/router.js` with a fitting MDI name (it shows in the sidebar navigation, the page title, the category pages, the sitemap and the home page marquee; e.g. `map-outline` for the svg map, `marker` for highlight).
 2. Once the demo is done, replace the random thumbnail with a screenshot (`npm run bcq:screenshot --<kebab-name>`).
 3. Extend the generated runnable example `public/examples/<category>/<kebab-name>.vue` (see the runnable examples in `docs/architecture/docs-site.md`).
+4. Update Becquerel's numbers on the library comparison page (`public/data/pages/about/comparison.json`): the component count (`Components and their parts`) is the one `build:bundle` prints for `lib/web-types.json`; `Components without their parts` goes up by one too, unless the new name extends another component's (`BcCardTitle`, `BcCard`); the sizes are those of `lib/bcq-ui.min.js` and `.min.css` (`gzip -9`, 1 KB = 1000 bytes; the CSS size is also in the text, `public/data/components-md/comparison.md`).
 
 ### Build outputs
 
 - The changelog is maintained only in `public/data/components-md/CHANGELOG.md` (shown on the docs site); `bcq-cli/changelog.cjs` copies it over the root `CHANGELOG.md` at the start of `npm run build`. Never edit the root `CHANGELOG.md` directly. Release notes have one bullet point per component (`* bc-name: ...`), with all of that component's changes in the version merged into it; keep each bullet short (one or two sentences: the new props/features by name and user-visible changes, no implementation details or full explanations, which belong in the docs); changes that aren't about one component (utility classes, types) get a bullet each. The changelog covers the library (and its packages) only: no entries for the docs site. Component and directive names (`bc-range-slider`, `v-ripple`) are linked to their docs pages when shown, on the release notes page (`section-md`'s `link-components`, from the router's rendered routes) and in its snapshot (from `sitemap.json`), by `linkComponentNames()` in `src/helpers/changelog-links.js`: sub-components go to the longest name with a page (`bc-card-title` → `/ui/card`), components documented on a page of another name through `OTHER_PAGES` (`bc-confirm-dialog` → `/api/messages-and-dialogs`), each name is linked once per bullet, never inside `<code>`/links, and names without a page (`v-model`, CSS variables like `--bc-popover-anchor-x`) stay text; so write names plainly, without backticks, to get links.
-- Generated files, never edited by hand: `lib/**`, the root `CHANGELOG.md`, `public/data/release-notes.json`, `public/changelog.rss`, `public/code/variables.css`, `public/data/pages-md/about/code-of-conduct.md` and `license.md` (copies of the root `CODE_OF_CONDUCT.md` and `LICENSE`: edit those), `public/data/contributors.json`, `src/bcq-ui-components.d.ts`, `src/bcq-ui/data/phone-countries.js`, `snapshots/`, `dist/`. How each is built: `docs/architecture/build.md`.
+- Generated files, never edited by hand: `lib/**`, the root `CHANGELOG.md`, `public/data/release-notes.json`, `public/changelog.rss`, `public/code/variables.css`, `public/data/pages-md/about/code-of-conduct.md`, `security.md` and `license.md` (copies of the root `CODE_OF_CONDUCT.md`, `SECURITY.md` and `LICENSE`: edit those), `public/data/contributors.json`, `src/bcq-ui-components.d.ts`, `src/bcq-ui/data/phone-countries.js`, `snapshots/`, `dist/`. How each is built: `docs/architecture/build.md`.
 - `lib/` holds only the generated npm bundle files. The readable pass of `build:bundle` empties it first, so never put hand-written files there.
 - `lib/` is build output but is committed to git and must always be present and up to date. It is regenerated by `npm run build:bundle`, which also runs at the end of `build`, in `dev:bundle` and in `prepublishOnly`. After changing anything under `src/bcq-ui/`, rebuild it before committing. Pull requests from contributors are the exception: they leave `lib/` out (`CONTRIBUTING.md`), and the maintainers rebuild and commit it on `dev` after merging. The docs site itself does not import it (it uses `src/lib.js`), except in `dev:bundle` mode.
 
@@ -185,6 +186,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `data-table.md`: `<bc-data-table>`, RecycleScroller in `<bc-dropdown>`
 - `date-picker.md`: `<bc-date-picker>`, the picker-field mixin
 - `date-time-picker.md`: `<bc-date-time-picker>`
+- `description-list.md`: `<bc-description-list>`
 - `diff-viewer.md`: `<bc-diff-viewer>`, `diff-viewer/diff.js`
 - `dropdown.md`: `<bc-dropdown>`
 - `editor.md`: `<bc-editor>`
@@ -194,10 +196,12 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `highlight.md`: `<bc-highlight>`
 - `image-compare.md`: `<bc-image-compare>`
 - `image-cropper.md`: `<bc-image-cropper>`, `image-cropper/crop.js`
+- `image-loupe.md`: `<bc-image-loupe>`
 - `inline-edit.md`: `<bc-inline-edit>`
 - `json-viewer.md`: `<bc-json-viewer>`, `json-viewer/json.js`
 - `knob.md`: `<bc-knob>`
 - `layout.md`: `<bc-layout>`
+- `lightbox.md`: `<bc-lightbox>` (built on `<bc-carousel>`)
 - `loading-overlay.md`: `<bc-loading-overlay>`
 - `marquee.md`: `<bc-marquee>`
 - `mention.md`: `<bc-mention>`, `mention/caret.js`
@@ -216,6 +220,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `relative-time.md`: `<bc-relative-time>`
 - `schema-form.md`: `<bc-schema-form>`
 - `scroll-progress.md`: `<bc-scroll-progress>`
+- `scrollspy.md`: `<bc-scrollspy>`
 - `segmented-control.md`: `<bc-segmented-control>`
 - `shortcut-input.md`: `<bc-shortcut-input>`
 - `signature-pad.md`: `<bc-signature-pad>`
@@ -242,3 +247,4 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `upload.md`: `<bc-upload>`
 - `video-player.md`: `<bc-video-player>`, `utils/media.js` (shared with `<bc-audio-player>`)
 - `watermark.md`: `<bc-watermark>`
+- `weekly-hours.md`: `<bc-weekly-hours>`, `weekly-hours/hours.js`

@@ -54,8 +54,8 @@
     }, {
       "legend": "Work preferences",
       "icon": "calendar-clock-outline",
-      "description": "How and when you would like to work",
-      "fields": { "workMode": 12, "hourlyRate": 6, "workingHours": 6, "month": 6, "interviewSlot": 6, "vacation": 12 }
+      "description": "How, when and where you would like to work",
+      "fields": { "workMode": 12, "offices": 12, "hourlyRate": 6, "workingHours": 6, "month": 6, "interviewSlot": 6, "availability": 12, "vacation": 12 }
     }, {
       "legend": "Your application",
       "icon": "file-document-edit-outline",
@@ -135,14 +135,9 @@
         "icon": "email"
       },
       "phoneNumber": {
-        "input": "text",
-        "type": "text",
-        "mask": "+359 ## ### ####",
-        "maskPlaceholder": "#",
+        "input": "phone-input",
         "model:value": "",
-        "span": 4,
-        "multiline": false,
-        "icon": "phone-hangup"
+        "span": 4
       },
       "month": {
         "input": "dropdown",
@@ -395,6 +390,29 @@
         "months": 2,
         "span": 12
       },
+      "offices": {
+        "rules": [{ "required": true, "message": "Choose at least one office" }],
+        "input": "transfer",
+        "model:value": ["Berlin"],
+        "items": ["Amsterdam", "Berlin", "Lisbon", "London", "Madrid", "Paris", "Sofia", "Vienna"],
+        "max": 3,
+        "hint": "Up to three, your favorite first",
+        "labels": { "source": "All offices", "target": "Your choice" },
+        "span": 12
+      },
+      "availability": {
+        "rules": [{ "required": true, "message": "Choose at least one day" }],
+        "input": "weekly-hours",
+        "model:value": {
+          "monday": [{ "from": "09:00", "to": "17:00" }],
+          "tuesday": [{ "from": "09:00", "to": "17:00" }],
+          "wednesday": [{ "from": "09:00", "to": "17:00" }],
+          "thursday": [{ "from": "09:00", "to": "17:00" }],
+          "friday": [{ "from": "09:00", "to": "17:00" }]
+        },
+        "labels": { "closed": "Not available" },
+        "span": 12
+      },
       "interviewSlot": {
         "rules": ["required"],
         "input": "date-time-picker",
@@ -436,35 +454,6 @@
         "model:checked": false,
         "span": 6
       }
-    },
-    "phoneFormats": {
-      "AT": { "code": "+43", "format": "### #######" },
-      "AU": { "code": "+61", "format": "### ### ###" },
-      "BE": { "code": "+32", "format": "### ## ## ##" },
-      "BG": { "code": "+359", "format": "## ### ####" },
-      "CA": { "code": "+1", "format": "(###) ###-####" },
-      "CH": { "code": "+41", "format": "## ### ## ##" },
-      "CZ": { "code": "+420", "format": "### ### ###" },
-      "DE": { "code": "+49", "format": "### #######" },
-      "DK": { "code": "+45", "format": "## ## ## ##" },
-      "ES": { "code": "+34", "format": "### ### ###" },
-      "FI": { "code": "+358", "format": "## ### ####" },
-      "FR": { "code": "+33", "format": "# ## ## ## ##" },
-      "GB": { "code": "+44", "format": "#### ######" },
-      "GR": { "code": "+30", "format": "### ### ####" },
-      "IE": { "code": "+353", "format": "## ### ####" },
-      "IN": { "code": "+91", "format": "##### #####" },
-      "IT": { "code": "+39", "format": "### ### ####" },
-      "JP": { "code": "+81", "format": "##-####-####" },
-      "NL": { "code": "+31", "format": "# ########" },
-      "NO": { "code": "+47", "format": "### ## ###" },
-      "PL": { "code": "+48", "format": "### ### ###" },
-      "PT": { "code": "+351", "format": "### ### ###" },
-      "RO": { "code": "+40", "format": "### ### ###" },
-      "SE": { "code": "+46", "format": "##-### ## ##" },
-      "TR": { "code": "+90", "format": "### ### ## ##" },
-      "UA": { "code": "+380", "format": "## ### ## ##" },
-      "US": { "code": "+1", "format": "(###) ###-####" }
     },
     "phoneTimeZones": {
       "Europe/Vienna": "AT",

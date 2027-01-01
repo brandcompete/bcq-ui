@@ -15,6 +15,7 @@
           :md="span(item.field, 'md')"
           :sm="span(item.field, 'sm')"
           :xs="span(item.field, 'xs')"
+          :data-field="item.name"
           :class="[`${baseCss}-field`]">
           <!-- a field of your own: field:<name> -->
           <slot :name="`field:${item.name}`" :field-name="item.name" :field="item.field" :value="currentValues[item.name]" :update="value => setValue(item.name, value)">
@@ -120,10 +121,17 @@ function componentName (type) {
   return `Bc${String(type).split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('')}`
 }
 
-// whether a value counts as given: a non-empty string or list, true, a number
+// what can take the focus in a field, as in bc-async-form (the named input of some fields is a hidden one)
+const FOCUSABLE = 'input:not([type="hidden"]):not([disabled]), textarea:not([disabled]), [tabindex="0"], button:not([disabled])'
+
+// whether a value counts as given: a non-empty string or list, true, a number, an object with such a value in it (the
+// weekly hours have a list per day)
 function isFilled (value) {
   if (Array.isArray(value)) {
     return value.length > 0
+  }
+  if (value && Object.getPrototypeOf(value) === Object.prototype) {
+    return Object.values(value).some(isFilled)
   }
   return value !== undefined && value !== null && value !== '' && value !== false
 }
@@ -188,6 +196,8 @@ export default {
     },
     schema () {
       this.currentValues = this.makeValues(this.currentValues)
+      // reset gives new fields their default too
+      this.initialValues = this.makeValues(this.initialValues)
     }
   },
   computed: {
@@ -443,8 +453,9 @@ export default {
       const first = errors[0]
       if (first && closed.some(section => section.fields.some(item => item.name === first.name))) {
         this.$nextTick(() => {
-          const element = this.$el.querySelector(`[name="${first.name}"]`)
-          if (element && typeof element.focus === 'function') {
+          const field = Array.from(this.$el.querySelectorAll('[data-field]')).find(({ dataset }) => dataset.field === first.name)
+          const element = field && field.querySelector(FOCUSABLE)
+          if (element) {
             element.focus()
           }
         })

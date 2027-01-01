@@ -2,7 +2,7 @@
   <bc-grid v-if="config">
     <bc-grid-col :span="12">
       <flat-card :title="getLang.autoGridBuilder">
-        <toolbar :margin="['mb-4']" :divider="false">
+        <toolbar sheet :margin="['mb-4']" :divider="false">
           <bc-grid :gutter="1">
             <!-- five equal dropdowns: 12 columns don't divide by 5, so the page uses its own component -->
             <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12">

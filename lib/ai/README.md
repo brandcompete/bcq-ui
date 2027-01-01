@@ -1,6 +1,6 @@
 # Becquerel UI 3.41.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 160 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 165 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -126,6 +126,7 @@ library to a project by hand; if a project doesn't have it, suggest creating one
 - [Copy Button](copy-btn.md) `bc-copy-btn`: The `copy-btn` component is a button that copies a text to the clipboard: a fixed string, the result of a function, or the value or text of another element on the page.
 - [Countdown](countdown.md) `bc-countdown`: Shows the time left until a date, or counts down a number of seconds, for launches, sales, deadlines, session timeouts and "send again" buttons.
 - [Data Table](data-table.md) `bc-data-table`: `bc-data-table` shows large datasets with sorting, search, column filters, row selection and expandable details.
+- [Description List](description-list.md) `bc-description-list`: The `description-list` component shows labels and their values, as on the detail page of a customer, an order or a product.
 - [Dialog Box](dialog-box.md) `bc-dialog-box`: The `dialog-box` component informs users about a specific task and may contain critical information, require decisions, or involve multiple tasks.
 - [Diff Viewer](diff-viewer.md) `bc-diff-viewer`: Shows what changed between two texts or two objects, for audit logs, version histories and reviews before saving.
 - [Divider](divider.md) `bc-divider`: A thin horizontal line, with padding on either side.
@@ -135,10 +136,12 @@ library to a project by hand; if a project doesn't have it, suggest creating one
 - [Icon](icon.md) `bc-icon`: The `icon` component renders a glyph from an icon font.
 - [Image Compare](image-compare.md) `bc-image-compare`: The `image-compare` component shows two images on top of each other with a divider between them, for before and after photos, edits, redesigns or light and dark themes.
 - [Image Cropper](image-cropper.md) `bc-image-cropper`: Cuts a photo to a fixed ratio or a free one, for avatars, covers and product images.
+- [Image Loupe](image-loupe.md) `bc-image-loupe`: The `image-loupe` component turns the mouse cursor into a loupe over an image: it shows the same image enlarged, right where you point.
 - [JSON Viewer](json-viewer.md) `bc-json-viewer`: Shows an object, an array or any other JSON value as a tree you can fold, for API responses, webhook payloads, log entries and settings.
 - [Kbd](kbd.md) `bc-kbd`: You can use the `kbd` component to display a keyboard key.
 - [KPI](kpi.md) `bc-kpi`: Our KPI component is a flexible UI element designed to display key performance indicators with rich visual context.
 - [Lazy Image](lazy-image.md) `bc-lazy-image`: Extended HTML image tag with lazy loading and plenty of configuration options, used internally by our ambient-image component.
+- [Lightbox](lightbox.md) `bc-lightbox`: The `lightbox` component shows images in full screen, over the page.
 - [List](list.md) `bc-list`, `bc-list-item`, `bc-list-item-content`, `bc-list-item-content-sub-title`, `bc-list-item-content-title`, `bc-list-item-icon`: Lists present content in a way that makes it easy to identify a specific item in a collection.
 - [Loading Overlay](loading-overlay.md) `bc-loading-overlay`: A loading indicator over the whole app, or with `contained` over one card, table or form while that part loads: placed inside the element (or teleported into a `target`), it…
 - [Marquee](marquee.md) `bc-marquee`: The `marquee` component moves its content sideways (or up and down) in an endless loop, for logo clouds, tickers or rows of links.
@@ -159,6 +162,7 @@ library to a project by hand; if a project doesn't have it, suggest creating one
 - [QR Code](qr-code.md) `bc-qr-code`: The `qr-code` UI component draws a QR code of a text, a URL, a Wi-Fi login or a phone number as a sharp SVG at any size.
 - [Relative Time](relative-time.md) `bc-relative-time`: The `relative-time` component shows a time relative to now: "3 minutes ago", "yesterday", "in 2 weeks", in any language the browser knows (`Intl.RelativeTimeFormat`, no date…
 - [Scroll Progress](scroll-progress.md) `bc-scroll-progress`: The `scroll-progress` component is a thin bar showing how far a page has been read: the whole window, a scroll container, or only one element such as an article between its intro…
+- [Scrollspy](scrollspy.md) `bc-scrollspy`: The `scrollspy` component is an "On this page" navigation: links to the sections of a page or scroll box, with the one being read highlighted as you scroll.
 - [Skeleton Loader](skeleton-loader.md) `bc-skeleton-loader`: Loader showing skeleton view while data is being loaded to improve UX.
 - [Snackbar](snackbar.md) `bc-snackbar`: A lightweight message with an action button which briefly displays at the bottom or top of the screen, sent from anywhere in the app through the event bus.
 - [Sparklines](sparklines.md) `bc-sparklines`: The sparklines component draws a small, word-sized line chart of a series of numbers, for trends in stat cards, tables and dashboards; for pie, donut and bar charts with axes and…
@@ -217,6 +221,7 @@ library to a project by hand; if a project doesn't have it, suggest creating one
 - [Transfer](transfer.md) `bc-transfer`: The `transfer` component (also known as a dual listbox or pick list) shows two lists side by side and moves items from one to the other: check some and use the buttons, double…
 - [Tree Select](tree-select.md) `bc-tree-select`: `Tree Select` is a form component for choosing from a hierarchy: a category, a location, a team member or a folder.
 - [Upload](upload.md) `bc-upload`: The `upload` component picks files with a button or a drop zone they can be dragged onto (folders too) or pasted into, and lists them with image thumbnails or icons by type, as a…
+- [Weekly Hours](weekly-hours.md) `bc-weekly-hours`: The `weekly-hours` component is a form field for hours that repeat every week: opening hours of a shop, a doctor's appointments, an employee's working hours.
 
 ### Directives
 

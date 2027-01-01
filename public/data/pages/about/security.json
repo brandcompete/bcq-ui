@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "pageTitle": "Security Policy",
+    "keywords": [
+      "security",
+      "security policy",
+      "vulnerability",
+      "responsible disclosure",
+      "supported versions"
+    ],
+    "links": [
+      "about"
+    ]
+  },
+  "config": {},
+  "documentation": null
+}

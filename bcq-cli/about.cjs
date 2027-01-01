@@ -2,6 +2,7 @@
  * Writes the data of the docs site's About pages from the repository, so the site and GitHub always show the same:
  * - public/data/pages-md/about/code-of-conduct.md: CODE_OF_CONDUCT.md without its heading (the page has a title), its
  *   links to other sites opening in a new tab
+ * - public/data/pages-md/about/security.md: SECURITY.md, the same way
  * - public/data/pages-md/about/license.md: LICENSE, as it is, in a text block
  * - public/data/contributors.json: the git contributors ([{ name, commits, first, last, logins }], most commits first;
  *   names and github logins only, no e-mail addresses; a .mailmap in the root merges identities and gives real names).
@@ -30,9 +31,10 @@ function writeIfChanged (file, content) {
 }
 
 // links to other sites as html, opening in a new tab (the root file stays plain markdown for GitHub)
-const conduct = read('CODE_OF_CONDUCT.md').replace(/^# .*\n+/, '')
+const toPage = markdown => markdown.replace(/^# .*\n+/, '')
   .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
-writeIfChanged('public/data/pages-md/about/code-of-conduct.md', conduct)
+writeIfChanged('public/data/pages-md/about/code-of-conduct.md', toPage(read('CODE_OF_CONDUCT.md')))
+writeIfChanged('public/data/pages-md/about/security.md', toPage(read('SECURITY.md')))
 
 const license = read('LICENSE').trim()
 writeIfChanged('public/data/pages-md/about/license.md', `Becquerel UI is open source under the ${license.split('\n')[0]}: you can use, change and share it, also in commercial projects, as long as the copyright notice and this text come along.\n\n\`\`\`text\n${license}\n\`\`\`\n`)

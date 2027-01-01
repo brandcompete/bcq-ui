@@ -19,9 +19,9 @@ Every other key of a field (minus `SCHEMA_KEYS`) goes to the component as a prop
 
 ## Values, when, sections
 
-- `currentValues` is the form's own copy; `update:values` emits it, and the `values` watcher ignores its own object coming back. Fields' `default`s fill missing values at creation and when the schema changes; `initialValues` is the reset copy (`copyValue()` copies lists and plain objects, keeps files and dates).
-- `when`: a function of the values, or `{ field, equals | in | not }`, or `{ field }` (filled). Hidden fields aren't rendered (so `<bc-async-form>` doesn't check them) and their values are left out of `submit`.
-- `collapsible` (the form's prop, for sections with a legend; a section's own wins) and `expanded`: the open state lives in `expandedSections`. A closed section is `inert`, so `<bc-async-form>` can't focus a field inside: `onInvalid()` (and `validate()`, through `<bc-async-form>`'s `checkFields()`) opens every closed section with an invalid field and focuses the first invalid field after the next tick when it was in one.
+- `currentValues` is the form's own copy; `update:values` emits it, and the `values` watcher ignores its own object coming back. Fields' `default`s fill missing values at creation and when the schema changes; `initialValues` is the reset copy (`copyValue()` copies lists and plain objects, keeps files and dates), which gets the defaults of a new schema too.
+- `when`: a function of the values, or `{ field, equals | in | not }`, or `{ field }` (filled; an object, e.g. weekly hours, when one of its values is). Hidden fields aren't rendered (so `<bc-async-form>` doesn't check them) and their values are left out of `submit`.
+- `collapsible` (the form's prop, for sections with a legend; a section's own wins) and `expanded`: the open state lives in `expandedSections`. A closed section is `inert`, so `<bc-async-form>` can't focus a field inside: `onInvalid()` (and `validate()`, through `<bc-async-form>`'s `checkFields()`) opens every closed section with an invalid field and focuses the first invalid field (the first focusable element in its `data-field` column) after the next tick when it was in one.
 - `span`: a number counts from `md` up (one column on `sm`/`xs`), or `{ xl, lg, md, sm, xs }`.
 
 ## Slots

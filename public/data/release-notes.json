@@ -41,8 +41,40 @@
         "text": "new component, shows 3D models (GLB, glTF, OBJ, STL) from a URL or the visitor's own files; free rotation by mouse, touch or keyboard, set views, wireframe, grid, axes, full screen and image export. The 3D engine is a separate import (bcq-ui/model-viewer-engine) and needs three in your project"
       },
       {
+        "title": "bc-scrollspy",
+        "text": "new component, an \"On this page\" navigation that highlights the section being read; lists the headings of a page or scroll box, or your own items, and scrolls to a section on click"
+      },
+      {
+        "title": "bc-weekly-hours",
+        "text": "new component, a form field for opening or working hours per weekday, with several times a day, copying to other days and checks for overlaps; a read-only view shows \"Open now, closes at 18:00\" in any time zone"
+      },
+      {
+        "title": "bc-description-list",
+        "text": "new component, labels and values for detail pages, in one or more columns; links, copy buttons, values edited in place and a slot per item"
+      },
+      {
+        "title": "bc-image-loupe",
+        "text": "new component, turns the cursor into a loupe over an image; zoom, size and shape, a larger file for the loupe (zoom-src), also by touch and keyboard"
+      },
+      {
+        "title": "bc-lightbox",
+        "text": "new component, a fullscreen image gallery with swiping, zoom (pinch, double tap, wheel, keyboard), thumbnails, captions and download; a slot for videos and other content"
+      },
+      {
+        "title": "bc-carousel",
+        "text": "cancelSwipe() gives up a swipe that has begun"
+      },
+      {
+        "title": "bc-layout",
+        "text": "the hidden backdrop of the floating sidebars no longer keeps components on the page from stopping the page's scrolling on touch screens"
+      },
+      {
         "title": "bc-chart, bc-sparklines",
         "text": "exported PNG and SVG files have the theme's background, so charts from the dark theme stay visible on a white page; pass 'transparent' as the background for the former look"
+      },
+      {
+        "title": "bc-schema-form",
+        "text": "the focus also goes to fields like bc-weekly-hours when their closed section opens on an error, reset keeps the defaults of a schema set later, and when with only a field counts objects without values as empty"
       },
       {
         "title": "bc-text-field",

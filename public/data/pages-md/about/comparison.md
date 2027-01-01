@@ -1,0 +1,1 @@
+How does Becquerel compare with Vuetify, PrimeVue, Naive UI, Element Plus and Quasar? The tables below put the facts side by side: licenses, dependencies, server-side rendering, tools for AI assistants, and the size of each complete library. Every number was checked on the date given and can be reproduced; where another library is ahead, we say so.

@@ -60,7 +60,7 @@ sidebar opens, to the left for the right one.
 ## 6. Proposals from 2026-12-30
 
 Names and APIs are suggestions, nothing is decided or built. Suggested order: `<bc-sortable>`, `<bc-kanban>` on top of
-it, then `<bc-event-calendar>`; `<bc-description-list>` is a quick one in between.
+it, then `<bc-event-calendar>`.
 
 ### 6.1 `<bc-sortable>`
 
@@ -139,15 +139,11 @@ Month, week, day and list views of events; `<bc-calendar>` stays the date picker
 
 **Medium**
 
-- **`<bc-lightbox>`**: fullscreen image gallery with zoom, swipe and thumbnails.
 - **`<bc-virtual-list>`**: own virtual scrolling, so `<bc-dropdown>` and `<bc-data-table>` no longer need the app to
   register `RecycleScroller`.
-- **`<bc-weekly-hours>`**: opening hours or availability per weekday, several time slots a day.
 
 **Small**
 
-- **`<bc-description-list>`**: label/value pairs of detail pages (`<dl>`), responsive, optionally with copy and inline edit.
-- **`<bc-scrollspy>`**: "on this page" navigation highlighting the current section.
 - **`<bc-code-block>`**: copy button, line numbers, highlighted lines; the app passes the highlighter.
 
 **For fun**, like the pedalboard: a piano keyboard, a step sequencer, a split-flap board, a scratch card.

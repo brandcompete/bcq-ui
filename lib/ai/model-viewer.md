@@ -23,8 +23,9 @@ The `model-viewer` [component](https://bcq-ui.brandcompete.com/ui/) shows 3D mod
 | `height` | String |  | 400px | Height of the area the model is shown in |
 | `label` | String |  | undefined | What the model is, for screen readers |
 | `labels` | Object |  | {} | Texts, merged over the defaults: `stage`, `help`, `controls`, `open`, `fit`, `reset`, `view`, `autoRotate`, `upright`, `wireframe`, `grid`, `axes`, `download`, `fullscreen`, `loading`, `loaded`, `empty`, `drop`, `missing`, `views` (an object, by the names of `view`) and `errors` (an object, by the codes of the `error` event) |
-| `openable` | Boolean |  | true | Visitors can open files of their own, with a button or by dropping them. The files never leave the browser |
+| `openable` | Boolean |  | true | Visitors can open files of their own, with a button or by dropping them. On computers the file dialog offers only the supported models and the files that belong to them (BIN, MTL and textures). The files never leave the browser |
 | `roundness` | String |  | md | Roundness of the area |
+| `show-labels` | Boolean |  | true | Texts on the buttons, which are then equally wide and spread evenly over as few rows as fit. Without them the buttons are icons, with the text as a tooltip |
 | `src` | String \| Object \| Array |  | undefined | The model, as GLB, glTF, OBJ or STL: a URL, a `File` or `Blob`, or an array of files that belong together (e.g. OBJ, MTL and textures). A URL of another site must allow it (CORS). Models compressed with Draco, Meshopt or Basis are not supported |
 | `up` | String |  | auto | The axis of the file that points up, `y` or `z`; `auto` takes z for STL and y for the others |
 

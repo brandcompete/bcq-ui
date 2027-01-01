@@ -1759,6 +1759,31 @@ export interface BcDateTimePickerProps {
   /** @default '20em' */
   width?: string
 }
+export interface BcDescriptionListProps {
+  /** @default 1 */
+  columns?: number | string
+  /** @default false */
+  copyable?: boolean
+  /** @default false */
+  dense?: boolean
+  /** @default true */
+  divider?: boolean
+  /** @default 'mdi' */
+  iconProvider?: string
+  items?: any[]
+  labels?: Record<string, any>
+  /** @default 'normal' */
+  labelWeight?: string
+  /** @default '10rem' */
+  labelWidth?: number | string
+  /** @default 'horizontal' */
+  layout?: string
+  /** @default '260px' */
+  minColumnWidth?: number | string
+  save?: (...args: any[]) => any
+  /** @default 'sm' */
+  size?: string
+}
 export interface BcDialogBoxProps {
   /** @default true */
   backdropBlur?: boolean
@@ -2229,6 +2254,29 @@ export interface BcImageCropperProps {
   /** @default false */
   straighten?: boolean
 }
+export interface BcImageLoupeProps {
+  /** @default '' */
+  alt?: string
+  /** @default false */
+  disabled?: boolean
+  labels?: Record<string, any>
+  /** @default 'full' */
+  lensRoundness?: string
+  /** @default 8 */
+  maxZoom?: number
+  /** @default 1.5 */
+  minZoom?: number
+  /** @default 'none' */
+  roundness?: string
+  /** @default 180 */
+  size?: number
+  src: string
+  /** @default false */
+  wheel?: boolean
+  /** @default 2.5 */
+  zoom?: number
+  zoomSrc?: string
+}
 export interface BcInlineEditProps {
   rules?: any[]
   /** @default 'blur' */
@@ -2476,6 +2524,37 @@ export interface BcLazyImageProps {
   to?: string
   width?: string
 }
+export interface BcLightboxProps {
+  /** @default true */
+  arrows?: boolean
+  /** @default false */
+  downloadable?: boolean
+  items?: any[]
+  label?: string
+  labels?: Record<string, any>
+  /** @default false */
+  loop?: boolean
+  /** @default 4 */
+  maxZoom?: number
+  /** @default false */
+  persistent?: boolean
+  /** @default true */
+  showCounter?: boolean
+  /** @default 0 */
+  slide?: number
+  /** @default '.bc-app' */
+  teleportTo?: string | boolean
+  /** @default true */
+  thumbnails?: boolean
+  /** @default 'slide' */
+  transition?: string
+  /** @default false */
+  visible?: boolean
+  /** @default 1200 */
+  zIndex?: number
+  /** @default true */
+  zoomable?: boolean
+}
 export interface BcListProps {
   /** @default false */
   clickable?: boolean
@@ -2649,6 +2728,8 @@ export interface BcModelViewerProps {
   openable?: boolean
   /** @default 'md' */
   roundness?: string
+  /** @default true */
+  showLabels?: boolean
   src?: string | Record<string, any> | any[]
   /** @default 'auto' */
   up?: string
@@ -3468,6 +3549,26 @@ export interface BcScrollProgressProps {
   track?: boolean
   /** @default 1390 */
   zIndex?: number
+}
+export interface BcScrollspyProps {
+  active?: string
+  /** @default 'primary' */
+  color?: string
+  content?: string | Record<string, any>
+  /** @default false */
+  hash?: boolean
+  /** @default 'h2, h3' */
+  headings?: string
+  items?: any[]
+  label?: string
+  labels?: Record<string, any>
+  /** @default 0 */
+  offset?: number
+  scrollTarget?: string | Record<string, any>
+  /** @default 'sm' */
+  size?: string
+  /** @default true */
+  smooth?: boolean
 }
 export interface BcSegmentedControlProps {
   rules?: any[]
@@ -4931,6 +5032,55 @@ export interface BcWatermarkProps {
   text?: string | any[]
   zIndex?: number
 }
+export interface BcWeeklyHoursProps {
+  rules?: any[]
+  /** @default 'blur' */
+  validateOn?: string
+  /** @default 0 */
+  validateDebounce?: number
+  /** @default true */
+  copyable?: boolean
+  defaultSlots?: any[]
+  /** @default false */
+  disabled?: boolean
+  /** @default 1 */
+  firstDayOfWeek?: number
+  /** @default false */
+  grouped?: boolean
+  hint?: string
+  /** @default null */
+  hour12?: boolean
+  /** @default 'plus' */
+  iconAdd?: string
+  /** @default 'content-copy' */
+  iconCopy?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'close' */
+  iconRemove?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  locale?: string
+  /** @default 4 */
+  maxSlots?: number
+  /** @default 5 */
+  minuteStep?: number
+  name?: string
+  /** @default false */
+  overnight?: boolean
+  /** @default false */
+  readonly?: boolean
+  /** @default false */
+  showStatus?: boolean
+  /** @default 'sm' */
+  size?: string
+  timeZone?: string
+  value?: Record<string, any>
+  /** @default 'clock' */
+  view?: string
+}
 
 /** The app's defaults by component: app.use(BcqUi, { defaults: { BcBtn: { roundness: 'sm' } } }) */
 export interface BcqComponentDefaults {
@@ -4986,6 +5136,7 @@ export interface BcqComponentDefaults {
   BcDataTable?: Partial<BcDataTableProps>
   BcDatePicker?: Partial<BcDatePickerProps>
   BcDateTimePicker?: Partial<BcDateTimePickerProps>
+  BcDescriptionList?: Partial<BcDescriptionListProps>
   BcDialogBox?: Partial<BcDialogBoxProps>
   BcDiffViewer?: Partial<BcDiffViewerProps>
   BcDivider?: Partial<BcDividerProps>
@@ -5002,6 +5153,7 @@ export interface BcqComponentDefaults {
   BcIcon?: Partial<BcIconProps>
   BcImageCompare?: Partial<BcImageCompareProps>
   BcImageCropper?: Partial<BcImageCropperProps>
+  BcImageLoupe?: Partial<BcImageLoupeProps>
   BcInlineEdit?: Partial<BcInlineEditProps>
   BcJsonViewer?: Partial<BcJsonViewerProps>
   BcKbd?: Partial<BcKbdProps>
@@ -5009,6 +5161,7 @@ export interface BcqComponentDefaults {
   BcKpi?: Partial<BcKpiProps>
   BcLayout?: Partial<BcLayoutProps>
   BcLazyImage?: Partial<BcLazyImageProps>
+  BcLightbox?: Partial<BcLightboxProps>
   BcList?: Partial<BcListProps>
   BcListItem?: Partial<BcListItemProps>
   BcListItemContent?: Partial<BcListItemContentProps>
@@ -5050,6 +5203,7 @@ export interface BcqComponentDefaults {
   BcRelativeTime?: Partial<BcRelativeTimeProps>
   BcSchemaForm?: Partial<BcSchemaFormProps>
   BcScrollProgress?: Partial<BcScrollProgressProps>
+  BcScrollspy?: Partial<BcScrollspyProps>
   BcSegmentedControl?: Partial<BcSegmentedControlProps>
   BcShortcutInput?: Partial<BcShortcutInputProps>
   BcSignaturePad?: Partial<BcSignaturePadProps>
@@ -5095,6 +5249,7 @@ export interface BcqComponentDefaults {
   BcVid?: Partial<BcVidProps>
   BcVideoPlayer?: Partial<BcVideoPlayerProps>
   BcWatermark?: Partial<BcWatermarkProps>
+  BcWeeklyHours?: Partial<BcWeeklyHoursProps>
 }
 
 declare module 'vue' {
@@ -5275,6 +5430,10 @@ declare module 'vue' {
       'onUpdate:visible'?: (...args: any[]) => any
       'onUpdate:month'?: (...args: any[]) => any
     }>
+    BcDescriptionList: DefineComponent<BcDescriptionListProps & {
+      onEdit?: (...args: any[]) => any
+      'onUpdate:items'?: (...args: any[]) => any
+    }>
     BcDialogBox: DefineComponent<BcDialogBoxProps & {
       'onUpdate:visible'?: (...args: any[]) => any
     }>
@@ -5323,6 +5482,9 @@ declare module 'vue' {
       onLoad?: (...args: any[]) => any
       'onUpdate:crop'?: (...args: any[]) => any
     }>
+    BcImageLoupe: DefineComponent<BcImageLoupeProps & {
+      'onUpdate:zoom'?: (...args: any[]) => any
+    }>
     BcInlineEdit: DefineComponent<BcInlineEditProps & {
       onCancel?: (...args: any[]) => any
       'onUpdate:editing'?: (...args: any[]) => any
@@ -5342,6 +5504,10 @@ declare module 'vue' {
     BcKpi: DefineComponent<BcKpiProps>
     BcLayout: DefineComponent<BcLayoutProps>
     BcLazyImage: DefineComponent<BcLazyImageProps>
+    BcLightbox: DefineComponent<BcLightboxProps & {
+      'onUpdate:slide'?: (...args: any[]) => any
+      'onUpdate:visible'?: (...args: any[]) => any
+    }>
     BcList: DefineComponent<BcListProps>
     BcListItem: DefineComponent<BcListItemProps>
     BcListItemContent: DefineComponent<BcListItemContentProps>
@@ -5473,6 +5639,9 @@ declare module 'vue' {
     }>
     BcScrollProgress: DefineComponent<BcScrollProgressProps & {
       onProgress?: (...args: any[]) => any
+    }>
+    BcScrollspy: DefineComponent<BcScrollspyProps & {
+      'onUpdate:active'?: (...args: any[]) => any
     }>
     BcSegmentedControl: DefineComponent<BcSegmentedControlProps & {
       onChange?: (...args: any[]) => any
@@ -5645,6 +5814,9 @@ declare module 'vue' {
       'onUpdate:volume'?: (...args: any[]) => any
     }>
     BcWatermark: DefineComponent<BcWatermarkProps>
+    BcWeeklyHours: DefineComponent<BcWeeklyHoursProps & {
+      'onUpdate:value'?: (...args: any[]) => any
+    }>
   }
 }
 
@@ -5701,6 +5873,7 @@ export declare const BcCountdown: GlobalComponents['BcCountdown']
 export declare const BcDataTable: GlobalComponents['BcDataTable']
 export declare const BcDatePicker: GlobalComponents['BcDatePicker']
 export declare const BcDateTimePicker: GlobalComponents['BcDateTimePicker']
+export declare const BcDescriptionList: GlobalComponents['BcDescriptionList']
 export declare const BcDialogBox: GlobalComponents['BcDialogBox']
 export declare const BcDiffViewer: GlobalComponents['BcDiffViewer']
 export declare const BcDivider: GlobalComponents['BcDivider']
@@ -5717,6 +5890,7 @@ export declare const BcHighlight: GlobalComponents['BcHighlight']
 export declare const BcIcon: GlobalComponents['BcIcon']
 export declare const BcImageCompare: GlobalComponents['BcImageCompare']
 export declare const BcImageCropper: GlobalComponents['BcImageCropper']
+export declare const BcImageLoupe: GlobalComponents['BcImageLoupe']
 export declare const BcInlineEdit: GlobalComponents['BcInlineEdit']
 export declare const BcJsonViewer: GlobalComponents['BcJsonViewer']
 export declare const BcKbd: GlobalComponents['BcKbd']
@@ -5724,6 +5898,7 @@ export declare const BcKnob: GlobalComponents['BcKnob']
 export declare const BcKpi: GlobalComponents['BcKpi']
 export declare const BcLayout: GlobalComponents['BcLayout']
 export declare const BcLazyImage: GlobalComponents['BcLazyImage']
+export declare const BcLightbox: GlobalComponents['BcLightbox']
 export declare const BcList: GlobalComponents['BcList']
 export declare const BcListItem: GlobalComponents['BcListItem']
 export declare const BcListItemContent: GlobalComponents['BcListItemContent']
@@ -5765,6 +5940,7 @@ export declare const BcReactiveStyle: GlobalComponents['BcReactiveStyle']
 export declare const BcRelativeTime: GlobalComponents['BcRelativeTime']
 export declare const BcSchemaForm: GlobalComponents['BcSchemaForm']
 export declare const BcScrollProgress: GlobalComponents['BcScrollProgress']
+export declare const BcScrollspy: GlobalComponents['BcScrollspy']
 export declare const BcSegmentedControl: GlobalComponents['BcSegmentedControl']
 export declare const BcShortcutInput: GlobalComponents['BcShortcutInput']
 export declare const BcSignaturePad: GlobalComponents['BcSignaturePad']
@@ -5810,6 +5986,7 @@ export declare const BcUpload: GlobalComponents['BcUpload']
 export declare const BcVid: GlobalComponents['BcVid']
 export declare const BcVideoPlayer: GlobalComponents['BcVideoPlayer']
 export declare const BcWatermark: GlobalComponents['BcWatermark']
+export declare const BcWeeklyHours: GlobalComponents['BcWeeklyHours']
 export declare const vAspectRatio: Directive
 export declare const vBlur: Directive
 export declare const vClickOutside: Directive

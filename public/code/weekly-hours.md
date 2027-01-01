@@ -1,0 +1,33 @@
+<bc-weekly-hours
+  v-model:value="Object"
+  :copyable="Boolean"
+  :default-slots="Array"
+  :disabled="Boolean"
+  :first-day-of-week="Number"
+  :grouped="Boolean"
+  :hint="String"
+  :hour12="Boolean"
+  :icon-add="String"
+  :icon-copy="String"
+  :icon-provider="String"
+  :icon-remove="String"
+  :inert="Boolean"
+  :label="String"
+  :labels="Object"
+  :locale="String"
+  :max-slots="Number"
+  :minute-step="Number"
+  :name="String"
+  :overnight="Boolean"
+  :readonly="Boolean"
+  :rules="Array"
+  :show-status="Boolean"
+  :size="String"
+  :time-zone="String"
+  :validate-debounce="Number"
+  :validate-on="String"
+  :view="String">
+  <template v-slot:status="{ state, text }">
+    <!-- open or closed now -->
+  </template>
+</bc-weekly-hours>

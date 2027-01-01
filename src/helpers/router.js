@@ -72,6 +72,7 @@ const PageBcContextMenu = () => import('../pages/ui/context-menu.vue')
 const PageBcCopyBtn = () => import('../pages/ui/copy-btn.vue')
 const PageBcCountdown = () => import('../pages/ui/countdown.vue')
 const PageBcDataTable = () => import('../pages/ui/data-table.vue')
+const PageBcDescriptionList = () => import('../pages/ui/description-list.vue')
 const PageBcDialogBox = () => import('../pages/ui/dialog-box.vue')
 const PageBcDiffViewer = () => import('../pages/ui/diff-viewer.vue')
 const PageBcDivider = () => import('../pages/ui/divider.vue')
@@ -81,10 +82,12 @@ const PageBcFlag = () => import('../pages/ui/flag.vue')
 const PageBcIcon = () => import('../pages/ui/icon.vue')
 const PageBcImageCompare = () => import('../pages/ui/image-compare.vue')
 const PageBcImageCropper = () => import('../pages/ui/image-cropper.vue')
+const PageBcImageLoupe = () => import('../pages/ui/image-loupe.vue')
 const PageBcJsonViewer = () => import('../pages/ui/json-viewer.vue')
 const PageBcKbd = () => import('../pages/ui/kbd.vue')
 const PageBcKpi = () => import('../pages/ui/kpi.vue')
 const PageBcLazyImage = () => import('../pages/ui/lazy-image.vue')
+const PageBcLightbox = () => import('../pages/ui/lightbox.vue')
 const PageBcList = () => import('../pages/ui/list.vue')
 const PageBcLoadingOverlay = () => import('../pages/ui/loading-overlay.vue')
 const PageBcMarquee = () => import('../pages/ui/marquee.vue')
@@ -105,6 +108,7 @@ const PageBcPullToRefresh = () => import('../pages/ui/pull-to-refresh.vue')
 const PageBcQrCode = () => import('../pages/ui/qr-code.vue')
 const PageBcRelativeTime = () => import('../pages/ui/relative-time.vue')
 const PageBcScrollProgress = () => import('../pages/ui/scroll-progress.vue')
+const PageBcScrollspy = () => import('../pages/ui/scrollspy.vue')
 const PageBcSkeletonLoader = () => import('../pages/ui/skeleton-loader.vue')
 const PageBcSnackbar = () => import('../pages/ui/snackbar.vue')
 const PageBcSparklines = () => import('../pages/ui/sparklines.vue')
@@ -162,6 +166,7 @@ const PageBcTimePicker = () => import('../pages/forms/time-picker.vue')
 const PageBcTransfer = () => import('../pages/forms/transfer.vue')
 const PageBcTreeSelect = () => import('../pages/forms/tree-select.vue')
 const PageBcUpload = () => import('../pages/forms/upload.vue')
+const PageBcWeeklyHours = () => import('../pages/forms/weekly-hours.vue')
 
 // directives
 const PageBcAspectRatio = () => import('../pages/directives/aspect-ratio.vue')
@@ -186,8 +191,10 @@ const PageBcMessagesAndDialogs = () => import('../pages/api/messages-and-dialogs
 const PageBcThemeBuilder = () => import('../pages/api/theme-builder.vue')
 
 // about
+const PageBcComparison = () => import('../pages/about/comparison.vue')
 const PageBcContributors = () => import('../pages/about/contributors.vue')
 const PageBcCodeOfConduct = () => import('../pages/about/code-of-conduct.vue')
+const PageBcSecurity = () => import('../pages/about/security.vue')
 const PageBcLicense = () => import('../pages/about/license.vue')
 // private: not in the navigation, the site search, sitemap.json (so no snapshot) or llms.txt, and noindex
 const PageBcNpmDownloads = () => import('../pages/about/npm-downloads.vue')
@@ -207,6 +214,11 @@ const routes = [{
   // moved to about (3.38.0); before /:category, which would take it for a category
   path: '/npm-downloads',
   redirect: '/about/npm-downloads',
+  render: false
+}, {
+  // moved to about (3.41.0)
+  path: '/getting-started/comparison',
+  redirect: '/about/comparison',
   render: false
 }, {
   path: '/:category',
@@ -769,6 +781,14 @@ const routes = [{
   name: 'PageBcDataTable',
   meta: meta.dataTable
 }, {
+  path: '/ui/description-list',
+  component: PageBcDescriptionList,
+  render: true,
+  category: 'ui',
+  icon: 'card-account-details-outline',
+  name: 'PageBcDescriptionList',
+  meta: meta.descriptionList
+}, {
   path: '/ui/dialog-box',
   component: PageBcDialogBox,
   render: true,
@@ -857,6 +877,14 @@ const routes = [{
   name: 'PageBcImageCropper',
   meta: meta.imageCropper
 }, {
+  path: '/ui/image-loupe',
+  component: PageBcImageLoupe,
+  render: true,
+  category: 'ui',
+  icon: 'magnify-scan',
+  name: 'PageBcImageLoupe',
+  meta: meta.imageLoupe
+}, {
   path: '/ui/json-viewer',
   component: PageBcJsonViewer,
   render: true,
@@ -896,6 +924,14 @@ const routes = [{
   icon: 'image',
   name: 'PageBcLazyImage',
   meta: meta.lazyImage
+}, {
+  path: '/ui/lightbox',
+  component: PageBcLightbox,
+  render: true,
+  category: 'ui',
+  icon: 'image-multiple-outline',
+  name: 'PageBcLightbox',
+  meta: meta.lightbox
 }, {
   path: '/ui/list',
   component: PageBcList,
@@ -1064,6 +1100,14 @@ const routes = [{
   icon: 'progress-check',
   name: 'PageBcScrollProgress',
   meta: meta.scrollProgress
+}, {
+  path: '/ui/scrollspy',
+  component: PageBcScrollspy,
+  render: true,
+  category: 'ui',
+  icon: 'table-of-contents',
+  name: 'PageBcScrollspy',
+  meta: meta.scrollspy
 }, {
   path: '/ui/skeleton-loader',
   component: PageBcSkeletonLoader,
@@ -1530,6 +1574,14 @@ const routes = [{
   name: 'PageBcUpload',
   meta: meta.upload
 }, {
+  path: '/forms/weekly-hours',
+  component: PageBcWeeklyHours,
+  render: true,
+  category: 'forms',
+  icon: 'store-clock-outline',
+  name: 'PageBcWeeklyHours',
+  meta: meta.weeklyHours
+}, {
   path: '/directives/aspect-ratio',
   component: PageBcAspectRatio,
   render: true,
@@ -1674,6 +1726,14 @@ const routes = [{
   name: 'PageBcThemeBuilder',
   meta: meta.themeBuilder
 }, {
+  path: '/about/comparison',
+  component: PageBcComparison,
+  render: true,
+  category: 'about',
+  icon: 'compare',
+  name: 'PageBcComparison',
+  meta: meta.comparison
+}, {
   path: '/about/contributors',
   component: PageBcContributors,
   render: true,
@@ -1689,6 +1749,14 @@ const routes = [{
   icon: 'handshake-outline',
   name: 'PageBcCodeOfConduct',
   meta: meta.codeOfConduct
+}, {
+  path: '/about/security',
+  component: PageBcSecurity,
+  render: true,
+  category: 'about',
+  icon: 'shield-lock-outline',
+  name: 'PageBcSecurity',
+  meta: meta.security
 }, {
   path: '/about/license',
   component: PageBcLicense,

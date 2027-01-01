@@ -99,14 +99,17 @@ export default {
     // the demo (below the toolbar) glides up under the site header, into the part of the screen the sheet leaves free;
     // the page keeps scrolling while the sheet is open
     toggleSheet () {
-      if (!this.sheetVisible) {
+      const visible = !this.sheetVisible
+      if (visible) {
+        // pages with two toolbars: only one sheet at a time
+        this.$emitter.emit('toolbar:close')
         const header = document.querySelector('.bc-layout-header')
         const top = this.$el.getBoundingClientRect().bottom - (header ? header.getBoundingClientRect().bottom : 0)
         window.scrollBy({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
       }
-      this.sheetVisible = !this.sheetVisible
+      this.sheetVisible = visible
     },
-    // App.vue sends toolbar:close when a sidebar opens
+    // App.vue sends toolbar:close when a sidebar opens, another toolbar when its sheet opens
     closeSheet () {
       this.sheetVisible = false
     },

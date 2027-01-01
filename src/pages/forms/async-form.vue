@@ -28,12 +28,18 @@
                     :auto-resize="true"
                     :rows="10"
                     :label="getLang[name]"
-                    :placeholder="field.mask ? null : getLang[name]"
-                    :mask="field.mask"
-                    :mask-placeholder="field.maskPlaceholder"
+                    :placeholder="getLang[name]"
                     :min-height="field.minHeight"
                     :icon-left="field.icon"
                     :type="field.type"
+                    :rules="field.rules" />
+                  <bc-phone-input
+                    v-if="field.input === 'phone-input'"
+                    v-model:value="field['model:value']"
+                    :name="name"
+                    :country="field.country"
+                    :numbering="numbering"
+                    :label="getLang[name]"
                     :rules="field.rules" />
                   <bc-autocomplete
                     v-if="field.input === 'autocomplete'"
@@ -103,6 +109,25 @@
                     clearable
                     :name="name"
                     :label="getLang[name]"
+                    :rules="field.rules" />
+                  <bc-transfer
+                    v-if="field.input === 'transfer'"
+                    v-model:value="field['model:value']"
+                    reorderable
+                    height="14rem"
+                    :name="name"
+                    :items="field.items"
+                    :max="field.max"
+                    :hint="field.hint"
+                    :label="getLang[name]"
+                    :labels="field.labels"
+                    :rules="field.rules" />
+                  <bc-weekly-hours
+                    v-if="field.input === 'weekly-hours'"
+                    v-model:value="field['model:value']"
+                    :name="name"
+                    :label="getLang[name]"
+                    :labels="field.labels"
                     :rules="field.rules" />
                   <bc-knob
                     v-if="field.input === 'knob'"
@@ -263,6 +288,7 @@
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 import props from '../../mixins/props.js'
+import { PHONE_COUNTRIES } from '../../bcq-ui/data/phone-countries.js'
 import FlatCard from '@/components/flat-card/index.vue'
 import CodeChunk from '@/components/code-chunk/index.vue'
 
@@ -277,6 +303,8 @@ export default {
   data () {
     return {
       config: null,
+      // the phone field's country data, which the component doesn't contain
+      numbering: PHONE_COUNTRIES,
       // the form data as loaded, for the reset button
       initialFormData: null
     }
@@ -304,33 +332,18 @@ export default {
   methods: {
     init () {
       this.getPageMeta().then(data => {
-        this.applyPhoneFormat(data.config)
+        this.applyPhoneCountry(data.config)
         this.initialFormData = JSON.stringify(data.config.formData)
         this.config = data.config
       })
     },
-    // the phone field's country code and format, shown as the mask placeholder: the country comes from the system time
-    // zone (where the user is, e.g. Europe/Sofia -> BG), else from the browser language's region (en-GB -> GB, which
-    // says nothing about the location); countries missing from phoneFormats keep the field's own mask (+359)
-    applyPhoneFormat (config) {
+    // the phone field starts with the country of the system time zone (where the user is, e.g. Europe/Sofia -> BG); for
+    // other time zones the field takes the browser language's region itself (en-GB -> GB, which says nothing about the
+    // location)
+    applyPhoneCountry (config) {
       const field = config.formData.phoneNumber
-      const format = config.phoneFormats[this.timeZoneRegion(config) || this.languageRegion()]
-      if (field && format) {
-        field.mask = `${format.code} ${format.format}`
-      }
-    },
-    timeZoneRegion (config) {
-      try {
-        return config.phoneTimeZones[Intl.DateTimeFormat().resolvedOptions().timeZone] || null
-      } catch (error) {
-        return null
-      }
-    },
-    languageRegion () {
-      try {
-        return new Intl.Locale(navigator.language).maximize().region
-      } catch (error) {
-        return null
+      if (field) {
+        field.country = config.phoneTimeZones[Intl.DateTimeFormat().resolvedOptions().timeZone]
       }
     },
     // the rating and the switcher are small: centered in the space above the v-model, both ways; the checkbox vertically

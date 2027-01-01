@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "pageTitle": "Lightbox for Vue 3",
+    "tags": ["media", "overlays"],
+    "keywords": [
+      "lightbox",
+      "image gallery",
+      "image viewer",
+      "image zoom",
+      "pinch to zoom",
+      "fullscreen gallery"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "transition": ["slide"],
+    "transitions": ["slide", "fade"],
+    "max-zoom": 4,
+    "switches": ["thumbnails", "loop", "zoomable", "downloadable", "arrows", "show-counter", "persistent"],
+    "items": [
+      { "src": "/images/guitars/strandberg-boden-prog-7/image-01.jpg", "alt": "Strandberg Boden Prog 7", "caption": "Strandberg Boden Prog 7" },
+      { "src": "/images/guitars/aurellia-egotalker-iv/image-01.jpg", "alt": "Aurellia Egotalker IV", "caption": "Aurellia Egotalker IV" },
+      { "src": "/images/guitars/aurellia-egotalker-iii/image-01.jpg", "alt": "Aurellia Egotalker III", "caption": "Aurellia Egotalker III" },
+      { "src": "/images/guitars/ibanez-s520wk/image-01.jpg", "alt": "Ibanez S520WK", "caption": "Ibanez S520WK" },
+      { "src": "/images/guitars/jackson-raiders/image-01.jpg", "alt": "Jackson Raiders", "caption": "Jackson Raiders" },
+      { "src": "/images/guitars/jackson-scratches/image-01.jpg", "alt": "Jackson Scratches", "caption": "Jackson Scratches" },
+      { "src": "/images/guitars/strandberg-boden-prog-7/image-02.jpg", "alt": "Strandberg Boden Prog 7, another view", "caption": "Strandberg Boden Prog 7, another view" },
+      { "src": "/images/guitars/jackson-chris-broderick-pro-7/image-01.jpg", "alt": "Jackson Chris Broderick Pro 7", "caption": "Jackson Chris Broderick Pro 7" }
+    ],
+    "slotTitle": "A video in the item slot",
+    "slotButton": "Watch and browse",
+    "mixed": [
+      { "video": "/video/big-buck-bunny-small.mp4", "thumbnail": "/images/video/big-buck-bunny.jpg", "caption": "Big Buck Bunny, © Blender Foundation, CC BY 3.0", "zoomable": false },
+      { "src": "/images/guitars/strandberg-boden-prog-7/image-03.jpg", "alt": "Strandberg Boden Prog 7", "caption": "Strandberg Boden Prog 7" }
+    ],
+    "codeFiles": [{
+      "uri": "/code/lightbox.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/lightbox.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-lightbox": {
+      "props": {
+        "<code>v-model:</code>slide": ["Number", false, 0, "Index of the shown image, from 0"],
+        "<code>v-model:</code>visible": ["Boolean", false, false, "Shows the lightbox"],
+        "arrows": ["Boolean", false, true, "The previous and next buttons beside the image"],
+        "downloadable": ["Boolean", false, false, "A download button. Browsers only download files of your own site directly, others open in a new tab"],
+        "items": ["Array", false, "[]", "The images, as addresses or objects: <code>{ src, alt, caption, thumbnail, download, zoomable }</code>. <code>thumbnail</code> is a smaller file for the strip, <code>download</code> a larger one for the download button (both <code>src</code> by default), <code>zoomable: false</code> turns the zoom off for one item. Your own fields are passed to the slots"],
+        "label": ["String", false, "undefined", "What the images are, for screen readers, e.g. <code>'Photos of the hotel'</code>"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>close</code>, <code>dialog</code> (the name without a <code>label</code>), <code>download</code>, <code>error</code>, <code>goTo</code> (with <code>{index}</code>), <code>next</code>, <code>previous</code>, <code>thumbnails</code>, <code>zoomIn</code> and <code>zoomOut</code>"],
+        "loop": ["Boolean", false, false, "The last image is followed by the first one"],
+        "max-zoom": ["Number", false, 4, "How far an image can be zoomed, in times its fitted size"],
+        "persistent": ["Boolean", false, false, "Closes only with the close button or Escape, not with a click beside the image or a swipe down"],
+        "show-counter": ["Boolean", false, true, "The position, e.g. 3 / 8"],
+        "teleport-to": ["String|Boolean", false, "'.bc-app'", "CSS selector of the element the lightbox is moved into (with Vue's <a href='https://vuejs.org/guide/built-ins/teleport.html' target='_blank' rel='noopener'>Teleport</a>); <code>false</code> renders it in place"],
+        "thumbnails": ["Boolean", false, true, "A strip of thumbnails under the image, with more than one"],
+        "transition": ["String", false, "'slide'", "<code>slide</code> or <code>fade</code>"],
+        "z-index": ["Number", false, 1200, "The CSS <code>z-index</code>"],
+        "zoomable": ["Boolean", false, true, "Zoom with two fingers, a double tap or double click, the mouse wheel, the buttons or + and -; a zoomed image is moved by dragging or with the arrow keys"]
+      },
+      "slots": {
+        "activator": ["What opens the lightbox, e.g. your thumbnails; gets <code>open(index)</code> and <code>visible</code>"],
+        "caption": ["The text under the image, instead of the item's <code>caption</code>; gets <code>item</code> and <code>index</code>"],
+        "item": ["Your own content instead of the image, e.g. a video: one element, limited to 100% of the width and height; gets <code>item</code>, <code>index</code> and <code>active</code> (shown now)"],
+        "toolbar": ["More buttons before the built-in ones; gets <code>item</code> and <code>index</code>"]
+      },
+      "events": {
+        "update:slide": ["Number", "Emitted on updating the <code>v-model:slide</code>"],
+        "update:visible": ["Boolean", "Emitted on updating the <code>v-model:visible</code>"]
+      },
+      "methods": {
+        "close()": ["undefined", "Closes the lightbox"],
+        "goTo(index)": ["undefined", "Shows an image"],
+        "next()": ["undefined", "Shows the next image"],
+        "open(index)": ["undefined", "Opens the lightbox, with the image of that index if given"],
+        "previous()": ["undefined", "Shows the previous image"],
+        "zoomIn()": ["undefined", "Zooms the current image in by a step"],
+        "zoomOut()": ["undefined", "Zooms the current image out by a step"]
+      }
+    }
+  }
+}

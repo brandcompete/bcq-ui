@@ -2,7 +2,7 @@
   <bc-grid v-if="config">
     <bc-grid-col :span="12" :class="['mb-4']">
       <flat-card :margin="[]">
-        <toolbar :margin="[]" :divider="false">
+        <toolbar sheet :margin="[]" :divider="false">
           <bc-grid :gutter="1">
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown icon="file-outline" v-model:value="config.src" label="src" :items="config.models" :visible-items="config.models.length" />
@@ -33,9 +33,11 @@
             :controls="options.controls"
             :downloadable="options.downloadable"
             :openable="options.openable"
+            :show-labels="options['show-labels']"
             height="420px"
             @error="onError"
             @load="onLoad" />
+          <bc-divider v-if="credit || info" :class="['mt-3', 'mb-3']" />
           <p v-if="credit" :class="['text-center', 'text-sm', 'mt-2', 'mb-0']">
             <a :href="credit.href" target="_blank" rel="noopener">{{ credit.title }}</a> {{ getLang.modelBy }} {{ credit.author }},
             <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
@@ -79,6 +81,7 @@ export default {
         downloadable: true,
         grid: true,
         openable: true,
+        'show-labels': true,
         upright: false,
         wireframe: false
       }

@@ -2,7 +2,7 @@
   <bc-grid v-if="config">
     <bc-grid-col :span="12">
       <flat-card>
-        <toolbar :margin="[]" :divider="false">
+        <toolbar sheet :margin="[]" :divider="false">
           <bc-grid :gutter="1">
             <!-- five dropdowns in one row: 12 columns can't split into five, so an auto-grid -->
             <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12">

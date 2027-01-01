@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "pageTitle": "Description List for Vue 3",
+    "tags": ["data"],
+    "keywords": [
+      "description list",
+      "definition list",
+      "key value list",
+      "label value pairs",
+      "detail page",
+      "dl dt dd"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "layout": ["horizontal"],
+    "layouts": ["horizontal", "vertical"],
+    "columns": 1,
+    "labelWidth": 160,
+    "switches": ["divider", "dense", "copyable"],
+    "items": [
+      { "name": "customer", "label": "Customer", "value": "Jane Example", "icon": "account-outline", "editable": true },
+      { "name": "status", "label": "Status", "value": "Active", "icon": "check-circle-outline" },
+      { "name": "email", "label": "Email", "value": "jane@example.com", "icon": "email-outline", "href": "mailto:jane@example.com", "copy": true },
+      { "name": "number", "label": "Customer number", "value": "C-20481", "icon": "pound", "copy": true },
+      { "name": "newsletter", "label": "Newsletter", "value": true, "icon": "newspaper-variant-outline" },
+      { "name": "phone", "label": "Phone", "value": null, "icon": "phone-outline" },
+      { "name": "languages", "label": "Languages", "value": ["English", "German"], "icon": "translate" },
+      { "name": "notes", "label": "Notes", "value": "Prefers to be contacted by email. Click this text to change it.", "icon": "note-text-outline", "editable": true, "multiline": true, "full": true }
+    ],
+    "codeFiles": [{
+      "uri": "/code/description-list.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/description-list.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-description-list": {
+      "props": {
+        "<code>v-model:</code>items": ["Array", false, "[]", "The pairs: <code>{ label, value, name, icon, href, target, copy, full, editable, type, multiline, rules }</code>. Arrays are joined with commas, booleans shown as Yes or No, missing values as a dash. <code>href</code> makes the value a link, <code>copy</code> adds a copy button (or copies another text, if it is one), <code>full</code> takes the whole row, <code>name</code> gives the item a slot of its own. <code>editable</code> turns the value into a <a href='/forms/inline-edit' v-link>bc-inline-edit</a>, with its <code>type</code>, <code>multiline</code> and <code>rules</code>"],
+        "columns": ["Number|String", false, 1, "The most columns of pairs side by side; fewer where they don't fit"],
+        "copyable": ["Boolean", false, false, "A copy button for every value, except items with <code>copy: false</code>"],
+        "dense": ["Boolean", false, false, "Less space between the rows"],
+        "divider": ["Boolean", false, true, "Lines between the rows"],
+        "icon-provider": ["String", false, "'mdi'", "The <a href='/ui/icon' v-link>icon provider</a> of the items' icons"],
+        "label-weight": ["String", false, "'normal'", "Font weight of the labels"],
+        "label-width": ["Number|String", false, "'10rem'", "Width of the labels in the horizontal layout, in pixels or as a CSS length"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>copied</code>, <code>copy</code> (with <code>{label}</code>), <code>empty</code> (shown for missing values), <code>failed</code>, <code>no</code> and <code>yes</code>"],
+        "layout": ["String", false, "'horizontal'", "<code>horizontal</code>: the label beside its value, or above it where there is no room; <code>vertical</code>: always above it"],
+        "min-column-width": ["Number|String", false, "'260px'", "How narrow a column may get before there are fewer, with more than one"],
+        "save": ["Function", false, "undefined", "<code>(item, value, previous) => Promise</code>, called when an edited value is saved, e.g. to send it to a server. The value changes once the Promise resolves; a rejected one keeps the field open and shows its message"],
+        "size": ["String", false, "'sm'", "Font size"]
+      },
+      "slots": {
+        "label": ["The label of every item, gets <code>item</code> and <code>index</code>"],
+        "value": ["The value of every item, gets <code>item</code>, <code>index</code>, <code>value</code> and <code>text</code> (as it would be shown)"],
+        "value-&lt;name&gt;": ["The value of the item with this <code>name</code>, e.g. <code>value-status</code>; gets the same as <code>value</code>"]
+      },
+      "events": {
+        "edit": ["Object", "Emitted after a value was edited: <code>{ item, index, value, previous }</code>"],
+        "update:items": ["Array", "Emitted on updating the <code>v-model:items</code>, when a value was edited"]
+      },
+      "methods": {}
+    }
+  }
+}

@@ -1,7 +1,7 @@
 /*!
  * Becquerel UI for Vue 3 v3.41.0
  * @martin.ivanov.brandcompete/bcq-ui
- * (c) 2026 brandcompete GmbH - https://brandcompete.com/
+ * (c) 2027 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
  * Released under the MIT License
  */

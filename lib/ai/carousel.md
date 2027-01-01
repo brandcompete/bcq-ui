@@ -56,6 +56,7 @@ The `carousel` [component](https://bcq-ui.brandcompete.com/ui/) shows its `<bc-c
 
 | Method | Returns | Description |
 | --- | --- | --- |
+| `cancelSwipe()` | undefined | Gives up a swipe that has begun, e.g. when a second finger makes it a pinch; the slide moves back |
 | `goTo(index)` | undefined | Moves to a slide |
 | `next()` | undefined | Moves to the next slide |
 | `pause()` | undefined | Stops autoplay |

@@ -2,7 +2,7 @@
   <bc-grid v-if="config">
     <bc-grid-col :span="12">
       <flat-card :margin="[]">
-        <toolbar :margin="[]" :divider="false">
+        <toolbar sheet :margin="[]" :divider="false">
           <bc-grid :gutter="1">
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.color" v-model:value="config.color" label="color" :visible-items="mapToDropdownArray(getUiColors).length" :items="mapToDropdownArray(getUiColors)" />
@@ -93,7 +93,7 @@
     <bc-grid-col :span="12">
       <!-- range selection: same appearance settings as above, presets set the value from outside -->
       <flat-card :margin="['mt-4', 'mb-4']">
-        <toolbar :margin="[]" :divider="false">
+        <toolbar sheet :margin="[]" :divider="false">
           <bc-grid :gutter="1">
             <bc-grid-col :xl="3" :lg="3" :md="6" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.calendar" v-model:value="config.range.months" label="months" :items="mapToDropdownArray(config.range.monthsOptions)" :visible-items="config.range.monthsOptions.length" />

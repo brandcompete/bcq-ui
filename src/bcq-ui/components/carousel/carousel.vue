@@ -722,6 +722,10 @@ export default {
       this.endPress()
     },
     onPointerCancel () {
+      this.cancelSwipe()
+    },
+    // public: gives up a swipe that has begun, e.g. when a second finger makes it a pinch (bc-lightbox)
+    cancelSwipe () {
       this.dragOffset = 0
       this.endPress()
     },

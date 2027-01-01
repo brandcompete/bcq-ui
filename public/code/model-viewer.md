@@ -20,6 +20,7 @@
   :labels="Object"
   :openable="Boolean"
   :roundness="String"
+  :show-labels="Boolean"
   :src="String | File | Array"
   :up="String"
   @error="Function"

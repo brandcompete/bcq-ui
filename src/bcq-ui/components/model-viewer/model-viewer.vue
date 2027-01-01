@@ -44,24 +44,24 @@
     </div>
     <!-- always there: a live region has to exist before its text changes -->
     <span role="status" :class="['sr-only']">{{ statusText }}</span>
-    <div v-if="controls" role="group" :aria-label="currentLabels.controls" :class="[`${baseCss}-controls`]">
-      <bc-btn v-if="openable" icon="folder-open-outline" :aria-label="currentLabels.open" :title="currentLabels.open" :color="color" size="sm" variant="ghost" @click="openDialog" />
-      <bc-btn v-for="action in actions" :key="action.icon" :icon="action.icon" :disabled="!loaded" :aria-label="action.label" :title="action.label" :color="color" size="sm" variant="ghost" @click="action.run" />
+    <div v-if="controls" ref="controls" role="group" :aria-label="currentLabels.controls" :class="controlsCssClasses" :style="{ '--bc-model-viewer-columns': columns }">
+      <bc-btn v-if="openable" v-bind="buttonAttrs('folder-open-outline', currentLabels.open)" @click="openDialog">{{ currentLabels.open }}</bc-btn>
+      <bc-btn v-for="action in actions" :key="action.icon" v-bind="buttonAttrs(action.icon, action.label)" :disabled="!loaded" @click="action.run">{{ action.label }}</bc-btn>
       <!-- in full screen only what is inside the root is shown, so the panel stays there -->
       <bc-popover v-model:visible="viewsVisible" :disabled="!loaded" :teleport-to="fullscreen ? false : '.bc-app'" placement="top">
         <template v-slot:activator="{ attrs }">
-          <bc-btn v-bind="attrs" icon="cube-scan" :disabled="!loaded" :aria-label="currentLabels.view" :title="currentLabels.view" :color="color" size="sm" variant="ghost" />
+          <bc-btn v-bind="{ ...attrs, ...buttonAttrs('cube-scan', currentLabels.view) }" :disabled="!loaded">{{ currentLabels.view }}</bc-btn>
         </template>
         <div role="group" :aria-label="currentLabels.view" :class="[`${baseCss}-views`]">
           <bc-btn v-for="name in VIEWS" :key="name" :aria-pressed="currentView === name ? 'true' : 'false'" :color="color" size="sm" :variant="currentView === name ? 'solid' : 'ghost'" block @click="chooseView(name)">{{ currentLabels.views[name] }}</bc-btn>
         </div>
       </bc-popover>
-      <bc-btn v-for="toggle in toggles" :key="toggle.name" :icon="toggle.icon" :disabled="!loaded" :aria-pressed="settings[toggle.name] ? 'true' : 'false'" :aria-label="toggle.label" :title="toggle.label" :color="color" size="sm" :variant="settings[toggle.name] ? 'solid' : 'ghost'" @click="toggleSetting(toggle.name)" />
-      <bc-btn v-if="downloadable" icon="download" :disabled="!loaded" :aria-label="currentLabels.download" :title="currentLabels.download" :color="color" size="sm" variant="ghost" @click="download()" />
-      <bc-btn v-if="canFullscreen" :icon="fullscreen ? 'fullscreen-exit' : 'fullscreen'" :aria-pressed="fullscreen ? 'true' : 'false'" :aria-label="currentLabels.fullscreen" :title="currentLabels.fullscreen" :color="color" size="sm" variant="ghost" @click="toggleFullscreen" />
+      <bc-btn v-for="toggle in toggles" :key="toggle.name" v-bind="buttonAttrs(toggle.icon, toggle.label, settings[toggle.name])" :disabled="!loaded" :aria-pressed="settings[toggle.name] ? 'true' : 'false'" @click="toggleSetting(toggle.name)">{{ toggle.label }}</bc-btn>
+      <bc-btn v-if="downloadable" v-bind="buttonAttrs('download', currentLabels.download)" :disabled="!loaded" @click="download()">{{ currentLabels.download }}</bc-btn>
+      <bc-btn v-if="canFullscreen" v-bind="buttonAttrs(fullscreen ? 'fullscreen-exit' : 'fullscreen', currentLabels.fullscreen)" :aria-pressed="fullscreen ? 'true' : 'false'" @click="toggleFullscreen">{{ currentLabels.fullscreen }}</bc-btn>
       <slot name="toolbar" :loaded="loaded" />
     </div>
-    <!-- no accept: phones don't know the endings and would refuse the files -->
+    <!-- accept is set in openDialog() -->
     <input v-if="openable" ref="input" type="file" multiple tabindex="-1" aria-hidden="true" :class="['hidden']" @change="onFiles" />
   </div>
 </template>
@@ -77,16 +77,16 @@ const DEFAULT_LABELS = {
   stage: '3D model',
   help: 'Arrow keys turn the model, with Shift they move it. Plus and minus zoom, Q and E tilt, F shows the whole model, 0 resets, 1 to 7 choose a view, Space turns it on its own.',
   controls: 'Model tools',
-  open: 'Open a model',
-  fit: 'Show the whole model',
+  open: 'Open model',
+  fit: 'Fit to view',
   reset: 'Reset',
   view: 'View',
-  autoRotate: 'Turn on its own',
+  autoRotate: 'Auto-rotate',
   upright: 'Keep level',
   wireframe: 'Wireframe',
   grid: 'Grid',
   axes: 'Axes',
-  download: 'Download as an image',
+  download: 'Save image',
   fullscreen: 'Full screen',
   loading: 'Loading the model',
   loaded: 'The model is loaded',
@@ -117,11 +117,16 @@ const DEFAULT_LABELS = {
 const VIEWS = ['3d', 'front', 'back', 'left', 'right', 'top', 'bottom']
 // the props the toolbar can change, with v-model
 const SETTINGS = ['autoRotate', 'axes', 'grid', 'upright', 'wireframe']
+// what the file dialog offers: the models, and the files that belong to them
+const FILE_ENDINGS = ['.glb', '.gltf', '.obj', '.stl', '.bin', '.mtl', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.bmp']
 const TYPES = { jpeg: 'image/jpeg', png: 'image/png' }
 // px, degrees and factor per key
 const KEY_STEP = 24
 const KEY_ROLL = 10
 const KEY_ZOOM = 1.2
+// px, of the buttons with texts; the gap as in the css
+const BUTTON_WIDTH = 120
+const BUTTON_GAP = 4
 
 const fill = (text, values) => String(text).replace(/\{(\w+)\}/g, (match, key) => key in values ? values[key] : match)
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -157,7 +162,9 @@ export default {
       dropping: false,
       moving: false,
       fullscreen: false,
-      canFullscreen: false
+      canFullscreen: false,
+      // of the buttons with texts, see measureControls()
+      columns: 2
     }
   },
   emits: [
@@ -200,6 +207,12 @@ export default {
         this.loaded ? `${this.baseCss}-stage-ready` : null,
         this.moving ? `${this.baseCss}-stage-moving` : null,
         this.fullscreen ? null : this.makeBorderRadius(this.roundness)
+      ]
+    },
+    controlsCssClasses () {
+      return [
+        `${this.baseCss}-controls`,
+        this.showLabels ? `${this.baseCss}-controls-labels` : null
       ]
     },
     currentLabels () {
@@ -305,6 +318,11 @@ export default {
       type: String,
       default: 'md'
     },
+    // text on the buttons, not only icons
+    showLabels: {
+      type: Boolean,
+      default: true
+    },
     // a url, a File or Blob, or several Files that belong together
     src: {
       type: [String, Object, Array]
@@ -348,6 +366,9 @@ export default {
     if (this.settings.autoRotate && prefersReducedMotion()) {
       this.settings.autoRotate = false
     }
+    this.measureControls()
+    this.resizeObserver = new ResizeObserver(() => this.measureControls())
+    this.resizeObserver.observe(root)
     this.ready = this.start()
     this.ready.catch(error => {
       if (!this.src) {
@@ -358,7 +379,12 @@ export default {
       this.open(this.src)
     }
   },
+  // buttons come and go with the props and the slot
+  updated () {
+    this.measureControls()
+  },
   beforeUnmount () {
+    this.resizeObserver.disconnect()
     document.removeEventListener('fullscreenchange', this.onFullscreenChange)
     document.removeEventListener('webkitfullscreenchange', this.onFullscreenChange)
     this.unmounting = true
@@ -530,6 +556,28 @@ export default {
         action()
       }
     },
+    // the fewest rows, with the buttons spread evenly: 11 as 6 and 5, not 7 and 4
+    measureControls () {
+      const { controls } = this.$refs
+      if (!controls || !this.showLabels || !controls.clientWidth) {
+        return
+      }
+      // without the panel of the views, which is in here in full screen
+      const count = Array.from(controls.children).filter(child => child.getAttribute('role') !== 'dialog').length
+      const fitting = Math.max(1, Math.floor((controls.clientWidth + BUTTON_GAP) / (BUTTON_WIDTH + BUTTON_GAP)))
+      this.columns = Math.max(1, Math.ceil(count / Math.ceil(count / fitting)))
+    },
+    // of a toolbar button; the title also shows a label that was cut
+    buttonAttrs (icon, label, active = false) {
+      return {
+        [this.showLabels ? 'iconLeft' : 'icon']: icon,
+        'aria-label': label,
+        title: label,
+        color: this.color,
+        size: 'sm',
+        variant: active ? 'solid' : 'ghost'
+      }
+    },
     // files from outside the browser
     hasFiles ($event) {
       return this.openable && Boolean($event.dataTransfer) && Array.from($event.dataTransfer.types).includes('Files')
@@ -562,7 +610,10 @@ export default {
       }
     },
     openDialog () {
-      this.$refs.input.click()
+      const { input } = this.$refs
+      // not on phones and tablets: they don't know the endings and would refuse the files
+      input.accept = window.matchMedia('(pointer: coarse)').matches ? '' : FILE_ENDINGS.join(',')
+      input.click()
     },
     toggleFullscreen () {
       const root = this.$refs.root
@@ -759,6 +810,37 @@ export default {
   justify-content: center;
   gap: 0.25rem;
   margin-top: 0.5rem;
+}
+
+/* with texts: equal widths, the last row is centered */
+.bc-model-viewer .bc-model-viewer-controls-labels > :not([role="dialog"])
+{
+  flex: 0 0 auto;
+  width: calc((100% - (var(--bc-model-viewer-columns) - 1) * 0.25rem) / var(--bc-model-viewer-columns) - 0.02px);
+}
+
+.bc-model-viewer .bc-model-viewer-controls-labels .bc-popover-activator .bc-btn
+{
+  width: 100%;
+}
+
+/* a table never gets narrower than its text: this way long texts are cut */
+.bc-model-viewer .bc-model-viewer-controls-labels .bc-btn .bc-table-layout
+{
+  display: block;
+  max-width: 100%;
+}
+
+.bc-model-viewer .bc-model-viewer-controls-labels .bc-btn .bc-table-layout-row
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bc-model-viewer .bc-model-viewer-controls-labels .bc-btn .bc-btn-label-cell
+{
+  min-width: 0;
 }
 
 .bc-model-viewer-views

@@ -7115,6 +7115,121 @@
           ]
         },
         {
+          "name": "BcDescriptionList",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcDescriptionList"
+          },
+          "description": "The <code>description-list</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows labels and their values, as on the detail page of a customer, an order or a product. Labels stand beside their values and move above them where space is short, and the pairs can fill several columns. Values can be links, have a copy button or be edited in place, and every item can have a slot of its own, e.g. for a chip. For many records with the same fields, use the <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data table</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/description-list/",
+          "props": [
+            {
+              "name": "columns",
+              "type": [
+                "number",
+                "string"
+              ],
+              "default": "1",
+              "description": "The most columns of pairs side by side; fewer where they don't fit"
+            },
+            {
+              "name": "copyable",
+              "type": "boolean",
+              "default": "false",
+              "description": "A copy button for every value, except items with <code>copy: false</code>"
+            },
+            {
+              "name": "dense",
+              "type": "boolean",
+              "default": "false",
+              "description": "Less space between the rows"
+            },
+            {
+              "name": "divider",
+              "type": "boolean",
+              "default": "true",
+              "description": "Lines between the rows"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon provider</a> of the items' icons"
+            },
+            {
+              "name": "items",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The pairs: <code>{ label, value, name, icon, href, target, copy, full, editable, type, multiline, rules }</code>. Arrays are joined with commas, booleans shown as Yes or No, missing values as a dash. <code>href</code> makes the value a link, <code>copy</code> adds a copy button (or copies another text, if it is one), <code>full</code> takes the whole row, <code>name</code> gives the item a slot of its own. <code>editable</code> turns the value into a <a href='https://bcq-ui.brandcompete.com/forms/inline-edit/'>bc-inline-edit</a>, with its <code>type</code>, <code>multiline</code> and <code>rules</code>"
+            },
+            {
+              "name": "label-weight",
+              "type": "string",
+              "default": "'normal'",
+              "description": "Font weight of the labels"
+            },
+            {
+              "name": "label-width",
+              "type": [
+                "number",
+                "string"
+              ],
+              "default": "'10rem'",
+              "description": "Width of the labels in the horizontal layout, in pixels or as a CSS length"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>copied</code>, <code>copy</code> (with <code>{label}</code>), <code>empty</code> (shown for missing values), <code>failed</code>, <code>no</code> and <code>yes</code>"
+            },
+            {
+              "name": "layout",
+              "type": "string",
+              "default": "'horizontal'",
+              "description": "<code>horizontal</code>: the label beside its value, or above it where there is no room; <code>vertical</code>: always above it"
+            },
+            {
+              "name": "min-column-width",
+              "type": [
+                "number",
+                "string"
+              ],
+              "default": "'260px'",
+              "description": "How narrow a column may get before there are fewer, with more than one"
+            },
+            {
+              "name": "save",
+              "type": "(...args: any[]) => any",
+              "description": "<code>(item, value, previous) => Promise</code>, called when an edited value is saved, e.g. to send it to a server. The value changes once the Promise resolves; a rejected one keeps the field open and shows its message"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "edit",
+                "description": "Emitted after a value was edited: <code>{ item, index, value, previous }</code>"
+              },
+              {
+                "name": "update:items",
+                "description": "Emitted on updating the <code>v-model:items</code>, when a value was edited"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "label",
+              "description": "The label of every item, gets <code>item</code> and <code>index</code>"
+            }
+          ]
+        },
+        {
           "name": "BcDialogBox",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -9102,6 +9217,96 @@
           ]
         },
         {
+          "name": "BcImageLoupe",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcImageLoupe"
+          },
+          "description": "The <code>image-loupe</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> turns the mouse cursor into a loupe over an image: it shows the same image enlarged, right where you point. Useful for product photos, maps and scans. Zoom factor, size and shape are up to you, and a larger file can be loaded just for the loupe, so details stay sharp. On touch screens, hold a finger on the image and the loupe appears above it; with the keyboard, move it with the arrow keys. To show images in full screen, use the <a href=\"https://bcq-ui.brandcompete.com/ui/lightbox/\">lightbox</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/image-loupe/",
+          "props": [
+            {
+              "name": "alt",
+              "type": "string",
+              "default": "''",
+              "description": "What the image shows, its alternative text"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Only the image, without the loupe"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults: <code>help</code>, the explanation of the keys"
+            },
+            {
+              "name": "lens-roundness",
+              "type": "string",
+              "default": "'full'",
+              "description": "Roundness of the loupe: <code>full</code> is a circle; the others are the <code>border-radius</code> <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "max-zoom",
+              "type": "number",
+              "default": "8",
+              "description": "The highest zoom of the wheel and the keys"
+            },
+            {
+              "name": "min-zoom",
+              "type": "number",
+              "default": "1.5",
+              "description": "The lowest zoom of the wheel and the keys"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'none'",
+              "description": "Roundness of the image"
+            },
+            {
+              "name": "size",
+              "type": "number",
+              "default": "180",
+              "description": "Width and height of the loupe in pixels"
+            },
+            {
+              "name": "src",
+              "type": "string",
+              "required": true,
+              "description": "Address of the image"
+            },
+            {
+              "name": "wheel",
+              "type": "boolean",
+              "default": "false",
+              "description": "The mouse wheel over the image changes the zoom, instead of scrolling the page"
+            },
+            {
+              "name": "zoom",
+              "type": "number",
+              "default": "2.5",
+              "description": "How much larger the loupe shows the image, in times its size on the page"
+            },
+            {
+              "name": "zoom-src",
+              "type": "string",
+              "description": "A larger file of the same image for the loupe, so it stays sharp. It is loaded when the loupe is first shown; until then the loupe enlarges <code>src</code>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:zoom",
+                "description": "Emitted on updating the <code>v-model:zoom</code>, by the wheel or the + and - keys"
+              }
+            ]
+          }
+        },
+        {
           "name": "BcInlineEdit",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -10122,6 +10327,145 @@
           }
         },
         {
+          "name": "BcLightbox",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcLightbox"
+          },
+          "description": "The <code>lightbox</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows images in full screen, over the page. Swipe or use the arrow keys to browse, pinch, double tap or turn the mouse wheel to zoom, and drag a zoomed image around. Thumbnails, captions, a counter and a download button are built in, and a slot takes videos or anything else. It is built on the <a href=\"https://bcq-ui.brandcompete.com/ui/carousel/\">carousel</a> and loads only the current image and its neighbors, so large galleries open fast.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/lightbox/",
+          "props": [
+            {
+              "name": "arrows",
+              "type": "boolean",
+              "default": "true",
+              "description": "The previous and next buttons beside the image"
+            },
+            {
+              "name": "downloadable",
+              "type": "boolean",
+              "default": "false",
+              "description": "A download button. Browsers only download files of your own site directly, others open in a new tab"
+            },
+            {
+              "name": "items",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The images, as addresses or objects: <code>{ src, alt, caption, thumbnail, download, zoomable }</code>. <code>thumbnail</code> is a smaller file for the strip, <code>download</code> a larger one for the download button (both <code>src</code> by default), <code>zoomable: false</code> turns the zoom off for one item. Your own fields are passed to the slots"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "What the images are, for screen readers, e.g. <code>'Photos of the hotel'</code>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>close</code>, <code>dialog</code> (the name without a <code>label</code>), <code>download</code>, <code>error</code>, <code>goTo</code> (with <code>{index}</code>), <code>next</code>, <code>previous</code>, <code>thumbnails</code>, <code>zoomIn</code> and <code>zoomOut</code>"
+            },
+            {
+              "name": "loop",
+              "type": "boolean",
+              "default": "false",
+              "description": "The last image is followed by the first one"
+            },
+            {
+              "name": "max-zoom",
+              "type": "number",
+              "default": "4",
+              "description": "How far an image can be zoomed, in times its fitted size"
+            },
+            {
+              "name": "persistent",
+              "type": "boolean",
+              "default": "false",
+              "description": "Closes only with the close button or Escape, not with a click beside the image or a swipe down"
+            },
+            {
+              "name": "show-counter",
+              "type": "boolean",
+              "default": "true",
+              "description": "The position, e.g. 3 / 8"
+            },
+            {
+              "name": "slide",
+              "type": "number",
+              "default": "0",
+              "description": "Index of the shown image, from 0"
+            },
+            {
+              "name": "teleport-to",
+              "type": [
+                "string",
+                "boolean"
+              ],
+              "default": "'.bc-app'",
+              "description": "CSS selector of the element the lightbox is moved into (with Vue's <a href='https://vuejs.org/guide/built-ins/teleport.html' target='_blank' rel='noopener'>Teleport</a>); <code>false</code> renders it in place"
+            },
+            {
+              "name": "thumbnails",
+              "type": "boolean",
+              "default": "true",
+              "description": "A strip of thumbnails under the image, with more than one"
+            },
+            {
+              "name": "transition",
+              "type": "string",
+              "default": "'slide'",
+              "description": "<code>slide</code> or <code>fade</code>"
+            },
+            {
+              "name": "visible",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the lightbox"
+            },
+            {
+              "name": "z-index",
+              "type": "number",
+              "default": "1200",
+              "description": "The CSS <code>z-index</code>"
+            },
+            {
+              "name": "zoomable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Zoom with two fingers, a double tap or double click, the mouse wheel, the buttons or + and -; a zoomed image is moved by dragging or with the arrow keys"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:slide",
+                "description": "Emitted on updating the <code>v-model:slide</code>"
+              },
+              {
+                "name": "update:visible",
+                "description": "Emitted on updating the <code>v-model:visible</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "activator",
+              "description": "What opens the lightbox, e.g. your thumbnails; gets <code>open(index)</code> and <code>visible</code>"
+            },
+            {
+              "name": "toolbar",
+              "description": "More buttons before the built-in ones; gets <code>item</code> and <code>index</code>"
+            },
+            {
+              "name": "item",
+              "description": "Your own content instead of the image, e.g. a video: one element, limited to 100% of the width and height; gets <code>item</code>, <code>index</code> and <code>active</code> (shown now)"
+            },
+            {
+              "name": "caption",
+              "description": "The text under the image, instead of the item's <code>caption</code>; gets <code>item</code> and <code>index</code>"
+            }
+          ]
+        },
+        {
           "name": "BcList",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
@@ -10894,13 +11238,19 @@
               "name": "openable",
               "type": "boolean",
               "default": "true",
-              "description": "Visitors can open files of their own, with a button or by dropping them. The files never leave the browser"
+              "description": "Visitors can open files of their own, with a button or by dropping them. On computers the file dialog offers only the supported models and the files that belong to them (BIN, MTL and textures). The files never leave the browser"
             },
             {
               "name": "roundness",
               "type": "string",
               "default": "'md'",
               "description": "Roundness of the area"
+            },
+            {
+              "name": "show-labels",
+              "type": "boolean",
+              "default": "true",
+              "description": "Texts on the buttons, which are then equally wide and spread evenly over as few rows as fit. Without them the buttons are icons, with the text as a tooltip"
             },
             {
               "name": "src",
@@ -14345,6 +14695,104 @@
               }
             ]
           }
+        },
+        {
+          "name": "BcScrollspy",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcScrollspy"
+          },
+          "description": "The <code>scrollspy</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> is an \"On this page\" navigation: links to the sections of a page or scroll box, with the one being read highlighted as you scroll. It builds the list from the headings of your content and keeps it up to date when the content changes, or takes your own items, e.g. for a long settings form. A click glides to the section, below a fixed header if there is one, and moves the keyboard focus along.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/scrollspy/",
+          "props": [
+            {
+              "name": "active",
+              "type": "string",
+              "description": "Id of the section being read, <code>null</code> above the first one. Setting it scrolls to that section"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI colors</a>, for the bar beside the current link"
+            },
+            {
+              "name": "content",
+              "type": [
+                "string",
+                "Record<string, any>"
+              ],
+              "description": "Where the headings are looked for (a selector or an element), e.g. <code>'article'</code>; without it, in the <code>scroll-target</code> or the whole page"
+            },
+            {
+              "name": "hash",
+              "type": "boolean",
+              "default": "false",
+              "description": "A click also puts the id of the section in the address, without a new entry in the browser's history"
+            },
+            {
+              "name": "headings",
+              "type": "string",
+              "default": "'h2, h3'",
+              "description": "Selector of the headings to list, indented by their level. Headings without an <code>id</code> get one from their text"
+            },
+            {
+              "name": "items",
+              "type": "any[]",
+              "description": "Your own list instead of the headings: <code>[{ id, label, children }]</code>, with the ids of any elements; <code>children</code> are items of the next level"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "A title above the links, also the name of the navigation for screen readers"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts for screen readers, merged over the defaults: <code>navigation</code> (<code>'On this page'</code>), the name without a <code>label</code>"
+            },
+            {
+              "name": "offset",
+              "type": "number",
+              "default": "0",
+              "description": "Pixels covered at the top, e.g. by a fixed header: sections stop below it and count as reached there"
+            },
+            {
+              "name": "scroll-target",
+              "type": [
+                "string",
+                "Record<string, any>"
+              ],
+              "description": "The scroll container (a selector or an element); without it, the window"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size, one of the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a> for text sizes"
+            },
+            {
+              "name": "smooth",
+              "type": "boolean",
+              "default": "true",
+              "description": "Glides to a clicked section; always jumps for visitors who prefer reduced motion"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:active",
+                "description": "Emitted on updating the <code>v-model:active</code>, when another section becomes the current one"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "item",
+              "description": "Content of a link; gets <code>item</code> (your own item, or <code>{ id, label }</code> of a heading), <code>active</code> and <code>depth</code> (from 0)"
+            }
+          ]
         },
         {
           "name": "BcSegmentedControl",
@@ -20338,6 +20786,193 @@
             {
               "name": "default",
               "description": "The content under the watermark. Without it (and without <code>target</code> or <code>page</code>), the watermark covers its parent element"
+            }
+          ]
+        },
+        {
+          "name": "BcWeeklyHours",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcWeeklyHours"
+          },
+          "description": "The <code>weekly-hours</code> <a href=\"https://bcq-ui.brandcompete.com/forms/\">component</a> is a form field for hours that repeat every week: opening hours of a shop, a doctor's appointments, an employee's working hours. Every weekday is open or closed and can have several times, e.g. with a lunch break, and a day's hours can be copied to others. Overlapping hours are reported. With <code>readonly</code> it shows the hours on a website, also with \"Open now, closes at 18:00\". For dates, use the <a href=\"https://bcq-ui.brandcompete.com/ui/calendar/\">calendar</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/forms/weekly-hours/",
+          "props": [
+            {
+              "name": "copyable",
+              "type": "boolean",
+              "default": "true",
+              "description": "A button per day copying its hours to other days"
+            },
+            {
+              "name": "default-slots",
+              "type": "any[]",
+              "default": "[{ from: '09:00', to: '17:00' }]",
+              "description": "The hours a day gets when it is switched on for the first time"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the component to disabled"
+            },
+            {
+              "name": "first-day-of-week",
+              "type": "number",
+              "default": "1",
+              "description": "The first day in the list, from <code>0</code> (Sunday) to <code>6</code>"
+            },
+            {
+              "name": "grouped",
+              "type": "boolean",
+              "default": "false",
+              "description": "With <code>readonly</code>: days in a row with the same hours share a line, e.g. Monday – Friday"
+            },
+            {
+              "name": "hint",
+              "type": "string",
+              "description": "A text below the component; a failed rule's message replaces it"
+            },
+            {
+              "name": "hour12",
+              "type": "boolean",
+              "default": "null",
+              "description": "12-hour times with AM and PM; by default what the <code>locale</code> uses"
+            },
+            {
+              "name": "icon-add",
+              "type": "string",
+              "default": "'plus'",
+              "description": "Icon of the button adding hours to a day"
+            },
+            {
+              "name": "icon-copy",
+              "type": "string",
+              "default": "'content-copy'",
+              "description": "Icon of the copy button"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "The <a href='https://bcq-ui.brandcompete.com/ui/icon/'>icon</a> <code>provider</code>"
+            },
+            {
+              "name": "icon-remove",
+              "type": "string",
+              "default": "'close'",
+              "description": "Icon of the button removing hours"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Sets the HTML <code>inert</code> attribute: the component can't be clicked or focused, without the disabled look"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "The label above the days; without one, set an <code>aria-label</code>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts, merged over the defaults: <code>{ add: 'Add hours', allDays: 'All days', apply: 'Copy', closed: 'Closed', closedNow: 'Closed now', closesAt: 'closes at {time}', closesOn: 'closes {day} at {time}', copied: 'Copied', copy: 'Copy to other days', copyDay: 'Copy {day} to', from: 'from', incomplete: 'Enter both times', invalid: 'Some hours need to be corrected', openAllDay: 'Open 24 hours', openNow: 'Open now', opensAt: 'opens at {time}', opensOn: 'opens {day} at {time}', order: 'The end is before the start', overlap: 'These hours overlap', remove: 'Remove hours', to: 'to' }</code>. The weekdays come from the <code>locale</code>"
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "Language of the weekdays and the clock, e.g. <code>'de-DE'</code>; the browser's by default"
+            },
+            {
+              "name": "max-slots",
+              "type": "number",
+              "default": "4",
+              "description": "The most hours (from and to) per day"
+            },
+            {
+              "name": "minute-step",
+              "type": "number",
+              "default": "5",
+              "description": "The steps of the minutes that can be chosen"
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The <code>name</code> of a hidden input with the hours as JSON, for native forms"
+            },
+            {
+              "name": "overnight",
+              "type": "boolean",
+              "default": "false",
+              "description": "Allows hours past midnight, e.g. <code>18:00</code> to <code>02:00</code>; they belong to the day they start on"
+            },
+            {
+              "name": "readonly",
+              "type": "boolean",
+              "default": "false",
+              "description": "Only shows the hours as a list, with today in bold"
+            },
+            {
+              "name": "rules",
+              "type": "any[]",
+              "default": "[]",
+              "description": "Validation rules, checked in order; the first failed rule's message replaces the hint. <code>'required'</code> needs an open day; functions get the hours (<code>null</code> with every day closed) and return <code>true</code>, a message or a Promise. See the <a href='https://bcq-ui.brandcompete.com/forms/async-form/'>async form</a>. Overlapping, reversed and incomplete hours always fail"
+            },
+            {
+              "name": "show-status",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows whether it is open now and when that changes, e.g. Open now, closes at 18:00"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
+            {
+              "name": "time-zone",
+              "type": "string",
+              "description": "Where the hours apply, e.g. <code>'Europe/Berlin'</code>, so that the status and today are right for visitors elsewhere; by default the visitor's own time zone"
+            },
+            {
+              "name": "validate-debounce",
+              "type": "number",
+              "default": "0",
+              "description": "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"
+            },
+            {
+              "name": "validate-on",
+              "type": "string",
+              "default": "'blur'",
+              "description": "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>"
+            },
+            {
+              "name": "value",
+              "type": "Record<string, any>",
+              "description": "The hours by weekday: <code>{ monday: [{ from: '09:00', to: '12:00' }, { from: '13:00', to: '18:00' }], tuesday: [] }</code>, 24-hour times. Missing or empty days are closed; <code>to: '00:00'</code> is the end of the day, so <code>00:00</code> to <code>00:00</code> is the whole day. Emitted with all seven days"
+            },
+            {
+              "name": "view",
+              "type": "string",
+              "default": "'clock'",
+              "description": "How times are picked: <code>clock</code> or <code>columns</code>, as in the <a href='https://bcq-ui.brandcompete.com/forms/time-picker/'>time picker</a>"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "update:value",
+                "description": "Emitted on updating the <code>v-model:value</code>, with all seven days"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "status",
+              "description": "The status with <code>show-status</code>; gets <code>text</code> and <code>state</code>: <code>{ open, always, day, time, soon }</code>, with the day and time of the next change"
             }
           ]
         }

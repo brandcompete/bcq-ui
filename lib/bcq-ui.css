@@ -1,7 +1,7 @@
 /*!
  * Becquerel UI for Vue 3 v3.41.0
  * @martin.ivanov.brandcompete/bcq-ui
- * (c) 2026 brandcompete GmbH - https://brandcompete.com/
+ * (c) 2027 brandcompete GmbH - https://brandcompete.com/
  * Docs: https://bcq-ui.brandcompete.com/
  * Released under the MIT License
  */
@@ -12714,6 +12714,202 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
   padding-top: 0.5rem;
 }
 
+.bc-inline-edit
+{
+  min-width: 0;
+}
+
+/* as high as the field, with the text in the same place, so nothing moves when it opens */
+.bc-inline-edit .bc-inline-edit-display
+{
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--bc-inline-edit-height, 2.0625rem);
+  margin: 0;
+  padding: 0.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+.bc-inline-edit .bc-inline-edit-value
+{
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bc-inline-edit .bc-inline-edit-display-multiline
+{
+  align-items: flex-start;
+}
+.bc-inline-edit .bc-inline-edit-display-multiline .bc-inline-edit-value
+{
+  white-space: pre-wrap;
+}
+.bc-inline-edit .bc-inline-edit-icon
+{
+  flex-shrink: 0;
+  font-size: 1.15em;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+
+/* with a mouse the pencil only shows on the text under it */
+@media (hover: hover)
+{
+.bc-inline-edit .bc-inline-edit-icon
+  {
+    opacity: 0;
+}
+.bc-inline-edit .bc-inline-edit-display:hover
+  {
+    background: color-mix(in srgb, currentColor 7%, transparent);
+}
+}
+.bc-inline-edit .bc-inline-edit-display:hover .bc-inline-edit-icon,
+.bc-inline-edit .bc-inline-edit-display:focus-visible .bc-inline-edit-icon
+{
+  opacity: 0.8;
+}
+.bc-inline-edit .bc-inline-edit-display:focus-visible
+{
+  box-shadow: 0 0 0 2px currentColor;
+}
+.bc-inline-edit .bc-inline-edit-editor
+{
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.bc-inline-edit .bc-inline-edit-field
+{
+  flex: 1;
+  min-width: 0;
+}
+.bc-inline-edit .bc-inline-edit-actions
+{
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  min-height: 2.0625rem;
+}
+.bc-inline-edit.bc-inline-edit-invalid .bc-inline-edit-message
+{
+  color: var(--text-field-color-error);
+}
+
+.bc-description-list
+{
+  display: grid;
+  column-gap: 2rem;
+  margin: 0;
+}
+.bc-description-list .bc-description-list-item
+{
+  min-width: 0;
+  padding: 0.75rem 0;
+}
+.bc-description-list-dense .bc-description-list-item
+{
+  padding: 0.375rem 0;
+}
+.bc-description-list .bc-description-list-item-full
+{
+  grid-column: 1 / -1;
+}
+
+/* a line above every item; the ones of the first row, whatever the number of columns, are cut off */
+.bc-description-list-divided
+{
+  clip-path: inset(2px -100vmax -100vmax -100vmax);
+}
+.bc-description-list-divided .bc-description-list-item
+{
+  border-top: 1px solid var(--border-color-light);
+}
+.bc-app-theme-dark .bc-description-list-divided .bc-description-list-item
+{
+  border-top-color: var(--border-color-dark);
+}
+
+/* the text's baseline is the label's, not the icon's */
+.bc-description-list .bc-description-list-label > span:last-child
+{
+  align-self: baseline;
+}
+
+/* the value goes under its label where less than 12rem are left for it, in all items at the same width */
+.bc-description-list-horizontal .bc-description-list-item
+{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+.bc-description-list-vertical .bc-description-list-label
+{
+  margin-bottom: 0.25rem;
+}
+.bc-description-list .bc-description-list-label
+{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  opacity: 0.7;
+}
+.bc-description-list-horizontal .bc-description-list-label
+{
+  flex: 0 0 min(100%, var(--bc-description-list-label-width));
+}
+.bc-description-list .bc-description-list-icon
+{
+  flex-shrink: 0;
+  font-size: 1.25em;
+}
+.bc-description-list .bc-description-list-value
+{
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+}
+.bc-description-list-horizontal .bc-description-list-value
+{
+  flex: 1 1 min(100%, 12rem);
+}
+.bc-description-list .bc-description-list-content
+{
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* an editable value: its text lines up with the others, the field gets the whole width */
+.bc-description-list .bc-description-list-content:has(> .bc-inline-edit)
+{
+  --bc-inline-edit-height: 0;
+  flex: 1 1 auto;
+}
+.bc-description-list .bc-inline-edit .bc-inline-edit-display
+{
+  width: auto;
+  margin: calc(-0.25rem - 1px) 0 calc(-0.25rem - 1px) calc(-0.25rem - 1px);
+}
+
+/* in the middle of the value, without making a row of one line higher */
+.bc-description-list .bc-description-list-copy
+{
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  flex-shrink: 0;
+  height: 1lh;
+}
+
 .bc-diff-viewer
 {
   border: 1px solid var(--border-color-light);
@@ -14276,89 +14472,55 @@ fieldset:where(.bc-fieldset.bc-fieldset-ghost)
   opacity: 0.5;
 }
 
-.bc-inline-edit
+.bc-image-loupe
 {
-  min-width: 0;
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+}
+.bc-image-loupe .bc-image-loupe-image
+{
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.bc-image-loupe-enabled
+{
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
-/* as high as the field, with the text in the same place, so nothing moves when it opens */
-.bc-inline-edit .bc-inline-edit-display
+/* the loupe is the cursor */
+.bc-image-loupe-active
 {
-  align-items: center;
-  gap: 0.5rem;
-  min-height: var(--bc-inline-edit-height, 2.0625rem);
-  margin: 0;
-  padding: 0.25rem;
-  border: 1px solid transparent;
-  border-radius: 0.25rem;
-  background: none;
-  color: inherit;
-  font-family: inherit;
-  font-size: inherit;
-  line-height: inherit;
+  cursor: none;
 }
-.bc-inline-edit .bc-inline-edit-value
+.bc-image-loupe:focus-visible
 {
-  min-width: 0;
-  overflow-wrap: anywhere;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--bg-theme-light), 0 0 0 4px var(--text-theme-light);
 }
-.bc-inline-edit .bc-inline-edit-display-multiline
+.bc-app-theme-dark .bc-image-loupe:focus-visible
 {
-  align-items: flex-start;
+  box-shadow: 0 0 0 2px var(--bg-theme-dark), 0 0 0 4px var(--text-theme-dark);
 }
-.bc-inline-edit .bc-inline-edit-display-multiline .bc-inline-edit-value
+.bc-image-loupe .bc-image-loupe-lens
 {
-  white-space: pre-wrap;
+  position: absolute;
+  z-index: 2;
+  box-sizing: border-box;
+  background-color: var(--bg-theme-light);
+  background-repeat: no-repeat;
+  background-origin: border-box;
+  border: 3px solid #fff;
+  outline: 1px solid rgba(0, 0, 0, .35);
+  pointer-events: none;
 }
-.bc-inline-edit .bc-inline-edit-icon
+.bc-app-theme-dark .bc-image-loupe .bc-image-loupe-lens
 {
-  flex-shrink: 0;
-  font-size: 1.15em;
-  opacity: 0.45;
-  transition: opacity 0.2s;
-}
-
-/* with a mouse the pencil only shows on the text under it */
-@media (hover: hover)
-{
-.bc-inline-edit .bc-inline-edit-icon
-  {
-    opacity: 0;
-}
-.bc-inline-edit .bc-inline-edit-display:hover
-  {
-    background: color-mix(in srgb, currentColor 7%, transparent);
-}
-}
-.bc-inline-edit .bc-inline-edit-display:hover .bc-inline-edit-icon,
-.bc-inline-edit .bc-inline-edit-display:focus-visible .bc-inline-edit-icon
-{
-  opacity: 0.8;
-}
-.bc-inline-edit .bc-inline-edit-display:focus-visible
-{
-  box-shadow: 0 0 0 2px currentColor;
-}
-.bc-inline-edit .bc-inline-edit-editor
-{
-  align-items: flex-start;
-  gap: 0.5rem;
-}
-.bc-inline-edit .bc-inline-edit-field
-{
-  flex: 1;
-  min-width: 0;
-}
-.bc-inline-edit .bc-inline-edit-actions
-{
-  align-items: center;
-  flex-shrink: 0;
-  gap: 0.5rem;
-  min-height: 2.0625rem;
-}
-.bc-inline-edit.bc-inline-edit-invalid .bc-inline-edit-message
-{
-  color: var(--text-field-color-error);
+  background-color: var(--bg-theme-dark);
 }
 
 .bc-json-viewer
@@ -14717,7 +14879,14 @@ fieldset:where(.bc-fieldset.bc-fieldset-ghost)
 }
 .bc-layout .bc-layout-floating-sidebars-blocker
 {
-  transition: opacity var(--sidebars-easing);
+  transition: opacity var(--sidebars-easing), visibility var(--sidebars-easing);
+}
+
+/* not only transparent: chrome would still take it for what a finger touches, and ignore the listeners below it that
+   keep the page from scrolling */
+.bc-layout .bc-layout-floating-sidebars-blocker-hidden
+{
+  visibility: hidden;
 }
 
 /* while dragging nothing under the finger (header icons, links, text) starts a selection, a callout or a link drag,
@@ -14858,6 +15027,222 @@ fieldset:where(.bc-fieldset.bc-fieldset-ghost)
 .bc-app-theme-dark .bc-layout .bc-layout-floating-sidebars-blocker
 {
   background: var(--semi-transparent-dark);
+}
+
+/* teleported: plain bc-lightbox selectors. Dark in both themes */
+.bc-lightbox
+{
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, calc(.93 * var(--bc-lightbox-opacity, 1)));
+  color: #fff;
+}
+.bc-lightbox:focus
+{
+  outline: none;
+}
+.bc-lightbox .bc-lightbox-toolbar
+{
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 56px;
+  padding: 8px;
+}
+.bc-lightbox .bc-lightbox-counter
+{
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.bc-lightbox .bc-lightbox-tools
+{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.bc-lightbox .bc-lightbox-btn
+{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+.bc-lightbox .bc-lightbox-btn:hover
+{
+  background: rgba(255, 255, 255, .15);
+}
+.bc-lightbox .bc-lightbox-btn:disabled
+{
+  background: transparent;
+  opacity: .4;
+  cursor: default;
+}
+.bc-lightbox .bc-lightbox-btn:focus-visible,
+.bc-lightbox .bc-lightbox-thumbnail:focus-visible
+{
+  outline: none;
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff;
+}
+.bc-lightbox .bc-lightbox-stage
+{
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.bc-lightbox .bc-lightbox-stage-settled
+{
+  transition: transform .2s ease;
+}
+.bc-lightbox .bc-lightbox-stage-zoomed
+{
+  cursor: grab;
+}
+.bc-lightbox .bc-lightbox-stage-zoomed:active
+{
+  cursor: grabbing;
+}
+.bc-lightbox .bc-lightbox-carousel.bc-carousel
+{
+  --bc-carousel-accent: #fff;
+  --bc-carousel-arrow-background: rgba(60, 60, 60, .8);
+  --bc-carousel-arrow-color: #fff;
+  height: 100%;
+}
+
+/* every gesture is the lightbox's or the carousel's, none the browser's */
+.bc-lightbox .bc-lightbox-carousel .bc-carousel-viewport
+{
+  touch-action: none;
+}
+.bc-lightbox .bc-lightbox-layer
+{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bc-lightbox .bc-lightbox-layer-animated
+{
+  transition: transform .2s ease;
+}
+.bc-lightbox .bc-lightbox-image
+{
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+}
+.bc-lightbox .bc-lightbox-spinner
+{
+  position: absolute;
+}
+.bc-lightbox .bc-lightbox-message
+{
+  padding: 1rem;
+  text-align: center;
+}
+.bc-lightbox .bc-lightbox-caption
+{
+  flex: 0 0 auto;
+  min-height: 1.5em;
+  max-height: 25vh;
+  padding: 12px 16px;
+  overflow: auto;
+  box-sizing: content-box;
+  text-align: center;
+}
+.bc-lightbox .bc-lightbox-thumbnails
+{
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  padding: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.bc-lightbox .bc-lightbox-thumbnails::-webkit-scrollbar
+{
+  display: none;
+}
+.bc-lightbox .bc-lightbox-thumbnail
+{
+  flex: 0 0 auto;
+  width: 72px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .1);
+  color: inherit;
+  opacity: .5;
+  cursor: pointer;
+  transition: opacity .2s ease;
+}
+
+/* centered while they fit, from the first one on when they don't */
+.bc-lightbox .bc-lightbox-thumbnail:first-child
+{
+  margin-left: auto;
+}
+.bc-lightbox .bc-lightbox-thumbnail:last-child
+{
+  margin-right: auto;
+}
+.bc-lightbox .bc-lightbox-thumbnail:hover,
+.bc-lightbox .bc-lightbox-thumbnail:focus-visible
+{
+  opacity: 1;
+}
+.bc-lightbox .bc-lightbox-thumbnail[aria-current]
+{
+  opacity: 1;
+  box-shadow: 0 0 0 2px #fff;
+}
+.bc-lightbox .bc-lightbox-thumbnail[aria-current]:focus-visible
+{
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff;
+}
+.bc-lightbox .bc-lightbox-thumbnail img
+{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bc-lightbox-enter-active,
+.bc-lightbox-leave-active
+{
+  transition: opacity .2s ease;
+}
+.bc-lightbox-enter-from,
+.bc-lightbox-leave-to
+{
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-lightbox .bc-lightbox-stage-settled,
+  .bc-lightbox .bc-lightbox-layer-animated,
+  .bc-lightbox-enter-active,
+  .bc-lightbox-leave-active
+  {
+    transition: none;
+}
 }
 
 /* its size never depends on the content (which it repeats to fill it): horizontal ones take their container's width
@@ -15173,6 +15558,34 @@ to
   justify-content: center;
   gap: 0.25rem;
   margin-top: 0.5rem;
+}
+
+/* with texts: equal widths, the last row is centered */
+.bc-model-viewer .bc-model-viewer-controls-labels > :not([role="dialog"])
+{
+  flex: 0 0 auto;
+  width: calc((100% - (var(--bc-model-viewer-columns) - 1) * 0.25rem) / var(--bc-model-viewer-columns) - 0.02px);
+}
+.bc-model-viewer .bc-model-viewer-controls-labels .bc-popover-activator .bc-btn
+{
+  width: 100%;
+}
+
+/* a table never gets narrower than its text: this way long texts are cut */
+.bc-model-viewer .bc-model-viewer-controls-labels .bc-btn .bc-table-layout
+{
+  display: block;
+  max-width: 100%;
+}
+.bc-model-viewer .bc-model-viewer-controls-labels .bc-btn .bc-table-layout-row
+{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bc-model-viewer .bc-model-viewer-controls-labels .bc-btn .bc-btn-label-cell
+{
+  min-width: 0;
 }
 .bc-model-viewer-views
 {
@@ -16851,6 +17264,64 @@ to
 {
   transform: scaleX(0);
   will-change: transform;
+}
+
+.bc-scrollspy .bc-scrollspy-list
+{
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--border-color-light);
+}
+.bc-app-theme-dark .bc-scrollspy .bc-scrollspy-list
+{
+  border-left-color: var(--border-color-dark);
+}
+.bc-scrollspy .bc-scrollspy-link
+{
+  display: block;
+  padding: 0.25rem 0.5rem 0.25rem calc(0.75rem + var(--bc-scrollspy-depth, 0) * 0.75rem);
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  opacity: .7;
+  transition: opacity .2s ease-in-out;
+}
+.bc-scrollspy .bc-scrollspy-link:hover,
+.bc-scrollspy .bc-scrollspy-link:focus-visible,
+.bc-scrollspy .bc-scrollspy-link-active
+{
+  opacity: 1;
+}
+.bc-scrollspy .bc-scrollspy-link:focus-visible
+{
+  outline: none;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--text-theme-light, currentColor);
+}
+.bc-app-theme-dark .bc-scrollspy .bc-scrollspy-link:focus-visible
+{
+  box-shadow: inset 0 0 0 2px var(--text-theme-dark, currentColor);
+}
+.bc-scrollspy .bc-scrollspy-indicator
+{
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 3px;
+  border-radius: 3px;
+  pointer-events: none;
+  transition: transform .2s ease-in-out, height .2s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-scrollspy .bc-scrollspy-link,
+  .bc-scrollspy .bc-scrollspy-indicator
+  {
+    transition: none;
+}
 }
 
 .bc-segmented-control .bc-segmented-control-group-invalid
@@ -20954,5 +21425,114 @@ to
 .bc-app-theme-dark .bc-watermark .bc-watermark-svg
   {
     color: var(--bc-watermark-color-light);
+}
+}
+
+.bc-weekly-hours
+{
+  min-width: 0;
+}
+.bc-weekly-hours .bc-weekly-hours-day
+{
+  display: grid;
+  grid-template-columns: minmax(8.5rem, auto) minmax(0, 1fr) auto;
+  gap: 0.25rem 0.75rem;
+  padding: 0.5rem 0;
+}
+.bc-weekly-hours .bc-weekly-hours-day + .bc-weekly-hours-day
+{
+  border-top: 1px solid var(--border-color-light);
+}
+.bc-app-theme-dark .bc-weekly-hours .bc-weekly-hours-day + .bc-weekly-hours-day
+{
+  border-top-color: var(--border-color-dark);
+}
+
+/* as high as a time field, so that everything in the first row lines up */
+.bc-weekly-hours .bc-weekly-hours-name,
+.bc-weekly-hours .bc-weekly-hours-closed,
+.bc-weekly-hours .bc-weekly-hours-actions,
+.bc-weekly-hours .bc-weekly-hours-slot
+{
+  display: flex;
+  align-items: center;
+  min-height: 2.25rem;
+}
+.bc-weekly-hours .bc-weekly-hours-name,
+.bc-weekly-hours .bc-weekly-hours-actions
+{
+  align-self: start;
+}
+.bc-weekly-hours .bc-weekly-hours-actions
+{
+  gap: 0.25rem;
+}
+.bc-weekly-hours .bc-weekly-hours-slots
+{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.bc-weekly-hours .bc-weekly-hours-slot
+{
+  gap: 0.5rem;
+}
+.bc-weekly-hours .bc-weekly-hours-time
+{
+  flex: 0 1 9rem;
+  min-width: 0;
+}
+.bc-weekly-hours .bc-weekly-hours-remove
+{
+  flex-shrink: 0;
+}
+.bc-weekly-hours .bc-weekly-hours-problem:empty
+{
+  margin-top: -0.5rem;
+}
+.bc-weekly-hours .bc-weekly-hours-problem,
+.bc-weekly-hours.bc-weekly-hours-invalid .bc-weekly-hours-hint
+{
+  color: var(--text-field-color-error);
+}
+.bc-weekly-hours .bc-weekly-hours-list-row
+{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding: 0.25rem 0;
+}
+.bc-weekly-hours .bc-weekly-hours-list-time
+{
+  display: block;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* narrow: the hours go under the day's name, its buttons stay beside it */
+.bc-weekly-hours
+{
+  container-type: inline-size;
+}
+@container (max-width: 34rem)
+{
+.bc-weekly-hours .bc-weekly-hours-day
+  {
+    grid-template-columns: minmax(0, 1fr) auto;
+}
+.bc-weekly-hours .bc-weekly-hours-slots
+  {
+    grid-column: 1 / -1;
+    grid-row: 2;
+}
+.bc-weekly-hours .bc-weekly-hours-time
+  {
+    flex: 1 1 0;
+}
+.bc-weekly-hours .bc-weekly-hours-closed
+  {
+    min-height: 0;
 }
 }

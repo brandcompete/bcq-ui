@@ -83,6 +83,8 @@ const en = {
   tools: 'Tools You Use',
   contactMethod: 'Preferred Contact',
   vacation: 'Vacation',
+  availability: 'Weekly availability',
+  offices: 'Preferred offices',
   interviewSlot: 'Interview Slot',
   callVolume: 'Call Volume',
   pushToTalk: 'Push-to-Talk Shortcut',
@@ -141,6 +143,8 @@ const en = {
   gridBreakpoints: 'Screen Sizes (the xs to xxl Modifiers)',
   responsiveGrid: 'Responsive Grid (Resize the Viewport)',
   gridGutterAndAlignment: 'Gutter and Alignment',
+  comparisonAtAGlance: 'At a glance (npm packages and the libraries\' docs, 2027-01-01)',
+  comparisonBundleSize: 'The complete library, minified and gzipped',
   gridGeneratedCode: 'Generated code',
   gridAllBoxes: 'All Boxes (bc-grid)',
   gridSelectedBox: 'Selected Box (bc-grid-col)',
@@ -500,7 +504,7 @@ const en = {
     builtWith: 'Built with',
     tagline: 'A Vue 3 Component Library',
     intro (components, formComponents, directives) {
-      return `${components} accessible components, ${formComponents} form elements and ${directives} directives, utility CSS classes, light and dark themes, comprehensive API, helpers, TypeScript types, a project scaffolder, a reference for AI coding assistants and an MCP server. Built and used every day at brandcompete, and this whole site runs on it.`
+      return `${components} accessible components, ${formComponents} form elements and ${directives} directives, utility CSS classes, light and dark themes, comprehensive API, helpers, TypeScript types, a project scaffolder, a reference for AI coding assistants and an MCP server. Built and used every day at <a href="https://brandcompete.com/" target="_blank" rel="noopener" class="underline">brandcompete GmbH</a>, and this whole site runs on it.`
     },
     getStarted: 'Get started',
     browseComponents: 'Browse components',
@@ -887,7 +891,7 @@ const en = {
       forms: 'Text fields, pickers, selects, sliders and validation.',
       directives: 'Tooltips, ripples, scroll locking, resizing and more.',
       api: 'The event bus, global defaults, a theme builder, one-line messages and dialogs, and date and time helpers for your code.',
-      about: 'The people behind the library, the code of conduct and the license.'
+      about: 'How Becquerel compares with other libraries, the people behind the library, the code of conduct, the security policy and the license.'
     },
     pages (count) {
       return `${count} ${count === 1 ? 'page' : 'pages'}`

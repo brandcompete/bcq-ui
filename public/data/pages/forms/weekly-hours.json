@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "pageTitle": "Weekly Hours for Vue 3",
+    "tags": ["inputs", "pickers"],
+    "keywords": [
+      "weekly hours",
+      "opening hours",
+      "business hours",
+      "working hours",
+      "availability",
+      "open now",
+      "time slots"
+    ],
+    "links": [
+      "documentation",
+      "forms"
+    ]
+  },
+  "config": {
+    "validationDescription": "Overlapping or incomplete hours always fail. The rules here also want at least one open day, and a closed Sunday.",
+    "validationCode": "/code/weekly-hours-validation.md",
+    "codeFiles": [{
+      "uri": "/code/weekly-hours.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/forms/weekly-hours.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }],
+    "model:value": {
+      "monday": [{ "from": "09:00", "to": "12:00" }, { "from": "13:00", "to": "18:00" }],
+      "tuesday": [{ "from": "09:00", "to": "18:00" }],
+      "wednesday": [{ "from": "09:00", "to": "18:00" }],
+      "thursday": [{ "from": "09:00", "to": "18:00" }],
+      "friday": [{ "from": "09:00", "to": "16:00" }]
+    },
+    "size": ["sm"],
+    "firstDay": ["monday"],
+    "firstDays": ["monday", "sunday", "saturday"],
+    "disabledOptionsDropdownSelection": [
+      "not disabled"
+    ],
+    "disabledOptionsDropdown": [
+      "not disabled",
+      "disabled",
+      "inert"
+    ],
+    "switches": ["overnight", "hour12", "copyable"],
+    "viewTitle": "The same hours on a website (readonly, grouped, show-status)"
+  },
+  "documentation": {
+    "bc-weekly-hours": {
+      "props": {
+        "<code>v-model:</code>value": ["Object", false, "undefined", "The hours by weekday: <code>{ monday: [{ from: '09:00', to: '12:00' }, { from: '13:00', to: '18:00' }], tuesday: [] }</code>, 24-hour times. Missing or empty days are closed; <code>to: '00:00'</code> is the end of the day, so <code>00:00</code> to <code>00:00</code> is the whole day. Emitted with all seven days"],
+        "copyable": ["Boolean", false, true, "A button per day copying its hours to other days"],
+        "default-slots": ["Array", false, "[{ from: '09:00', to: '17:00' }]", "The hours a day gets when it is switched on for the first time"],
+        "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "first-day-of-week": ["Number", false, 1, "The first day in the list, from <code>0</code> (Sunday) to <code>6</code>"],
+        "grouped": ["Boolean", false, false, "With <code>readonly</code>: days in a row with the same hours share a line, e.g. Monday – Friday"],
+        "hint": ["String", false, "undefined", "A text below the component; a failed rule's message replaces it"],
+        "hour12": ["Boolean", false, "null", "12-hour times with AM and PM; by default what the <code>locale</code> uses"],
+        "icon-add": ["String", false, "'plus'", "Icon of the button adding hours to a day"],
+        "icon-copy": ["String", false, "'content-copy'", "Icon of the copy button"],
+        "icon-provider": ["String", false, "'mdi'", "The <a href='/ui/icon' v-link>icon</a> <code>provider</code>"],
+        "icon-remove": ["String", false, "'close'", "Icon of the button removing hours"],
+        "inert": ["Boolean", false, false, "Sets the HTML <code>inert</code> attribute: the component can't be clicked or focused, without the disabled look"],
+        "label": ["String", false, "undefined", "The label above the days; without one, set an <code>aria-label</code>"],
+        "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>{ add: 'Add hours', allDays: 'All days', apply: 'Copy', closed: 'Closed', closedNow: 'Closed now', closesAt: 'closes at {time}', closesOn: 'closes {day} at {time}', copied: 'Copied', copy: 'Copy to other days', copyDay: 'Copy {day} to', from: 'from', incomplete: 'Enter both times', invalid: 'Some hours need to be corrected', openAllDay: 'Open 24 hours', openNow: 'Open now', opensAt: 'opens at {time}', opensOn: 'opens {day} at {time}', order: 'The end is before the start', overlap: 'These hours overlap', remove: 'Remove hours', to: 'to' }</code>. The weekdays come from the <code>locale</code>"],
+        "locale": ["String", false, "undefined", "Language of the weekdays and the clock, e.g. <code>'de-DE'</code>; the browser's by default"],
+        "max-slots": ["Number", false, 4, "The most hours (from and to) per day"],
+        "minute-step": ["Number", false, 5, "The steps of the minutes that can be chosen"],
+        "name": ["String", false, "undefined", "The <code>name</code> of a hidden input with the hours as JSON, for native forms"],
+        "overnight": ["Boolean", false, false, "Allows hours past midnight, e.g. <code>18:00</code> to <code>02:00</code>; they belong to the day they start on"],
+        "readonly": ["Boolean", false, false, "Only shows the hours as a list, with today in bold"],
+        "rules": ["Array", false, "[]", "Validation rules, checked in order; the first failed rule's message replaces the hint. <code>'required'</code> needs an open day; functions get the hours (<code>null</code> with every day closed) and return <code>true</code>, a message or a Promise. See the <a href='/forms/async-form' v-link>async form</a>. Overlapping, reversed and incomplete hours always fail"],
+        "show-status": ["Boolean", false, false, "Shows whether it is open now and when that changes, e.g. Open now, closes at 18:00"],
+        "size": ["String", false, "'sm'", "Font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
+        "time-zone": ["String", false, "undefined", "Where the hours apply, e.g. <code>'Europe/Berlin'</code>, so that the status and today are right for visitors elsewhere; by default the visitor's own time zone"],
+        "validate-debounce": ["Number", false, "0", "Milliseconds to wait after the last change before the rules are checked on input (<code>validate-on=\"input\"</code>, or while a message is shown), e.g. for rules that ask a server; leaving the control, the form and <code>validate()</code> check at once"],
+        "validate-on": ["String", false, "'blur'", "When the rules are checked: <code>'blur'</code> on every change and on focus out, <code>'input'</code> on every change, <code>'submit'</code> only by the form or <code>validate()</code>"],
+        "view": ["String", false, "'clock'", "How times are picked: <code>clock</code> or <code>columns</code>, as in the <a href='/forms/time-picker' v-link>time picker</a>"]
+      },
+      "slots": {
+        "status": ["The status with <code>show-status</code>; gets <code>text</code> and <code>state</code>: <code>{ open, always, day, time, soon }</code>, with the day and time of the next change"]
+      },
+      "events": {
+        "update:value": ["Object", "Emitted on updating the <code>v-model:value</code>, with all seven days"]
+      },
+      "methods": {
+        "validate()": ["Promise<Boolean>", "Checks the <code>rules</code> now and shows the first failed rule's message; resolves to whether the value is valid"],
+        "resetValidation()": ["undefined", "Hides the message without checking (a check still running is ignored)"]
+      }
+    }
+  }
+}

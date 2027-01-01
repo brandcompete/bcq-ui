@@ -8,9 +8,13 @@ The engine: `createModelViewer(container, settings)` gives `load`, `clear`, `set
 
 Loading: formats are told by content, not by name (an SPA answers a wrong URL with its HTML page). For the visitor's files a URL modifier finds textures by file name and gives `data:,` for missing ones, so nothing is ever requested from a server. Missing geometry is an error, missing textures and materials are listed in `missing` and under the model. Errors carry a `code`, the text comes from `labels.errors`. Draco, Meshopt and Basis are recognized and refused. `KHR_materials_pbrSpecularGlossiness`, dropped by three.js, is translated roughly (`readOldMaterials()`). `up: auto` turns STL files, which are z up.
 
+The file dialog is filtered by ending (`FILE_ENDINGS`, set as `accept` in `openDialog()`), including BIN, MTL and textures, which have to be selectable along with the model. Not where the main pointer is a finger: phones and tablets don't know the endings and would refuse the models. The filter is only a help (dropped files and "all files" pass it by), the engine still checks the content.
+
 Graphics memory: `disposeObject()` frees geometries, materials and textures on every change; unmounting also gives the WebGL context back, as browsers allow only a few. After a lost context the environment light has to be made again (`webglcontextrestored`).
 
 Export: the canvas is transparent; `toCanvas()` draws it over the stage's background color, so exports have the theme's (or `--bc-model-viewer-background`). It is read in the task that rendered it, so `preserveDrawingBuffer` isn't needed.
+
+The toolbar buttons get their look from `buttonAttrs()`. With `show-labels` (default) they have equal widths: `measureControls()` takes the fewest rows that fit at 120px and spreads the buttons evenly over them (CSS alone would fill the first rows), on resizes and when buttons come or go. So keep the default texts short; longer translations are cut, with the whole text in the title.
 
 In full screen only the root's content is shown, so the views popover isn't teleported then.
 

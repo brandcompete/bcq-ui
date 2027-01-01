@@ -37,7 +37,7 @@
     "freeView": "null",
     "views": ["3d", "front", "back", "left", "right", "top", "bottom"],
     "color": ["primary"],
-    "switches": ["grid", "axes", "wireframe", "upright", "auto-rotate", "controls", "openable", "downloadable"],
+    "switches": ["grid", "axes", "wireframe", "upright", "auto-rotate", "controls", "show-labels", "openable", "downloadable"],
     "ownTitle": "Your Own Model",
     "codeFiles": [{
       "uri": "/code/model-viewer.md",
@@ -71,8 +71,9 @@
         "height": ["String", false, "400px", "Height of the area the model is shown in"],
         "label": ["String", false, "undefined", "What the model is, for screen readers"],
         "labels": ["Object", false, "{}", "Texts, merged over the defaults: <code>stage</code>, <code>help</code>, <code>controls</code>, <code>open</code>, <code>fit</code>, <code>reset</code>, <code>view</code>, <code>autoRotate</code>, <code>upright</code>, <code>wireframe</code>, <code>grid</code>, <code>axes</code>, <code>download</code>, <code>fullscreen</code>, <code>loading</code>, <code>loaded</code>, <code>empty</code>, <code>drop</code>, <code>missing</code>, <code>views</code> (an object, by the names of <code>view</code>) and <code>errors</code> (an object, by the codes of the <code>error</code> event)"],
-        "openable": ["Boolean", false, true, "Visitors can open files of their own, with a button or by dropping them. The files never leave the browser"],
+        "openable": ["Boolean", false, true, "Visitors can open files of their own, with a button or by dropping them. On computers the file dialog offers only the supported models and the files that belong to them (BIN, MTL and textures). The files never leave the browser"],
         "roundness": ["String", false, "md", "Roundness of the area"],
+        "show-labels": ["Boolean", false, true, "Texts on the buttons, which are then equally wide and spread evenly over as few rows as fit. Without them the buttons are icons, with the text as a tooltip"],
         "src": ["String | Object | Array", false, "undefined", "The model, as GLB, glTF, OBJ or STL: a URL, a <code>File</code> or <code>Blob</code>, or an array of files that belong together (e.g. OBJ, MTL and textures). A URL of another site must allow it (CORS). Models compressed with Draco, Meshopt or Basis are not supported"],
         "up": ["String", false, "auto", "The axis of the file that points up, <code>y</code> or <code>z</code>; <code>auto</code> takes z for STL and y for the others"]
       },

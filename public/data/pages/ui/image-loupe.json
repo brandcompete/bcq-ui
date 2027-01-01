@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "pageTitle": "Image Loupe for Vue 3",
+    "tags": ["media"],
+    "keywords": [
+      "image loupe",
+      "image magnifier",
+      "magnifying glass",
+      "image zoom",
+      "zoom on hover",
+      "product image zoom"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "src": ["/images/guitars/aurellia-egotalker-iv/image-01.jpg"],
+    "images": [
+      { "value": "/images/guitars/aurellia-egotalker-iv/image-01.jpg", "label": "Aurellia Egotalker IV" },
+      { "value": "/images/guitars/aurellia-egotalker-iii/image-01.jpg", "label": "Aurellia Egotalker III" },
+      { "value": "/images/guitars/jackson-scratches/image-01.jpg", "label": "Jackson Scratches" }
+    ],
+    "lensRoundness": ["full"],
+    "roundnesses": ["full", "md", "none"],
+    "zoom": 2.5,
+    "size": 180,
+    "wheel": false,
+    "disabled": false,
+    "hint": "Move the mouse over the image, hold a finger on it, or focus it and use the arrow keys.",
+    "codeFiles": [{
+      "uri": "/code/image-loupe.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/image-loupe.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-image-loupe": {
+      "props": {
+        "<code>v-model:</code>zoom": ["Number", false, 2.5, "How much larger the loupe shows the image, in times its size on the page"],
+        "alt": ["String", false, "''", "What the image shows, its alternative text"],
+        "disabled": ["Boolean", false, false, "Only the image, without the loupe"],
+        "labels": ["Object", false, "{}", "Texts for screen readers, merged over the defaults: <code>help</code>, the explanation of the keys"],
+        "lens-roundness": ["String", false, "'full'", "Roundness of the loupe: <code>full</code> is a circle; the others are the <code>border-radius</code> <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "max-zoom": ["Number", false, 8, "The highest zoom of the wheel and the keys"],
+        "min-zoom": ["Number", false, 1.5, "The lowest zoom of the wheel and the keys"],
+        "roundness": ["String", false, "'none'", "Roundness of the image"],
+        "size": ["Number", false, 180, "Width and height of the loupe in pixels"],
+        "src": ["String", true, "undefined", "Address of the image"],
+        "wheel": ["Boolean", false, false, "The mouse wheel over the image changes the zoom, instead of scrolling the page"],
+        "zoom-src": ["String", false, "undefined", "A larger file of the same image for the loupe, so it stays sharp. It is loaded when the loupe is first shown; until then the loupe enlarges <code>src</code>"]
+      },
+      "slots": {},
+      "events": {
+        "update:zoom": ["Number", "Emitted on updating the <code>v-model:zoom</code>, by the wheel or the + and - keys"]
+      },
+      "methods": {}
+    }
+  }
+}
