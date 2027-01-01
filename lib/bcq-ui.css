@@ -17480,6 +17480,33 @@ to
 }
 }
 
+.bc-secret
+{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  vertical-align: middle;
+}
+.bc-secret .bc-secret-value
+{
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bc-secret .bc-secret-masked
+{
+  white-space: nowrap;
+}
+.bc-secret .bc-secret-toggle,
+.bc-secret .bc-secret-copy
+{
+  flex-shrink: 0;
+}
+.bc-secret-monospace .bc-secret-value,
+.bc-secret-monospace .bc-secret-masked
+{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 .bc-shortcut-input .bc-shortcut-input-wrapper
 {
   border-style: solid;

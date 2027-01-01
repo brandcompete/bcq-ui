@@ -1,6 +1,6 @@
 # Becquerel UI 3.41.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 166 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 167 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -164,6 +164,7 @@ library to a project by hand; if a project doesn't have it, suggest creating one
 - [Relative Time](relative-time.md) `bc-relative-time`: The `relative-time` component shows a time relative to now: "3 minutes ago", "yesterday", "in 2 weeks", in any language the browser knows (`Intl.RelativeTimeFormat`, no date…
 - [Scroll Progress](scroll-progress.md) `bc-scroll-progress`: The `scroll-progress` component is a thin bar showing how far a page has been read: the whole window, a scroll container, or only one element such as an article between its intro…
 - [Scrollspy](scrollspy.md) `bc-scrollspy`: The `scrollspy` component is an "On this page" navigation: links to the sections of a page or scroll box, with the one being read highlighted as you scroll.
+- [Secret](secret.md) `bc-secret`: The `secret` UI component hides a sensitive value, such as an API key, an IBAN or a salary, until someone asks to see it.
 - [Skeleton Loader](skeleton-loader.md) `bc-skeleton-loader`: Loader showing skeleton view while data is being loaded to improve UX.
 - [Snackbar](snackbar.md) `bc-snackbar`: A lightweight message with an action button which briefly displays at the bottom or top of the screen, sent from anywhere in the app through the event bus.
 - [Sparklines](sparklines.md) `bc-sparklines`: The sparklines component draws a small, word-sized line chart of a series of numbers, for trends in stat cards, tables and dashboards; for pie, donut and bar charts with axes and…

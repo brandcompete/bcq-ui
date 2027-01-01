@@ -14945,6 +14945,162 @@
           ]
         },
         {
+          "name": "BcSecret",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcSecret"
+          },
+          "description": "The <code>secret</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">UI component</a> hides a sensitive value, such as an API key, an IBAN or a salary, until someone asks to see it. It can leave a few characters readable, hide itself again after a while and copy the value without showing it. A <code>value</code> given as text is still in the page's memory, so it is only safe from people looking at the screen; give a function instead, and the value is loaded only when it is revealed or copied.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/secret/",
+          "props": [
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'primary'",
+              "description": "The theme color of the buttons"
+            },
+            {
+              "name": "copyable",
+              "type": "boolean",
+              "default": "false",
+              "description": "Adds a <a href='https://bcq-ui.brandcompete.com/ui/copy-btn/'>copy button</a>, which copies the value without showing it"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "Disables the buttons"
+            },
+            {
+              "name": "hide-after",
+              "type": "number",
+              "default": "0",
+              "description": "Hides a shown value again after so many milliseconds; <code>0</code> leaves it"
+            },
+            {
+              "name": "icon-hide",
+              "type": "string",
+              "default": "'eye-off-outline'",
+              "description": "The icon of the button while the value is shown"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "<a href='https://bcq-ui.brandcompete.com/content/icon/'>Icon</a> provider"
+            },
+            {
+              "name": "icon-reveal",
+              "type": "string",
+              "default": "'eye-outline'",
+              "description": "The icon of the button while the value is hidden"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the buttons unusable without changing their look"
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "What the value is, e.g. <code>IBAN</code>: part of the buttons' names and tooltips (Show IBAN), so several on a page can be told apart"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over <code>{ reveal: 'Show {label}', hide: 'Hide {label}', copy: 'Copy {label}', copied: 'Copied', copyFailed: 'Copy failed', hidden: 'hidden', failed: 'The value could not be loaded', value: 'value' }</code>: <code>hidden</code> is read by screen readers in place of the dots, <code>value</code> stands in for a missing <code>label</code>"
+            },
+            {
+              "name": "mask-char",
+              "type": "string",
+              "default": "'•'",
+              "description": "The character the value is hidden with"
+            },
+            {
+              "name": "mask-length",
+              "type": "number",
+              "default": "8",
+              "description": "How many of them are shown: always the same number, so the mask doesn't tell how long the value is"
+            },
+            {
+              "name": "masked",
+              "type": "string",
+              "description": "Your own text while the value is hidden, e.g. <code>•••• 3000</code> sent by the server next to a <code>value</code> function"
+            },
+            {
+              "name": "monospace",
+              "type": "boolean",
+              "default": "false",
+              "description": "A monospaced font, for keys and tokens"
+            },
+            {
+              "name": "revealable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Turn it off for values that can only be copied"
+            },
+            {
+              "name": "revealed",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the value is shown"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "The size of the text and buttons: any <a href='https://bcq-ui.brandcompete.com/content/typography/'>font size</a>"
+            },
+            {
+              "name": "value",
+              "type": [
+                "string",
+                "number",
+                "(...args: any[]) => any"
+              ],
+              "description": "The value, or a function giving it (also as a Promise), called each time it is revealed or copied; a loaded value is forgotten when hidden. Another text value is hidden again; in a list whose rows are reused give components with a function a <code>:key</code>"
+            },
+            {
+              "name": "visible-end",
+              "type": "number",
+              "default": "0",
+              "description": "How many characters stay readable at the end. None do when they would be more than half of the value together with <code>visible-start</code>; not for functions, see <code>masked</code>"
+            },
+            {
+              "name": "visible-start",
+              "type": "number",
+              "default": "0",
+              "description": "How many characters stay readable at the beginning"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "copy",
+                "description": "The value was copied; none of the events carries it, so they are safe to log"
+              },
+              {
+                "name": "error",
+                "description": "The value function failed or gave nothing, or the browser refused to copy"
+              },
+              {
+                "name": "hide",
+                "description": "The value was hidden again, also by <code>hide-after</code>"
+              },
+              {
+                "name": "reveal",
+                "description": "The value is shown, e.g. to log who looked at it"
+              },
+              {
+                "name": "update:revealed",
+                "description": "The value was shown or hidden"
+              }
+            ]
+          }
+        },
+        {
           "name": "BcSegmentedControl",
           "source": {
             "module": "./src/bcq-ui/components/index.js",

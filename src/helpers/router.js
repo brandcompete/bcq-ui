@@ -110,6 +110,7 @@ const PageBcQrCode = () => import('../pages/ui/qr-code.vue')
 const PageBcRelativeTime = () => import('../pages/ui/relative-time.vue')
 const PageBcScrollProgress = () => import('../pages/ui/scroll-progress.vue')
 const PageBcScrollspy = () => import('../pages/ui/scrollspy.vue')
+const PageBcSecret = () => import('../pages/ui/secret.vue')
 const PageBcSkeletonLoader = () => import('../pages/ui/skeleton-loader.vue')
 const PageBcSnackbar = () => import('../pages/ui/snackbar.vue')
 const PageBcSparklines = () => import('../pages/ui/sparklines.vue')
@@ -1117,6 +1118,14 @@ const routes = [{
   icon: 'table-of-contents',
   name: 'PageBcScrollspy',
   meta: meta.scrollspy
+}, {
+  path: '/ui/secret',
+  component: PageBcSecret,
+  render: true,
+  category: 'ui',
+  icon: 'eye-off-outline',
+  name: 'PageBcSecret',
+  meta: meta.secret
 }, {
   path: '/ui/skeleton-loader',
   component: PageBcSkeletonLoader,

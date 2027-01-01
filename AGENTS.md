@@ -222,6 +222,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `schema-form.md`: `<bc-schema-form>`
 - `scroll-progress.md`: `<bc-scroll-progress>`
 - `scrollspy.md`: `<bc-scrollspy>`
+- `secret.md`: `<bc-secret>`, `secret/mask.js`
 - `segmented-control.md`: `<bc-segmented-control>`
 - `shortcut-input.md`: `<bc-shortcut-input>`
 - `signature-pad.md`: `<bc-signature-pad>`

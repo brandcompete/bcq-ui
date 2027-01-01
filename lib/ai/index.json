@@ -1156,6 +1156,20 @@
       "url": "https://bcq-ui.brandcompete.com/ui/scrollspy/"
     },
     {
+      "file": "secret.md",
+      "title": "Secret",
+      "category": "ui",
+      "tags": [
+        "data",
+        "text"
+      ],
+      "components": [
+        "bc-secret"
+      ],
+      "summary": "The `secret` UI component hides a sensitive value, such as an API key, an IBAN or a salary, until someone asks to see it.",
+      "url": "https://bcq-ui.brandcompete.com/ui/secret/"
+    },
+    {
       "file": "skeleton-loader.md",
       "title": "Skeleton Loader",
       "category": "ui",

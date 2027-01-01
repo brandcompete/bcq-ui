@@ -3612,6 +3612,44 @@ export interface BcScrollspyProps {
   /** @default true */
   smooth?: boolean
 }
+export interface BcSecretProps {
+  /** @default 'primary' */
+  color?: string
+  /** @default false */
+  copyable?: boolean
+  /** @default false */
+  disabled?: boolean
+  /** @default 0 */
+  hideAfter?: number
+  /** @default 'eye-off-outline' */
+  iconHide?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  /** @default 'eye-outline' */
+  iconReveal?: string
+  /** @default false */
+  inert?: boolean
+  label?: string
+  labels?: Record<string, any>
+  /** @default '•' */
+  maskChar?: string
+  /** @default 8 */
+  maskLength?: number
+  masked?: string
+  /** @default false */
+  monospace?: boolean
+  /** @default true */
+  revealable?: boolean
+  /** @default false */
+  revealed?: boolean
+  /** @default 'sm' */
+  size?: string
+  value?: string | number | ((...args: any[]) => any)
+  /** @default 0 */
+  visibleEnd?: number
+  /** @default 0 */
+  visibleStart?: number
+}
 export interface BcSegmentedControlProps {
   rules?: any[]
   /** @default 'blur' */
@@ -5247,6 +5285,7 @@ export interface BcqComponentDefaults {
   BcSchemaForm?: Partial<BcSchemaFormProps>
   BcScrollProgress?: Partial<BcScrollProgressProps>
   BcScrollspy?: Partial<BcScrollspyProps>
+  BcSecret?: Partial<BcSecretProps>
   BcSegmentedControl?: Partial<BcSegmentedControlProps>
   BcShortcutInput?: Partial<BcShortcutInputProps>
   BcSignaturePad?: Partial<BcSignaturePadProps>
@@ -5695,6 +5734,13 @@ declare module 'vue' {
     BcScrollspy: DefineComponent<BcScrollspyProps & {
       'onUpdate:active'?: (...args: any[]) => any
     }>
+    BcSecret: DefineComponent<BcSecretProps & {
+      onCopy?: (...args: any[]) => any
+      onError?: (...args: any[]) => any
+      onHide?: (...args: any[]) => any
+      onReveal?: (...args: any[]) => any
+      'onUpdate:revealed'?: (...args: any[]) => any
+    }>
     BcSegmentedControl: DefineComponent<BcSegmentedControlProps & {
       onChange?: (...args: any[]) => any
       'onUpdate:value'?: (...args: any[]) => any
@@ -5994,6 +6040,7 @@ export declare const BcRelativeTime: GlobalComponents['BcRelativeTime']
 export declare const BcSchemaForm: GlobalComponents['BcSchemaForm']
 export declare const BcScrollProgress: GlobalComponents['BcScrollProgress']
 export declare const BcScrollspy: GlobalComponents['BcScrollspy']
+export declare const BcSecret: GlobalComponents['BcSecret']
 export declare const BcSegmentedControl: GlobalComponents['BcSegmentedControl']
 export declare const BcShortcutInput: GlobalComponents['BcShortcutInput']
 export declare const BcSignaturePad: GlobalComponents['BcSignaturePad']
