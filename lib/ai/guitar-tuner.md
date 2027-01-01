@@ -22,7 +22,7 @@ The `guitar-tuner` [UI component](https://bcq-ui.brandcompete.com/ui/) plays the
 | `icon-stop` | String |  | 'stop' | The icon of that button while it plays |
 | `inert` | Boolean |  | false | Makes the tuner unusable without changing its look |
 | `interval` | Number |  | 3000 | The milliseconds from one pluck of a repeated string to the next (at least 500) |
-| `labels` | Object |  | {} | Texts merged over `{ tuner: 'Guitar tuner', preset: 'Tuning', reference: 'A4', repeat: 'Repeat', all: 'Play all strings', stop: 'Stop', strings: 'Strings', string: 'String {string}, {note}, {frequency} Hz', offset: 'semitones from standard: {offset}', presets: {} }`; `presets` holds other names for presets by their value, e.g. `{ standard: 'Standard-Stimmung' }` |
+| `labels` | Object |  | {} | Texts merged over `{ tuner: 'Guitar tuner', preset: 'Tuning', reference: 'A4 (Hz)', repeat: 'Repeat', all: 'Play all strings', stop: 'Stop', strings: 'Strings', string: 'String {string}, {note}, {frequency} Hz', offset: 'semitones from standard: {offset}', presets: {} }`; `presets` holds other names for presets by their value, e.g. `{ standard: 'Standard-Stimmung' }` |
 | `left-handed` | Boolean |  | false | Shows the lowest string on the right |
 | `presets` | Array |  | undefined | The tunings to choose from: names of built-in ones and your own as `{ value, label, tuning }`, the tuning from the lowest string with octaves, e.g. `C2 G2 C3 F3 C4 E4` (without octaves they are guessed). With `offsets: false` the distances from a guitar's standard tuning aren't shown. By default all built-in ones |
 | `size` | String |  | 'sm' | The size of the controls: any [font size](https://bcq-ui.brandcompete.com/content/typography/) |

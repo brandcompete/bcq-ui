@@ -8790,7 +8790,7 @@
               "name": "labels",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "Texts merged over <code>{ tuner: 'Guitar tuner', preset: 'Tuning', reference: 'A4', repeat: 'Repeat', all: 'Play all strings', stop: 'Stop', strings: 'Strings', string: 'String {string}, {note}, {frequency} Hz', offset: 'semitones from standard: {offset}', presets: {} }</code>; <code>presets</code> holds other names for presets by their value, e.g. <code>{ standard: 'Standard-Stimmung' }</code>"
+              "description": "Texts merged over <code>{ tuner: 'Guitar tuner', preset: 'Tuning', reference: 'A4 (Hz)', repeat: 'Repeat', all: 'Play all strings', stop: 'Stop', strings: 'Strings', string: 'String {string}, {note}, {frequency} Hz', offset: 'semitones from standard: {offset}', presets: {} }</code>; <code>presets</code> holds other names for presets by their value, e.g. <code>{ standard: 'Standard-Stimmung' }</code>"
             },
             {
               "name": "left-handed",

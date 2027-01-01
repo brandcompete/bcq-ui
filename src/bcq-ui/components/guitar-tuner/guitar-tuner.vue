@@ -3,12 +3,12 @@
     <bc-container v-if="hasCounts" :class="[`${baseCss}-counts`, 'mb-3', 'text-center']">
       <bc-segmented-control :value="strings.length" :items="countItems" :label="currentLabels.strings" block :color="color" :size="size" :disabled="disabled" @update:value="setCount" />
     </bc-container>
-    <bc-container v-if="hasFields" :class="[`${baseCss}-fields`, 'flex', 'flex-wrap', 'gap-3', 'mb-3']">
+    <bc-container v-if="hasFields" :class="[`${baseCss}-fields`, 'flex', 'flex-wrap', 'justify-content-center', 'gap-3', 'mb-3']">
       <bc-container v-if="controls.includes('preset')" :class="[`${baseCss}-preset`]">
         <bc-dropdown :value="[activePreset.value]" :items="presetItems" :label="currentLabels.preset" :icon="iconPreset" :icon-provider="iconProvider" :size="size" :visible-items="Math.min(presetItems.length, MAX_VISIBLE_PRESETS)" :disabled="disabled" @update:value="setPreset($event[0])" />
       </bc-container>
       <bc-container v-if="controls.includes('reference')" :class="[`${baseCss}-reference`]">
-        <bc-number-field :value="currentReference" :label="currentLabels.reference" :min="REFERENCE_MIN" :max="REFERENCE_MAX" suffix="Hz" :size="size" :disabled="disabled" @update:value="setReference" />
+        <bc-number-field :value="currentReference" :label="currentLabels.reference" :min="REFERENCE_MIN" :max="REFERENCE_MAX" controls="split" x-align="center" :size="size" :disabled="disabled" @update:value="setReference" />
       </bc-container>
     </bc-container>
     <bc-container role="group" :aria-label="stringsLabel" :class="[`${baseCss}-strings`, strings.length > 9 ? `${baseCss}-strings-many` : null, 'flex', 'flex-wrap', 'justify-content-center']">
@@ -50,7 +50,8 @@ import { fromStandard, openPitches, splitTuning } from '../../utils/tuning.js'
 const DEFAULT_LABELS = {
   tuner: 'Guitar tuner',
   preset: 'Tuning',
-  reference: 'A4',
+  // the unit is here, not in the field, where it would push the number out of the middle
+  reference: 'A4 (Hz)',
   repeat: 'Repeat',
   all: 'Play all strings',
   stop: 'Stop',
@@ -415,7 +416,7 @@ export default {
 
 .bc-guitar-tuner .bc-guitar-tuner-reference
 {
-  flex: 0 1 140px;
+  flex: 0 1 180px;
 }
 
 .bc-guitar-tuner .bc-guitar-tuner-string
