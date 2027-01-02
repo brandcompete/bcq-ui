@@ -211,6 +211,21 @@ export interface BcqApi {
  */
 export declare function createBcqApi (app: App): BcqApi
 
+/**
+ * `this.$bcq` for the Composition API. Call it at the top of `<script setup>` or in `setup()`:
+ *
+ * import { useBcq } from '@martin.ivanov.brandcompete/bcq-ui'
+ * const bcq = useBcq()
+ * bcq.snackbar('Saved')
+ */
+export declare function useBcq (): BcqApi
+
+/**
+ * `this.$emitter`, the event bus, for the Composition API. Call it at the top of `<script setup>` or in `setup()`,
+ * and remove your own listeners in `onUnmounted()`.
+ */
+export declare function useEmitter (): Emitter
+
 declare module 'vue' {
   interface ComponentCustomProperties {
     /** One-line calls for the app-wide components: `this.$bcq.snackbar('Saved')`, `await this.$bcq.confirm('Delete?')` */

@@ -4,7 +4,7 @@
     <p :class="['mb-4', 'text-sm', 'page-description']">Becquerel UI is installed by creating a project with our
       <a :class="['underline']" href="https://www.npmjs.com/package/create-becquerel" target="_blank">interactive cli</a>,
       which scaffolds a Vue 3 + Vite project, or a <router-link :class="['underline']" to="/getting-started/ssr-and-nuxt">Nuxt</router-link> one with server-side rendering, with Becquerel UI already installed and configured. It asks for the project name, theme (dark/light),
-      language (js/ts), and whether to add <code>vue-router</code>, <code>axios</code> + <code>vue-axios</code> and <code>pinia</code>,
+      language (js/ts), API style (options/composition), and whether to add <code>vue-router</code>, <code>axios</code> + <code>vue-axios</code> and <code>pinia</code>,
       and whether to import only the components you use (the default, for a smaller bundle).</p>
     <bc-terminal title="Create a project" :lines="terminals.cli" typing :class="['mb-4']" />
     <bc-terminal title="Full demo of the CLI" :lines="terminals.cliSession" :line-delay="250" height="22rem" typing :class="['mb-4']" />

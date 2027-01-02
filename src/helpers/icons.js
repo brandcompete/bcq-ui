@@ -110,6 +110,12 @@ const icons = {
   arrowRight: 'arrow-right',
   newRelease: 'new-box',
   package: 'package-variant',
+  apiStyle: 'code-braces',
+  // the tabs of the code samples
+  codeApis: {
+    options: 'code-braces',
+    composition: 'function-variant'
+  },
   javascript: 'language-javascript',
   typescript: 'language-typescript',
   css: 'language-css3',

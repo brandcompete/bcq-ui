@@ -156,10 +156,11 @@ export default {
       return { copy, copied, failed }
     },
     currentQuery () {
-      return this.query.trim()
+      // null from a cleared text field
+      return (this.query || '').trim()
     },
     found () {
-      return search(this.data, { query: this.query, sortKeys: this.sortKeys })
+      return search(this.data, { query: this.currentQuery, sortKeys: this.sortKeys })
     },
     rows () {
       const depth = this.depth === null ? this.expandDepth : this.depth

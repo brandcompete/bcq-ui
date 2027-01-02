@@ -20,7 +20,7 @@
 * bc-lightbox: new component, a fullscreen image gallery with swiping, zoom (pinch, double tap, wheel, keyboard), an optional loupe, thumbnails, captions and download; a slot for videos and other content
 * bc-lazy-image: images larger than the screen or partly cut off now load too, a changed src loads again (also in bc-avatar), and the spinner stays until the image is there. Images start loading 200px before they are visible (options); width alone keeps the aspect-ratio. New: alt
 * bc-ambient-image: its blurred background no longer loads the image before it is scrolled into view. New: alt
-* bc-carousel: cancelSwipe() gives up a swipe that has begun
+* bc-carousel: cancelSwipe() gives up a swipe that has begun; auto-height (also in swipeable bc-tabs) no longer causes "ResizeObserver loop" notices
 * bc-layout: an expanded sidebar's toggle is now an X (close) icon; the hidden backdrop of the floating sidebars no longer keeps components on the page from stopping the page's scrolling on touch screens
 * bc-chart, bc-sparklines: exported PNG and SVG files have the theme's background, so charts from the dark theme stay visible on a white page; pass 'transparent' as the background for the former look. Narrow bar, line and area charts leave out labels instead of cutting them to a letter or two
 * bc-schema-form: the focus also goes to fields like bc-weekly-hours when their closed section opens on an error, reset keeps the defaults of a schema set later, and when with only a field counts objects without values as empty
@@ -35,6 +35,8 @@
 * bc-audio-player, bc-video-player: no more errors when they are removed while playing
 * v-tooltip: a hidden tooltip on the right no longer makes the page wider; on phones left and right ones show on top
 * Utility classes: the responsive ones also exist with xxl: (from 1400px)
+* Composition API: useBcq() and useEmitter() return this.$bcq and this.$emitter in script setup
+* create-becquerel 1.8.0: new projects can use the Composition API (an API style question, or --api composition); the Options API stays the default
 
 ## [3.40.0] - 2026-12-28
 

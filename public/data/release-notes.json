@@ -86,7 +86,7 @@
       },
       {
         "title": "bc-carousel",
-        "text": "cancelSwipe() gives up a swipe that has begun"
+        "text": "cancelSwipe() gives up a swipe that has begun; auto-height (also in swipeable bc-tabs) no longer causes \"ResizeObserver loop\" notices"
       },
       {
         "title": "bc-layout",
@@ -143,6 +143,14 @@
       {
         "title": "Utility classes",
         "text": "the responsive ones also exist with xxl: (from 1400px)"
+      },
+      {
+        "title": "Composition API",
+        "text": "useBcq() and useEmitter() return this.$bcq and this.$emitter in script setup"
+      },
+      {
+        "title": "create-becquerel 1.8.0",
+        "text": "new projects can use the Composition API (an API style question, or --api composition); the Options API stays the default"
       }
     ]
   },

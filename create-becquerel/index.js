@@ -19,6 +19,7 @@ const RENAMED_TEMPLATE_FILES = { _gitignore: '.gitignore' }
 // Optional features, applied on top of the base template: the files in overlays/<name>/ are copied over the project,
 // `dependencies` are added to its package.json and `edits` ([find, replace] pairs) are applied to its files.
 // An edit whose `find` text is missing throws, so changes to the template that break a feature don't go unnoticed.
+// `composition` holds what differs in a Composition API project (see featureFor()).
 const OVERLAYS_DIR = fileURLToPath(new URL('./overlays', import.meta.url))
 // Anchor comments in the starter page (hello-world.vue, index.vue with Nuxt): features insert their lines before them,
 // then the CLI removes them (see removeAnchorLines()).
@@ -61,6 +62,14 @@ const FEATURES = [
         ['the starter page, rendered in the main slot of\n  `<bc-layout>` in `src/App.vue`.', 'the starter page (route `/`). vue-router renders\n  the current page in the main slot of `<bc-layout>` (`<router-view />` in `src/App.vue`).'],
         agentsLine('Routes are in `src/router/index.js`: register every new page there and link with `<router-link>` or\n  `this.$router.push()`.')
       ]
+    },
+    composition: {
+      edits: {
+        'src/App.vue': [
+          ['<template v-slot:main><page-hello-world /></template>', '<template v-slot:main><router-view /></template>'],
+          ["import PageHelloWorld from './pages/hello-world.vue'\n", '']
+        ]
+      }
     }
   },
   {
@@ -98,6 +107,22 @@ const FEATURES = [
       'AGENTS.md': [
         agentsLine('HTTP requests: `this.axios` or `this.$http` (axios + vue-axios, installed in `src/main.js`). Becquerel UI\n  components never fetch anything themselves: load the data and pass it in (props such as `items`, or the\n  Promise-returning ones such as `load-items`).')
       ]
+    },
+    // vue-axios only adds this.axios, which <script setup> can't reach: a module with an axios instance instead
+    composition: {
+      message: 'Add axios?',
+      dependencies: { axios: '^1.21.1' },
+      overlay: { from: 'axios-composition', to: '.' },
+      edits: {
+        'src/main.js': [],
+        'vite.config.js': [],
+        'src/pages/hello-world.vue': [
+          installedLine('<span :class="[\'font-semibold\']">axios</span>: make HTTP requests with the <code>http</code> instance from <code>src/http.js</code>')
+        ],
+        'AGENTS.md': [
+          agentsLine('HTTP requests: import the axios instance `http` from `src/http.js`. Becquerel UI components never fetch\n  anything themselves: load the data and pass it in (props such as `items`, or the Promise-returning ones such as\n  `load-items`).')
+        ]
+      }
     }
   },
   {
@@ -120,6 +145,16 @@ const FEATURES = [
       'AGENTS.md': [
         agentsLine('State shared between pages goes into Pinia stores in `src/stores/` (`src/stores/counter.js` is an example,\n  used by `src/components/pinia-counter.vue`).')
       ]
+    },
+    composition: {
+      overlay: { from: 'pinia-composition', to: '.' },
+      edits: {
+        'src/pages/hello-world.vue': [
+          installedLine('<span :class="[\'font-semibold\']">Pinia</span>: stores in <code>src/stores/</code>, see the counter example below'),
+          [EXAMPLES_ANCHOR, `<pinia-counter />\n    ${EXAMPLES_ANCHOR}`],
+          ["bcq-ui'\n\nconst bcq", "bcq-ui'\nimport PiniaCounter from '../components/pinia-counter.vue'\n\nconst bcq"]
+        ]
+      }
     }
   },
   // last: the other features insert their lines before app.use(BcqUi), which this one removes
@@ -169,6 +204,16 @@ const NUXT_FEATURES = [
       'AGENTS.md': [
         agentsLine('axios: `this.$axios` in components, `useNuxtApp().$axios` elsewhere (`app/plugins/axios.js`). Use it for requests\n  after user actions; for a page\'s own data wrap it, `useAsyncData(\'users\', () => $axios.get(url).then(({ data }) => data))`,\n  or it is requested twice, on the server and again in the browser.')
       ]
+    },
+    composition: {
+      edits: {
+        'app/pages/index.vue': [
+          installedLine('<span :class="[\'font-semibold\']">axios</span>: make HTTP requests with <code>const { $axios } = useNuxtApp()</code> in any component, set up in <code>app/plugins/axios.js</code>')
+        ],
+        'AGENTS.md': [
+          agentsLine('axios: `const { $axios } = useNuxtApp()` (`app/plugins/axios.js`). Use it for requests after user actions; for a\n  page\'s own data wrap it, `useAsyncData(\'users\', () => $axios.get(url).then(({ data }) => data))`, or it is\n  requested twice, on the server and again in the browser.')
+        ]
+      }
     }
   },
   {
@@ -195,6 +240,9 @@ const NUXT_FEATURES = [
       'AGENTS.md': [
         agentsLine('State shared between pages goes into Pinia stores in `app/stores/` (`app/stores/counter.js` is an example,\n  used by `app/components/pinia-counter.vue`).')
       ]
+    },
+    composition: {
+      overlay: { from: 'pinia-composition/src', to: 'app' }
     }
   },
   {
@@ -232,12 +280,15 @@ const PROJECTS = {
     page: 'src/pages/hello-world.vue',
     title: ['index.html', '<title>Becquerel App</title>', (name) => `<title>${name}</title>`],
     pageTag: '<router-view />',
+    setup: 'src/main.js',
     features: FEATURES,
+    // the app's script in a Composition API project, by theme
+    compositionApp: (dark) => `import { ref } from 'vue'\nimport PageHelloWorld from './pages/hello-world.vue'\n\nconst dark = ref(${dark})`,
     typescript: {
       overlay: 'typescript',
       types: 'src/env.d.ts',
       check: 'vue-tsc --noEmit',
-      renamed: ['src/main.js', 'vite.config.js', 'src/router/index.js', 'src/stores/counter.js']
+      renamed: ['src/main.js', 'vite.config.js', 'src/router/index.js', 'src/stores/counter.js', 'src/http.js']
     }
   },
   nuxt: {
@@ -247,7 +298,10 @@ const PROJECTS = {
     page: 'app/pages/index.vue',
     title: ['nuxt.config.js', "title: 'Becquerel App'", (name) => `title: '${name}'`],
     pageTag: '<NuxtPage />',
+    setup: 'app/plugins/bcq-ui.js',
     features: NUXT_FEATURES,
+    // ref() is one of Nuxt's own auto-imports
+    compositionApp: (dark) => `const dark = ref(${dark})`,
     typescript: {
       overlay: 'typescript-nuxt',
       types: 'app/types/bcq-ui.d.ts',
@@ -369,6 +423,7 @@ Options:
                    or "none" for no <bc-layout> (default: header,left)
   --ts             TypeScript project, without asking
   --js             JavaScript project, without asking (default)
+  --api <style>    "options" or "composition": the API style of the components, without asking (default: options)
   --nuxt           Nuxt project (server-side rendering) instead of Vite, without asking; vue-router is always
                    part of it, so --router and --no-router don't apply
   --no-nuxt        Vue 3 + Vite project, without asking (default)
@@ -400,6 +455,7 @@ function parseCliArgs () {
       git: { type: 'boolean' },
       'no-git': { type: 'boolean' },
       theme: { type: 'string' },
+      api: { type: 'string' },
       layout: { type: 'string' },
       nuxt: { type: 'boolean' },
       'no-nuxt': { type: 'boolean' },
@@ -417,6 +473,7 @@ function parseCliArgs () {
     install: values['no-install'] ? false : values.install,
     git: values['no-git'] ? false : values.git,
     theme: values.theme === undefined ? undefined : values.theme.trim().toLowerCase(),
+    api: values.api === undefined ? undefined : values.api.trim().toLowerCase(),
     // the raw --layout value, checked by parseLayout() in main()
     layout: values.layout,
     // true (--nuxt), false (--no-nuxt) or undefined (ask)
@@ -457,6 +514,7 @@ function toProjectName (name) {
 }
 
 const THEMES = ['dark', 'light']
+const API_STYLES = ['options', 'composition']
 const INVALID_NAME = 'Please use letters or digits, e.g. my-app'
 
 // removes the lines that hold only an anchor comment (they're for the CLI, not for the new project)
@@ -527,6 +585,67 @@ function applyFeature (root, feature, pkg) {
   applyEdits(root, feature.edits || {}, `Feature "${feature.name}"`)
 }
 
+// a feature as the chosen API style needs it: `composition` replaces its parts, the edits file by file
+function featureFor (feature, composition) {
+  const own = composition && feature.composition
+  return own ? { ...feature, ...own, edits: { ...feature.edits, ...own.edits } } : feature
+}
+
+// Composition API, before the features: the templates are the same, only the scripts are replaced, and $bcq comes from
+// useBcq() (see finishComposition() for the texts features still edit)
+const COMPOSITION_PAGE = `import { useBcq } from '@martin.ivanov.brandcompete/bcq-ui'
+
+const bcq = useBcq()
+
+// confirm() resolves true or false once the user answers
+async function askToDelete () {
+  const confirmed = await bcq.confirm({ title: 'Delete the draft?', message: 'This cannot be undone.', confirmLabel: 'Delete', color: 'danger' })
+  bcq.notify({ text: confirmed ? 'The draft was deleted.' : 'Nothing was deleted.', color: confirmed ? 'danger' : 'secondary' })
+}`
+
+function convertToComposition (root, project, dark) {
+  for (const [file, script] of [[project.app, project.compositionApp(dark)], [project.page, COMPOSITION_PAGE]]) {
+    const path = join(root, file)
+    const content = readFileSync(path, 'utf8')
+    const block = /<script>\n[\s\S]*<\/script>/
+    if (!block.test(content)) {
+      throw new Error(`Composition API: no <script> block found in ${file}`)
+    }
+    writeFileSync(path, content.replace(block, () => `<script setup>\n${script}\n</script>`))
+  }
+  applyEdits(root, {
+    [project.app]: [
+      ['they show what this.$bcq asks for', 'they show what useBcq() asks for']
+    ],
+    [project.page]: [
+      ['<code>this.$bcq</code>', '<code>useBcq()</code>'],
+      ['@click="$bcq.snackbar(', '@click="bcq.snackbar(']
+    ]
+  }, 'Composition API')
+}
+
+// after everything else, as the features and TypeScript look for the original sentences: no `this` in the setup's
+// comments, AGENTS.md and README.md
+function finishComposition (root, project, typescript) {
+  const setup = typescript ? project.setup.replace(/\.js$/, '.ts') : project.setup
+  for (const file of [setup, 'AGENTS.md', 'README.md']) {
+    const path = join(root, file)
+    writeFileSync(path, readFileSync(path, 'utf8')
+      .replaceAll('this.$router.push()', 'useRouter().push()')
+      .replaceAll('this.$', '$')
+      .replaceAll('`dark` data property', '`dark` ref')
+      .replaceAll('only in `mounted` or event handlers', 'only in `onMounted()` or event handlers'))
+  }
+  applyEdits(root, {
+    'AGENTS.md': [
+      ['- Components use the Options API, like the starter files; match the existing code.\n', `- Components use the Composition API with \`<script setup${typescript ? ' lang="ts"' : ''}>\`, like the starter files; match the existing code.
+  The library's docs and examples use the Options API: their templates work as they are, their scripts have to be
+  translated. \`useBcq()\` and \`useEmitter()\` (imported from \`@martin.ivanov.brandcompete/bcq-ui\`, called at the top of
+  \`<script setup>\`) return what the docs call \`this.$bcq\` and \`this.$emitter\`.\n`]
+    ]
+  }, 'Composition API')
+}
+
 // TypeScript is applied last, after the features: it converts whatever the project ended up with.
 // The project's typescript.renamed files go from .js to .ts when they exist (mentions of their paths are updated too).
 // TypeScript 7 (the native compiler) has no JS API, which vue-tsc 3 needs, so stay on 6.x until vue-tsc supports 7
@@ -544,7 +663,7 @@ function listFiles (dir) {
   })
 }
 
-function convertToTypeScript (root, project, pkg) {
+function convertToTypeScript (root, project, pkg, composition) {
   // tsconfig.json and the types of this.$emitter; tsconfig.json replaces the template's jsconfig.json
   copyDir(join(OVERLAYS_DIR, project.typescript.overlay), root)
   rmSync(join(root, 'jsconfig.json'), { force: true })
@@ -586,6 +705,9 @@ function convertToTypeScript (root, project, pkg) {
         .replace('}\n</script>', '})\n</script>')
         .replace("from 'vue'\nexport default", "from 'vue'\n\nexport default")
     }
+    if (path.endsWith('.vue')) {
+      content = content.replace('<script setup>\n', '<script setup lang="ts">\n')
+    }
     if (content !== original) {
       writeFileSync(path, content)
     }
@@ -596,7 +718,8 @@ function convertToTypeScript (root, project, pkg) {
       installedLine('<span :class="[\'font-semibold\']">TypeScript</span>: types are checked by <code>vue-tsc</code> when you build, settings in <code>tsconfig.json</code>')
     ],
     'AGENTS.md': [
-      ['- Components use the Options API, like the starter files;', '- Components use the Options API in `<script lang="ts">` with `defineComponent()`, like the starter files;'],
+      // the Composition API's sentence: finishComposition()
+      ...(composition ? [] : [['- Components use the Options API, like the starter files;', '- Components use the Options API in `<script lang="ts">` with `defineComponent()`, like the starter files;']]),
       agentsLine(`TypeScript: the build runs \`${project.typescript.check}\` first, so type errors fail it. \`this.$emitter\` is typed in\n  \`${project.typescript.types}\`; settings are in \`tsconfig.json\`.`)
     ]
   }, 'TypeScript')
@@ -760,9 +883,29 @@ async function main () {
       : false
   }
 
-  // 7. optional features (non-interactive: only the ones passed as flags)
+  // 7. Options or Composition API
+  let api = args.api
+  if (api !== undefined && !API_STYLES.includes(api)) {
+    p.cancel(`Unknown API style "${args.api}". Use ${API_STYLES.map((name) => `--api ${name}`).join(' or ')}.`)
+    process.exit(1)
+  }
+  if (api === undefined) {
+    api = interactive
+      ? cancelled(await p.select({
+        message: 'API style:',
+        initialValue: 'options',
+        options: [
+          { value: 'options', label: 'Options API', hint: 'as in the Becquerel UI docs' },
+          { value: 'composition', label: 'Composition API', hint: '<script setup>' }
+        ]
+      }))
+      : 'options'
+  }
+  const composition = api === 'composition'
+
+  // 8. optional features (non-interactive: only the ones passed as flags)
   const features = []
-  for (const feature of project.features) {
+  for (const feature of project.features.map((item) => featureFor(item, composition))) {
     let enabled = args.features[feature.name]
     if (enabled === undefined) {
       enabled = interactive
@@ -774,7 +917,13 @@ async function main () {
     }
   }
 
-  // 8. install now?
+  // Nuxt's build on Node 20 leaves out a file one of axios's dependencies needs (Node 20.19 loads its "module-sync"
+  // export, the file tracer expects that only from Node 22 on): every page of the built app would be an error 500
+  if (nuxt && features.some(({ name }) => name === 'axios') && Number(process.versions.node.split('.')[0]) < 22) {
+    p.log.warn('axios in a built Nuxt app needs Node.js 22 or later: built with Node.js 20, its server fails to start pages. The dev server works.')
+  }
+
+  // 9. install now?
   let install = args.install
   if (install === undefined) {
     install = interactive
@@ -782,7 +931,7 @@ async function main () {
       : false
   }
 
-  // 9. git repository? (non-interactive: only with --git; no question when it can't be done)
+  // 10. git repository? (non-interactive: only with --git; no question when it can't be done)
   let git = args.git
   if (git !== false) {
     const possible = canInitGit(root)
@@ -795,7 +944,7 @@ async function main () {
     git = Boolean(git) && possible
   }
 
-  // 10. copy the template, apply the features, the layout (and TypeScript)
+  // 11. copy the template, apply the API style, the features, the layout (and TypeScript)
   copyDir(project.templateDir, root)
   const pkgPath = join(root, 'package.json')
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'))
@@ -812,12 +961,18 @@ async function main () {
       ['`npm run dev` starts the dev server, `npm run build` builds', `\`${commands.dev}\` starts the dev server, \`${commands.build}\` builds`]
     ]
   }, 'Project name and theme')
+  if (composition) {
+    convertToComposition(root, project, theme === 'dark')
+  }
   for (const feature of features) {
     applyFeature(root, feature, pkg)
   }
   applyLayout(root, project, layout, projectName)
   if (typescript) {
-    convertToTypeScript(root, project, pkg)
+    convertToTypeScript(root, project, pkg, composition)
+  }
+  if (composition) {
+    finishComposition(root, project, typescript)
   }
   removeAnchorLines(root, project)
   pkg.dependencies = sortKeys(pkg.dependencies)
@@ -825,10 +980,10 @@ async function main () {
     pkg.devDependencies = sortKeys(pkg.devDependencies)
   }
   writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`)
-  const extras = [typescript ? 'TypeScript' : null, ...features.map(({ name }) => name)].filter(Boolean)
+  const extras = [typescript ? 'TypeScript' : null, composition ? 'Composition API' : null, ...features.map(({ name }) => name)].filter(Boolean)
   p.log.success(`${project.label} project created in ${root}${extras.length ? ` (with ${extras.join(', ')})` : ''}`)
 
-  // 11. install
+  // 12. install
   let installed = false
   if (install) {
     p.log.step(`Running ${commands.install}...`)
@@ -844,7 +999,7 @@ async function main () {
     }
   }
 
-  // 12. git init, after the install (.gitignore already leaves out node_modules and dist); only init, no commit: a
+  // 13. git init, after the install (.gitignore already leaves out node_modules and dist); only init, no commit: a
   // commit fails without user.name/user.email, and many want to make the first one themselves
   if (git) {
     const result = spawnSync('git', ['init'], { cwd: root, stdio: 'ignore' })
@@ -855,7 +1010,7 @@ async function main () {
     }
   }
 
-  // 13. next steps
+  // 14. next steps
   const steps = []
   if (!inCurrentDir) {
     const cdPath = relative(process.cwd(), root)

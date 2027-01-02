@@ -12,3 +12,15 @@
   <!-- $bcq.alert(), confirm() and prompt(); appearance="macos" for the macOS alert look -->
   <bc-confirm-dialog appearance="default" :labels="{ confirm: 'OK', cancel: 'Cancel' }" />
 </bc-app>
+
+<!-- Composition API: useBcq() returns the same object; call it at the top, not in a handler or after an await -->
+<script setup>
+import { useBcq } from '@martin.ivanov.brandcompete/bcq-ui'
+
+const bcq = useBcq()
+const remove = async () => {
+  if (await bcq.confirm('Delete this file?')) {
+    bcq.snackbar('Deleted')
+  }
+}
+</script>

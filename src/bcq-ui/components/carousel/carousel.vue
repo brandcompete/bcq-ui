@@ -449,8 +449,9 @@ export default {
           return
         }
         if (!this.heightObserver) {
+          // in the next frame: a resize from within the observer is reported as a "ResizeObserver loop" error
           this.heightObserver = new ResizeObserver(() => {
-            this.measureHeight()
+            requestAnimationFrame(() => this.measureHeight())
           })
         }
         this.heightObserver.observe(element)

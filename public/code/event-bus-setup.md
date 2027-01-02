@@ -10,6 +10,15 @@ app.use(BcqUi)
 // create it yourself, so this.$emitter also exists for your code before that
 app.config.globalProperties.$emitter = createEmitter()
 
+// Composition API: the same bus in <script setup>
+import { onUnmounted } from 'vue'
+import { useEmitter } from '@martin.ivanov.brandcompete/bcq-ui'
+
+const emitter = useEmitter()
+const onSaved = data => console.log(data)
+emitter.on('my-app:saved', onSaved)
+onUnmounted(() => emitter.off('my-app:saved', onSaved))
+
 // TypeScript: type this.$emitter, e.g. in src/env.d.ts
 import type { Emitter } from '@martin.ivanov.brandcompete/bcq-ui'
 

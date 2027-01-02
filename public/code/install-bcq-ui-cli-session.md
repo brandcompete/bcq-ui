@@ -11,6 +11,8 @@ $ npm create becquerel@latest
 │  Header, Left sidebar
 ◇  Language:
 │  JavaScript
+◇  API style:
+│  Options API
 ◇  Add vue-router?
 │  Yes
 ◇  Add axios + vue-axios?

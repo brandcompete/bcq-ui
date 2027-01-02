@@ -14,7 +14,10 @@
         <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
           <bc-dropdown :visible-items="config.language.length" :items="mapToDropdownArray(config.language)" v-model:value="formData.language" labels-uppercase label="Language" :icon="$icons[formData.language[0]]" />
         </bc-grid-col>
-        <bc-grid-col :xl="12" :lg="12" :md="12" :sm="12" :xs="12" :class="['p-1']">
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
+          <bc-dropdown :visible-items="config.api.length" :items="config.api" v-model:value="formData.api" labels-uppercase label="API Style" :icon="$icons.apiStyle" />
+        </bc-grid-col>
+        <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
           <bc-dropdown multiple :visible-items="config.layout.length" :items="config.layout" v-model:value="formData.layout" labels-uppercase label="Layout" :icon="$icons.layout" />
         </bc-grid-col>
         <!-- the options that are on by default first (a fixed order: a box must not move when it is clicked) -->
@@ -23,7 +26,7 @@
           <bc-checkbox :checked="formData.nuxt || formData.router" :disabled="formData.nuxt" :label="formData.nuxt ? 'Vue Router (included in Nuxt)' : 'Add Vue Router'" @update:checked="checked => { formData.router = checked }" />
         </bc-grid-col>
         <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
-          <bc-checkbox v-model:checked="formData.axios" :label="formData.nuxt ? 'Add Axios HTTP client' : 'Add Axios and Vue Axios HTTP client'" />
+          <bc-checkbox v-model:checked="formData.axios" :label="formData.nuxt || formData.api[0] === 'composition' ? 'Add Axios HTTP client' : 'Add Axios and Vue Axios HTTP client'" />
         </bc-grid-col>
         <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12" :class="['p-1']">
           <bc-checkbox v-model:checked="formData.pinia" label="Add Pinia" />
@@ -77,6 +80,9 @@ export default {
         language: [
           'javascript'
         ],
+        api: [
+          'options'
+        ],
         // the <bc-layout> areas (--layout); none: no layout
         layout: [
           'header',
@@ -104,6 +110,7 @@ export default {
         `--theme ${formData.theme}`,
         `--layout ${formData.layout.length ? this.config.layout.map(area => area.value).filter(area => formData.layout.includes(area)).join(',') : 'none'}`,
         formData.language[0] === 'typescript' ? '--ts' : '--js',
+        `--api ${formData.api[0]}`,
         // without a flag for each question the command would ask it
         ...(formData.nuxt ? ['--nuxt'] : ['--no-nuxt', formData.router ? '--router' : '--no-router']),
         formData.axios ? '--axios' : '--no-axios',
@@ -136,6 +143,10 @@ export default {
           language: [
             'javascript',
             'typescript'
+          ],
+          api: [
+            { value: 'options', label: 'Options API' },
+            { value: 'composition', label: 'Composition API' }
           ],
           layout: [
             { value: 'header', label: 'Header' },

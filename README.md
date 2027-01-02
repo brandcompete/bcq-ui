@@ -12,7 +12,7 @@ https://bcq-ui.brandcompete.com/
 
 ## Creating a new project with BCQ
 
-BCQ UI is installed by creating a project with [create-becquerel](https://www.npmjs.com/package/create-becquerel). It scaffolds a Vue 3 + Vite project (or a Nuxt one, with `--nuxt`) with BCQ UI already installed and configured. It asks for the project name, theme (dark/light), JavaScript or TypeScript, and whether to add vue-router, axios + vue-axios and Pinia. `my-app` is the project folder; leave it out to be asked for a name.
+BCQ UI is installed by creating a project with [create-becquerel](https://www.npmjs.com/package/create-becquerel). It scaffolds a Vue 3 + Vite project (or a Nuxt one, with `--nuxt`) with BCQ UI already installed and configured. It asks for the project name, theme (dark/light), JavaScript or TypeScript, Options or Composition API, and whether to add vue-router, axios + vue-axios and Pinia. `my-app` is the project folder; leave it out to be asked for a name.
 
 ```bash
 # npm
@@ -44,7 +44,7 @@ $ yarn create becquerel my-app --ts --router --axios --pinia --theme light
 $ bun create becquerel my-app --ts --router --axios --pinia --theme light
 ```
 
-Available options: `--ts` / `--js`, `--theme dark|light`, `--layout header,left,right,footer|none`, `--nuxt` / `--no-nuxt` (Nuxt with server-side rendering), `--router` / `--no-router`, `--axios` / `--no-axios`, `--pinia` / `--no-pinia`, `--auto-import` / `--no-auto-import`, `--install` / `--no-install`, `--git` / `--no-git`, `-f` / `--force` (empty a folder that is not empty, keeps `.git`), `-h` / `--help`.
+Available options: `--ts` / `--js`, `--api options|composition`, `--theme dark|light`, `--layout header,left,right,footer|none`, `--nuxt` / `--no-nuxt` (Nuxt with server-side rendering), `--router` / `--no-router`, `--axios` / `--no-axios`, `--pinia` / `--no-pinia`, `--auto-import` / `--no-auto-import`, `--install` / `--no-install`, `--git` / `--no-git`, `-f` / `--force` (empty a folder that is not empty, keeps `.git`), `-h` / `--help`.
 
 ### How the create CLI works
 

@@ -4,6 +4,7 @@ $ npm create becquerel@latest my-app -- --ts --router --axios --pinia --theme li
 $ npm create becquerel@latest my-app -- --nuxt
 # available options
 --ts / --js
+--api options|composition (Options API or Composition API with script setup, default options)
 --theme dark|light
 --layout header,left,right,footer | none (the bc-layout areas, default header,left)
 --nuxt / --no-nuxt (Nuxt with server-side rendering instead of Vue 3 + Vite, default no)

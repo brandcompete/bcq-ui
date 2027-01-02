@@ -21,6 +21,7 @@ The dependencies are installed with the package manager you ran the command with
 | `--layout <areas>` | the `<bc-layout>` areas of `App.vue`, without asking: any of `header`, `left`, `right`, `footer`, comma-separated (`--layout header,left,footer`), or `none` for no `<bc-layout>` (the page renders in a plain `<main>`); default `header,left` |
 | `--ts` | TypeScript project (`.ts` files, `<script lang="ts">`, `tsconfig.json`, type check with `vue-tsc` in `build`) without asking |
 | `--js` | JavaScript project without asking (the default) |
+| `--api <options\|composition>` | the API style of the project's components, without asking: Options API (the default, as in the library's docs) or Composition API (`<script setup>`) |
 | `--nuxt` | Nuxt project (server-side rendering) instead of Vue 3 + Vite, without asking; vue-router is always part of Nuxt, so `--router` and `--no-router` don't apply. The newest Nuxt needs Node.js 22.22.3, 24.15 or 26 and later; with an older Node npm installs an older Nuxt 4 |
 | `--no-nuxt` | Vue 3 + Vite project without asking (the default) |
 | `--router` | add vue-router (`src/router/index.js`, the hello-world page becomes the `/` route) without asking |
@@ -55,6 +56,13 @@ The dependencies are installed with the package manager you ran the command with
   options, TypeScript, the package manager's commands), and a `CLAUDE.md` for Claude Code importing
   `AGENTS.md` and the reference's `README.md`, so both are loaded at the start of every session.
 
+### With `--api composition`
+
+The same project with `<script setup>` in every component. `useBcq()` and `useEmitter()` from the library take the place of
+`this.$bcq` and `this.$emitter`, the Pinia example is a setup store, and axios is an instance in `src/http.js` to import,
+without vue-axios, which only adds `this.axios`. The library itself is the same: props, events and slots work as in the docs,
+whose examples are written with the Options API.
+
 ### With `--nuxt`
 
 The same starter app as a Nuxt 4 project: `nuxt.config.js` (style sheets, modules), `app/plugins/bcq-ui.js` (the library, on
@@ -62,6 +70,9 @@ the server and in the browser), `app/assets/css/variables.css`, `app/app.vue` (t
 `app/pages/index.vue`. Theme, layout, TypeScript (checked with `nuxt typecheck`), axios (as `this.$axios`, from
 `app/plugins/axios.js`), Pinia (`@pinia/nuxt`) and auto-import work
 as above; `AGENTS.md` adds the rules of server-side rendering.
+
+With axios, build the app with Node.js 22 or later: Nuxt's build on Node.js 20 misses a file axios needs, and the built server
+answers with errors (the CLI warns about it).
 
 On the first `npm run dev` Nuxt asks in the terminal whether it may collect anonymous usage data. It prints the address before
 that, but pages load only after you answer. `NUXT_TELEMETRY_DISABLED=1 npm run dev` skips the question and turns the collection off.
@@ -96,6 +107,9 @@ that, but pages load only after you answer. `NUXT_TELEMETRY_DISABLED=1 npm run d
   (because the template changed), scaffolding fails with an error naming the feature and file, so keep the template
   and the edits in sync. Overlays aren't runnable on their own; test them by scaffolding, e.g.
   `node index.js playground/my-app --router` (`playground/` is git-ignored).
+- The Composition API (`--api composition`) uses the same templates: `convertToComposition()` replaces the scripts of the app
+  and the page before the features are applied, a feature's `composition` holds what it does differently (`edits` replace
+  the feature's own per file), and `finishComposition()` rewrites `this.$bcq` and the like in comments, `AGENTS.md` and `README.md` last.
 - `template-nuxt/` is the same for `--nuxt`. `PROJECTS` in `index.js` says where the parts the CLI edits are in each
   template, `NUXT_FEATURES` holds its features and `overlays/typescript-nuxt/` its TypeScript files.
 - `npm run sync` (also runs before `npm publish`) sets the bcq-ui version in both templates' `package.json` to

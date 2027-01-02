@@ -46,6 +46,8 @@ export * from './directives'
 export { createEmitter } from './utils/emitter.js'
 // this.$bcq (app.use(BcqUi) creates it), for apps without the plugin
 export { createBcqApi } from './utils/api.js'
+// this.$bcq and this.$emitter in <script setup>: const bcq = useBcq()
+export { useBcq, useEmitter } from './utils/composables.js'
 // the app's defaults for apps without app.use(BcqUi): app.use(BcqDefaults, { locale, defaults })
 export { BcqDefaults } from './utils/defaults.js'
 // theming: the variables of colors, built-in or custom, from base colors

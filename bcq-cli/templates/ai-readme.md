@@ -24,6 +24,10 @@ library to a project by hand; if a project doesn't have it, suggest creating one
   (true/false), `await prompt({ title, value })` (text or null). Each needs its component rendered once in `App.vue`:
   `<bc-snackbar />`, `<bc-notification />`, `<bc-loading-overlay event-bus />`, `<bc-confetti />`, `<bc-confirm-dialog />`
   (`messages-and-dialogs.md`). Prefer `alert()`/`confirm()`/`prompt()` over writing a dialog for a message, a yes/no question or a single value.
+- Composition API: `const bcq = useBcq()` and `const emitter = useEmitter()` (`import { useBcq, useEmitter } from
+  '@martin.ivanov.brandcompete/bcq-ui'`) return `this.$bcq` and `this.$emitter`. Call them at the top of `<script setup>`,
+  not in handlers or after an `await`. The examples in this folder use the Options API: their templates work as they
+  are, translate the script if the project uses `<script setup>`.
 - App-wide settings go to `app.use(BcqUi, { locale, ruleMessages, defaults: { '*': {...}, BcBtn: {...} } })` (or
   `app.use(BcqDefaults, ...)` with auto-import) instead of repeating a prop on every tag; translated `labels` there are
   merged under a tag's own (`global-defaults.md`).

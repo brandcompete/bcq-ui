@@ -1,6 +1,6 @@
 {
   "name": "create-becquerel",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Scaffold a new Vue 3 + Vite or Nuxt project with Becquerel UI preconfigured",
   "license": "MIT",
   "type": "module",
