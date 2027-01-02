@@ -68,6 +68,8 @@
                 background: rgba(0, 0, 0, .05);
                 padding: 0 2px;
                 display: inline-block;
+                max-width: 100%;
+                overflow-wrap: anywhere;
               }
 
               .bc-app-theme-dark .page-description code

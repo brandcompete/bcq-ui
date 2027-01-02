@@ -87,7 +87,6 @@ export default {
     },
     labelCssClasses () {
       return [
-        'truncate',
         this.parent.labelUppercase ? 'uppercase' : null,
         `font-${this.parent.labelFontWeight}`
       ]

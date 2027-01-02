@@ -31,6 +31,10 @@
 * bc-data-table: long texts now wrap and rows are as high as their content, also with virtual scrolling (columns up to max-column-width, 320px); :wrap-text="false" brings back rows of one height. Select rows with Shift+click or by dragging over the checkboxes, or only one with selectable-rows="single". New: keyboard navigation, a loading state, a totals row (aggregate), columns stuck to either edge (sticky), pinned columns, column widths in the headers, an expand-all button, an empty slot, exportCsv(), storage-key, which remembers the visible columns, and a server-side mode: load gets the rows from your API, page by page or while scrolling
 * bc-grid: cols sets the size of every column at once, also per screen size
 * bc-grid-col: new xxl size (from 1400px), order, align, hide-on and span="auto"; offset can differ per screen size. xs="7" columns no longer stretch on phones
+* bc-checkbox, bc-radio: long labels wrap instead of making the page wider
+* bc-segmented-control: fits narrow screens, and scrolls when its segments still don't
+* bc-audio-player, bc-video-player: no more errors when they are removed while playing
+* v-tooltip: a hidden tooltip on the right no longer makes the page wider; on phones left and right ones show on top
 * Utility classes: the responsive ones also exist with xxl: (from 1400px)
 
 ## [3.40.0] - 2026-12-28

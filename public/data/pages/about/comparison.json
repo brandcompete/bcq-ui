@@ -49,7 +49,7 @@
         { "library": "Quasar", "js": "183.2", "css": "36.1", "total": "219.3" },
         { "library": "Element Plus", "js": "296.9", "css": "48.4", "total": "345.3" },
         { "library": "Vuetify", "js": "280.3", "css": "82.2", "total": "362.5" },
-        { "library": "Becquerel", "js": "360.0", "css": "72.1", "total": "432.1" },
+        { "library": "Becquerel", "js": "360.0", "css": "72.2", "total": "432.2" },
         { "library": "PrimeVue", "js": "462.3", "css": "0.0", "total": "462.3" },
         { "library": "Naive UI", "js": "517.7", "css": "0.0", "total": "517.7" }
       ]

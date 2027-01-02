@@ -146,7 +146,6 @@ export default {
     labelCssClasses () {
       return [
         this.labelUppercase ? 'uppercase' : null,
-        'truncate',
         'text-left',
         `font-${this.labelFontWeight}`
       ]

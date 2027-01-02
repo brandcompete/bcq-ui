@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/directives/tooltip/
 
-The "tooltip", "infotip" or "hint" is a common graphical user interface element. It is used in conjunction with a [cursor](https://bcq-ui.brandcompete.com/content/utility-css-classes/), usually a pointer. In Becquerel, `v-toltip` is a [directive](https://bcq-ui.brandcompete.com/directives/), expecting an object, containing optional (default is `top`) position (`'top'`, `'right'`, `'bottom'` or `'left'`) and `text` of the tooltip. Hover the [cards](https://bcq-ui.brandcompete.com/ui/card/) on the demo below to see it in action.
+The "tooltip", "infotip" or "hint" is a common graphical user interface element. It is used in conjunction with a [cursor](https://bcq-ui.brandcompete.com/content/utility-css-classes/), usually a pointer. In Becquerel, `v-tooltip` is a [directive](https://bcq-ui.brandcompete.com/directives/), expecting an object, containing optional (default is `top`) position (`'top'`, `'right'`, `'bottom'` or `'left'`) and `text` of the tooltip. Hover the [cards](https://bcq-ui.brandcompete.com/ui/card/) on the demo below to see it in action.
 
 In case you are a looking for a more complex and rich-text solution, check our [tooltip](https://bcq-ui.brandcompete.com/ui/tooltip/) component.
 

@@ -7086,15 +7086,19 @@ body
   transform: translateY(12px);
 }
 
+/* hidden, it stays inside the element: outside it would widen a page whose right edge is near */
 .bcq-tooltip-right::after
 {
   bottom: 50%;
-  left: 100%;
+  left: auto;
+  right: 0;
 }
 
 .bcq-tooltip-right:hover::after,
 .bcq-tooltip-right:focus::after
 {
+  left: 100%;
+  right: auto;
   transform: translateX(12px);
 }
 
@@ -7103,6 +7107,28 @@ body
 {
   margin-left: 0;
   margin-bottom: -16px;
+}
+
+/* phones have no room at the sides: shown on top */
+@media (max-width: 576px)
+{
+  .bcq-tooltip-left::after,
+  .bcq-tooltip-right::after
+  {
+    bottom: 100%;
+    left: 50% !important;
+    right: auto;
+    margin-left: -100px;
+    margin-bottom: 0;
+  }
+
+  .bcq-tooltip-left:hover::after,
+  .bcq-tooltip-left:focus::after,
+  .bcq-tooltip-right:hover::after,
+  .bcq-tooltip-right:focus::after
+  {
+    transform: translateY(-12px);
+  }
 }
 
 /* the value bubbles of <bc-slider> and <bc-range-slider>, over their thumbs (positioned by the components); shown
@@ -14412,6 +14438,17 @@ fieldset:where(.bc-fieldset.bc-fieldset-ghost)
   outline-offset: 1px;
 }
 
+/* never wider than its container: segments that don't fit scroll sideways */
+.bc-segmented-control,
+.bc-segmented-control .bc-segmented-control-group
+{
+  max-width: 100%;
+}
+.bc-segmented-control .bc-segmented-control-group
+{
+  overflow-x: auto;
+}
+
 /* inline (and no width): as wide as the segments, whose table is otherwise full width */
 .bc-segmented-control.bc-segmented-control-inline:not([style*="width"]) .bc-btn-group .bc-table-layout
 {
@@ -14419,11 +14456,20 @@ fieldset:where(.bc-fieldset.bc-fieldset-ghost)
   table-layout: auto;
 }
 
-/* the segments' sides: one em more than a button's own padding (in em, so it scales with the size) */
+/* the segments' sides: one em more than a button's own padding (in em, so it scales with the size); on phones, where
+   they need the room, only the button's own */
 .bc-segmented-control.bc-segmented-control-inline:not([style*="width"]) .bc-btn-group .bc-btn
 {
   padding-left: calc(var(--bc-btn-padding-x, 8px) + 0.5em);
   padding-right: calc(var(--bc-btn-padding-x, 8px) + 0.5em);
+}
+@media (max-width: 576px)
+{
+.bc-segmented-control.bc-segmented-control-inline:not([style*="width"]) .bc-btn-group .bc-btn
+  {
+    padding-left: var(--bc-btn-padding-x, 8px);
+    padding-right: var(--bc-btn-padding-x, 8px);
+}
 }
 .bc-segmented-control .bc-segmented-control-invalid-text
 {

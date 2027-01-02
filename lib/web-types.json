@@ -21592,7 +21592,7 @@
         },
         {
           "name": "tooltip",
-          "description": "The \"tooltip\", \"infotip\" or \"hint\" is a common graphical user interface element. It is used in conjunction with a <a href=\"https://bcq-ui.brandcompete.com/content/utility-css-classes/\">cursor</a>, usually a pointer. In Becquerel, <code>v-toltip</code> is a <a href=\"https://bcq-ui.brandcompete.com/directives/\">directive</a>, expecting an object, containing optional (default is <code>top</code>) position (<code>'top'</code>, <code>'right'</code>, <code>'bottom'</code> or <code>'left'</code>) and <code>text</code> of the tooltip. Hover the <a href=\"https://bcq-ui.brandcompete.com/ui/card/\">cards</a> on the demo below to see it in action.",
+          "description": "The \"tooltip\", \"infotip\" or \"hint\" is a common graphical user interface element. It is used in conjunction with a <a href=\"https://bcq-ui.brandcompete.com/content/utility-css-classes/\">cursor</a>, usually a pointer. In Becquerel, <code>v-tooltip</code> is a <a href=\"https://bcq-ui.brandcompete.com/directives/\">directive</a>, expecting an object, containing optional (default is <code>top</code>) position (<code>'top'</code>, <code>'right'</code>, <code>'bottom'</code> or <code>'left'</code>) and <code>text</code> of the tooltip. Hover the <a href=\"https://bcq-ui.brandcompete.com/ui/card/\">cards</a> on the demo below to see it in action.",
           "doc-url": "https://bcq-ui.brandcompete.com/directives/tooltip/"
         }
       ]

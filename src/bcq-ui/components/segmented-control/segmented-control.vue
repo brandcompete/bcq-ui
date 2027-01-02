@@ -239,6 +239,18 @@ export default {
   outline-offset: 1px;
 }
 
+/* never wider than its container: segments that don't fit scroll sideways */
+.bc-segmented-control,
+.bc-segmented-control .bc-segmented-control-group
+{
+  max-width: 100%;
+}
+
+.bc-segmented-control .bc-segmented-control-group
+{
+  overflow-x: auto;
+}
+
 /* inline (and no width): as wide as the segments, whose table is otherwise full width */
 .bc-segmented-control.bc-segmented-control-inline:not([style*="width"]) .bc-btn-group .bc-table-layout
 {
@@ -246,11 +258,21 @@ export default {
   table-layout: auto;
 }
 
-/* the segments' sides: one em more than a button's own padding (in em, so it scales with the size) */
+/* the segments' sides: one em more than a button's own padding (in em, so it scales with the size); on phones, where
+   they need the room, only the button's own */
 .bc-segmented-control.bc-segmented-control-inline:not([style*="width"]) .bc-btn-group .bc-btn
 {
   padding-left: calc(var(--bc-btn-padding-x, 8px) + 0.5em);
   padding-right: calc(var(--bc-btn-padding-x, 8px) + 0.5em);
+}
+
+@media (max-width: 576px)
+{
+  .bc-segmented-control.bc-segmented-control-inline:not([style*="width"]) .bc-btn-group .bc-btn
+  {
+    padding-left: var(--bc-btn-padding-x, 8px);
+    padding-right: var(--bc-btn-padding-x, 8px);
+  }
 }
 
 .bc-segmented-control .bc-segmented-control-invalid-text

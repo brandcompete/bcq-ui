@@ -984,6 +984,10 @@ export default {
       }
     },
     onPlay () {
+      // the browser still sends events it had queued when the player is removed
+      if (!this.$refs.video) {
+        return
+      }
       this.started = true
       this.hasError = false
       this.setPlaying(true)
@@ -1010,6 +1014,9 @@ export default {
       this.$emit('ended')
     },
     onTimeUpdate () {
+      if (!this.$refs.video) {
+        return
+      }
       this.currentTime = this.$refs.video.currentTime
       if (this.captionIndex >= 0) {
         this.onCueChange()
@@ -1018,6 +1025,9 @@ export default {
     },
     onMetadata () {
       const video = this.$refs.video
+      if (!video) {
+        return
+      }
       if (Number.isFinite(video.duration) && video.duration > 0) {
         this.duration = video.duration
       }
@@ -1034,7 +1044,7 @@ export default {
       }
     },
     onError () {
-      if (!this.currentSrc) {
+      if (!this.$refs.video || !this.currentSrc) {
         return
       }
       this.mediaError = this.$refs.video.error

@@ -121,6 +121,22 @@
         "text": "new xxl size (from 1400px), order, align, hide-on and span=\"auto\"; offset can differ per screen size. xs=\"7\" columns no longer stretch on phones"
       },
       {
+        "title": "bc-checkbox, bc-radio",
+        "text": "long labels wrap instead of making the page wider"
+      },
+      {
+        "title": "bc-segmented-control",
+        "text": "fits narrow screens, and scrolls when its segments still don't"
+      },
+      {
+        "title": "bc-audio-player, bc-video-player",
+        "text": "no more errors when they are removed while playing"
+      },
+      {
+        "title": "v-tooltip",
+        "text": "a hidden tooltip on the right no longer makes the page wider; on phones left and right ones show on top"
+      },
+      {
         "title": "Utility classes",
         "text": "the responsive ones also exist with xxl: (from 1400px)"
       }

@@ -875,6 +875,10 @@ export default {
       })
     },
     onPlay () {
+      // the browser still sends events it had queued when the player is removed
+      if (!this.$refs.audio) {
+        return
+      }
       this.errorIndex = null
       this.setPlaying(true)
       if (this.exclusive) {
@@ -895,6 +899,9 @@ export default {
       }
     },
     onEnded () {
+      if (!this.$refs.audio) {
+        return
+      }
       this.$emit('ended', { track: this.track, index: this.currentIndex })
       if (this.currentIndex < this.tracks.length - 1) {
         this.goTo(this.currentIndex + 1, { play: true })
@@ -910,22 +917,25 @@ export default {
     },
     onTimeUpdate () {
       const audio = this.$refs.audio
+      if (!audio) {
+        return
+      }
       this.currentTime = audio.currentTime
       this.$emit('time-update', { currentTime: this.currentTime, duration: this.duration })
     },
     onMetadata () {
-      const duration = this.$refs.audio.duration
+      const duration = this.$refs.audio?.duration
       if (Number.isFinite(duration) && duration > 0) {
         this.duration = duration
         this.durations = { ...this.durations, [this.currentIndex]: duration }
       }
     },
     onError () {
-      const error = this.$refs.audio.error
       // no src (a track without one) isn't an error of the file
-      if (!this.currentSrc) {
+      if (!this.$refs.audio || !this.currentSrc) {
         return
       }
+      const error = this.$refs.audio.error
       this.errorIndex = this.currentIndex
       if (!this.errors.includes(this.currentIndex)) {
         this.errors = [...this.errors, this.currentIndex]

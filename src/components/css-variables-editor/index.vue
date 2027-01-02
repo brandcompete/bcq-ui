@@ -1,7 +1,7 @@
 <template>
   <bc-container :class="[baseCss]" v-if="variables">
     <bc-card>
-      <bc-card-title :padding="['p-1', 'pb-0']" font-size="lg">
+      <bc-card-title :padding="['p-1', 'pb-0']" :truncate="false" font-size="lg">
         <bc-container :class="['']">
           <bc-toolbar color="transparent" :class="['mb-1']">
             <bc-toolbar-title>{{ getLang.cssVariablesEditor }}</bc-toolbar-title>

@@ -42,7 +42,7 @@
       </flat-card>
     </bc-grid-col>
     <bc-grid-col :span="12" :class="['mb-4']">
-      <bc-grid :gutter="3">
+      <bc-grid :gutter="2">
         <bc-grid-col :xl="6" :lg="6" :md="6" :sm="12" :xs="12" :class="['flex', 'flex-column']">
           <flat-card :margin="[]" :class="['flex-1']">
             <bc-container :class="['text-center', 'small-caps', 'font-semibold', 'lowercase', 'opacity-50', 'pb-1', 'px-1']">A logo and two lines</bc-container>
