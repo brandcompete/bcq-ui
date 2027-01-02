@@ -56,6 +56,7 @@ import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 import CopyrightNotice from '@/components/copyright-notice/index.vue'
 import { PageStore } from '../../stores/page.js'
+import { CodeApiStore } from '../../stores/code-api.js'
 import { makeNavigation } from '../../helpers/navigation.js'
 import stackBlitz from '../../helpers/stackblitz.js'
 
@@ -82,7 +83,9 @@ export default {
       search: '',
       searchFocused: false,
       // the current page's runnable example (public/examples), loaded ahead so the click opens StackBlitz at once
-      exampleCode: null
+      exampleCode: null,
+      // the same with the Composition API, for StackBlitz when the samples are switched to it
+      exampleComposition: null
     }
   },
   watch: {
@@ -98,11 +101,20 @@ export default {
       immediate: true,
       handler (uri) {
         this.exampleCode = null
+        this.exampleComposition = null
         if (uri) {
           stackBlitz.preload()
           this.$http(uri).then(response => {
             if (this.exampleUri === uri) {
               this.exampleCode = response.data
+              const store = CodeApiStore()
+              if (store.isConvertible(response.data)) {
+                store.convert(response.data).then(converted => {
+                  if (this.exampleUri === uri) {
+                    this.exampleComposition = converted
+                  }
+                })
+              }
             }
           })
         }
@@ -239,7 +251,7 @@ export default {
       stackBlitz.open({
         title: `${title} - ${this.getConfig.appName}`,
         description: this.getLang.stackBlitzDescription(title),
-        code: this.exampleCode,
+        code: (CodeApiStore().api === 'composition' && this.exampleComposition) || this.exampleCode,
         dark: !!document.querySelector('.bc-app-theme-dark'),
         layout: !!this.exampleFile.stackblitzLayout,
         dependencies: this.exampleFile.stackblitzDependencies

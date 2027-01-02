@@ -1,0 +1,12 @@
+# Code samples with the Composition API
+
+Notes for working on this part of the code. The general rules are in `AGENTS.md` at the repository root.
+
+Every sample file with a component (`export default {` at the start of a line: the runnable examples and about 40 files in `public/code/`) is shown by `<syntax-highlight>` in `<bc-tabs>` (swipeable, both versions are rendered) with two tabs, Options API and Composition API. The samples are written once, with the Options API; the second version is made in the browser by `toCompositionApi()` (`src/helpers/composition-api.js`), so never write one by hand.
+
+- `src/stores/code-api.js`: the chosen API, one for the whole site (`sessionStorage`, key `code-api`), and `convert()`, which loads the converter with its parser (acorn, a devDependency) as a separate chunk and caches the results. `setApi()` holds the clicked tabs (or the first sample on the screen) in place while the samples above change their height (`src/helpers/hold-in-place.js`). The header's icon (`src/App.vue`, `toggleApi()`) shows the current API and switches it. `<syntax-highlight>` shows a file once its conversion is there. "Open in StackBlitz" (`site-navigation`) opens the chosen version; it is converted ahead, as the click has to open the window at once.
+- The converter edits the source by the positions acorn gives, so comments and formatting stay: `data` → `ref()`, its statements before the `return` → top level, `computed`, `methods` → functions, `watch`, the lifecycle hooks, `props` → `defineProps()`, `this.$refs.x` → `useTemplateRef()`, `this.$bcq`/`this.$emitter` → `useBcq()`/`useEmitter()`, `this.$nextTick`, `this.$parent`; a `this.x` that isn't in `data` (not reactive) → `let x`.
+- Names: a local variable that would hide a ref used in its scope gets a `new` prefix (`newError`); a template `ref="orders"` with the name of the data gets another name (`ordersElement`), because in `<script setup>` the element would overwrite the data.
+- Anything else (mixins, `provide`, `this.$emit`, `this` on its own, a watcher on a path, ...) makes it return `null`, and the sample is shown without tabs. When a new sample needs one of these, add it to the converter.
+
+After changing the converter, convert every file in `public/examples` and `public/code`, compile the results with `vue/compiler-sfc`, and compare how both versions of the examples render and react to clicks.

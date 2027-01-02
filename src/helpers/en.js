@@ -116,6 +116,13 @@ const en = {
   age: 'Age',
   paragraphs: 'Paragraphs',
   copy: 'Copy',
+  codeApis: {
+    options: 'Options API',
+    composition: 'Composition API'
+  },
+  switchCodeApi (current, other) {
+    return `Code samples: ${current}. Switch to ${other}`
+  },
   openInStackBlitz: 'Open in StackBlitz',
   // the sidebar's branches by purpose: the pages' meta.tags, in this order (shared with bcq:create and bcq:docs-check)
   tags: pageTags,
@@ -1009,6 +1016,13 @@ const en = {
     return `Show the ${slot} of this page`
   },
   darkTheme: 'Dark theme',
+  // the header's icons
+  headerHints: {
+    npm: 'Becquerel UI on npm (new tab)',
+    github: 'Becquerel UI on GitHub (new tab)',
+    lightTheme: 'Switch to the light theme',
+    darkTheme: 'Switch to the dark theme'
+  },
   // a component's tag (bc-btn) as <bc-btn />, anything else (an API such as $emitter) as it is
   componentDocumentation (component) {
     const name = String(component)

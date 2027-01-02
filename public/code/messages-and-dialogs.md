@@ -1,5 +1,10 @@
-// in any component; this.$bcq is created by app.use(BcqUi)
+// in any component: this.$bcq, created by app.use(BcqUi)
 export default {
+  data () {
+    return {
+      item: { name: 'Report.pdf' }
+    }
+  },
   methods: {
     save () {
       this.$bcq.loading(true, { message: 'Saving...' })

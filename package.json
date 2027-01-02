@@ -108,6 +108,7 @@
     "@napi-rs/canvas": "^1.1.1",
     "@stackblitz/sdk": "^1.11.1",
     "@vitejs/plugin-vue": "^6.0.3",
+    "acorn": "^8.19.2",
     "axios": "^1.23.0",
     "chalk": "^4.1.2",
     "highlight.js": "^11.11.1",

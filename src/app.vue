@@ -8,14 +8,16 @@
       <template v-slot:header>
         <bc-table-layout y-align="middle">
           <bc-table-layout-row>
-            <bc-table-layout-cell>
-              <bc-heading tag="router-link" to="/" href="/" :divider="false" :margin="['ml-1', 'inline-block', 'vertical-align-middle']" font-size="sm">{{ getConfig.appName }}</bc-heading>
+            <bc-table-layout-cell :class="['site-title-cell']">
+              <bc-heading tag="router-link" to="/" href="/" truncate :divider="false" :margin="['ml-1']" font-size="sm" :title="getConfig.appName">{{ getConfig.appName }}</bc-heading>
             </bc-table-layout-cell>
-            <bc-table-layout-cell x-align="right">
-              <bc-icon :name="$icons.npm" :class="['cursor-pointer', 'mr-2']" tag="a" aria-label="npm" :href="`https://www.npmjs.com/package/${getConfig.name}`" target="_blank" />
-              <bc-icon :name="$icons.github" :class="['cursor-pointer', 'mr-2']" tag="a" aria-label="GitHub" :href="getConfig.repository.url.replace('.git', '')" target="_blank" />
+            <bc-table-layout-cell x-align="right" :class="['white-space-nowrap', 'pl-2']">
+              <bc-icon :name="$icons.npm" :class="['cursor-pointer', 'mr-2']" tag="a" aria-label="npm" :title="getLang.headerHints.npm" :href="`https://www.npmjs.com/package/${getConfig.name}`" target="_blank" />
+              <bc-icon :name="$icons.github" :class="['cursor-pointer', 'mr-2']" tag="a" aria-label="GitHub" :title="getLang.headerHints.github" :href="getConfig.repository.url.replace('.git', '')" target="_blank" />
               <bc-icon :name="$icons.search" :class="['cursor-pointer', 'mr-2']" role="button" tabindex="0" :aria-label="getLang.siteSearch.open" :title="siteSearchTitle" @click="siteSearchVisible = true" @keydown.enter="siteSearchVisible = true" @keydown.space.prevent="siteSearchVisible = true" />
-              <bc-theme-toggle :dark="dark" :labels="{ dark: getLang.darkTheme }" size="xs" color="primary" variant="ghost" view-transition :class="['site-theme-toggle', 'align-middle']" @update:dark="setDark" />
+              <!-- the API of the code samples: the icon of the current one -->
+              <bc-icon :name="$icons.codeApis[codeApi]" :class="['cursor-pointer', 'mr-2']" role="button" tabindex="0" :aria-label="codeApiTitle" :title="codeApiTitle" @click="toggleCodeApi" @keydown.enter="toggleCodeApi" @keydown.space.prevent="toggleCodeApi" />
+              <bc-theme-toggle :dark="dark" :labels="{ dark: getLang.darkTheme }" :title="dark ? getLang.headerHints.lightTheme : getLang.headerHints.darkTheme" size="xs" color="primary" variant="ghost" view-transition :class="['site-theme-toggle', 'align-middle']" @update:dark="setDark" />
             </bc-table-layout-cell>
           </bc-table-layout-row>
         </bc-table-layout>
@@ -143,6 +145,7 @@
 import computed from './mixins/computed.js'
 import methods from '@/mixins/methods.js'
 import siteSearch from '@/mixins/site-search.js'
+import { CodeApiStore } from '@/stores/code-api.js'
 import PageTitle from './components/page-title/index.vue'
 import Documentation from './components/documentation/index.vue'
 import SiteNavigation from './components/site-navigation/index.vue'
@@ -287,6 +290,13 @@ export default {
     }
   },
   computed: {
+    codeApi () {
+      return CodeApiStore().api
+    },
+    codeApiTitle () {
+      const { options, composition } = this.getLang.codeApis
+      return this.codeApi === 'options' ? this.getLang.switchCodeApi(options, composition) : this.getLang.switchCodeApi(composition, options)
+    },
     // by name: before the first navigation $route is START_LOCATION, whose path is '/' too
     isHome () {
       return this.$route.name === 'PageIndex'
@@ -303,6 +313,9 @@ export default {
     window.removeEventListener('scroll', this.onWindowScroll)
   },
   methods: {
+    toggleCodeApi () {
+      CodeApiStore().toggleApi()
+    },
     // the page's h1, focusable by script only; waitForNew: wait (up to 5s) for the next page's heading (page-title keeps the same element,
     // so its text tells)
     focusPageHeading ({ waitForNew = false } = {}) {
@@ -427,6 +440,14 @@ export default {
 </script>
 
 <style>
+/* the header's title takes the room the icons leave and is cut with an ellipsis (max-width: 0 lets a table cell get
+   narrower than its text) */
+.bc-table-layout-cell.site-title-cell
+{
+  width: 100%;
+  max-width: 0;
+}
+
 /* the header's theme toggle: no padding, as big as the other header icons (24px), so the gaps between them are their
    8px margins; the negative margin moves the icons up to the sidebar toggle, leaving the same 8px there */
 .site-theme-toggle.bc-theme-toggle
