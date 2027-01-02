@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "pageTitle": "Scratch Card for Vue 3",
+    "tags": ["effects"],
+    "keywords": [
+      "scratch card",
+      "scratch off",
+      "scratch to reveal",
+      "scratch and win",
+      "coupon",
+      "discount code",
+      "gamification",
+      "lottery ticket"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "color": ["secondary"],
+    "colors": ["secondary", "primary", "info", "discovery", "success", "danger", "caution"],
+    "roundness": ["lg"],
+    "roundnesses": ["none", "sm", "md", "lg", "xl", "3xl"],
+    "brushSize": 40,
+    "threshold": 50,
+    "revealed": false,
+    "disabled": false,
+    "showButton": false,
+    "prizes": ["5 %", "10 %", "15 %", "20 %", "50 %"],
+    "symbols": ["cherries", "diamond-stone", "clover", "star", "bell"],
+    "coverImage": "/images/guitars/bc-rich-stealth/image-01.jpg",
+    "image": "/images/guitars/aurellia-egotalker-iii/image-01.jpg",
+    "imageAlt": "Aurellia Egotalker III",
+    "codeFiles": [{
+      "uri": "/code/scratch-card.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/scratch-card.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-scratch-card": {
+      "props": {
+        "<code>v-model:</code>revealed": ["Boolean", false, false, "Whether the cover is gone; set it to <code>false</code> for a whole cover again"],
+        "brush-size": ["Number", false, 40, "How wide the brush is, in pixels. Its bristles leave streaks and a loose edge, which a second stroke takes off"],
+        "color": ["String", false, "'secondary'", "The theme color of the cover and the button"],
+        "cover-image": ["String", false, "undefined", "The address of an image for the cover, in place of the color and text; it fills the card, cut where it has another shape"],
+        "disabled": ["Boolean", false, false, "The card can't be scratched or revealed"],
+        "elevation": ["String", false, "'md'", "One of the <a href='/content/elevation' v-link>elevation</a> classes"],
+        "inert": ["Boolean", false, false, "Makes the card unusable without changing its look"],
+        "labels": ["Object", false, "{}", "Texts merged over <code>{ card: 'Scratch card', cover: 'Scratch here', reveal: 'Reveal', revealed: 'Revealed' }</code>: <code>cover</code> is printed on the cover (empty for none), <code>card</code> names the card for screen readers and <code>revealed</code> is announced to them"],
+        "roundness": ["String", false, "'lg'", "One of the <code>border-radius</code> <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "show-button": ["Boolean", false, false, "Always shows the reveal button, e.g. for people who can't drag. Otherwise it only appears when it has the keyboard focus; screen readers always find it"],
+        "threshold": ["Number", false, 50, "How many percent have to be scratched off before the rest of the cover goes by itself"]
+      },
+      "slots": {
+        "default": ["What is under the cover; its size is the card's. Gets <code>revealed</code>. Until then it can't be focused or read by screen readers"]
+      },
+      "events": {
+        "default": ["Default", "Default JavaScript events"],
+        "progress": ["Number", "The percent scratched off so far, while scratching"],
+        "reveal": ["undefined", "The cover is gone, by scratching, the button or <code>reveal()</code>, e.g. for <a href='/ui/particles' v-link>confetti</a>"],
+        "start": ["undefined", "The first scratch on a whole cover, or the reveal button, e.g. to load the prize"],
+        "update:revealed": ["Boolean", "Emitted on updating the <code>v-model:revealed</code>"]
+      },
+      "methods": {
+        "reset()": ["undefined", "Puts a whole cover on again"],
+        "reveal()": ["undefined", "Takes the cover off"]
+      }
+    }
+  }
+}

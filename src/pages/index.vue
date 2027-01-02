@@ -321,7 +321,7 @@
               <bc-splitter-pane :label="getLang.homePage.ideCodeLabel" :min="30">
                 <bc-splitter horizontal :color="accent">
                   <bc-splitter-pane :label="getLang.homePage.ideCodeLabel" :size="45" :min="15">
-                    <syntax-highlight :data="ideCode" :language="ideLanguage" :title="ideFileName" :margin="[]" size="xs" highlight-plain-text :class="[`${baseCss}-ide-code`]" />
+                    <syntax-highlight :data="ideCode" :language="ideLanguage" :title="ideFileName" :margin="[]" size="xs" :class="[`${baseCss}-ide-code`]" />
                   </bc-splitter-pane>
                   <bc-splitter-pane :label="getLang.homePage.ideTerminalLabel" :min="20" collapsible>
                     <bc-terminal :lines="getLang.homePage.ideWelcome" :commands="ideCommands" :title-bar="false" roundness="none" height="100%" interactive />
@@ -444,6 +444,13 @@
               <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>
             </p>
             <component-links :names="['model-viewer']" />
+          </bc-card>
+          <!-- this page's own data, as the page data block shows it on the other pages -->
+          <bc-card :class="[`${baseCss}-tile`, `${baseCss}-tile-full`, 'p-3']" elevation="none">
+            <h3 :class="[`${baseCss}-tile-title`]">{{ getLang.homePage.pageDataTitle }}</h3>
+            <bc-json-viewer v-if="pageData" :data="pageData" :expand-depth="3" :aria-label="getLang.homePage.pageDataTitle" />
+            <p :class="['text-sm', 'opacity-70', 'mt-2', 'mb-0']">{{ getLang.homePage.pageDataHint }}</p>
+            <component-links :names="['json-viewer']" />
           </bc-card>
         </bc-container>
       </bc-container>
@@ -605,6 +612,8 @@ export default {
     return {
       baseCss: 'home',
       config: null,
+      // the whole file (public/data/pages/index.json), for the json viewer
+      pageData: null,
       terminalLines: [],
       release: null,
       accent: 'primary',
@@ -868,6 +877,7 @@ export default {
     init () {
       this.getPageMeta('/index').then(data => {
         this.config = data.config
+        this.pageData = data
         // the title and description of the home page: page-title, which sets them on the other pages, isn't shown here
         this.setDocumentMeta(data.meta)
       })
@@ -1488,8 +1498,15 @@ export default {
 /* the code fills its pane and scrolls inside it */
 .home .home-ide-code
 {
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  overflow: auto;
+}
+
+.home .home-ide-code .bc-code-block-scroll
+{
+  flex: 1 1 0;
+  min-height: 0;
 }
 
 .home .home-ide .bc-terminal

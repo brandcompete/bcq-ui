@@ -9561,6 +9561,13 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
 }
 }
 
+/* the image's loading and error icons fit into small avatars */
+.bc-avatar > .bc-lazy-image .bc-icon
+{
+  font-size: min(1.875rem, calc(var(--bc-avatar-size) * .6)) !important;
+  line-height: 1;
+}
+
 /* with a status the root doesn't clip (the dot sits on its edge): the image is rounded itself */
 .bc-avatar-with-status > .bc-lazy-image
 {
@@ -11239,6 +11246,192 @@ while the track is hovered or a thumb is focused by keyboard or dragged, always 
     stroke-dasharray: 25 100;
     animation: bc-circular-progress-pulse 2s ease-in-out infinite;
 }
+}
+
+/* contain: a flex or grid parent would otherwise grow to the longest line instead of letting it scroll */
+.bc-code-block
+{
+  position: relative;
+  contain: inline-size;
+  overflow: hidden;
+  border: 1px solid var(--border-color-light);
+  background: var(--code-block-background-light);
+  color: var(--code-block-text-light);
+}
+.bc-app-theme-dark .bc-code-block
+{
+  border-color: var(--border-color-dark);
+  background: var(--code-block-background-dark);
+  color: var(--code-block-text-dark);
+}
+.bc-code-block .bc-code-block-header
+{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.75rem;
+  border-bottom: 1px solid var(--border-color-light);
+}
+.bc-app-theme-dark .bc-code-block .bc-code-block-header
+{
+  border-color: var(--border-color-dark);
+}
+.bc-code-block .bc-code-block-title
+{
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.bc-code-block .bc-code-block-language
+{
+  opacity: 0.75;
+}
+.bc-code-block .bc-code-block-copy
+{
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+}
+.bc-code-block .bc-code-block-scroll
+{
+  margin: 0;
+  overflow: auto;
+}
+.bc-code-block .bc-code-block-scroll:focus-visible
+{
+  outline: none;
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+/* as wide as the longest line, so the background of a highlighted line doesn't end where the scrolling starts */
+.bc-code-block .bc-code-block-code
+{
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  padding: 0.75rem 0;
+  font-size: inherit;
+  line-height: 1.6;
+}
+.bc-code-block .bc-code-block-line
+{
+  display: block;
+  position: relative;
+  padding: 0 0.75rem;
+  white-space: pre;
+}
+.bc-code-block.bc-code-block-wrap .bc-code-block-code
+{
+  width: auto;
+}
+.bc-code-block.bc-code-block-wrap .bc-code-block-line
+{
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bc-code-block.bc-code-block-numbered .bc-code-block-line
+{
+  padding-left: calc(var(--bc-code-block-digits) * 1ch + 1.75rem);
+}
+
+/* generated, so the numbers are neither selected nor copied with the code */
+.bc-code-block.bc-code-block-numbered .bc-code-block-line::before
+{
+  content: attr(data-line);
+  position: absolute;
+  left: 0.75rem;
+  width: calc(var(--bc-code-block-digits) * 1ch);
+  text-align: right;
+  opacity: 0.6;
+}
+.bc-code-block .bc-code-block-line-highlighted
+{
+  background: var(--code-block-line-light);
+  box-shadow: inset 3px 0 0 var(--code-block-line-border-light);
+}
+.bc-app-theme-dark .bc-code-block .bc-code-block-line-highlighted
+{
+  background: var(--code-block-line-dark);
+  box-shadow: inset 3px 0 0 var(--code-block-line-border-dark);
+}
+
+/* the class names of highlight.js and Prism (.token); the color of the theme is picked once, here */
+.bc-code-block
+{
+  --code-block-keyword: var(--code-block-keyword-light);
+  --code-block-string: var(--code-block-string-light);
+  --code-block-number: var(--code-block-number-light);
+  --code-block-comment: var(--code-block-comment-light);
+  --code-block-title: var(--code-block-title-light);
+  --code-block-tag: var(--code-block-tag-light);
+  --code-block-type: var(--code-block-type-light);
+  --code-block-text: var(--code-block-text-light);
+}
+.bc-app-theme-dark .bc-code-block
+{
+  --code-block-keyword: var(--code-block-keyword-dark);
+  --code-block-string: var(--code-block-string-dark);
+  --code-block-number: var(--code-block-number-dark);
+  --code-block-comment: var(--code-block-comment-dark);
+  --code-block-title: var(--code-block-title-dark);
+  --code-block-tag: var(--code-block-tag-dark);
+  --code-block-type: var(--code-block-type-dark);
+  --code-block-text: var(--code-block-text-dark);
+}
+.bc-code-block :is(.hljs-keyword, .hljs-doctag, .hljs-template-tag, .hljs-deletion, .token.keyword, .token.atrule, .token.important, .token.deleted)
+{
+  color: var(--code-block-keyword);
+}
+.bc-code-block :is(.hljs-string, .hljs-regexp, .hljs-link, .token.string, .token.char, .token.regex, .token.attr-value, .token.url)
+{
+  color: var(--code-block-string);
+}
+.bc-code-block :is(.hljs-number, .hljs-literal, .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-symbol, .hljs-meta, .token.number, .token.boolean, .token.constant, .token.symbol, .token.attr-name, .token.property, .token.variable)
+{
+  color: var(--code-block-number);
+}
+.bc-code-block :is(.hljs-comment, .hljs-quote, .token.comment, .token.prolog, .token.doctype, .token.cdata)
+{
+  color: var(--code-block-comment);
+}
+.bc-code-block :is(.hljs-title, .hljs-section, .token.function, .token.title)
+{
+  color: var(--code-block-title);
+}
+.bc-code-block :is(.hljs-name, .hljs-selector-tag, .hljs-selector-class, .hljs-selector-id, .hljs-selector-attr, .hljs-selector-pseudo, .hljs-addition, .token.tag, .token.selector, .token.inserted)
+{
+  color: var(--code-block-tag);
+}
+.bc-code-block :is(.hljs-built_in, .hljs-type, .hljs-bullet, .hljs-variable.language_, .token.builtin, .token.class-name)
+{
+  color: var(--code-block-type);
+}
+
+/* inside a template string, the code is no string */
+.bc-code-block :is(.hljs-subst, .token.interpolation, .token.punctuation)
+{
+  color: var(--code-block-text);
+}
+.bc-code-block :is(.hljs-strong, .token.bold)
+{
+  font-weight: 700;
+}
+.bc-code-block :is(.hljs-emphasis, .token.italic)
+{
+  font-style: italic;
+}
+
+/* Shiki with a light and a dark theme and defaultColor: false leaves both colors in variables */
+.bc-code-block [style*="--shiki-light"]
+{
+  color: var(--shiki-light);
+}
+.bc-app-theme-dark .bc-code-block [style*="--shiki-dark"]
+{
+  color: var(--shiki-dark);
 }
 
 .bc-collapsible-item .bc-collapsible-item-header .bc-collapsible-item-header-icon
@@ -14775,6 +14968,23 @@ to
   overflow-wrap: anywhere;
   min-width: 0;
 }
+.bc-json-viewer.bc-json-viewer-numbered
+{
+  --bc-json-viewer-gutter: calc(var(--bc-json-viewer-digits) * 1ch + 0.5rem);
+}
+
+/* generated, so the numbers are neither selected nor copied; the empty alternative text (for browsers that know it) keeps
+   them out of the rows' names for screen readers */
+.bc-json-viewer .bc-json-viewer-row[data-line]::before
+{
+  content: attr(data-line);
+  content: attr(data-line) / "";
+  position: absolute;
+  left: 0;
+  width: calc(var(--bc-json-viewer-digits) * 1ch);
+  text-align: right;
+  opacity: 0.6;
+}
 .bc-json-viewer .bc-json-viewer-item
 {
   outline: none;
@@ -15310,6 +15520,11 @@ to
 {
   background: rgba(255, 255, 255, .15);
 }
+.bc-lightbox .bc-lightbox-btn[aria-pressed="true"]
+{
+  background: #fff;
+  color: #000;
+}
 .bc-lightbox .bc-lightbox-btn:disabled
 {
   background: transparent;
@@ -15338,6 +15553,17 @@ to
 .bc-lightbox .bc-lightbox-stage-zoomed:active
 {
   cursor: grabbing;
+}
+
+/* near the top and bottom the loupe reaches over the toolbar and the thumbnails; the other slides stay cut off */
+.bc-lightbox .bc-lightbox-stage-loupe
+{
+  position: relative;
+  z-index: 1;
+}
+.bc-lightbox .bc-lightbox-stage-loupe .bc-carousel-viewport.overflow-hidden
+{
+  overflow: clip visible !important;
 }
 .bc-lightbox .bc-lightbox-carousel.bc-carousel
 {
@@ -15371,6 +15597,21 @@ to
   display: block;
   max-width: 100%;
   max-height: 100%;
+}
+
+/* the loupe's root has the size of its image, so percentages can't limit the height: the units are the layer's */
+.bc-lightbox .bc-lightbox-layer:has(> .bc-image-loupe)
+{
+  container-type: size;
+}
+.bc-lightbox .bc-image-loupe .bc-image-loupe-image
+{
+  max-width: 100cqw;
+  max-height: 100cqh;
+}
+.bc-lightbox .bc-image-loupe:focus-visible
+{
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff;
 }
 .bc-lightbox .bc-lightbox-spinner
 {
@@ -17395,6 +17636,72 @@ to
 {
   justify-content: flex-end;
   gap: 0.5rem;
+}
+
+.bc-scratch-card
+{
+  isolation: isolate;
+}
+.bc-scratch-card .bc-scratch-card-content:focus
+{
+  outline: none;
+}
+.bc-scratch-card .bc-scratch-card-content-waiting
+{
+  visibility: hidden;
+}
+
+/* a finger scratches instead of scrolling the page */
+.bc-scratch-card .bc-scratch-card-cover
+{
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.bc-scratch-card .bc-scratch-card-cover:active
+{
+  cursor: grabbing;
+}
+.bc-scratch-card.disabled .bc-scratch-card-cover
+{
+  cursor: inherit;
+  touch-action: auto;
+}
+.bc-scratch-card .bc-scratch-card-action
+{
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+}
+.bc-scratch-card .bc-scratch-card-action-quiet:not(:focus-within)
+{
+  opacity: 0;
+  pointer-events: none;
+}
+.bc-scratch-card-cover-leave-active
+{
+  pointer-events: none;
+  transition: opacity .5s ease;
+}
+.bc-scratch-card-cover-leave-to
+{
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce)
+{
+.bc-scratch-card-cover-leave-active
+  {
+    transition: none;
+}
 }
 
 .bc-scroll-progress-fixed

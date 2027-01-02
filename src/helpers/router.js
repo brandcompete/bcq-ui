@@ -65,6 +65,7 @@ const PageBcChip = () => import('../pages/ui/chip.vue')
 const PageBcChipGroup = () => import('../pages/ui/chip-group.vue')
 const PageBcChordDiagram = () => import('../pages/ui/chord-diagram.vue')
 const PageBcCircularProgress = () => import('../pages/ui/circular-progress.vue')
+const PageBcCodeBlock = () => import('../pages/ui/code-block.vue')
 const PageBcCollapsible = () => import('../pages/ui/collapsible.vue')
 const PageBcColorPicker = () => import('../pages/ui/color-picker.vue')
 const PageBcCommandPalette = () => import('../pages/ui/command-palette.vue')
@@ -108,6 +109,7 @@ const PageBcProgressbar = () => import('../pages/ui/progressbar.vue')
 const PageBcPullToRefresh = () => import('../pages/ui/pull-to-refresh.vue')
 const PageBcQrCode = () => import('../pages/ui/qr-code.vue')
 const PageBcRelativeTime = () => import('../pages/ui/relative-time.vue')
+const PageBcScratchCard = () => import('../pages/ui/scratch-card.vue')
 const PageBcScrollProgress = () => import('../pages/ui/scroll-progress.vue')
 const PageBcScrollspy = () => import('../pages/ui/scrollspy.vue')
 const PageBcSecret = () => import('../pages/ui/secret.vue')
@@ -719,6 +721,14 @@ const routes = [{
   name: 'PageBcCircularProgress',
   meta: meta.circularProgress
 }, {
+  path: '/ui/code-block',
+  component: PageBcCodeBlock,
+  render: true,
+  category: 'ui',
+  icon: 'code-block-tags',
+  name: 'PageBcCodeBlock',
+  meta: meta.codeBlock
+}, {
   path: '/ui/collapsible',
   component: PageBcCollapsible,
   render: true,
@@ -1102,6 +1112,14 @@ const routes = [{
   icon: 'history',
   name: 'PageBcRelativeTime',
   meta: meta.relativeTime
+}, {
+  path: '/ui/scratch-card',
+  component: PageBcScratchCard,
+  render: true,
+  category: 'ui',
+  icon: 'ticket-percent-outline',
+  name: 'PageBcScratchCard',
+  meta: meta.scratchCard
 }, {
   path: '/ui/scroll-progress',
   component: PageBcScrollProgress,

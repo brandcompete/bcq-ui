@@ -1,5 +1,5 @@
-// highlight.js for the docs site: the core + the languages the pages use (the full 'highlight.js' bundles ~190
-// languages); the colors come from the theme stylesheet App.vue loads (light or dark, following the site theme)
+// highlight.js for the docs site's <bc-code-block>s: the core + the languages the pages use (the full 'highlight.js'
+// bundles ~190 languages); the colors are the component's own
 import hljs from 'highlight.js/lib/core'
 import bash from 'highlight.js/lib/languages/bash'
 import javascript from 'highlight.js/lib/languages/javascript'
@@ -17,19 +17,5 @@ hljs.registerLanguage('json', json)
 hljs.registerLanguage('markdown', markdown)
 hljs.registerLanguage('xml', xml)
 
-export default hljs
-
-// the fenced code blocks of rendered markdown (```bash -> <pre><code class="language-bash">) highlighted; blocks without
-// a language or with an unknown one stay as they are
-export function highlightCodeBlocks (html) {
-  return html.replace(/<pre><code class="language-([\w-]+)">([\s\S]*?)<\/code><\/pre>/g, (block, language, code) => {
-    if (!hljs.getLanguage(language)) {
-      return block
-    }
-    // marked escaped the code; highlight.js escapes it again
-    const textarea = document.createElement('textarea')
-    textarea.innerHTML = code
-    const highlighted = hljs.highlight(textarea.value.replace(/\n$/, ''), { language }).value
-    return `<pre><code class="code language-${language}">${highlighted}</code></pre>`
-  })
-}
+// <bc-code-block>'s highlighter; without a language or with an unknown one (text) the code stays plain
+export const highlight = (code, language) => hljs.getLanguage(language) ? hljs.highlight(code, { language }).value : null

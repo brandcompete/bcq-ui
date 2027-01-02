@@ -13,17 +13,20 @@
             <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12">
               <bc-dropdown :icon="$icons.size" v-model:value="config.size" label="size" :items="mapToDropdownArray(config.sizes)" :visible-items="config.sizes.length" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.copyable" label="copyable" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.showCount" label="show-count" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.sortKeys" label="sort-keys" :block="false" />
             </bc-grid-col>
-            <bc-grid-col :xl="3" :lg="3" :md="3" :sm="6" :xs="12" :class="['text-left']">
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
               <bc-checkbox v-model:checked="config.wrap" label="wrap" :block="false" />
+            </bc-grid-col>
+            <bc-grid-col :xl="4" :lg="4" :md="4" :sm="6" :xs="12" :class="['text-left']">
+              <bc-checkbox v-model:checked="config.lineNumbers" label="line-numbers" :block="false" />
             </bc-grid-col>
             <bc-grid-col :xl="6" :lg="6" :md="6" :sm="6" :xs="12">
               <bc-btn block size="sm" roundness="sm" color="discovery" :icon-left="$icons.expand" @click="$refs.viewer.expandAll()">{{ config.expandAll }}</bc-btn>
@@ -40,6 +43,7 @@
           :expand-depth="Number(config.expandDepth[0])"
           :size="config.size[0]"
           :copyable="config.copyable"
+          :line-numbers="config.lineNumbers"
           :show-count="config.showCount"
           :sort-keys="config.sortKeys"
           :wrap="config.wrap"

@@ -86,7 +86,7 @@ npm run bcq:thumbnail -- <kebab-name> [--force] # random 1200x630 social-sharing
 npm run bcq:screenshot --<kebab-name> [--<kebab-name> ...] | --all # replace a page's thumbnail with its title + first demo card (needs Google Chrome; not part of build)
 npm run bcq:changelog # copy public/data/components-md/CHANGELOG.md over the root CHANGELOG.md; first step of build
 npm run bcq:release-notes # parse that changelog into public/data/release-notes.json (src/helpers/release-notes.js), read by the release notes and home pages, and public/changelog.rss (the RSS feed of the newest 20 versions, linked in the sidebar footer); second step of build, and the dev server rewrites it whenever the changelog changes
-npm run bcq:about     # copy CODE_OF_CONDUCT.md, SECURITY.md and LICENSE into the About pages and write public/data/contributors.json from the git history (kept when there is no git, e.g. in the Docker build); part of build
+npm run bcq:about     # copy CODE_OF_CONDUCT.md, SECURITY.md and LICENSE into the About pages and write public/data/contributors.json (with each person's commits per day) from the git history (kept when there is no git, e.g. in the Docker build); part of build
 npm run bcq:variables # copy src/bcq-ui/styles/variables.css to public/code/variables.css; third step of build
 npm run bcq:llms     # regenerate dist/llms.txt from public/data/pages-md
 npm run bcq:ssr      # regenerate static SSR'd HTML snapshots in snapshots/
@@ -178,6 +178,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `chord-diagram.md`: `<bc-chord-diagram>`, `chord-diagram/chord.js`, `utils/pluck.js` (synthesized strings)
 - `circular-progress.md`: `<bc-circular-progress>`
 - `click-outside-and-shortcut.md`: `v-click-outside`, `v-shortcut`
+- `code-block.md`: `<bc-code-block>`, `code-block/lines.js`
 - `color-picker.md`: `<bc-color-picker>`
 - `command-palette.md`: `<bc-command-palette>`, `command-palette/search.js`
 - `context-menu.md`: `<bc-context-menu>`
@@ -220,6 +221,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `qr-code.md`: `<bc-qr-code>`, `qr-code/encoder.js`
 - `relative-time.md`: `<bc-relative-time>`
 - `schema-form.md`: `<bc-schema-form>`
+- `scratch-card.md`: `<bc-scratch-card>`, `scratch-card/scratch.js`
 - `scroll-progress.md`: `<bc-scroll-progress>`
 - `scrollspy.md`: `<bc-scrollspy>`
 - `secret.md`: `<bc-secret>`, `secret/mask.js`

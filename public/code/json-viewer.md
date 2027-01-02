@@ -5,6 +5,7 @@
   :page-size="Number"
   :root-label="String"
   :copyable="Boolean"
+  :line-numbers="Boolean"
   :show-count="Boolean"
   :sort-keys="Boolean"
   :wrap="Boolean"

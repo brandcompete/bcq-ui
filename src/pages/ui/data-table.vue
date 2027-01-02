@@ -248,7 +248,7 @@
                     <bc-text-field v-model:value="slotProps.data" />
                   </template>
                   <template v-slot:image="slotProps">
-                    <bc-lazy-image :src="`${slotProps.data}?${this.rnd()}`" aspect-ratio="1/1" :options="{ root: null, rootMargin: '0px', scrollMargin: '0px', threshold: 0.5 }" />
+                    <bc-lazy-image :src="slotProps.data" width="48px" height="48px" icons-size="md" />
                   </template>
                 </bc-data-table>
               </bc-card-text>

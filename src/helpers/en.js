@@ -27,6 +27,22 @@ const en = {
     period (first, last) {
       return first === last ? first : `${first} – ${last}`
     },
+    activity (name) {
+      return `Activity of ${name}`
+    },
+    dateRange: 'Date range',
+    summary (commits, days) {
+      return commits ? `${this.commits(commits)} on ${days} ${days === 1 ? 'day' : 'days'}` : 'No commits'
+    },
+    dayCommits (count, date) {
+      return `${count ? this.commits(count) : 'No commits'} on ${date}`
+    },
+    lastDays (count) {
+      return `Last ${count} days`
+    },
+    allTime: 'All time',
+    perWeek: 'Commits per week',
+    perMonth: 'Commits per month',
     note: 'From the git history, merges left out.',
     noteGitHub: 'Names from the git history, avatars and commit counts from GitHub.',
     graph: 'All contributions on GitHub'
@@ -131,6 +147,14 @@ const en = {
   phoneInputSamples: 'Set a number from outside',
   chordDiagramOpen: 'Common open and barre chords',
   chordDiagramMore: 'Other instruments, positions and layouts',
+  codeBlockPage: {
+    sample: 'sample',
+    linesHint: 'e.g. 2,5-7',
+    noHighlighter: '// without a highlighter the code is shown as it is',
+    setup: 'setup'
+  },
+  scratchCardAgain: 'New card',
+  scratchCardMore: 'Three of a kind, a cover image and a button',
   secretMore: 'Keys, salaries and values loaded on demand',
   guitarTunerOwn: 'Your own presets and fewer controls',
   shortcutInputTry: 'Click a field (or press Enter on it) and press a key combination: Escape cancels, Backspace clears. The recorded shortcuts work on this page: press one and its row lights up.',
@@ -783,6 +807,8 @@ const en = {
     modelTitle: '3D Models',
     modelLabel: 'A semi truck with its trailer',
     modelHint: 'Drag to turn the truck, pinch to zoom, or pick a side, the wireframe or full screen below it.',
+    pageDataTitle: 'JSON: The Data of This Page',
+    pageDataHint: 'Fold the branches, or copy a value or the whole file this page is made from.',
     overlays: {
       hint: 'Dialogs, sheets, toasts, notifications, a command palette and popovers, one click each.',
       dialog: 'Dialog',

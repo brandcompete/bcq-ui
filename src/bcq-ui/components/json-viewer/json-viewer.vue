@@ -3,13 +3,14 @@
     <div role="tree" :aria-label="currentLabels.tree" v-bind="treeAttrs()" :class="[`${baseCss}-tree`]" @mouseleave="hoveredId = null">
       <!-- one row per line; the closing brackets are only for the eye -->
       <template v-for="row in rows" :key="row.id">
-        <div v-if="row.kind === 'close'" aria-hidden="true" :class="[`${baseCss}-row`]" :style="rowStyle(row)">
+        <div v-if="row.kind === 'close'" aria-hidden="true" :data-line="lineNumbers ? row.line : null" :class="[`${baseCss}-row`]" :style="rowStyle(row)">
           <span :class="[`${baseCss}-toggle`]" />
           <span :class="[`${baseCss}-punctuation`]">{{ bracketsOf(row.type)[1] }}{{ row.isLast ? '' : ',' }}</span>
         </div>
         <div
           v-else
           role="treeitem"
+          :data-line="lineNumbers ? row.line : null"
           :data-row="row.id"
           :tabindex="row.id === tabStopId ? 0 : -1"
           :aria-level="row.level"
@@ -62,7 +63,7 @@ import BcCopyBtn from '../copy-btn/copy-btn.vue'
 import BcHighlight from '../highlight/highlight.vue'
 import BcIcon from '../icon/icon.vue'
 import { copyText } from '../copy-btn/clipboard.js'
-import { bracketsOf, buildRows, pathText, search, toText } from './json.js'
+import { bracketsOf, buildRows, countLines, pathText, search, toText } from './json.js'
 
 const DEFAULT_LABELS = {
   tree: 'JSON',
@@ -127,14 +128,21 @@ export default {
     componentCssClasses () {
       return [
         this.baseCss,
+        this.lineNumbers ? `${this.baseCss}-numbered` : null,
         this.wrap ? `${this.baseCss}-wrap` : null,
         this.makeFontSize(this.size)
       ]
     },
     componentStyle () {
       return {
-        maxHeight: this.maxHeight
+        maxHeight: this.maxHeight,
+        // of the last line, folded or not: the numbers' column keeps its width
+        '--bc-json-viewer-digits': this.counted ? String(this.counted.total).length : null
       }
+    },
+    // walks the whole data, so only for the line numbers
+    counted () {
+      return this.lineNumbers ? countLines(this.data) : null
     },
     currentLabels () {
       return {
@@ -157,6 +165,7 @@ export default {
       const depth = this.depth === null ? this.expandDepth : this.depth
       return buildRows(this.data, {
         sortKeys: this.sortKeys,
+        lines: this.counted ? this.counted.lines : null,
         isOpen: (id, level) => this.toggled[id] === undefined ? this.found.open.has(id) || level <= depth : this.toggled[id],
         limitOf: id => Math.max(this.limits[id] || this.pageSize, this.found.open.get(id) || 0)
       })
@@ -189,6 +198,11 @@ export default {
       default () {
         return {}
       }
+    },
+    // as in the formatted JSON text: closed rows skip the lines they hide
+    lineNumbers: {
+      type: Boolean,
+      default: true
     },
     maxHeight: {
       type: String
@@ -240,7 +254,7 @@ export default {
     },
     rowStyle (row) {
       return {
-        paddingLeft: `calc(${row.level - 1} * var(--bc-json-viewer-indent, 1.25em))`
+        paddingLeft: `calc(var(--bc-json-viewer-gutter, 0px) + ${row.level - 1} * var(--bc-json-viewer-indent, 1.25em))`
       }
     },
     // null: the root without a label
@@ -391,6 +405,24 @@ export default {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   min-width: 0;
+}
+
+.bc-json-viewer.bc-json-viewer-numbered
+{
+  --bc-json-viewer-gutter: calc(var(--bc-json-viewer-digits) * 1ch + 0.5rem);
+}
+
+/* generated, so the numbers are neither selected nor copied; the empty alternative text (for browsers that know it) keeps
+   them out of the rows' names for screen readers */
+.bc-json-viewer .bc-json-viewer-row[data-line]::before
+{
+  content: attr(data-line);
+  content: attr(data-line) / "";
+  position: absolute;
+  left: 0;
+  width: calc(var(--bc-json-viewer-digits) * 1ch);
+  text-align: right;
+  opacity: 0.6;
 }
 
 .bc-json-viewer .bc-json-viewer-item

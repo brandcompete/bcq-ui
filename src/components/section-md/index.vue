@@ -1,6 +1,11 @@
 <template>
   <bc-container v-if="content" :hidden="!ready" :class="[baseCss]">
-    <div ref="content" v-html="content" />
+    <div ref="content">
+      <template v-for="(part, index) in content" :key="index">
+        <bc-code-block v-if="part.code" :code="part.code" :highlighter="highlight" :labels="{ copy: getLang.copy }" :language="part.language" :class="['mb-3']" />
+        <div v-else v-html="part.html" />
+      </template>
+    </div>
     <!-- visible-sections: the older sections (e.g. versions of the release notes) on request -->
     <bc-btn v-if="hiddenSections" variant="outline" size="sm" block :icon-left="$icons.chevronDown" :class="['mb-3']" @click="showAllSections">{{ getLang.showOlderSections.replace('{count}', hiddenSections) }}</bc-btn>
   </bc-container>
@@ -12,7 +17,7 @@ import {
 
 import methods from '@/mixins/methods.js'
 import { linkComponentNames } from '@/helpers/changelog-links.js'
-import { highlightCodeBlocks } from '@/helpers/highlight.js'
+import { highlight } from '@/helpers/highlight.js'
 import computed from '@/mixins/computed.js'
 
 export default {
@@ -24,6 +29,7 @@ export default {
   data () {
     return {
       baseCss: 'section-md',
+      // [{ html } or { code, language }], the fenced code blocks being components
       content: null,
       // the loaded markdown, and whether every section is shown (visible-sections)
       markdown: '',
@@ -97,7 +103,7 @@ export default {
       if (['/getting-started/quick-start'].includes(slug)) {
         slug = '/getting-started'
       }
-      this.content = ''
+      this.content = null
       this.showAll = false
       if (this.isHomePageMethod(slug)) {
         slug = '/index'
@@ -121,12 +127,42 @@ export default {
     // the shown sections to html: with visible-sections only the first ones until showAll
     render () {
       const markdown = this.hiddenSections ? this.shownMarkdown() : this.markdown
-      const html = highlightCodeBlocks(marked(markdown))
-      // route metadata only (path, render), never component; hidden routes (redirects) are left out
-      this.content = this.linkComponents ? linkComponentNames(html, this.$router.options.routes.filter(route => route.render !== false).map(route => route.path)) : html
+      const parts = this.splitCode(markdown)
+      if (this.linkComponents) {
+        // route metadata only (path, render), never component; hidden routes (redirects) are left out
+        const paths = this.$router.options.routes.filter(route => route.render !== false).map(route => route.path)
+        parts.filter(part => part.html).forEach(part => {
+          part.html = linkComponentNames(part.html, paths)
+        })
+      }
+      this.content = parts
       this.$nextTick(() => {
         this.format()
       })
+    },
+    // only fences at the top level; one inside a list would stay part of the list's html
+    splitCode (markdown) {
+      const tokens = marked.lexer(markdown)
+      const parts = []
+      let rest = []
+      const flush = () => {
+        if (rest.length) {
+          // the lexer's link definitions, which belong to the whole text
+          rest.links = tokens.links
+          parts.push({ html: marked.parser(rest) })
+          rest = []
+        }
+      }
+      tokens.forEach(token => {
+        if (token.type === 'code') {
+          flush()
+          parts.push({ code: token.text, language: token.lang })
+        } else {
+          rest.push(token)
+        }
+      })
+      flush()
+      return parts
     },
     shownMarkdown () {
       let count = 0
@@ -182,8 +218,7 @@ export default {
       this.select('h4').forEach(item => {
         item.classList.add('text-base', 'mb-3')
       })
-      // not the highlight.js spans inside code blocks
-      this.select('h5, h6, p, ul, ol, div, span, pre, table').filter(item => !item.closest('pre code')).forEach(item => {
+      this.select('h5, h6, p, ul, ol, div, span, pre, table').forEach(item => {
         item.classList.add('text-sm', 'mb-3')
         if (['OL', 'UL'].includes(item.tagName)) {
           item.classList.add(item.tagName === 'OL' ? 'list-decimal' : 'list-disc', 'list-style-position-inside')
@@ -191,9 +226,10 @@ export default {
       })
       this.ready = true
     },
-    // inside the rendered markdown only (not the button)
+    highlight,
+    // inside the rendered markdown only (not the button, nor the code blocks, which are components)
     select (selectors = '') {
-      return this.$refs.content ? [...this.$refs.content.querySelectorAll(selectors)] : []
+      return this.$refs.content ? [...this.$refs.content.querySelectorAll(selectors)].filter(item => !item.closest('.bc-code-block')) : []
     }
   }
 }

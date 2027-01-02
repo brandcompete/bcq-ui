@@ -1,6 +1,6 @@
 # Becquerel UI 3.41.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 167 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 169 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -119,6 +119,7 @@ library to a project by hand; if a project doesn't have it, suggest creating one
 - [Chip](chip.md) `bc-chip`: Chips are compact elements that represent an input, attribute, or action.
 - [Chord Diagram](chord-diagram.md) `bc-chord-diagram`: The `chord-diagram` UI component draws the fingering of a chord as a sharp SVG at any size, from the shorthand guitarists use: `frets="x32010"` is a C major.
 - [Circular Progress](circular-progress.md) `bc-circular-progress`: The `circular-progress` component is a ring version of the progressbar, for places too small for a bar: buttons, cards, list items or a loading overlay.
+- [Code Block](code-block.md) `bc-code-block`: The `code-block` UI component shows source code with a copy button, line numbers, highlighted lines, a title and its language; long lines scroll or wrap.
 - [Collapsible](collapsible.md) `bc-collapsible`, `bc-collapsible-item`: The `collapsible` is a lightweight container that may either stand alone or be connected to a larger surface, such as card that replaces the standard HTML5 `details` and…
 - [Color Picker](color-picker.md) `bc-color-picker`: The `color-picker` component opens a panel for choosing a color.
 - [Command Palette](command-palette.md) `bc-command-palette`: The `command-palette` component is a ⌘ K / Ctrl K search dialog for jumping to pages or running actions from the keyboard.
@@ -162,6 +163,7 @@ library to a project by hand; if a project doesn't have it, suggest creating one
 - [Pull to Refresh](pull-to-refresh.md) `bc-pull-to-refresh`: The `pull-to-refresh` component reloads its content when the user pulls it down at the top, as in mobile apps.
 - [QR Code](qr-code.md) `bc-qr-code`: The `qr-code` UI component draws a QR code of a text, a URL, a Wi-Fi login or a phone number as a sharp SVG at any size.
 - [Relative Time](relative-time.md) `bc-relative-time`: The `relative-time` component shows a time relative to now: "3 minutes ago", "yesterday", "in 2 weeks", in any language the browser knows (`Intl.RelativeTimeFormat`, no date…
+- [Scratch Card](scratch-card.md) `bc-scratch-card`: The `scratch-card` UI component hides its content under a cover that is scratched off with the mouse or a finger, for prizes, discount codes and small games.
 - [Scroll Progress](scroll-progress.md) `bc-scroll-progress`: The `scroll-progress` component is a thin bar showing how far a page has been read: the whole window, a scroll container, or only one element such as an article between its intro…
 - [Scrollspy](scrollspy.md) `bc-scrollspy`: The `scrollspy` component is an "On this page" navigation: links to the sections of a page or scroll box, with the one being read highlighted as you scroll.
 - [Secret](secret.md) `bc-secret`: The `secret` UI component hides a sensitive value, such as an API key, an IBAN or a salary, until someone asks to see it.

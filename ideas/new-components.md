@@ -142,8 +142,4 @@ Month, week, day and list views of events; `<bc-calendar>` stays the date picker
 - **`<bc-virtual-list>`**: own virtual scrolling, so `<bc-dropdown>` and `<bc-data-table>` no longer need the app to
   register `RecycleScroller`.
 
-**Small**
-
-- **`<bc-code-block>`**: copy button, line numbers, highlighted lines; the app passes the highlighter.
-
-**For fun**, like the pedalboard: a piano keyboard, a step sequencer, a split-flap board, a scratch card.
+**For fun**, like the pedalboard: a piano keyboard, a step sequencer, a split-flap board.

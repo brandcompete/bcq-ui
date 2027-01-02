@@ -22,6 +22,7 @@
 </template>
 <script>
 import methods from '../../mixins/methods'
+import { cssUrl } from '../../utils/css-url.js'
 
 const DEFAULT_LABELS = {
   help: 'Arrow keys move a loupe over the image, plus and minus change its zoom, Escape puts it away.'
@@ -35,7 +36,6 @@ const KEY_STEP = 0.04
 const ZOOM_STEP = 0.5
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
-const cssUrl = url => `url(${JSON.stringify(url)})`
 
 export default {
   name: 'BcImageLoupe',

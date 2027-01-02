@@ -20,9 +20,9 @@ The `layout` component provides a flexible foundation for building application p
 | `main` | Object |  | { maxWidth: '960px', minWidth: '200px' } | Main slot configuration |
 | `footer` | Object |  | { elevation: 'none', zIndex: 800 } | Footer slot configuration |
 | `sidebars-collapsed-width` | Number |  | 0 | Width of a collapsed sidebar in pixels: a sidebar keeps its width and slides out until this much of it, the edge with its expand icon, is left. With `0` a collapsed sidebar disappears and its expand icon moves into the header, on its side (the header is then rendered even without a `header` slot) |
-| `sidebar-left` | Object |  | { width: 260, elevation: 'none', iconOpen: 'menu-close', iconClose: 'menu-open', expanded: true, zIndex: 900, overflow: 'auto' } | Left sidebar slot configuration |
+| `sidebar-left` | Object |  | { width: 260, elevation: 'none', iconOpen: 'menu-close', iconClose: 'close', expanded: true, zIndex: 900, overflow: 'auto' } | Left sidebar slot configuration |
 | `swipe-sidebars` | Boolean |  | true | Touch swipes open and close the sidebars, which follow the finger and snap open or closed on release (by how far they are open, or by a quick flick's direction): swiping right closes an open right sidebar, otherwise opens the left one, and the other way round. On touch screens a closed sidebar can also be pulled from an invisible strip at its screen edge, below the header. Swipes starting in form fields, in content that scrolls sideways, in elements with a `data-no-swipe` attribute or at the screen edges (the browser's back gesture) are ignored |
-| `sidebar-right` | Object |  | { width: 260, elevation: 'none', iconOpen: 'menu-open', iconClose: 'menu-close', expanded: true, zIndex: 900, overflow: 'auto' } | Right sidebar slot configuration |
+| `sidebar-right` | Object |  | { width: 260, elevation: 'none', iconOpen: 'menu-open', iconClose: 'close', expanded: true, zIndex: 900, overflow: 'auto' } | Right sidebar slot configuration |
 
 ### Events
 

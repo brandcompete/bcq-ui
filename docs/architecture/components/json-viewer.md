@@ -12,6 +12,9 @@ components, so levels, positions and the keyboard all come from one array.
   beyond `page-size` is never hidden.
 - **Closing brackets** are `aria-hidden` rows. The copy button is only rendered in the hovered or focused row; it is a
   Tab stop there, so `onKeyDown` ignores keys whose target isn't the row itself.
+- **Line numbers** (`line-numbers`) are those of the whole formatted text, folded or not, so they equal the lines of
+  `JSON.stringify(data, null, 2)`. `countLines()` walks the whole data for that, only when they are on; a `more` row has no
+  number. They are generated content with an empty alternative text.
 - **Not JSON**: values with `toJSON()` (dates) are shown as they are serialized, circular references as a label.
 - `class`/`style` go to the root, all other attributes to the tree (`aria-label` has to name it).
 - No virtual scrolling: `page-size` limits what is rendered. The search walks the whole data on each change of `query`.

@@ -3,9 +3,10 @@
     <bc-container v-aspect-ratio="aspectRatio" :class="innerWrapperCssClasses" :style="innerWrapperStyles">
       <bc-container v-aspect-ratio="aspectRatio" :style="ambienceStyles" :class="ambienceClasses" />
       <bc-lazy-image
-        @load="$emit('load', $event)"
+        @load="onLoad"
         @error="$emit('error', $event)"
         :class="lazyImageCssClasses"
+        :alt="alt"
         :aspect-ratio="aspectRatio"
         :background-size="backgroundSize"
         :error-icon="errorIcon"
@@ -23,6 +24,7 @@ import methods from '../../mixins/methods'
 import BcContainer from '../container/container.vue'
 import BcLazyImage from '../lazy-image/lazy-image.vue'
 import AspectRatio from '../../directives/aspect-ratio.js'
+import { cssUrl } from '../../utils/css-url.js'
 
 export default {
   name: 'BcAmbientImage',
@@ -38,9 +40,15 @@ export default {
   ],
   data () {
     return {
-      baseCss: this.componentBaseCss('ambient-image')
+      baseCss: this.componentBaseCss('ambient-image'),
+      // the ambience uses the same file: shown only now, or it would load the image right away
+      loadedSrc: null
     }
   },
+  emits: [
+    'load',
+    'error'
+  ],
   computed: {
     lazyImageCssClasses () {
       return [
@@ -81,11 +89,15 @@ export default {
     ambienceStyles () {
       return {
         filter: `blur(${this.blur}px) opacity(${this.opacity})`,
-        background: `url("${this.src}") no-repeat center/${this.backgroundSize}`
+        background: this.loadedSrc === this.src ? `${cssUrl(this.src)} no-repeat center/${this.backgroundSize}` : null
       }
     }
   },
   props: {
+    // what the image shows, for screen readers; without it the image is decorative
+    alt: {
+      type: String
+    },
     aspectRatio: {
       type: String,
       default: '4/3'
@@ -132,9 +144,9 @@ export default {
       default () {
         return {
           root: null,
-          rootMargin: '0px',
-          scrollMargin: '0px',
-          threshold: 1
+          rootMargin: '200px',
+          scrollMargin: '200px',
+          threshold: 0
         }
       }
     },
@@ -159,6 +171,12 @@ export default {
     },
     width: {
       type: String
+    }
+  },
+  methods: {
+    onLoad ($event) {
+      this.loadedSrc = $event.src
+      this.$emit('load', $event)
     }
   }
 }

@@ -548,6 +548,19 @@
       "url": "https://bcq-ui.brandcompete.com/ui/circular-progress/"
     },
     {
+      "file": "code-block.md",
+      "title": "Code Block",
+      "category": "ui",
+      "tags": [
+        "text"
+      ],
+      "components": [
+        "bc-code-block"
+      ],
+      "summary": "The `code-block` UI component shows source code with a copy button, line numbers, highlighted lines, a title and its language; long lines scroll or wrap.",
+      "url": "https://bcq-ui.brandcompete.com/ui/code-block/"
+    },
+    {
       "file": "collapsible.md",
       "title": "Collapsible",
       "category": "ui",
@@ -1128,6 +1141,19 @@
       ],
       "summary": "The `relative-time` component shows a time relative to now: \"3 minutes ago\", \"yesterday\", \"in 2 weeks\", in any language the browser knows (`Intl.RelativeTimeFormat`, no date…",
       "url": "https://bcq-ui.brandcompete.com/ui/relative-time/"
+    },
+    {
+      "file": "scratch-card.md",
+      "title": "Scratch Card",
+      "category": "ui",
+      "tags": [
+        "effects"
+      ],
+      "components": [
+        "bc-scratch-card"
+      ],
+      "summary": "The `scratch-card` UI component hides its content under a cover that is scratched off with the mouse or a finger, for prizes, discount codes and small games.",
+      "url": "https://bcq-ui.brandcompete.com/ui/scratch-card/"
     },
     {
       "file": "scroll-progress.md",

@@ -75,20 +75,12 @@
                 background: rgba(255, 255, 255, .1);
               }
 
-              /* code blocks (```bash in the markdown): the full width, long lines scroll, the text in the page's color
-                 and weight, so the highlight.js colors show */
-              .page-description pre
-              {
-                max-width: 100%;
-                overflow-x: auto;
-              }
-
-              .page-description pre code
+              /* the style above is for code in the text, not for code blocks (```bash in the markdown) */
+              .page-description .bc-code-block .bc-code-block-code
               {
                 display: block;
-                width: 100%;
-                min-width: max-content;
-                padding: 8px 12px;
+                padding: 0.75rem 0;
+                background: none;
                 font-weight: 400;
                 color: inherit;
               }
@@ -146,9 +138,6 @@
   </bc-app>
 </template>
 <script>
-// the code themes from the installed package, not from a cdn: no request to a third party
-import highlightDark from 'highlight.js/styles/rainbow.min.css?url'
-import highlightLight from 'highlight.js/styles/stackoverflow-light.min.css?url'
 import computed from './mixins/computed.js'
 import methods from '@/mixins/methods.js'
 import siteSearch from '@/mixins/site-search.js'
@@ -241,7 +230,7 @@ export default {
         width: 280,
         elevation: 'none',
         iconOpen: 'menu',
-        iconClose: 'menu',
+        iconClose: 'close',
         expanded: true,
         zIndex: this.$config.defaultSidebarsZIndex,
         overflow: 'hidden'
@@ -249,9 +238,9 @@ export default {
       sidebarRight: {
         width: 280,
         elevation: 'none',
-        // pulls the sidebar in from the right / pushes it back
+        // pulls the sidebar in from the right
         iconOpen: 'chevron-double-left',
-        iconClose: 'chevron-double-right',
+        iconClose: 'close',
         expanded: false,
         zIndex: this.$config.defaultSidebarsZIndex,
         overflow: 'hidden'
@@ -293,9 +282,6 @@ export default {
     // floating, so the page scroll lock it set must go too
     floatingSidebars () {
       this.toggleSidebarsZIndexes(this.sidebarRight.expanded ? 'Right' : 'Left')
-    },
-    dark () {
-      this.toggleHighlightJsCssTheme()
     }
   },
   computed: {
@@ -335,7 +321,6 @@ export default {
     },
     init () {
       this.siteSearchTitle = `${this.getLang.siteSearch.open} (${this.$refs.siteSearch.shortcutKeys('mod+k').join('+')})`
-      this.toggleHighlightJsCssTheme()
       this.emulateVueRouterLinks()
       this.onResize()
       if (!this.getConfig.showPageData) {
@@ -434,28 +419,6 @@ export default {
     },
     onToggleSidebarRight ($event) {
       // this.sidebarRight.expanded = $event
-    },
-    toggleHighlightJsCssTheme () {
-      const dark = this.dark
-      const attr = 'data-highlight-js'
-      const href = dark ? highlightDark : highlightLight
-      const stylesheetNode = document.querySelector(`link[${attr}]`)
-      const _setDataAttribute = node => {
-        node.setAttribute(attr, dark ? 'dark' : 'light')
-      }
-      const _setHrefAttribute = node => {
-        node.setAttribute('href', href)
-      }
-      if (!stylesheetNode) {
-        const css = document.createElement('link')
-        css.setAttribute('rel', 'stylesheet')
-        _setHrefAttribute(css)
-        _setDataAttribute(css)
-        document.querySelector('head').appendChild(css)
-      } else {
-        _setHrefAttribute(stylesheetNode)
-        _setDataAttribute(stylesheetNode)
-      }
     }
   }
 }

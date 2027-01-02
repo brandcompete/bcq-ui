@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "pageTitle": "Code Block for Vue 3",
+    "tags": ["text"],
+    "keywords": [
+      "code block",
+      "syntax highlighting",
+      "highlight.js",
+      "shiki",
+      "prism",
+      "line numbers",
+      "copy code",
+      "source code"
+    ],
+    "links": [
+      "documentation",
+      "ui"
+    ]
+  },
+  "config": {
+    "sample": ["javascript"],
+    "samples": {
+      "javascript": { "title": "use-counter.js", "code": "/*\n * a comment over several lines\n * keeps its color on each of them\n */\nimport { ref } from 'vue'\n\nexport function useCounter (start = 0) {\n  const count = ref(start)\n  const label = () => `clicked ${count.value} times`\n\n  // a line long enough to scroll, or to wrap when wrap is on: it goes on and on, past the right edge of the block and further\n  return { count, label, add: (step = 1) => { count.value += step } }\n}" },
+      "xml": { "title": "counter.vue", "code": "<template>\n  <bc-btn color=\"primary\" @click=\"add\">\n    {{ count }} & counting\n  </bc-btn>\n</template>" },
+      "css": { "title": "card.css", "code": "/* the card */\n.card:hover > .title\n{\n  color: var(--text-color, #1b7f5c);\n  transform: translateY(-2px);\n}\n\n@media (min-width: 600px) {\n  .card { padding: 1.5rem; }\n}" },
+      "json": { "title": "package.json", "code": "{\n  \"name\": \"my-app\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"workspaces\": [\"packages/*\"],\n  \"retries\": 3\n}" }
+    },
+    "fontSize": ["sm"],
+    "fontSizes": ["xs", "sm", "md", "lg"],
+    "highlightLines": "7,9",
+    "lineNumbers": true,
+    "showLanguage": true,
+    "wrap": false,
+    "highlighter": ["highlight.js"],
+    "highlighters": ["highlight.js", "Shiki", "Prism", "none"],
+    "codeFiles": [{
+      "uri": "/code/code-block.md",
+      "title": "component-tags",
+      "language": "xml",
+      "margin": [
+        "mb-4"
+      ]
+    }, {
+      "uri": "/examples/ui/code-block.vue",
+      "title": "runnable-example",
+      "language": "xml",
+      "stackblitz": true,
+      "stackblitzDependencies": {
+        "highlight.js": "^11.11.1"
+      },
+      "margin": []
+    }]
+  },
+  "documentation": {
+    "bc-code-block": {
+      "props": {
+        "code": ["String", false, "''", "The source code"],
+        "copyable": ["Boolean", false, true, "Shows a copy button, in the header or over the top right corner"],
+        "elevation": ["String", false, "'none'", "One of the <a href='/content/elevation' v-link>elevation</a> classes"],
+        "font-size": ["String", false, "'sm'", "One of the font size <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "highlighter": ["Function", false, "undefined", "<code>(code, language) => html</code>, or a Promise of it, e.g. <code>(code, language) => hljs.highlight(code, { language }).value</code>. It has to escape the code, its HTML isn't checked. Light and dark colors for <code>highlight.js</code> and <code>Prism</code> are included, and Shiki's two themes follow the app's with <code>defaultColor: false</code>. Set it once for the app with the <a href='/api/global-defaults' v-link>global defaults</a>"],
+        "highlight-lines": ["Array | Number | String", false, "undefined", "The lines to mark, as they are numbered: <code>3</code>, <code>'2,5-7'</code> or <code>[2, '5-7']</code>"],
+        "labels": ["Object", false, "{}", "Texts merged over <code>{ code: 'Code', copy: 'Copy', copied: 'Copied', failed: 'Copy failed' }</code>; <code>code</code> names a block without a title for screen readers"],
+        "language": ["String", false, "undefined", "The language, as the highlighter calls it"],
+        "line-numbers": ["Boolean", false, false, "Numbers the lines; the numbers aren't selected or copied with the code"],
+        "max-height": ["String", false, "undefined", "A CSS height from which on the code scrolls, e.g. <code>'20rem'</code>"],
+        "roundness": ["String", false, "'md'", "One of the <code>border-radius</code> <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "show-language": ["Boolean", false, false, "Shows the <code>language</code> in the header"],
+        "start-line": ["Number", false, 1, "The number of the first line, for an excerpt"],
+        "title": ["String", false, "undefined", "A title, e.g. the file name"],
+        "wrap": ["Boolean", false, false, "Breaks long lines instead of scrolling them"]
+      },
+      "slots": {
+        "actions": ["More controls next to the copy button"],
+        "header": ["In place of the title and language"]
+      },
+      "events": {
+        "copy": ["String", "The code was copied with the button"],
+        "default": ["Default", "Default JavaScript events"],
+        "highlight-error": ["Error", "The highlighter failed, e.g. for a language it doesn't know; the code is shown without colors"]
+      },
+      "methods": {}
+    }
+  }
+}

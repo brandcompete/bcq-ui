@@ -7,6 +7,7 @@
   :label="String"
   :labels="Object"
   :loop="Boolean"
+  :loupe="Boolean"
   :max-zoom="Number"
   :persistent="Boolean"
   :show-counter="Boolean"

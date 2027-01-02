@@ -58,7 +58,8 @@ export default {
         lineHeight: size,
         outlineOffset: `-${borderWidth}px`,
         // background: src ? `url("${src}") no-repeat center/cover` : null,
-        outlineWidth: `${borderWidth}px`
+        outlineWidth: `${borderWidth}px`,
+        '--bc-avatar-size': size
       }
     },
     // a quarter of the avatar, at least 8px
@@ -136,6 +137,13 @@ export default {
 }
 </script>
 <style>
+/* the image's loading and error icons fit into small avatars */
+.bc-avatar > .bc-lazy-image .bc-icon
+{
+  font-size: min(1.875rem, calc(var(--bc-avatar-size) * .6)) !important;
+  line-height: 1;
+}
+
 /* with a status the root doesn't clip (the dot sits on its edge): the image is rounded itself */
 .bc-avatar-with-status > .bc-lazy-image
 {

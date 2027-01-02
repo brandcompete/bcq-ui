@@ -57,7 +57,7 @@
             </button>
           </div>
         </bc-auto-grid>
-        <syntax-highlight :data="autoGridCode" language="xml" :title="getLang.gridGeneratedCode" :margin="[]" size="xs" highlight-plain-text :class="['mt-3']" />
+        <syntax-highlight :data="autoGridCode" language="xml" :title="getLang.gridGeneratedCode" :margin="[]" size="xs" :class="['mt-3']" />
       </flat-card>
       <flat-card :title="getLang.autoGridWhichOne">
         <bc-table-layout y-align="top">

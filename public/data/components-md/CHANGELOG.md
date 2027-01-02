@@ -1,7 +1,7 @@
 ## [3.41.0] - 2026-12-29
 
 * bc-auth-form: new component, a sign-in form with provider buttons (Google, GitHub, Microsoft, passkeys, your own) and optional username and password fields; sign up and password reset modes, passwordless sign-in, and functions returning a Promise that show the loading state and errors
-* bc-json-viewer: new component, any JSON value as a tree that folds, with search, a copy button per row, long lists in steps, a value slot and full keyboard control
+* bc-json-viewer: new component, any JSON value as a tree that folds, with search, line numbers, a copy button per row, long lists in steps, a value slot and full keyboard control
 * bc-diff-viewer: new component, the changes between two texts or objects, side by side or in one column, with changed words marked and unchanged lines folded
 * bc-countdown: new component, the time left until a date or of a number of seconds, as boxes, a clock or text, with unit names in the visitor's language, pause and restart, and a slot for your own look
 * bc-image-cropper: new component, cuts an image to a fixed or free ratio with zoom, rotate, straighten and mirror, by mouse, touch or keyboard; gives a file (also for bc-upload), a download or the crop as numbers to save and restore
@@ -10,15 +10,19 @@
 * bc-chord-diagram: new component, chord diagrams for guitar (6, 7 or 8 strings), ukulele, bass and other fretted instruments from shorthand (frets="x32010"), with finger numbers, barres, positions up the neck, string names, horizontal and left-handed layouts, a play button that strums the chord without audio files (playable), and download as PNG, JPEG or SVG
 * bc-guitar-tuner: new component, plays the notes of a guitar's strings to tune by ear, each repeated until stopped; 37 presets for 4 to 12 strings (standard, drop D, DADGAD, open C, 7-, 8-, 9- and 12-string guitars, bass, ukulele, banjo) and your own, an adjustable A4, and no audio files
 * bc-secret: new component, a sensitive value (API key, IBAN, salary) hidden until someone asks to see it, with a few characters left readable, hiding again after a while, a copy button and values loaded only on demand
+* bc-code-block: new component, source code with a copy button, line numbers, highlighted lines, a title and wrapping; the app passes the highlighter (highlight.js, Shiki, Prism), light and dark colors for highlight.js and Prism are included
+* bc-scratch-card: new component, content under a cover that is scratched off by mouse or touch, for prizes and discount codes; a theme color and text or an image as the cover, events to load the prize and celebrate, and a reveal button for the keyboard and screen readers
 * bc-model-viewer: new component, shows 3D models (GLB, glTF, OBJ, STL) from a URL or the visitor's own files; free rotation by mouse, touch or keyboard, set views, wireframe, grid, axes, full screen and image export. The 3D engine is a separate import (bcq-ui/model-viewer-engine) and needs three in your project
 * bc-scrollspy: new component, an "On this page" navigation that highlights the section being read; lists the headings of a page or scroll box, or your own items, and scrolls to a section on click
 * bc-weekly-hours: new component, a form field for opening or working hours per weekday, with several times a day, copying to other days and checks for overlaps; a read-only view shows "Open now, closes at 18:00" in any time zone
 * bc-description-list: new component, labels and values for detail pages, in one or more columns; links, copy buttons, values edited in place and a slot per item
 * bc-image-loupe: new component, turns the cursor into a loupe over an image; zoom, size and shape, a larger file for the loupe (zoom-src), also by touch and keyboard
-* bc-lightbox: new component, a fullscreen image gallery with swiping, zoom (pinch, double tap, wheel, keyboard), thumbnails, captions and download; a slot for videos and other content
+* bc-lightbox: new component, a fullscreen image gallery with swiping, zoom (pinch, double tap, wheel, keyboard), an optional loupe, thumbnails, captions and download; a slot for videos and other content
+* bc-lazy-image: images larger than the screen or partly cut off now load too, a changed src loads again (also in bc-avatar), and the spinner stays until the image is there. Images start loading 200px before they are visible (options); width alone keeps the aspect-ratio. New: alt
+* bc-ambient-image: its blurred background no longer loads the image before it is scrolled into view. New: alt
 * bc-carousel: cancelSwipe() gives up a swipe that has begun
-* bc-layout: the hidden backdrop of the floating sidebars no longer keeps components on the page from stopping the page's scrolling on touch screens
-* bc-chart, bc-sparklines: exported PNG and SVG files have the theme's background, so charts from the dark theme stay visible on a white page; pass 'transparent' as the background for the former look
+* bc-layout: an expanded sidebar's toggle is now an X (close) icon; the hidden backdrop of the floating sidebars no longer keeps components on the page from stopping the page's scrolling on touch screens
+* bc-chart, bc-sparklines: exported PNG and SVG files have the theme's background, so charts from the dark theme stay visible on a white page; pass 'transparent' as the background for the former look. Narrow bar, line and area charts leave out labels instead of cutting them to a letter or two
 * bc-schema-form: the focus also goes to fields like bc-weekly-hours when their closed section opens on an error, reset keeps the defaults of a schema set later, and when with only a field counts objects without values as empty
 * bc-text-field: masked values are also rendered on the server
 * bc-treeview: folders open and close with a short animation, also in bc-tree-select; turn it off with :animated="false"

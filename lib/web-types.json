@@ -378,6 +378,11 @@
           "doc-url": "https://bcq-ui.brandcompete.com/ui/ambient-image/",
           "props": [
             {
+              "name": "alt",
+              "type": "string",
+              "description": "What the image shows, for screen readers. Without it the image is decorative"
+            },
+            {
               "name": "aspect-ratio",
               "type": "string",
               "default": "'4/3'",
@@ -443,8 +448,8 @@
             {
               "name": "options",
               "type": "Record<string, any>",
-              "default": "{ root: null, rootMargin: '0px', scrollMargin: '0px', threshold: 1 }",
-              "description": "<a rel='noopener' href='https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API' rel='noopener' target='_blank'>IntersectionObserver</a> options"
+              "default": "{ root: null, rootMargin: '200px', scrollMargin: '200px', threshold: 0 }",
+              "description": "<a rel='noopener' href='https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API' rel='noopener' target='_blank'>IntersectionObserver</a> options. By default the image loads shortly before it is scrolled into view"
             },
             {
               "name": "roundness",
@@ -4796,6 +4801,128 @@
             {
               "name": "default",
               "description": "Content in the middle instead of the percentage, e.g. an icon or a count; gets <code>{ value, percentage }</code>. The CSS variable <code>--bc-circular-progress-diameter</code> lets it scale with the ring"
+            }
+          ]
+        },
+        {
+          "name": "BcCodeBlock",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcCodeBlock"
+          },
+          "description": "The <code>code-block</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">UI component</a> shows source code with a copy button, line numbers, highlighted lines, a title and its language; long lines scroll or wrap. The colors come from a highlighter you pass as a function, e.g. <code>highlight.js</code>, <code>Shiki</code> or <code>Prism</code>, so the library brings none of its own and your app loads only the languages it needs. Its light and dark colors fit highlight.js and Prism. Without a highlighter the code is plain and readable. Its HTML goes into the page as it is, so the highlighter has to escape the code, as these three do.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/code-block/",
+          "props": [
+            {
+              "name": "code",
+              "type": "string",
+              "default": "''",
+              "description": "The source code"
+            },
+            {
+              "name": "copyable",
+              "type": "boolean",
+              "default": "true",
+              "description": "Shows a copy button, in the header or over the top right corner"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'none'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>elevation</a> classes"
+            },
+            {
+              "name": "font-size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "One of the font size <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "highlight-lines",
+              "type": [
+                "any[]",
+                "number",
+                "string"
+              ],
+              "description": "The lines to mark, as they are numbered: <code>3</code>, <code>'2,5-7'</code> or <code>[2, '5-7']</code>"
+            },
+            {
+              "name": "highlighter",
+              "type": "(...args: any[]) => any",
+              "description": "<code>(code, language) => html</code>, or a Promise of it, e.g. <code>(code, language) => hljs.highlight(code, { language }).value</code>. It has to escape the code, its HTML isn't checked. Light and dark colors for <code>highlight.js</code> and <code>Prism</code> are included, and Shiki's two themes follow the app's with <code>defaultColor: false</code>. Set it once for the app with the <a href='https://bcq-ui.brandcompete.com/api/global-defaults/'>global defaults</a>"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over <code>{ code: 'Code', copy: 'Copy', copied: 'Copied', failed: 'Copy failed' }</code>; <code>code</code> names a block without a title for screen readers"
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "description": "The language, as the highlighter calls it"
+            },
+            {
+              "name": "line-numbers",
+              "type": "boolean",
+              "default": "false",
+              "description": "Numbers the lines; the numbers aren't selected or copied with the code"
+            },
+            {
+              "name": "max-height",
+              "type": "string",
+              "description": "A CSS height from which on the code scrolls, e.g. <code>'20rem'</code>"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'md'",
+              "description": "One of the <code>border-radius</code> <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "show-language",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the <code>language</code> in the header"
+            },
+            {
+              "name": "start-line",
+              "type": "number",
+              "default": "1",
+              "description": "The number of the first line, for an excerpt"
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "description": "A title, e.g. the file name"
+            },
+            {
+              "name": "wrap",
+              "type": "boolean",
+              "default": "false",
+              "description": "Breaks long lines instead of scrolling them"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "copy",
+                "description": "The code was copied with the button"
+              },
+              {
+                "name": "highlight-error",
+                "description": "The highlighter failed, e.g. for a language it doesn't know; the code is shown without colors"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "header",
+              "description": "In place of the title and language"
+            },
+            {
+              "name": "actions",
+              "description": "More controls next to the copy button"
             }
           ]
         },
@@ -9679,6 +9806,12 @@
               "description": "Texts, merged over the defaults: <code>tree</code> (the name for screen readers; an <code>aria-label</code> wins), <code>copy</code>, <code>copied</code>, <code>failed</code>, <code>circular</code>, <code>count(count, type)</code> and <code>more(next, remaining)</code>"
             },
             {
+              "name": "line-numbers",
+              "type": "boolean",
+              "default": "true",
+              "description": "Numbers the lines as in the formatted JSON text: a closed row skips the lines it hides. The numbers aren't selected or copied"
+            },
+            {
               "name": "max-height",
               "type": "string",
               "description": "Scrolls when higher, e.g. <code>400px</code>"
@@ -10321,13 +10454,13 @@
             {
               "name": "sidebar-left",
               "type": "Record<string, any>",
-              "default": "{ width: 260, elevation: 'none', iconOpen: 'menu-close', iconClose: 'menu-open', expanded: true, zIndex: 900, overflow: 'auto' }",
+              "default": "{ width: 260, elevation: 'none', iconOpen: 'menu-close', iconClose: 'close', expanded: true, zIndex: 900, overflow: 'auto' }",
               "description": "Left sidebar slot configuration"
             },
             {
               "name": "sidebar-right",
               "type": "Record<string, any>",
-              "default": "{ width: 260, elevation: 'none', iconOpen: 'menu-open', iconClose: 'menu-close', expanded: true, zIndex: 900, overflow: 'auto' }",
+              "default": "{ width: 260, elevation: 'none', iconOpen: 'menu-open', iconClose: 'close', expanded: true, zIndex: 900, overflow: 'auto' }",
               "description": "Right sidebar slot configuration"
             },
             {
@@ -10384,6 +10517,11 @@
           "doc-url": "https://bcq-ui.brandcompete.com/ui/lazy-image/",
           "props": [
             {
+              "name": "alt",
+              "type": "string",
+              "description": "What the image shows, for screen readers. Without it the image is decorative"
+            },
+            {
               "name": "aspect-ratio",
               "type": "string",
               "default": "'4/3'",
@@ -10437,8 +10575,8 @@
             {
               "name": "options",
               "type": "Record<string, any>",
-              "default": "{ root: null, rootMargin: '0px', scrollMargin: '0px', threshold: 1 }",
-              "description": "<a rel='noopener' href='https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API' rel='noopener' target='_blank'>IntersectionObserver</a> options"
+              "default": "{ root: null, rootMargin: '200px', scrollMargin: '200px', threshold: 0 }",
+              "description": "<a rel='noopener' href='https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API' rel='noopener' target='_blank'>IntersectionObserver</a> options. By default the image loads shortly before it is scrolled into view"
             },
             {
               "name": "src",
@@ -10460,18 +10598,18 @@
             {
               "name": "width",
               "type": "string",
-              "description": "Image width, if set <code>aspect-ratio</code> will be ignored"
+              "description": "Image width; the height then follows from <code>aspect-ratio</code>, unless <code>height</code> is set"
             }
           ],
           "js": {
             "events": [
               {
-                "name": "error",
-                "description": "Emitted on image <code>error</code>"
-              },
-              {
                 "name": "load",
                 "description": "Emitted on image <code>load</code>"
+              },
+              {
+                "name": "error",
+                "description": "Emitted on image <code>error</code>"
               }
             ]
           }
@@ -10482,7 +10620,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcLightbox"
           },
-          "description": "The <code>lightbox</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows images in full screen, over the page. Swipe or use the arrow keys to browse, pinch, double tap or turn the mouse wheel to zoom, and drag a zoomed image around. Thumbnails, captions, a counter and a download button are built in, and a slot takes videos or anything else. It is built on the <a href=\"https://bcq-ui.brandcompete.com/ui/carousel/\">carousel</a> and loads only the current image and its neighbors, so large galleries open fast.",
+          "description": "The <code>lightbox</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">component</a> shows images in full screen, over the page. Swipe or use the arrow keys to browse, pinch, double tap or turn the mouse wheel to zoom, and drag a zoomed image around. Thumbnails, captions, a counter and a download button are built in, a <a href=\"https://bcq-ui.brandcompete.com/ui/image-loupe/\">loupe</a> is optional, and a slot takes videos or anything else. It is built on the <a href=\"https://bcq-ui.brandcompete.com/ui/carousel/\">carousel</a> and loads only the current image and its neighbors, so large galleries open fast.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/lightbox/",
           "props": [
             {
@@ -10501,7 +10639,7 @@
               "name": "items",
               "type": "any[]",
               "default": "[]",
-              "description": "The images, as addresses or objects: <code>{ src, alt, caption, thumbnail, download, zoomable }</code>. <code>thumbnail</code> is a smaller file for the strip, <code>download</code> a larger one for the download button (both <code>src</code> by default), <code>zoomable: false</code> turns the zoom off for one item. Your own fields are passed to the slots"
+              "description": "The images, as addresses or objects: <code>{ src, alt, caption, thumbnail, download, zoomSrc, zoomable }</code>. <code>thumbnail</code> is a smaller file for the strip, <code>download</code> a larger one for the download button (both <code>src</code> by default), <code>zoomSrc</code> a larger one for the loupe, <code>zoomable: false</code> turns the zoom and the loupe off for one item. Your own fields are passed to the slots"
             },
             {
               "name": "label",
@@ -10512,13 +10650,19 @@
               "name": "labels",
               "type": "Record<string, any>",
               "default": "{}",
-              "description": "Texts, merged over the defaults: <code>close</code>, <code>dialog</code> (the name without a <code>label</code>), <code>download</code>, <code>error</code>, <code>goTo</code> (with <code>{index}</code>), <code>next</code>, <code>previous</code>, <code>thumbnails</code>, <code>zoomIn</code> and <code>zoomOut</code>"
+              "description": "Texts, merged over the defaults: <code>close</code>, <code>dialog</code> (the name without a <code>label</code>), <code>download</code>, <code>error</code>, <code>goTo</code> (with <code>{index}</code>), <code>loupe</code>, <code>loupeHelp</code> (the explanation of its keys for screen readers), <code>next</code>, <code>previous</code>, <code>thumbnails</code>, <code>zoomIn</code> and <code>zoomOut</code>"
             },
             {
               "name": "loop",
               "type": "boolean",
               "default": "false",
               "description": "The last image is followed by the first one"
+            },
+            {
+              "name": "loupe",
+              "type": "boolean",
+              "default": "false",
+              "description": "A button that turns the cursor into a <a href='https://bcq-ui.brandcompete.com/ui/image-loupe/'>loupe</a> over the image; on touch screens it shows while a finger is held on the image. The mouse wheel or + and - change its zoom. Not for content in the <code>item</code> slot"
             },
             {
               "name": "max-zoom",
@@ -14740,6 +14884,108 @@
             {
               "name": "actions",
               "description": "Buttons of your own instead of submit and reset, with <code>{ values, disabled }</code>; use <code>type=\"submit\"</code> to submit"
+            }
+          ]
+        },
+        {
+          "name": "BcScratchCard",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcScratchCard"
+          },
+          "description": "The <code>scratch-card</code> <a href=\"https://bcq-ui.brandcompete.com/ui/\">UI component</a> hides its content under a cover that is scratched off with the mouse or a finger, for prizes, discount codes and small games. Once enough is gone, the rest fades away by itself. The cover takes a theme color and your text, or an image. A reveal button serves everyone who can't scratch. Hidden content is still in the page, so decide on real prizes on your server and load them when the scratching starts.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/scratch-card/",
+          "props": [
+            {
+              "name": "brush-size",
+              "type": "number",
+              "default": "40",
+              "description": "How wide the brush is, in pixels. Its bristles leave streaks and a loose edge, which a second stroke takes off"
+            },
+            {
+              "name": "color",
+              "type": "string",
+              "default": "'secondary'",
+              "description": "The theme color of the cover and the button"
+            },
+            {
+              "name": "cover-image",
+              "type": "string",
+              "description": "The address of an image for the cover, in place of the color and text; it fills the card, cut where it has another shape"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "default": "false",
+              "description": "The card can't be scratched or revealed"
+            },
+            {
+              "name": "elevation",
+              "type": "string",
+              "default": "'md'",
+              "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/elevation/'>elevation</a> classes"
+            },
+            {
+              "name": "inert",
+              "type": "boolean",
+              "default": "false",
+              "description": "Makes the card unusable without changing its look"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over <code>{ card: 'Scratch card', cover: 'Scratch here', reveal: 'Reveal', revealed: 'Revealed' }</code>: <code>cover</code> is printed on the cover (empty for none), <code>card</code> names the card for screen readers and <code>revealed</code> is announced to them"
+            },
+            {
+              "name": "revealed",
+              "type": "boolean",
+              "default": "false",
+              "description": "Whether the cover is gone; set it to <code>false</code> for a whole cover again"
+            },
+            {
+              "name": "roundness",
+              "type": "string",
+              "default": "'lg'",
+              "description": "One of the <code>border-radius</code> <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
+            },
+            {
+              "name": "show-button",
+              "type": "boolean",
+              "default": "false",
+              "description": "Always shows the reveal button, e.g. for people who can't drag. Otherwise it only appears when it has the keyboard focus; screen readers always find it"
+            },
+            {
+              "name": "threshold",
+              "type": "number",
+              "default": "50",
+              "description": "How many percent have to be scratched off before the rest of the cover goes by itself"
+            }
+          ],
+          "js": {
+            "events": [
+              {
+                "name": "progress",
+                "description": "The percent scratched off so far, while scratching"
+              },
+              {
+                "name": "reveal",
+                "description": "The cover is gone, by scratching, the button or <code>reveal()</code>, e.g. for <a href='https://bcq-ui.brandcompete.com/ui/particles/'>confetti</a>"
+              },
+              {
+                "name": "start",
+                "description": "The first scratch on a whole cover, or the reveal button, e.g. to load the prize"
+              },
+              {
+                "name": "update:revealed",
+                "description": "Emitted on updating the <code>v-model:revealed</code>"
+              }
+            ]
+          },
+          "slots": [
+            {
+              "name": "default",
+              "description": "What is under the cover; its size is the card's. Gets <code>revealed</code>. Until then it can't be focused or read by screen readers"
             }
           ]
         },

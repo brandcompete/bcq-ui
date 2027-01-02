@@ -14,6 +14,7 @@ Shows an object, an array or any other JSON value as a tree you can fold, for AP
 | `data` | Any |  | undefined | The value to show: an object, an array or any other JSON value. A string is shown as a string: parse JSON text first (`JSON.parse()`) |
 | `expand-depth` | Number |  | 1 | Levels open at first: `0` none, `1` the root, `Infinity` all. Changing it resets what the user has opened and closed |
 | `labels` | Object |  | {} | Texts, merged over the defaults: `tree` (the name for screen readers; an `aria-label` wins), `copy`, `copied`, `failed`, `circular`, `count(count, type)` and `more(next, remaining)` |
+| `line-numbers` | Boolean |  | true | Numbers the lines as in the formatted JSON text: a closed row skips the lines it hides. The numbers aren't selected or copied |
 | `max-height` | String |  | undefined | Scrolls when higher, e.g. `400px` |
 | `page-size` | Number |  | 100 | Entries shown at once per object or array; a row below them shows the next ones |
 | `query` | String |  | '' | Marks the keys and values containing it (upper and lower case are the same) and opens the way to them |

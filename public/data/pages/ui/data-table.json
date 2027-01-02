@@ -61,7 +61,7 @@
     "disabledOptionsDropdownSelection": [
       "not disabled"
     ],
-    "filterable": false,
+    "filterable": true,
     "disabledOptionsDropdown": [
       "not disabled",
       "disabled",
@@ -131,15 +131,15 @@
     "keyboardNavigation": true,
     "unselectableRows": false,
     "iconProvider": "mdi",
-    "hoverable": false,
+    "hoverable": true,
     "noMatchingRecordsFoundLabel": "No matching records found...",
     "padding": [
       "p-1"
     ],
     "page": 0,
     "paginatedRows": false,
-    "reorderableColumns": false,
-    "expandableRows": false,
+    "reorderableColumns": true,
+    "expandableRows": true,
     "singleExpand": false,
     "stickyColumns": [
       "1"
@@ -159,11 +159,11 @@
       "registered",
       "created"
     ],
-    "resizableColumns": false,
+    "resizableColumns": true,
     "itemsPerPage": 10,
-    "searchable": false,
+    "searchable": true,
     "selectableRows": [
-      "none"
+      "multiple"
     ],
     "searchableIcon": "filter",
     "searchableLabel": "Filter Rows...",
@@ -184,9 +184,9 @@
       "6",
       "12"
     ],
-    "sortable": false,
+    "sortable": true,
     "storageKey": false,
-    "toggleColumns": false,
+    "toggleColumns": true,
     "zebraRows": false
   },
   "documentation": {

@@ -50,7 +50,7 @@
       <flat-card :margin="[]" title="Own toolbar with a user-defined tool">
         <bc-container :class="['p-3']">
           <bc-editor v-model:value="config.short" :toolbars="shortToolbars" min-height="120px" placeholder="A comment…" @tool="log('@tool', 'bc-editor', $event.name)" />
-          <syntax-highlight :data="toCode({ toolbars: shortToolbars })" language="javascript" highlight-plain-text title="toolbars" :margin="['mt-4']" />
+          <syntax-highlight :data="toCode({ toolbars: shortToolbars })" language="javascript" title="toolbars" :margin="['mt-4']" />
         </bc-container>
       </flat-card>
     </bc-grid-col>
@@ -58,7 +58,7 @@
       <flat-card :margin="[]" title="Translated through labels (German)">
         <bc-container :class="['p-3']">
           <bc-editor v-model:value="config.translated" :toolbars="translatedToolbars" :labels="germanLabels" min-height="120px" placeholder="Schreiben Sie etwas…" />
-          <syntax-highlight :data="toCode({ toolbars: translatedToolbars, labels: germanLabels })" language="javascript" highlight-plain-text title="toolbars and labels" :margin="['mt-4']" />
+          <syntax-highlight :data="toCode({ toolbars: translatedToolbars, labels: germanLabels })" language="javascript" title="toolbars and labels" :margin="['mt-4']" />
         </bc-container>
       </flat-card>
     </bc-grid-col>

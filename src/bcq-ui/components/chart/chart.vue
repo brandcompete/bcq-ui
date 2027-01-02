@@ -132,6 +132,8 @@ const CHAR_WIDTH = 12 * 0.58
 
 // from this many categories, labels that don't fit are thinned out instead of cut (fewer are cut, as before)
 const THIN_LABELS_FROM = 12
+// fewer are thinned out too where a cut label would keep less than this many characters
+const MIN_LABEL_CHARS = 4
 
 // the plot's size before it is measured (and in server-rendered html)
 const FALLBACK_WIDTH = 480
@@ -421,7 +423,8 @@ export default {
       const band = (vertical ? plot.w : plot.h) / this.entries.length
       // many categories (e.g. days) whose labels don't fit their band: every labelStep-th label, whole, instead of all of them cut
       const widest = Math.max(...this.entries.map(entry => String(entry.label).length), 1) * CHAR_WIDTH + 8
-      const labelStep = vertical && this.entries.length > THIN_LABELS_FROM && widest > band ? Math.ceil(widest / band) : 1
+      const thinned = this.entries.length > THIN_LABELS_FROM || band - 4 < MIN_LABEL_CHARS * CHAR_WIDTH
+      const labelStep = vertical && thinned && widest > band ? Math.ceil(widest / band) : 1
       const categories = this.entries.map((entry, index) => vertical
         ? { key: entry.itemIndex, x: round(plot.x + (index + 0.5) * band), y: round(plot.y + plot.h + 16), text: labelStep > 1 ? (index % labelStep === 0 ? String(entry.label) : '') : truncate(entry.label, band - 4) }
         : { key: entry.itemIndex, x: round(plot.labelX), y: round(plot.y + (index + 0.5) * band + 4), text: truncate(entry.label, plot.labelWidth) }).filter(category => category.text !== '')

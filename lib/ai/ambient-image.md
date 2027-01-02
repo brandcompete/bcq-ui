@@ -10,6 +10,7 @@ Our `ambient-image` is a component that can be used to add colored shadows to im
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| `alt` | String |  | undefined | What the image shows, for screen readers. Without it the image is decorative |
 | `aspect-ratio` | String |  | '4/3' | Image CSS `aspect-ratio` |
 | `background-size` | String |  | 'cover' | Background size, any possible value, supported in CSS |
 | `block` | Boolean |  | true | Render as `block` or `inline-block` level element |
@@ -21,7 +22,7 @@ Our `ambient-image` is a component that can be used to add colored shadows to im
 | `icons-size` | String |  | '3xl' | Icons font size. One of the [typography](https://bcq-ui.brandcompete.com/content/typography/) font-size treatments |
 | `loading-icon` | String |  | 'loading' | Loading spinner icon |
 | `opacity` | Number |  | 0.9 | Ambience opacity, `0` (fully transparent) to `1` (fully opaque) |
-| `options` | Object |  | { root: null, rootMargin: '0px', scrollMargin: '0px', threshold: 1 } | [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) options |
+| `options` | Object |  | { root: null, rootMargin: '200px', scrollMargin: '200px', threshold: 0 } | [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) options. By default the image loads shortly before it is scrolled into view |
 | `roundness` | String |  | 'xl' |  |
 | `spread` | Number |  | 14 | Ambience spread |
 | `src` | String | yes | undefined | Required image `src` |

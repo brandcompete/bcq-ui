@@ -2,7 +2,7 @@
 
 Docs: https://bcq-ui.brandcompete.com/ui/lightbox/
 
-The `lightbox` [component](https://bcq-ui.brandcompete.com/ui/) shows images in full screen, over the page. Swipe or use the arrow keys to browse, pinch, double tap or turn the mouse wheel to zoom, and drag a zoomed image around. Thumbnails, captions, a counter and a download button are built in, and a slot takes videos or anything else. It is built on the [carousel](https://bcq-ui.brandcompete.com/ui/carousel/) and loads only the current image and its neighbors, so large galleries open fast.
+The `lightbox` [component](https://bcq-ui.brandcompete.com/ui/) shows images in full screen, over the page. Swipe or use the arrow keys to browse, pinch, double tap or turn the mouse wheel to zoom, and drag a zoomed image around. Thumbnails, captions, a counter and a download button are built in, a [loupe](https://bcq-ui.brandcompete.com/ui/image-loupe/) is optional, and a slot takes videos or anything else. It is built on the [carousel](https://bcq-ui.brandcompete.com/ui/carousel/) and loads only the current image and its neighbors, so large galleries open fast.
 
 ## `<bc-lightbox>`
 
@@ -14,10 +14,11 @@ The `lightbox` [component](https://bcq-ui.brandcompete.com/ui/) shows images in 
 | `v-model:visible` | Boolean |  | false | Shows the lightbox |
 | `arrows` | Boolean |  | true | The previous and next buttons beside the image |
 | `downloadable` | Boolean |  | false | A download button. Browsers only download files of your own site directly, others open in a new tab |
-| `items` | Array |  | [] | The images, as addresses or objects: `{ src, alt, caption, thumbnail, download, zoomable }`. `thumbnail` is a smaller file for the strip, `download` a larger one for the download button (both `src` by default), `zoomable: false` turns the zoom off for one item. Your own fields are passed to the slots |
+| `items` | Array |  | [] | The images, as addresses or objects: `{ src, alt, caption, thumbnail, download, zoomSrc, zoomable }`. `thumbnail` is a smaller file for the strip, `download` a larger one for the download button (both `src` by default), `zoomSrc` a larger one for the loupe, `zoomable: false` turns the zoom and the loupe off for one item. Your own fields are passed to the slots |
 | `label` | String |  | undefined | What the images are, for screen readers, e.g. `'Photos of the hotel'` |
-| `labels` | Object |  | {} | Texts, merged over the defaults: `close`, `dialog` (the name without a `label`), `download`, `error`, `goTo` (with `{index}`), `next`, `previous`, `thumbnails`, `zoomIn` and `zoomOut` |
+| `labels` | Object |  | {} | Texts, merged over the defaults: `close`, `dialog` (the name without a `label`), `download`, `error`, `goTo` (with `{index}`), `loupe`, `loupeHelp` (the explanation of its keys for screen readers), `next`, `previous`, `thumbnails`, `zoomIn` and `zoomOut` |
 | `loop` | Boolean |  | false | The last image is followed by the first one |
+| `loupe` | Boolean |  | false | A button that turns the cursor into a [loupe](https://bcq-ui.brandcompete.com/ui/image-loupe/) over the image; on touch screens it shows while a finger is held on the image. The mouse wheel or + and - change its zoom. Not for content in the `item` slot |
 | `max-zoom` | Number |  | 4 | How far an image can be zoomed, in times its fitted size |
 | `persistent` | Boolean |  | false | Closes only with the close button or Escape, not with a click beside the image or a swipe down |
 | `show-counter` | Boolean |  | true | The position, e.g. 3 / 8 |

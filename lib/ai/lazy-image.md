@@ -10,6 +10,7 @@ Extended HTML image tag with lazy loading and plenty of configuration options, u
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
+| `alt` | String |  | undefined | What the image shows, for screen readers. Without it the image is decorative |
 | `aspect-ratio` | String |  | '4/3' | Image CSS `aspect-ratio` |
 | `background-size` | String |  | 'cover' | Background size, any possible value, supported in CSS |
 | `block` | Boolean |  | true | Render as `block` or `inline-block` level element |
@@ -19,11 +20,11 @@ Extended HTML image tag with lazy loading and plenty of configuration options, u
 | `icons-provider` | String |  | 'mdi' | Component [icon](https://bcq-ui.brandcompete.com/ui/icon/) `provider`. One of `'mdi'`, `'fa'`, `'google'`, etc. |
 | `icons-size` | String |  | '3xl' | Icons font size. One of the [typography](https://bcq-ui.brandcompete.com/content/typography/) font-size treatments |
 | `loading-icon` | String |  | 'loading' | Loading spinner icon |
-| `options` | Object |  | { root: null, rootMargin: '0px', scrollMargin: '0px', threshold: 1 } | [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) options |
+| `options` | Object |  | { root: null, rootMargin: '200px', scrollMargin: '200px', threshold: 0 } | [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) options. By default the image loads shortly before it is scrolled into view |
 | `src` | String | yes | undefined | Required image `src` |
 | `tag` | String |  | 'figure' | HTML tag or Vue component in which the component will render. If you set `'a'` or `'router-link'`, you need to provide `'href'` or `'to'` attributes |
 | `to` | String |  | undefined | Route if `tag` is `'router-link'` |
-| `width` | String |  | undefined | Image width, if set `aspect-ratio` will be ignored |
+| `width` | String |  | undefined | Image width; the height then follows from `aspect-ratio`, unless `height` is set |
 
 ### Events
 

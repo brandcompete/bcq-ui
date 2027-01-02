@@ -91,6 +91,7 @@ export interface BcAlertProps {
   visible?: boolean
 }
 export interface BcAmbientImageProps {
+  alt?: string
   /** @default '4/3' */
   aspectRatio?: string
   /** @default 'cover' */
@@ -1176,6 +1177,32 @@ export interface BcCircularProgressProps {
   trackColor?: string
   /** @default 0 */
   value?: number
+}
+export interface BcCodeBlockProps {
+  /** @default '' */
+  code?: string
+  /** @default true */
+  copyable?: boolean
+  /** @default 'none' */
+  elevation?: string
+  /** @default 'sm' */
+  fontSize?: string
+  highlighter?: (...args: any[]) => any
+  highlightLines?: any[] | number | string
+  labels?: Record<string, any>
+  language?: string
+  /** @default false */
+  lineNumbers?: boolean
+  maxHeight?: string
+  /** @default 'md' */
+  roundness?: string
+  /** @default false */
+  showLanguage?: boolean
+  /** @default 1 */
+  startLine?: number
+  title?: string
+  /** @default false */
+  wrap?: boolean
 }
 export interface BcCollapsibleProps {
   /** @default 200 */
@@ -2364,6 +2391,8 @@ export interface BcJsonViewerProps {
   /** @default 1 */
   expandDepth?: number
   labels?: Record<string, any>
+  /** @default true */
+  lineNumbers?: boolean
   maxHeight?: string
   /** @default 100 */
   pageSize?: number
@@ -2536,6 +2565,7 @@ export interface BcLayoutProps {
   footer?: Record<string, any>
 }
 export interface BcLazyImageProps {
+  alt?: string
   /** @default '4/3' */
   aspectRatio?: string
   /** @default 'cover' */
@@ -2569,6 +2599,8 @@ export interface BcLightboxProps {
   labels?: Record<string, any>
   /** @default false */
   loop?: boolean
+  /** @default false */
+  loupe?: boolean
   /** @default 4 */
   maxZoom?: number
   /** @default false */
@@ -3559,6 +3591,28 @@ export interface BcSchemaFormProps {
   values?: Record<string, any>
   /** @default 'outline' */
   variant?: string
+}
+export interface BcScratchCardProps {
+  /** @default 40 */
+  brushSize?: number
+  /** @default 'secondary' */
+  color?: string
+  coverImage?: string
+  /** @default false */
+  disabled?: boolean
+  /** @default 'md' */
+  elevation?: string
+  /** @default false */
+  inert?: boolean
+  labels?: Record<string, any>
+  /** @default false */
+  revealed?: boolean
+  /** @default 'lg' */
+  roundness?: string
+  /** @default false */
+  showButton?: boolean
+  /** @default 50 */
+  threshold?: number
 }
 export interface BcScrollProgressProps {
   /** @default 'primary' */
@@ -5196,6 +5250,7 @@ export interface BcqComponentDefaults {
   BcChmod?: Partial<BcChmodProps>
   BcChordDiagram?: Partial<BcChordDiagramProps>
   BcCircularProgress?: Partial<BcCircularProgressProps>
+  BcCodeBlock?: Partial<BcCodeBlockProps>
   BcCollapsible?: Partial<BcCollapsibleProps>
   BcCollapsibleItem?: Partial<BcCollapsibleItemProps>
   BcColorPicker?: Partial<BcColorPickerProps>
@@ -5276,6 +5331,7 @@ export interface BcqComponentDefaults {
   BcReactiveStyle?: Partial<BcReactiveStyleProps>
   BcRelativeTime?: Partial<BcRelativeTimeProps>
   BcSchemaForm?: Partial<BcSchemaFormProps>
+  BcScratchCard?: Partial<BcScratchCardProps>
   BcScrollProgress?: Partial<BcScrollProgressProps>
   BcScrollspy?: Partial<BcScrollspyProps>
   BcSecret?: Partial<BcSecretProps>
@@ -5340,7 +5396,10 @@ declare module 'vue' {
     BcAlert: DefineComponent<BcAlertProps & {
       'onUpdate:visible'?: (...args: any[]) => any
     }>
-    BcAmbientImage: DefineComponent<BcAmbientImageProps>
+    BcAmbientImage: DefineComponent<BcAmbientImageProps & {
+      onLoad?: (...args: any[]) => any
+      onError?: (...args: any[]) => any
+    }>
     BcApp: DefineComponent<BcAppProps>
     BcAsyncForm: DefineComponent<BcAsyncFormProps & {
       onInvalid?: (...args: any[]) => any
@@ -5453,6 +5512,10 @@ declare module 'vue' {
       onPlay?: (...args: any[]) => any
     }>
     BcCircularProgress: DefineComponent<BcCircularProgressProps>
+    BcCodeBlock: DefineComponent<BcCodeBlockProps & {
+      onCopy?: (...args: any[]) => any
+      onHighlightError?: (...args: any[]) => any
+    }>
     BcCollapsible: DefineComponent<BcCollapsibleProps>
     BcCollapsibleItem: DefineComponent<BcCollapsibleItemProps & {
       'onUpdate:expanded'?: (...args: any[]) => any
@@ -5587,7 +5650,10 @@ declare module 'vue' {
     }>
     BcKpi: DefineComponent<BcKpiProps>
     BcLayout: DefineComponent<BcLayoutProps>
-    BcLazyImage: DefineComponent<BcLazyImageProps>
+    BcLazyImage: DefineComponent<BcLazyImageProps & {
+      onLoad?: (...args: any[]) => any
+      onError?: (...args: any[]) => any
+    }>
     BcLightbox: DefineComponent<BcLightboxProps & {
       'onUpdate:slide'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
@@ -5720,6 +5786,12 @@ declare module 'vue' {
       onSubmit?: (...args: any[]) => any
       onInvalid?: (...args: any[]) => any
       onReset?: (...args: any[]) => any
+    }>
+    BcScratchCard: DefineComponent<BcScratchCardProps & {
+      onProgress?: (...args: any[]) => any
+      onReveal?: (...args: any[]) => any
+      onStart?: (...args: any[]) => any
+      'onUpdate:revealed'?: (...args: any[]) => any
     }>
     BcScrollProgress: DefineComponent<BcScrollProgressProps & {
       onProgress?: (...args: any[]) => any
@@ -5951,6 +6023,7 @@ export declare const BcChipInput: GlobalComponents['BcChipInput']
 export declare const BcChmod: GlobalComponents['BcChmod']
 export declare const BcChordDiagram: GlobalComponents['BcChordDiagram']
 export declare const BcCircularProgress: GlobalComponents['BcCircularProgress']
+export declare const BcCodeBlock: GlobalComponents['BcCodeBlock']
 export declare const BcCollapsible: GlobalComponents['BcCollapsible']
 export declare const BcCollapsibleItem: GlobalComponents['BcCollapsibleItem']
 export declare const BcColorPicker: GlobalComponents['BcColorPicker']
@@ -6031,6 +6104,7 @@ export declare const BcRating: GlobalComponents['BcRating']
 export declare const BcReactiveStyle: GlobalComponents['BcReactiveStyle']
 export declare const BcRelativeTime: GlobalComponents['BcRelativeTime']
 export declare const BcSchemaForm: GlobalComponents['BcSchemaForm']
+export declare const BcScratchCard: GlobalComponents['BcScratchCard']
 export declare const BcScrollProgress: GlobalComponents['BcScrollProgress']
 export declare const BcScrollspy: GlobalComponents['BcScrollspy']
 export declare const BcSecret: GlobalComponents['BcSecret']

@@ -28,6 +28,9 @@
                 <bc-icon name="magnify-plus-outline" />
               </button>
             </template>
+            <button v-if="canLoupe" type="button" :aria-label="currentLabels.loupe" :title="currentLabels.loupe" :aria-pressed="loupeOn ? 'true' : 'false'" :class="[`${baseCss}-btn`]" @click="toggleLoupe">
+              <bc-icon name="magnify-scan" />
+            </button>
             <!-- a link: the library fetches nothing; files of other sites open in a new tab, browsers don't download them -->
             <a v-if="downloadable && currentItem && currentItem.src" :href="currentItem.download || currentItem.src" download target="_blank" rel="noopener" :aria-label="currentLabels.download" :title="currentLabels.download" :class="[`${baseCss}-btn`]">
               <bc-icon name="download" />
@@ -66,7 +69,22 @@
             <bc-carousel-slide v-for="(item, index) in entries" :key="index">
               <div :ref="element => setLayer(index, element)" :class="[`${baseCss}-layer`, index === current && animated ? `${baseCss}-layer-animated` : null]" :style="index === current ? layerStyle : null">
                 <slot v-if="seen[index]" name="item" :item="item" :index="index" :active="index === current">
+                  <!-- load and error don't bubble: caught on their way down to the loupe's image -->
+                  <bc-image-loupe
+                    v-if="loupe"
+                    v-show="states[index] !== 'error'"
+                    :ref="element => setLoupe(index, element)"
+                    v-model:zoom="loupeZoom"
+                    :src="item.src"
+                    :zoom-src="item.zoomSrc"
+                    :alt="item.alt || item.caption || ''"
+                    :disabled="!loupeOn || index !== current || item.zoomable === false"
+                    :labels="loupeLabels"
+                    wheel
+                    @load.capture="states[index] = 'loaded'"
+                    @error.capture="states[index] = 'error'" />
                   <img
+                    v-else
                     v-show="states[index] !== 'error'"
                     :src="item.src"
                     :alt="item.alt || item.caption || ''"
@@ -111,6 +129,7 @@ import methods from '../../mixins/methods'
 import BcCarousel from '../carousel/carousel.vue'
 import BcCarouselSlide from '../carousel-slide/carousel-slide.vue'
 import BcIcon from '../icon/icon.vue'
+import BcImageLoupe from '../image-loupe/image-loupe.vue'
 import ScrollLock, { releaseScrollLock } from '../../directives/scroll-lock.js'
 
 const DEFAULT_LABELS = {
@@ -119,6 +138,7 @@ const DEFAULT_LABELS = {
   download: 'Download',
   error: 'The image could not be loaded',
   goTo: 'Go to image {index}',
+  loupe: 'Loupe',
   next: 'Next image',
   previous: 'Previous image',
   thumbnails: 'Choose an image',
@@ -142,6 +162,8 @@ const ZOOM_STEP = 1.5
 const ZOOM_DOUBLE_TAP = 2.5
 // px per arrow key in a zoomed image
 const PAN_STEP = 80
+// added per key to the zoom of the loupe
+const LOUPE_STEP = 0.5
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
@@ -151,7 +173,8 @@ export default {
   components: {
     BcCarousel,
     BcCarouselSlide,
-    BcIcon
+    BcIcon,
+    BcImageLoupe
   },
   directives: {
     scrollLock: ScrollLock
@@ -176,6 +199,9 @@ export default {
       y: 0,
       // zoomed by a button, key or double tap; gestures follow the fingers
       animated: false,
+      // turned on in the toolbar; its zoom is kept from image to image
+      loupeOn: false,
+      loupeZoom: 2.5,
       // px the image is pulled down to close
       pull: 0
     }
@@ -191,6 +217,9 @@ export default {
       this.current = clamp(this.current, 0, Math.max(0, this.entries.length - 1))
       this.resetZoom()
       this.preload()
+    },
+    loupe () {
+      this.loupeOn = false
     },
     slide (value) {
       if (typeof value === 'number' && value !== this.current) {
@@ -218,6 +247,7 @@ export default {
       return [
         `${this.baseCss}-stage`,
         this.zoomed ? `${this.baseCss}-stage-zoomed` : null,
+        this.loupeOn ? `${this.baseCss}-stage-loupe` : null,
         this.pull ? null : `${this.baseCss}-stage-settled`
       ]
     },
@@ -241,6 +271,15 @@ export default {
     canZoom () {
       return this.zoomable && Boolean(this.currentItem) && this.currentItem.zoomable !== false && this.states[this.current] !== 'error'
     },
+    // the item slot's content is the user's own
+    canLoupe () {
+      return this.loupe && !this.$slots.item && Boolean(this.currentItem && this.currentItem.src) && this.currentItem.zoomable !== false && this.states[this.current] !== 'error'
+    },
+    // without an own text the loupe keeps its (translated) default
+    loupeLabels () {
+      const { loupeHelp } = this.currentLabels
+      return loupeHelp ? { help: loupeHelp } : {}
+    },
     zoomed () {
       return this.scale > 1
     },
@@ -257,7 +296,7 @@ export default {
       type: Boolean,
       default: false
     },
-    // [{ src, alt, caption, thumbnail, download, zoomable }] or addresses
+    // [{ src, alt, caption, thumbnail, download, zoomSrc, zoomable }] or addresses
     items: {
       type: Array,
       default () {
@@ -275,6 +314,11 @@ export default {
       }
     },
     loop: {
+      type: Boolean,
+      default: false
+    },
+    // a button in the toolbar that turns the cursor into a loupe
+    loupe: {
       type: Boolean,
       default: false
     },
@@ -329,6 +373,7 @@ export default {
   created () {
     // not reactive: the slides' elements, the pressed pointers by id, and what they are doing
     this.layers = {}
+    this.loupes = {}
     this.pointers = new Map()
     this.gesture = null
     this.lastTap = null
@@ -353,6 +398,17 @@ export default {
     setLayer (index, element) {
       this.layers[index] = element
     },
+    setLoupe (index, element) {
+      this.loupes[index] = element
+    },
+    // the loupe of the current image, while it is turned on
+    currentLoupe () {
+      return this.canLoupe && this.loupeOn ? this.loupes[this.current] : null
+    },
+    toggleLoupe () {
+      this.loupeOn = !this.loupeOn
+      this.resetZoom()
+    },
     goToLabel (index) {
       const { alt, caption } = this.entries[index]
       return [this.currentLabels.goTo.replace('{index}', index + 1), alt || caption].filter(Boolean).join(': ')
@@ -371,6 +427,7 @@ export default {
         this.returnFocus = document.activeElement
         this.rendered = true
         this.pull = 0
+        this.loupeOn = false
         this.resetZoom()
         this.preload()
         // the overlay is rendered in the next tick (and the deferred teleport one tick later)
@@ -464,13 +521,17 @@ export default {
       const py = point ? point.y - box.top - box.height / 2 : 0
       const next = clamp(scale, 1, this.maxZoom)
       const ratio = next / this.scale
+      // one or the other: zooming puts the loupe away
+      if (next > 1) {
+        this.loupeOn = false
+      }
       this.animated = animated
       this.scale = next
       this.moveTo(px - (px - this.x) * ratio, py - (py - this.y) * ratio)
     },
     onWheel ($event) {
-      // sideways: not a zoom
-      if (!this.canZoom || Math.abs($event.deltaX) > Math.abs($event.deltaY)) {
+      // with the loupe the wheel changes its zoom; sideways: not a zoom
+      if (!this.canZoom || this.currentLoupe() || Math.abs($event.deltaX) > Math.abs($event.deltaY)) {
         return
       }
       $event.preventDefault()
@@ -493,10 +554,17 @@ export default {
         // the first finger may have started a swipe
         $event.stopPropagation()
         this.$refs.carousel.cancelSwipe()
+        this.hideLoupe()
         this.pull = 0
         this.moved = true
       }
       this.startGesture()
+    },
+    hideLoupe () {
+      const loupe = this.currentLoupe()
+      if (loupe) {
+        loupe.hide()
+      }
     },
     startGesture () {
       const points = Array.from(this.pointers.values())
@@ -538,6 +606,16 @@ export default {
         this.zoomTo(gesture.scale * distance(points[0], points[1]) / (gesture.distance || 1), middle)
         return
       }
+      const loupe = this.currentLoupe()
+      if (loupe && loupe.touching) {
+        // a finger that rested holds the loupe: no swipe, no pull
+        if (!gesture.type) {
+          gesture.type = 'none'
+          this.moved = true
+          this.$refs.carousel.cancelSwipe()
+        }
+        return
+      }
       const dx = point.x - gesture.start.x
       const dy = point.y - gesture.start.y
       if (!gesture.type) {
@@ -545,6 +623,10 @@ export default {
           return
         }
         this.moved = true
+        // a quick move: the loupe must not show in the middle of it
+        if ($event.pointerType !== 'mouse') {
+          this.hideLoupe()
+        }
         if (this.zoomed) {
           gesture.type = 'pan'
           this.capture()
@@ -567,6 +649,10 @@ export default {
         return
       }
       const gesture = this.gesture
+      const loupe = this.currentLoupe()
+      if (loupe && loupe.touching) {
+        this.moved = true
+      }
       if (gesture && gesture.type === 'pull' && this.pull > CLOSE_DISTANCE) {
         this.close()
         return
@@ -616,6 +702,7 @@ export default {
         this.animated = true
         this.moveTo(this.x + dx * PAN_STEP, this.y + dy * PAN_STEP)
       }
+      const loupe = this.currentLoupe()
       const actions = {
         Escape: this.close,
         PageDown: this.next,
@@ -625,7 +712,15 @@ export default {
         ArrowLeft: () => this.zoomed ? pan(1, 0) : this.previous(),
         ArrowRight: () => this.zoomed ? pan(-1, 0) : this.next(),
         ...(this.zoomed ? { ArrowUp: () => pan(0, 1), ArrowDown: () => pan(0, -1) } : {}),
-        ...(this.canZoom ? { '+': this.zoomIn, '=': this.zoomIn, '-': this.zoomOut, 0: () => this.zoomTo(1, null, true) } : {})
+        ...(this.canZoom ? { '+': this.zoomIn, '=': this.zoomIn, '-': this.zoomOut, 0: () => this.zoomTo(1, null, true) } : {}),
+        // the loupe handles its keys itself while it has the focus
+        ...(loupe
+          ? {
+              '+': () => loupe.setZoom(this.loupeZoom + LOUPE_STEP),
+              '=': () => loupe.setZoom(this.loupeZoom + LOUPE_STEP),
+              '-': () => loupe.setZoom(this.loupeZoom - LOUPE_STEP)
+            }
+          : {})
       }
       if (actions[$event.key]) {
         $event.preventDefault()
@@ -750,6 +845,12 @@ export default {
   background: rgba(255, 255, 255, .15);
 }
 
+.bc-lightbox .bc-lightbox-btn[aria-pressed="true"]
+{
+  background: #fff;
+  color: #000;
+}
+
 .bc-lightbox .bc-lightbox-btn:disabled
 {
   background: transparent;
@@ -783,6 +884,18 @@ export default {
 .bc-lightbox .bc-lightbox-stage-zoomed:active
 {
   cursor: grabbing;
+}
+
+/* near the top and bottom the loupe reaches over the toolbar and the thumbnails; the other slides stay cut off */
+.bc-lightbox .bc-lightbox-stage-loupe
+{
+  position: relative;
+  z-index: 1;
+}
+
+.bc-lightbox .bc-lightbox-stage-loupe .bc-carousel-viewport.overflow-hidden
+{
+  overflow: clip visible !important;
 }
 
 .bc-lightbox .bc-lightbox-carousel.bc-carousel
@@ -820,6 +933,23 @@ export default {
   display: block;
   max-width: 100%;
   max-height: 100%;
+}
+
+/* the loupe's root has the size of its image, so percentages can't limit the height: the units are the layer's */
+.bc-lightbox .bc-lightbox-layer:has(> .bc-image-loupe)
+{
+  container-type: size;
+}
+
+.bc-lightbox .bc-image-loupe .bc-image-loupe-image
+{
+  max-width: 100cqw;
+  max-height: 100cqh;
+}
+
+.bc-lightbox .bc-image-loupe:focus-visible
+{
+  box-shadow: 0 0 0 2px #000, 0 0 0 4px #fff;
 }
 
 .bc-lightbox .bc-lightbox-spinner

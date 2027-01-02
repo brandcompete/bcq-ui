@@ -28,7 +28,7 @@
           <li v-for="(message, index) in messages" :key="message.id" :class="[`${baseCss}-message`]">
             <bc-container :class="consoleOutputCssClasses">
               <template v-for="(part, partIndex) in message.parts" :key="partIndex">
-                <bc-json-viewer v-if="part.isObject" :data="part.value" :expand-depth="part.depth" :wrap="wrap" size="xs" :aria-label="message.title" :class="[`${baseCss}-object`]" />
+                <bc-json-viewer v-if="part.isObject" :data="part.value" :line-numbers="false" :expand-depth="part.depth" :wrap="wrap" size="xs" :aria-label="message.title" :class="[`${baseCss}-object`]" />
                 <code v-else :class="part.cssClasses" :style="part.style">{{ part.value }}</code>
               </template>
             </bc-container>

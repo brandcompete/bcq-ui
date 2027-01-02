@@ -119,7 +119,7 @@
             </div>
           </bc-grid-col>
         </bc-grid>
-        <syntax-highlight :data="gridCode" language="xml" :title="getLang.gridGeneratedCode" :margin="[]" size="xs" highlight-plain-text :class="['mt-3']" />
+        <syntax-highlight :data="gridCode" language="xml" :title="getLang.gridGeneratedCode" :margin="[]" size="xs" :class="['mt-3']" />
       </flat-card>
       <flat-card :title="getLang.twelveColumnGrid">
         <bc-grid v-for="(row, rowIndex) in config.equalColumns" :key="rowIndex">

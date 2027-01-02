@@ -99,11 +99,11 @@
             <bc-tabs v-model:default-tab="codeTab" :uppercase="false" size="sm">
               <bc-tabs-panel label="app.use" :class="['pt-2']">
                 <p :class="['text-sm', 'mt-0', 'mb-2']">Applies the theme while the app runs: put this in <code>main.js</code>, your <code>variables.css</code> stays as it is. Lists only the colors you changed and your custom ones; good for colors that change per customer or come from an API.</p>
-                <syntax-highlight :data="useCode" language="javascript" title="main.js" :margin="[]" size="xs" highlight-plain-text />
+                <syntax-highlight :data="useCode" language="javascript" title="main.js" :margin="[]" size="xs" />
               </bc-tabs-panel>
               <bc-tabs-panel label="CSS" :class="['pt-2']">
                 <p :class="['text-sm', 'mt-0', 'mb-2']">The same theme as CSS, without JavaScript: add this block at the end of your copy of <code>variables.css</code>, where it overrides the original values (custom colors bring their classes along). The <b>variables.css</b> button above downloads the whole file with these values already in it.</p>
-                <syntax-highlight :data="css" language="css" title="themeToCss(theme)" :margin="[]" size="xs" highlight-plain-text />
+                <syntax-highlight :data="css" language="css" title="themeToCss(theme)" :margin="[]" size="xs" />
               </bc-tabs-panel>
             </bc-tabs>
           </bc-grid-col>

@@ -1,22 +1,14 @@
 <template>
-  <bc-container :class="componentCssClasses" v-if="content">
-    <flat-card :title="title" :margin="margin">
-      <template v-slot:title-controls>
-        <bc-copy-btn :text="getCode" :icon="$icons.copy" :labels="{ copy: getLang.copy }" color="secondary" variant="ghost" size="xs" />
-      </template>
-      <bc-card elevation="none">
-        <bc-card-text><pre :class="[whiteSpaceBreakSpaces ? ['white-space-break-spaces', 'word-break-all'] : ['overflow-auto']]"><code :key="key" v-html="content" :class="codeCssClasses" /></pre></bc-card-text>
-      </bc-card>
-    </flat-card>
-  </bc-container>
+  <bc-code-block v-if="content" :class="componentCssClasses" :code="content" :font-size="size" :highlighter="highlight" :labels="{ copy: getLang.copy }" :language="language" line-numbers :title="title" />
 </template>
 <script>
 import methods from '../../mixins/methods.js'
 import computed from '../../mixins/computed.js'
 import props from '../../mixins/props.js'
 
-import hljs from '../../helpers/highlight.js'
+import { highlight } from '../../helpers/highlight.js'
 
+// the site's code samples: <bc-code-block> with the site's highlighter, the code from a file (url) or data
 export default {
   name: 'SyntaxHighlight',
   mixins: [
@@ -26,44 +18,29 @@ export default {
   ],
   data () {
     return {
-      key: 0,
-      content: null,
       baseCss: 'syntax-highlight',
+      // the file's text
+      loaded: null
     }
   },
   computed: {
     componentCssClasses () {
-      return [this.baseCss]
+      return [this.baseCss, this.margin]
     },
-    codeCssClasses () {
-      return [
-        'code',
-        `text-${this.size}`,
-        `language-${this.language}`
-      ]
+    content () {
+      if (this.data) {
+        return typeof this.data === 'string' ? this.data : JSON.stringify(this.data, null, 2)
+      }
+      return this.loaded
     }
   },
   props: {
-    language: {
-      type: String,
-      required: true
-    },
-    url: {
-      type: String
-    },
     data: {
       type: [Object, String]
     },
-    size: {
+    language: {
       type: String,
-      default: 'sm'
-    },
-    whiteSpaceBreakSpaces: {
-      type: Boolean,
-      default: false
-    },
-    title: {
-      type: String
+      required: true
     },
     margin: {
       type: Array,
@@ -71,45 +48,31 @@ export default {
         return ['mb-4']
       }
     },
-    highlightPlainText: {
-      type: Boolean
-    }
-  },
-  watch: {
-    data () {
-      if (this.data) {
-        this.highlight()
-      }
+    size: {
+      type: String,
+      default: 'sm'
+    },
+    title: {
+      type: String
+    },
+    url: {
+      type: String
     }
   },
   mounted () {
-    this.highlight()
+    this.load()
   },
   methods: {
-    highlight () {
-      const language = {
-        language: this.language
+    highlight,
+    load () {
+      if (this.data || !this.url) {
+        return
       }
-      const highlight = hljs.highlight
-      if (this.data) {
-        return this.content = this.highlightPlainText ? highlight(this.data, language).value : highlight(JSON.stringify(this.data, null, 2), language).value
-      }
-      this.$http(`${this.url}?${this.rnd()}`).then(response => {
-        this.content = highlight(response.data, language).value
+      // as text: axios would parse a JSON file
+      this.$http({ url: `${this.url}?${this.rnd()}`, responseType: 'text', transformResponse: text => text }).then(response => {
+        this.loaded = response.data
       })
-    },
-    // the copy button's text: the highlighted code as plain text
-    getCode () {
-      return this.$el.querySelector('.code').textContent
     }
   }
 }
 </script>
-<style>
-/* long lines scroll inside the code block: without this, a flex or grid parent (e.g. a bc-grid-col, min-width: auto)
-   would grow to the longest line, widening the page instead */
-.syntax-highlight
-{
-  contain: inline-size;
-}
-</style>

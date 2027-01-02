@@ -1,5 +1,5 @@
 <template>
-  <bc-container :tag="tag" :to="to" v-bind="makeHref(href)" :display="block ? 'block' : 'inline-block'" :style="componentStyle" :class="componentCssClasses">
+  <bc-container :tag="tag" :to="to" v-bind="{ ...makeHref(href), ...ariaAttrs }" :display="block ? 'block' : 'inline-block'" :style="componentStyle" :class="componentCssClasses">
     <div v-if="loading || error" :class="['flex', 'align-items-center', 'justify-content-center', 'h-full']">
       <bc-icon :size="iconsSize" :provider="iconsProvider" :name="loading ? loadingIcon : errorIcon" :class="loadingIconCssClasses" />
     </div>
@@ -9,6 +9,7 @@
 import methods from '../../mixins/methods'
 import BcContainer from '../container/container.vue'
 import BcIcon from '../icon/icon.vue'
+import { cssUrl } from '../../utils/css-url.js'
 
 export default {
   name: 'BcLazyImage',
@@ -21,14 +22,34 @@ export default {
   ],
   data () {
     return {
-      observer: null,
       loading: true,
-      image: null,
       error: false,
       baseCss: this.componentBaseCss('lazy-image')
     }
   },
+  emits: [
+    'load',
+    'error'
+  ],
+  watch: {
+    src () {
+      this.cancel()
+      this.loading = true
+      this.error = false
+      // seen before: no need to wait for the observer
+      if (this.seen) {
+        this.load()
+      }
+    }
+  },
   computed: {
+    // a link stays a link, named by the image
+    ariaAttrs () {
+      if (!this.alt) {
+        return {}
+      }
+      return this.href || this.to ? { 'aria-label': this.alt } : { role: 'img', 'aria-label': this.alt }
+    },
     componentCssClasses () {
       const baseCss = this.baseCss
       return [
@@ -50,12 +71,16 @@ export default {
       return {
         width: this.width,
         height: this.height,
-        background: this.loading ? null : `url("${this.src}") no-repeat center/${this.backgroundSize}`,
-        aspectRatio: !this.height && !this.width ? this.aspectRatio : null
+        background: this.loading || this.error ? null : `${cssUrl(this.src)} no-repeat center/${this.backgroundSize}`,
+        aspectRatio: this.height ? null : this.aspectRatio
       }
     }
   },
   props: {
+    // what the image shows, for screen readers; without it the image is decorative
+    alt: {
+      type: String
+    },
     aspectRatio: {
       type: String,
       default: '4/3'
@@ -94,9 +119,9 @@ export default {
       default () {
         return {
           root: null,
-          rootMargin: '0px',
-          scrollMargin: '0px',
-          threshold: 1
+          rootMargin: '200px',
+          scrollMargin: '200px',
+          threshold: 0
         }
       }
     },
@@ -115,34 +140,68 @@ export default {
       type: String
     }
   },
+  created () {
+    // not reactive: the observer until the image is near the screen, and the image while it loads
+    this.observer = null
+    this.image = null
+    this.seen = false
+  },
   mounted () {
     this.init()
   },
+  beforeUnmount () {
+    this.disconnect()
+    this.cancel()
+  },
   methods: {
     init () {
-      if (this.loading) {
-        const target = this.$el
-        this.observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              const src = this.src
-              const eventData = {src, el: target, component: this}
-              this.image = new Image()
-              this.image.src = this.src
-              this.image.onerror = () => {
-                this.error = true
-                this.$emit('error', eventData)
-              }
-              this.image.onload = () => {
-                this.image = null
-                this.$emit('load', eventData)
-              }
-              this.loading = false
-              this.observer.unobserve(target)
-            }
-          })
-        }, this.options)
-        this.observer.observe(target)
+      if (!('IntersectionObserver' in window)) {
+        this.show()
+        return
+      }
+      this.observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          this.show()
+        }
+      }, this.options)
+      this.observer.observe(this.$el)
+    },
+    show () {
+      this.seen = true
+      this.disconnect()
+      this.load()
+    },
+    disconnect () {
+      if (this.observer) {
+        this.observer.disconnect()
+        this.observer = null
+      }
+    },
+    // gives up the image being loaded, its events must not reach the next one
+    cancel () {
+      if (this.image) {
+        this.image.onload = null
+        this.image.onerror = null
+        this.image.src = ''
+        this.image = null
+      }
+    },
+    load () {
+      const image = new Image()
+      const eventData = { src: this.src, el: this.$el, component: this }
+      const done = (event, error) => {
+        this.image = null
+        this.loading = false
+        this.error = error
+        this.$emit(event, eventData)
+      }
+      image.onload = () => done('load', false)
+      image.onerror = () => done('error', true)
+      image.src = this.src
+      this.image = image
+      // in the browser's memory already: no spinner for the moment until its event
+      if (image.complete && image.naturalWidth) {
+        this.loading = false
       }
     }
   }

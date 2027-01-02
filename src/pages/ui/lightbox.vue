@@ -24,6 +24,7 @@
             :arrows="options.arrows"
             :downloadable="options.downloadable"
             :loop="options.loop"
+            :loupe="options.loupe"
             :max-zoom="config['max-zoom']"
             :persistent="options.persistent"
             :show-counter="options['show-counter']"
@@ -31,11 +32,14 @@
             :transition="config.transition[0]"
             :zoomable="options.zoomable">
             <template v-slot:activator="{ open }">
-              <bc-auto-grid min-item-width="140px" :gap="2">
-                <button v-for="(item, index) in config.items" :key="item.src" type="button" aria-haspopup="dialog" :aria-label="item.caption" :class="['lightbox-demo-thumbnail', 'block', 'w-full', 'p-0', 'border-round-md', 'overflow-hidden', 'cursor-pointer']" @click="open(index)">
-                  <img :src="item.src" alt="" loading="lazy" :class="['block', 'w-full', 'h-full']" />
-                </button>
-              </bc-auto-grid>
+              <!-- 12 photos in 6, 4, 3 or 2 columns: every row is full -->
+              <bc-grid :gutter="1">
+                <bc-grid-col v-for="(item, index) in config.items" :key="item.src" :xl="2" :lg="2" :md="3" :sm="4" :xs="6">
+                  <button type="button" aria-haspopup="dialog" :aria-label="item.caption" :class="['lightbox-demo-thumbnail', 'block', 'w-full', 'p-0', 'border-round-md', 'overflow-hidden', 'cursor-pointer']" @click="open(index)">
+                    <img :src="item.src" alt="" loading="lazy" :class="['block', 'w-full', 'h-full']" />
+                  </button>
+                </bc-grid-col>
+              </bc-grid>
             </template>
           </bc-lightbox>
           <p :class="['text-center', 'mt-3', 'mb-0']"><code-chunk>v-model:slide: {{ slide }}, v-model:visible: {{ visible }}</code-chunk></p>
@@ -82,6 +86,7 @@ export default {
         arrows: true,
         downloadable: true,
         loop: true,
+        loupe: true,
         persistent: false,
         'show-counter': true,
         thumbnails: true,

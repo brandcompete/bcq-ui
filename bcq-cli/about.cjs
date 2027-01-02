@@ -4,7 +4,8 @@
  *   links to other sites opening in a new tab
  * - public/data/pages-md/about/security.md: SECURITY.md, the same way
  * - public/data/pages-md/about/license.md: LICENSE, as it is, in a text block
- * - public/data/contributors.json: the git contributors ([{ name, commits, first, last, logins }], most commits first;
+ * - public/data/contributors.json: the git contributors ([{ name, commits, first, last, logins, days }], most commits first;
+ *   days holds the commits per day, { 'YYYY-MM-DD': count }, for the page's heatmaps;
  *   names and github logins only, no e-mail addresses; a .mailmap in the root merges identities and gives real names).
  *   The logins (a person can have several accounts, one per e-mail address they committed with; the one with the most
  *   commits first) come from github noreply addresses or github's api (the author of the address's latest commit); the
@@ -68,8 +69,9 @@ if (log) {
   // newest commit first: an address's first line is its latest commit
   log.trim().split('\n').filter(Boolean).forEach(line => {
     const [name, date, email, sha] = line.split('\t')
-    const person = people[name] || (people[name] = { name, commits: 0, first: date, last: date, emails: {} })
+    const person = people[name] || (people[name] = { name, commits: 0, first: date, last: date, emails: {}, days: {} })
     person.commits++
+    person.days[date] = (person.days[date] || 0) + 1
     person.first = date < person.first ? date : person.first
     person.last = date > person.last ? date : person.last
     // each address can belong to another github account
@@ -97,6 +99,8 @@ if (log) {
       if (logins[index].length) {
         item.logins = logins[index]
       }
+      // oldest day first
+      item.days = Object.fromEntries(Object.entries(person.days).sort(([a], [b]) => a.localeCompare(b)))
       return item
     }).sort((a, b) => b.commits - a.commits || a.name.localeCompare(b.name))
     writeIfChanged(CONTRIBUTORS_FILE, `${JSON.stringify(contributors, null, 2)}\n`)

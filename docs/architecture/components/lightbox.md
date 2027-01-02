@@ -11,3 +11,5 @@ Zoom: `scale`, `x` and `y` of the current image only, reset on every change of t
 Keys are handled on the overlay, with the carousel's own `keyboard` off: the arrows change the image wherever the focus is, and move it while it is zoomed (Page Up/Down then still change it). The thumbnails are one Tab stop.
 
 Loading: the carousel renders every slide, but `seen` lets only the current image and its neighbors have content (`preload()`).
+
+Loupe (`loupe`): the images are then `<bc-image-loupe>`s, `disabled` until the toolbar button turns them on (`loupeOn`, off again on every opening), so turning it on doesn't load an image again. The loupe and the zoom exclude each other: `zoomTo()` puts the loupe away. A finger that rests holds the loupe (its `touching`), and the lightbox then cancels the carousel's swipe; a quick move calls the loupe's `hide()`, so it doesn't show during a swipe. Its image is limited with container units of the layer (`cqw`, `cqh`), because its root has the size of the image.

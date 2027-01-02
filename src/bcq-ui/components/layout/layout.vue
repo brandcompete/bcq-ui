@@ -248,7 +248,7 @@ export default {
           width: 260,
           elevation: 'none',
           iconOpen: 'menu-close',
-          iconClose: 'menu-open',
+          iconClose: 'close',
           expanded: true,
           zIndex: 900,
           overflow: 'auto'
@@ -262,7 +262,7 @@ export default {
           width: 260,
           elevation: 'none',
           iconOpen: 'menu-open',
-          iconClose: 'menu-close',
+          iconClose: 'close',
           expanded: true,
           zIndex: 900,
           overflow: 'auto'

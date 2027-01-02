@@ -29,8 +29,8 @@
       "items": [
         { "topic": "License", "becquerel": "MIT", "vuetify": "MIT", "primevue": "PrimeUI License (1)", "naive": "MIT", "element": "MIT", "quasar": "MIT" },
         { "topic": "Runtime dependencies", "becquerel": "1 (@mdi/font)", "vuetify": "1", "primevue": "8", "naive": "18", "element": "15", "quasar": "0" },
-        { "topic": "Components without their parts (2)", "becquerel": "137", "vuetify": "124", "primevue": "84", "naive": "115", "element": "77", "quasar": "80" },
-        { "topic": "Components and their parts (2)", "becquerel": "168", "vuetify": "223", "primevue": "90", "naive": "154", "element": "108", "quasar": "123" },
+        { "topic": "Components without their parts (2)", "becquerel": "139", "vuetify": "124", "primevue": "84", "naive": "115", "element": "77", "quasar": "80" },
+        { "topic": "Components and their parts (2)", "becquerel": "170", "vuetify": "223", "primevue": "90", "naive": "154", "element": "108", "quasar": "123" },
         { "topic": "Styles", "becquerel": "one CSS file", "vuetify": "CSS per component", "primevue": "in the JavaScript", "naive": "in the JavaScript", "element": "CSS per component", "quasar": "one CSS file (Sass)" },
         { "topic": "SSR and Nuxt", "becquerel": "Nuxt starter and guide", "vuetify": "Nuxt module (RC)", "primevue": "official Nuxt module", "naive": "SSR and Nuxt guides", "element": "official Nuxt module", "quasar": "Quasar CLI (3)" },
         { "topic": "For AI assistants (4)", "becquerel": "llms.txt, in the package, MCP server", "vuetify": "llms.txt, MCP server", "primevue": "llms.txt, MCP server", "naive": "llms.txt", "element": "llms.txt", "quasar": "llms.txt, MCP server" },
@@ -49,7 +49,7 @@
         { "library": "Quasar", "js": "183.2", "css": "36.1", "total": "219.3" },
         { "library": "Element Plus", "js": "296.9", "css": "48.4", "total": "345.3" },
         { "library": "Vuetify", "js": "280.3", "css": "82.2", "total": "362.5" },
-        { "library": "Becquerel", "js": "355.0", "css": "70.8", "total": "425.9" },
+        { "library": "Becquerel", "js": "360.0", "css": "72.1", "total": "432.1" },
         { "library": "PrimeVue", "js": "462.3", "css": "0.0", "total": "462.3" },
         { "library": "Naive UI", "js": "517.7", "css": "0.0", "total": "517.7" }
       ]

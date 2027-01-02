@@ -24,7 +24,7 @@
             <div ref="preview" />
           </bc-grid-col>
           <bc-grid-col :xl="5" :lg="5" :md="12" :sm="12" :xs="12" :class="['p-2']">
-            <syntax-highlight :data="`app.use(BcqUi, ${optionsCode})`" language="javascript" title="main.js" :margin="[]" size="xs" highlight-plain-text :class="['global-defaults-code']" />
+            <syntax-highlight :data="`app.use(BcqUi, ${optionsCode})`" language="javascript" title="main.js" :margin="[]" size="xs" :class="['global-defaults-code']" />
           </bc-grid-col>
         </bc-grid>
       </flat-card>

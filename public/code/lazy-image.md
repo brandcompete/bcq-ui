@@ -1,6 +1,7 @@
 <bc-lazy-image
   @load="Function"
   @error="Function"
+  :alt="String"
   :aspect-ratio="String"
   :background-size="String" 
   :block="Boolean" 

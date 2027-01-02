@@ -264,6 +264,30 @@
   --lazy-image-dark: rgb(13, 13, 13);
   --lazy-image-error: rgb(224, 46, 42);
 
+  /* <bc-code-block />: the block, the highlighted lines and the colors for the class names of highlight.js and Prism */
+  --code-block-background-light: rgb(246, 248, 250);
+  --code-block-background-dark: rgb(22, 22, 24);
+  --code-block-text-light: rgb(0, 0, 0);
+  --code-block-text-dark: rgb(255, 255, 255);
+  --code-block-line-light: rgba(5, 80, 174, .1);
+  --code-block-line-dark: rgba(121, 192, 255, .13);
+  --code-block-line-border-light: rgb(5, 80, 174);
+  --code-block-line-border-dark: rgb(121, 192, 255);
+  --code-block-keyword-light: rgb(207, 34, 46);
+  --code-block-keyword-dark: rgb(255, 123, 114);
+  --code-block-string-light: rgb(10, 48, 105);
+  --code-block-string-dark: rgb(165, 214, 255);
+  --code-block-number-light: rgb(5, 80, 174);
+  --code-block-number-dark: rgb(121, 192, 255);
+  --code-block-comment-light: rgb(89, 99, 110);
+  --code-block-comment-dark: rgb(145, 152, 161);
+  --code-block-title-light: rgb(130, 80, 223);
+  --code-block-title-dark: rgb(210, 168, 255);
+  --code-block-tag-light: rgb(17, 99, 41);
+  --code-block-tag-dark: rgb(126, 231, 135);
+  --code-block-type-light: rgb(149, 56, 0);
+  --code-block-type-dark: rgb(255, 166, 87);
+
   /* <bc-btn-group /> */
   --bc-btn-group-btn-selected: rgba(0, 0, 0, .3);
 

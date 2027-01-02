@@ -91,29 +91,55 @@ export function search (root, { query, sortKeys }) {
   return { open, count }
 }
 
-// the visible rows, top to bottom. isOpen(id, level) and limitOf(id) come from the component's state
-export function buildRows (root, { sortKeys, isOpen, limitOf }) {
+// how many lines every array and object takes with everything open: container -> lines, as in formatted JSON text
+export function countLines (root) {
+  const lines = new Map()
+  const visit = (value, ancestors) => {
+    const type = typeOf(value)
+    const current = plain(value)
+    if (!isContainer(type) || ancestors.includes(current)) {
+      return 1
+    }
+    const keys = childKeys(current, type, false)
+    const path = [...ancestors, current]
+    // the brackets have a line each, unless they are empty
+    const count = keys.reduce((sum, key) => sum + visit(current[key], path), keys.length ? 2 : 1)
+    lines.set(value, count)
+    return count
+  }
+  const total = visit(root, [])
+  return { lines, total }
+}
+
+// the visible rows, top to bottom. isOpen(id, level) and limitOf(id) come from the component's state; with lines (of
+// countLines()) each row has its line number, closed rows and children not shown yet skipping the lines they hide
+export function buildRows (root, { sortKeys, isOpen, limitOf, lines }) {
   const rows = []
+  let line = 1
   const visit = (value, key, id, path, position, size, ancestors) => {
     const level = path.length + 1
     const type = typeOf(value)
     const current = plain(value)
     const node = { kind: 'node', id, key, path, level, position, size, type, value, isLast: position === size }
     if (!isContainer(type)) {
-      rows.push({ ...node, text: display(current) })
+      rows.push({ ...node, line: line++, text: display(current) })
       return
     }
     // an object inside itself: not JSON, but it must not hang the page
     if (ancestors.includes(current)) {
-      rows.push({ ...node, type: 'circular' })
+      rows.push({ ...node, line: line++, type: 'circular' })
       return
     }
     const keys = childKeys(current, type, sortKeys)
     const open = keys.length > 0 && isOpen(id, level)
-    rows.push({ ...node, count: keys.length, expandable: keys.length > 0, open })
+    const first = line
+    const last = first + (lines ? lines.get(value) : 1) - 1
+    rows.push({ ...node, line: first, count: keys.length, expandable: keys.length > 0, open })
     if (!open) {
+      line = last + 1
       return
     }
+    line++
     const limit = limitOf(id)
     const shown = keys.slice(0, limit)
     shown.forEach((childKey, index) => {
@@ -123,7 +149,8 @@ export function buildRows (root, { sortKeys, isOpen, limitOf }) {
       // its id can't be the one of a child: those have a / after the parent's
       rows.push({ kind: 'more', id: `${id}#more`, parentId: id, level: level + 1, position: shown.length + 1, size: keys.length, remaining: keys.length - shown.length })
     }
-    rows.push({ kind: 'close', id: `${id}#close`, level, type, isLast: node.isLast })
+    rows.push({ kind: 'close', id: `${id}#close`, line: last, level, type, isLast: node.isLast })
+    line = last + 1
   }
   visit(root, null, '', [], 1, 1, [])
   return rows

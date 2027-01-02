@@ -149,6 +149,7 @@
   "documentation": {
     "bc-lazy-image": {
       "props": {
+        "alt": ["String", false, "undefined", "What the image shows, for screen readers. Without it the image is decorative"],
         "aspect-ratio": ["String", false, "'4/3'", "Image CSS <code>aspect-ratio</code>"],
         "background-size": ["String", false, "'cover'", "Background size, any possible value, supported in CSS"],
         "block": ["Boolean", false, true, "Render as <code>block</code> or <code>inline-block</code> level element"],
@@ -158,11 +159,11 @@
         "icons-provider": ["String", false, "'mdi'", "Component <a href='/ui/icon' v-link>icon</a> <code>provider</code>. One of <code>'mdi'</code>, <code>'fa'</code>, <code>'google'</code>, etc."],
         "icons-size": ["String", false, "'3xl'", "Icons font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "loading-icon": ["String", false, "'loading'", "Loading spinner icon"],
-        "options": ["Object", false, "{ root: null, rootMargin: '0px', scrollMargin: '0px', threshold: 1 }", "<a rel='noopener' href='https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API' rel='noopener' target='_blank'>IntersectionObserver</a> options"],
+        "options": ["Object", false, "{ root: null, rootMargin: '200px', scrollMargin: '200px', threshold: 0 }", "<a rel='noopener' href='https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API' rel='noopener' target='_blank'>IntersectionObserver</a> options. By default the image loads shortly before it is scrolled into view"],
         "src": ["String", true, "undefined", "Required image <code>src</code>"],
         "tag": ["String", false, "'figure'", "HTML tag or Vue component in which the component will render. If you set <code>'a'</code> or <code>'router-link'</code>, you need to provide <code>'href'</code> or <code>'to'</code> attributes"],
         "to": ["String", false, "undefined", "Route if <code>tag</code> is <code>'router-link'</code>"],
-        "width": ["String", false, "undefined", "Image width, if set <code>aspect-ratio</code> will be ignored"]
+        "width": ["String", false, "undefined", "Image width; the height then follows from <code>aspect-ratio</code>, unless <code>height</code> is set"]
       },
       "slots": {},
       "events": {
