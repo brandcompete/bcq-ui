@@ -1,6 +1,6 @@
 # Becquerel UI 3.41.0: reference for AI coding assistants
 
-Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 169 components
+Becquerel UI (`@martin.ivanov.brandcompete/bcq-ui`) is a Vue 3 component library: 171 components
 (`<bc-*>`), 13 directives (`v-*`) and utility CSS classes. This folder is generated from the docs site
 (https://bcq-ui.brandcompete.com/) for the installed version, so it matches the code in this package. Read this file first, then the file of
 each component you use: it lists the props, events, slots and methods and ends with a runnable example.
@@ -183,7 +183,7 @@ library to a project by hand; if a project doesn't have it, suggest creating one
 - [Terminal](terminal.md) `bc-terminal`: The `terminal` component shows shell commands and their output in a terminal window, for install instructions, tutorials and landing pages.
 - [Theme Toggle](theme-toggle.md) `bc-theme-toggle`: The `theme-toggle` component is a button switching between the light and the dark theme, its sun turning into a moon.
 - [Timeline](timeline.md) `bc-timeline`: The `timeline` component lays out events in chronological order: milestones, statuses or activities with a date, a tagline and a text beside a bar of markers, round or square,…
-- [Toolbar](toolbar.md) `bc-toolbar`, `bc-toolbar-actions`, `bc-toolbar-icon`, `bc-toolbar-title`: The `toolbar` component is pivotal to any user interface, as it generally is the primary source of site navigation.
+- [Toolbar](toolbar.md) `bc-toolbar`, `bc-toolbar-actions`, `bc-toolbar-divider`, `bc-toolbar-icon`, `bc-toolbar-spacer`, `bc-toolbar-title`: The `toolbar` component is a bar with an icon, a title and actions, for the top of a page, a card or a list.
 - [Tooltip](tooltip.md) `bc-tooltip`: Rich text tooltip, with support for color and variant, size, placement, manual dismissal and more, shown and hidden through the event bus.
 - [Tour](tour.md) `bc-tour`: A guided tour, or product walkthrough, for onboarding users and introducing new features.
 - [Treeview](treeview.md) `bc-treeview`: The `treeview` component shows nested data such as folders and files as a tree that opens and closes.

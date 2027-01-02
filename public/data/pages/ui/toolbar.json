@@ -4,6 +4,10 @@
     "tags": ["navigation", "actions"],
     "keywords": [
       "toolbar component",
+      "action bar",
+      "overflow menu",
+      "selection toolbar",
+      "sticky toolbar",
       "navigation"
     ],
     "links": [
@@ -15,6 +19,12 @@
     "toolbarIcon": true,
     "toolbarTitle": true,
     "toolbarActions": true,
+    "subTitle": true,
+    "showLabels": false,
+    "collapse": true,
+    "arrowKeys": true,
+    "truncate": true,
+    "width": 100,
     "size": [
       "md"
     ],
@@ -25,15 +35,33 @@
       "solid"
     ],
     "icon": "menu",
-    "title": "Toolbar Title",
+    "title": "Annual report 2026",
+    "subTitleText": "Last saved today at 14:05",
     "actions": [
-      "content-cut",
-      "content-copy",
-      "content-paste",
-      "refresh",
-      "delete"
+      { "value": "cut", "label": "Cut", "icon": "content-cut" },
+      { "value": "copy", "label": "Copy", "icon": "content-copy" },
+      { "value": "paste", "label": "Paste", "icon": "content-paste" },
+      { "value": "undo", "label": "Undo", "icon": "undo", "divider": true },
+      { "value": "redo", "label": "Redo", "icon": "redo", "disabled": true },
+      { "value": "print", "label": "Print", "icon": "printer", "divider": true },
+      { "value": "share", "label": "Share", "icon": "share-variant" },
+      { "value": "delete", "label": "Delete", "icon": "delete" }
     ],
-    "iconClasses": [],
+    "listActions": [
+      { "value": "search", "label": "Search", "icon": "magnify" },
+      { "value": "sort", "label": "Sort", "icon": "sort" }
+    ],
+    "selectionActions": [
+      { "value": "download", "label": "Download", "icon": "download" },
+      { "value": "move", "label": "Move", "icon": "folder-move" },
+      { "value": "delete", "label": "Delete", "icon": "delete", "divider": true }
+    ],
+    "formats": [
+      { "label": "Bold", "icon": "format-bold", "active": true },
+      { "label": "Italic", "icon": "format-italic", "active": false },
+      { "label": "Underline", "icon": "format-underline", "active": false }
+    ],
+    "files": ["Annual report.pdf", "Budget 2027.xlsx", "Contract draft.docx", "Floor plan.png", "Invoice 1041.pdf", "Invoice 1042.pdf", "Logo.svg", "Meeting notes.md", "Price list.xlsx", "Team photo.jpg"],
     "disabledOptionsDropdownSelection": [
       "not disabled"
     ],
@@ -62,29 +90,60 @@
       "props": {
         "color": ["String", false, "'secondary'", "One of the <a href='/content/colors' v-link>UI colors</a>"],
         "disabled": ["Boolean", false, false, "Sets the component to disabled"],
+        "elevate-on-scroll": ["Boolean", false, false, "With <code>sticky</code>: no shadow until the content is scrolled under the toolbar"],
         "elevation": ["String", false, "'md'", "One of the <a href='/content/elevation' v-link>shadow</a> utility CSS classes"],
-        "height": ["String", false, "undefined", "CSS <code>height</code> in any suitable unit"],
-        "inert": ["Boolean", false, false, ""],
+        "height": ["String", false, "undefined", "CSS height in any suitable unit; the toolbar grows when its content is higher"],
+        "icon-clear": ["String", false, "'close'", "Icon of the button that clears the selection"],
+        "icon-provider": ["String", false, "'mdi'", "Icon provider"],
+        "inert": ["Boolean", false, false, "Not usable, but looks like normal"],
+        "labels": ["Object", false, "{}", "Texts merged over <code>{ clear: 'Clear selection', selected: '{count} selected' }</code>, e.g. for translations"],
         "padding": ["Array", false, "['py-1', 'px-2']", "An array of CSS padding classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
         "roundness": ["String", false, "'sm'", "One of the <code>border-radius</code> CSS classes, available in the <a href='/content/utility-css-classes' v-link>utility CSS classes</a>"],
+        "<code>v-model:</code>selected": ["Number", false, "undefined", "How many things are selected, e.g. the rows of a table. Above <code>0</code>, the count, a clear button and the <code>selection</code> slot take the place of the toolbar's content. Use it with <code>v-model:selected</code>"],
+        "selected-color": ["String", false, "undefined", "The <code>color</code> while something is selected"],
+        "selected-variant": ["String", false, "undefined", "The <code>variant</code> while something is selected"],
         "size": ["String", false, "'md'", "Component font size. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
-        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"]
+        "sticky": ["Boolean", false, false, "Stays at the top of the page, or of the box that scrolls, while its content scrolls"],
+        "sticky-offset": ["String", false, "'0px'", "With <code>sticky</code>: the distance from the top, e.g. the height of a fixed header"],
+        "variant": ["String", false, "'solid'", "One of the <a href='/content/colors' v-link>UI color</a> variants"],
+        "z-index": ["Number", false, 10, "CSS <code>z-index</code> of a <code>sticky</code> toolbar"]
       },
       "slots": {
-        "default": ["The default Vue slot"]
+        "default": ["The toolbar's parts"],
+        "selection": ["Shown after the count while something is selected, usually a <code>bc-toolbar-actions</code>; gets <code>count</code> and <code>clear()</code>"]
       },
       "events": {
+        "update:selected": ["Number", "The clear button was pressed; always <code>0</code>"],
         "default": ["Default" ,"Default JavaScript events"]
       },
       "methods": {}
     },
     "bc-toolbar-actions": {
       "props": {
+        "arrow-keys": ["Boolean", false, false, "One Tab stop for all buttons and links, with the left and right arrow keys, Home and End moving between them (the WAI-ARIA toolbar pattern). Fields and radio groups keep their own keys"],
+        "collapse": ["Boolean", false, true, "Moves the <code>items</code> that don't fit into a menu at the end; otherwise they wrap"],
+        "icon-more": ["String", false, "'dots-vertical'", "Icon of the menu button"],
+        "icon-provider": ["String", false, "'mdi'", "Icon provider"],
+        "items": ["Array", false, "[]", "The actions as buttons: <code>{ label, icon, value, hint, color, disabled, divider, showLabel }</code>. With an <code>icon</code>, the <code>label</code> is the button's name and tooltip; <code>divider</code> draws a line before the item, <code>showLabel</code> overrides <code>show-labels</code> for it"],
+        "labels": ["Object", false, "{}", "Texts merged over <code>{ more: 'More actions' }</code>, e.g. for translations"],
+        "menu-z-index": ["Number", false, 1100, "CSS <code>z-index</code> of the menu"],
+        "show-labels": ["Boolean", false, false, "Shows the labels beside the icons"],
+        "size": ["String", false, "'sm'", "Font size of the <code>items</code>. One of the <a href='/content/typography' v-link>typography</a> font-size treatments"],
         "x-align": ["String", false, "'right'", "Horizontal alignment, one of <code>left</code>, <code>center</code>, <code>right</code> or <code>justify</code>"]
       },
       "slots": {
-        "default": ["The default Vue slot"]
+        "before": ["Your own controls before the <code>items</code>"],
+        "default": ["Your own controls, after the <code>items</code>. The class <code>bc-toolbar-btn</code> gives a ghost <code>bc-btn</code> the toolbar's text color"]
       },
+      "events": {
+        "click:item": ["Object", "One of the <code>items</code> was pressed, as a button or in the menu"],
+        "default": ["Default" ,"Default JavaScript events"]
+      },
+      "methods": {}
+    },
+    "bc-toolbar-divider": {
+      "props": {},
+      "slots": {},
       "events": {
         "default": ["Default" ,"Default JavaScript events"]
       },
@@ -92,7 +151,7 @@
     },
     "bc-toolbar-icon": {
       "props": {
-        "width": ["String", false, "'40px'", "CSS <code>height</code> in any suitable unit"],
+        "width": ["String", false, "'40px'", "CSS <code>width</code> in any suitable unit"],
         "x-align": ["String", false, "'center'", "Horizontal alignment, one of <code>left</code>, <code>center</code>, <code>right</code> or <code>justify</code>"]
       },
       "slots": {
@@ -103,14 +162,25 @@
       },
       "methods": {}
     },
+    "bc-toolbar-spacer": {
+      "props": {},
+      "slots": {},
+      "events": {
+        "default": ["Default" ,"Default JavaScript events"]
+      },
+      "methods": {}
+    },
     "bc-toolbar-title": {
       "props": {
         "font-weight": ["String", false, "'semibold'", "One of the CSS <code>font-weight</code> <a href='/content/typography' v-link>typography</a> classes"],
+        "sub-title": ["String", false, "undefined", "A smaller second line"],
+        "truncate": ["Boolean", false, true, "Cuts a long title with an ellipsis; otherwise it wraps"],
         "width": ["String", false, "'w-full'", "One of the CSS <code>width</code> classes, available in the <a href='/content/utility-css-classes' v-link>utility styles</a>"],
         "x-align": ["String", false, "'left'", "Horizontal alignment, one of <code>left</code>, <code>center</code>, <code>right</code> or <code>justify</code>"]
       },
       "slots": {
-        "default": ["The default Vue slot"]
+        "default": ["The title"],
+        "sub-title": ["The second line, instead of the <code>sub-title</code> prop"]
       },
       "events": {
         "default": ["Default" ,"Default JavaScript events"]

@@ -19379,7 +19379,7 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcToolbar"
           },
-          "description": "The <code>toolbar</code> component is pivotal to any user interface, as it generally is the primary source of site navigation.",
+          "description": "The <code>toolbar</code> component is a bar with an icon, a title and actions, for the top of a page, a card or a list. Pass the actions as <code>items</code>, and those that don't fit move into a menu; or put your own controls in, with dividers and spacers between them. It can stay in view while its content scrolls, and switch to the number of selected things and what can be done with them, e.g. above a <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data table</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/toolbar/",
           "props": [
             {
@@ -19395,6 +19395,12 @@
               "description": "Sets the component to disabled"
             },
             {
+              "name": "elevate-on-scroll",
+              "type": "boolean",
+              "default": "false",
+              "description": "With <code>sticky</code>: no shadow until the content is scrolled under the toolbar"
+            },
+            {
               "name": "elevation",
               "type": "string",
               "default": "'md'",
@@ -19403,12 +19409,31 @@
             {
               "name": "height",
               "type": "string",
-              "description": "CSS <code>height</code> in any suitable unit"
+              "description": "CSS height in any suitable unit; the toolbar grows when its content is higher"
+            },
+            {
+              "name": "icon-clear",
+              "type": "string",
+              "default": "'close'",
+              "description": "Icon of the button that clears the selection"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Icon provider"
             },
             {
               "name": "inert",
               "type": "boolean",
-              "default": "false"
+              "default": "false",
+              "description": "Not usable, but looks like normal"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over <code>{ clear: 'Clear selection', selected: '{count} selected' }</code>, e.g. for translations"
             },
             {
               "name": "padding",
@@ -19423,22 +19448,67 @@
               "description": "One of the <code>border-radius</code> CSS classes, available in the <a href='https://bcq-ui.brandcompete.com/content/utility-css-classes/'>utility CSS classes</a>"
             },
             {
+              "name": "selected",
+              "type": "number",
+              "description": "How many things are selected, e.g. the rows of a table. Above <code>0</code>, the count, a clear button and the <code>selection</code> slot take the place of the toolbar's content. Use it with <code>v-model:selected</code>"
+            },
+            {
+              "name": "selected-color",
+              "type": "string",
+              "description": "The <code>color</code> while something is selected"
+            },
+            {
+              "name": "selected-variant",
+              "type": "string",
+              "description": "The <code>variant</code> while something is selected"
+            },
+            {
               "name": "size",
               "type": "string",
               "default": "'md'",
               "description": "Component font size. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
             },
             {
+              "name": "sticky",
+              "type": "boolean",
+              "default": "false",
+              "description": "Stays at the top of the page, or of the box that scrolls, while its content scrolls"
+            },
+            {
+              "name": "sticky-offset",
+              "type": "string",
+              "default": "'0px'",
+              "description": "With <code>sticky</code>: the distance from the top, e.g. the height of a fixed header"
+            },
+            {
               "name": "variant",
               "type": "string",
               "default": "'solid'",
               "description": "One of the <a href='https://bcq-ui.brandcompete.com/content/colors/'>UI color</a> variants"
+            },
+            {
+              "name": "z-index",
+              "type": "number",
+              "default": "10",
+              "description": "CSS <code>z-index</code> of a <code>sticky</code> toolbar"
             }
           ],
+          "js": {
+            "events": [
+              {
+                "name": "update:selected",
+                "description": "The clear button was pressed; always <code>0</code>"
+              }
+            ]
+          },
           "slots": [
             {
+              "name": "selection",
+              "description": "Shown after the count while something is selected, usually a <code>bc-toolbar-actions</code>; gets <code>count</code> and <code>clear()</code>"
+            },
+            {
               "name": "default",
-              "description": "The default Vue slot"
+              "description": "The toolbar's parts"
             }
           ]
         },
@@ -19448,9 +19518,63 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcToolbarActions"
           },
-          "description": "The <code>toolbar</code> component is pivotal to any user interface, as it generally is the primary source of site navigation.",
+          "description": "The <code>toolbar</code> component is a bar with an icon, a title and actions, for the top of a page, a card or a list. Pass the actions as <code>items</code>, and those that don't fit move into a menu; or put your own controls in, with dividers and spacers between them. It can stay in view while its content scrolls, and switch to the number of selected things and what can be done with them, e.g. above a <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data table</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/toolbar/",
           "props": [
+            {
+              "name": "arrow-keys",
+              "type": "boolean",
+              "default": "false",
+              "description": "One Tab stop for all buttons and links, with the left and right arrow keys, Home and End moving between them (the WAI-ARIA toolbar pattern). Fields and radio groups keep their own keys"
+            },
+            {
+              "name": "collapse",
+              "type": "boolean",
+              "default": "true",
+              "description": "Moves the <code>items</code> that don't fit into a menu at the end; otherwise they wrap"
+            },
+            {
+              "name": "icon-more",
+              "type": "string",
+              "default": "'dots-vertical'",
+              "description": "Icon of the menu button"
+            },
+            {
+              "name": "icon-provider",
+              "type": "string",
+              "default": "'mdi'",
+              "description": "Icon provider"
+            },
+            {
+              "name": "items",
+              "type": "any[]",
+              "default": "[]",
+              "description": "The actions as buttons: <code>{ label, icon, value, hint, color, disabled, divider, showLabel }</code>. With an <code>icon</code>, the <code>label</code> is the button's name and tooltip; <code>divider</code> draws a line before the item, <code>showLabel</code> overrides <code>show-labels</code> for it"
+            },
+            {
+              "name": "labels",
+              "type": "Record<string, any>",
+              "default": "{}",
+              "description": "Texts merged over <code>{ more: 'More actions' }</code>, e.g. for translations"
+            },
+            {
+              "name": "menu-z-index",
+              "type": "number",
+              "default": "1100",
+              "description": "CSS <code>z-index</code> of the menu"
+            },
+            {
+              "name": "show-labels",
+              "type": "boolean",
+              "default": "false",
+              "description": "Shows the labels beside the icons"
+            },
+            {
+              "name": "size",
+              "type": "string",
+              "default": "'sm'",
+              "description": "Font size of the <code>items</code>. One of the <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> font-size treatments"
+            },
             {
               "name": "x-align",
               "type": "string",
@@ -19458,12 +19582,33 @@
               "description": "Horizontal alignment, one of <code>left</code>, <code>center</code>, <code>right</code> or <code>justify</code>"
             }
           ],
+          "js": {
+            "events": [
+              {
+                "name": "click:item",
+                "description": "One of the <code>items</code> was pressed, as a button or in the menu"
+              }
+            ]
+          },
           "slots": [
             {
+              "name": "before",
+              "description": "Your own controls before the <code>items</code>"
+            },
+            {
               "name": "default",
-              "description": "The default Vue slot"
+              "description": "Your own controls, after the <code>items</code>. The class <code>bc-toolbar-btn</code> gives a ghost <code>bc-btn</code> the toolbar's text color"
             }
           ]
+        },
+        {
+          "name": "BcToolbarDivider",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcToolbarDivider"
+          },
+          "description": "The <code>toolbar</code> component is a bar with an icon, a title and actions, for the top of a page, a card or a list. Pass the actions as <code>items</code>, and those that don't fit move into a menu; or put your own controls in, with dividers and spacers between them. It can stay in view while its content scrolls, and switch to the number of selected things and what can be done with them, e.g. above a <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data table</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/toolbar/"
         },
         {
           "name": "BcToolbarIcon",
@@ -19471,14 +19616,14 @@
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcToolbarIcon"
           },
-          "description": "The <code>toolbar</code> component is pivotal to any user interface, as it generally is the primary source of site navigation.",
+          "description": "The <code>toolbar</code> component is a bar with an icon, a title and actions, for the top of a page, a card or a list. Pass the actions as <code>items</code>, and those that don't fit move into a menu; or put your own controls in, with dividers and spacers between them. It can stay in view while its content scrolls, and switch to the number of selected things and what can be done with them, e.g. above a <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data table</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/toolbar/",
           "props": [
             {
               "name": "width",
               "type": "string",
               "default": "'40px'",
-              "description": "CSS <code>height</code> in any suitable unit"
+              "description": "CSS <code>width</code> in any suitable unit"
             },
             {
               "name": "x-align",
@@ -19495,12 +19640,21 @@
           ]
         },
         {
+          "name": "BcToolbarSpacer",
+          "source": {
+            "module": "./src/bcq-ui/components/index.js",
+            "symbol": "BcToolbarSpacer"
+          },
+          "description": "The <code>toolbar</code> component is a bar with an icon, a title and actions, for the top of a page, a card or a list. Pass the actions as <code>items</code>, and those that don't fit move into a menu; or put your own controls in, with dividers and spacers between them. It can stay in view while its content scrolls, and switch to the number of selected things and what can be done with them, e.g. above a <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data table</a>.",
+          "doc-url": "https://bcq-ui.brandcompete.com/ui/toolbar/"
+        },
+        {
           "name": "BcToolbarTitle",
           "source": {
             "module": "./src/bcq-ui/components/index.js",
             "symbol": "BcToolbarTitle"
           },
-          "description": "The <code>toolbar</code> component is pivotal to any user interface, as it generally is the primary source of site navigation.",
+          "description": "The <code>toolbar</code> component is a bar with an icon, a title and actions, for the top of a page, a card or a list. Pass the actions as <code>items</code>, and those that don't fit move into a menu; or put your own controls in, with dividers and spacers between them. It can stay in view while its content scrolls, and switch to the number of selected things and what can be done with them, e.g. above a <a href=\"https://bcq-ui.brandcompete.com/ui/data-table/\">data table</a>.",
           "doc-url": "https://bcq-ui.brandcompete.com/ui/toolbar/",
           "props": [
             {
@@ -19508,6 +19662,17 @@
               "type": "string",
               "default": "'semibold'",
               "description": "One of the CSS <code>font-weight</code> <a href='https://bcq-ui.brandcompete.com/content/typography/'>typography</a> classes"
+            },
+            {
+              "name": "sub-title",
+              "type": "string",
+              "description": "A smaller second line"
+            },
+            {
+              "name": "truncate",
+              "type": "boolean",
+              "default": "true",
+              "description": "Cuts a long title with an ellipsis; otherwise it wraps"
             },
             {
               "name": "width",
@@ -19525,7 +19690,11 @@
           "slots": [
             {
               "name": "default",
-              "description": "The default Vue slot"
+              "description": "The title"
+            },
+            {
+              "name": "sub-title",
+              "description": "The second line, instead of the <code>sub-title</code> prop"
             }
           ]
         },

@@ -243,6 +243,7 @@ Components and directives, `docs/architecture/components/<file>.md`:
 - `theme-toggle.md`: `<bc-theme-toggle>`
 - `time-picker.md`: `<bc-time-picker>`, `time-panel.vue`
 - `timeline.md`: `<bc-timeline>`
+- `toolbar.md`: `<bc-toolbar>` and its parts
 - `tooltip.md`: `<bc-tooltip>`
 - `tour.md`: `<bc-tour>`
 - `transfer.md`: `<bc-transfer>`

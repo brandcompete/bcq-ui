@@ -31,6 +31,7 @@
 * bc-grid-col: new xxl size (from 1400px), order, align, hide-on and span="auto"; offset can differ per screen size. xs="7" columns no longer stretch on phones
 * bc-checkbox, bc-radio: long labels wrap instead of making the page wider
 * bc-segmented-control: fits narrow screens, and scrolls when its segments still don't
+* bc-toolbar: bc-toolbar-actions takes items and moves those that don't fit into a menu, with optional arrow keys; new bc-toolbar-divider and bc-toolbar-spacer, a sub-title, sticky, and a selection mode (selected) with a count and a clear button. Long titles are cut (:truncate="false" wraps them), and it is no longer a table, which matters for CSS written for its cells
 * bc-audio-player, bc-video-player: no more errors when they are removed while playing
 * v-tooltip: a hidden tooltip on the right no longer makes the page wider; on phones left and right ones show on top
 * Utility classes: the responsive ones also exist with xxl: (from 1400px)

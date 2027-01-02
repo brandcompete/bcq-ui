@@ -1,21 +1,17 @@
 <template>
-  <bc-table-layout-cell :class="componentCssClasses" :x-align="xAlign" :style="componentStyle">
+  <div :class="componentCssClasses" :style="componentStyle">
     <slot />
-  </bc-table-layout-cell>
+  </div>
 </template>
 <script>
 import methods from '../../mixins/methods'
-import toolbarComputed from '../toolbar/mixins/computed.js'
-import BcTableLayoutCell from '../table-layout-cell/table-layout-cell.vue'
+import toolbarPart from '../toolbar/mixins/toolbar-part.js'
 
 export default {
   name: 'BcToolbarIcon',
-  components: {
-    BcTableLayoutCell
-  },
   mixins: [
     methods,
-    toolbarComputed
+    toolbarPart
   ],
   data () {
     return {
@@ -26,7 +22,8 @@ export default {
     componentCssClasses () {
       return [
         this.baseCss,
-        this.parentProps.padding
+        `text-${this.xAlign}`,
+        this.partPadding
       ]
     },
     componentStyle () {
@@ -47,3 +44,10 @@ export default {
   }
 }
 </script>
+<style>
+.bc-toolbar-icon
+{
+  flex: none;
+  min-width: max-content;
+}
+</style>

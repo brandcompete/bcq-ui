@@ -1420,10 +1420,12 @@
       "components": [
         "bc-toolbar",
         "bc-toolbar-actions",
+        "bc-toolbar-divider",
         "bc-toolbar-icon",
+        "bc-toolbar-spacer",
         "bc-toolbar-title"
       ],
-      "summary": "The `toolbar` component is pivotal to any user interface, as it generally is the primary source of site navigation.",
+      "summary": "The `toolbar` component is a bar with an icon, a title and actions, for the top of a page, a card or a list.",
       "url": "https://bcq-ui.brandcompete.com/ui/toolbar/"
     },
     {

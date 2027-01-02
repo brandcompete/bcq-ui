@@ -129,6 +129,10 @@
         "text": "fits narrow screens, and scrolls when its segments still don't"
       },
       {
+        "title": "bc-toolbar",
+        "text": "bc-toolbar-actions takes items and moves those that don't fit into a menu, with optional arrow keys; new bc-toolbar-divider and bc-toolbar-spacer, a sub-title, sticky, and a selection mode (selected) with a count and a clear button. Long titles are cut (:truncate=\"false\" wraps them), and it is no longer a table, which matters for CSS written for its cells"
+      },
+      {
         "title": "bc-audio-player, bc-video-player",
         "text": "no more errors when they are removed while playing"
       },

@@ -4679,32 +4679,69 @@ export interface BcToolbarProps {
   color?: string
   /** @default false */
   disabled?: boolean
+  /** @default false */
+  elevateOnScroll?: boolean
   /** @default 'md' */
   elevation?: string
   height?: string
+  /** @default 'close' */
+  iconClear?: string
+  /** @default 'mdi' */
+  iconProvider?: string
   /** @default false */
   inert?: boolean
+  labels?: Record<string, any>
   padding?: any[]
   /** @default 'sm' */
   roundness?: string
+  selected?: number
+  selectedColor?: string
+  selectedVariant?: string
   /** @default 'md' */
   size?: string
+  /** @default false */
+  sticky?: boolean
+  /** @default '0px' */
+  stickyOffset?: string
   /** @default 'solid' */
   variant?: string
+  /** @default 10 */
+  zIndex?: number
 }
 export interface BcToolbarActionsProps {
+  /** @default false */
+  arrowKeys?: boolean
+  /** @default true */
+  collapse?: boolean
+  /** @default 'dots-vertical' */
+  iconMore?: string
+  /** @default 'mdi' */
+  iconProvider?: string
+  items?: any[]
+  labels?: Record<string, any>
+  /** @default 1100 */
+  menuZIndex?: number
+  /** @default false */
+  showLabels?: boolean
+  /** @default 'sm' */
+  size?: string
   /** @default 'right' */
   xAlign?: string
 }
+export interface BcToolbarDividerProps {}
 export interface BcToolbarIconProps {
   /** @default '40px' */
   width?: string
   /** @default 'center' */
   xAlign?: string
 }
+export interface BcToolbarSpacerProps {}
 export interface BcToolbarTitleProps {
   /** @default 'semibold' */
   fontWeight?: string
+  subTitle?: string
+  /** @default true */
+  truncate?: boolean
   /** @default 'w-full' */
   width?: string
   /** @default 'left' */
@@ -5369,7 +5406,9 @@ export interface BcqComponentDefaults {
   BcTimePicker?: Partial<BcTimePickerProps>
   BcToolbar?: Partial<BcToolbarProps>
   BcToolbarActions?: Partial<BcToolbarActionsProps>
+  BcToolbarDivider?: Partial<BcToolbarDividerProps>
   BcToolbarIcon?: Partial<BcToolbarIconProps>
+  BcToolbarSpacer?: Partial<BcToolbarSpacerProps>
   BcToolbarTitle?: Partial<BcToolbarTitleProps>
   BcTooltip?: Partial<BcTooltipProps>
   BcTour?: Partial<BcTourProps>
@@ -5927,9 +5966,15 @@ declare module 'vue' {
       'onUpdate:value'?: (...args: any[]) => any
       'onUpdate:visible'?: (...args: any[]) => any
     }>
-    BcToolbar: DefineComponent<BcToolbarProps>
-    BcToolbarActions: DefineComponent<BcToolbarActionsProps>
+    BcToolbar: DefineComponent<BcToolbarProps & {
+      'onUpdate:selected'?: (...args: any[]) => any
+    }>
+    BcToolbarActions: DefineComponent<BcToolbarActionsProps & {
+      'onClick:item'?: (...args: any[]) => any
+    }>
+    BcToolbarDivider: DefineComponent<BcToolbarDividerProps>
     BcToolbarIcon: DefineComponent<BcToolbarIconProps>
+    BcToolbarSpacer: DefineComponent<BcToolbarSpacerProps>
     BcToolbarTitle: DefineComponent<BcToolbarTitleProps>
     BcTooltip: DefineComponent<BcTooltipProps>
     BcTour: DefineComponent<BcTourProps & {
@@ -6142,7 +6187,9 @@ export declare const BcTimeline: GlobalComponents['BcTimeline']
 export declare const BcTimePicker: GlobalComponents['BcTimePicker']
 export declare const BcToolbar: GlobalComponents['BcToolbar']
 export declare const BcToolbarActions: GlobalComponents['BcToolbarActions']
+export declare const BcToolbarDivider: GlobalComponents['BcToolbarDivider']
 export declare const BcToolbarIcon: GlobalComponents['BcToolbarIcon']
+export declare const BcToolbarSpacer: GlobalComponents['BcToolbarSpacer']
 export declare const BcToolbarTitle: GlobalComponents['BcToolbarTitle']
 export declare const BcTooltip: GlobalComponents['BcTooltip']
 export declare const BcTour: GlobalComponents['BcTour']
